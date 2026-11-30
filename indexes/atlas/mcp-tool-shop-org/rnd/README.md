@@ -1,6 +1,6 @@
 # rnd: how it works
 
-Mapped at 2026-11-23 from commit 64836f1 by Atlas 1.26.0.
+Mapped at 2026-11-30 from commit 031a410 by Atlas 1.26.0.
 
 ## What this is
 
@@ -12,7 +12,7 @@ The studio research bench: Markdown entries with tiered sources and checked clai
 
 - CHANGELOG.md is now also read by tests/test_rnd_1_3_a.py.
 - README.md is now also read by tests/test_rnd_1_3_a.py.
-- 15 files added, 1 removed and 28 changed content, across 8 parts.
+- 33 files added, 1 removed and 32 changed content, across 9 parts.
 
 ## What comes in
 

@@ -49,7 +49,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "runs",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -99,7 +99,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 3,
+      "qualifyingSourceCommits": 4,
       "rebaseline": null
     }
   ],
@@ -137,8 +137,8 @@
         "path": ".polyglot-pins.json"
       },
       {
-        "commits": 3,
-        "lines": 58,
+        "commits": 4,
+        "lines": 66,
         "path": "CHANGELOG.md"
       },
       {
@@ -207,8 +207,8 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 4,
-        "lines": 143,
+        "commits": 5,
+        "lines": 155,
         "path": "atlas/README.md"
       },
       {
@@ -217,24 +217,74 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 4,
-        "lines": 437,
+        "commits": 5,
+        "lines": 486,
         "path": "atlas/page.json"
       },
       {
-        "commits": 4,
-        "lines": 7079,
+        "commits": 5,
+        "lines": 7177,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 4,
-        "lines": 28093,
+        "commits": 5,
+        "lines": 28273,
         "path": "atlas/structure.json"
       },
       {
         "commits": 1,
         "lines": 78,
         "path": "pyproject.toml"
+      },
+      {
+        "commits": 1,
+        "lines": 75,
+        "path": "runs/merchant-league--m2-xrpl-rust-spike-2026-11-14/files/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "runs/merchant-league--m2-xrpl-rust-spike-2026-11-14/files/league-dice-1d031a3e/Cargo.toml"
+      },
+      {
+        "commits": 1,
+        "lines": 184,
+        "path": "runs/merchant-league--m2-xrpl-rust-spike-2026-11-14/files/league-dice-1d031a3e/src/lib.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 3,
+        "path": "runs/merchant-league--m2-xrpl-rust-spike-2026-11-14/files/raw/00_snapshot.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "runs/merchant-league--m2-xrpl-rust-spike-2026-11-14/files/raw/01_spike.exit"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": "runs/merchant-league--m2-xrpl-rust-spike-2026-11-14/files/raw/01_spike.out"
+      },
+      {
+        "commits": 1,
+        "lines": 101,
+        "path": "runs/merchant-league--m2-xrpl-rust-spike-2026-11-14/files/raw/02_merchant_account_tx.json"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": "runs/merchant-league--m2-xrpl-rust-spike-2026-11-14/files/raw/03_cargo_audit_with_xrpl_rust.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 487,
+        "path": "runs/merchant-league--m2-xrpl-rust-spike-2026-11-14/files/testnet_spike.rs.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 132,
+        "path": "runs/merchant-league--m2-xrpl-rust-spike-2026-11-14/manifest.json"
       },
       {
         "commits": 1,
@@ -6402,8 +6452,8 @@
         "path": "store.json"
       },
       {
-        "commits": 3,
-        "lines": 990,
+        "commits": 4,
+        "lines": 1069,
         "path": "tests/test_rnd_data.py"
       },
       {
@@ -6417,9 +6467,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-11-16T15:23:33.006Z",
+  "generatedAt": "2026-11-30T18:45:55.740Z",
   "generatedFrom": {
-    "commit": "f24ee29ce0364f6c50d54631eb7f8c3d4d70aa09"
+    "commit": "9404eb79271c148e3d77105a001ced4ea3a12f07"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -6429,7 +6479,50 @@
     "namesLeftOut": {},
     "namesLeftOutOmitted": 0
   },
-  "pairs": [],
+  "pairs": [
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/page.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/statistics.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/statistics.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/statistics.json",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    }
+  ],
   "parameters": {
     "appliedChangesetLimit": 50,
     "changeset": 50,
@@ -6440,16 +6533,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-11-12T12:28:40-05:00",
-    "inScopeFiles": 1261,
+    "headDate": "2026-11-25T08:02:32-05:00",
+    "inScopeFiles": 1271,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 14,
+    "qualifyingCommits": 15,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-05-16T17:28:40.000Z",
+    "since": "2026-05-29T13:02:32.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

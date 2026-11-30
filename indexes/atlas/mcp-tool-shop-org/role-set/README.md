@@ -1,6 +1,6 @@
 # role-set: how it works
 
-Mapped at 2026-11-16 from commit f8e3909 by Atlas 1.26.0.
+Mapped at 2026-11-30 from commit 173f2c3 by Atlas 1.26.0.
 
 ## What this is
 
@@ -10,7 +10,7 @@ role-set plans every slot of a role-shaping batch, has a loopback model write on
 
 ## What changed since 2026-11-11 (15cb913)
 
-Nothing structural changed since 2026-11-11; no file changed.
+Nothing structural changed since 2026-11-11; 3 files changed content.
 
 ## What comes in
 

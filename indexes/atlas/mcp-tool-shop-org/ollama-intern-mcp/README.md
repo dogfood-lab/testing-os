@@ -1,6 +1,6 @@
 # ollama-intern-mcp: how it works
 
-Mapped at 2026-11-16 from commit c7b3604 by Atlas 1.26.0.
+Mapped at 2026-11-30 from commit e725739 by Atlas 1.26.0.
 
 ## What this is
 
@@ -8,7 +8,7 @@ Mapped at 2026-11-16 from commit c7b3604 by Atlas 1.26.0.
 
 ## What changed since 2026-11-12 (4b28c62)
 
-Nothing structural changed since 2026-11-12; 4 files changed content.
+Nothing structural changed since 2026-11-12; 5 files changed content.
 
 ## What comes in
 

@@ -1,6 +1,6 @@
 # gpu-container: how it works
 
-Mapped at 2026-11-16 from commit 45e91ee by Atlas 1.26.0.
+Mapped at 2026-11-30 from commit eb1e7fb by Atlas 1.26.0.
 
 ## What this is
 
@@ -8,7 +8,7 @@ Mapped at 2026-11-16 from commit 45e91ee by Atlas 1.26.0.
 
 ## What changed since 2026-11-11 (d535701)
 
-Nothing structural changed since 2026-11-11; 1 file changed content.
+Nothing structural changed since 2026-11-11; 2 files changed content.
 
 ## What comes in
 

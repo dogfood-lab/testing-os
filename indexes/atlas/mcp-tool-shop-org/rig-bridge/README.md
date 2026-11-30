@@ -1,6 +1,6 @@
 # rig-bridge: how it works
 
-Mapped at 2026-11-16 from commit ceaa34b by Atlas 1.26.0.
+Mapped at 2026-11-30 from commit 79d327a by Atlas 1.26.0.
 
 ## What this is
 
@@ -8,7 +8,7 @@ Mapped at 2026-11-16 from commit ceaa34b by Atlas 1.26.0.
 
 ## What changed since 2026-11-12 (4b06900)
 
-Nothing structural changed since 2026-11-12; no file changed.
+Nothing structural changed since 2026-11-12; 3 files changed content.
 
 ## What comes in
 

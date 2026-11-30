@@ -1,6 +1,6 @@
 # db-cluster: how it works
 
-Mapped at 2026-11-16 from commit 3497006 by Atlas 1.26.0.
+Mapped at 2026-11-30 from commit a9604ff by Atlas 1.26.0.
 
 ## What this is
 
@@ -8,7 +8,7 @@ Mapped at 2026-11-16 from commit 3497006 by Atlas 1.26.0.
 
 ## What changed since 2026-11-11 (0ae53ee)
 
-Nothing structural changed since 2026-11-11; no file changed.
+Nothing structural changed since 2026-11-11; 2 files changed content.
 
 ## What comes in
 
@@ -61,14 +61,9 @@ CI writes only to examples/dogfood-project-memory/.db-cluster, which is not trac
 
 ## What tends to change together
 
-- **src/mcp/server.ts** and **src/sdk/cluster-sdk.ts** changed together in 7 of 9 commits, inside the src part.
-- **scripts/completeness-checks.mjs** and **src/mcp/server.ts** changed together in 5 of 9 commits, and the scripts part imports the src part.
-- **src/kernel/policy-enforced-kernel.ts** and **src/mcp/server.ts** changed together in 5 of 10 commits, inside the src part.
-- **src/kernel/policy-enforced-kernel.ts** and **src/sdk/cluster-sdk.ts** changed together in 5 of 10 commits, inside the src part.
+No two source files changed together often enough to name.
 
-Confidence is low: fewer than 25 source files reach 10 revisions in the window.
-
-Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 

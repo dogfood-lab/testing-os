@@ -60,47 +60,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 7,
+      "changed": 11,
       "moved": 0,
-      "parts": 3,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; 7 files changed content.",
+        "sentence": "Nothing structural changed since 2026-11-26; 1 file added and 11 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "3fe2ae44ed0239f982cc76908ed10a2110af7144",
-      "generatedAt": "2026-11-11T22:20:34.061Z"
+      "commit": "63c68310002afbdedf0e6dd732b42ab55525dc34",
+      "generatedAt": "2026-11-26T06:38:29.675Z"
     },
     "unchanged": true
   },
   "changesTogether": [
     {
-      "a": "packages/cli/src/cli.ts",
-      "b": "packages/cli/src/doctor.ts",
-      "either": 7,
-      "partLabels": [
-        "cli",
-        "cli"
-      ],
-      "parts": [
-        "cli",
-        "cli"
-      ],
-      "relation": "inside",
-      "shared": 5
-    },
-    {
-      "a": "packages/cli/src/cli.ts",
-      "b": "packages/cli/src/help.ts",
-      "either": 7,
+      "a": "packages/cli/src/pretool-rules.ts",
+      "b": "packages/cli/src/tests/pretool.test.ts",
+      "either": 6,
       "partLabels": [
         "cli",
         "cli"
@@ -115,21 +100,6 @@
     {
       "a": "packages/cli/src/doctor.ts",
       "b": "packages/cli/src/help.ts",
-      "either": 6,
-      "partLabels": [
-        "cli",
-        "cli"
-      ],
-      "parts": [
-        "cli",
-        "cli"
-      ],
-      "relation": "inside",
-      "shared": 4
-    },
-    {
-      "a": "packages/cli/src/cli.ts",
-      "b": "packages/cli/src/tests/doctor.test.ts",
       "either": 8,
       "partLabels": [
         "cli",
@@ -140,12 +110,12 @@
         "cli"
       ],
       "relation": "inside",
-      "shared": 5
+      "shared": 6
     },
     {
-      "a": "packages/cli/src/help.ts",
-      "b": "packages/cli/src/tests/doctor.test.ts",
-      "either": 7,
+      "a": "packages/cli/src/cli.ts",
+      "b": "packages/cli/src/doctor.ts",
+      "either": 9,
       "partLabels": [
         "cli",
         "cli"
@@ -155,18 +125,48 @@
         "cli"
       ],
       "relation": "inside",
-      "shared": 4
+      "shared": 6
+    },
+    {
+      "a": "packages/cli/src/cli.ts",
+      "b": "packages/cli/src/help.ts",
+      "either": 9,
+      "partLabels": [
+        "cli",
+        "cli"
+      ],
+      "parts": [
+        "cli",
+        "cli"
+      ],
+      "relation": "inside",
+      "shared": 6
+    },
+    {
+      "a": "packages/cli/src/help.ts",
+      "b": "packages/cli/src/tests/doctor.test.ts",
+      "either": 9,
+      "partLabels": [
+        "cli",
+        "cli"
+      ],
+      "parts": [
+        "cli",
+        "cli"
+      ],
+      "relation": "inside",
+      "shared": 6
     }
   ],
   "changesTogetherNote": [
-    "2 files changed together with their own tests, as expected.",
+    "3 files changed together with their own tests, as expected.",
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
-  "changesTogetherWithTests": 2,
-  "commit": "81c08dfa932530ad6a5d8d562a441742966ff1de",
+  "changesTogetherWithTests": 3,
+  "commit": "c778d1ca3a23197f95470ebf5732d5f478e596af",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly Markdown (236 files); code in TypeScript (90), CSS (8), JavaScript (7), Astro (4) and PowerShell (1). Work enters through 6 doors; the busiest is CI, which reaches 6 parts. It publishes @mcptoolshop/loadout-os to npm. It deploys a site to GitHub Pages. People run ai-loadout, claude-memories, claude-rules and loadout-os.",
+  "derived": "9 parts, mostly Markdown (236 files); code in TypeScript (91), CSS (8), JavaScript (7), Astro (4) and PowerShell (1). Work enters through 6 doors; the busiest is CI, which reaches 6 parts. It publishes @mcptoolshop/loadout-os to npm. It deploys a site to GitHub Pages. People run ai-loadout, claude-memories, claude-rules and loadout-os.",
   "doors": [
     {
       "builds": [
@@ -200,7 +200,7 @@
         {
           "boundary": "cli",
           "depth": 0,
-          "files": 22
+          "files": 23
         },
         {
           "boundary": "hook",
@@ -236,6 +236,7 @@
         "packages/cli/src/tests/help.test.ts",
         "packages/cli/src/tests/hook.test.ts",
         "packages/cli/src/tests/pretool.test.ts",
+        "packages/cli/src/tests/public-hygiene.test.ts",
         "packages/cli/src/tests/refresh.test.ts",
         "packages/cli/src/tests/report.test.ts",
         "packages/cli/src/tests/split.test.ts",
@@ -244,8 +245,8 @@
         "packages/memories/src/tests/",
         "packages/rules/src/tests/"
       ],
-      "runsCount": 14,
-      "runsMore": 34,
+      "runsCount": 15,
+      "runsMore": 35,
       "sends": [
         "uploads coverage to Codecov",
         "deploys the site on a push to main"
@@ -277,7 +278,7 @@
         {
           "boundary": "cli",
           "depth": 0,
-          "files": 23
+          "files": 24
         },
         {
           "boundary": "hook",
@@ -309,6 +310,7 @@
         "packages/cli/src/tests/help.test.ts",
         "packages/cli/src/tests/hook.test.ts",
         "packages/cli/src/tests/pretool.test.ts",
+        "packages/cli/src/tests/public-hygiene.test.ts",
         "packages/cli/src/tests/refresh.test.ts",
         "packages/cli/src/tests/report.test.ts",
         "packages/cli/src/tests/split.test.ts",
@@ -317,8 +319,8 @@
         "packages/memories/src/tests/",
         "packages/rules/src/tests/"
       ],
-      "runsCount": 15,
-      "runsMore": 35,
+      "runsCount": 16,
+      "runsMore": 36,
       "sends": [
         "publishes @mcptoolshop/loadout-os to npm",
         "creates a GitHub release"
@@ -552,13 +554,13 @@
   ],
   "engine": "1.26.0",
   "generated": [],
-  "generatedAt": "2026-11-23T17:37:44.033Z",
+  "generatedAt": "2026-11-30T18:42:03.030Z",
   "limits": [
-    "6 writes and 29 reads use paths built at run time and are not named here.",
+    "6 writes and 31 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
-    "7 writes and 70 reads go to a path their caller passes, not to this repository.",
+    "7 writes and 67 reads go to a path their caller passes, not to this repository.",
     "2 writes and 32 reads go to the directory the command is run in, not to this repository.",
-    "7 writes and 18 reads go to the home directory (.ai-loadout/ and .claude/) or a path their caller passes, not to this repository.",
+    "7 writes and 15 reads go to the home directory (.ai-loadout/) or a path their caller passes, not to this repository.",
     "8 writes and 1 read go to a temporary directory, not to this repository.",
     "2 writes and 5 reads go to the directory the command is run in (.claude/ and MEMORY.md/) or the home directory (.claude/), not to this repository.",
     "4 reads go to the directory the command is run in (.claude/ and MEMORY.md/), the home directory (.claude/) or a temporary directory, not to this repository.",
@@ -594,7 +596,7 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 47,
+  "testFiles": 48,
   "testedBy": {
     "cli": 13,
     "hook": 0,

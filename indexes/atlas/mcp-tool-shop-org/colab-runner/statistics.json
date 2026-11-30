@@ -25,17 +25,17 @@
         "coChangesOnly": [],
         "collapsed": false,
         "confidence": "low",
-        "importsAndCoChanges": [],
-        "importsOnly": [
+        "importsAndCoChanges": [
           "tests"
-        ]
+        ],
+        "importsOnly": []
       },
-      "cohesion": null,
+      "cohesion": 0.294049,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "colab_runner",
-      "qualifyingSourceCommits": 7,
+      "qualifyingSourceCommits": 17,
       "rebaseline": null
     },
     {
@@ -56,18 +56,20 @@
     },
     {
       "breakage": {
-        "coChangesOnly": [],
+        "coChangesOnly": [
+          "colab_runner"
+        ],
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": null,
+      "cohesion": 0.253745,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 5,
+      "qualifyingSourceCommits": 15,
       "rebaseline": null
     }
   ],
@@ -100,13 +102,13 @@
         "path": ".gitignore"
       },
       {
-        "commits": 2,
-        "lines": 341,
+        "commits": 3,
+        "lines": 347,
         "path": ".polyglot-pins.json"
       },
       {
-        "commits": 9,
-        "lines": 230,
+        "commits": 16,
+        "lines": 265,
         "path": "CHANGELOG.md"
       },
       {
@@ -115,43 +117,43 @@
         "path": "LICENSE"
       },
       {
-        "commits": 4,
-        "lines": 248,
+        "commits": 8,
+        "lines": 549,
         "path": "README.es.md"
       },
       {
-        "commits": 4,
-        "lines": 224,
+        "commits": 8,
+        "lines": 495,
         "path": "README.fr.md"
       },
       {
-        "commits": 4,
-        "lines": 227,
+        "commits": 8,
+        "lines": 495,
         "path": "README.hi.md"
       },
       {
-        "commits": 4,
-        "lines": 232,
+        "commits": 8,
+        "lines": 513,
         "path": "README.it.md"
       },
       {
-        "commits": 4,
-        "lines": 203,
+        "commits": 8,
+        "lines": 458,
         "path": "README.ja.md"
       },
       {
-        "commits": 8,
-        "lines": 367,
+        "commits": 14,
+        "lines": 747,
         "path": "README.md"
       },
       {
-        "commits": 4,
-        "lines": 230,
+        "commits": 8,
+        "lines": 518,
         "path": "README.pt-BR.md"
       },
       {
-        "commits": 4,
-        "lines": 202,
+        "commits": 8,
+        "lines": 454,
         "path": "README.zh.md"
       },
       {
@@ -160,8 +162,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 1,
-        "lines": 50,
+        "commits": 3,
+        "lines": 68,
         "path": "SECURITY.md"
       },
       {
@@ -170,8 +172,8 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 7,
-        "lines": 184,
+        "commits": 14,
+        "lines": 270,
         "path": "atlas/README.md"
       },
       {
@@ -180,18 +182,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 7,
-        "lines": 503,
+        "commits": 14,
+        "lines": 717,
         "path": "atlas/page.json"
       },
       {
-        "commits": 7,
-        "lines": 1066,
+        "commits": 14,
+        "lines": 2745,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 7,
-        "lines": 2646,
+        "commits": 14,
+        "lines": 9061,
         "path": "atlas/structure.json"
       },
       {
@@ -200,33 +202,58 @@
         "path": "codecov.yml"
       },
       {
-        "commits": 6,
-        "lines": 15,
+        "commits": 7,
+        "lines": 17,
         "path": "colab_runner/__init__.py"
       },
       {
-        "commits": 4,
-        "lines": 364,
+        "commits": 10,
+        "lines": 647,
         "path": "colab_runner/__main__.py"
       },
       {
         "commits": 4,
-        "lines": 815,
+        "lines": 632,
+        "path": "colab_runner/cards.py"
+      },
+      {
+        "commits": 10,
+        "lines": 992,
         "path": "colab_runner/colab_cli.py"
       },
       {
-        "commits": 2,
-        "lines": 156,
+        "commits": 8,
+        "lines": 284,
         "path": "colab_runner/errors.py"
       },
       {
+        "commits": 10,
+        "lines": 3185,
+        "path": "colab_runner/launcher.py"
+      },
+      {
+        "commits": 6,
+        "lines": 1035,
+        "path": "colab_runner/manifest.py"
+      },
+      {
+        "commits": 2,
+        "lines": 770,
+        "path": "colab_runner/publish.py"
+      },
+      {
         "commits": 5,
-        "lines": 1154,
+        "lines": 989,
+        "path": "colab_runner/queue.py"
+      },
+      {
+        "commits": 13,
+        "lines": 1328,
         "path": "colab_runner/runner.py"
       },
       {
-        "commits": 1,
-        "lines": 136,
+        "commits": 2,
+        "lines": 205,
         "path": "colab_runner/spend.py"
       },
       {
@@ -235,8 +262,8 @@
         "path": "colab_runner/vm/kill.py"
       },
       {
-        "commits": 2,
-        "lines": 293,
+        "commits": 3,
+        "lines": 320,
         "path": "colab_runner/vm/lib.py"
       },
       {
@@ -255,8 +282,8 @@
         "path": "colab_runner/vm/start.py"
       },
       {
-        "commits": 1,
-        "lines": 18,
+        "commits": 2,
+        "lines": 37,
         "path": "colab_runner/window_lib/PROVENANCE.md"
       },
       {
@@ -265,23 +292,58 @@
         "path": "colab_runner/window_lib/__init__.py"
       },
       {
-        "commits": 1,
-        "lines": 4139,
+        "commits": 2,
+        "lines": 8278,
         "path": "colab_runner/window_lib/colab_window.sh"
       },
       {
-        "commits": 1,
-        "lines": 1391,
+        "commits": 2,
+        "lines": 2174,
         "path": "colab_runner/window_lib/launch_guards.py"
       },
       {
-        "commits": 1,
-        "lines": 177,
+        "commits": 2,
+        "lines": 354,
         "path": "colab_runner/window_lib/remote_runner.py"
       },
       {
-        "commits": 8,
-        "lines": 57,
+        "commits": 6,
+        "lines": 331,
+        "path": "docs/reference.md"
+      },
+      {
+        "commits": 2,
+        "lines": 36,
+        "path": "examples/merchant_league_seats/README.md"
+      },
+      {
+        "commits": 3,
+        "lines": 60,
+        "path": "examples/merchant_league_seats/colab-window.toml"
+      },
+      {
+        "commits": 1,
+        "lines": 11,
+        "path": "examples/merchant_league_seats/response_schema.json"
+      },
+      {
+        "commits": 2,
+        "lines": 254,
+        "path": "examples/merchant_league_seats/run_seats.py"
+      },
+      {
+        "commits": 1,
+        "lines": 46,
+        "path": "examples/merchant_league_seats/seats.json"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "examples/merchant_league_seats/wrapper.md"
+      },
+      {
+        "commits": 10,
+        "lines": 61,
         "path": "pyproject.toml"
       },
       {
@@ -325,28 +387,28 @@
         "path": "site/src/content.config.ts"
       },
       {
-        "commits": 2,
-        "lines": 56,
+        "commits": 4,
+        "lines": 85,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
-        "commits": 2,
-        "lines": 45,
+        "commits": 7,
+        "lines": 90,
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
-        "commits": 2,
-        "lines": 109,
+        "commits": 7,
+        "lines": 151,
         "path": "site/src/content/docs/handbook/lanes.md"
       },
       {
-        "commits": 2,
-        "lines": 207,
+        "commits": 7,
+        "lines": 280,
         "path": "site/src/content/docs/handbook/reference.md"
       },
       {
-        "commits": 2,
-        "lines": 76,
+        "commits": 6,
+        "lines": 105,
         "path": "site/src/content/docs/handbook/security.md"
       },
       {
@@ -355,8 +417,8 @@
         "path": "site/src/pages/index.astro"
       },
       {
-        "commits": 2,
-        "lines": 97,
+        "commits": 3,
+        "lines": 113,
         "path": "site/src/site-config.ts"
       },
       {
@@ -385,8 +447,8 @@
         "path": "tests/fake_colab.py"
       },
       {
-        "commits": 3,
-        "lines": 343,
+        "commits": 4,
+        "lines": 349,
         "path": "tests/fakes.py"
       },
       {
@@ -395,8 +457,18 @@
         "path": "tests/test_bounds.py"
       },
       {
-        "commits": 2,
-        "lines": 248,
+        "commits": 6,
+        "lines": 1268,
+        "path": "tests/test_cards_and_manifest.py"
+      },
+      {
+        "commits": 3,
+        "lines": 1306,
+        "path": "tests/test_continuous.py"
+      },
+      {
+        "commits": 3,
+        "lines": 255,
         "path": "tests/test_errors.py"
       },
       {
@@ -405,13 +477,18 @@
         "path": "tests/test_exits.py"
       },
       {
-        "commits": 1,
-        "lines": 255,
+        "commits": 2,
+        "lines": 261,
         "path": "tests/test_followups.py"
       },
       {
-        "commits": 2,
-        "lines": 310,
+        "commits": 8,
+        "lines": 2530,
+        "path": "tests/test_launcher.py"
+      },
+      {
+        "commits": 3,
+        "lines": 377,
         "path": "tests/test_library.py"
       },
       {
@@ -420,8 +497,8 @@
         "path": "tests/test_logs.py"
       },
       {
-        "commits": 1,
-        "lines": 529,
+        "commits": 2,
+        "lines": 546,
         "path": "tests/test_post010.py"
       },
       {
@@ -445,8 +522,8 @@
         "path": "tests/test_scaffold.py"
       },
       {
-        "commits": 3,
-        "lines": 1092,
+        "commits": 6,
+        "lines": 1156,
         "path": "tests/test_tokens.py"
       },
       {
@@ -460,13 +537,18 @@
         "path": "tests/test_vm_cells.py"
       },
       {
-        "commits": 2,
-        "lines": 90,
+        "commits": 3,
+        "lines": 98,
         "path": "tests/test_window_lib.py"
       },
       {
-        "commits": 5,
-        "lines": 176,
+        "commits": 3,
+        "lines": 172,
+        "path": "tests/test_worked_example.py"
+      },
+      {
+        "commits": 6,
+        "lines": 178,
         "path": "uv.lock"
       },
       {
@@ -480,9 +562,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-11-23T17:37:28.758Z",
+  "generatedAt": "2026-11-30T18:41:38.708Z",
   "generatedFrom": {
-    "commit": "f6247ae06594b8e4d04b0647e14d7b4651f1d216"
+    "commit": "b77f3fb7dde9a56d091ae6da55ab630e79f36bb6"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -495,38 +577,276 @@
   "pairs": [
     {
       "a": "CHANGELOG.md",
-      "b": "README.md",
-      "either": 8,
-      "shared": 5,
-      "strength": 0.625
+      "b": "atlas/README.md",
+      "either": 14,
+      "shared": 9,
+      "strength": 0.642857
     },
     {
       "a": "CHANGELOG.md",
-      "b": "colab_runner/__init__.py",
-      "either": 7,
-      "shared": 6,
-      "strength": 0.857143
+      "b": "atlas/page.json",
+      "either": 14,
+      "shared": 9,
+      "strength": 0.642857
+    },
+    {
+      "a": "CHANGELOG.md",
+      "b": "atlas/statistics.json",
+      "either": 14,
+      "shared": 9,
+      "strength": 0.642857
+    },
+    {
+      "a": "CHANGELOG.md",
+      "b": "atlas/structure.json",
+      "either": 14,
+      "shared": 9,
+      "strength": 0.642857
     },
     {
       "a": "CHANGELOG.md",
       "b": "pyproject.toml",
+      "either": 13,
+      "shared": 7,
+      "strength": 0.538462
+    },
+    {
+      "a": "README.es.md",
+      "b": "README.fr.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.es.md",
+      "b": "README.hi.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.es.md",
+      "b": "README.it.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.es.md",
+      "b": "README.ja.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.es.md",
+      "b": "README.md",
+      "either": 12,
+      "shared": 7,
+      "strength": 0.583333
+    },
+    {
+      "a": "README.es.md",
+      "b": "README.pt-BR.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.es.md",
+      "b": "README.zh.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.fr.md",
+      "b": "README.hi.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.fr.md",
+      "b": "README.it.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.fr.md",
+      "b": "README.ja.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.fr.md",
+      "b": "README.md",
+      "either": 12,
+      "shared": 7,
+      "strength": 0.583333
+    },
+    {
+      "a": "README.fr.md",
+      "b": "README.pt-BR.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.fr.md",
+      "b": "README.zh.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.hi.md",
+      "b": "README.it.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.hi.md",
+      "b": "README.ja.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.hi.md",
+      "b": "README.md",
+      "either": 12,
+      "shared": 7,
+      "strength": 0.583333
+    },
+    {
+      "a": "README.hi.md",
+      "b": "README.pt-BR.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.hi.md",
+      "b": "README.zh.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.it.md",
+      "b": "README.ja.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.it.md",
+      "b": "README.md",
+      "either": 12,
+      "shared": 7,
+      "strength": 0.583333
+    },
+    {
+      "a": "README.it.md",
+      "b": "README.pt-BR.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.it.md",
+      "b": "README.zh.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.ja.md",
+      "b": "README.md",
+      "either": 12,
+      "shared": 7,
+      "strength": 0.583333
+    },
+    {
+      "a": "README.ja.md",
+      "b": "README.pt-BR.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "README.ja.md",
+      "b": "README.zh.md",
       "either": 7,
       "shared": 7,
       "strength": 1
     },
     {
       "a": "README.md",
-      "b": "colab_runner/__init__.py",
-      "either": 8,
-      "shared": 4,
-      "strength": 0.5
+      "b": "README.pt-BR.md",
+      "either": 12,
+      "shared": 7,
+      "strength": 0.583333
     },
     {
       "a": "README.md",
-      "b": "pyproject.toml",
-      "either": 8,
-      "shared": 5,
-      "strength": 0.625
+      "b": "README.zh.md",
+      "either": 12,
+      "shared": 7,
+      "strength": 0.583333
+    },
+    {
+      "a": "README.pt-BR.md",
+      "b": "README.zh.md",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/page.json",
+      "either": 10,
+      "shared": 10,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/statistics.json",
+      "either": 10,
+      "shared": 10,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/structure.json",
+      "either": 10,
+      "shared": 10,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/statistics.json",
+      "either": 10,
+      "shared": 10,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/structure.json",
+      "either": 10,
+      "shared": 10,
+      "strength": 1
+    },
+    {
+      "a": "atlas/statistics.json",
+      "b": "atlas/structure.json",
+      "either": 10,
+      "shared": 10,
+      "strength": 1
     },
     {
       "a": "colab_runner/__init__.py",
@@ -534,10 +854,45 @@
       "either": 7,
       "shared": 6,
       "strength": 0.857143
+    },
+    {
+      "a": "colab_runner/colab_cli.py",
+      "b": "colab_runner/runner.py",
+      "either": 10,
+      "shared": 7,
+      "strength": 0.7
+    },
+    {
+      "a": "colab_runner/errors.py",
+      "b": "tests/test_launcher.py",
+      "either": 8,
+      "shared": 4,
+      "strength": 0.5
+    },
+    {
+      "a": "colab_runner/launcher.py",
+      "b": "tests/test_cards_and_manifest.py",
+      "either": 8,
+      "shared": 5,
+      "strength": 0.625
+    },
+    {
+      "a": "colab_runner/launcher.py",
+      "b": "tests/test_launcher.py",
+      "either": 9,
+      "shared": 5,
+      "strength": 0.555556
+    },
+    {
+      "a": "tests/test_cards_and_manifest.py",
+      "b": "tests/test_launcher.py",
+      "either": 7,
+      "shared": 4,
+      "strength": 0.571429
     }
   ],
   "parameters": {
-    "appliedChangesetLimit": 20,
+    "appliedChangesetLimit": 23.25,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -546,16 +901,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-11-18T23:41:47-05:00",
-    "inScopeFiles": 80,
+    "headDate": "2026-11-27T09:40:54-05:00",
+    "inScopeFiles": 93,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 9,
+    "qualifyingCommits": 23,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-05-23T04:41:47.000Z",
+    "since": "2026-05-31T14:40:54.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
@@ -571,7 +926,7 @@
     ],
     "sourceFileReach": 20,
     "sourceFileRise": 25,
-    "sourceFilesReachingStrongFloor": 0,
+    "sourceFilesReachingStrongFloor": 1,
     "strength": 0.5,
     "windowDays": 180
   },

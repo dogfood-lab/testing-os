@@ -1,6 +1,6 @@
 # brand: how it works
 
-Mapped at 2026-11-23 from commit 2b36ecf by Atlas 1.26.0.
+Mapped at 2026-11-30 from commit bd6e0b1 by Atlas 1.26.0.
 
 ## What this is
 
@@ -10,7 +10,7 @@ Mapped at 2026-11-23 from commit 2b36ecf by Atlas 1.26.0.
 
 - logos/colab-runner/readme.png is now read by manifest.json.
 - logos/merchant-league/readme.png is now read by manifest.json.
-- 2 files added and 2 changed content, across 3 parts.
+- 2 files added and 3 changed content, across 3 parts.
 
 ## What comes in
 

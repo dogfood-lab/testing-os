@@ -1,6 +1,6 @@
 # tool-compass: how it works
 
-Mapped at 2026-11-16 from commit a8333ad by Atlas 1.26.0.
+Mapped at 2026-11-30 from commit 413a657 by Atlas 1.26.0.
 
 ## What this is
 
@@ -8,7 +8,7 @@ Mapped at 2026-11-16 from commit a8333ad by Atlas 1.26.0.
 
 ## What changed since 2026-11-12 (03a2cf4)
 
-Nothing structural changed since 2026-11-12; 1 file added and 10 changed content.
+Nothing structural changed since 2026-11-12; 1 file added and 12 changed content.
 
 ## What comes in
 

@@ -1,26 +1,32 @@
 # watchdog: how it works
 
-Mapped at 2026-11-16 from commit 5492ab8 by Atlas 1.26.0.
+Mapped at 2026-11-30 from commit 45b5c6d by Atlas 1.26.0.
 
 ## What this is
 
-8 parts, mostly PowerShell (34 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 1 door; the busiest is ci, which reaches 1 part.
+8 parts, mostly PowerShell (39 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 2 doors; ci and Deploy site to GitHub Pages each reach 1 part, and ci is followed because a pull request goes through it. It deploys a site to GitHub Pages.
 
-## What changed since 2026-11-13 (d4953d7)
+## What changed since 2026-11-24 (10f8e92)
 
-Nothing structural changed since 2026-11-13; no file changed.
+Nothing structural changed since 2026-11-24; 1 file added and 29 changed content.
 
 ## What comes in
 
-1. **ci.** On a pull request touching 9 paths; on a push touching 9 paths; or by hand. Runs verify.ps1.
+1. **ci.** On a pull request touching 10 paths; on a push touching 10 paths; or by hand. Runs verify.ps1.
+2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. On main, it runs site/astro.config.mjs and site/src/.
 
 ## What happens through ci
 
 1. The workflow runs verify.ps1 in the repository root.
+2. It uploads coverage to Codecov.
 
 ## Who reads the results
 
 ci writes nothing this map can see.
+
+## The other doors
+
+**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/ on main, and deploys the site on main.
 
 ## What breaks what
 

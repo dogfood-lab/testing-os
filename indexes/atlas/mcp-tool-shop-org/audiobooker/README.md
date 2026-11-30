@@ -1,6 +1,6 @@
 # audiobooker: how it works
 
-Mapped at 2026-11-16 from commit d35dff5 by Atlas 1.26.0.
+Mapped at 2026-11-30 from commit d84a28d by Atlas 1.26.0.
 
 ## What this is
 
@@ -8,7 +8,7 @@ Mapped at 2026-11-16 from commit d35dff5 by Atlas 1.26.0.
 
 ## What changed since 2026-11-11 (a72befb)
 
-Nothing structural changed since 2026-11-11; no file changed.
+Nothing structural changed since 2026-11-11; 2 files changed content.
 
 ## What comes in
 

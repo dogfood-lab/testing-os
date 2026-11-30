@@ -1,6 +1,6 @@
 # research-os: how it works
 
-Mapped at 2026-11-16 from commit f6274cd by Atlas 1.26.0.
+Mapped at 2026-11-30 from commit 098ae2b by Atlas 1.26.0.
 
 ## What this is
 
@@ -8,7 +8,7 @@ Mapped at 2026-11-16 from commit f6274cd by Atlas 1.26.0.
 
 ## What changed since 2026-11-12 (f1d1e3d)
 
-Nothing structural changed since 2026-11-12; no file changed.
+Nothing structural changed since 2026-11-12; 1 file changed content.
 
 ## What comes in
 

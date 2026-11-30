@@ -44,7 +44,7 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 2,
+      "changed": 3,
       "moved": 0,
       "parts": 2,
       "removed": 0,
@@ -53,7 +53,7 @@
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; 2 files changed content.",
+        "sentence": "Nothing structural changed since 2026-11-11; 3 files changed content.",
         "subjects": []
       }
     ],
@@ -67,7 +67,7 @@
     {
       "a": "src/report.ts",
       "b": "src/runner.ts",
-      "either": 10,
+      "either": 9,
       "partLabels": [
         "src",
         "src"
@@ -77,12 +77,12 @@
         "src"
       ],
       "relation": "inside",
-      "shared": 8
+      "shared": 7
     },
     {
       "a": "src/report.ts",
       "b": "src/types.ts",
-      "either": 15,
+      "either": 14,
       "partLabels": [
         "src",
         "src"
@@ -108,14 +108,29 @@
       ],
       "relation": "b-imports-a",
       "shared": 6
+    },
+    {
+      "a": "src/runner.ts",
+      "b": "src/types.ts",
+      "either": 14,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 7
     }
   ],
   "changesTogetherNote": [
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 3 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "9bb559ac747b8c8e9c64508d7efbe1f8d474cfef",
+  "commit": "12484eb558d555847f301e968dc32f2e5b2ed6ea",
   "defaultBranch": "main",
   "derived": "12 parts, mostly Markdown (83 files) and JSON data (16); code in TypeScript (36), JavaScript (6), Astro (3) and CSS (2). Work enters through 5 doors; CI and Release (npm via Trusted Publishing) each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run synthesis. People import @mcptoolshop/synthesis.",
   "doors": [
@@ -317,7 +332,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-16T15:28:17.651Z",
+  "generatedAt": "2026-11-30T18:47:59.421Z",
   "limits": [
     "1 import site names a path outside this repository, so what it loads is not followed.",
     "3 writes and 6 reads go to a path their caller passes, not to this repository.",

@@ -32,7 +32,7 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 1,
+      "changed": 2,
       "moved": 0,
       "parts": 1,
       "removed": 0,
@@ -41,7 +41,7 @@
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; 1 file changed content.",
+        "sentence": "Nothing structural changed since 2026-11-11; 2 files changed content.",
         "subjects": []
       }
     ],
@@ -53,11 +53,10 @@
   },
   "changesTogether": [],
   "changesTogetherNote": [
-    "1 file changed together with its own test, as expected.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
-  "changesTogetherWithTests": 1,
-  "commit": "8fbf743fba680840b35050f9c2fa1d8e2ac90d8e",
+  "changesTogetherWithTests": 0,
+  "commit": "cb693ae82a290bc2c04822cf49fedfb420f7dd3c",
   "defaultBranch": "main",
   "derived": "10 parts, mostly Markdown (79 files); code in JavaScript (5), CSS (2), TypeScript (2) and Astro (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run shipcheck.",
   "doors": [
@@ -245,13 +244,13 @@
   ],
   "engine": "1.26.0",
   "generated": [],
-  "generatedAt": "2026-11-16T15:25:14.685Z",
+  "generatedAt": "2026-11-30T18:46:46.187Z",
   "limits": [
     "2 reads use paths built at run time and are not named here.",
     "4 writes and 31 reads go to the directory the command is run in, not to this repository.",
     "18 reads go to a path their caller passes, not to this repository.",
     "1 read goes to the directory the command is run in or a path its caller passes, not to this repository.",
-    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {

@@ -1,6 +1,6 @@
 # shipcheck: how it works
 
-Mapped at 2026-11-16 from commit 8fbf743 by Atlas 1.26.0.
+Mapped at 2026-11-30 from commit cb693ae by Atlas 1.26.0.
 
 ## What this is
 
@@ -8,7 +8,7 @@ Mapped at 2026-11-16 from commit 8fbf743 by Atlas 1.26.0.
 
 ## What changed since 2026-11-11 (dee5731)
 
-Nothing structural changed since 2026-11-11; 1 file changed content.
+Nothing structural changed since 2026-11-11; 2 files changed content.
 
 ## What comes in
 
@@ -46,11 +46,9 @@ CI writes nothing this map can see.
 
 ## What tends to change together
 
-No two source files, other than a file and its own test, changed together often enough to name.
+No two source files changed together often enough to name.
 
-1 file changed together with its own test, as expected.
-
-Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
 
 ## What no test touches
 
@@ -82,6 +80,6 @@ Start at bin/shipcheck.mjs to follow one run of shipcheck end to end. This path 
 - 4 writes and 31 reads go to the directory the command is run in, not to this repository.
 - 18 reads go to a path their caller passes, not to this repository.
 - 1 read goes to the directory the command is run in or a path its caller passes, not to this repository.
-- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
+- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

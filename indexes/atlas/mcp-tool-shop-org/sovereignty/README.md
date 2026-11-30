@@ -1,6 +1,6 @@
 # sovereignty: how it works
 
-Mapped at 2026-11-23 from commit cd05cc2 by Atlas 1.26.0.
+Mapped at 2026-11-30 from commit f20f848 by Atlas 1.26.0.
 
 ## What this is
 

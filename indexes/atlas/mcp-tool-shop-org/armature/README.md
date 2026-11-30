@@ -1,18 +1,18 @@
 # armature: how it works
 
-Mapped at 2026-11-16 from commit c639b68 by Atlas 1.26.0.
+Mapped at 2026-11-30 from commit b12d7a9 by Atlas 1.26.0.
 
 ## What this is
 
-8 parts, mostly Python (320 files), CSS (2), JavaScript (2), TypeScript (2), Astro (1) and PowerShell (1). Work enters through 5 doors; the busiest is ci, which reaches 4 parts. It publishes to PyPI and @mcptoolshop/armature-studio to npm. It deploys a site to GitHub Pages. People run armature.
+8 parts, mostly Python (327 files), CSS (2), JavaScript (2), TypeScript (2), Astro (1) and PowerShell (1). Work enters through 5 doors; the busiest is ci, which reaches 4 parts. It publishes to PyPI and @mcptoolshop/armature-studio to npm. It deploys a site to GitHub Pages. People run armature.
 
-## What changed since 2026-11-12 (52f4011)
+## What changed since 2026-11-26 (9a802d3)
 
-Nothing structural changed since 2026-11-12; no file changed.
+Nothing structural changed since 2026-11-26; no file changed.
 
 ## What comes in
 
-1. **ci.** On a pull request touching 21 paths; on a push touching 21 paths; or by hand. Runs npm/bin/armature.mjs, tests/, tools/armature_core/cli.py and 3 more; checks tools/.
+1. **ci.** On a pull request touching 46 paths; on a push touching 46 paths; or by hand. Runs npm/bin/armature.mjs, tests/, tools/armature_core/cli.py and 3 more; checks tools/.
 2. **release.** When a release is published; or by hand. Runs tools/armature_core/cli.py and tests/; checks tools/.
 3. **pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **armature** (a command people run, from npm/package.json). Runs npm/bin/armature.mjs.
@@ -81,7 +81,7 @@ Nothing in this repository writes to a tracked place this map can see.
 
 ## Hand-authored
 
-People write .github/, docs/, the repository root and site/. The data in specs/ is written by no code this map names; 116 writes with paths built at run time may land here.
+People write .github/, docs/, the repository root and site/. The data in specs/ is written by no code this map names; 118 writes with paths built at run time may land here.
 
 ## Where to start
 
@@ -94,8 +94,8 @@ Beside the path, tools/armature_core/cli.py also calls tools/armature_core/parts
 ## What this map cannot see
 
 - 43 imports could not be resolved: `tests/blender/test_check_pack.py` imports `conftest`, which is no module on its import path and no declared dependency; `tests/blender_stub.py` imports a path built at run time; `tests/conftest.py` imports a path built at run time; and 40 more.
-- 116 writes and 75 reads use paths built at run time and are not named here.
-- 80 writes and 156 reads go to a path their caller passes, not to this repository.
+- 118 writes and 75 reads use paths built at run time and are not named here.
+- 80 writes and 162 reads go to a path their caller passes, not to this repository.
 - 3 writes go to the directory the command is run in, not to this repository.
 - 3 commands are built at run time and not followed.
 

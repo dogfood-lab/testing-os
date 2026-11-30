@@ -1,6 +1,6 @@
 # backprop-trace: how it works
 
-Mapped at 2026-11-16 from commit 2a13f68 by Atlas 1.26.0.
+Mapped at 2026-11-30 from commit 670787a by Atlas 1.26.0.
 
 ## What this is
 
@@ -8,7 +8,7 @@ Mapped at 2026-11-16 from commit 2a13f68 by Atlas 1.26.0.
 
 ## What changed since 2026-11-12 (ce06a6d)
 
-Nothing structural changed since 2026-11-12; no file changed.
+Nothing structural changed since 2026-11-12; 4 files changed content.
 
 ## What comes in
 
@@ -53,12 +53,9 @@ ci writes nothing this map can see.
 
 ## What tends to change together
 
-- **src/import-observer.ts** and **src/reconcile.ts** changed together in 6 of 8 commits, inside the src part.
-- **src/bin/bp.ts** and **src/reconcile.ts** changed together in 5 of 8 commits, inside the src part.
+No two source files changed together often enough to name.
 
-Confidence is low: fewer than 25 source files reach 10 revisions in the window.
-
-Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
 
 ## What no test touches
 
@@ -154,6 +151,6 @@ Beside the path, src/reconcile.ts also calls src/emit.ts and src/hash.ts. Beside
 - 10 reads go to the directory the command is run in (fixtures/ and scripts/), not to this repository.
 - 2 writes and 3 reads go to a temporary directory, not to this repository.
 - 21 commands are built at run time and not followed, 20 of them in tests.
-- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
+- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

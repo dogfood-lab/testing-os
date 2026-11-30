@@ -32,7 +32,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "cf61ffd04047d855ea4b002fe61db768e46866c7746276efdb7440e1e8fe7a72",
+          "hash": "fb9ad95f01a90a0dd208cd164967b309fdb19218a73750228cdd5ac5fe873204",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -44,7 +44,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "df0c838557a151863d34769d87d7f636c5e0c304f4a9997705b1b2c94157e9f4",
+          "hash": "c2bb3afbe4e571718982f104effc87ee114ad2a8340d9461678f249b5f63dd23",
           "path": ".github/workflows/release.yml"
         }
       ],
@@ -105,7 +105,7 @@
           "path": "packages/asset-registry/README.zh.md"
         },
         {
-          "hash": "3714d115c4436c02be29ab50e73c0b8c856ce73cce056e6eebe3a0321ab9fc86",
+          "hash": "9442142899f9330062e4cb5ddfa3ea2ce19424bc71b619a84b0f8070d6167de8",
           "path": "packages/asset-registry/package.json"
         },
         {
@@ -461,7 +461,7 @@
           "path": "packages/audio-director/README.zh.md"
         },
         {
-          "hash": "32b4302108eb27d264e11975bc1f53535ba7123df239cc8dd4b0d8c2df29d93f",
+          "hash": "0d1e7f35d5d61ddde8b5fcab7c244983328b623cd0028cfea0654d6113b28197",
           "path": "packages/audio-director/package.json"
         },
         {
@@ -723,7 +723,7 @@
           "path": "packages/campaign-memory/README.zh.md"
         },
         {
-          "hash": "699db45ff3cc31bc8dc1101a6a76969342e3a64b716cae5cd71b0acb359cb30f",
+          "hash": "8ef352513fa5daa812daa1835dd6febbe3346acd6c7760c19cb925cfa2d81de6",
           "path": "packages/campaign-memory/package.json"
         },
         {
@@ -1254,7 +1254,7 @@
           "path": "packages/character-creation/README.zh.md"
         },
         {
-          "hash": "2581f69b8f2ce5d2015fc9cf7d53757199f4e62c95c6bcd4f2d2fd95acb4c9b3",
+          "hash": "ef596143929f83f2106a2f593bb43bee3020798e046b8569fb1689f086ac1270",
           "path": "packages/character-creation/package.json"
         },
         {
@@ -2161,7 +2161,7 @@
           "path": "packages/character-profile/README.zh.md"
         },
         {
-          "hash": "0636dbe8fa99fd5a25a940696e34fbca7b8c8807d5079f3a0760a810e71074ec",
+          "hash": "4756ac7f57c8907d5dfaf1fb911ce4abf0da3f48c7ac8f4dfc0e1e4c2621bdda",
           "path": "packages/character-profile/package.json"
         },
         {
@@ -3160,7 +3160,7 @@
           "path": "packages/cli/README.zh.md"
         },
         {
-          "hash": "7f68ee52acf6d588af2dcf0fc656c8ba253a5af1aa02cd33fde12226fc95d612",
+          "hash": "46d5ff17c5a47e83fde4bf7303151f578a57b0cbf91d4d82b239574b9f5fe793",
           "path": "packages/cli/package.json"
         },
         {
@@ -3168,8 +3168,24 @@
           "path": "packages/cli/src/__fixtures__/c0-forge-pack.json"
         },
         {
-          "hash": "d24cacc9b0dcef5df6b0893eb2a820fd920ec5368ebef7979bd1d0146c648417",
+          "hash": "a52bc4981ed9b98b31c1a2d14d47df84b5605b367a768e35d946af287587f0c3",
           "path": "packages/cli/src/__fixtures__/c1-forge-manifest.json"
+        },
+        {
+          "hash": "407d8a00815db77317625fd97474f0f30e62b6babce47c710be2caa7ec46320c",
+          "path": "packages/cli/src/__fixtures__/forge-companion-roles-manifest.json"
+        },
+        {
+          "hash": "b8966113b48dfbbef8b25408d05a1722105bfedd3977f62d02786421aeb5845d",
+          "path": "packages/cli/src/__fixtures__/forge-companion-roles-pack.json"
+        },
+        {
+          "hash": "ce415e10e48ca75d29556f5b7c3619c0087377f9e9888cf6224a72282c9a57d1",
+          "path": "packages/cli/src/__fixtures__/forge-passive-roles-manifest.json"
+        },
+        {
+          "hash": "0f4541410cce316b10079825bee9046d82bf8d5f20f8f707fa3a2e79bcdeef99",
+          "path": "packages/cli/src/__fixtures__/forge-passive-roles-pack.json"
         },
         {
           "hash": "d709f9d54cbbdbaff1da484f484e0f484283c054fe24f0019e7b76a86feb2358",
@@ -5748,9 +5764,40 @@
         },
         {
           "exports": [
+            "fixtureProfilesFor",
             "scratchPackPath"
           ],
-          "hash": "7ad40401e084740c0e5a15f47ec864df352bfdfef1dce584dd3c8618b3ae99fc",
+          "hash": "4c358e9bdbac21e9af6fd713b52fb64e8322c9c0686156ab7459af9a9c8884d4",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "cautiousProfile"
+                },
+                {
+                  "name": "getRegisteredIntentProfiles"
+                },
+                {
+                  "name": "IntentProfile",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40ai-rpg-engine/modules",
+              "specifier": "@ai-rpg-engine/modules",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/modules/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/cli/package.json",
+              "purl": "pkg:npm/%40ai-rpg-engine/modules"
+            }
+          ],
           "path": "packages/cli/src/c0/fixture-path.ts"
         },
         {
@@ -5885,7 +5932,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "0414d5d3a6139d38e3bb059f4933ecfc418e07297a3682d7e03d4199ddf8caed",
+          "hash": "76b9efbfd741a6fa8dd115301694656c893197575ef678ca430b300a994ee2e6",
           "importNames": [
             {
               "form": "import",
@@ -5952,6 +5999,21 @@
               "names": [
                 {
                   "name": "createStandardChannels"
+                },
+                {
+                  "name": "getRegisteredIntentProfiles"
+                },
+                {
+                  "name": "getTypedHazardsForZone"
+                },
+                {
+                  "name": "runTypedHazardStep"
+                },
+                {
+                  "name": "unregisterEncounterSpawnContent"
+                },
+                {
+                  "name": "unregisterTypedHazards"
                 }
               ],
               "purl": "pkg:npm/%40ai-rpg-engine/modules",
@@ -5991,7 +6053,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "08940fd10a61c1f57324bbf394c057ad9c285389f27b36e5274c128edb53bc3d",
+          "hash": "0b1a5a5cf7c05025dfd35e395d15b816c28b5b7a6611e927945f6aa1f28c238c",
           "importNames": [
             {
               "form": "import",
@@ -6188,7 +6250,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "a578c25d67cceffecfde3fd693307034726252ab0f8cea671b838ea7fdeefc64",
+          "hash": "b3ffb45665fcaaa348b928efcb356f0b1c8bff7aa151da074f7737c3036d71e3",
           "importNames": [
             {
               "form": "import",
@@ -6215,6 +6277,9 @@
               "form": "import",
               "line": 17,
               "names": [
+                {
+                  "name": "DIGEST_SPEC_VERSION"
+                },
                 {
                   "name": "MessageReader"
                 },
@@ -6276,7 +6341,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "9e6300ece21f52a61a583cd717130050fbe0b795b8667826e3497c2e190dc0ef",
+          "hash": "178d01e6257521fa3a73832a8f9a0c9570446f9550b26bbeb86c413a5b0c4a5b",
           "importNames": [
             {
               "form": "import",
@@ -6414,7 +6479,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "925a79e2985107704c3618eaff617863078f504b892b1cf370d0a87db4e9c449",
+          "hash": "c5f8e39e132aa3347979b7aeba30391a06eb43ef95703c33a8fd535d6adbf1a2",
           "importNames": [
             {
               "form": "import",
@@ -6529,7 +6594,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "c8af70abb814bcd5349f90acbbd76c3fdb6a91e3be9a4f3942e9ab6358a7b5e2",
+          "hash": "666348cbffcf257328922638b4b4357e4727302a0c5fc20edbdf1e62e12f3ac6",
           "importNames": [
             {
               "form": "import",
@@ -6657,7 +6722,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "581ede451c741d703b9c57d112b7b6c0c2d7f44d0b3e5fc3a3e4f1f9f9e34fae",
+          "hash": "7c5355a0e2c60ee48238213237d07ab3e2fce8a8a59812c0f51642e1de483162",
           "importNames": [
             {
               "form": "import",
@@ -6834,7 +6899,7 @@
           "path": "packages/cli/src/c3/open-gates.ts"
         },
         {
-          "hash": "039db27c25a21b3d8953da5b6b0ab486a5cfaf64695f33813290624a3e0dcce7",
+          "hash": "5d4413f13b9b186a2d00550fde9c587ceb4ff3182fc31b4f0bb611c2ba3d4c36",
           "importNames": [
             {
               "form": "import",
@@ -6857,9 +6922,11 @@
           ],
           "importOrder": [
             "packages/cli/src/sidecar-command.ts",
-            "packages/cli/src/engine-version.ts"
+            "packages/cli/src/engine-version.ts",
+            "packages/cli/src/c0/fixture-path.ts"
           ],
           "importsFiles": [
+            "packages/cli/src/c0/fixture-path.ts",
             "packages/cli/src/engine-version.ts",
             "packages/cli/src/sidecar-command.ts"
           ],
@@ -7462,7 +7529,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "9e877026d462eff8be660d598c8bb6811537b16111c5e3694b0c6b8344230ce5",
+          "hash": "978d2a997bfdbe55bf50f90248afd30cc8a4d3f9b53aebc507c15d9c00edd881",
           "importNames": [
             {
               "form": "import",
@@ -8969,7 +9036,7 @@
               "line": 29
             }
           ],
-          "hash": "c4dd024f88e1ea510b438ea141d8c60cbf8cc2eaef31859f4e9d2b0da8a8ab43",
+          "hash": "d11d25fc09ba078fed68140bdbcedb73852205dd5db214cf93dd9f0db8d82bed",
           "path": "packages/cli/src/engine-version.ts"
         },
         {
@@ -9287,7 +9354,7 @@
           "path": "packages/cli/src/index.ts"
         },
         {
-          "hash": "978e733175b62c314c0137f21d0886b33a339ebdffa5877f64af8dd5035de85f",
+          "hash": "79ac62586ec263057a8491d434745af6dfbaaf1b1852f0c1a7dd868a07032d7b",
           "importNames": [
             {
               "form": "import",
@@ -9398,25 +9465,25 @@
             {
               "in": "runInspectSave",
               "kind": "catch",
-              "line": 399
+              "line": 401
             },
             {
               "in": "runInspectSave",
               "kind": "catch",
-              "line": 420
+              "line": 422
             },
             {
               "in": "runInspectSave",
               "kind": "catch",
-              "line": 450
+              "line": 452
             },
             {
               "in": "runInspectSave",
               "kind": "throw",
-              "line": 460
+              "line": 462
             }
           ],
-          "hash": "347b68690532c3d9565c0a11e07b45a1efbb0bab72c904a238d77249b6bb9afb",
+          "hash": "d8babde069afa5830847102c575bf2244a0d3c6d0eadb4ddd8c6099b942e0748",
           "importNames": [
             {
               "form": "import",
@@ -12687,7 +12754,7 @@
           "path": "packages/cli/src/scaffold.ts"
         },
         {
-          "hash": "e6230ed879ecbe2de9e065d4b28df9e3553cc213433113a0409913eea920f7c8",
+          "hash": "5dbdc08f220d508534b43eb0bf16aeb439cc8ab55f6bf3f744310d8cab5f6256",
           "importNames": [
             {
               "form": "import",
@@ -12752,6 +12819,15 @@
                 },
                 {
                   "name": "HEAT_KEY"
+                },
+                {
+                  "name": "traversalCore"
+                },
+                {
+                  "name": "createCognitionCore"
+                },
+                {
+                  "name": "BUILTIN_INTENT_PROFILES"
                 }
               ],
               "purl": "pkg:npm/%40ai-rpg-engine/modules",
@@ -12802,20 +12878,20 @@
             {
               "in": "runSidecar",
               "kind": "catch",
-              "line": 219
+              "line": 256
             },
             {
               "in": "runSidecar",
               "kind": "throw",
-              "line": 232
+              "line": 269
             },
             {
               "in": "runSidecar",
               "kind": "catch",
-              "line": 306
+              "line": 343
             }
           ],
-          "hash": "667a65bc16ff229ff85a520d044e696e1e18edd76db88ef0a41cd180fd9a8889",
+          "hash": "cceda41b2901810face9e43044e9a42645ac123877721bb91963644a9f7341f5",
           "importNames": [
             {
               "form": "import",
@@ -12847,6 +12923,9 @@
                   "name": "loadContentFromFile"
                 },
                 {
+                  "name": "sanitizeDiagnosticText"
+                },
+                {
                   "name": "GateContext",
                   "type": true
                 }
@@ -12857,10 +12936,13 @@
             },
             {
               "form": "import",
-              "line": 17,
+              "line": 22,
               "names": [
                 {
                   "name": "createStandardChannels"
+                },
+                {
+                  "name": "getRegisteredIntentProfiles"
                 },
                 {
                   "name": "modifyDistrictMetric"
@@ -12909,7 +12991,7 @@
           "path": "packages/cli/src/sidecar-command.ts"
         },
         {
-          "hash": "da3883ead66b1d656a70b1fe4b7e838637762f74d3d024e741264629c3a57e92",
+          "hash": "3a6bac9d2641118686d6307e942033d700b7fab4f105b8e5bbd5bad154562bbd",
           "importNames": [
             {
               "form": "import",
@@ -12973,7 +13055,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "cc312394fbcc61d41fca19ecead7299dae1b9f04172c079a90d4ecc0b2963326",
+          "hash": "d66e9cac02f8abc3f2946ce2dedba52f8cc22cf2cc69bd6bdc1097c64920280b",
           "importNames": [
             {
               "form": "import",
@@ -13035,6 +13117,27 @@
                 },
                 {
                   "name": "setCompanionActive"
+                },
+                {
+                  "name": "traversalCore"
+                },
+                {
+                  "name": "statusCore"
+                },
+                {
+                  "name": "createCombatCore"
+                },
+                {
+                  "name": "createCognitionCore"
+                },
+                {
+                  "name": "COMBAT_STATES"
+                },
+                {
+                  "name": "getCognition"
+                },
+                {
+                  "name": "hasStatus"
                 }
               ],
               "purl": "pkg:npm/%40ai-rpg-engine/modules",
@@ -13079,6 +13182,7 @@
           "exports": [
             "getAbilityCatalog",
             "listHostilesInPlayerZone",
+            "listTurnActors",
             "runCompanionTurns",
             "runNpcTurns"
           ],
@@ -13086,15 +13190,15 @@
             {
               "in": "runNpcTurns",
               "kind": "catch",
-              "line": 119
+              "line": 154
             },
             {
               "in": "runCompanionTurns",
               "kind": "catch",
-              "line": 276
+              "line": 313
             }
           ],
-          "hash": "6645377ac867322d460f3ff313c3e38f48a42a2c27864b975f58c865f05166f0",
+          "hash": "e671c0afde0a92ec28ec51826d356c0600c42c508c3c36b96fe8e2531282af4a",
           "importNames": [
             {
               "form": "import",
@@ -13138,6 +13242,9 @@
                   "name": "selectActionForEntity"
                 },
                 {
+                  "name": "getRegisteredIntentProfiles"
+                },
+                {
                   "name": "ABILITY_CATALOG_FORMULA"
                 },
                 {
@@ -13156,7 +13263,7 @@
             },
             {
               "form": "import",
-              "line": 20,
+              "line": 21,
               "names": [
                 {
                   "name": "UnifiedActionSource",
@@ -13197,7 +13304,7 @@
           "path": "packages/cli/src/turns.ts"
         },
         {
-          "hash": "693f236bcdd1dc5c25a96e5fbcb32ce60bd28606e549ec1e269ec5fa73a13444",
+          "hash": "217ea4ad7500d6c03e2ed7e03247588425c5b54ca098ba82dbe1d07154fe1f1f",
           "importNames": [
             {
               "form": "import",
@@ -13224,7 +13331,12 @@
               "typeOnly": false
             }
           ],
+          "importOrder": [
+            "packages/cli/src/validate.ts",
+            "packages/cli/src/c0/fixture-path.ts"
+          ],
           "importsFiles": [
+            "packages/cli/src/c0/fixture-path.ts",
             "packages/cli/src/validate.ts"
           ],
           "packages": [
@@ -13244,25 +13356,31 @@
             {
               "in": "runValidate",
               "kind": "catch",
-              "line": 150
+              "line": 202
             },
             {
               "in": "runValidate",
               "kind": "catch",
-              "line": 214
+              "line": 265
             }
           ],
-          "hash": "2a1a57f262c4ad077569b523c1fc76fe7566ab7dfe683a7e582e033e351bbd40",
+          "hash": "5fa105562e995ecb9aa478981372df5d13924ea88e0df9972df74e24bd9e2eb1",
           "importNames": [
             {
               "form": "import",
               "line": 19,
               "names": [
                 {
+                  "name": "checkUnresolvedAiProfiles"
+                },
+                {
                   "name": "loadContentFromFile"
                 },
                 {
                   "name": "runLoadGate"
+                },
+                {
+                  "name": "sanitizeDiagnosticText"
                 },
                 {
                   "name": "GateContext",
@@ -13272,20 +13390,38 @@
               "purl": "pkg:npm/%40ai-rpg-engine/content-schema",
               "specifier": "@ai-rpg-engine/content-schema",
               "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 26,
+              "names": [
+                {
+                  "name": "BUILTIN_INTENT_PROFILES"
+                }
+              ],
+              "purl": "pkg:npm/%40ai-rpg-engine/modules",
+              "specifier": "@ai-rpg-engine/modules",
+              "typeOnly": false
             }
           ],
           "importOrder": [
             "packages/content-schema/src/index.ts",
+            "packages/modules/src/index.ts",
             "packages/cli/src/engine-version.ts"
           ],
           "importsFiles": [
             "packages/cli/src/engine-version.ts",
-            "packages/content-schema/src/index.ts"
+            "packages/content-schema/src/index.ts",
+            "packages/modules/src/index.ts"
           ],
           "packages": [
             {
               "manifest": "packages/cli/package.json",
               "purl": "pkg:npm/%40ai-rpg-engine/content-schema"
+            },
+            {
+              "manifest": "packages/cli/package.json",
+              "purl": "pkg:npm/%40ai-rpg-engine/modules"
             }
           ],
           "path": "packages/cli/src/validate.ts"
@@ -13456,7 +13592,7 @@
           "path": "packages/content-schema/README.zh.md"
         },
         {
-          "hash": "825d9d002a4cf82d3f9a28d5073596f3aa7d905883a61f9bf5a60346b69b390b",
+          "hash": "09613b2a670886dc39fc105278ee8155c92b096554493957f2ab767fdf66c6d2",
           "path": "packages/content-schema/package.json"
         },
         {
@@ -13589,6 +13725,47 @@
           "path": "packages/content-schema/src/build-catalog.ts"
         },
         {
+          "hash": "60f0ac3ec0d27d6b9fecb05a850dffd4249f8993f98e1f3e40b19b4a034cce7d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/content-schema/src/refs.ts",
+            "packages/content-schema/src/gate.ts",
+            "packages/content-schema/src/semver-range.ts"
+          ],
+          "importsFiles": [
+            "packages/content-schema/src/gate.ts",
+            "packages/content-schema/src/refs.ts",
+            "packages/content-schema/src/semver-range.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/content-schema/src/gate-next-major.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "exports": [
             "canonicalize",
             "computeContentHash",
@@ -13598,12 +13775,17 @@
           ],
           "failurePaths": [
             {
+              "in": "suggestedRange",
+              "kind": "catch",
+              "line": 36
+            },
+            {
               "in": "checkEngineVersion",
               "kind": "catch",
-              "line": 372
+              "line": 388
             }
           ],
-          "hash": "58fa33bffdb2ea663a70a454ced3dc0f221dc71fb81892a7cc20af869d9d5498",
+          "hash": "95d9676a7cc129eb562e6b1478db6a25b45fd1cff82ed2a6aff9394330ed9c90",
           "importOrder": [
             "packages/content-schema/src/refs.ts",
             "packages/content-schema/src/validate.ts",
@@ -13655,7 +13837,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "5cbfdc5c4f2391062a9a596fbb96d95feb01554bec7ac552788036c2d9a9e482",
+          "hash": "c99ccf6d9cd4ba1566cdb5c5dc8b324085251124dd6059454f30497356be6895",
           "importNames": [
             {
               "form": "import",
@@ -13727,30 +13909,56 @@
         {
           "exports": [
             "applyContentPack",
+            "checkUnresolvedAiProfiles",
             "entityBlueprintToState",
             "extractSessionContent",
             "resolveEntityAi",
+            "sanitizeDiagnosticText",
             "seedWorldFactionsFromMembership",
             "zoneDefinitionToState"
           ],
           "failurePaths": [
             {
               "in": "applyContentPack",
-              "kind": "catch",
-              "line": 630
+              "kind": "throw",
+              "line": 900
             },
             {
               "in": "applyContentPack",
               "kind": "catch",
-              "line": 1018
+              "line": 903
+            },
+            {
+              "in": "applyContentPack",
+              "kind": "catch",
+              "line": 1364
+            },
+            {
+              "in": "applyContentPack",
+              "kind": "catch",
+              "line": 1384
+            },
+            {
+              "in": "applyContentPack",
+              "kind": "throw",
+              "line": 1394
             }
           ],
-          "hash": "3ebdc957c3b3b6d504194271bf600e9b78edbb2db1778c354407d8c218cb9ca3",
+          "hash": "17f0da9cbdbdd7e0c8c25ca0f0baff7ff5be49c64d42a42a0af717f2d2b438b9",
           "importNames": [
             {
               "form": "import",
               "line": 32,
               "names": [
+                {
+                  "name": "sanitizeDiagnosticMessage"
+                },
+                {
+                  "name": "StateDigestError"
+                },
+                {
+                  "name": "validateJsonState"
+                },
                 {
                   "name": "AIState",
                   "type": true
@@ -13774,7 +13982,7 @@
               ],
               "purl": "pkg:npm/%40ai-rpg-engine/core",
               "specifier": "@ai-rpg-engine/core",
-              "typeOnly": true
+              "typeOnly": false
             }
           ],
           "importOrder": [
@@ -13894,7 +14102,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "688236af1fe96de15db5fb6ba636fd2c899da11c838d72318f430c63aa694969",
+          "hash": "bec0c37d2eaee4814094c6bb404a9c373d1e97819e32a050a1316226d22f6e29",
           "importNames": [
             {
               "form": "import",
@@ -14094,7 +14302,7 @@
           "exports": [
             "normalizeTargetSpec"
           ],
-          "hash": "99503fe3abc7551f5044a3990290ef0f68a45ade81fa55e0167f1021219172f5",
+          "hash": "ba4f144bd1b0ebae80517fd7cbae6e487a74a4c79d7d9ffa77acc415f4c6f401",
           "importNames": [
             {
               "form": "import",
@@ -14218,7 +14426,7 @@
               "line": 261
             }
           ],
-          "hash": "0a5cfc86e9c006ab5bf184d424d3cd9f88a5c6e01d5c58976e47db8b0e0fbe09",
+          "hash": "9db445ae883a9ff9788250fb23fd9c0158a04df520fb0e619931b707e8e7c1b8",
           "path": "packages/content-schema/src/semver-range.ts"
         },
         {
@@ -14268,7 +14476,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "9a0cd816a6aa68d1ddef8083534cff7fc1be4a77e85ceb621d75d870f3c1d824",
+          "hash": "35caaa2abd08ec6e35c6a99f2b24caf39b26012f5863f0f20f47637ad17b4f18",
           "importNames": [
             {
               "form": "import",
@@ -14334,7 +14542,7 @@
             "validateStatusPackAgainstRuleset",
             "validateZoneDefinition"
           ],
-          "hash": "9b58893af1178fc41627b8604366d57347fc4f471c257176574d96ed163f8ebc",
+          "hash": "6beb622122aab73e691417a2a5669ccd6b98285c67c0367fec1a8edd01d1ec77",
           "importsFiles": [
             "packages/content-schema/src/schemas.ts"
           ],
@@ -14365,7 +14573,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 190,
+      "testedBy": 191,
       "unresolvedSites": 0
     },
     {
@@ -14383,39 +14591,39 @@
           "path": "packages/core/LICENSE"
         },
         {
-          "hash": "e33da2337cd3f46dffcccb91284adf1238be92bb8d02a2a2c0ef5c8b54f94aed",
+          "hash": "ce7fde2efceae9335ce439c05d12f2ac999f5c21d20eaa79ccf7e3b8ad46397a",
           "path": "packages/core/README.es.md"
         },
         {
-          "hash": "4b02d7b8747d94314c87aa08a953b5d77d3b20669898b54d43f8cf2d7be7b734",
+          "hash": "17cdb708cfa88c5ef1a3de708dd6758f145f578a6a213ccbc851cd23db4a6802",
           "path": "packages/core/README.fr.md"
         },
         {
-          "hash": "834ebdf9281932d46cdf67a41178f9e4e6491d76c47013eb3d8ce1dd0d4426b2",
+          "hash": "12576d9ffed80c8f8989c6adeb312e9d4078c0fe3d843b6eea788cb3ca81146a",
           "path": "packages/core/README.hi.md"
         },
         {
-          "hash": "0bed61f118a5950a24eddcd0e8887897991d0dc64a2d2c3dedf4efcd8d9ab10f",
+          "hash": "b9daf730443c11d4db20f89452133b0f6534c9dbb60f1831772e861a1902bae8",
           "path": "packages/core/README.it.md"
         },
         {
-          "hash": "1b82ea27e72906bf90672f9dd31c9c8c8d3a6f77e20c82531ae88e8ad4e504dd",
+          "hash": "c4554b46b5f3f275483430dd68d5068013742d604a56181d8bc42c4225458f45",
           "path": "packages/core/README.ja.md"
         },
         {
-          "hash": "ae9d86ceb45a96d7ea430ed6574528a4122598611d8982c1fc037248d14ff5e7",
+          "hash": "1e21c5d67e049875d46f011498d22855586397d4fa7fa0f4e382ae82f015fd98",
           "path": "packages/core/README.md"
         },
         {
-          "hash": "090fda40b09586784af4e0e26af3597a33a2ad7549ba239a65087b4b5f5fd94b",
+          "hash": "de372693618281047ee5483c2d4c380a82a7a08eea5ca73c1c3d267af0af4183",
           "path": "packages/core/README.pt-BR.md"
         },
         {
-          "hash": "db9b8336dc5b8629f4ab93ed18d6d4c8f21ea56e4cef00ce27d88ad1a2005593",
+          "hash": "8e5522946b719abcc920a2b0caf9622a3aa7cd4602860611a97821587d66f30b",
           "path": "packages/core/README.zh.md"
         },
         {
-          "hash": "fa81b99290aefc2124dc769e4b009683a2d2a94de5542a7dc6ef1c6f6514f04c",
+          "hash": "2c8f77d42b0daa5c651ef19e9b5c43a5ba207f5e4652d54ec292dbe4cf09114c",
           "path": "packages/core/package.json"
         },
         {
@@ -14728,6 +14936,77 @@
           "path": "packages/core/src/engine.ts"
         },
         {
+          "hash": "3a1941a06d472835076f8ef635f3581eeebbdb08d539e0aa527ec31c74c89d26",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeAll"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/typescript",
+              "specifier": "typescript",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/core/src/index.ts"
+          ],
+          "names": [
+            "packages/core/src/world.ts",
+            "packages/equipment/src/equipment-core.ts",
+            "packages/modules/src/cognition-core.ts",
+            "packages/modules/src/combat-recovery.ts",
+            "packages/modules/src/defeat-fallout.ts",
+            "packages/modules/src/make-event.ts",
+            "packages/modules/src/quest-core.ts",
+            "packages/modules/src/status-core.ts",
+            "packages/modules/src/status-effects.ts",
+            "packages/modules/src/world-tick.ts",
+            "packages/starter-bounty-hunter/src/pursuit-core.ts",
+            "packages/starter-merchant/src/contract-core.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/typescript"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/core/src/event-vocabulary.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "8d8c3b2423a063ab559e7f6544ae0467da3ad0dee17b4c737b79ad7bbe225921",
+          "path": "packages/core/src/event-vocabulary.ts"
+        },
+        {
           "failurePaths": [
             {
               "in": "invokeListener",
@@ -14847,19 +15126,21 @@
           "path": "packages/core/src/id.ts"
         },
         {
-          "hash": "a1461f7452e69815548bbc03788e70d62647f55cdff9f8e3b83dfcd76e9e31e6",
+          "hash": "71950b17dfa4bdd37b092b9bbd938a583ea9fa41b8f9d31a8bd89ba1074ccf10",
           "importOrder": [
             "packages/core/src/types.ts",
             "packages/core/src/id.ts",
             "packages/core/src/manifest.ts",
             "packages/core/src/rng.ts",
             "packages/core/src/events.ts",
+            "packages/core/src/event-vocabulary.ts",
             "packages/core/src/world.ts",
             "packages/core/src/actions.ts",
             "packages/core/src/modules.ts",
             "packages/core/src/formulas.ts",
             "packages/core/src/channels.ts",
             "packages/core/src/state-hash.ts",
+            "packages/core/src/state-digest.ts",
             "packages/core/src/engine.ts",
             "packages/core/src/test-harness.ts"
           ],
@@ -14867,12 +15148,14 @@
             "packages/core/src/actions.ts",
             "packages/core/src/channels.ts",
             "packages/core/src/engine.ts",
+            "packages/core/src/event-vocabulary.ts",
             "packages/core/src/events.ts",
             "packages/core/src/formulas.ts",
             "packages/core/src/id.ts",
             "packages/core/src/manifest.ts",
             "packages/core/src/modules.ts",
             "packages/core/src/rng.ts",
+            "packages/core/src/state-digest.ts",
             "packages/core/src/state-hash.ts",
             "packages/core/src/test-harness.ts",
             "packages/core/src/types.ts",
@@ -14883,12 +15166,14 @@
             "packages/core/src/actions.ts",
             "packages/core/src/channels.ts",
             "packages/core/src/engine.ts",
+            "packages/core/src/event-vocabulary.ts",
             "packages/core/src/events.ts",
             "packages/core/src/formulas.ts",
             "packages/core/src/id.ts",
             "packages/core/src/manifest.ts",
             "packages/core/src/modules.ts",
             "packages/core/src/rng.ts",
+            "packages/core/src/state-digest.ts",
             "packages/core/src/state-hash.ts",
             "packages/core/src/test-harness.ts",
             "packages/core/src/types.ts",
@@ -15276,10 +15561,68 @@
         },
         {
           "exports": [
+            "assertAsciiKey",
+            "assertFiniteJsonNumber",
+            "assertJsonRuntimeValue",
+            "assertValidDigestString",
+            "escapeDiagnosticText",
+            "roundHalfAwayFromZero",
+            "sanitizeDiagnosticMessage",
+            "scaleDigestNumber",
+            "validateDigestState",
+            "validateJsonState"
+          ],
+          "failurePaths": [
+            {
+              "in": "assertValidDigestString",
+              "kind": "throw",
+              "line": 182
+            },
+            {
+              "in": "assertValidDigestString",
+              "kind": "throw",
+              "line": 196
+            },
+            {
+              "in": "assertValidDigestString",
+              "kind": "throw",
+              "line": 205
+            },
+            {
+              "in": "assertAsciiKey",
+              "kind": "throw",
+              "line": 223
+            },
+            {
+              "in": "assertAsciiKey",
+              "kind": "throw",
+              "line": 232
+            },
+            {
+              "in": "assertJsonRuntimeValue",
+              "kind": "throw",
+              "line": 247
+            },
+            {
+              "in": "assertFiniteJsonNumber",
+              "kind": "throw",
+              "line": 260
+            },
+            {
+              "in": "scaleDigestNumber",
+              "kind": "throw",
+              "line": 280
+            }
+          ],
+          "hash": "38a0a6b309a1a29baf5089f4934de49db27771129c837f05237d8f1848a1991d",
+          "path": "packages/core/src/state-digest.ts"
+        },
+        {
+          "exports": [
             "canonicalizeForHash",
             "stateHash"
           ],
-          "hash": "3b7f725d251638117407e98e93d281b9c7bb6de3562aaa6cdaa92098327b7121",
+          "hash": "26ca0ee38f48bb7d0ff20872a95596f5f80095c3d9e68df6f8c7294ae178766e",
           "importsFiles": [
             "packages/core/src/types.ts"
           ],
@@ -15356,11 +15699,11 @@
           "path": "packages/core/src/test-harness.ts"
         },
         {
-          "hash": "7cefc4ab971162ca40d4e8562d1a4cdcc3d1148f1c927a16dba284319988390a",
+          "hash": "ff7242662316a8e87c3a91ae133981b13eba8f730f7e9cb3c241d958fbfdce38",
           "path": "packages/core/src/types.ts"
         },
         {
-          "hash": "96fd6b30819148ff7b636920aebe556da697973679277e39de4fa9c6ec1b9fcb",
+          "hash": "3eaf3a25e6678a37bda61411a4efc7b8da0a9f912dec3be795fb08c49940c12a",
           "importNames": [
             {
               "form": "import",
@@ -15610,7 +15953,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 280,
+      "testedBy": 283,
       "unresolvedSites": 0
     },
     {
@@ -15698,7 +16041,7 @@
           "path": "docs/composition-model.md"
         },
         {
-          "hash": "d629bd1ba4cf7f4e397aca064221766dcde6ca8f18a38e052620bffcf9d83380",
+          "hash": "13476da3a19c64c5a136e8fbe2059d435d596eb43921ef82b9f8c01f50ca22ed",
           "path": "docs/contract-v1/CONTRACT.md"
         },
         {
@@ -16349,7 +16692,7 @@
           "path": "docs/handbook/07-rulesets.md"
         },
         {
-          "hash": "1469fc0ab89b56da1d4df793a82a6d263247a8adf2b581221f94763b9ecf7e65",
+          "hash": "b86da9670db116e0831769f5ad6b4f62ca49ee86988d17c227014683a1ca080c",
           "path": "docs/handbook/08-ai-cognition.md"
         },
         {
@@ -16553,7 +16896,7 @@
           "path": "docs/handbook/56-tuning-philosophy.md"
         },
         {
-          "hash": "2d5ff6a56006ad04cf251daf62c2b4792e4a86c5c6b2e3d30a3a422061243082",
+          "hash": "8fad654137a6f9196a08cafc7d418fa3aea809dd6859eb3b3c84b24ae5195861",
           "path": "docs/handbook/57-composition-guide.md"
         },
         {
@@ -16589,11 +16932,11 @@
           "path": "docs/handbook/65-consequences-that-leave-marks.md"
         },
         {
-          "hash": "2f3ad2d68085c2129aa1adb9ef0beb258822af1ca6c633526bbb39d3a1c1ca0c",
+          "hash": "6f46e0801af0c769fb309aca3acd8fc4f4f80b2f125d1283a048cc898ee2dd58",
           "path": "docs/handbook/66-visual-clients.md"
         },
         {
-          "hash": "0904f453da95b4c71c5db41416179765492615ce522dca561b9683874de9bc40",
+          "hash": "baa485555496078cdabd07d29881524c2a9387bf8160b37a9df616a933bf9a4f",
           "path": "docs/handbook/appendix-a-event-vocabulary.md"
         },
         {
@@ -16605,7 +16948,7 @@
           "path": "docs/handbook/appendix-c-module-api.md"
         },
         {
-          "hash": "bd06a0a9ed67b7e33e33f1a2a7ddbd4bf0887681ffc622eeb56430aee9ba6696",
+          "hash": "4a90dbfd1f7f7c4e60dfeceea81e1ff5b76139c84e23c343add7d3d1a593949e",
           "path": "docs/handbook/appendix-d-cli-reference.md"
         },
         {
@@ -16916,7 +17259,7 @@
           "path": "packages/equipment/README.zh.md"
         },
         {
-          "hash": "2b9dcbb54c3ad1027b6a6c2a1606406b3afacfe1cc54a7a58dcf0b65a517e14f",
+          "hash": "a178d7ddc0f500173155b0ae050c689cb5f403bb3c5fa6579033fd6767da85bf",
           "path": "packages/equipment/package.json"
         },
         {
@@ -17582,6 +17925,45 @@
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "55e9efe757f419b4ece203e1759dd22adc577ccb7c4e4127e9a8a3c8d41f3066",
+          "path": "fixtures/state_digest_vectors.jsonl"
+        },
+        {
+          "hash": "62d46188a4952077e3c1eab12caa738d3f1edf330c7ab4893d6bf09181de3045",
+          "path": "fixtures/verify_state_digest_vectors.gd"
+        }
+      ],
+      "globs": [
+        "fixtures/**"
+      ],
+      "importConfidence": "low",
+      "name": "fixtures",
+      "origin": "authored",
+      "role": "data",
+      "testedBy": 0,
+      "unresolvedNamed": [
+        {
+          "path": "fixtures/verify_state_digest_vectors.gd",
+          "specifier": "res://sidecar_client.gd",
+          "why": "other"
+        },
+        {
+          "path": "fixtures/verify_state_digest_vectors.gd",
+          "specifier": "res://framing.gd",
+          "why": "other"
+        }
+      ],
+      "unresolvedSites": 2
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
       "entryPoints": [
         "packages/image-gen/src/index.ts"
       ],
@@ -17624,7 +18006,7 @@
           "path": "packages/image-gen/README.zh.md"
         },
         {
-          "hash": "bc1387d153046563f4c14b5f7106df1d43b6c2c9f067f8f1d6c800f49d00a537",
+          "hash": "a993953715d0550164c03774066e70ab8b3341a988b976c3e1f90401f1036487",
           "path": "packages/image-gen/package.json"
         },
         {
@@ -18208,7 +18590,7 @@
           "path": "packages/ledger-adapter/README.md"
         },
         {
-          "hash": "e63d76da36b2ccb0dc5523c39c9ae27f66ec76e7bf6c0947e11fc2d5ca8f91de",
+          "hash": "b00073f274b183587a03bd51b3f681663643bea77d396b1a2ff23d3e83046a55",
           "path": "packages/ledger-adapter/package.json"
         },
         {
@@ -20467,7 +20849,7 @@
           "path": "packages/modules/README.zh.md"
         },
         {
-          "hash": "8cdc6f32aae634345a96f4d037646f7087c2912a6a17f97a8cd2d63552bc9fe2",
+          "hash": "46bde2b2eb617e71a5ecf3faa982ad589d7cd8c337cfd2b1084604504c130de3",
           "path": "packages/modules/package.json"
         },
         {
@@ -22619,7 +23001,7 @@
           "path": "packages/modules/src/belief-provenance.ts"
         },
         {
-          "hash": "16079e8fe31b9e4d945d1520c1dac0d567cf72fa17c345ca0c003990b64e47cf",
+          "hash": "003f1a90cca556ae65545c5501a7ca74d5f87bdee4f221607ac123dce45d330a",
           "importNames": [
             {
               "form": "import",
@@ -22710,6 +23092,7 @@
             "getCognition",
             "getMemories",
             "getRecentMemories",
+            "getRegisteredIntentProfiles",
             "processBeliefDecay",
             "reinforceBelief",
             "resolveIntentProfile",
@@ -22717,7 +23100,7 @@
             "selectIntent",
             "setBelief"
           ],
-          "hash": "56a51075ba5b4c230e933e2cb6a0b8c3209d528bbb04aaa5734f789b45c0da67",
+          "hash": "db34fa6c927d129032e0b910b1543a1f5409e162825538211dfa38452d1223c2",
           "importNames": [
             {
               "form": "import",
@@ -27311,7 +27694,7 @@
           "path": "packages/modules/src/hazard-interpreter.ts"
         },
         {
-          "hash": "f5de25d720f49cd230b1965e02ebbaac9424be1250172a2e8641c13d36f07b36",
+          "hash": "407599ded4955989b09927aea64f24d122d43d0686181c6d2db4a9d44a81ae65",
           "importOrder": [
             "packages/modules/src/make-event.ts",
             "packages/modules/src/traversal-core.ts",
@@ -33316,7 +33699,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 236,
+      "testedBy": 239,
       "unresolvedSites": 0
     },
     {
@@ -33371,7 +33754,7 @@
           "path": "packages/ollama/README.zh.md"
         },
         {
-          "hash": "ab92925d0db60b1f3acb67713a69b4676ec0162c428b50908d6bb4faa4037625",
+          "hash": "d2b1e182675c4421d9acb395281eadb2f2bced7f0664ba0b3744bbd464dac9ff",
           "path": "packages/ollama/package.json"
         },
         {
@@ -38556,43 +38939,43 @@
           "path": "packages/pack-registry/LICENSE"
         },
         {
-          "hash": "2b1790d54be741204e69ae3578d938ce0ee8525bf1eb595a930f0572db52b301",
+          "hash": "1adc459c1cda10026cd3d48ae80db51487c924e937bf86dfcd3537051d400560",
           "path": "packages/pack-registry/README.es.md"
         },
         {
-          "hash": "e283ce28003fc1f6576846f340228b00ddcf71081fc4407dd9dda041a843eaad",
+          "hash": "986502bec0caa3543865f518fe843c8af18e4b2ad5e06acf730fa002ff4bf1fd",
           "path": "packages/pack-registry/README.fr.md"
         },
         {
-          "hash": "d6cbea04125436bc4ee6b26b72f2644dc04eebdaa02c1f7932e49e49d5522a7f",
+          "hash": "eeac3be11cc8e81f374f294f8451fc210567e92e15c4b81190abc16e2fa2047f",
           "path": "packages/pack-registry/README.hi.md"
         },
         {
-          "hash": "618ee304a51c6fe76d6ac9ad7f617fc5a96a345f5d483b074243880767377f38",
+          "hash": "6a32c6a3d93a0376b3270515ef4d92f9b2878cd36e2d8b96829abc7157cc5a62",
           "path": "packages/pack-registry/README.it.md"
         },
         {
-          "hash": "69c350dd68ceeed6939695cc6a66665a8c1ee425e6e8583e19c85c7011f3476a",
+          "hash": "a7b3a743b53fbfda5e38ceb94c95631d6782eb60f19803af2420231d09a90c0a",
           "path": "packages/pack-registry/README.ja.md"
         },
         {
-          "hash": "942a6ab563dbfbcf0a5c05745d488e4ca320b36992fd2802682b543e06765b33",
+          "hash": "7fd22e99f27e7b16e46c83feaf9bae3d87c60723bf31d8b39777a597bc811568",
           "path": "packages/pack-registry/README.md"
         },
         {
-          "hash": "bb941e7ffe14575463f4f763ca6ff3ff780428967183b4e54459e65ff97309f7",
+          "hash": "37ffbbb238fe910cf0344e9c9e867ff8a1f7e6bb35b16c5ee8bfabdcb4c00b7a",
           "path": "packages/pack-registry/README.pt-BR.md"
         },
         {
-          "hash": "049e6195d467018ca14fb56e8d08b1729beba5d1b11259b04b5d1e63d075d1d2",
+          "hash": "aedece77ed917c9105d94ffd4680e410fb532be82190ad7d1a230ecd05a27754",
           "path": "packages/pack-registry/README.zh.md"
         },
         {
-          "hash": "8bbaa8c310ccbc53a9db5f8b79638e4c7f53b7f8c9bd7ec69ee5cb5511641ba6",
+          "hash": "6e5a02bde15646a14c9a704cf0abd477dd2be12d6ed329a3b6c36b8f3260275b",
           "path": "packages/pack-registry/package.json"
         },
         {
-          "hash": "5ce97f07a310509a68c37ae54536f2e894fea5a065389b25f1bee93564dec609",
+          "hash": "baba8d3a0dcc189f8a22cd1e77cd9fa53be1029387efe63bf2418fec18a28b25",
           "importNames": [
             {
               "form": "import",
@@ -39302,7 +39685,7 @@
           "exports": [
             "genreLabel"
           ],
-          "hash": "dfe744b4a7fca8e4ce7d9e5d9d6a0e38673ea3c80ba0befdaefe33b6256952f6",
+          "hash": "7c7da6f46ca48d6f7a9308e4ca1e30631c0c83fbc1230d2c68212c8f46914e25",
           "importNames": [
             {
               "form": "import",
@@ -39433,11 +39816,11 @@
           "path": "packages/presentation/README.zh.md"
         },
         {
-          "hash": "46511b18b63203daa47b9e076a42b11b2bc127af0ec7af012abfd912f4754d42",
+          "hash": "cf40ac0dead6c47bfb3374840c28c4a4676ec7b3ffa059230809bbe2e2aafaf9",
           "path": "packages/presentation/package.json"
         },
         {
-          "hash": "1977f6560d405768be78944c78e87eaca1485cb57571d5800f2abb8cb5499a7c",
+          "hash": "164fc3a7be140a34afbbdadd110650f8cd6d4893cc2b9352cbcac494b9bf54c1",
           "importNames": [
             {
               "form": "import",
@@ -39479,7 +39862,7 @@
             "deriveTone",
             "deriveUrgency"
           ],
-          "hash": "28cdf79496025aa0a695b9b7269775343bf3df8009c4f87464bbc4058d526060",
+          "hash": "4d706a8f2093215ccdb58a17ea348e0dae27fcc1dac334e7f8b2699249b36a12",
           "importsFiles": [
             "packages/presentation/src/types.ts"
           ],
@@ -39588,7 +39971,11 @@
           "path": ".gitignore"
         },
         {
-          "hash": "f145d3059ff4a7c14a4ebf9935a8b64793d2aa6a0806abbd157fea78f0283986",
+          "hash": "522fa8e606a6fc35be3dafab1b977e8187f2e6d02167dcd5aef12d91c34aadef",
+          "path": ".polyglot-pins.json"
+        },
+        {
+          "hash": "be61802a34748f934c0efa26205ad9dfebbb5d34475ea44f91796829bfeb7b7e",
           "path": "CHANGELOG.md"
         },
         {
@@ -39608,35 +39995,35 @@
           "path": "PHILOSOPHY.md"
         },
         {
-          "hash": "4ff022297da470756432268f296df52b3b3efd63e5250edd576e6d01dd8e0701",
+          "hash": "e073670685851ce252c6b4a88a59365cb85d1d890941d8370b7a67d6a79496cf",
           "path": "README.es.md"
         },
         {
-          "hash": "084410479701eef39e71100bb6b4eaa583f9ef64a4dda2d1e9408c72b02b671e",
+          "hash": "3bb2aa0f6b09601c3aa4dcf59276310b14dae99ce63ac4a4b90f740288fd8156",
           "path": "README.fr.md"
         },
         {
-          "hash": "902bd1ff989086640303640cf01d5677fb773ef69dbde5d720b4cdb047ffbc2a",
+          "hash": "a052026cca5baa86c8b04b9a551bfaccd55430f2a25332f02127f15622d98f15",
           "path": "README.hi.md"
         },
         {
-          "hash": "3c7f3341ed8a7c6b6281995ad3565ae32f7520bef4067ac7704402c98633194e",
+          "hash": "85bc7ca4ddaa86f5974f49f129321eaabb9dffad384a29c8a3c9b61f2ddbb9f3",
           "path": "README.it.md"
         },
         {
-          "hash": "a960406327035b8df2915600270f79fca1535532cc7e9b3197a04ae21cc2e828",
+          "hash": "821d174d03a32024a36f4994ac7871301c9b592f612f14126ff1f3f846125e53",
           "path": "README.ja.md"
         },
         {
-          "hash": "7cd276f8a32b0eba044cedcc2566cbae960bd841127742a2cfe919106fe589c9",
+          "hash": "53eeeb6cf1407698025f027f2eab15824426bd4581fb3258c3fd4456024dacbf",
           "path": "README.md"
         },
         {
-          "hash": "4003981d63e9a91bfd96d8e0c343f27865de658aedf7831e4a071348f5e1950e",
+          "hash": "bd860206c95c47c96506b5543255dda0c8bfc5105da07fe0ddbe44092855f294",
           "path": "README.pt-BR.md"
         },
         {
-          "hash": "9f692ab22f21e1039b6fc7c39a3bde5e099f7f8b1d51b1d3bf8ba79d40b3b0a6",
+          "hash": "ca9ebac6e62249a935266231c81eef8bd34e7bd51286a51c748c92c2106750eb",
           "path": "README.zh.md"
         },
         {
@@ -39644,11 +40031,11 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "0a7553b5b729d4f09b06870c7775e0b444fd90e1480373ad4c02a529ab0d57f2",
+          "hash": "ef59e1011820c58534216f762246c7649a1bd9f6c7f27827162f40fe17f23fe9",
           "path": "SECURITY.md"
         },
         {
-          "hash": "9b8a0d6a26e65d764a3515cd520499b868485deab85b4e6c8b974335ca94ec3c",
+          "hash": "07424ba3908371dab9015d9f110e81f42e10280d5d6c6f7da0e6f53808052376",
           "path": "SHIP_GATE.md"
         },
         {
@@ -39680,11 +40067,11 @@
           "path": "eslint.config.js"
         },
         {
-          "hash": "d540018d0863141656ae20fa58763fbb395defa75e8b2c6ee257f5d1b15d0db4",
+          "hash": "2505ac1703d50334c89b10f730f9143f46c3a8e29cb1f65eb073b8d5cb24254e",
           "path": "package-lock.json"
         },
         {
-          "hash": "0a1890a3d7c9877a45c3c002146e5c076802534f69a5abaa8797067543be4e5c",
+          "hash": "dcf211314cea1cedb17233263971ca99efff84c4cfd3a66de37f2f4fa5f451b3",
           "path": "package.json"
         },
         {
@@ -39783,7 +40170,7 @@
           "path": "packages/rumor-system/README.zh.md"
         },
         {
-          "hash": "fc3211a3716a1268d623f79822418d61fe890e6ec61d59f2643137adcc89b634",
+          "hash": "f7ef49e4fba294c44a68be583226f823a0dd3856c2328c2eae3335a6f9f31d43",
           "path": "packages/rumor-system/package.json"
         },
         {
@@ -40032,8 +40419,8 @@
     },
     {
       "dynamicReads": 6,
-      "dynamicSpawns": 2,
-      "dynamicSpawnsInTests": 1,
+      "dynamicSpawns": 4,
+      "dynamicSpawnsInTests": 3,
       "dynamicWrites": 0,
       "entryPoints": [],
       "externals": 0,
@@ -40052,7 +40439,7 @@
           "sequences": []
         },
         {
-          "hash": "07eca2eff0e5aa365542e316a313045411c572dabd3dbd6f8a4c87d155813fc3",
+          "hash": "335ad6c990150571da07d1b63709b3e456a40bab72cdb26e351578ba1ff2d71d",
           "importNames": [
             {
               "form": "import",
@@ -40171,7 +40558,7 @@
           "path": "packages/sidecar/LICENSE"
         },
         {
-          "hash": "82a5c1b6eb031a262bdd25b5a49ffc59d7dcf2c3d7d17d6bea176487c04c8c47",
+          "hash": "663e7de5cc4377412aaff937da5a13f20b9f9c7f0bf3f760c309fc7976affdc5",
           "path": "packages/sidecar/README.md"
         },
         {
@@ -40205,20 +40592,22 @@
             "save",
             "shutdown",
             "snapshot",
-            "submit_action"
+            "submit_action",
+            "try_canonical_json",
+            "try_canonical_state_hash"
           ],
-          "hash": "acb91917c2317c10e49cde212d17ca02814f045bc8f63bae2ba9b843cec04d77",
+          "hash": "b2fb9f376f7a8337fbf5fe99f16299d067d4ede053f171ca8bc4229b7b69144f",
           "importsFiles": [
             "packages/sidecar/gdscript/framing.gd"
           ],
           "path": "packages/sidecar/gdscript/sidecar_client.gd"
         },
         {
-          "hash": "027365074d782f6701cce5391b97518b7599eb477da0e04dc724030d1c38eb56",
+          "hash": "805ca70dd75bec1d7fbd9e953d3153382d210d945c8c38bab5b6767626984e96",
           "path": "packages/sidecar/package.json"
         },
         {
-          "hash": "2e9bec386a881a97a5a0d86f949fe4c254ea77a3a88ef3d0330b7c37f28674c0",
+          "hash": "64bc9873620c9ccc28570332a0b5d4cf44840723baedfbfed5b392e389c6cc8b",
           "importNames": [
             {
               "form": "import",
@@ -40278,7 +40667,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "6b423cf4bdbb5b8a8f777f2312b581e264bb097853acd53456e8fee03cee7acb",
+          "hash": "4b87d0398d6c31099ae39cb5a049709e5878b8a5f4660bbfdfa6e92fbef69a0c",
           "importNames": [
             {
               "form": "import",
@@ -40309,7 +40698,7 @@
           "path": "packages/sidecar/src/client.ts"
         },
         {
-          "hash": "e93e7e23dd79e4ccca64e9253cb01ecf091f0af9b4546d2cb7e2e6ef8cd91c06",
+          "hash": "894cacbc6095d86ff29e8ca684d409eb990840f4c02f59cdf7e04df862d1c2f5",
           "importNames": [
             {
               "form": "import",
@@ -40531,7 +40920,7 @@
           "path": "packages/sidecar/src/framing.ts"
         },
         {
-          "hash": "4d6ee3c1820eff00d9d1c255467f5c5ee68ab83b426f3525759a2a3890fee1e3",
+          "hash": "eea36d5cb86aedc59265d616f252ad83f1303ef75a8602f74a0515578f0a0ea9",
           "importNames": [
             {
               "form": "import",
@@ -40553,7 +40942,8 @@
             }
           ],
           "importsFiles": [
-            "packages/sidecar/src/framing.ts"
+            "packages/sidecar/src/framing.ts",
+            "packages/sidecar/src/protocol.ts"
           ],
           "names": [
             "packages/sidecar/gdscript/framing.gd",
@@ -40611,17 +41001,17 @@
             {
               "in": "assertNotReserved",
               "kind": "throw",
-              "line": 320
+              "line": 364
             }
           ],
-          "hash": "386089620723722d1344220ac747d8dbeb2cec4f290cdd78fd49cbf6a13d344d",
+          "hash": "c3f6fbc9ab1f60143f398c6bb0d4165eb9c35783d01996e33027edfa92824478",
           "importsFiles": [
             "packages/sidecar/src/framing.ts"
           ],
           "path": "packages/sidecar/src/protocol.ts"
         },
         {
-          "hash": "cee9de29993b8576a6654d3ed46ea95413962b6fd6d05afc03def361a28a0d14",
+          "hash": "8b3f5d4f7fc2a4afa086fe51796a3021fc953276849673cc18a05770eb9770ec",
           "importNames": [
             {
               "form": "import",
@@ -40684,14 +41074,58 @@
             "stateHash",
             "toWireEvent"
           ],
-          "hash": "cb01e5617cd6d89d0e1bae10e6b5243f4c34fe122c6700c17db24b52709be748",
+          "hash": "8f0e8169af516ac392b01e63bd90e95115d0ebf56958c47d9e6fe5dfa173a266",
           "importNames": [
             {
               "form": "import",
               "line": 14,
               "names": [
                 {
+                  "name": "assertAsciiKey"
+                },
+                {
+                  "name": "assertJsonRuntimeValue"
+                },
+                {
+                  "name": "assertValidDigestString"
+                },
+                {
+                  "name": "DIGEST_SCALE"
+                },
+                {
+                  "name": "escapeDiagnosticText"
+                },
+                {
+                  "name": "roundHalfAwayFromZero"
+                },
+                {
+                  "name": "sanitizeDiagnosticMessage"
+                },
+                {
+                  "name": "scaleDigestNumber"
+                },
+                {
+                  "name": "StateDigestError"
+                },
+                {
+                  "name": "validateDigestState"
+                },
+                {
+                  "name": "validateJsonState"
+                },
+                {
+                  "name": "WIRE_PRECISION"
+                },
+                {
+                  "name": "DigestValidationOptions",
+                  "type": true
+                },
+                {
                   "name": "ResolvedEvent",
+                  "type": true
+                },
+                {
+                  "name": "StateDigestErrorCode",
                   "type": true
                 },
                 {
@@ -40701,7 +41135,7 @@
               ],
               "purl": "pkg:npm/%40ai-rpg-engine/core",
               "specifier": "@ai-rpg-engine/core",
-              "typeOnly": true
+              "typeOnly": false
             }
           ],
           "importOrder": [
@@ -40721,7 +41155,7 @@
           "path": "packages/sidecar/src/serializer.ts"
         },
         {
-          "hash": "557618a890e1c2a3c4c09a5a6e7002b5ec8e4f926308adcadeb0370b522a938b",
+          "hash": "bf4cbbbc4ad674d65ccf2002ad77a0fd2057890f1f79b4293e37ddcf9ea34f35",
           "importNames": [
             {
               "form": "import",
@@ -40735,6 +41169,9 @@
                 },
                 {
                   "name": "expect"
+                },
+                {
+                  "name": "vi"
                 }
               ],
               "purl": "pkg:npm/vitest",
@@ -40803,30 +41240,65 @@
             {
               "in": "handle",
               "kind": "catch",
-              "line": 318
+              "line": 363
             },
             {
               "in": "dispatch",
               "kind": "catch",
-              "line": 538
+              "line": 630
+            },
+            {
+              "in": "dispatch",
+              "kind": "throw",
+              "line": 634
+            },
+            {
+              "in": "dispatch",
+              "kind": "catch",
+              "line": 638
             },
             {
               "in": "preview",
               "kind": "throw",
-              "line": 589
+              "line": 703
+            },
+            {
+              "in": "runWorldMutation",
+              "kind": "catch",
+              "line": 947
+            },
+            {
+              "in": "runWorldMutation",
+              "kind": "throw",
+              "line": 956
+            },
+            {
+              "in": "rebaseAfterLoad",
+              "kind": "catch",
+              "line": 1153
+            },
+            {
+              "in": "rebaseAfterLoad",
+              "kind": "throw",
+              "line": 1154
+            },
+            {
+              "in": "replicatePeerCommit",
+              "kind": "catch",
+              "line": 1247
             },
             {
               "in": "outbound",
               "kind": "catch",
-              "line": 1030
+              "line": 1272
             },
             {
               "in": "outbound",
               "kind": "throw",
-              "line": 1049
+              "line": 1291
             }
           ],
-          "hash": "b96178786f1a50d9eabb6c98649c685cd91436907412f1d74bc059ea715777d8",
+          "hash": "da20d36a053a7a618520043fee86a90d7a78e50a716cf6caa30207a31cd20f80",
           "importNames": [
             {
               "form": "import",
@@ -40882,7 +41354,7 @@
           "path": "packages/sidecar/src/server.ts"
         },
         {
-          "hash": "f36ccd28e7574da9bd32f1b3b5806a28b372e189f4e9dda036a3c042ad85db1b",
+          "hash": "d79fe46ee455f7ddd8624e53c818ed6cefee261f9241a3fc935eff8270cbaec8",
           "importNames": [
             {
               "form": "import",
@@ -40899,6 +41371,9 @@
                 },
                 {
                   "name": "afterEach"
+                },
+                {
+                  "name": "vi"
                 }
               ],
               "purl": "pkg:npm/vitest",
@@ -40968,7 +41443,7 @@
             "connectSocketClient",
             "startSocketServer"
           ],
-          "hash": "ba425747add6714361735963c149d052781e840a42b3eabb360a1159ebc498b7",
+          "hash": "829585cb5325df8a11e93a81b3a8ebbfbc8f8dad718bf553a93108ea605e8023",
           "importOrder": [
             "packages/sidecar/src/framing.ts",
             "packages/sidecar/src/client.ts",
@@ -40982,6 +41457,40 @@
             "packages/sidecar/src/server.ts"
           ],
           "path": "packages/sidecar/src/socket.ts"
+        },
+        {
+          "hash": "2b93f3659a72c55a3acc6c79856077a6e9011cb93029c1f36c7318c59fb54ab8",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/sidecar/src/serializer.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/sidecar/src/state-digest-vectors.test.ts",
+          "testFramework": "vitest"
         },
         {
           "hash": "e64996540a021e08f7a374c88969e08554d7b32381a48231dca84802c8834e2d",
@@ -41078,7 +41587,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 15,
+      "testedBy": 16,
       "unresolvedSites": 0
     },
     {
@@ -41219,7 +41728,7 @@
           "path": "site/src/content/docs/handbook/07-rulesets.md"
         },
         {
-          "hash": "33bb613b3ec317b1d0275b97dd74d1ce75f04f0e52d5b09507e26af7d244a537",
+          "hash": "5e5077a402b5da6dc9ca1e08375b0552a9accc74e30fc92d8fa2ba1ca90db8c1",
           "path": "site/src/content/docs/handbook/08-ai-cognition.md"
         },
         {
@@ -41459,11 +41968,11 @@
           "path": "site/src/content/docs/handbook/65-consequences-that-leave-marks.md"
         },
         {
-          "hash": "5e15d1aeac2ae6e994d8c62c74556cf933930c63054371d638ffd1f4b76cab2f",
+          "hash": "e54b680b78314c1491d655d625ede45dbea5df1e92bc7b52dc3e3907f39a28f3",
           "path": "site/src/content/docs/handbook/66-visual-clients.md"
         },
         {
-          "hash": "29cd4cfae3b269269a73f0184e5e69d134cb05da44d5d1c5fd378c4cb785ea8e",
+          "hash": "0b8c0ed8c7c2b504c5d33f48ecaae1a4505eb155eccffd36e4c8c8a7cc65c2e1",
           "path": "site/src/content/docs/handbook/appendix-a-event-vocabulary.md"
         },
         {
@@ -41475,15 +41984,15 @@
           "path": "site/src/content/docs/handbook/appendix-c-module-api.md"
         },
         {
-          "hash": "daba932f0ba2892af7de35ae453896ccab616fa583249640ec8045718f6f4fd0",
+          "hash": "5142009462d992171e7f3fee9e365cdf4b66373033d09146925d0548fb299510",
           "path": "site/src/content/docs/handbook/appendix-d-cli-reference.md"
         },
         {
-          "hash": "4eea7cbf05065854e52f5794fde965525dc178f8a86d8ec55410b126bf9d6813",
+          "hash": "01b2529508398d85bca994933b4d21243da6652dc4b61820bb63ba1bd992611b",
           "path": "site/src/content/docs/handbook/beginners.md"
         },
         {
-          "hash": "7ddbdf5c29e06253d4274e248520644c16da9c762a5c5ff7e361316e79251ecd",
+          "hash": "2b9e0fe736ce81ed668c76f8e2deb1ce7411c188ba5f73729f493aa63d03b348",
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
@@ -41592,7 +42101,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "0789ad4a0a6155e11b38bb86ed530ae0af7aa900874c086d3c670f671826f3e8",
+          "hash": "c1f84922545f82912159d1780b3ab02967228f77926d12e49dc6e6bc83f68a41",
           "importNames": [
             {
               "form": "import",
@@ -41686,7 +42195,7 @@
           "path": "packages/soundpack-core/README.zh.md"
         },
         {
-          "hash": "e2c12ce3d42548b724702a9eb7966fc5a7c7634392b1662faa8b870c7bdf9632",
+          "hash": "12a9b54aab02832cce7061cf5f93d949e952f59595b914265f4dbc242e37c2f6",
           "path": "packages/soundpack-core/package.json"
         },
         {
@@ -42118,7 +42627,7 @@
           "path": "templates/starter/LICENSE"
         },
         {
-          "hash": "20f6ba28cb6200d8f4dbc086e025326c48acd52a993adc238d81d2bda45fc9cb",
+          "hash": "1c42a6484f5946b6ef9e5481139f45ec32d39262bf93cbc0e44984e553d92d55",
           "path": "templates/starter/README.md"
         },
         {
@@ -42126,18 +42635,18 @@
           "path": "templates/starter/SCAFFOLD.md"
         },
         {
-          "hash": "8aed4afdbcb76bd5595d880186478b595283d3f637ebc8310c4a78f426c84137",
+          "hash": "8ef7147b2cdaf63df5e9919ab748127feb345d6c5f0bd78c169eceeba9af01ee",
           "path": "templates/starter/package.json"
         },
         {
-          "hash": "bddd4acd483772481675b5fe76d5827ce54c701f09ae0e873d7f157e985ce8d6",
+          "hash": "5c22cfcd166cb8542567474d9c6cb7f4249f97eb7936ccd47ffe98ca5158cd4d",
           "path": "templates/starter/src/content.json"
         },
         {
           "exports": [
             "toContentPack"
           ],
-          "hash": "eb771a6e960ecbbaf7fbc4528a57a980d966c47d43c4535cc32b1461d0e61add",
+          "hash": "e8fe6e6d795a3023c4aee8314983cac007318a5b2fd74382bec7ca350b7433aa",
           "importNames": [
             {
               "form": "import",
@@ -42317,10 +42826,10 @@
             {
               "in": "createGame",
               "kind": "throw",
-              "line": 175
+              "line": 180
             }
           ],
-          "hash": "42987c01c5cc6998ac783edadc8c93980cf23548363685d0730b61926c22ac40",
+          "hash": "d3619e1c3942ed3877d3ecd214a19d0e9fd9cb479294da0f8545922652fde2cc",
           "importNames": [
             {
               "form": "import",
@@ -42369,7 +42878,10 @@
                   "name": "buildCombatStack"
                 },
                 {
-                  "name": "aggressiveProfile"
+                  "name": "BUILTIN_INTENT_PROFILES"
+                },
+                {
+                  "name": "getRegisteredIntentProfiles"
                 }
               ],
               "purl": "pkg:npm/%40ai-rpg-engine/modules",
@@ -42378,7 +42890,7 @@
             },
             {
               "form": "import",
-              "line": 19,
+              "line": 20,
               "names": [
                 {
                   "name": "IntentProfile",
@@ -42391,7 +42903,7 @@
             },
             {
               "form": "import",
-              "line": 20,
+              "line": 21,
               "names": [
                 {
                   "name": "applyContentPack"
@@ -42433,7 +42945,7 @@
           "path": "templates/starter/src/setup.ts"
         },
         {
-          "hash": "16b4305475c8213a8322627de6800a531586c56b1a80718b9725739933dfe293",
+          "hash": "610b7da4c4ac8c1a39f1fc99073aa046629716819a4b54a4d1fd16c6cac6cb09",
           "importNames": [
             {
               "form": "import",
@@ -42471,6 +42983,9 @@
                 },
                 {
                   "name": "loadContentFromFile"
+                },
+                {
+                  "name": "applyContentPack"
                 }
               ],
               "purl": "pkg:npm/%40ai-rpg-engine/content-schema",
@@ -42500,6 +43015,9 @@
               "names": [
                 {
                   "name": "selectIntent"
+                },
+                {
+                  "name": "getRegisteredIntentProfiles"
                 }
               ],
               "purl": "pkg:npm/%40ai-rpg-engine/modules",
@@ -42619,7 +43137,7 @@
           "path": "packages/starter-bounty-hunter/README.zh.md"
         },
         {
-          "hash": "e5e31f62592bcb8fb223851f0088cffc54e2c8bb5c72367af409617caa3572eb",
+          "hash": "d600c62692046efaa0d2db8dab6a0f157d4aa1220068eb0f50a98d283262414c",
           "path": "packages/starter-bounty-hunter/package.json"
         },
         {
@@ -42784,7 +43302,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "6b26b82745c08ce8e5837da005278f864be637721ac4451ce4f2bfad55d3ce19",
+          "hash": "a25985604a56ccc178a01e0bdb33c57f50623f140c7e893024b73680c8a01d47",
           "importNames": [
             {
               "form": "import",
@@ -43413,7 +43931,7 @@
           "path": "packages/starter-colony/README.zh.md"
         },
         {
-          "hash": "394d1442441e2276ec6f111b3a47aa13147f1162a6ad9379889a2c3d775320ee",
+          "hash": "ada5b5fbdb1099431b2d4fd652fa8bab3aef0b6452cd7fcaaeb177f161991c35",
           "path": "packages/starter-colony/package.json"
         },
         {
@@ -43743,7 +44261,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "94a3a72d598dc7e4eddcf2e9c9774c575767dd48895bda3f5fe4fa1690e1d65a",
+          "hash": "ec06eea29d4c9c48edcfb3279faedd4afbbff1eea23fbfc132387d5e05a86ad8",
           "importNames": [
             {
               "form": "import",
@@ -43937,7 +44455,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "9f9997f2dc8929c0eb71eec73e1fd85d78888ab09787ea21b736193b36b2349f",
+          "hash": "67130b1c5fadfa0bf5c93e19548b71cf436370de1f101126d1c171d89b958f19",
           "importNames": [
             {
               "form": "import",
@@ -44604,7 +45122,7 @@
           "path": "packages/starter-cyberpunk/README.zh.md"
         },
         {
-          "hash": "3a6f449c46250f6b4df103f920675667f1fc0d0d3da08a89f5b8b8a6705bf609",
+          "hash": "079478a3d4903d8c630d7bf05a344c108f183d644417d7070652e28cbf8d9ce9",
           "path": "packages/starter-cyberpunk/package.json"
         },
         {
@@ -44805,7 +45323,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "cbe48094a4b218bfea13c80f3ed4d5cd11122a470b81f0b6540615e278cb353c",
+          "hash": "4f4f4fc83c437666f33904dfcd52f9f343fa2389e3e46d9f7ba418ae2392a08b",
           "importNames": [
             {
               "form": "import",
@@ -45027,7 +45545,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "e490916eac127b0a158b361fbe6aeb04a592875145a82836172edae1c174a1ff",
+          "hash": "3420294046cb7ae2db6a81426a9175e4a0d20601d551c194decce9db6a639a7d",
           "importNames": [
             {
               "form": "import",
@@ -46046,7 +46564,7 @@
           "path": "packages/starter-detective/README.zh.md"
         },
         {
-          "hash": "0df2d5d0a4dcdccdf691b5dccdacbfcaad8feea1ce507fea9b3b3d44ab667ffe",
+          "hash": "5b89a717dce205530bfef9a967357bf05d5064c7b88d866f3b49224275779106",
           "path": "packages/starter-detective/package.json"
         },
         {
@@ -46441,7 +46959,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "ccc4980c8e09416461d85f6baf36d30339fab1a0d4e15cfd8297962d803378ad",
+          "hash": "e63b47871bab3607d9543011d39ebf9c908d855b706e391c8b6a00322538a1a7",
           "importNames": [
             {
               "form": "import",
@@ -46636,7 +47154,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "23a752b4be89f15d8450f5b210a8279904e2f7897aa879f6bcd02dfa3def87a9",
+          "hash": "7960940f8dd394814d5195dcf1b9517e8b1b871fdc22eb873ea1911b1c572af1",
           "importNames": [
             {
               "form": "import",
@@ -47269,7 +47787,7 @@
           "path": "packages/starter-fantasy/README.zh.md"
         },
         {
-          "hash": "635c3c5745985e3d0d000569ae0664dbaf8f550b530d4d3cdb20bb43adab28f9",
+          "hash": "045592883c1879cf81734d30b47a167e0c2a0f045e6ba56800d95a0ea206fcaa",
           "path": "packages/starter-fantasy/package.json"
         },
         {
@@ -47377,7 +47895,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "1b9b996105d6c76e7531d4045f5681c003c42d3c5e43d5a4cc1ed657ac357ac0",
+          "hash": "77f3074c294505f8846c687fdc32b87db83cc3480cbfccbd70f60c9b35b2b2f6",
           "path": "packages/starter-fantasy/src/content.json"
         },
         {
@@ -47470,7 +47988,7 @@
           "exports": [
             "toContentPack"
           ],
-          "hash": "56455dc8909fe332afc5bce7b82400dd687634d18eeffc23ed9aa1d08ba7821c",
+          "hash": "8aaa9711ecb8ecaa5d16c46001272fc7e0a4478695b15b3ccba5c2b5de145fdb",
           "importNames": [
             {
               "form": "import",
@@ -47710,7 +48228,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "4dfc81783fdc8b9b90567b83fda66819752199f5a4c6b2ca1ba51399f1027ec7",
+          "hash": "ee0331dae019b6f767446a5bdf0bed472ea50d246dc57782a14eb44cfcfcf43f",
           "importNames": [
             {
               "form": "import",
@@ -47801,7 +48319,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "c691d933b3d7871b14d4f4e9a0b71581e1faace58ca39fabfdcf168dddbf510e",
+          "hash": "b67804e29eab4506d0e5bd9da71ba9b03e3e7da2a433e90f53e7772a5cd12bfb",
           "importNames": [
             {
               "form": "import",
@@ -48324,7 +48842,7 @@
               "line": 214
             }
           ],
-          "hash": "f1eb03acef3c573a6beb3a507bf498e4dcb5c296ba06848c35abfb90995cd91b",
+          "hash": "260964c363d7783db3a4cccb7405edc17fe6976760f649f2c494a366f6977042",
           "importNames": [
             {
               "form": "import",
@@ -48562,7 +49080,7 @@
           "path": "packages/starter-gladiator/README.zh.md"
         },
         {
-          "hash": "f7aea033682b09fd1f2187631b635285f0c9fcd9312852a85a5317400c04b231",
+          "hash": "5310f3f8314848483f1a747f4596f2e0a8001439ae40fc6ad186e7a330c5721d",
           "path": "packages/starter-gladiator/package.json"
         },
         {
@@ -48902,7 +49420,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "064814dc165f2357404f5654cd3b645e5354c4736aa491044abe6ca4a97a619a",
+          "hash": "1ced1cd11145a10d95602035ca132d1b41c8b56a477f86e9a399dc2e47a5c366",
           "importNames": [
             {
               "form": "import",
@@ -49238,7 +49756,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "d89c2f6ff9d7c08fa5b2f3bc8ca622fcc74e89930337e3d61d984c1e6879edb0",
+          "hash": "08b11be1299eb42b137de8899212b0236f69d84fd44eaa79713f7bc209f861c3",
           "importNames": [
             {
               "form": "import",
@@ -49955,7 +50473,7 @@
           "path": "packages/starter-merchant/README.zh.md"
         },
         {
-          "hash": "fc9e536f9290a08589a628dbc87ec66824cf3adfdfb29b8695dedbff47575be6",
+          "hash": "9ab29b0effa379dacd10db65ce91409bf1c0c4c0f67ee14ace932d906e79c5cd",
           "path": "packages/starter-merchant/package.json"
         },
         {
@@ -50199,7 +50717,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "b5091de808f7b0c09ddd6e4bea26199150231536e86c686ef5705b12f38c1256",
+          "hash": "7e2b0eac315289147b74f043a9a2a9f9707b1e3e8104108fa81eca6f8eccc0d3",
           "importNames": [
             {
               "form": "import",
@@ -50725,7 +51243,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "5f5948f2a2e7324ad94aa8a2d130074eab3e05bb654e25e22d0ac3cd7ca90e5c",
+          "hash": "328c31b030fa73519c806b58a15898bf8a9d22bd37abae6a6286c9f14a982c70",
           "importNames": [
             {
               "form": "import",
@@ -51351,7 +51869,7 @@
           "path": "packages/starter-pirate/README.zh.md"
         },
         {
-          "hash": "bf0cd30563dd9bc98bf7ba5962ac2ecb996685ef55487ff7be2f0b6bea3c6a8b",
+          "hash": "b25bd9494e1ddc53140860bdda128788229c909b45ce5a75a0d0e4261be0c024",
           "path": "packages/starter-pirate/package.json"
         },
         {
@@ -51709,7 +52227,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "4cfacd2a30e3ce5053380b49394cb77504a455dc30496fd580707fa6d9ad2fe2",
+          "hash": "6804e7faaef3fb875d5bed3f9e0ac2608de2c1dbd09408159a1e207b04c385a6",
           "importNames": [
             {
               "form": "import",
@@ -51904,7 +52422,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "a11e7619f6476e510dc41d71ca446902e490f96913e6f5e24d1482406584b34b",
+          "hash": "fa3c167e0759586562e8c6252f327962500fcfaeecb2631010b74c69f9fa5faf",
           "importNames": [
             {
               "form": "import",
@@ -52468,7 +52986,7 @@
           "path": "packages/starter-ronin/README.zh.md"
         },
         {
-          "hash": "3dfd3f433660e6f608601424b8d4004226abd4c16e85fb4e93c6a5ca1e97b251",
+          "hash": "3cb7c41356810cc2c9879fe2295852f6d1d9867c001d0c0dd84c0c1f7fd11abb",
           "path": "packages/starter-ronin/package.json"
         },
         {
@@ -52808,7 +53326,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "838645d3b172b7676bc6dd1e9707abf384c976884a32202ec3bf57039f5c021b",
+          "hash": "8be57a370f322e4bebbb9a7defc00a48f4cb9d59cf1936ddcaff75117396b0df",
           "importNames": [
             {
               "form": "import",
@@ -53002,7 +53520,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "09c8f2d1bfd07934b827c560a4aaa96624f83038d56cf9b910f48ee7342c7129",
+          "hash": "84c3614e815b534585aa24302eb8f8361ece44fd53007c9384826e5089d03640",
           "importNames": [
             {
               "form": "import",
@@ -53638,7 +54156,7 @@
           "path": "packages/starter-vampire/README.zh.md"
         },
         {
-          "hash": "c7c0cb8174787634ee3ec50789518475a09b8d9d48fc869d986ff8d486eb3385",
+          "hash": "409bf68306b7f5d323eaf0e9b503c368ea1a3e0a0169baf04ecc714513e196dc",
           "path": "packages/starter-vampire/package.json"
         },
         {
@@ -53944,7 +54462,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "7365ff117520879d43942093a80d4a908f6e78bcfdb4fd45ce7ae8eca333a9ea",
+          "hash": "0b058421ec296a7d6aaa471013f2c5f2192f0534fc4827084d89c99fdcbcd507",
           "importNames": [
             {
               "form": "import",
@@ -54138,7 +54656,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "5438c73ca3b14a3bd39fbe5faac445a6fb7193732891d4b9a22f168e62c0a794",
+          "hash": "fa802e10f4e36e4e1cd15278076466cdb29a4e11b1ee63a0f8f93e946a4b28c1",
           "importNames": [
             {
               "form": "import",
@@ -54771,7 +55289,7 @@
           "path": "packages/starter-weird-west/README.zh.md"
         },
         {
-          "hash": "2b236f3625a2b829213298823c83e8850890a19eefdba0c0256c7286b3810464",
+          "hash": "30978851ee4d3d3ab0b91506a75e6d7b87ac1132a9152aec9b8a2dbf64152af3",
           "path": "packages/starter-weird-west/package.json"
         },
         {
@@ -54972,7 +55490,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "566f943c18ddf7f2669da6c62d34b7e4889f0cd6feca8eae433e1769863dec4d",
+          "hash": "35bdf5f685e818de9fbcc376f7665178a91bf46d92165ffe029f1ff8533c066f",
           "importNames": [
             {
               "form": "import",
@@ -55166,7 +55684,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "7261caec7d6b5aa81b40ac4134b71d7af140af8b67c6c227410010d9b700d6ca",
+          "hash": "712b8446b14457c60b7ae0e712534dea124dec458c26fec2937ccad7b94cac32",
           "importNames": [
             {
               "form": "import",
@@ -55726,7 +56244,7 @@
           "path": "packages/starter-zombie/README.zh.md"
         },
         {
-          "hash": "0d0ac35b14ed7c98f600086ef5fd0d1f1270cc29521edf1f780d8e9a6b70fcd5",
+          "hash": "f43cab3f8be6ab00d95fd96817ba7936d92132547aae0db705e175da91364c4d",
           "path": "packages/starter-zombie/package.json"
         },
         {
@@ -56087,7 +56605,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "89d67dff20abb50360e5180a312587dd0cfca6d06ab7e1f6693ff45ae1e9a6a9",
+          "hash": "46be447fe4dbe58f85cb3a4ec424515cb7f79c23d06823052f7d7334efe0128a",
           "importNames": [
             {
               "form": "import",
@@ -56351,7 +56869,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "7cb8501b7be21edc7ed1104a70cd8b617e3614fe3af983fcb98cd3545910d9ad",
+          "hash": "e67b81296f703f6911019e239a42715d0f38ede30b28507617743200e42708a6",
           "importNames": [
             {
               "form": "import",
@@ -56966,7 +57484,7 @@
           "path": "packages/terminal-ui/README.zh.md"
         },
         {
-          "hash": "60d3f585109b4202732a1ae055e0400e154bcf571a236fd229538b0ca347902a",
+          "hash": "51961f736b6984f4766a5b18a57509f107df7cc0dfc9dc8148b0f6d43eeb03d3",
           "path": "packages/terminal-ui/package.json"
         },
         {
@@ -56980,7 +57498,7 @@
           "path": "packages/terminal-ui/src/glyphs.ts"
         },
         {
-          "hash": "36c6dee5b91bd53887e09e286ef9858619385dc1227cac031d7e8c23947a5e96",
+          "hash": "4d3b82b688b03dc15d427d2cb4eac53920bf56554c2782ab05d5995933ab712d",
           "importOrder": [
             "packages/terminal-ui/src/renderer.ts",
             "packages/terminal-ui/src/presentation.ts",
@@ -56997,7 +57515,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "70ec3bcb98ee87c1fe219b4d376699b16e04d7af129965c9459e478d493a64dd",
+          "hash": "33bdcbdb844fe4958ab32550f15724990c77658a268fef01405aaf136b91a462",
           "importNames": [
             {
               "form": "import",
@@ -57140,7 +57658,7 @@
             "presentTurn",
             "renderNarrationLine"
           ],
-          "hash": "07b86c094e5edc32673a669a5a5b6e2b17139c1767265052eb0d5297ee23b6d8",
+          "hash": "a4dc2e7c7209c9f665b4f6ac38dac721b95ef7773adce4a5d00eda012dc64d30",
           "importNames": [
             {
               "form": "import",
@@ -57373,7 +57891,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "e99db83da7e924faec7e64e39c80158916b908f65e7242a88dfc6fc469cf01d9",
+          "hash": "dafdd3c60cc10360c047690864b62626f3fb2f1994c52a5f71bc7ec606c722e3",
           "importNames": [
             {
               "form": "import",
@@ -57474,7 +57992,7 @@
             "visibleDialogueChoices",
             "wrapToWidth"
           ],
-          "hash": "0d6e973146c324ea470a5b38c926e7458ad5f751496515aac0e9ba9149bdfc85",
+          "hash": "a6cd881ee98639d760798e992ad1899fffde0b7e66bd96a1968c53965f473fde",
           "importNames": [
             {
               "form": "import",
@@ -57658,6 +58176,38 @@
         },
         {
           "dir": "",
+          "job": "godot-digest",
+          "programs": [
+            "1",
+            "cat",
+            "chmod",
+            "curl",
+            "echo",
+            "grep",
+            "mkdir",
+            "mv",
+            "sha256sum",
+            "unzip"
+          ],
+          "step": "Install and verify Godot 4.7.2 (pinned sha256)"
+        },
+        {
+          "dir": "",
+          "job": "godot-digest",
+          "programs": [
+            "1",
+            "cp",
+            "echo",
+            "grep",
+            "mkdir",
+            "printf",
+            "tee",
+            "timeout"
+          ],
+          "step": "Run GDScript canonical digest vectors (headless)"
+        },
+        {
+          "dir": "",
           "job": "docker-smoke",
           "programs": [
             "docker"
@@ -57727,6 +58277,22 @@
         },
         {
           "basis": "declared",
+          "name": "godot-digest",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        },
+        {
+          "basis": "declared",
           "name": "docker-smoke",
           "runsOn": [
             {
@@ -57749,6 +58315,22 @@
         "docs/contract-v1/rng-audit.json"
       ],
       "mentions": [
+        {
+          "job": "godot-digest",
+          "path": "fixtures/state_digest_vectors.jsonl"
+        },
+        {
+          "job": "godot-digest",
+          "path": "fixtures/verify_state_digest_vectors.gd"
+        },
+        {
+          "job": "godot-digest",
+          "path": "packages/sidecar/gdscript/framing.gd"
+        },
+        {
+          "job": "godot-digest",
+          "path": "packages/sidecar/gdscript/sidecar_client.gd"
+        },
         {
           "job": "build-and-test",
           "path": "tsconfig.tests.json"
@@ -57794,12 +58376,12 @@
         {
           "boundary": "content-schema",
           "depth": 0,
-          "files": 21
+          "files": 22
         },
         {
           "boundary": "core",
           "depth": 0,
-          "files": 31
+          "files": 34
         },
         {
           "boundary": "docs",
@@ -57859,7 +58441,7 @@
         {
           "boundary": "sidecar",
           "depth": 0,
-          "files": 19
+          "files": 20
         },
         {
           "boundary": "soundpack-core",
@@ -58245,6 +58827,13 @@
         {
           "job": "build-and-test",
           "matched": true,
+          "path": "packages/content-schema/src/gate-next-major.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "build-and-test",
+          "matched": true,
           "path": "packages/content-schema/src/intake.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
@@ -58253,13 +58842,6 @@
           "job": "build-and-test",
           "matched": true,
           "path": "packages/content-schema/src/json-schema.test.ts",
-          "runKind": "executes",
-          "via": "vitest vitest.config.ts"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "packages/content-schema/src/loader-from-file.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
         },
@@ -59377,7 +59959,7 @@
           "via": "eslint eslint.config.js"
         }
       ],
-      "runsCount": 434,
+      "runsCount": 437,
       "runsCut": true,
       "secrets": [],
       "sends": {
@@ -59401,7 +59983,7 @@
         },
         {
           "config": "vitest.config.ts",
-          "files": 388,
+          "files": 391,
           "job": "build-and-test",
           "runner": "vitest",
           "step": "13",
@@ -59412,7 +59994,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 388,
+          "files": 391,
           "job": "build-and-test",
           "junit": true,
           "runner": "vitest",
@@ -59434,6 +60016,7 @@
             "docs/examples/**",
             "docs/mixed-game-viability-proof.ts",
             "eslint.config.js",
+            "fixtures/**",
             "package-lock.json",
             "package.json",
             "packages/**",
@@ -59841,11 +60424,15 @@
           "dir": "",
           "job": "npm",
           "programs": [
+            "1",
             "ai-rpg-engine",
             "echo",
+            "grep",
             "mktemp",
             "node",
-            "npm"
+            "npm",
+            "rm",
+            "sleep"
           ],
           "step": "Registry round-trip — npm install CLI from registry"
         },
@@ -59956,6 +60543,10 @@
       "mentions": [
         {
           "job": "npm",
+          "path": "package.json"
+        },
+        {
+          "job": "npm",
           "path": "tsconfig.tests.json"
         }
       ],
@@ -60000,12 +60591,12 @@
         {
           "boundary": "content-schema",
           "depth": 0,
-          "files": 21
+          "files": 22
         },
         {
           "boundary": "core",
           "depth": 0,
-          "files": 31
+          "files": 34
         },
         {
           "boundary": "docs",
@@ -60065,7 +60656,7 @@
         {
           "boundary": "sidecar",
           "depth": 0,
-          "files": 19
+          "files": 20
         },
         {
           "boundary": "soundpack-core",
@@ -60461,6 +61052,13 @@
         {
           "job": "npm",
           "matched": true,
+          "path": "packages/content-schema/src/gate-next-major.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "npm",
+          "matched": true,
           "path": "packages/content-schema/src/intake.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
@@ -60469,13 +61067,6 @@
           "job": "npm",
           "matched": true,
           "path": "packages/content-schema/src/json-schema.test.ts",
-          "runKind": "executes",
-          "via": "vitest vitest.config.ts"
-        },
-        {
-          "job": "npm",
-          "matched": true,
-          "path": "packages/content-schema/src/loader-from-file.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
         },
@@ -61593,7 +62184,7 @@
           "via": "eslint eslint.config.js"
         }
       ],
-      "runsCount": 433,
+      "runsCount": 436,
       "runsCut": true,
       "secrets": [
         "GITHUB_TOKEN"
@@ -61612,7 +62203,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 388,
+          "files": 391,
           "job": "npm",
           "runner": "vitest",
           "step": "8",
@@ -61677,7 +62268,7 @@
             "file": "packages/core/src/index.ts",
             "from": "packages/cli/src/bin.ts"
           },
-          "files": 14
+          "files": 16
         },
         {
           "boundary": "equipment",
@@ -61953,7 +62544,7 @@
             "file": "packages/core/src/index.ts",
             "from": "packages/ollama/src/replay-producer.ts"
           },
-          "files": 14
+          "files": 16
         },
         {
           "boundary": "character-profile",
@@ -63048,8 +63639,8 @@
   ],
   "engine": "1.26.0",
   "generatedFrom": {
-    "commit": "03342f55fd4d3ba01f40e8277eb27d6b5bdf1d24",
-    "tracked": 1386
+    "commit": "90f4ea7a948b93b8d6b461da590246f9dfba2f8c",
+    "tracked": 1398
   },
   "landings": [
     {
@@ -63945,6 +64536,18 @@
     {
       "readers": [
         {
+          "by": "packages/core/src/event-vocabulary.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "docs/handbook/appendix-a-event-vocabulary.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "docs/check-docs-integrity.mjs",
           "call": "literal",
           "confidence": "ast"
@@ -63978,6 +64581,42 @@
     {
       "readers": [
         {
+          "by": ".github/workflows/ci.yml",
+          "confidence": "config"
+        },
+        {
+          "by": "packages/sidecar/src/state-digest-vectors.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "fixtures/state_digest_vectors.jsonl",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/ci.yml",
+          "confidence": "config"
+        },
+        {
+          "by": "packages/sidecar/src/gdscript-kit.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "fixtures/verify_state_digest_vectors.gd",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
+        },
+        {
           "by": "docs/check-docs-integrity.mjs",
           "call": "literal",
           "confidence": "ast"
@@ -63997,6 +64636,12 @@
           "by": "scripts/check-packaging.mjs",
           "call": "readFileSync",
           "confidence": "weak"
+        },
+        {
+          "by": "scripts/gates.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         },
         {
           "by": "scripts/verify-isolated-consumer.mjs",
@@ -64021,6 +64666,12 @@
       "readers": [
         {
           "by": "packages/cli/src/engine-dormant-surface.test.ts",
+          "call": "readdirSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "packages/core/src/event-vocabulary.test.ts",
           "call": "readdirSync",
           "confidence": "ast",
           "fromTests": true
@@ -64383,6 +65034,12 @@
           "by": "packages/cli/src/bin.ts",
           "call": "import",
           "confidence": "ast"
+        },
+        {
+          "by": "scripts/gates.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "packages/cli/package.json",
@@ -64411,9 +65068,81 @@
           "call": "readFileSync",
           "confidence": "ast",
           "fromTests": true
+        },
+        {
+          "by": "packages/cli/src/c4-content-intake.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "packages/cli/src/validate.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "packages/cli/src/__fixtures__/c1-forge-manifest.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/cli/src/c4-content-intake.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "packages/cli/src/validate.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/cli/src/__fixtures__/forge-companion-roles-manifest.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/cli/src/c4-content-intake.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "packages/cli/src/validate.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/cli/src/__fixtures__/forge-companion-roles-pack.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/cli/src/c4-content-intake.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/cli/src/__fixtures__/forge-passive-roles-manifest.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/cli/src/c4-content-intake.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/cli/src/__fixtures__/forge-passive-roles-pack.json",
       "writers": []
     },
     {
@@ -64766,6 +65495,12 @@
     {
       "readers": [
         {
+          "by": "scripts/gates.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "scripts/verify-isolated-consumer.mjs",
           "call": "readFileSync",
           "confidence": "ast"
@@ -64785,6 +65520,12 @@
           "by": "dogfood/roadmap/swarm-1787959674-cd7a.json",
           "call": "literal",
           "confidence": "text"
+        },
+        {
+          "by": "packages/core/src/event-vocabulary.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "packages/core/src/world.ts",
@@ -64817,6 +65558,12 @@
           "by": "dogfood/roadmap/swarm-1787959674-cd7a.json",
           "call": "literal",
           "confidence": "text"
+        },
+        {
+          "by": "packages/core/src/event-vocabulary.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "packages/equipment/src/equipment-core.ts",
@@ -64980,6 +65727,42 @@
     {
       "readers": [
         {
+          "by": "packages/core/src/event-vocabulary.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/modules/src/cognition-core.ts",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/core/src/event-vocabulary.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/modules/src/combat-recovery.ts",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/core/src/event-vocabulary.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/modules/src/defeat-fallout.ts",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "dogfood/roadmap/swarm-1788226678-0c6b.1.json",
           "call": "literal",
           "confidence": "text"
@@ -65012,6 +65795,18 @@
     {
       "readers": [
         {
+          "by": "packages/core/src/event-vocabulary.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/modules/src/make-event.ts",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "packages/modules/src/minimal-install-proof.test.ts",
           "call": "readFileSync",
           "confidence": "ast",
@@ -65019,6 +65814,18 @@
         }
       ],
       "target": "packages/modules/src/minimal-install-proof.test.ts",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/core/src/event-vocabulary.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/modules/src/quest-core.ts",
       "writers": []
     },
     {
@@ -65036,6 +65843,18 @@
     {
       "readers": [
         {
+          "by": "packages/core/src/event-vocabulary.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/modules/src/status-core.ts",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "dogfood/roadmap/swarm-1787959674-cd7a.1.json",
           "call": "literal",
           "confidence": "text"
@@ -65044,6 +65863,12 @@
           "by": "dogfood/roadmap/swarm-1787959674-cd7a.json",
           "call": "literal",
           "confidence": "text"
+        },
+        {
+          "by": "packages/core/src/event-vocabulary.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "packages/modules/src/status-effects.ts",
@@ -65060,6 +65885,12 @@
           "by": "dogfood/roadmap/swarm-1787959674-cd7a.json",
           "call": "literal",
           "confidence": "text"
+        },
+        {
+          "by": "packages/core/src/event-vocabulary.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "packages/modules/src/world-tick.ts",
@@ -65281,6 +66112,18 @@
     {
       "readers": [
         {
+          "by": "scripts/gates.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/presentation/package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "package-lock.json",
           "call": "literal",
           "confidence": "text"
@@ -65341,6 +66184,10 @@
     {
       "readers": [
         {
+          "by": ".github/workflows/ci.yml",
+          "confidence": "config"
+        },
+        {
           "by": "packages/sidecar/src/gdscript-kit.test.ts",
           "call": "readFileSync",
           "confidence": "ast",
@@ -65353,6 +66200,10 @@
     {
       "readers": [
         {
+          "by": ".github/workflows/ci.yml",
+          "confidence": "config"
+        },
+        {
           "by": "packages/sidecar/src/gdscript-kit.test.ts",
           "call": "readFileSync",
           "confidence": "ast",
@@ -65360,6 +66211,18 @@
         }
       ],
       "target": "packages/sidecar/gdscript/sidecar_client.gd",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/gates.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/sidecar/package.json",
       "writers": []
     },
     {
@@ -65501,6 +66364,18 @@
     {
       "readers": [
         {
+          "by": "packages/core/src/event-vocabulary.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/starter-bounty-hunter/src/pursuit-core.ts",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "package-lock.json",
           "call": "literal",
           "confidence": "text"
@@ -65628,6 +66503,18 @@
         }
       ],
       "target": "packages/starter-merchant/src",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/core/src/event-vocabulary.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/starter-merchant/src/contract-core.ts",
       "writers": []
     },
     {
@@ -65789,6 +66676,18 @@
     {
       "readers": [
         {
+          "by": "packages/core/src/event-vocabulary.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/content/docs/handbook/appendix-a-event-vocabulary.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "docs/handbook/58-create-your-own-starter.md",
           "call": "cp",
           "confidence": "text"
@@ -65909,6 +66808,12 @@
         {
           "by": ".github/workflows/release.yml",
           "confidence": "config"
+        },
+        {
+          "by": "packages/core/src/event-vocabulary.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "tsconfig.tests.json",
@@ -65933,49 +66838,49 @@
       "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/asset-registry",
       "path": "packages/asset-registry/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/audio-director",
       "path": "packages/audio-director/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/campaign-memory",
       "path": "packages/campaign-memory/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/character-creation",
       "path": "packages/character-creation/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/character-profile",
       "path": "packages/character-profile/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/cli",
       "path": "packages/cli/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "mini-pack-fixture",
@@ -65989,175 +66894,175 @@
       "path": "packages/content-schema/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/core",
       "path": "packages/core/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/equipment",
       "path": "packages/equipment/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/image-gen",
       "path": "packages/image-gen/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/ledger-adapter",
       "path": "packages/ledger-adapter/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/modules",
       "path": "packages/modules/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/ollama",
       "path": "packages/ollama/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/pack-registry",
       "path": "packages/pack-registry/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/presentation",
       "path": "packages/presentation/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/rumor-system",
       "path": "packages/rumor-system/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/sidecar",
       "path": "packages/sidecar/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/soundpack-core",
       "path": "packages/soundpack-core/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/starter-bounty-hunter",
       "path": "packages/starter-bounty-hunter/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/starter-colony",
       "path": "packages/starter-colony/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/starter-cyberpunk",
       "path": "packages/starter-cyberpunk/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/starter-detective",
       "path": "packages/starter-detective/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/starter-fantasy",
       "path": "packages/starter-fantasy/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/starter-gladiator",
       "path": "packages/starter-gladiator/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/starter-merchant",
       "path": "packages/starter-merchant/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/starter-pirate",
       "path": "packages/starter-pirate/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/starter-ronin",
       "path": "packages/starter-ronin/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/starter-vampire",
       "path": "packages/starter-vampire/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/starter-weird-west",
       "path": "packages/starter-weird-west/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/starter-zombie",
       "path": "packages/starter-zombie/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "@ai-rpg-engine/terminal-ui",
       "path": "packages/terminal-ui/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "name": "site",
@@ -66172,7 +67077,7 @@
       "path": "templates/starter/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "3.12.2"
+      "version": "4.0.0"
     }
   ],
   "overlaps": [],
@@ -66244,7 +67149,7 @@
       "manifest": "packages/audio-director/package.json",
       "name": "@ai-rpg-engine/presentation",
       "purl": "pkg:npm/%40ai-rpg-engine/presentation",
-      "range": "^3.12.2",
+      "range": "^4.0.0",
       "unknown": "package-lock.json links @ai-rpg-engine/presentation from packages/presentation",
       "version": null
     },
@@ -66266,7 +67171,7 @@
       "manifest": "packages/character-creation/package.json",
       "name": "@ai-rpg-engine/core",
       "purl": "pkg:npm/%40ai-rpg-engine/core",
-      "range": "^3.12.2",
+      "range": "^4.0.0",
       "unknown": "package-lock.json links @ai-rpg-engine/core from packages/core",
       "version": null
     },
@@ -66277,7 +67182,7 @@
       "manifest": "packages/character-profile/package.json",
       "name": "@ai-rpg-engine/character-creation",
       "purl": "pkg:npm/%40ai-rpg-engine/character-creation",
-      "range": "^3.12.2",
+      "range": "^4.0.0",
       "unknown": "package-lock.json links @ai-rpg-engine/character-creation from packages/character-creation",
       "version": null
     },
@@ -66288,7 +67193,7 @@
       "manifest": "packages/character-profile/package.json",
       "name": "@ai-rpg-engine/equipment",
       "purl": "pkg:npm/%40ai-rpg-engine/equipment",
-      "range": "^3.12.2",
+      "range": "^4.0.0",
       "unknown": "package-lock.json links @ai-rpg-engine/equipment from packages/equipment",
       "version": null
     },
@@ -67578,7 +68483,7 @@
       "manifest": "templates/starter/package.json",
       "name": "@ai-rpg-engine/character-creation",
       "purl": "pkg:npm/%40ai-rpg-engine/character-creation",
-      "range": "^3.0.0",
+      "range": "^4.0.0",
       "unknown": "package-lock.json links @ai-rpg-engine/character-creation from packages/character-creation",
       "version": null
     },
@@ -67589,7 +68494,7 @@
       "manifest": "templates/starter/package.json",
       "name": "@ai-rpg-engine/content-schema",
       "purl": "pkg:npm/%40ai-rpg-engine/content-schema",
-      "range": "^3.0.0",
+      "range": "^4.0.0",
       "unknown": "package-lock.json links @ai-rpg-engine/content-schema from packages/content-schema",
       "version": null
     },
@@ -67600,7 +68505,7 @@
       "manifest": "templates/starter/package.json",
       "name": "@ai-rpg-engine/core",
       "purl": "pkg:npm/%40ai-rpg-engine/core",
-      "range": "^3.0.0",
+      "range": "^4.0.0",
       "unknown": "package-lock.json links @ai-rpg-engine/core from packages/core",
       "version": null
     },
@@ -67611,7 +68516,7 @@
       "manifest": "templates/starter/package.json",
       "name": "@ai-rpg-engine/equipment",
       "purl": "pkg:npm/%40ai-rpg-engine/equipment",
-      "range": "^3.0.0",
+      "range": "^4.0.0",
       "unknown": "package-lock.json links @ai-rpg-engine/equipment from packages/equipment",
       "version": null
     },
@@ -67622,7 +68527,7 @@
       "manifest": "templates/starter/package.json",
       "name": "@ai-rpg-engine/modules",
       "purl": "pkg:npm/%40ai-rpg-engine/modules",
-      "range": "^3.0.0",
+      "range": "^4.0.0",
       "unknown": "package-lock.json links @ai-rpg-engine/modules from packages/modules",
       "version": null
     },
@@ -67633,7 +68538,7 @@
       "manifest": "templates/starter/package.json",
       "name": "@ai-rpg-engine/pack-registry",
       "purl": "pkg:npm/%40ai-rpg-engine/pack-registry",
-      "range": "^3.0.0",
+      "range": "^4.0.0",
       "unknown": "package-lock.json links @ai-rpg-engine/pack-registry from packages/pack-registry",
       "version": null
     },
@@ -67668,7 +68573,7 @@
       "name": "@ai-rpg-engine/asset-registry",
       "purl": "pkg:npm/%40ai-rpg-engine/asset-registry",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67679,7 +68584,7 @@
       "name": "@ai-rpg-engine/audio-director",
       "purl": "pkg:npm/%40ai-rpg-engine/audio-director",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67690,7 +68595,7 @@
       "name": "@ai-rpg-engine/campaign-memory",
       "purl": "pkg:npm/%40ai-rpg-engine/campaign-memory",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67701,7 +68606,7 @@
       "name": "@ai-rpg-engine/character-creation",
       "purl": "pkg:npm/%40ai-rpg-engine/character-creation",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67712,7 +68617,7 @@
       "name": "@ai-rpg-engine/character-profile",
       "purl": "pkg:npm/%40ai-rpg-engine/character-profile",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67723,7 +68628,7 @@
       "name": "@ai-rpg-engine/cli",
       "purl": "pkg:npm/%40ai-rpg-engine/cli",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67734,7 +68639,7 @@
       "name": "@ai-rpg-engine/content-schema",
       "purl": "pkg:npm/%40ai-rpg-engine/content-schema",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67745,7 +68650,7 @@
       "name": "@ai-rpg-engine/core",
       "purl": "pkg:npm/%40ai-rpg-engine/core",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67756,7 +68661,7 @@
       "name": "@ai-rpg-engine/equipment",
       "purl": "pkg:npm/%40ai-rpg-engine/equipment",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67767,7 +68672,7 @@
       "name": "@ai-rpg-engine/image-gen",
       "purl": "pkg:npm/%40ai-rpg-engine/image-gen",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67778,7 +68683,7 @@
       "name": "@ai-rpg-engine/ledger-adapter",
       "purl": "pkg:npm/%40ai-rpg-engine/ledger-adapter",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67789,7 +68694,7 @@
       "name": "@ai-rpg-engine/modules",
       "purl": "pkg:npm/%40ai-rpg-engine/modules",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67800,7 +68705,7 @@
       "name": "@ai-rpg-engine/ollama",
       "purl": "pkg:npm/%40ai-rpg-engine/ollama",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67811,7 +68716,7 @@
       "name": "@ai-rpg-engine/pack-registry",
       "purl": "pkg:npm/%40ai-rpg-engine/pack-registry",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67822,7 +68727,7 @@
       "name": "@ai-rpg-engine/presentation",
       "purl": "pkg:npm/%40ai-rpg-engine/presentation",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67833,7 +68738,7 @@
       "name": "@ai-rpg-engine/rumor-system",
       "purl": "pkg:npm/%40ai-rpg-engine/rumor-system",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67844,7 +68749,7 @@
       "name": "@ai-rpg-engine/sidecar",
       "purl": "pkg:npm/%40ai-rpg-engine/sidecar",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67855,7 +68760,7 @@
       "name": "@ai-rpg-engine/soundpack-core",
       "purl": "pkg:npm/%40ai-rpg-engine/soundpack-core",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67866,7 +68771,7 @@
       "name": "@ai-rpg-engine/starter-bounty-hunter",
       "purl": "pkg:npm/%40ai-rpg-engine/starter-bounty-hunter",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67877,7 +68782,7 @@
       "name": "@ai-rpg-engine/starter-colony",
       "purl": "pkg:npm/%40ai-rpg-engine/starter-colony",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67888,7 +68793,7 @@
       "name": "@ai-rpg-engine/starter-cyberpunk",
       "purl": "pkg:npm/%40ai-rpg-engine/starter-cyberpunk",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67899,7 +68804,7 @@
       "name": "@ai-rpg-engine/starter-detective",
       "purl": "pkg:npm/%40ai-rpg-engine/starter-detective",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67910,7 +68815,7 @@
       "name": "@ai-rpg-engine/starter-fantasy",
       "purl": "pkg:npm/%40ai-rpg-engine/starter-fantasy",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67921,7 +68826,7 @@
       "name": "@ai-rpg-engine/starter-gladiator",
       "purl": "pkg:npm/%40ai-rpg-engine/starter-gladiator",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67932,7 +68837,7 @@
       "name": "@ai-rpg-engine/starter-merchant",
       "purl": "pkg:npm/%40ai-rpg-engine/starter-merchant",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67943,7 +68848,7 @@
       "name": "@ai-rpg-engine/starter-pirate",
       "purl": "pkg:npm/%40ai-rpg-engine/starter-pirate",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67954,7 +68859,7 @@
       "name": "@ai-rpg-engine/starter-ronin",
       "purl": "pkg:npm/%40ai-rpg-engine/starter-ronin",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67965,7 +68870,7 @@
       "name": "@ai-rpg-engine/starter-vampire",
       "purl": "pkg:npm/%40ai-rpg-engine/starter-vampire",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67976,7 +68881,7 @@
       "name": "@ai-rpg-engine/starter-weird-west",
       "purl": "pkg:npm/%40ai-rpg-engine/starter-weird-west",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67987,7 +68892,7 @@
       "name": "@ai-rpg-engine/starter-zombie",
       "purl": "pkg:npm/%40ai-rpg-engine/starter-zombie",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -67998,7 +68903,7 @@
       "name": "@ai-rpg-engine/terminal-ui",
       "purl": "pkg:npm/%40ai-rpg-engine/terminal-ui",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     },
     {
       "doors": [
@@ -68009,12 +68914,12 @@
       "name": "@ai-rpg-engine/starter-template",
       "purl": "pkg:npm/%40ai-rpg-engine/starter-template",
       "repository": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
-      "version": "3.12.2"
+      "version": "4.0.0"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 391,
+  "testFiles": 394,
   "unassigned": [],
   "workspaces": [
     "packages/asset-registry",

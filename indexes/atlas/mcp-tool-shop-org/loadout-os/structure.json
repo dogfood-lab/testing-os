@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "57087f7783944e70f42e9c8050a9c5c1f41d7476568a5b2376a848fb657b5c09",
+          "hash": "0f41db8fc63d6a37f4c58e77da832b4f0735713ae8f9f7207c4ee667157ddc39",
           "path": ".claude/CLAUDE.md"
         }
       ],
@@ -51,7 +51,7 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 10,
+      "dynamicReads": 12,
       "dynamicSpawns": 6,
       "dynamicSpawnsInTests": 5,
       "dynamicWrites": 3,
@@ -59,7 +59,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "4b9025544a90f36e89333f034f15a6e6ae80e35c7bb9e28ddc06ed86dc483486",
+          "hash": "e32f863dec706f82adaa82be79ac9155412de1a5a626055b9615f32774aec622",
           "path": "packages/cli/CHANGELOG.md"
         },
         {
@@ -67,7 +67,7 @@
           "path": "packages/cli/LICENSE"
         },
         {
-          "hash": "40be13459f62fe5de644c21f5d6ae12de4f14044db52416960e889df1d6e510d",
+          "hash": "96ef2fae50036156bedefc22daccf048df15e2218919ad0b759e06ac53820b72",
           "path": "packages/cli/README.md"
         },
         {
@@ -95,7 +95,7 @@
           "path": "packages/cli/esbuild.config.mjs"
         },
         {
-          "hash": "4c6e902863efef1959613b580c5bf43b7aed4dbf8b88488b129b73aa280dd9e9",
+          "hash": "3fccf785fdca5baf4a6b60c8d2f67794d52c2a4fc59df5a1331e18a81d8d5f42",
           "path": "packages/cli/package.json"
         },
         {
@@ -160,7 +160,7 @@
               "line": 534
             }
           ],
-          "hash": "b08c47a77fe6d0865de0030a1f70423189ef5a376e2ca368ac17426110cdeb0d",
+          "hash": "11ee2433096d9f6b789880650a1a3ec9efc3a96574572f421942f6551668396a",
           "importOrder": [
             "packages/cli/src/console.ts",
             "packages/cli/src/commands.ts",
@@ -434,65 +434,65 @@
             {
               "in": "resolveScaleThresholds",
               "kind": "catch",
-              "line": 135
+              "line": 148
             },
             {
               "in": "loadIndex",
               "kind": "catch",
-              "line": 243
+              "line": 261
             },
             {
               "in": "runDoctor",
               "kind": "catch",
-              "line": 360
+              "line": 307
             },
             {
               "in": "runDoctor",
               "kind": "catch",
-              "line": 364
+              "line": 426
             },
             {
               "in": "runDoctor",
               "kind": "catch",
-              "line": 398
+              "line": 430
             },
             {
               "in": "runDoctor",
               "kind": "catch",
-              "line": 472
+              "line": 464
             },
             {
               "in": "runDoctor",
               "kind": "catch",
-              "line": 503
+              "line": 539
             },
             {
               "in": "runDoctor",
               "kind": "catch",
-              "line": 586
+              "line": 570
             },
             {
               "in": "runDoctor",
               "kind": "catch",
-              "line": 631
+              "line": 653
+            },
+            {
+              "in": "runDoctor",
+              "kind": "catch",
+              "line": 698
             },
             {
               "in": "loadStoreMemoryIds",
               "kind": "catch",
-              "line": 664
+              "line": 731
             },
             {
               "in": "runDoctor",
               "kind": "catch",
-              "line": 680
-            },
-            {
-              "in": "runDoctor",
-              "kind": "catch",
-              "line": 824
+              "line": 920
             }
           ],
-          "hash": "878142e5ba6c3f036ed6d8ccae99534cd2ac22e7c5a1a985d4bd4e3f2dcd290d",
+          "hash": "a8781fda87f2f6650c3c3fd547f6f1592231ba1d32caa1a86a8351c101986c8e",
           "importNames": [
             {
               "form": "import",
@@ -573,7 +573,7 @@
             "renderCommandHelp",
             "wantsHelp"
           ],
-          "hash": "ae785cc1d8f8c455f103386d2bd70ac710e3451f9a4a4ab7897ef0abbe88400f",
+          "hash": "cd181be31fcf6df81eab6d8d071c2cefbb0ab1414fdc09b54e541894d1b19fff",
           "importsFiles": [
             "packages/cli/src/console.ts"
           ],
@@ -655,7 +655,7 @@
               "line": 763
             }
           ],
-          "hash": "2926b290a205ec24f9e27b2b6c1cd7edcb1522591976038a4f76133e54ff3922",
+          "hash": "bb9a7d24d7e994088ed59b2c83f4de6c3900f7ab30bb69c6e0575421c590c937",
           "importNames": [
             {
               "form": "import",
@@ -700,7 +700,7 @@
           "path": "packages/cli/src/hook.ts"
         },
         {
-          "hash": "d9262bf03383b3765b332a9c4ea5b08b573ad1fc2a69f3d7f7545df2c636d7e7",
+          "hash": "ae260bdaabd6bbf111bfdc683166c2c508326dffafc97a592efc952e78f0e41c",
           "importOrder": [
             "packages/cli/src/cli.ts",
             "packages/cli/src/console.ts",
@@ -729,6 +729,7 @@
         {
           "exports": [
             "bashTargetsQuoteGateAllowlisted",
+            "compileQuoteGatePatterns",
             "extractToolStampedFields",
             "findQuoteViolations",
             "hasReviewPassAtHead",
@@ -736,9 +737,9 @@
             "isQuoteGateAllowlisted",
             "isSpeechSpan",
             "isStoreOrBoardFile",
-            "matchDirectorQuote",
             "matchFutureStamp",
             "matchMemoryShellWrite",
+            "matchQuoteGate",
             "matchReleaseReminder",
             "matchUnreviewedMerge",
             "parseToolStampedTime",
@@ -750,7 +751,12 @@
             {
               "in": "hasReviewPassAtHead",
               "kind": "catch",
-              "line": 235
+              "line": 229
+            },
+            {
+              "in": "hasReviewPassAtHead",
+              "kind": "catch",
+              "line": 262
             },
             {
               "in": "hasReviewPassAtHead",
@@ -758,22 +764,17 @@
               "line": 268
             },
             {
-              "in": "hasReviewPassAtHead",
-              "kind": "catch",
-              "line": 274
-            },
-            {
               "in": "isReadOnlyScriptInvocation",
               "kind": "catch",
-              "line": 1119
+              "line": 1234
             },
             {
               "in": "reconstructEditedLinesFromDisk",
               "kind": "catch",
-              "line": 1950
+              "line": 2062
             }
           ],
-          "hash": "ca880f33ab5e16764158af8e947e2307ff10d9ed073db79bbe99267b82510eb4",
+          "hash": "6570e215ed940064ef63f74421fabef06741e5c2a5d6080201ee80654ea6f77a",
           "importsFiles": [
             "packages/cli/src/pretool.ts"
           ],
@@ -785,102 +786,112 @@
             "capRuleMessage",
             "collectStorePaths",
             "defaultDecisionLogPath",
+            "defaultProfilesPath",
             "defaultRepliesDir",
-            "defaultSeatsPath",
             "extractSedWriteTargets",
             "extractWritePayload",
+            "formatMemorySuffix",
             "hashToolInput",
             "isBashCommandReadOnly",
             "isReadOnlyPassThrough",
             "isSegmentReadOnly",
-            "loadSeatConfig",
+            "loadProfileConfig",
             "normalizePreToolPath",
             "parseBashCommand",
             "parsePreToolStdin",
             "prenormalizeStorePaths",
+            "readDecisionLog",
+            "resolveCanonicalRuleId",
+            "resolveProfile",
             "resolveRuleAction",
             "resolveRuleMemory",
-            "resolveSeat",
+            "resolveRuleNote",
+            "resolveRuleSkill",
             "runPreTool"
           ],
           "failurePaths": [
             {
-              "in": "loadSeatConfig",
+              "in": "formatWarnValue",
               "kind": "catch",
-              "line": 400
+              "line": 463
             },
             {
-              "in": "loadSeatConfig",
-              "kind": "throw",
-              "line": 404
+              "in": "loadProfileConfig",
+              "kind": "catch",
+              "line": 561
             },
             {
-              "in": "loadSeatConfig",
+              "in": "loadProfileConfig",
               "kind": "throw",
-              "line": 409
+              "line": 573
             },
             {
-              "in": "parseSeatEntries",
-              "kind": "throw",
-              "line": 438
+              "in": "loadProfileConfig",
+              "kind": "catch",
+              "line": 582
             },
             {
-              "in": "parseSeatEntries",
+              "in": "loadProfileConfig",
               "kind": "throw",
-              "line": 448
+              "line": 583
             },
             {
-              "in": "parseSeatEntries",
+              "in": "loadProfileConfig",
               "kind": "throw",
-              "line": 485
-            },
-            {
-              "in": "parsePreToolStdin",
-              "kind": "throw",
-              "line": 551
+              "line": 590
             },
             {
               "in": "parsePreToolStdin",
               "kind": "throw",
-              "line": 555
+              "line": 917
             },
             {
               "in": "parsePreToolStdin",
               "kind": "throw",
-              "line": 559
+              "line": 921
             },
             {
               "in": "parsePreToolStdin",
               "kind": "throw",
-              "line": 566
+              "line": 925
+            },
+            {
+              "in": "parsePreToolStdin",
+              "kind": "throw",
+              "line": 932
             },
             {
               "in": "parseBashCommand",
               "kind": "throw",
-              "line": 890
+              "line": 1256
+            },
+            {
+              "in": "readDecisionLog",
+              "kind": "catch",
+              "line": 2038
             },
             {
               "in": "safeWriteLog",
               "kind": "catch",
-              "line": 1633
+              "line": 2175
             },
             {
               "in": "runPreTool",
               "kind": "throw",
-              "line": 1649
+              "line": 2191
             },
             {
               "in": "runPreTool",
               "kind": "catch",
-              "line": 1710
+              "line": 2256
             },
             {
               "in": "runPreTool",
               "kind": "catch",
-              "line": 1796
+              "line": 2349
             }
           ],
-          "hash": "bf685aa0a5bac60f64b2975bb0cb489d95960643765bfaef66261eef323b58c3",
+          "hash": "a25d7f2ec29831793337189367848115de51f1dd97006ea9a9159235f15662a0",
           "importsFiles": [
             "packages/cli/src/pretool-rules.ts"
           ],
@@ -896,6 +907,7 @@
             "printRefresh",
             "printRefreshAndon",
             "projectDest",
+            "resolveDefaultStore",
             "resolveStoreForProject",
             "rewritePathsAbsolute",
             "runRefresh",
@@ -905,19 +917,14 @@
           ],
           "failurePaths": [
             {
-              "in": "withFileLock",
+              "in": "resolveDefaultStore",
               "kind": "catch",
-              "line": 217
-            },
-            {
-              "in": "withFileLock",
-              "kind": "throw",
-              "line": 220
+              "line": 84
             },
             {
               "in": "withFileLock",
               "kind": "catch",
-              "line": 229
+              "line": 235
             },
             {
               "in": "withFileLock",
@@ -927,135 +934,150 @@
             {
               "in": "withFileLock",
               "kind": "catch",
-              "line": 250
+              "line": 247
+            },
+            {
+              "in": "withFileLock",
+              "kind": "throw",
+              "line": 256
             },
             {
               "in": "withFileLock",
               "kind": "catch",
-              "line": 255
+              "line": 268
+            },
+            {
+              "in": "withFileLock",
+              "kind": "catch",
+              "line": 273
             },
             {
               "in": "runGit",
               "kind": "throw",
-              "line": 279
+              "line": 297
             },
             {
               "in": "runGit",
               "kind": "throw",
-              "line": 285
+              "line": 303
             },
             {
               "in": "runSnapshotAndMirror",
               "kind": "throw",
-              "line": 324
+              "line": 342
             },
             {
               "in": "runSnapshotAndMirror",
               "kind": "catch",
-              "line": 341
+              "line": 359
             },
             {
               "in": "runSnapshotAndMirror",
               "kind": "catch",
-              "line": 353
+              "line": 371
             },
             {
               "in": "runSnapshotAndMirror",
               "kind": "throw",
-              "line": 360
+              "line": 378
             },
             {
               "in": "runSnapshotAndMirror",
               "kind": "throw",
-              "line": 391
+              "line": 409
             },
             {
               "in": "runSnapshotAndMirror",
               "kind": "throw",
-              "line": 411
+              "line": 429
             },
             {
               "in": "runSnapshotAndMirror",
               "kind": "throw",
-              "line": 421
+              "line": 439
             },
             {
               "in": "runSnapshotAndMirror",
               "kind": "throw",
-              "line": 430
+              "line": 448
             },
             {
               "in": "extractIndexSourceStore",
               "kind": "catch",
-              "line": 502
+              "line": 520
             },
             {
               "in": "resolveStoreForProject",
               "kind": "catch",
-              "line": 533
+              "line": 551
             },
             {
               "in": "runRefresh",
               "kind": "throw",
-              "line": 556
+              "line": 574
             },
             {
               "in": "runRefresh",
               "kind": "throw",
-              "line": 582
+              "line": 584
             },
             {
               "in": "runRefresh",
               "kind": "throw",
-              "line": 589
+              "line": 610
             },
             {
               "in": "runRefresh",
               "kind": "throw",
-              "line": 600
+              "line": 617
             },
             {
               "in": "runRefresh",
               "kind": "throw",
-              "line": 638
+              "line": 628
+            },
+            {
+              "in": "runRefresh",
+              "kind": "throw",
+              "line": 666
             },
             {
               "in": "runRefresh",
               "kind": "catch",
-              "line": 715
+              "line": 743
             },
             {
               "in": "runRefresh",
               "kind": "catch",
-              "line": 718
+              "line": 746
             },
             {
               "in": "runRefresh",
               "kind": "catch",
-              "line": 724
+              "line": 752
             },
             {
               "in": "runRefresh",
               "kind": "throw",
-              "line": 728
+              "line": 756
             },
             {
               "in": "runRefresh",
               "kind": "throw",
-              "line": 729
+              "line": 757
             },
             {
               "in": "dispatchRefresh",
               "kind": "catch",
-              "line": 913
+              "line": 941
             },
             {
               "in": "dispatchRefresh",
               "kind": "throw",
-              "line": 924
+              "line": 953
             }
           ],
-          "hash": "2a4744c2e9c8199b9e8ce6cc70937a6052d5b36dfd43d033e49b11644a943ddc",
+          "hash": "4b31c0186a4db4b422d0fec2f80effb17acd8923fe6fc266c89ad220abac52ea",
           "importNames": [
             {
               "form": "import",
@@ -1220,11 +1242,11 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "80217f4825418115989de7605a60bb6eaa60acc643481af0a394d72f3abdcdb2",
+          "hash": "fb91b4e911248c03a08f97838784061d504dd8fbd4255d87cd8d75fa6765a5d7",
           "importNames": [
             {
               "form": "import",
-              "line": 190,
+              "line": 205,
               "names": [
                 {
                   "name": "parseFrontmatter"
@@ -1239,7 +1261,7 @@
             },
             {
               "form": "import",
-              "line": 191,
+              "line": 206,
               "names": [
                 {
                   "name": "analyzeMemoryMd"
@@ -1293,7 +1315,7 @@
             "makeRefreshSandbox",
             "makeSandbox"
           ],
-          "hash": "cf055aaea1a3f93a3d60c5e4665eeb60213326e46aa35ed6f09eac0dc63dc6a8",
+          "hash": "8683dc4580c9485de994937c638e181578187ee2ebde2b7017c364b24e020212",
           "importNames": [
             {
               "form": "import",
@@ -1321,7 +1343,7 @@
           "path": "packages/cli/src/tests/fixtures.ts"
         },
         {
-          "hash": "745f930d299a258850dca8515e687201158645bae9e519a5e8641812fb69cf7f",
+          "hash": "a34f9c96106ac9f2c8474f60cf6bc2bc699bace951f78c499989cdb60636c516",
           "importsFiles": [
             "packages/cli/src/cli.ts",
             "packages/cli/src/help.ts",
@@ -1331,7 +1353,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "51d9b355a90daa46ed337e85502d7b2ab8dfde985ca43af3013ef7747d38fff2",
+          "hash": "b1148c93fe7f3ef1b2c77c9f083bdd520c551112c7e8946999528f2aa7672877",
           "importsFiles": [
             "packages/cli/src/hook.ts",
             "packages/cli/src/refresh.ts"
@@ -1343,7 +1365,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "0e838c63811ca878e23459657069dd79b567d85f3da96b4dec3d235628dfe249",
+          "hash": "35dc02ea6cd45da8b087c75a9fadd4b335ee0fb3cf62c1c3a1712cf1e504b47e",
           "importOrder": [
             "packages/cli/src/pretool.ts",
             "packages/cli/src/cli.ts",
@@ -1365,7 +1387,15 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "0a9a72a3806fb0fc011c39efbe396c81d14dca53a2633c2784913cf5d0c36e05",
+          "exports": [
+            "scanLinesForHits"
+          ],
+          "hash": "4845810ad358f6cc63c3a5b2fe58e9defcdf8dd7b0bea64541ca0de3335f7280",
+          "path": "packages/cli/src/tests/public-hygiene.test.ts",
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "18534a648a8ed55d7cf7b10532950fb07b5304925c14f8b3a9eba06b88b6437c",
           "importOrder": [
             "packages/cli/src/refresh.ts",
             "packages/cli/src/hook.ts",
@@ -1422,7 +1452,7 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 52,
+          "reads": 49,
           "where": [
             "caller"
           ],
@@ -1450,24 +1480,7 @@
             "caller",
             "home:.ai-loadout/"
           ],
-          "writes": 5
-        },
-        {
-          "reads": 0,
-          "where": [
-            "caller",
-            "home:.ai-loadout/",
-            "home:.claude/"
-          ],
-          "writes": 2
-        },
-        {
-          "reads": 3,
-          "where": [
-            "caller",
-            "home:.claude/"
-          ],
-          "writes": 0
+          "writes": 7
         },
         {
           "reads": 4,
@@ -1513,7 +1526,7 @@
           "writes": 5
         }
       ],
-      "outsideReads": 78,
+      "outsideReads": 72,
       "outsideWrites": 16,
       "role": "code",
       "testRunners": [
@@ -3975,7 +3988,7 @@
               "line": 211
             }
           ],
-          "hash": "f33a4389dcfb3c7b4752b69dd6795ae3493bf7b470c7e0a7be54572621273b80",
+          "hash": "f356985a1518a8a78643ef6fa1da7cd3887aba52d616463803d33f6549d4f105",
           "importNames": [
             {
               "form": "import",
@@ -4645,7 +4658,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "8359c64eef7606c100a72756ab3d391359143cdf4ceacfe11519912e469cb30a",
+          "hash": "d4dc4a282f726680664fe10794f7ef8c5884451c2cffb7ccb3ad9165805f8365",
           "importNames": [
             {
               "form": "import",
@@ -4684,7 +4697,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "db9d8e4715a423207032fc9289760caccfabe3ffed5f0ce353ea02b07c911333",
+          "hash": "92b1ed8f6e93d09baa92830bc1e223df695416efec496d6dff05e607b76443fb",
           "importOrder": [
             "packages/memories/src/parser.ts",
             "packages/memories/src/analyze.ts",
@@ -4717,7 +4730,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "7da2d29df6448951f3d795aac4d6e331a6bcad559d9dcb6614efcce2957bc584",
+          "hash": "569f4044b5ad971366c0d80138debf090ae9ac12d4bfde519e25ce2f24b6745c",
           "importsFiles": [
             "packages/memories/src/analyze.ts",
             "packages/memories/src/index-gen.ts",
@@ -4866,7 +4879,7 @@
               "line": 269
             }
           ],
-          "hash": "60cbd585be5a64d8dc92dbfc9c1622e8b82617db98d33243ab8855c40594ab75",
+          "hash": "abb9838af6e3050e8aab0012253b90eabafd2f17c825cfb1a295a68ffdbd1322",
           "importNames": [
             {
               "form": "import",
@@ -5128,7 +5141,11 @@
           "path": ".gitignore"
         },
         {
-          "hash": "2c352921b1925a7934307a7b87d5034245c2291d8d2ca5fca990fe5fca4ad377",
+          "hash": "7aab7e705ccf0b10e540733bb4de60e32bb386c2f400192861903292cf156840",
+          "path": ".polyglot-pins.json"
+        },
+        {
+          "hash": "5da84dd098870d992b6a409fcc3787ddff4a9e347b5238ee91f67f23bde8c24e",
           "path": "CHANGELOG.md"
         },
         {
@@ -5136,39 +5153,39 @@
           "path": "LICENSE"
         },
         {
-          "hash": "d1cac1f0da085d4c642660698e511d50693b77312267db0bc4360e1a8c532c04",
+          "hash": "ccdfac17cb9c92639b96686596c9440ee88be5a64e8f3be395910587800e5f69",
           "path": "README.es.md"
         },
         {
-          "hash": "08f62c0b5fee6ece2beea93d0889a913bd52c371ed6241bd89d576b87b0b3bed",
+          "hash": "0ee2051792ab319d2d1738fe46f4a1e57339e356ba5a22aab2399b46365bc1e2",
           "path": "README.fr.md"
         },
         {
-          "hash": "042cb5ac4418e94de5a2eee7a887c74a0e679ff407844b4ec76b2d22c98e7330",
+          "hash": "2d4ed4513de8defe6dd553759711e564beb249f08348da5bf04cee62704a41d1",
           "path": "README.hi.md"
         },
         {
-          "hash": "89068bfff7f9225d2fffbdb3030bbaad7d096029bbcead335454d71354b24289",
+          "hash": "2943169d67d931e4d31226cf046246c87b65b2038b67d15ddf0aad27803fd9b0",
           "path": "README.it.md"
         },
         {
-          "hash": "8d3480b5f78603007d4c98dc73573b69746ab779a69f7e7203f619df4d3345c0",
+          "hash": "d63c3999963a9e649bf90a0c412efe46b9a250ce7634d95bfa02ca256bdf9612",
           "path": "README.ja.md"
         },
         {
-          "hash": "f1f23d4dffa5776d59067f153bcaf3e8a11f5e0d23874f7f39be91628fbf093b",
+          "hash": "c6b41b353f65d597867aa5496a15764b87de4d5a686aa2942ed49293fff76c71",
           "path": "README.md"
         },
         {
-          "hash": "aa847ff0a90189ddf85289dcc65130dd106fe0de1278f7bc0fb2198652a6eacb",
+          "hash": "3f4d0b7a8fd0ae1f37fe1b1591166ef263b91b06b901d631220bfb8bba7e94b6",
           "path": "README.pt-BR.md"
         },
         {
-          "hash": "e3265a1490650090946b1b89794bc680ceb38fc2bba622c0524e81966ddbbbbf",
+          "hash": "c513d92d25cea5f812693a2f71f50826c059da634fd4d7bf47ac3e8023dc9c50",
           "path": "README.zh.md"
         },
         {
-          "hash": "c5f87c41139e7cc769a97545ea47cab0c1f081d60585a34488bdb7a73852d3b9",
+          "hash": "b77e8982fa874e4e83ed54681b281faec64ff8408039e3801d71e51c6a0180e6",
           "path": "ROADMAP.md"
         },
         {
@@ -5192,11 +5209,11 @@
           "path": "logo.png"
         },
         {
-          "hash": "fccc4909c5b397cfde88eb75496607f64e3092ce19c8b933341945d258d0c7c8",
+          "hash": "b5c649fc39d485ba93edc0442a97e479aec6f811d5d77911b16e5d0d619c5fe8",
           "path": "package-lock.json"
         },
         {
-          "hash": "ab65b9e7fb211f115daf8751048a0a477baef0168928cafe732289fa9254b602",
+          "hash": "d1752f4453871740299880e84347f9e2a5091bcec833321bbeed8c68f6da7b42",
           "path": "package.json"
         },
         {
@@ -7320,7 +7337,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "60c3d4df9cfb20b81397290001fc987951c9ab485dc97441c6ee03529c98890c",
+          "hash": "81d8bbf5493cb388306b1a9a2479d7028644bd0134b7a0ac59941ab2cd22dd5f",
           "importNames": [
             {
               "form": "import",
@@ -7429,7 +7446,7 @@
           "path": "site/src/content/docs/handbook/architecture.md"
         },
         {
-          "hash": "89e67b79435307507cd7a1264cf9a5744d3eb58302d4d5dc39def6a0a929f1e8",
+          "hash": "c776dca6a3708f0e1575d00b77951d444e6328ee2b3bc16defbb8dddb0849091",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
@@ -7441,11 +7458,11 @@
           "path": "site/src/content/docs/handbook/migration.md"
         },
         {
-          "hash": "9f1fcf2293d55e7699fb50778cbe0d4a98b54a5fbedc36e989047422bc85f90f",
+          "hash": "284dbb5ab6117ea007121f3efb854a082bd685fd992aa34103108123eba8d644",
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
-          "hash": "26766df89d5d688947be11492d41da5959e0545559bc9080e6398a6ac7424e54",
+          "hash": "ac7bab37c96cf180c7d0512ccd2e3eed0ef7097ef8a88fe4e70448e65fb8e444",
           "path": "site/src/content/docs/handbook/rituals.md"
         },
         {
@@ -7554,7 +7571,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "8e05bcd5fd752f702ccef65ef161f117b225f7cefea6c1871a00e5c2cc847f6d",
+          "hash": "8ac4ace14bfb487a766ef98329296bb221eedefe6ccb0de1084bcf95af4c91b0",
           "importNames": [
             {
               "form": "import",
@@ -7787,7 +7804,7 @@
         {
           "boundary": "cli",
           "depth": 0,
-          "files": 22
+          "files": 23
         },
         {
           "boundary": "hook",
@@ -7865,6 +7882,12 @@
           "job": "build-and-test",
           "matched": true,
           "path": "packages/cli/src/tests/pretool.test.ts",
+          "runKind": "executes"
+        },
+        {
+          "job": "build-and-test",
+          "matched": true,
+          "path": "packages/cli/src/tests/public-hygiene.test.ts",
           "runKind": "executes"
         },
         {
@@ -7967,7 +7990,7 @@
           }
         }
       ],
-      "runsCount": 20,
+      "runsCount": 21,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -8023,7 +8046,7 @@
         {
           "coverage": true,
           "dir": "packages/cli",
-          "files": 10,
+          "files": 11,
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
@@ -8219,7 +8242,7 @@
         {
           "boundary": "cli",
           "depth": 0,
-          "files": 23
+          "files": 24
         },
         {
           "boundary": "hook",
@@ -8302,6 +8325,12 @@
         {
           "job": "release",
           "matched": true,
+          "path": "packages/cli/src/tests/public-hygiene.test.ts",
+          "runKind": "executes"
+        },
+        {
+          "job": "release",
+          "matched": true,
           "path": "packages/cli/src/tests/refresh.test.ts",
           "runKind": "executes"
         },
@@ -8372,7 +8401,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 19,
+      "runsCount": 20,
       "secrets": [
         "GITHUB_TOKEN"
       ],
@@ -8432,7 +8461,7 @@
         },
         {
           "dir": "packages/cli",
-          "files": 10,
+          "files": 11,
           "job": "release",
           "runner": "node --test",
           "step": "Test",
@@ -8670,10 +8699,22 @@
   ],
   "engine": "1.26.0",
   "generatedFrom": {
-    "commit": "81c08dfa932530ad6a5d8d562a441742966ff1de",
-    "tracked": 388
+    "commit": "c778d1ca3a23197f95470ebf5732d5f478e596af",
+    "tracked": 390
   },
   "landings": [
+    {
+      "readers": [
+        {
+          "by": "packages/cli/src/tests/public-hygiene.test.ts",
+          "call": "readdirSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": ".claude",
+      "writers": []
+    },
     {
       "readers": [
         {
@@ -8728,6 +8769,18 @@
     {
       "readers": [
         {
+          "by": "packages/cli/src/tests/public-hygiene.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "CHANGELOG.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "packages/cli/src/tests/help.test.ts",
           "call": "readFileSync",
           "confidence": "ast",
@@ -8741,6 +8794,18 @@
         }
       ],
       "target": "README.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/cli/src/tests/public-hygiene.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "ROADMAP.md",
       "writers": []
     },
     {
@@ -8802,6 +8867,12 @@
           "by": "packages/cli/esbuild.config.mjs",
           "call": "readFileSync",
           "confidence": "ast"
+        },
+        {
+          "by": "packages/cli/src/tests/public-hygiene.test.ts",
+          "call": "readdirSync",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "packages/cli",
@@ -8851,6 +8922,12 @@
           "by": "packages/cli/src/pretool-rules.ts",
           "call": "literal",
           "confidence": "ast"
+        },
+        {
+          "by": "packages/cli/src/tests/pretool.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "packages/cli/src/pretool-rules.ts",
@@ -8874,6 +8951,12 @@
           "by": "packages/cli/src/pretool-rules.ts",
           "call": "literal",
           "confidence": "ast"
+        },
+        {
+          "by": "packages/cli/src/tests/pretool.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "packages/cli/src/tests/pretool.test.ts",
@@ -9104,6 +9187,18 @@
     {
       "readers": [
         {
+          "by": "packages/cli/src/tests/public-hygiene.test.ts",
+          "call": "readdirSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
           "confidence": "ast"
@@ -9146,7 +9241,7 @@
       "path": "packages/cli/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "1.1.1"
+      "version": "1.2.0"
     },
     {
       "name": "@mcptoolshop/ai-loadout",
@@ -9621,12 +9716,12 @@
       "name": "@mcptoolshop/loadout-os",
       "purl": "pkg:npm/%40mcptoolshop/loadout-os",
       "repository": "https://github.com/mcp-tool-shop-org/loadout-os",
-      "version": "1.1.1"
+      "version": "1.2.0"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 47,
+  "testFiles": 48,
   "unassigned": [],
   "workspaces": [
     "apps/hook",

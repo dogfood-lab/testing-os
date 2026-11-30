@@ -1,16 +1,16 @@
 # rnd-data: how it works
 
-Mapped at 2026-11-16 from commit f24ee29 by Atlas 1.26.0.
+Mapped at 2026-11-30 from commit 9404eb7 by Atlas 1.26.0.
 
 ## What this is
 
 The raw data behind the studio's research: every run's receipts and outputs, with a manifest per run (rnd-data-run/v1) that pins each file by SHA-256, plus its MIT read-only Python package under src/. (written by a person)
 
-6 parts, mostly shell (79 files), Python (70), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 4 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to PyPI. It deploys a site to GitHub Pages. People run rnd-data.
+6 parts, mostly shell (79 files), Python (70), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and Rust (1). Work enters through 4 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to PyPI. It deploys a site to GitHub Pages. People run rnd-data.
 
-## What changed since 2026-11-12 (b6a3ae3)
+## What changed since 2026-11-25 (890653c)
 
-Nothing structural changed since 2026-11-12; no file changed.
+Nothing structural changed since 2026-11-25; no file changed.
 
 ## What comes in
 
