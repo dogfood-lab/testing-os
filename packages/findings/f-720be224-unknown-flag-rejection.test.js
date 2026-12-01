@@ -62,7 +62,7 @@ function assertBadArgs(stderr, flag) {
     `Next must point at dogfood findings --help; got: ${stderr}`);
 }
 
-/** @pins F-720be224 */
+/** @pins F-720be224 F-26179cb8 */
 describe('F-720be224: findings CLI rejects unrecognized --flags at parse time', () => {
   it('--writ on derive exits 2 and does NOT dry-run', () => {
     const root = emptySandbox('f-720be224-writ-');

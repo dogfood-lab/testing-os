@@ -45,6 +45,7 @@ before(() => {
 
 // ── clean → exit 0 ──────────────────────────────────────────────────
 
+/** @pins F-BACKEND-003 */
 describe('lint --scenario a clean scenario', () => {
   it('reports a clean verdict, prints origin: scenario, and exits 0', async () => {
     const { io, stdout } = makeIo();
