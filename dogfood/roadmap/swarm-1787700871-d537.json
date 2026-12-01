@@ -1296,21 +1296,12 @@
     ]
   },
   "recurrence_stats": {
-    "top_recurring": [
-      {
-        "fingerprint": "a160dfa65dd55e9698420fa1",
-        "description": "Workflow file count violates org rule. This repo contains 4 workflow files (ci.yml, docs-integrity.yml, release.yml, pages.yml) but org rule specifies max 2 per repo. docs-integrity.yml is intentionally separate to avoid running full 2-node matrix on doc-only changes (cost saving), and pages.yml handles GitHub Pages deployment, but the total still exceeds the stated limit.",
-        "run_count": 2,
-        "severity": "MEDIUM",
-        "first_seen": "2026-07-18T12:07:34Z",
-        "last_seen": "2026-08-04T08:22:42Z"
-      }
-    ],
+    "top_recurring": [],
     "recurrence_rate": {
-      "total_runs": 26,
-      "distinct_fingerprints": 2238,
-      "recurring_fingerprints": 1,
-      "recurrence_rate": 0.00044682752457551384,
+      "total_runs": 6,
+      "distinct_fingerprints": 774,
+      "recurring_fingerprints": 0,
+      "recurrence_rate": 0,
       "window_days": null
     }
   },
@@ -1318,183 +1309,183 @@
     "advisory": true,
     "items": [
       {
-        "file": "scripts/check-finding-regression-pins.mjs",
-        "score": 0.0034968056605870824,
-        "components": {
-          "churn": 0.010651808012249882,
-          "recency": 0.3282828282828283,
-          "fragmentation": 1
-        }
-      },
-      {
-        "file": "packages/dogfood-swarm/lib/bounded-json-read.js",
-        "score": 0.0022846299005576404,
-        "components": {
-          "churn": 0.0034269448508364607,
-          "recency": 0.6666666666666666,
-          "fragmentation": 1
-        }
-      },
-      {
-        "file": "packages/dogfood-swarm/stageA-domains-ownership-validation.test.js",
-        "score": 0.0016506227561503945,
-        "components": {
-          "churn": 0.0025533070759201416,
-          "recency": 0.6464646464646464,
-          "fragmentation": 1
-        }
-      },
-      {
-        "file": "site/src/content/docs/handbook/cli-reference.md",
-        "score": 0.00144702198279212,
-        "components": {
-          "churn": 0.001454367272044872,
-          "recency": 0.9949494949494949,
-          "fragmentation": 1
-        }
-      },
-      {
-        "file": "packages/dogfood-swarm/lib/domains.js",
-        "score": 0.0014233813206553012,
-        "components": {
-          "churn": 0.0021679192422288432,
-          "recency": 0.6565656565656566,
-          "fragmentation": 1
-        }
-      },
-      {
-        "file": "packages/dogfood-swarm/lib/error-render.js",
-        "score": 0.0014096887075642237,
-        "components": {
-          "churn": 0.0021145330613463356,
-          "recency": 0.6666666666666666,
-          "fragmentation": 1
-        }
-      },
-      {
         "file": "swarms/PROTOCOL.md",
-        "score": 0.0012188724318738552,
+        "score": 0.000055827972678783965,
         "components": {
-          "churn": 0.0012635431492723735,
+          "churn": 0.0000578740240335038,
           "recency": 0.9646464646464646,
           "fragmentation": 1
         }
       },
       {
-        "file": "packages/dogfood-swarm/cli.js",
-        "score": 0.0008306707399516578,
+        "file": "site/src/content/docs/handbook/cli-reference.md",
+        "score": 0.000026152905016897164,
         "components": {
-          "churn": 0.0025303508693912038,
-          "recency": 0.3282828282828283,
-          "fragmentation": 1
-        }
-      },
-      {
-        "file": "packages/report/status.js",
-        "score": 0.0008256303270416658,
-        "components": {
-          "churn": 0.0025948381707023784,
-          "recency": 0.3181818181818182,
+          "churn": 0.0000262856608799271,
+          "recency": 0.9949494949494949,
           "fragmentation": 1
         }
       },
       {
         "file": "packages/dogfood-swarm/commands/doctor.js",
-        "score": 0.0008162226288031191,
+        "score": 0.00002010789014129626,
         "components": {
-          "churn": 0.00252518875785965,
+          "churn": 0.0000622087851246353,
           "recency": 0.3232323232323232,
           "fragmentation": 1
         }
       },
       {
-        "file": "packages/dogfood-swarm/amend-declared-closures.test.js",
-        "score": 0.0008109712829276063,
+        "file": "packages/dogfood-swarm/lib/domains.js",
+        "score": 0.00001833046008407356,
         "components": {
-          "churn": 0.0025487668892010483,
-          "recency": 0.3181818181818182,
-          "fragmentation": 1
-        }
-      },
-      {
-        "file": "packages/findings/lib/safe-yaml-load.js",
-        "score": 0.0008031190145892096,
-        "components": {
-          "churn": 0.0025240883315660874,
-          "recency": 0.3181818181818182,
-          "fragmentation": 1
-        }
-      },
-      {
-        "file": "packages/dogfood-swarm/commands/status.js",
-        "score": 0.0007728148431666019,
-        "components": {
-          "churn": 0.001177056453438363,
+          "churn": 0.000027918700743435116,
           "recency": 0.6565656565656566,
-          "fragmentation": 1
-        }
-      },
-      {
-        "file": "packages/findings/cli.js",
-        "score": 0.0007202586069141067,
-        "components": {
-          "churn": 0.0010970092628384087,
-          "recency": 0.6565656565656566,
-          "fragmentation": 1
-        }
-      },
-      {
-        "file": "packages/dogfood-swarm/lib/templates.js",
-        "score": 0.0006511831519221409,
-        "components": {
-          "churn": 0.0020145978762591238,
-          "recency": 0.3232323232323232,
           "fragmentation": 1
         }
       },
       {
         "file": "packages/dogfood-swarm/commands/verify.js",
-        "score": 0.000583257965154254,
+        "score": 0.000012194864059776036,
         "components": {
-          "churn": 0.0017766934938544968,
+          "churn": 0.00003714743205901008,
           "recency": 0.3282828282828283,
           "fragmentation": 1
         }
       },
       {
-        "file": "packages/verify/validators/policy.js",
-        "score": 0.0005576557546215098,
+        "file": "packages/dogfood-swarm/commands/status.js",
+        "score": 0.000003074914840943076,
         "components": {
-          "churn": 0.0017526323716676024,
-          "recency": 0.3181818181818182,
+          "churn": 0.000004683331834667147,
+          "recency": 0.6565656565656566,
+          "fragmentation": 1
+        }
+      },
+      {
+        "file": "packages/dogfood-swarm/cli.js",
+        "score": 0.0000021968432507278955,
+        "components": {
+          "churn": 0.000006691922517601897,
+          "recency": 0.3282828282828283,
+          "fragmentation": 1
+        }
+      },
+      {
+        "file": "packages/dogfood-swarm/lib/templates.js",
+        "score": 0.0000021201290003090882,
+        "components": {
+          "churn": 0.0000065591490947062425,
+          "recency": 0.3232323232323232,
           "fragmentation": 1
         }
       },
       {
         "file": "packages/dogfood-swarm/persist-results.js",
-        "score": 0.0005161948355639584,
+        "score": 0.0000018407934556111064,
         "components": {
-          "churn": 0.0015485845066918753,
-          "recency": 0.3333333333333333,
-          "fragmentation": 1
-        }
-      },
-      {
-        "file": "packages/dogfood-swarm/commands/receipt.js",
-        "score": 0.00042816269025033047,
-        "components": {
-          "churn": 0.0012844880707509915,
+          "churn": 0.0000055223803668333195,
           "recency": 0.3333333333333333,
           "fragmentation": 1
         }
       },
       {
         "file": "packages/dogfood-swarm/dispatch-prompt-schema.test.js",
-        "score": 0.0002910722280639197,
+        "score": 1.9572133040400016e-7,
         "components": {
-          "churn": 0.0009147984310580334,
+          "churn": 6.151241812697148e-7,
           "recency": 0.3181818181818182,
           "fragmentation": 1
+        }
+      },
+      {
+        "file": ".github/dependabot.yml",
+        "score": 0,
+        "components": {
+          "churn": 0.000024727992087042535,
+          "recency": 0.32659932659932656,
+          "fragmentation": 0
+        }
+      },
+      {
+        "file": ".github/workflows/atlas-render.yml",
+        "score": 0,
+        "components": {
+          "churn": 0.0002527750302231014,
+          "recency": 0,
+          "fragmentation": 0
+        }
+      },
+      {
+        "file": ".github/workflows/ci.yml",
+        "score": 0,
+        "components": {
+          "churn": 0.0001450042183045325,
+          "recency": 0.6531986531986531,
+          "fragmentation": 0
+        }
+      },
+      {
+        "file": ".github/workflows/ingest.yml",
+        "score": 0,
+        "components": {
+          "churn": 0.0000012520502322553181,
+          "recency": 0,
+          "fragmentation": 0
+        }
+      },
+      {
+        "file": ".github/workflows/pages.yml",
+        "score": 0,
+        "components": {
+          "churn": 0.000011994921534759437,
+          "recency": 0,
+          "fragmentation": 0
+        }
+      },
+      {
+        "file": ".github/workflows/release.yml",
+        "score": 0,
+        "components": {
+          "churn": 0.00005277676968217711,
+          "recency": 0.3164983164983165,
+          "fragmentation": 0
+        }
+      },
+      {
+        "file": ".github/workflows/self-dogfood.yml",
+        "score": 0,
+        "components": {
+          "churn": 0.0000019703579352225124,
+          "recency": 0,
+          "fragmentation": 0
+        }
+      },
+      {
+        "file": "CHANGELOG.md",
+        "score": 0,
+        "components": {
+          "churn": 0.0006169163423791579,
+          "recency": 0,
+          "fragmentation": 0
+        }
+      },
+      {
+        "file": "CLAUDE.md",
+        "score": 0,
+        "components": {
+          "churn": 0.00014892995234241525,
+          "recency": 0,
+          "fragmentation": 0
+        }
+      },
+      {
+        "file": "CONTRIBUTING.md",
+        "score": 0,
+        "components": {
+          "churn": 0.000012681021583098735,
+          "recency": 0,
+          "fragmentation": 0
         }
       }
     ]
@@ -1530,12 +1521,7 @@
     {
       "kind": "theme",
       "text": "TRAJECTORY — Build up the dashboard with more visual components that represent the data in useful ways: trend lines over time, drain-meter progress, ledger movement between compiles, fleet freshness. Each swarm cycle should move this visibly. Retire this note when the Director calls the dashboard done.",
-      "expires": "2026-10-16"
-    },
-    {
-      "kind": "open-question",
-      "text": "TRAJECTORY — Fold environment health-checks (the claude-guardian job: disk free, log and control-plane bloat, worktree residue) into swarm doctor's preflight. Direction chosen: extend doctor, do not fork the guardian repo. Retire this note when the doctor extension ships.",
-      "expires": "2026-10-16"
+      "expires": "2027-03-01"
     }
   ],
   "expired_notes": [],

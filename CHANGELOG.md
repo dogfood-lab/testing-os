@@ -4,6 +4,10 @@ All notable changes to `testing-os` are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.26.2] - 2026-12-01
+
+- chore(release): re-affirm `SHIP_GATE.md`, `SCORECARD.md`, `CLAUDE.md`, and `README.md` version stamps for `v1.26.2` lockstep npm/GHCR publish (carrying all `v1.26.1` fixes `#190`–`#203`)
+
 ## [1.26.1] - 2026-12-01
 
 - fix(atlas): refuse symlinked exported maps and prevent NTFS junction escape (#170) (#190)
