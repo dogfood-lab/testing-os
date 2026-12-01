@@ -50,6 +50,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PERSIST_RESULTS_SRC = readFileSync(join(__dirname, '..', 'persist-results.js'), 'utf-8');
 
+/** @pins F-1f7f9de8 */
 describe('F-1f7f9de8 — persist-results.js ingest call never builds a shell command string', () => {
   it('GATE: no execSync( call in persist-results.js — execFileSync with an argv array only', () => {
     assert.doesNotMatch(

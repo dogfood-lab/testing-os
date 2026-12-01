@@ -69,6 +69,7 @@ function listJsFiles(root) {
 // `unsafeSegment` (or its productized UNSAFE_SEGMENT / isUnsafeSegment).
 // ─────────────────────────────────────────────────────────────────
 
+/** @pins F-916867-005 */
 describe('F-916867-005 — only the shared helper defines unsafeSegment', () => {
   it('no file under packages/** redefines the unsafeSegment regex inline', () => {
     // Match an inline (re-)definition of the regex by a `const|let|var` named
@@ -137,6 +138,7 @@ describe('F-916867-005 — only the shared helper defines unsafeSegment', () => 
 // Behavior — positive + negative cases for the regex.
 // ─────────────────────────────────────────────────────────────────
 
+/** @pins F-916867-005 */
 describe('F-916867-005 — isUnsafeSegment behavior', () => {
   it('rejects `..` traversal substrings', () => {
     assert.equal(isUnsafeSegment('..'), true);

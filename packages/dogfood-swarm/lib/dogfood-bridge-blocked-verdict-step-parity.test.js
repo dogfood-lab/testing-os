@@ -181,6 +181,7 @@ function assertConsistent(submission, label) {
     `[${label}] F-33941cd2: verdict 'partial' must carry at least one non-'pass' step — a 'partial' record whose steps are ALL 'pass' is self-contradictory in the same way an all-pass 'blocked' record is`);
 }
 
+/** @pins F-8451abe4 */
 describe('F-8451abe4 — the synthesized dispatch step and the wave verdict are driven by the same condition', () => {
   it('zero agents + a real verification receipt: blocked verdict now carries the synthesized blocked step ALONGSIDE the passing verification step', () => {
     const exp = makeExport({

@@ -116,6 +116,7 @@ function dropLedgerLineFor(repoRoot, relPath) {
   writeFileSync(manifestPath, kept.join('\n') + '\n', 'utf-8');
 }
 
+/** @pins F-29134790 */
 describe('F-29134790 — adoption boundary for pre-chain records', () => {
   it('CORE PIN: pre-chain records + one genuine torn write — only the torn write is an orphan', () => {
     setup();
@@ -228,6 +229,7 @@ describe('F-29134790 — adoption boundary for pre-chain records', () => {
   });
 });
 
+/** @pins F-1907b2bc */
 describe('F-1907b2bc — a no-integrity record must also pass a timestamp plausibility check before pre_adoption', () => {
   it('CORE PIN: a no-integrity record whose OWN timestamp is AFTER the adoption date is a genuine orphan, not pre_adoption', () => {
     setup();

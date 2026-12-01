@@ -81,6 +81,7 @@ const LEGITIMATE_CODE_EXAMPLE =
 // hazard, shape-equivalent to F-de02ea22's real 1-occurrence proof.
 const ODD_STRAY_FENCE = 'a lone ``` mid-sentence, never closed, unlike a real fence';
 
+/** @pins F-01458fdb */
 describe('fenceSafe — an evenly-paired fenced code example survives readable (F-01458fdb)', () => {
   it('a well-formed fenced JS example in a RECOMMENDATION is byte-identical after buildAmendPrompt — no longer mangled', () => {
     const prompt = buildAmendPrompt({
@@ -140,6 +141,7 @@ describe('fenceSafe — an evenly-paired fenced code example survives readable (
   });
 });
 
+/** @pins F-019d40b2 */
 describe('fenceSafe — an odd (unpaired) stray fence is still neutralized (F-01458fdb narrowing does not weaken F-019d40b2)', () => {
   it('an ODD-count stray fence in a recommendation no longer survives literally — still neutralized', () => {
     const prompt = buildAmendPrompt({

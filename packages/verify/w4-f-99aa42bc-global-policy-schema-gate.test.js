@@ -47,6 +47,7 @@ function collectIo() {
   };
 }
 
+/** @pins F-99aa42bc */
 describe('F-99aa42bc — preview CLI schema-gates the global policy like production', () => {
   it('a parses-but-schema-invalid global policy is an operator error (exit 2), never silently applied', async () => {
     await withTempRoot('just_a_string: true\nnot_a_policy_field: 12\n', async (root) => {

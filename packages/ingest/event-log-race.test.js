@@ -180,6 +180,7 @@ describe('appendEvent — in-process serial smoke-test (W3-PIPE-001)', () => {
 // interleaving, not true multi-process).
 // ─────────────────────────────────────────────────────────────────────
 
+/** @pins F-PIPELINE-011 */
 describe('appendEvent — multi-process concurrency (W3-PIPE-001)', () => {
   before(setupTestRoot);
   after(teardownTestRoot);

@@ -25,6 +25,7 @@ import { buildSeatEnv } from './lib/case-file/prism-jury.js';
 
 const HIJACK_KEYS = ['GOOGLE_API_KEY', 'OPENAI_API_KEY', 'ANTHROPIC_API_KEY', 'OPENROUTER_API_KEY'];
 
+/** @pins F-da670b34 */
 describe('buildSeatEnv — an ALLOWLIST closes the whole unnamed-var class (F-da670b34)', () => {
   it('blocks ambient provider keys that would hijack the route or spend money', () => {
     const base = Object.fromEntries(HIJACK_KEYS.map(k => [k, `real-${k}`]));

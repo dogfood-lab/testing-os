@@ -57,6 +57,7 @@ function policyWithRules(rules) {
   return { defaults: {}, global_rules: rules };
 }
 
+/** @pins F-3ef6b03e */
 describe('PROACT-VERIFY-002 / F-3ef6b03e: unenforced severity:reject rule throws operational, not submission-bad', () => {
   it('an UNKNOWN reject rule id THROWS an actionable diagnostic naming the rule (not a returned error)', () => {
     const submission = structuredClone(pilot0);

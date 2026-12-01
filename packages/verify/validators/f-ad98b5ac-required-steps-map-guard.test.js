@@ -23,6 +23,7 @@ import assert from 'node:assert/strict';
 
 import { validateRequiredSteps } from './steps.js';
 
+/** @pins F-ad98b5ac */
 describe('F-ad98b5ac: validateRequiredSteps map build tolerates malformed elements', () => {
   it('POSITIVE: a null element in step_results does not throw a TypeError', () => {
     const scenarioResult = {

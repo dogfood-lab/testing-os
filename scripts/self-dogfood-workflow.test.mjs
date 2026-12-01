@@ -89,6 +89,7 @@ test('self-dogfood.yml parses as YAML', () => {
   assert.ok('workflow_dispatch' in on, 'must keep workflow_dispatch as a manual fallback');
 });
 
+/** @pins F-84b11aa9 */
 test('F-84b11aa9: the concurrency group is keyed on the triggering run, not github.ref, and does not cancel in progress', () => {
   // Under a workflow_run event github.ref is ALWAYS the default-branch ref
   // (this file's Build-submission step documents the identical property for
@@ -120,6 +121,7 @@ test('F-84b11aa9: the concurrency group is keyed on the triggering run, not gith
   );
 });
 
+/** @pins F-CI-SELF-DOGFOOD-001 */
 test('F-CI-SELF-DOGFOOD-001: job carries contents: write and no DOGFOOD_TOKEN remains', () => {
   const text = readFileSync(workflowPath, 'utf8');
   // POST /dispatches requires contents: write on the workflow token. A
@@ -174,6 +176,7 @@ test('F-CI-SELF-DOGFOOD-001: the `ingest:` head-commit loop guard is present in 
   );
 });
 
+/** @pins F-87dfc8e6 */
 test('F-87dfc8e6: the workflow_run leg rejects fork-originated runs and non-push-triggered CI runs', () => {
   // Untrusted-input privilege boundary. workflow_run fires in the BASE
   // repo's context after a fork PR's CI run completes (the documented "pwn

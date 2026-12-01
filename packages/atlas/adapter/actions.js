@@ -19,7 +19,7 @@ const PER_KIND = 10;
 const LISTED = 50;
 const SUGGESTION_LINES = 100;
 
-const WARNING_CODES = new Set(['ATLAS_DOOR_TOOLCHAIN', 'ATLAS_DOOR_LOCKFILE_PLATFORM']);
+const WARNING_CODES = new Set(['ATLAS_DOOR_TOOLCHAIN', 'ATLAS_DOOR_LOCKFILE_PLATFORM', 'ATLAS_DOOR_UNPARSED']);
 
 export function inActions(env = process.env) {
   return env.GITHUB_ACTIONS === 'true';

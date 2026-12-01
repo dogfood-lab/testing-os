@@ -66,6 +66,7 @@ test('Starlight handbook accent (--sl-color-accent) matches the verified logo co
   );
 });
 
+/** @pins F-e4a24655 */
 test('Site-theme landing accent (--color-accent) matches the verified logo color', (t) => {
   // The upstream theme.css is a node_modules file. If the dep isn't installed
   // (fresh checkout, no `npm ci` in site/), we skip rather than failing — the

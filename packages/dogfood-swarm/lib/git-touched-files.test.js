@@ -57,6 +57,7 @@ function commitAll(repoPath, message) {
   git(repoPath, ['commit', '-q', '-m', message]);
 }
 
+/** @pins F-60a257a6 */
 describe('getActualTouchedFiles — rename/copy source path (F-60a257a6)', () => {
   it('a rename WITH a content edit (RM status) reports the source as deleted, not just the destination', () => {
     const repoPath = mkdtempSync(join(tmpdir(), 'git-touched-rename-'));

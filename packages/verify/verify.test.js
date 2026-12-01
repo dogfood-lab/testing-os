@@ -410,6 +410,7 @@ describe('full verifier pipeline (pilot 0)', () => {
     assert.ok(record.verification.rejection_reasons.some(r => r.includes('provenance')));
   });
 
+  /** @pins F-82429f90 */
   it('propagates a thrown provenance fault as a coded operational error [F-VERIFY-001 / F-82429f90]', async () => {
     // verify-A-002: the real adapters THROW on operational provider faults
     // (429 rate-limit, 5xx outage, 401/403 token). F-82429f90 (wave 4):
@@ -693,6 +694,7 @@ describe('null submission produces persistable rejection record', () => {
 // violation. hasFilablePathIdentity() re-derives filability from `submission`
 // directly instead of trusting WHICH schema rule fired.
 
+/** @pins F-4036ae25 */
 describe('_skipPersist fires only when repo/run_id/timing.finished_at are unfilable (F-4036ae25)', () => {
   it('does NOT set _skipPersist when the schema violation is on an unrelated field', async () => {
     const bad = structuredClone(pilot0);

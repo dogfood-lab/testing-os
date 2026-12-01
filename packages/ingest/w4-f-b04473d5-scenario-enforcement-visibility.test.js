@@ -39,6 +39,7 @@ before(() => {
   pilot0 = JSON.parse(readFileSync(resolve(__dirname, '../verify/fixtures/pilot-0-submission.json'), 'utf-8'));
 });
 
+/** @pins F-b04473d5 */
 describe('F-b04473d5 — resolveScenarioFetcherDecision names every skip class', () => {
   it('active path: github + real provenance + token → active:true, reason:null, fetcher present', () => {
     const d = resolveScenarioFetcherDecision(realProvenance, githubSubmission, ENV);
@@ -75,6 +76,7 @@ describe('F-b04473d5 — resolveScenarioFetcherDecision names every skip class',
   });
 });
 
+/** @pins F-b04473d5 */
 describe('F-b04473d5 — the CLI emits a scenario_enforcement NDJSON event', () => {
   it('stub-provenance verify-only run logs active:false with the reason and scenario_count', () => {
     const child = spawnSync(

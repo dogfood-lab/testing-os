@@ -906,6 +906,31 @@ test('F-b00fb0d0: an id positioned after a template-literal interpolation in a t
   assert.equal(declaredEquivalent.pins.some((p) => p.id === entry.targetId), true, 'a real @pins tag for the same scenario must be credited');
 });
 
+// Same rationale as the F-6573391e/F-b00fb0d0 pair above: these two findings'
+// only coverage would otherwise be a row inside the generic corpus `for`
+// loop, which cannot carry a per-iteration @pins tag. Dedicated, self-citing
+// tests instead.
+
+/** @pins F-e003b1fb */
+test('F-e003b1fb: an escaped quote inside a single-quoted test title never truncates the declared-tag scan into reading the title as comment-shaped text', () => {
+  const entry = PIN_DECLARATION_CORPUS.find((e) => e.name === 'escaped-quote-title');
+  assert.ok(entry, "expected the corpus to carry this finding's fixture");
+  const evasion = scanFileForDeclaredPins('x.test.js', entry.evasionCode);
+  assert.equal(evasion.pins.some((p) => p.id === entry.targetId), false, 'a bare title containing an escaped quote and an id must credit nothing — the declared-tag mechanism never inspects title text for ids, so the pre-wave-16 escape-blind-regex truncation bug cannot resurface here');
+  const declaredEquivalent = scanFileForDeclaredPins('x.test.js', entry.declaredCode);
+  assert.equal(declaredEquivalent.pins.some((p) => p.id === entry.targetId), true, 'a real @pins tag immediately above the same escaped-quote-titled test must still be credited');
+});
+
+/** @pins F-ec9622fd */
+test('F-ec9622fd: a title match sitting above a genuinely empty callback earns no credit under the declared-tag mechanism', () => {
+  const entry = PIN_DECLARATION_CORPUS.find((e) => e.name === 'title-prose-empty-body');
+  assert.ok(entry, "expected the corpus to carry this finding's fixture");
+  const evasion = scanFileForDeclaredPins('x.test.js', entry.evasionCode);
+  assert.equal(evasion.pins.some((p) => p.id === entry.targetId), false, 'an id spelled only in the test title, with no @pins tag, must not be credited merely because the title mentions it');
+  const declaredEquivalent = scanFileForDeclaredPins('x.test.js', entry.declaredCode);
+  assert.equal(declaredEquivalent.pins.some((p) => p.id === entry.targetId), true, 'a real @pins tag above the same (now-asserting) test must be credited');
+});
+
 // ─────────────────────────────────────────────────────────────────────────
 // Metamorphic relations (dispatch C9, findings 26/27) — permanent CI
 // assertions, run generically over every corpus declaredCode fixture.

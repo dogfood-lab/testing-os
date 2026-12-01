@@ -135,6 +135,7 @@ describe('INGEST-PROACT-001 — orphan reconciliation', () => {
     assert.equal(result.orphans.length, 0, 'no orphans on a clean chain');
   });
 
+  /** @pins F-d4bcf5d0 */
   it('shared run_id, different paths: a torn accepted-record write behind an already-ledgered rejected record for the SAME run_id is still an orphan', () => {
     // F-d4bcf5d0: the exact proven scenario. A single run_id legitimately owns
     // TWO on-disk records at TWO different paths — a prior rejection at

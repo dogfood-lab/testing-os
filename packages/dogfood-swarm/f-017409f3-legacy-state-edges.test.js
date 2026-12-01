@@ -20,6 +20,7 @@ import assert from 'node:assert/strict';
 
 import { canTransition } from './lib/wave-state-machine.js';
 
+/** @pins F-017409f3 */
 describe('canTransition — legacy source states are movable (F-017409f3)', () => {
   it('pending -> dispatched is allowed (redrive can resume a legacy fixture-driven wave)', () => {
     assert.equal(canTransition('pending', 'dispatched').allowed, true);

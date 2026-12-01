@@ -121,6 +121,7 @@ function parseStageEvents(captured) {
 // F-252714-058 — verify-only public entrypoint
 // ─────────────────────────────────────────────────────────────────
 
+/** @pins F-252714-058 */
 describe('F-252714-058 — verifyOnly() runs the pipeline without persisting', () => {
   it('valid submission: returns assembled record + would_persist_to, no files written', async () => {
     setupTestRoot();
@@ -299,6 +300,7 @@ describe('F-252714-058 — --verify-only CLI flag', () => {
 // F-252714-061 — correlation_id pinned across all stages
 // ─────────────────────────────────────────────────────────────────
 
+/** @pins F-252714-061 */
 describe('F-252714-061 — correlation_id pinned across every ingest stage', () => {
   it('valid submission: correlation_id == run_id, present on every emitted event', async () => {
     setupTestRoot();

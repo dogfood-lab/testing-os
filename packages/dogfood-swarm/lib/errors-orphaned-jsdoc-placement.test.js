@@ -38,6 +38,7 @@ import { StateMachineRejectionError, DispatchPreconditionError } from './errors.
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SRC = readFileSync(join(__dirname, 'errors.js'), 'utf-8');
 
+/** @pins F-e0fb3761 */
 describe('errors.js — StateMachineRejectionError JSDoc sits above its own class (F-e0fb3761)', () => {
   it('GATE: a JSDoc block\'s closing `*/` immediately precedes `export class StateMachineRejectionError`', () => {
     const classMatch = SRC.match(/export class StateMachineRejectionError/);

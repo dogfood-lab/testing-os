@@ -89,6 +89,7 @@ function assertObjectPrototypeClean(label) {
   assert.deepEqual(polluted, [], `${label}: Object.prototype must carry no extra own properties; found ${JSON.stringify(polluted)}`);
 }
 
+/** @pins F-9b53dc33 */
 describe('F-9b53dc33: loadPolicies keeps a "__proto__" repo as a literal own key', () => {
   let root;
   beforeEach(() => {

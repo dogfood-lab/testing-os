@@ -119,6 +119,7 @@ afterEach(() => {
   rmSync(TEST_ROOT, { recursive: true, force: true });
 });
 
+/** @pins F-41872706 */
 describe('F-41872706: verify_complete distinguishes loaded gates from declared scenarios', () => {
   it('ingest() emits scenarios_loaded + required_steps_gates_fired reflecting the loaded, not declared, count', async () => {
     setupTestRoot();

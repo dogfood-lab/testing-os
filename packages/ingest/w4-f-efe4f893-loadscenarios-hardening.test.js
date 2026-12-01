@@ -56,6 +56,7 @@ function countingFetcher(result = { scenario: null, reason: 'not_found' }) {
   };
 }
 
+/** @pins F-efe4f893 */
 describe('F-efe4f893 — loadScenarios is defensive against malformed pre-schema-gate input', () => {
   it('a [null] entry never crashes and never fetches — typed malformed_entry error', async () => {
     const fetcher = countingFetcher();

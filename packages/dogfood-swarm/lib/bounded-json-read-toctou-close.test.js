@@ -72,6 +72,7 @@ let TEST_ROOT;
 beforeEach(() => { TEST_ROOT = mkdtempSync(join(tmpdir(), 'bounded-toctou-')); });
 afterEach(() => { rmSync(TEST_ROOT, { recursive: true, force: true }); });
 
+/** @pins F-a89f89f7 */
 describe('readBoundedFromFd — the READ is bounded, not just the post-hoc check (F-a89f89f7)', () => {
   it('stops within one chunk of the cap when the file grows past it after the fd was opened', () => {
     const p = join(TEST_ROOT, 'growing.json');

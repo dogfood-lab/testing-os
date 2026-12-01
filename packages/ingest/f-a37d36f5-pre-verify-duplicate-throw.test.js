@@ -75,6 +75,7 @@ afterEach(() => {
   rmSync(TEST_ROOT, { recursive: true, force: true });
 });
 
+/** @pins F-a37d36f5 */
 describe('F-a37d36f5: isDuplicate() no longer crashes ingest() before verify() can run', () => {
   it('a malformed repo ("a/b/c") lets verify() run and correctly compute a schema: rejection reason', async () => {
     setupTestRoot();

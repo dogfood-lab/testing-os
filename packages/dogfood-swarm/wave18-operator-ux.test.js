@@ -81,6 +81,7 @@ function suppressWarn(fn) {
   try { return fn(); } finally { console.warn = orig; }
 }
 
+/** @pins F-091578-034 */
 describe('findings-digest — F-091578-034 3-way empty-state disambiguation', () => {
   it('scenario (a) clean wave: well-formed outputs, 0 findings → exit 0 + "All clear"', () => {
     const outputs = [

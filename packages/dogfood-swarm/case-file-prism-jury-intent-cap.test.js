@@ -28,6 +28,7 @@ const BASE_PAYLOAD = {
   rubric: { objective: 'x', acceptance_criteria: [{ id: 'AC-1', check: 'x' }] },
 };
 
+/** @pins F-ca495e53 */
 describe('buildCriterionIntent — the mandatory head is measured before the budget is spent (F-ca495e53)', () => {
   it('throws a structured error when the MANDATORY head alone exceeds the intent cap', () => {
     const oversized = { ...BASE_PAYLOAD, rubric: { ...BASE_PAYLOAD.rubric, objective: 'x'.repeat(MAX_INTENT_CHARS) } };

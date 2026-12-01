@@ -61,6 +61,7 @@ function makeRepoRoot(repoPolicyText) {
   return root;
 }
 
+/** @pins F-65d4d6dd */
 describe('F-65d4d6dd: CLI preview matches ingest on broken repo policies', () => {
   it('rejects when the repo policy parses but is schema-invalid (was: silent ACCEPTED)', async () => {
     // Parses cleanly; violates policy.schema.json (unknown top-level key +

@@ -315,6 +315,7 @@ function makeCliFixture(t) {
   return dir;
 }
 
+/** @pins F-b27d6c0c */
 test('F-b27d6c0c: an execSync failure on `tsc --build` prints the structured message and exits 1, no raw stack', (t) => {
   const fixtureRoot = makeCliFixture(t);
   const res = spawnSync(process.execPath, [resolve(fixtureRoot, 'scripts/build.mjs')], {

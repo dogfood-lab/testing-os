@@ -1415,6 +1415,7 @@ test('F-W1-CI-006: main-entry guard uses pathToFileURL(process.argv[1]).href ===
   assert.doesNotMatch(guardLine, /endsWith|`file:\/\/\$\{/, 'main-entry guard must not revert to the file://${process.argv[1]} + endsWith fallback (F-W1-CI-006)');
 });
 
+/** @pins F-W1-CI-006 */
 test('F-W1-CI-006: --help invokes the main-entry block, prints Usage, exits 0', () => {
   const targetScript = resolve(repoRoot, 'scripts/check-finding-regression-pins.mjs');
   const result = spawnSync(process.execPath, [targetScript, '--help'], { cwd: repoRoot, encoding: 'utf8' });

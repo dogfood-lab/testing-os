@@ -160,6 +160,7 @@ test('lockfile rewrite preserves 2-space indent + trailing newline', (t) => {
   assert.match(raw, /\n  "lockfileVersion": 3,/);
 });
 
+/** @pins F-c03b121c */
 test('F-c03b121c: a version block containing TWO vX.Y.Z tokens throws loudly instead of stamping/validating only the first', (t) => {
   // VERSION_TOKEN_REGEX is single-match: with two tokens in the block, only
   // the FIRST is stamped/checked — a compound line like
@@ -230,6 +231,7 @@ test('F-W1-CI-007: main-entry guard uses pathToFileURL(process.argv[1]).href ===
   );
 });
 
+/** @pins F-W1-CI-007 */
 test('F-W1-CI-007: `--check` invokes the main-entry block on a real script invocation (proves isMain fires), exits 0 on the in-sync live tree', () => {
   const targetScript = resolve(repoRoot, 'scripts/sync-version.mjs');
   const result = spawnSync(process.execPath, [targetScript, '--check'], {

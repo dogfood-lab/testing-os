@@ -42,6 +42,7 @@ function scenarioDef(requiredSteps) {
   return { success_criteria: { required_steps: requiredSteps } };
 }
 
+/** @pins F-3bfc2885 */
 describe('F-3bfc2885: required_steps enforcement wired into verify()', () => {
   it('rejects when a required step has no matching step_result', async () => {
     const scenarios = new Map([

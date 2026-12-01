@@ -620,6 +620,7 @@ describe('Dedupe key computation', () => {
     assert.notEqual(a, b);
   });
 
+  /** @pins F-112c88a4 */
   it('a "::" inside a field value cannot forge a false boundary between two different tuples (F-112c88a4)', () => {
     // Sibling of generateFindingId's own boundary-collision fix
     // (findings-A-002, see ids.js): a naive '::'-joined key lets a
@@ -1150,6 +1151,7 @@ import { parseRejectionReason } from '@dogfood-lab/verify';
 // input), so the final test in this block source-scans rules.js for the
 // retired call shape as a structural pin.
 
+/** @pins F-e1d45d27 */
 describe('Regression: rules.js schema:/policy: routes through parseRejectionReason (F-e1d45d27)', () => {
   const schemaRule = getRuleById('rule-schema-rejection');
   const policyRule = getRuleById('rule-policy-rejection');

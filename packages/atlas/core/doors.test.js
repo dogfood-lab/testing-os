@@ -50,8 +50,14 @@ describe('doors', () => {
     );
   });
 
-  it('records a workflow that does not parse and maps the others', () => {
-    assert.deepEqual(door('broken.yml'), { file: '.github/workflows/broken.yml', name: 'broken', parseError: true });
+  it('records a workflow that does not parse, with the line the yaml parser stopped at, and maps the others', () => {
+    assert.deepEqual(door('broken.yml'), {
+      file: '.github/workflows/broken.yml',
+      name: 'broken',
+      parseError: true,
+      parseErrorLine: 3,
+      parseErrorMessage: 'Flow sequence in block collection must be sufficiently indented and end with a ]',
+    });
     assert.equal(doors.filter((item) => item.parseError).length, 1);
   });
 

@@ -45,6 +45,7 @@ function runCli(repoRoot) {
   }
 }
 
+/** @pins F-2130e264 */
 describe('F-2130e264: missing-index branch names the recovery action', () => {
   it('POSITIVE: a fresh checkout (no index) exits 1 with "Index not found" + a recovery hint naming ingest', () => {
     // Sandbox with NO indexes/latest-by-repo.json — the fresh-checkout state.

@@ -340,12 +340,22 @@ function readDoor(repoPath, file, repo, asWorkflow = null) {
   try {
     text = storedText(readFileSync(join(repoPath, file), 'utf8'));
     doc = parse(text);
-  } catch {
-    return { file, name: fallback, parseError: true };
+  } catch (err) {
+    return { file, name: fallback, parseError: true, ...parseErrorFields(err) };
   }
-  if (!isMapping(doc)) return { file, name: fallback, parseError: true };
+  if (!isMapping(doc)) return { file, name: fallback, parseError: true, parseErrorLine: 1 };
   if (asWorkflow) return { ...readWorkflow(repoPath, file, repo, asWorkflow(doc, file), fallback, text), kind: 'action' };
   return readWorkflow(repoPath, file, repo, doc, fallback, text, { runtime: true });
+}
+
+// Where the yaml parser stopped, 1-based, and a short sentence of what
+// stopped it: GitHub shows the same file as failing to run, but names
+// neither, so a door notice (ATLAS_DOOR_UNPARSED) is the only place a
+// person sees either one.
+function parseErrorFields(err) {
+  const line = err?.linePos?.[0]?.line;
+  const message = typeof err?.message === 'string' ? err.message.split('\n')[0].replace(/\s+at line \d+, column \d+:?$/, '').trim() : '';
+  return { parseErrorLine: typeof line === 'number' ? line : 1, ...(message ? { parseErrorMessage: message } : {}) };
 }
 
 function readWorkflow(repoPath, file, repo, doc, fallback, text, { runtime = false } = {}) {

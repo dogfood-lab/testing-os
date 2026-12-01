@@ -71,6 +71,7 @@ describe('F_ID_PATTERN', () => {
   // prefixed (see F_ID_PATTERN's own JSDoc for the full account) — and
   // the pre-fix pattern matched only the first. These are the widening's
   // load-bearing positive cases.
+  /** @pins F-3ec5b54f */
   describe('F-3ec5b54f: hash-style ids (F-xxxxxxxx, 8 lowercase hex)', () => {
     it('matches a standalone hash id', () => {
       F_ID_PATTERN.lastIndex = 0;
@@ -503,6 +504,7 @@ describe('walkSourceFiles', () => {
     }
   });
 
+  /** @pins F-5eafee44 */
   it('F-5eafee44: finds .yml and .yaml files alongside the JS/TS extensions', () => {
     const root = makeFixture({
       'src/a.js': '// F-100000-001',
@@ -523,6 +525,7 @@ describe('walkSourceFiles', () => {
     }
   });
 
+  /** @pins F-PORT-002 */
   it('always skips dot-prefixed dirs, even ones absent from skipDirs (F-PORT-002)', () => {
     // Pins the real rule the dead `&& !skipDirs.has(...)` clause obscured:
     // there is no opt-in for dot-dirs. A custom skipDirs that does NOT list a

@@ -106,6 +106,7 @@ function ndjsonEvents(lines) {
   return out;
 }
 
+/** @pins F-d6cfc2ad */
 describe('readEnvMaxBufferBytes (via runSteps) — the malformed-value warning is deduplicated per raw value, not emitted once per step (F-d6cfc2ad)', () => {
   it('a 3-step runSteps() pipeline with the SAME malformed value across every step logs the diagnostic exactly once', () => {
     process.env[ENV_VAR] = 'triple-step-not-a-number';
@@ -151,6 +152,7 @@ describe('readEnvMaxBufferBytes (via runSteps) — the malformed-value warning i
   });
 });
 
+/** @pins F-d535bde5 */
 describe('F-d535bde5 — the malformed-value dedup Set is scoped PER runSteps() invocation, not the life of the process', () => {
   it('the SAME malformed value across TWO SEPARATE runSteps() calls warns on EACH call — a persistent host gets one warning per batch, not one ever', () => {
     process.env[ENV_VAR] = 'same-value-two-batches';

@@ -49,6 +49,7 @@ before(() => {
   pilot0 = JSON.parse(readFileSync(resolve(__dirname, '../verify/fixtures/pilot-0-submission.json'), 'utf-8'));
 });
 
+/** @pins F-2750c4e8 */
 describe('F-2750c4e8 — attempted-id dedupe', () => {
   it('50 entries repeating one FAILING id cost exactly one fetch', async () => {
     let calls = 0;
@@ -146,6 +147,7 @@ describe('F-2750c4e8 — scenario-load reason collapse in the persisted record',
   });
 });
 
+/** @pins F-35486d38 */
 describe('F-35486d38 — streaming byte cap (header-suppressed oversized body)', () => {
   function chunkedResponse(chunks, { contentLength = null } = {}) {
     let i = 0;

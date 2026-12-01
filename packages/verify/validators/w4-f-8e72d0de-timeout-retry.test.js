@@ -44,6 +44,7 @@ function abortError() {
 
 const noSleep = async () => {};
 
+/** @pins F-8e72d0de */
 describe('F-8e72d0de — githubProvenance retries per-request timeouts', () => {
   it('a single timeout followed by a 200 confirms the run', async () => {
     let calls = 0;

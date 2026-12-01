@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pageFacts } from '../adapter/page.js';
 import { blobAt, commitOf, distanceFromHead, filesAt, inHistory, isShallow, upstreamOf, upstreamsOf } from './git.js';
@@ -32,6 +32,17 @@ function parsed(text) {
 
 function readJson(path) {
   return parsed(existsSync(path) ? readFileSync(path, 'utf8') : null);
+}
+
+// Whether path is itself a symbolic link (a junction, on Windows): checked
+// with lstat, which never follows it, before a map file or the atlas/
+// directory holding it is read. Absent is not linked; it is absent.
+function isLink(path) {
+  try {
+    return lstatSync(path).isSymbolicLink();
+  } catch {
+    return false;
+  }
 }
 
 function isObject(value) {
@@ -245,10 +256,22 @@ export function exportedRoot(dir) {
  * repository. It is checked as any map is, except that there is no history
  * to hold its commit, so neither history nor freshness is checked, and the
  * snapshot says so.
+ *
+ * An exported tree has no git history to vouch for what it holds, so a map
+ * file reached through a link is never read: a symbolic link (a junction, on
+ * Windows) may lead anywhere, including outside root, and would be read as
+ * though it were the map (issue #170). Neither the atlas/ directory itself
+ * nor any file read from it may be one; each is checked with lstat, which
+ * never follows a link, before it is opened.
  */
 export function readExportedMap(root) {
   const identity = { id: 'exported', label: 'the exported map' };
-  const read = Object.fromEntries(FILES.map((file) => [file, readJson(join(root, 'atlas', file))]));
+  const atlasDir = join(root, 'atlas');
+  const unreadable = (detail) => ({ ok: false, error: { code: 'ATLAS_SIDECAR_MAP_UNREADABLE', details: [`${identity.label}: ${detail}`], whatToDo: 'run atlas map and commit atlas/' } });
+  if (isLink(atlasDir)) return unreadable('atlas is a symbolic link, not a directory, and is never read through');
+  const linkedFile = FILES.find((file) => isLink(join(atlasDir, file)));
+  if (linkedFile) return unreadable(`${linkedFile} is a symbolic link, not a file, and is never read through`);
+  const read = Object.fromEntries(FILES.map((file) => [file, readJson(join(atlasDir, file))]));
   const map = checked(read, identity, { noMap: 'run Atlas in a git repository, or in a directory holding atlas/structure.json' });
   if (!map.ok) return map;
   return { ok: true, snapshot: snapshotOf(read, identity, map.structure, { exported: true }) };

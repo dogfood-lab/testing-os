@@ -44,6 +44,7 @@ import { LOCAL_JURY_SEATS } from './case-file/ollama-jury.js';
 
 const CLOUD_FAMILIES = new Set(['openai', 'zhipu']);
 
+/** @pins F-efe53969 */
 describe('DEFAULT_JURY_SEATS — parity with LOCAL_JURY_SEATS plus the two cloud seats (F-efe53969)', () => {
   it('DEFAULT_JURY_SEATS carries every LOCAL_JURY_SEATS family, with the IDENTICAL model pin', () => {
     for (const localSeat of LOCAL_JURY_SEATS) {

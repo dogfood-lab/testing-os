@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 
 import { validateStepResults } from './validators/steps.js';
 
+/** @pins F-70338558 */
 describe('F-70338558: malformed steps do not pollute duplicate-id detection', () => {
   it('two malformed steps yield two malformed errors and NO duplicate error', () => {
     const errors = validateStepResults({

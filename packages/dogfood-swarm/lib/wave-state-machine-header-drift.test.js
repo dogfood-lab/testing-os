@@ -49,6 +49,7 @@ import { TRANSITIONS } from './wave-state-machine.js';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SRC = readFileSync(join(__dirname, 'wave-state-machine.js'), 'utf-8');
 
+/** @pins F-88b6ba71 */
 describe('wave-state-machine.js header — pending/collecting prose stays honest (F-88b6ba71)', () => {
   it('GATE: the retired false claim only exists as the F-017409f3 historical quotation, never as a live restatement', () => {
     // NOT a blanket "the phrase never appears" check: line 62 legitimately
