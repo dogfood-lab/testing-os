@@ -1,0 +1,11 @@
+name: Broken
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "AM-6 control: this line is unquoted"

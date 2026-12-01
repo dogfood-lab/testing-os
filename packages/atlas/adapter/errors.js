@@ -34,6 +34,7 @@ export const ERRORS = {
   ATLAS_SIDECAR_TOO_LARGE: 'The answer does not fit its size even with every list cut.',
   ATLAS_DOOR_TOOLCHAIN: 'A door pins a runtime version the tool it runs does not accept.',
   ATLAS_DOOR_LOCKFILE_PLATFORM: "A lockfile a door installs from holds no native binding for the job's platform.",
+  ATLAS_DOOR_UNPARSED: 'A workflow file does not parse, so GitHub will not run it.',
   ATLAS_MAP_ENGINE_OLDER: 'The map was made by an older Atlas than the one running.',
   ATLAS_MAP_UNTRACKED: 'The working tree holds files git does not track, which the map leaves out.',
   ATLAS_MAP_UNASSIGNED_FOLDER: 'A top-level folder holds tracked files in no part, so check fails on each new file there.',

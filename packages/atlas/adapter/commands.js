@@ -8,6 +8,7 @@ import { changesSince } from './changes.js';
 import { compareArtifacts } from './check.js';
 import { diffAgainstBase, diffJson, diffMarkdown, readBaseMap } from './diff.js';
 import semver from 'semver';
+import { isWorkflow } from '../core/doors.js';
 import { FINDING_CODES, findingRemedy, findingSentence } from '../core/door-checks.js';
 import { ENGINE } from './engine.js';
 import { formatFailure, formatNotice } from './errors.js';
@@ -366,8 +367,28 @@ function checkNotices(committed, current) {
         ...(at ? { file: at.file, ...(at.line != null ? { line: at.line } : {}) } : {}),
       });
     }
+    // A workflow file that does not parse never starts, in a door-only map
+    // (a repository Atlas parses no source files in) as much as any other:
+    // GitHub refuses to run it at all, so this is said beside D1 and D2.
+    if (isWorkflow(door.file) && door.parseError === true) out.push(unparsedWorkflowNotice(door));
   }
   return out;
+}
+
+// D3: the notice for a workflow file the yaml parser could not read
+// (docs/atlas-buildup.spec.md, AM-6; issue #164). GitHub never starts a
+// workflow it cannot parse, so this is said whether or not the file holds a
+// language Atlas parses.
+function unparsedWorkflowNotice(door) {
+  const line = door.parseErrorLine ?? 1;
+  const reason = door.parseErrorMessage ? `: ${door.parseErrorMessage}` : '';
+  return {
+    code: 'ATLAS_DOOR_UNPARSED',
+    details: [`${door.file} does not parse at line ${line}${reason}; GitHub will not run this workflow file.`],
+    whatToDo: 'fix the YAML so it parses, then run atlas map and commit atlas/',
+    file: door.file,
+    line,
+  };
 }
 
 // Prints the notices after the verdict, in the error shape without an exit
