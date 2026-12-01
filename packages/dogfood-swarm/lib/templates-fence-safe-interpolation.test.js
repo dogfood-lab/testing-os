@@ -68,6 +68,7 @@ const ONE_STRAY_FENCE =
 const FIVE_STRAY_FENCES =
   "the drift checker's own fence scan (```/```/```/```/```) never anchors on line start";
 
+/** @pins F-019d40b2 */
 describe('buildAuditPrompt — priorContext interpolation is fence-safe (F-019d40b2)', () => {
   it('BASELINE: a clean priorContext ends the prompt outside any open fence', () => {
     const prompt = buildAuditPrompt({

@@ -56,6 +56,7 @@ function unknownReport() {
   };
 }
 
+/** @pins F-1a094f15 */
 describe('formatResume — unknown action recovery chain (F-1a094f15)', () => {
   it('names the diagnostic verbs swarm status / history / receipt', () => {
     const out = formatResume(unknownReport());
@@ -79,6 +80,7 @@ describe('formatResume — unknown action recovery chain (F-1a094f15)', () => {
   });
 });
 
+/** @pins F-3c489002 */
 describe('cmdResume — success-path next verb (F-3c489002)', () => {
   const src = readFileSync(join(__dirname, 'cli.js'), 'utf-8');
   const cmdResume = src.slice(src.indexOf('function cmdResume('), src.indexOf('function cmdRewind('));

@@ -112,6 +112,7 @@ describe('F-c972badf — one shared ordered phase-list constant renders every op
   });
 });
 
+/** @pins F-a35340ef */
 describe('F-a35340ef — ownership_class renders in ONE consistent layout across domains + status', () => {
   const domain = { name: 'backend', ownership_class: 'owned', description: 'server code', frozen: true };
 

@@ -285,6 +285,7 @@ describe('classifyFindingV2 — agent_attestation', () => {
   // that the fix closes it: an attestation with no content whatsoever must
   // fall through to whatever the mechanical path (here: unverifiable)
   // already determined, never to 'verified'.
+  /** @pins F-7cc809c4 */
   it('an empty-object attestation does NOT classify as verified', () => {
     const f = mkFinding({ agent_attestation: {} });
     const r = classifyFindingV2(f, REPO, { readLines: fakeReader({}, REPO) });

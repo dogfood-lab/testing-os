@@ -43,6 +43,7 @@ function fixture() {
 }
 const REMEDIATE = [{ component_id: 'core', fixes: [{ finding_id: 'F-1' }] }];
 
+/** @pins F-7545196d */
 describe('Path A and Path B agree on a remediated CRITICAL (F-7545196d)', () => {
   it('both paths report pass for the SAME (auditResults, remediateResults) input', () => {
     const auditResults = fixture();
@@ -69,6 +70,7 @@ describe('Path A and Path B agree on a remediated CRITICAL (F-7545196d)', () => 
   });
 });
 
+/** @pins F-b5cd4274 */
 describe('buildAuditPayload does not mutate its input (F-b5cd4274)', () => {
   it('auditResults is byte-for-byte identical before and after the call', () => {
     const auditResults = fixture();

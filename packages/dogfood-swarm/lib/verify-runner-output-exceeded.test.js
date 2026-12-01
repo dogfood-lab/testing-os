@@ -87,6 +87,7 @@ function sleepStep(name, ms) {
   return { name, cmd: 'node', args: [emitFile] };
 }
 
+/** @pins F-8d355b64 */
 describe('runStep — output-exceeded is distinguished from timed-out (F-8d355b64)', () => {
   it('a capture overflow past MAX_BUFFER_BYTES is reported as output_exceeded, NOT timed_out', () => {
     const step = bigOutputStep('test', MAX_BUFFER_BYTES + (5 * 1024 * 1024)); // 5 MB past the ceiling

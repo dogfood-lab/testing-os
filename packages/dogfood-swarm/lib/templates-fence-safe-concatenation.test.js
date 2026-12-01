@@ -74,6 +74,7 @@ function buildPriorContext(findings) {
     .join('\n');
 }
 
+/** @pins F-62e467be */
 describe('fenceSafeBlock via buildAuditPrompt — two independently-odd findings no longer cancel out (F-62e467be)', () => {
   it('a plain finding sandwiched between two individually-odd-backtick findings is never rendered inside a fake open fence', () => {
     const findings = [
@@ -136,6 +137,7 @@ describe('fenceSafeBlock via buildAuditPrompt — two independently-odd findings
     assert.equal(endsInsideOpenFence(prompt), false);
   });
 
+  /** @pins F-01458fdb */
   it('a genuinely well-formed, evenly-paired fenced example WITHIN one finding still survives byte-identical among other findings (F-01458fdb protection preserved at the chunk level)', () => {
     const LEGITIMATE_CODE_EXAMPLE =
       'Guard the lookup:\n```js\nif (!row) return null;\n```\nThen re-run the suite.';

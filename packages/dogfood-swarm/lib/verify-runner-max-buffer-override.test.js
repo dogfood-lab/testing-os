@@ -63,6 +63,7 @@ function bigOutputStep(name, bytes, extra = {}) {
   return { name, cmd: 'node', args: [emitFile], ...extra };
 }
 
+/** @pins F-3a098ded */
 describe('runStep — step.maxBufferBytes override surface (F-3a098ded)', () => {
   it('a step-level maxBufferBytes LOWERS the effective ceiling — the override is actually honored, not just accepted', () => {
     const OVERRIDE = 2 * 1024 * 1024; // 2 MB — far below the 64 MB module default

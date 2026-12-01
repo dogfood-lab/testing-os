@@ -74,6 +74,7 @@ function ndjsonEvents(lines) {
   return out;
 }
 
+/** @pins F-80beae0e */
 describe('readEnvMaxBufferBytes (via runStep) — malformed vs unset are now distinguishable in observability (F-80beae0e)', () => {
   it('unset: produces NO verify_max_buffer_env_malformed diagnostic at all', () => {
     delete process.env[ENV_VAR];

@@ -95,6 +95,7 @@ const FIXTURE_OUTPUTS_FINDINGS = [
 // 1. shouldEmitFormat decision matrix
 // ═══════════════════════════════════════════
 
+/** @pins F-827321-002 */
 describe('shouldEmitFormat — TTY / env / explicit override matrix', () => {
   let originalEnv;
   beforeEach(() => { originalEnv = process.env.DOGFOOD_FINDINGS_FORMAT; });
@@ -371,6 +372,7 @@ describe('markdown renderer — regression guard for back-compat with pre-wave-2
 // 5. F-091578-034 disambiguation survives in every format
 // ═══════════════════════════════════════════
 
+/** @pins F-091578-034 */
 describe('F-091578-034 — 3-way disambiguation preserved in text + markdown + json', () => {
   function modelFor(scenario) {
     if (scenario === 'clean') {
@@ -537,6 +539,7 @@ function extractCmdFunctionBodies(src) {
 }
 
 describe('Class #9 sweep invariant — only `swarm findings` may emit markdown to stdout', () => {
+  /** @pins F-19f86582 */
   it('cli.js routes every other subcommand through plain-text format helpers (formatStatus/formatVerify/formatPersist/formatResume/formatProbe) — not markdown', () => {
     const cliPath = resolve(__dirname, 'cli.js');
     const cli = readFileSync(cliPath, 'utf-8');

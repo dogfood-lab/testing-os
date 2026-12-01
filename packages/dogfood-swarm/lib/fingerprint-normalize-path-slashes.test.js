@@ -39,6 +39,7 @@ const BASE = {
   line: 42,
 };
 
+/** @pins F-c63da27b */
 describe('computeFingerprint — normalizePath spelling equivalence (F-c63da27b)', () => {
   const canonical = computeFingerprint({ ...BASE, file: 'packages/dogfood-swarm/lib/foo.js' });
 
