@@ -20,6 +20,10 @@ export const SCRIPT_FRAMEWORKS = [/^vitest(?:\/|$)/, /^@playwright\/test$/, /^no
 // A test-shaped file among fixtures is data a test reads.
 const FIXTURE_DIRS = /(^|\/)(fixtures|__fixtures__|testdata)\//;
 const SCRIPT_LANGUAGES = new Set(['javascript', 'typescript', 'tsx']);
+// pytest's own naming convention: test_*.py or *_test.py (test-names.js's
+// TEST_NAMED, its Python arm, read on the basename alone, apart from the
+// directory check isTestFile also makes).
+const PYTEST_NAMED = /(^|\/)test_[^/]*\.py$|_test\.py$/;
 
 /** Whether a file's failing by itself is read: a test_ script, or a Python test by its name. */
 export function readsSelfFail(language, path) {
@@ -28,12 +32,31 @@ export function readsSelfFail(language, path) {
 }
 
 /**
+ * Whether a Python file is read for pytest's own collection convention
+ * (testing-os#161): named test_*.py or *_test.py. pytest collects a
+ * `def test_...` function by its name alone and rewrites its `assert`s at
+ * collection time, so the file needs no import of its own to be a pytest
+ * test. A name is not enough, since a helper beside it may carry the same
+ * one (hasPytestTests reads the file itself for a function pytest collects).
+ */
+export function readsPytestConvention(language, path) {
+  return language === 'python' && PYTEST_NAMED.test(path);
+}
+
+/** Whether a parsed Python file defines at least one `def test_...` function, at any depth (a module function or a method on a Test* class). */
+export function hasPytestTests(root) {
+  return root.descendantsOfType('function_definition').some((node) => /^test_/.test(node.childForFieldName('name')?.text ?? ''));
+}
+
+/**
  * Whether a script ends itself with a failing status. JavaScript and
  * TypeScript: `process.exit` with a value that is not 0, or
  * `process.exitCode` set to one. Python: `sys.exit` with a value that is not
  * 0 or None, or `raise SystemExit` with one, in a file with a `__main__`
- * guard or at module level. An assert import is read from the file's
- * imports (markScriptTests).
+ * guard, at module level, or inside a function a bare statement calls at
+ * module level (testing-os#161: `def main(): ... sys.exit(1)` with `main()`
+ * at the bottom and no `__main__` guard runs the same as one that has it).
+ * An assert import is read from the file's imports (markScriptTests).
  */
 export function selfFails(language, root) {
   if (language === 'python') {
@@ -46,6 +69,8 @@ export function selfFails(language, root) {
       if (callee === 'SystemExit' && node.parent?.type !== 'raise_statement') continue;
       if (!failingValue(firstArgument(node), ['0', 'None'])) continue;
       if (guarded || !insideFunction(node)) return true;
+      const fn = enclosingFunction(node);
+      if (fn && calledAtModuleLevel(root, fn)) return true;
     }
     return false;
   }
@@ -65,6 +90,27 @@ function insideFunction(node) {
     if (at.type === 'function_definition' || at.type === 'lambda') return true;
   }
   return false;
+}
+
+// The function_definition a node sits in, the nearest one around it.
+function enclosingFunction(node) {
+  for (let at = node.parent; at != null; at = at.parent) {
+    if (at.type === 'function_definition') return at;
+  }
+  return null;
+}
+
+// Whether a function is called by a bare statement at the module's own top
+// level (`main()`, not inside a block, a function or an `if`): running the
+// file calls it whether or not anything guards that call with __main__.
+function calledAtModuleLevel(root, fn) {
+  const name = fn.childForFieldName('name')?.text;
+  if (!name) return false;
+  return root.namedChildren.some((node) => {
+    if (node.type !== 'expression_statement') return false;
+    const call = node.namedChildren[0];
+    return call?.type === 'call' && call.childForFieldName('function')?.text === name;
+  });
 }
 
 function firstArgument(call) {

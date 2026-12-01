@@ -240,3 +240,45 @@ describe('the rules on a file a test names in a string', () => {
     assert.ok(gapped.includes('tools/tool_b.py'), gapped.join(', '));
   });
 });
+
+// testing-os#162: an unattributed test step (its runner Atlas cannot name)
+// silences G2 only for the files its own evidence (its working directory,
+// or the family its command's programs name) says it could reach, not the
+// whole repository; with neither, it stays the conservative, repo-wide
+// guard it always was (fixtures/atlas/gaps-unattributed-*, see each README).
+describe('G2 silenced only where an unattributed test step could reach (testing-os#162)', () => {
+  it('silences a file of the family its program names, and still reports one of another family it cannot reach', () => {
+    const scoped = gapsOf('gaps-unattributed-family', [
+      { name: 'src', globs: ['src/**'], role: 'code' },
+      { name: 'tests', globs: ['tests/**'], role: 'test' },
+      { name: 'scripts', globs: ['scripts/**'], role: 'code' },
+      { name: 'config', globs: ['README.md', '.github/**'], role: 'config' },
+    ]);
+    assert.equal(ofRule(scoped, 'G2').some((entry) => entry.facts.files.includes('src/app.test.js')), false);
+    const python = ofRule(scoped, 'G2').find((entry) => entry.facts.files.includes('tests/test_foo.py'));
+    assert.ok(python, JSON.stringify(scoped.hygiene));
+    assert.equal(python.suggest.runner, 'pytest');
+  });
+
+  it('silences a file inside an unattributed step\'s own working directory, and still reports one outside it', () => {
+    const scoped = gapsOf('gaps-unattributed-workdir', [
+      { name: 'site', globs: ['site/**'], role: 'code' },
+      { name: 'tests', globs: ['tests/**'], role: 'test' },
+      { name: 'config', globs: ['README.md', '.github/**'], role: 'config' },
+    ]);
+    assert.equal(ofRule(scoped, 'G2').some((entry) => entry.facts.files.includes('site/app.test.js')), false);
+    const python = ofRule(scoped, 'G2').find((entry) => entry.facts.files.includes('tests/test_foo.py'));
+    assert.ok(python, JSON.stringify(scoped.hygiene));
+    assert.equal(python.suggest.runner, 'pytest');
+  });
+
+  it('keeps the conservative, repository-wide guard for a step with no working directory and no family at all', () => {
+    const opaque = gapsOf('gaps-unattributed-opaque', [
+      { name: 'src', globs: ['src/**'], role: 'code' },
+      { name: 'tests', globs: ['tests/**'], role: 'test' },
+      { name: 'config', globs: ['README.md', 'ci.sh', '.github/**'], role: 'config' },
+    ]);
+    assert.deepEqual(ofRule(opaque, 'G2'), []);
+    assert.deepEqual(opaque.facts.notRun.sort(), ['src/app.test.js', 'tests/test_foo.py']);
+  });
+});

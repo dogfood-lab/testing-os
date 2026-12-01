@@ -13,7 +13,7 @@ import { buildCalls } from './bundles.js';
 import { failurePaths } from './failure-paths.js';
 import { callBinding, exportBinding, importBinding, typeImportBinding, unknownBinding } from './import-names.js';
 import { leftOutCounts, packageFacts } from './package-facts.js';
-import { markScriptTests, readsSelfFail, selfFails } from './script-tests.js';
+import { hasPytestTests, markScriptTests, readsPytestConvention, readsSelfFail, selfFails } from './script-tests.js';
 import { astLandings, attachLandings, githubChanges, isTestFile, isTestMaterial, noLandings, pathShape, pythonPathValues, scriptPath, settleHelperPaths, settleParamPaths, settleRelativePaths, testReadsKept, testWritesKept, textLandings, trackedPlaces } from './landings.js';
 import { languageOf, SCRIPT_LANGUAGES } from './languages.js';
 import { isShellScript, namesFiles, settleMentions, shellWords, stringWords } from './mentions.js';
@@ -896,7 +896,10 @@ function describeFile(repoPath, path, places, facts, spawned, attributes, builds
   const mentions = extracted.mentions?.length > 0 ? { mentions: extracted.mentions } : {};
   // A script that ends itself with a failing status (core/script-tests.js).
   const fails = extracted.selfFails ? { selfFails: true } : {};
-  return { path, hash, language, imports: extracted.imports, ...extracted.landings, ...built, ...programs, ...helpers, ...pending, ...api, ...empty, ...holds, ...http, ...starts, ...native, ...failures, ...mentions, ...fails };
+  // A Python file pytest's own naming and collection convention names a test
+  // (core/script-tests.js, testing-os#161): read with no import of its own.
+  const convention = extracted.pytestStyle ? { pytestStyle: true } : {};
+  return { path, hash, language, imports: extracted.imports, ...extracted.landings, ...built, ...programs, ...helpers, ...pending, ...api, ...empty, ...holds, ...http, ...starts, ...native, ...failures, ...mentions, ...fails, ...convention };
 }
 
 // One parse serves every reading of a file: its imports, its landings, the
@@ -969,6 +972,7 @@ function parseFile(language, path, original, places, { reread = false, structure
         spawned: language === 'python' ? pythonSpawns(tree.rootNode) : spawnedCommands(tree.rootNode, (node) => scriptPath(node, path)),
         failurePaths: failurePaths(language, tree.rootNode),
         selfFails: readsSelfFail(language, path) && selfFails(language, tree.rootNode),
+        pytestStyle: readsPytestConvention(language, path) && hasPytestTests(tree.rootNode),
       };
     }
     if (structure) {
@@ -981,6 +985,7 @@ function parseFile(language, path, original, places, { reread = false, structure
         http: language === 'python' ? null : httpFacts(tree.rootNode),
         builds: language === 'python' || isTestFile(path) ? [] : buildCalls(tree.rootNode, (node) => pathShape(node, path)),
         selfFails: readsSelfFail(language, path) && selfFails(language, tree.rootNode),
+        pytestStyle: readsPytestConvention(language, path) && hasPytestTests(tree.rootNode),
       };
     }
     PARSE_COUNTS.sequences += 1;
@@ -998,6 +1003,7 @@ function parseFile(language, path, original, places, { reread = false, structure
       failurePaths: failurePaths(language, tree.rootNode),
       mentions: namesFiles(path) ? stringWords(language, tree.rootNode) : [],
       selfFails: readsSelfFail(language, path) && selfFails(language, tree.rootNode),
+      pytestStyle: readsPytestConvention(language, path) && hasPytestTests(tree.rootNode),
     };
   } finally {
     tree.delete();

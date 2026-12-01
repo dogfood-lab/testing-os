@@ -510,6 +510,18 @@
       "reason": "Atlas fixture, not a test of this repository. It sits inside the test-scripts fixture repository that packages/atlas/adapter/test-scripts.test.js maps, where a bare node --test collects it by its default names, and it imports tools/test_helpers.mjs, so that helper named test_ is imported and never marked a test (testing-os#158). It runs only inside that fixture, never here."
     },
     {
+      "path": "fixtures/atlas/gaps-unattributed-family/src/app.test.js",
+      "reason": "Atlas fixture, not a test of this repository. It sits inside the gaps-unattributed-family fixture repository that packages/atlas/adapter/test-gaps.test.js maps, where an unattributed node step silences G2 for this JavaScript test file without silencing the Python test file beside it (testing-os#162). It runs only inside that fixture, never here."
+    },
+    {
+      "path": "fixtures/atlas/gaps-unattributed-opaque/src/app.test.js",
+      "reason": "Atlas fixture, not a test of this repository. It sits inside the gaps-unattributed-opaque fixture repository that packages/atlas/adapter/test-gaps.test.js maps, where an opaque root script step keeps the conservative repository-wide G2 guard over both this JavaScript test file and the Python test file beside it (testing-os#162). It runs only inside that fixture, never here."
+    },
+    {
+      "path": "fixtures/atlas/gaps-unattributed-workdir/site/app.test.js",
+      "reason": "Atlas fixture, not a test of this repository. It sits inside the gaps-unattributed-workdir fixture repository that packages/atlas/adapter/test-gaps.test.js maps, where an unattributed step scoped to working-directory site/ silences G2 for this test file inside site/ without silencing the Python test file outside it (testing-os#162). It runs only inside that fixture, never here."
+    },
+    {
       "path": "fixtures/atlas/door-unparsed/lib/core.test.js",
       "reason": "Atlas fixture, not a test of this repository. It sits inside the door-unparsed fixture repository that packages/atlas/adapter/door-unparsed.test.js maps, where the valid workflow runs it under node --test beside an unparseable workflow so Atlas surfaces ATLAS_DOOR_UNPARSED (testing-os#164). It runs only inside that fixture, never here."
     }

@@ -385,6 +385,13 @@ function carryFile(file) {
   if (file.testSuite) out.testSuite = true;
   if (file.scriptTest) out.scriptTest = true;
   if (file.selfRun) out.selfRun = { ...file.selfRun };
+  // A Python file by pytest's own naming and collection convention
+  // (test_*.py or *_test.py with a def test_... function), left apart from
+  // testFramework below: a runner Atlas cannot see still may be the one
+  // that runs it (tox, through a pytest it configures), so this is read
+  // only where nothing else explains a file no workflow runs
+  // (adapter/test-gaps.js notRunRule, testing-os#161).
+  if (file.pytestStyle) out.pytestStyle = true;
   if (file.failurePaths?.length > 0) out.failurePaths = file.failurePaths.map((site) => ({ ...site }));
   // The framework a test file is written for, by what it imports: the runner
   // that would run it where no workflow does.
