@@ -177,6 +177,7 @@ describe('d5-swarm-cli-001 — dispatch validates phase BEFORE mutating the cont
   });
 });
 
+/** @pins F-3c8a62f1 */
 describe('F-3c8a62f1 — dispatch refuses when there are zero AGENT domains (no agent to run)', () => {
   // dispatch.js's `domains.length === 0` precondition (line 226) reads the
   // RAW getDomains() list, but the agent-dispatch loop (line 470-472) skips

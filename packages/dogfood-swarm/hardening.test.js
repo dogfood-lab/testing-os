@@ -126,6 +126,7 @@ describe('State machine — transitionAgent', () => {
     db.close();
   });
 
+  /** @pins F-091578-002 */
   it('rejects illegal transition', () => {
     // F-091578-002 (wave-17): rejection now throws StateMachineRejectionError
     // with kind=INVALID and an actionable hint. Old shape was a bare
@@ -278,6 +279,7 @@ describe('State machine — timeout policy', () => {
 // started_at via toISOString() which already ends in 'Z'. Earlier hardening
 // tests seed started_at via raw SQL without 'Z', which masks the bug. These
 // tests drive the bug through the same code path production uses.
+/** @pins F-742440-001 */
 describe('State machine — timeout policy (production write path)', () => {
   let db;
   let pendingAgentId;

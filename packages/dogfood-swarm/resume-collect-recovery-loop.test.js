@@ -136,6 +136,7 @@ function failWaveThenResume() {
 }
 
 describe('F-resume-wave-status — (a) the resume → run → collect loop closes on a failed wave', () => {
+  /** @pins F-aba6fa9d */
   it('collect accepts the wave after resume redispatches, and the redispatched agent completes', () => {
     const { r, backendOut } = failWaveThenResume();
     assert.equal(r.action, 'redispatched');

@@ -75,6 +75,7 @@ function setupRun(db, opts = {}) {
   return { runId, waveId: Number(wave.lastInsertRowid) };
 }
 
+/** @pins F-a8c0cf04 */
 describe('cross-wave fingerprint collision — a fixed prior no longer swallows an unrelated new finding (F-a8c0cf04)', () => {
   it('PATH case only: a CRITICAL at the real spelling is inserted as NEW, not folded into a fixed HIGH at a differently-cased spelling', () => {
     const db = openMemoryDb();
@@ -167,6 +168,7 @@ describe('cross-wave fingerprint collision — a fixed prior no longer swallows 
 });
 
 describe('cross-wave PATH case-fold stability is preserved for a still-open prior (F-a8c0cf04)', () => {
+  /** @pins F-c63da27b */
   it('the SAME still-open bug, re-audited with different path letter-casing, still collapses to recurring', () => {
     const db = openMemoryDb();
     const { runId, waveId: wave1Id } = setupRun(db, { runId: 'r3', waveNumber: 1 });

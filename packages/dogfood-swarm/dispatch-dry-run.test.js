@@ -127,6 +127,7 @@ describe('dispatch --dry-run — control plane + tree unchanged', () => {
     assert.equal(byDomain.frontend, 1, 'frontend owns F-B-001');
   });
 
+  /** @pins F-6a78ffdd */
   it('--isolate: previews the worktrees that WOULD be created without creating them', () => {
     const report = dispatch({
       runId: RUN_ID, phase: 'health-audit-a', dbPath, outputDir: join(tmpDir, 'out'),

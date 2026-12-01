@@ -244,6 +244,7 @@ describe('dispatch — domain-map alignment (Stage B Item 4)', () => {
     rmSync(tmpDir, { recursive: true, force: true });
   });
 
+  /** @pins F-950fe296 */
   it('every prompt contains the canonical domain contract block with ownership class', () => {
     const agents = dispatchExpecting(2, {
       runId: RUN_ID,

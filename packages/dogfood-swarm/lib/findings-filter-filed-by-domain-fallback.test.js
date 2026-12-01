@@ -34,6 +34,7 @@ function seedFinding(db, runId, { findingId, fingerprint, filePath, filedByDomai
 }
 
 describe('findingsForDomain — file-less approved findings fall back to filed_by_domain (F-874c0683)', () => {
+  /** @pins F-aa32371b */
   it('routes a file-less finding to the domain that filed it', () => {
     const db = openMemoryDb();
     const runId = seedRun(db);

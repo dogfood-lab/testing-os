@@ -23,6 +23,7 @@ import { openMemoryDb } from '../db/connection.js';
 import { saveDomainDraft, freezeDomains } from './domains.js';
 import { checkGates } from './advance.js';
 
+/** @pins F-efe53969 */
 describe('checkGates — always evaluates and returns all seven gates (F-efe53969)', () => {
   let db;
   beforeEach(() => { db = openMemoryDb(); });

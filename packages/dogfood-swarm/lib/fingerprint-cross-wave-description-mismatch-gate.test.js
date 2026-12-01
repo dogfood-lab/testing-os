@@ -106,6 +106,7 @@ function setupRun(db, opts = {}) {
   return { runId, waveId: Number(wave.lastInsertRowid) };
 }
 
+/** @pins F-f0c537bf */
 describe('cross-wave case collision vs an OPEN prior — EQUAL/LOWER severity but a genuinely DIFFERENT description is now kept distinct (F-f0c537bf)', () => {
   for (const status of ['new', 'recurring', 'unverified']) {
     for (const severityDir of ['equal', 'lower']) {

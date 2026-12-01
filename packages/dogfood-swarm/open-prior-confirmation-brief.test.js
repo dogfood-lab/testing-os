@@ -76,6 +76,7 @@ function sections(prompt) {
   };
 }
 
+/** @pins F-2c6d825d */
 describe('the audit brief must never order an agent to ignore an OPEN finding', () => {
   it('an open prior lands in the CONFIRM block and NEVER inside the do-not-re-report block', () => {
     const prompt = buildAuditPrompt({

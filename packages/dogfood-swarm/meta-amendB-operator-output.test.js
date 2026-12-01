@@ -492,6 +492,7 @@ describe('cli-r-002: main() extraction keeps the help + usage contract intact', 
 // F-f3c729eb — `swarm status` surfaces ownership_probe_degraded
 // ═══════════════════════════════════════════
 
+/** @pins F-f3c729eb */
 describe('F-f3c729eb: `swarm status` surfaces the persisted ownership_probe_degraded signal', () => {
   // The wave-level ownership_probe_degraded column appears in the receipt but
   // not in `swarm status` — the primary at-a-glance operator surface — while
@@ -548,6 +549,7 @@ describe('F-f3c729eb: `swarm status` surfaces the persisted ownership_probe_degr
 // F-1c0188c9 — `swarm advance` distinguishes override-refused from plain-blocked
 // ═══════════════════════════════════════════
 
+/** @pins F-1c0188c9 */
 describe('F-1c0188c9: advance() marks an override refused by a non-overridable gate', () => {
   // When `--override --reason` is refused because a non-overridable gate
   // dominates (serial-verify VERIFY, or a BLOCK from gates 1/2), advance() fell

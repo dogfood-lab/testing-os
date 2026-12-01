@@ -88,6 +88,7 @@ function insertFinding(db, runId, waveId, { findingId, severity = 'HIGH' }) {
   `).run(runId, findingId, `fp-${findingId}`, severity, waveId, waveId);
 }
 
+/** @pins F-f33081a2 */
 describe('advance() override — AMEND reroute honors gateResult.nextPhase when findingGate is not the only failure (F-f33081a2)', () => {
   let db;
   beforeEach(() => { db = openMemoryDb(); });

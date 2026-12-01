@@ -92,6 +92,7 @@ function setupRun(db, opts = {}) {
   return { runId, waveId: Number(wave.lastInsertRowid) };
 }
 
+/** @pins F-833dff6f */
 describe('upsertFindings — recurred_while_closed bumps last_seen_wave without touching status (F-833dff6f)', () => {
   it('a deferred finding rediscovered in a LATER wave gets last_seen_wave bumped to that wave', () => {
     const db = openMemoryDb();
@@ -135,6 +136,7 @@ describe('upsertFindings — recurred_while_closed bumps last_seen_wave without 
   // future change to buildPriorMap's exclusion routes 'rejected' through
   // recurred_while_closed instead, they fail loudly rather than letting the
   // two paths silently converge.
+  /** @pins F-6a8a98d6 */
   it('a rejected finding rediscovered takes the SEPARATE F-6a8a98d6 insert-conflict path — last_seen_wave is bumped there too, status preserved', () => {
     const db = openMemoryDb();
     const { runId, waveId: wave1Id } = setupRun(db, { runId: 'r2', waveNumber: 1 });

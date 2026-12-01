@@ -50,6 +50,7 @@ import { openMemoryDb } from '../db/connection.js';
 import { saveDomainDraft, freezeDomains } from './domains.js';
 import { checkGates } from './advance.js';
 
+/** @pins F-4fa7e644 */
 describe('checkGates — ownership-violation gate is run-wide (F-4fa7e644)', () => {
   let db;
   beforeEach(() => { db = openMemoryDb(); });
@@ -205,6 +206,7 @@ describe('checkGates — ownership-violation gate is run-wide (F-4fa7e644)', () 
       'the stale failed row belongs to a superseded agent_run for the same (wave, domain) — the wave-9 filter must exclude it');
   });
 
+  /** @pins F-4220149f */
   it('F-4220149f: a violation on a superseded (resume-within-wave) agent_run is surfaced as an informational note, not silence', () => {
     // The exact fixture shape as the test above (a real, proven-safe-under-
     // isolation resume scenario), but asserting the field the pre-fix gate

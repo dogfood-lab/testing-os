@@ -312,6 +312,7 @@ describe('F4-CP-04 — ordered/versioned control-plane migration-runner', () => 
     });
   });
 
+  /** @pins F-0e55b5ca */
   describe('F-0e55b5ca — v8 waves.dispatch_sha migration', () => {
     it('a fresh DB has the waves.dispatch_sha column after migrate, recorded at target_version 8', () => {
       const db = new Database(':memory:');

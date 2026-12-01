@@ -57,6 +57,7 @@ function setupRun(db, opts = {}) {
   return { runId, waveId: Number(wave.lastInsertRowid) };
 }
 
+/** @pins F-130dee59 */
 describe('classifyFindings — deferred/rejected rediscovery is NOT silently reclassified', () => {
   it('a deferred finding rediscovered lands in recurred_while_closed, not recurring', () => {
     const current = [
