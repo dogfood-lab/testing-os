@@ -115,6 +115,7 @@ function seedWaveWithEvents(events) {
 
 const HISTORY_ROW_LINE = /^dispatched|^failed|^collected/;
 
+/** @pins F-7c3e91a4 */
 describe('F-7c3e91a4: `swarm history <wave-id>` neutralizes the reason-rendering class', () => {
   it('a raw newline plus a column-aligned fake row cannot forge an extra transition row', () => {
     const fx = seedWaveWithEvents([
@@ -214,6 +215,7 @@ function seedRunWithWaveHistory(events) {
   return { tmp, dbPath, waveId, RUN_ID };
 }
 
+/** @pins F-463c7179 */
 describe('F-463c7179: `swarm status <run-id>` breadcrumb neutralizes the reason-rendering class', () => {
   it('a raw newline cannot split the ONE breadcrumb line into a forged second line', () => {
     // >1 transition makes summarizeWaveHistory classify this "interesting"

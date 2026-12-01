@@ -126,6 +126,7 @@ function writeAmendOutput(path, domain, findingId, extra = {}) {
 // F-8efffdd1 — revalidate --apply ingests corrected audit findings
 // ───────────────────────────────────────────────────────
 
+/** @pins F-8efffdd1 */
 describe('F-8efffdd1 — revalidate --apply ingests findings from a corrected audit output', () => {
   let tmp, dbPath, repoPath;
 
@@ -202,6 +203,7 @@ describe('F-8efffdd1 — revalidate --apply ingests findings from a corrected au
 // F-5811d6df — revalidate propagates verification_skipped
 // ───────────────────────────────────────────────────────
 
+/** @pins F-5811d6df */
 describe('F-5811d6df — revalidate --apply propagates the serial-verify discipline signal', () => {
   let tmp, dbPath, repoPath;
 
@@ -246,6 +248,7 @@ describe('F-5811d6df — revalidate --apply propagates the serial-verify discipl
 // F-7d2f60e0 — revalidate runs the independent git probe
 // ───────────────────────────────────────────────────────
 
+/** @pins F-7d2f60e0 */
 describe('F-7d2f60e0 — revalidate ownership re-check cannot be gamed via files_changed', () => {
   let tmp, dbPath, repoPath;
 
@@ -301,6 +304,7 @@ describe('F-7d2f60e0 — revalidate ownership re-check cannot be gamed via files
 // F-d12da6ea — advance Gate 4 enforces serial_verify_required
 // ───────────────────────────────────────────────────────
 
+/** @pins F-d12da6ea */
 describe('F-d12da6ea — the advancement gate refuses a --skip-verify wave with no passing verify', () => {
   let db;
 
@@ -360,6 +364,7 @@ describe('F-d12da6ea — the advancement gate refuses a --skip-verify wave with 
 // F-b22182da — status serial-verify check scoped to the current wave
 // ───────────────────────────────────────────────────────
 
+/** @pins F-b22182da */
 describe('F-b22182da — a stale receipt from a PRIOR wave cannot satisfy the current wave', () => {
   let tmp, dbPath;
 
@@ -412,6 +417,7 @@ describe('F-b22182da — a stale receipt from a PRIOR wave cannot satisfy the cu
 // F-00c35ce7 — findings-digest canonical layout
 // ───────────────────────────────────────────────────────
 
+/** @pins F-00c35ce7 */
 describe('F-00c35ce7 — findings-digest reads the canonical wave-N/<domain>/output.json layout', () => {
   let tmp;
   beforeEach(() => { tmp = mkdtempSync(join(tmpdir(), 'w2-digest-')); });
@@ -437,6 +443,7 @@ describe('F-00c35ce7 — findings-digest reads the canonical wave-N/<domain>/out
     assert.equal(exitCode, 1, 'findings present → CI exit 1');
   });
 
+  /** @pins F-197de6dd */
   it('mixed dir: canonical subdirs and legacy flat <domain>.json both load; reserved names skipped', () => {
     const waveDir = join(tmp, 'wave-2');
     mkdirSync(join(waveDir, 'backend'), { recursive: true });
@@ -461,6 +468,7 @@ describe('F-00c35ce7 — findings-digest reads the canonical wave-N/<domain>/out
 // F-4ba6036b — committed edits stay visible to the ownership probe
 // ───────────────────────────────────────────────────────
 
+/** @pins F-4ba6036b */
 describe('F-4ba6036b — getActualTouchedFiles sees committed edits via baseRef', () => {
   let repo, baseSha;
   beforeEach(() => {
@@ -521,6 +529,7 @@ describe('F-4ba6036b — getActualTouchedFiles sees committed edits via baseRef'
 // F-f405dbd9 + F-ec97601a — resume redispatch: isolation + skip-verify carry forward
 // ───────────────────────────────────────────────────────
 
+/** @pins F-f405dbd9 F-ec97601a */
 describe('F-f405dbd9 / F-ec97601a — redispatch carries isolation and the skip-verify directive', () => {
   let tmp, dbPath, repoPath;
 
@@ -566,6 +575,7 @@ describe('F-f405dbd9 / F-ec97601a — redispatch carries isolation and the skip-
 // F-aba6fa9d — missing output fails the wave
 // ───────────────────────────────────────────────────────
 
+/** @pins F-aba6fa9d */
 describe('F-aba6fa9d — a missing agent output fails the wave instead of overstating success', () => {
   let tmp, dbPath, repoPath;
 
@@ -615,6 +625,7 @@ describe('F-aba6fa9d — a missing agent output fails the wave instead of overst
 // F-6c5ee5dd — clean audit wave still reclassifies priors
 // ───────────────────────────────────────────────────────
 
+/** @pins F-6c5ee5dd */
 describe('F-6c5ee5dd — a zero-findings audit wave reclassifies prior findings', () => {
   let tmp, dbPath, repoPath;
 
@@ -673,6 +684,7 @@ describe('F-6c5ee5dd — a zero-findings audit wave reclassifies prior findings'
 // F-cf8b7a6c — dispatch refuses while a wave is in flight
 // ───────────────────────────────────────────────────────
 
+/** @pins F-cf8b7a6c */
 describe('F-cf8b7a6c — dispatch refuses to strand an in-flight wave', () => {
   let tmp, dbPath, repoPath;
 
@@ -714,6 +726,7 @@ describe('F-cf8b7a6c — dispatch refuses to strand an in-flight wave', () => {
 // F-527dc73e — worktree path collision between runs
 // ───────────────────────────────────────────────────────
 
+/** @pins F-527dc73e */
 describe('F-527dc73e — two runs\' worktrees cannot collide on the same path', () => {
   let repo;
   beforeEach(() => { repo = mkdtempSync(join(tmpdir(), 'w2-wtcollide-')); initGitRepo(repo); });
@@ -737,6 +750,7 @@ describe('F-527dc73e — two runs\' worktrees cannot collide on the same path', 
 // F-e7369293 — terminal cleanup is run-scoped
 // ───────────────────────────────────────────────────────
 
+/** @pins F-e7369293 F-1ab3fd1f */
 describe('F-e7369293 — completing run A leaves run B\'s worktrees alone', () => {
   let repo, db;
   beforeEach(() => {
@@ -796,6 +810,7 @@ describe('F-e7369293 — completing run A leaves run B\'s worktrees alone', () =
 // F-b9a8f684 — receipt reads the LATEST verification receipt
 // ───────────────────────────────────────────────────────
 
+/** @pins F-b9a8f684 */
 describe('F-b9a8f684 — receipt and advance agree after a fail-then-pass verify sequence', () => {
   let tmp, dbPath, repoPath;
   beforeEach(() => {
@@ -845,6 +860,7 @@ describe('F-b9a8f684 — receipt and advance agree after a fail-then-pass verify
 // F-5c562913 — verdict over OPEN findings only
 // ───────────────────────────────────────────────────────
 
+/** @pins F-5c562913 */
 describe('F-5c562913 — computeRunVerdict counts OPEN findings only', () => {
   const base = (items) => ({
     run: { status: 'health-audit-a' },
@@ -917,6 +933,7 @@ describe('F-5c562913 — computeRunVerdict counts OPEN findings only', () => {
 // F-3771ff90 — override target validation
 // ───────────────────────────────────────────────────────
 
+/** @pins F-3771ff90 */
 describe('F-3771ff90 — the override path validates the target status', () => {
   let db;
   beforeEach(() => {
@@ -956,6 +973,7 @@ describe('F-3771ff90 — the override path validates the target status', () => {
 // F-832f8547 — cross-run severity ranking
 // ───────────────────────────────────────────────────────
 
+/** @pins F-832f8547 */
 describe('F-832f8547 — cross-run recurring severity is the MOST SEVERE observation', () => {
   it('CRITICAL in one run + MEDIUM in another reports CRITICAL, not the alphabetical MEDIUM', () => {
     const db = openMemoryDb();
@@ -977,6 +995,7 @@ describe('F-832f8547 — cross-run recurring severity is the MOST SEVERE observa
 // F-54cb35f4 — clean dry-run JSON consistency
 // ───────────────────────────────────────────────────────
 
+/** @pins F-54cb35f4 */
 describe('F-54cb35f4 — clean dry-run per-entry flags agree with the rollup', () => {
   let tmp, dbPath, repo;
   beforeEach(() => {
@@ -1009,6 +1028,7 @@ describe('F-54cb35f4 — clean dry-run per-entry flags agree with the rollup', (
 // F-6a8a98d6 — rejected-finding recurrence leaves an event
 // ───────────────────────────────────────────────────────
 
+/** @pins F-6a8a98d6 */
 describe('F-6a8a98d6 — a rediscovered rejected finding writes an explicit event, without reopening', () => {
   it('recurred-while-rejected event lands; rejected status preserved', () => {
     const db = openMemoryDb();
@@ -1044,6 +1064,7 @@ describe('F-6a8a98d6 — a rediscovered rejected finding writes an explicit even
 // F-aa32371b — unroutable approved findings surfaced at dispatch
 // ───────────────────────────────────────────────────────
 
+/** @pins F-aa32371b */
 describe('F-aa32371b — approved findings routed to zero agents are surfaced', () => {
   let tmp, dbPath, repoPath;
   beforeEach(() => {
@@ -1154,6 +1175,7 @@ describe('V2-CONTRACT-003 / V2-INVARIAN-006 — a degraded committed-delta probe
     return collect({ runId, dbPath, outputs: { 'domain-a': outA, 'domain-b': outB } });
   }
 
+  /** @pins F-0e55b5ca */
   it('GATE RED: an unresolvable runs.commit_sha surfaces base_diff_unavailable on the agent report', () => {
     // setupRun's default commit_sha is 40 a's — not a real ref in this repo,
     // so the committed-delta diff fails and coverage silently narrowed pre-fix.

@@ -104,6 +104,7 @@ function teardown(dbPath, tmp) {
 // F-058f4d54 — `swarm resume --force` actually reaches resume()'s guard
 // ──────────────────────────────────────────────────────────────
 
+/** @pins F-058f4d54 */
 describe('F-058f4d54 — `swarm resume <run-id> --force` is wired through the CLI, not just the JS API', () => {
   let tmp, dbPath, repoPath;
   const RUN_ID = 'r-f058f4d54';
@@ -196,6 +197,7 @@ describe('F-058f4d54 — `swarm resume <run-id> --force` is wired through the CL
 // unfreezeDomains()'s guard
 // ──────────────────────────────────────────────────────────────
 
+/** @pins F-b66306c5 */
 describe('F-b66306c5 — `swarm domains <run-id> --unfreeze --reason "." --force` is wired through the CLI', () => {
   let tmp, dbPath;
   const RUN_ID = 'r-fb66306c5';

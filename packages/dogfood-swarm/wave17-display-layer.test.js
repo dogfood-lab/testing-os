@@ -72,6 +72,7 @@ function captureStderr(fn) {
 // F-091578-001 — CLI top-level renders typed-error structure
 // ═══════════════════════════════════════════
 
+/** @pins F-091578-001 */
 describe('F-091578-001 — renderTopLevelError surfaces typed-error fields', () => {
   it('renders code, message, hint, and cause for IsolationError', () => {
     const err = new IsolationError(
@@ -135,6 +136,7 @@ describe('F-091578-001 — renderTopLevelError surfaces typed-error fields', () 
 // F-091578-002 — StateMachineRejectionError vocabulary translation
 // ═══════════════════════════════════════════
 
+/** @pins F-091578-002 */
 describe('F-091578-002 — transitionAgent throws typed rejection per kind', () => {
   let db;
   beforeEach(() => {
@@ -241,6 +243,7 @@ describe('F-091578-002 — transitionAgent throws typed rejection per kind', () 
 // F-091578-010 — status.js blocker fallback emits actionable hint
 // ═══════════════════════════════════════════
 
+/** @pins F-091578-010 */
 describe('F-091578-010 — blockerHintForStatus surfaces structured what-broke', () => {
   // C-FAIL-002 (Stage C amend, 2026-05-14): the recovery path for
   // invalid_output / ownership_violation is `swarm revalidate`, not a
@@ -277,6 +280,7 @@ describe('F-091578-010 — blockerHintForStatus surfaces structured what-broke',
 // F-091578-012 — persist-results.js ingest failure surfaces submission + reproduce
 // ═══════════════════════════════════════════
 
+/** @pins F-091578-012 */
 describe('F-091578-012 — persist-results renders submission path + reproduce command', () => {
   let tmp;
   beforeEach(() => { tmp = mkdtempSync(join(tmpdir(), 'w17-persist-')); });
@@ -361,6 +365,7 @@ describe('F-091578-012 — persist-results renders submission path + reproduce c
 // F-129818-013 — logStage TTY mode + env override + pipe mode
 // ═══════════════════════════════════════════
 
+/** @pins F-129818-013 */
 describe('F-129818-013 — logStage emits JSON always, human banner conditionally', () => {
   let originalEnv;
   beforeEach(() => { originalEnv = process.env.DOGFOOD_LOG_HUMAN; });
@@ -419,6 +424,7 @@ describe('F-129818-013 — logStage emits JSON always, human banner conditionall
 // F-129818-014 — Multi-stage rejection chain reads coherently
 // ═══════════════════════════════════════════
 
+/** @pins F-129818-014 */
 describe('F-129818-014 — chained-narrative across rejected submission stages', () => {
   it('dispatch → verify(rejected) → rejected_pre_persist banners narrate the rejection', () => {
     const lines = [

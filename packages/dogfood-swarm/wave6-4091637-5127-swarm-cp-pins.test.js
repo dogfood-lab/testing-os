@@ -81,6 +81,7 @@ function teardown(...dirs) {
 // F-67ddcd02 — collect() reconciles stale file_claims across re-collects
 // ══════════════════════════════════════════════════════════════════════
 
+/** @pins F-67ddcd02 */
 describe('F-67ddcd02: collect() reconciles file_claims to the CURRENT pass, not just adds to it', () => {
   const RID = 'r-f67ddcd02-collect';
   const ROGUE = 'packages/rogue/x.js';
@@ -210,6 +211,7 @@ describe('F-67ddcd02: collect() reconciles file_claims to the CURRENT pass, not 
   });
 });
 
+/** @pins F-67ddcd02 */
 describe('F-67ddcd02: reconciliation is honored by every consumer path (status, receipt, advance gate)', () => {
   const RID = 'r-f67ddcd02-consumers';
   const ROGUE = 'packages/rogue/x.js';
@@ -289,6 +291,7 @@ describe('F-67ddcd02: reconciliation is honored by every consumer path (status, 
   });
 });
 
+/** @pins F-67ddcd02 */
 describe('F-67ddcd02: revalidate() mutation pass reconciles file_claims too (the identical fix, second write path)', () => {
   const RID = 'r-f67ddcd02-revalidate';
   const ROGUE = 'packages/rogue/x.js';
@@ -391,6 +394,7 @@ describe('F-67ddcd02: revalidate() mutation pass reconciles file_claims too (the
   // though the agent_run genuinely transitioned to 'complete'. THE FIX: hoist
   // the call so it runs whenever isAmend is true, with keep=[] for this case
   // (reconcileFileClaims's own empty-array branch already clears every row).
+  /** @pins F-3ee5d050 */
   it('F-3ee5d050: a revalidate() repair with corrected files_changed: [] (full revert) still clears the stale violation claim', () => {
     const outPath1 = join(tmp, 'attempt1.json');
     const outPath2 = join(tmp, 'reverted.json');
@@ -501,6 +505,7 @@ describe('F-67ddcd02: revalidate() mutation pass reconciles file_claims too (the
 // F-482629a9 — adjudicate --undo refuses a cross-run mismatch
 // ══════════════════════════════════════════════════════════════════════
 
+/** @pins F-482629a9 */
 describe('F-482629a9: adjudicate --undo refuses a cross-run mismatch (CLI subprocess)', () => {
   let tmp, dbPath;
 
@@ -578,6 +583,7 @@ describe('F-482629a9: adjudicate --undo refuses a cross-run mismatch (CLI subpro
 // F-59f22202 — persisted exit_code is coherent with the verdict
 // ══════════════════════════════════════════════════════════════════════
 
+/** @pins F-59f22202 */
 describe('F-59f22202: verify() persists a coherent exit_code for a no-failing-step non-pass verdict', () => {
   // Overrides the three OPTIONAL node-adapter steps with trivial in-process
   // no-ops (mirrors meta-amendB-operator-output.test.js's
@@ -689,6 +695,7 @@ describe('F-59f22202: verify() persists a coherent exit_code for a no-failing-st
   });
 });
 
+/** @pins F-59f22202 */
 describe('F-59f22202: receipt.js renders exit_code=0/-1 with passed=false as "no required step failed"', () => {
   function minimalReceipt(verification) {
     return {
@@ -734,6 +741,7 @@ describe('F-59f22202: receipt.js renders exit_code=0/-1 with passed=false as "no
   });
 });
 
+/** @pins F-59f22202 */
 describe('F-59f22202: computeRecommendation reason string is coherent for a no-failing-step non-pass verdict', () => {
   const wave = { phase: 'health-amend-a', serial_verify_required: 1 };
   const agentRuns = [{ status: 'complete' }];
@@ -759,6 +767,7 @@ describe('F-59f22202: computeRecommendation reason string is coherent for a no-f
 // F-1997e7c8 — verify() forwards output_exceeded/timed_out
 // ══════════════════════════════════════════════════════════════════════
 
+/** @pins F-1997e7c8 */
 describe('F-1997e7c8: verify() forwards output_exceeded/timed_out (top level AND per step)', () => {
   const MAX_BUFFER_BYTES = 64 * 1024 * 1024; // mirrors lib/verify/runner.js
 

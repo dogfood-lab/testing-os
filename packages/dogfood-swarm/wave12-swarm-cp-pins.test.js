@@ -76,6 +76,7 @@ function initGitRepo(repoPath) {
 // F-SWARMCP-001 / F-SWARMCP-002 — defer / reject verbs
 // ───────────────────────────────────────────────────────
 
+/** @pins F-SWARMCP-001 F-SWARMCP-002 */
 describe('F-SWARMCP-001/002 — swarm defer / reject terminal-disposition verbs', () => {
   let tmp, dbPath;
   const RUN = 'r-disp';
@@ -220,6 +221,7 @@ describe('F-SWARMCP-001/002 — swarm defer / reject terminal-disposition verbs'
 // F-SWARMCP-004 — dynamic byStatus rollup in collect's summary
 // ───────────────────────────────────────────────────────
 
+/** @pins F-SWARMCP-004 */
 describe('F-SWARMCP-004 — collect buildSummary byStatus is dynamic (no silent drops)', () => {
   let tmp, dbPath, repoPath;
   const RUN = 'r-rollup';

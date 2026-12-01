@@ -151,6 +151,7 @@ function seedAuditWave({ findingId = 'F-001' } = {}) {
 // F-19f86582 — `swarm findings` resolves SWARM_DB-relative artifacts
 // ══════════════════════════════════════════════════════════════════════
 
+/** @pins F-19f86582 */
 describe('F-19f86582: `swarm findings` resolves artifacts relative to SWARM_DB, not a build-relative default', () => {
   let fx;
   afterEach(() => { teardown(fx?.tmp); fx = null; });
@@ -225,6 +226,7 @@ describe('F-19f86582: `swarm findings` resolves artifacts relative to SWARM_DB, 
 // F-ad540b83 — dual finding-id namespaces
 // ══════════════════════════════════════════════════════════════════════
 
+/** @pins F-ad540b83 */
 describe('F-ad540b83: digest ids match --ids (canonical, case-insensitive), and a true zero-match refuses loudly', () => {
   let fx;
   afterEach(() => { teardown(fx?.tmp); fx = null; });
@@ -356,6 +358,7 @@ describe('F-87dc7b35: status.js\'s violations aggregator cross-references the sh
   // this file's header — so the only real, testable surface this domain
   // owns is that the cross-reference itself survives, sits at the right
   // place, and says something concrete rather than a vague gesture.
+  /** @pins F-87dc7b35 */
   it('the comment sits directly above the violations query and names the cross-reference, the shared filter, and the concrete reachability path', () => {
     const statusPath = join(__dirname, 'commands', 'status.js');
     const statusSrc = readFileSync(statusPath, 'utf-8');

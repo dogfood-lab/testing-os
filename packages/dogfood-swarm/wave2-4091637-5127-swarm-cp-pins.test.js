@@ -254,6 +254,7 @@ describe('COORD-003 — status detects a past-timeout in-flight agent without mu
 // F-6d0e966c — resume redispatch prompts carry ownershipClass + domainSnapshotId
 // ──────────────────────────────────────────────────────────────
 
+/** @pins F-6d0e966c */
 describe('F-6d0e966c — resume redispatch prompt carries ownershipClass + domainSnapshotId', () => {
   it('the redispatched prompt names the ownership class and the frozen snapshot id (parity with dispatch)', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'f6d0e966c-'));
@@ -288,6 +289,7 @@ describe('F-6d0e966c — resume redispatch prompt carries ownershipClass + domai
 // F-16bab049 — collect refuses an unknown --domain= key
 // ──────────────────────────────────────────────────────────────
 
+/** @pins F-16bab049 */
 describe('F-16bab049 — collect refuses a --domain=<name>:<path> whose name matches no domain', () => {
   let tmp, dbPath, repoPath;
   beforeEach(() => {
@@ -332,6 +334,7 @@ describe('F-16bab049 — collect refuses a --domain=<name>:<path> whose name mat
 // F-18a5579c — adjudicate writes receipts under the run-scoped dir
 // ──────────────────────────────────────────────────────────────
 
+/** @pins F-18a5579c */
 describe('F-18a5579c — cmdAdjudicate passes the run-scoped output dir, not the swarms/ root', () => {
   it('source scan: cmdAdjudicate builds swarmDir from getOutputDir(runId), not dirname(getDbPath())', () => {
     // F-911b18ef (wave 22): comments stripped BEFORE scanning. cli.js:1704-1709
@@ -358,6 +361,7 @@ describe('F-18a5579c — cmdAdjudicate passes the run-scoped output dir, not the
 // F-5dabf101 — the six JSON-purity verbs never process.exit() past a pending write
 // ──────────────────────────────────────────────────────────────
 
+/** @pins F-5dabf101 */
 describe('F-5dabf101 — cmdVerify/cmdVerifyFixed/cmdVerifyRecurring/cmdVerifyUnverified/cmdVerifyApproved/cmdFindings use process.exitCode, not process.exit()', () => {
   it('GATE: none of the six functions calls process.exit() after their console.log(payload) line', () => {
     const sites = [
@@ -416,6 +420,7 @@ function setupAdjudicateRun(db, runId = 'r1') {
   return { runId, waveId: Number(wave.lastInsertRowid) };
 }
 
+/** @pins F-fa047531 */
 describe('F-fa047531 — adjudicate --dry-run preview (previewAdjudicate)', () => {
   it('resolves the wave, runs the REAL neutrality gate, and reports seats/tier WITHOUT persisting anything', () => {
     const db = openMemoryDb();
@@ -454,6 +459,7 @@ describe('F-fa047531 — adjudicate --dry-run preview (previewAdjudicate)', () =
   });
 });
 
+/** @pins F-fa047531 */
 describe('F-fa047531 — adjudicate --undo compensator (undoAdjudication)', () => {
   function seedAdjudication(db) {
     const { waveId } = setupAdjudicateRun(db);
@@ -500,6 +506,7 @@ describe('F-fa047531 — adjudicate --undo compensator (undoAdjudication)', () =
 // F-a7eb2d09 — adjudicate validates every flag before any work runs
 // ──────────────────────────────────────────────────────────────
 
+/** @pins F-a7eb2d09 */
 describe('F-a7eb2d09 — cmdAdjudicate parses --format before runAdjudicate, not after', () => {
   it('source order: parseFormatFlag(args) appears BEFORE the runAdjudicate( call, not after', () => {
     const cmdAdjudicateBody = CLI_SRC.slice(
@@ -519,6 +526,7 @@ describe('F-a7eb2d09 — cmdAdjudicate parses --format before runAdjudicate, not
 // F-21240958 — persist's ingest shell-out uses the argv-array form
 // ──────────────────────────────────────────────────────────────
 
+/** @pins F-21240958 */
 describe('F-21240958 — persist.js ingest call never builds a shell command string', () => {
   it('GATE: no execSync( call in persist.js — execFileSync with an argv array only', () => {
     // Assert against CODE, not raw bytes. This gate scanned the whole file including
@@ -539,6 +547,7 @@ describe('F-21240958 — persist.js ingest call never builds a shell command str
 // F-d2025a4d — clean refuses in-flight waves and gates dirty worktrees on --force
 // ──────────────────────────────────────────────────────────────
 
+/** @pins F-d2025a4d */
 describe('F-d2025a4d(a) — clean --apply refuses while the run has an in-flight wave', () => {
   it('GATE: --apply on a dispatched wave throws CLEAN_WAVE_IN_FLIGHT and removes NOTHING', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'fd2025a4d-inflight-'));
@@ -582,6 +591,7 @@ describe('F-d2025a4d(a) — clean --apply refuses while the run has an in-flight
   });
 });
 
+/** @pins F-d2025a4d */
 describe('F-d2025a4d(b) — clean --apply skips dirty/unmerged worktrees unless --force', () => {
   it('GATE: a DIRTY worktree is SKIPPED by --apply alone, removed only with --apply --force', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'fd2025a4d-dirty-'));

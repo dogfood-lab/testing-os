@@ -114,6 +114,7 @@ function captureStderr(fn) {
 // F-feb78e7b — override is per-gate consent, never a master key
 // ───────────────────────────────────────────────────────
 
+/** @pins F-feb78e7b */
 describe('F-feb78e7b — advance --override cannot promote past an unevaluated non-overridable gate', () => {
   let db;
   beforeEach(() => { db = openMemoryDb(); });
@@ -167,6 +168,7 @@ describe('F-feb78e7b — advance --override cannot promote past an unevaluated n
       'no promotion row may be recorded');
   });
 
+  /** @pins F-5a251061 */
   it('gates_checked records ALL evaluated gates on an overridden promotion, with per-gate overridden flags', () => {
     seed('r-audit-ov', { phase: 'health-audit-a', highFinding: true });
 
@@ -205,6 +207,7 @@ describe('F-feb78e7b — advance --override cannot promote past an unevaluated n
 // F-1ab3fd1f — terminal cleanup must not destroy unmerged agent work
 // ───────────────────────────────────────────────────────
 
+/** @pins F-1ab3fd1f */
 describe('F-1ab3fd1f — terminal worktree cleanup skips dirty / unmerged work', () => {
   let repo, db;
   beforeEach(() => {
@@ -340,6 +343,7 @@ describe('F-1ab3fd1f — terminal worktree cleanup skips dirty / unmerged work',
 // F-0e55b5ca — per-wave dispatch_sha diff base
 // ───────────────────────────────────────────────────────
 
+/** @pins F-0e55b5ca */
 describe('F-0e55b5ca — the non-isolated committed-delta probe uses the per-wave dispatch base', () => {
   let tmp, dbPath, repoPath, seedSha;
 
@@ -411,6 +415,7 @@ describe('F-0e55b5ca — the non-isolated committed-delta probe uses the per-wav
 // F-15fc601e — missing-output recovery routes to redrive
 // ───────────────────────────────────────────────────────
 
+/** @pins F-15fc601e */
 describe('F-15fc601e — a missing-output failed wave names `swarm redrive` as the recovery verb', () => {
   let tmp, dbPath, repoPath;
 
@@ -621,6 +626,7 @@ describe('CP4-SCOPE-WIRING — a full-coverage re-audit can classify absent prio
 // F-c5eb20ef — honest degraded-probe wording
 // ───────────────────────────────────────────────────────
 
+/** @pins F-c5eb20ef */
 describe('F-c5eb20ef — the non-isolated degraded-probe note states the true property', () => {
   let tmp, dbPath, repoPath;
 
@@ -673,6 +679,7 @@ describe('F-c5eb20ef — the non-isolated degraded-probe note states the true pr
 // F-7e2dbf43 — runShortOf keeps the full random suffix
 // ───────────────────────────────────────────────────────
 
+/** @pins F-7e2dbf43 */
 describe('F-7e2dbf43 — same-second runs cannot collide on the run-short slug', () => {
   it('GATE RED: the full 4-hex random suffix survives the slug', () => {
     const slug = runShortOf('swarm-1783007856-9fdb');
@@ -693,6 +700,7 @@ describe('F-7e2dbf43 — same-second runs cannot collide on the run-short slug',
 // F-f35352cb — revalidate refusal names redrive for the failed tail
 // ───────────────────────────────────────────────────────
 
+/** @pins F-f35352cb */
 describe('F-f35352cb — revalidate refusal for a failed agent names the correct verb', () => {
   let tmp, dbPath, repoPath;
 
@@ -730,6 +738,7 @@ describe('F-f35352cb — revalidate refusal for a failed agent names the correct
 // F-197de6dd — domain dir without output.json is pipeline_broken
 // ───────────────────────────────────────────────────────
 
+/** @pins F-197de6dd */
 describe('F-197de6dd — a domain dir whose agent crashed before writing output.json is loud', () => {
   let tmp;
   beforeEach(() => { tmp = mkdtempSync(join(tmpdir(), 'w4-digest-missing-')); });
@@ -769,6 +778,7 @@ describe('F-197de6dd — a domain dir whose agent crashed before writing output.
 // F-7970a30b — dispatch warns when it closes the revalidate window
 // ───────────────────────────────────────────────────────
 
+/** @pins F-7970a30b */
 describe('F-7970a30b — dispatching over a failed wave with blocked agents warns loudly', () => {
   let tmp, dbPath, repoPath;
 

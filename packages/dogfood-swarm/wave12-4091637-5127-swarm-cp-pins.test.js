@@ -71,6 +71,7 @@ function seedPromotion(overrides) {
   return { tmp, dbPath, RUN_ID };
 }
 
+/** @pins F-51fa8e13 */
 test('F-51fa8e13: `advance --history` names WHICH gate each override targeted (not just the reason)', () => {
   const fx = seedPromotion([
     { gate: 'adjudication', reason: 'accepting both flags for this wave' },
@@ -93,6 +94,7 @@ test('F-51fa8e13: `advance --history` names WHICH gate each override targeted (n
   }
 });
 
+/** @pins F-51fa8e13 */
 test('F-51fa8e13: `advance --history --format=json` emits a parseable array with .gate intact', () => {
   const fx = seedPromotion([
     { gate: 'adjudication', reason: 'disposing the advisory jury verdict' },

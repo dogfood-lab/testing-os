@@ -243,6 +243,7 @@ describe('Gate checks — BLOCK verdict', () => {
 // even when every redispatched agent finished cleanly.
 // ═══════════════════════════════════════════
 
+/** @pins F-084568-005 F-W1-BACK-005 */
 describe('Gate checks — latest-per-domain filter (F-084568-005 / F-W1-BACK-005)', () => {
   let db;
 
@@ -356,6 +357,7 @@ describe('advance()', () => {
     db.close();
   });
 
+  /** @pins F-5a251061 */
   it('allows override for AMEND with reason', () => {
     const { runId } = setupRun(db);
     db.prepare(`
@@ -412,6 +414,7 @@ describe('Promotion records', () => {
 
   beforeEach(() => { db = openMemoryDb(); });
 
+  /** @pins F-feb78e7b */
   it('records promotion with gate results and finding snapshot', () => {
     setupRun(db);
     advance(db, 'r1');
@@ -443,6 +446,7 @@ describe('Promotion records', () => {
     db.close();
   });
 
+  /** @pins F-5a251061 */
   it('records override in promotion', () => {
     const { runId } = setupRun(db);
     db.prepare(`
