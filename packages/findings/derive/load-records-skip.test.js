@@ -52,6 +52,7 @@ function writeTornRecord(dirPath, fileName) {
   writeFileSync(resolve(dirPath, fileName), '{ this is not valid json', 'utf-8');
 }
 
+/** @pins F-721047-010 */
 describe('walkRecords — H2 silent-loader closure (load-records.js:110)', () => {
   before(setup);
   after(teardown);
@@ -94,6 +95,7 @@ describe('walkRecords — H2 silent-loader closure (load-records.js:110)', () =>
   });
 });
 
+/** @pins F-60a31e29 */
 describe('F-60a31e29: loadRecordsForRepoWithSkips enforces the two-segment repo contract', () => {
   before(setup);
   after(teardown);

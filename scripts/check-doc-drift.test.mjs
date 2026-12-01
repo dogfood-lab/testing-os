@@ -721,6 +721,7 @@ test('untagged-fence: clean fixture (every opener tagged) passes', async (t) => 
   assert.equal(result.clean, true, JSON.stringify(result.reports));
 });
 
+/** @pins F-827321-010 */
 test('untagged-fence: bare ``` opener triggers drift on the OPENER line, not the closer', async (t) => {
   const fx = makeFixture(t);
   fx.write('site/src/content/docs/handbook/dirty.md', [
@@ -792,6 +793,7 @@ test('untagged-fence: empty target glob reports config-error', async (t) => {
 // the named export, test files auto-excluded, comment-only hits ignored.
 // ─────────────────────────────────────────────────────────────────────────────
 
+/** @pins F-252713-016 */
 test('helper-adoption-sweep: clean fixture (every caller imports the helper) passes', async (t) => {
   const fx = makeFixture(t);
   fx.write('packages/findings/lib/atomic-write.js', `
@@ -2434,6 +2436,7 @@ test('F-a80acc6d: a DRIFT-only result prints "DRIFT", not "CONFIG-ERROR"', (t) =
   assert.doesNotMatch(result.stderr, /\[check-doc-drift\] CONFIG-ERROR/, 'the header must NOT say CONFIG-ERROR when no check is actually broken');
 });
 
+/** @pins F-a80acc6d */
 test('F-a80acc6d: a MIXED result prints "CONFIG-ERROR + DRIFT", naming both severities present', (t) => {
   const cfg = writeTempConfig(t, {
     checks: [
@@ -2740,6 +2743,7 @@ test('FT-g LIVE: the real config\'s verbCount resolver uses command-map-count, n
 // gate FIRES on a mutated input (the non-vacuity discipline).
 // ─────────────────────────────────────────────────────────────────────────────
 
+/** @pins F-cca3ed17 */
 test('F-cca3ed17 META: forbidden-pattern-in-targets with a zero-match target glob reports config-error, not silent green', async (t) => {
   const fx = makeFixture(t);
   // No file matches — e.g. the handbook dir was renamed out from under the glob.
@@ -2796,6 +2800,7 @@ test('F-ae195c1d META: a `**` glob WITHOUT recursive mode is a loud config-error
   assert.match(cfgErr.message, /\*\*/, 'the error must name the doublestar glob');
 });
 
+/** @pins F-ae195c1d */
 test('F-ae195c1d META: expandGlobs throws directly on `**` without opts.recursive', async (t) => {
   const fx = makeFixture(t);
   fx.write('packages/a/x.js', '');
@@ -2819,6 +2824,7 @@ test('F-ae195c1d META: a TRAILING `**` in recursive mode matches files at every 
   );
 });
 
+/** @pins F-1ca7b818 */
 test('F-1ca7b818 META: countCommandMapEntries throws on a ternary value at depth 1 (no phantom second key)', () => {
   const src = [
     'const commands = {',
@@ -2865,6 +2871,7 @@ test('F-1ca7b818: value-position call expressions and arrows still count correct
   assert.equal(countCommandMapEntries(src, 'commands', 'fixture.js'), 3);
 });
 
+/** @pins F-6cfe4d01 */
 test('F-6cfe4d01 META: countCommandMapEntries throws on a computed key at depth 1 (no silent vanish)', () => {
   const src = [
     'const commands = {',
@@ -2961,6 +2968,7 @@ test('F-1b9456a0 META: schema-conformance refuses a silent downgrade when Ajv is
   assert.match(cfgErr.message, /Ajv unavailable/i);
 });
 
+/** @pins F-1b9456a0 */
 test('F-1b9456a0: allowStructuralFallback:true opts into the degraded validator explicitly (and it still catches missing required)', async (t) => {
   const fx = makeFixture(t);
   fx.write('schema.json', JSON.stringify({ type: 'object', required: ['domain'] }));
@@ -3140,6 +3148,7 @@ test('F-W1-CI-005: main-entry guard uses pathToFileURL(process.argv[1]).href ===
   );
 });
 
+/** @pins F-W1-CI-005 */
 test('F-W1-CI-005: --help invokes the main-entry block (proves isMain fires on a real script invocation), prints Usage, exits 0', () => {
   const targetScript = resolve(repoRoot, 'scripts/check-doc-drift.mjs');
   const result = spawnSync(process.execPath, [targetScript, '--help'], {

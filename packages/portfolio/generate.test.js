@@ -201,6 +201,7 @@ describe('parsePolicy required_scenarios (F-882513-001)', () => {
 // non-numeric max_age_days became NaN, enforcement.reason could leak from a
 // sibling block's `reason:` line, etc. js-yaml is the real parser; these
 // tests pin the cases the regex got wrong.
+/** @pins F-246817-003 */
 describe('parsePolicy real-YAML semantics (F-246817-003)', () => {
   it('non-numeric max_age_days falls back to DEFAULT_MAX_AGE rather than NaN', () => {
     const yamlText = [
@@ -280,6 +281,7 @@ describe('parsePolicy real-YAML semantics (F-246817-003)', () => {
 });
 
 // ── F-246817-005 — computeFreshnessDays returns null, propagates safely ──
+/** @pins F-246817-005 */
 describe('computeFreshnessDays unparseable input (F-246817-005)', () => {
   it('returns null for undefined input (was Infinity)', () => {
     assert.equal(computeFreshnessDays(undefined), null);
@@ -344,6 +346,7 @@ describe('generatePortfolio unknown_freshness bucket (F-246817-005)', () => {
 // the obvious testing-os self-submission) was silently invisible to the
 // portfolio generator. Post-fix loadPolicies enumerates every per-org subdir
 // under policies/repos/ at runtime; new orgs are auto-picked-up.
+/** @pins F-721047-004 */
 describe('loadPolicies multi-org enumeration (F-721047-004)', () => {
   it('discovers policies across multiple org dirs', () => {
     const root = mkdtempSync(join(tmpdir(), 'portfolio-multi-org-'));
@@ -502,6 +505,7 @@ describe('loadPolicies multi-org enumeration (F-721047-004)', () => {
 // dir and overwrote reports/dogfood-portfolio.json (visible as an mtime bump on every
 // `npm test`). Worse, on a checkout without indexes/latest-by-repo.json it called
 // process.exit(1) and killed the test process before any assertions ran.
+/** @pins F-002109-016 */
 describe('module-import side effects (F-002109-016)', () => {
   it('does not mutate reports/dogfood-portfolio.json when imported', async () => {
     if (!existsSync(REPORT_PATH)) {

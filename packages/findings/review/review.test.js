@@ -101,6 +101,7 @@ describe('State transitions: forbidden', () => {
   // ..., ... }` literal and both tests below go red — `isLawfulTransition`
   // would call `.has()` on `Object.prototype.constructor` (not a Set) and
   // throw a raw TypeError instead of returning `false`.
+  /** @pins F-937733ee */
   it('an Object.prototype-key `from` status is unlawful (no throw), exactly like an ordinary unknown status', () => {
     for (const from of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
       assert.equal(isLawfulTransition(from, 'accepted'), false, `from="${from}" must be unlawful, not throw`);

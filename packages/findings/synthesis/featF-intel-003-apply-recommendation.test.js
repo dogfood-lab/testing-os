@@ -110,6 +110,7 @@ describe('featF-INTEL-003: applicability gate', () => {
   });
 });
 
+/** @pins F-853dbce9 */
 describe('F-853dbce9: the two-segment --policy contract is enforced (nested GitLab subgroups rejected, not truncated)', () => {
   beforeEach(setupTestRoot);
   after(teardown);
