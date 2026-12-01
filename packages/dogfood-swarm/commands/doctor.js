@@ -56,6 +56,27 @@
  *                                 (Windows junction strand). WARN when any
  *                                 remain. Repair stays `swarm clean <run-id>`
  *                                 (dry-run by default); doctor never removes.
+ *   (8) wave-brief-bloat        — guardian-into-doctor (docs/housekeeping-
+ *                                 ritual.md:25,31): the ritual's step 1 named
+ *                                 wave-brief bloat under swarms/<run-id>/ as a
+ *                                 thing doctor does NOT yet cover ("precedent:
+ *                                 82 MB of briefs accumulated unnoticed"), and
+ *                                 step 4 is a by-hand per-brief measurement
+ *                                 against dispatch.js's own
+ *                                 WAVE_BRIEF_SIZE_WARN_THRESHOLD_BYTES. This
+ *                                 check folds both into doctor: the largest
+ *                                 single wave-brief .md under <cpDir>'s
+ *                                 swarm-* run dirs against that same 750 KB
+ *                                 per-brief floor
+ *                                 (re-exported from dispatch.js — never
+ *                                 raised, per step 4's own text), AND the
+ *                                 summed corpus against a new 20 MiB ceiling
+ *                                 that catches exactly the silent, run-over-
+ *                                 run accumulation step 1's 82 MB precedent
+ *                                 describes. Read-only (lstatSync, never
+ *                                 follows a symlink/junction); WARN-class —
+ *                                 doctor discloses, it never diets or deletes
+ *                                 a brief itself.
  *
  * Deliberately ABSENT (verified against source, not invented):
  *   - No DOGFOOD_TOKEN check — that env var does not exist anywhere in the
@@ -73,13 +94,14 @@
 import Database from 'better-sqlite3';
 import {
   existsSync, mkdtempSync, openSync, closeSync, linkSync, rmSync,
-  statSync, readdirSync, statfsSync,
+  statSync, lstatSync, readdirSync, statfsSync,
 } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { basename, dirname, join } from 'node:path';
 import { randomBytes } from 'node:crypto';
 import { SCHEMA_VERSION } from '../db/schema.js';
 import { listWorktrees, worktreeDisposition } from '../lib/worktree.js';
+import { WAVE_BRIEF_SIZE_WARN_THRESHOLD_BYTES } from './dispatch.js';
 
 /** The package `engines.node` floor — keep in lockstep with package.json. */
 const MIN_NODE_MAJOR = 22;
@@ -95,6 +117,33 @@ const MIN_NODE_MAJOR = 22;
  */
 export const DISK_FREE_WARN_BYTES = 1 * 1024 * 1024 * 1024;
 export const CONTROL_PLANE_SIZE_WARN_BYTES = 50 * 1024 * 1024;
+
+/**
+ * Re-exported from commands/dispatch.js — the single source of truth for the
+ * per-brief WARN floor (750 KB; see that constant's own doc comment for how
+ * it was grounded in the measured historical corpus). doctor imports it
+ * rather than re-declaring a second literal so the two call sites can never
+ * drift apart. docs/housekeeping-ritual.md:31 ("Never raise the threshold to
+ * accommodate growth — that is a Director decision") applies here exactly as
+ * it does at the dispatch-time check: doctor NEVER raises this value itself.
+ */
+export { WAVE_BRIEF_SIZE_WARN_THRESHOLD_BYTES };
+
+/**
+ * guardian-into-doctor (docs/housekeeping-ritual.md:25): the 82 MB
+ * silent-accumulation precedent the ritual's step 1 names is a CORPUS
+ * problem, not a single-brief problem — a run can quietly pile up many
+ * briefs that each individually stay under
+ * WAVE_BRIEF_SIZE_WARN_THRESHOLD_BYTES while the swarms/ tree as a whole
+ * grows unbounded wave over wave. 20 MiB gives roughly 26x the single-brief
+ * floor of headroom (a healthy run's audit-phase briefs top out around
+ * ~1 MB each per that constant's own measured history) before WARNing,
+ * while still catching run-over-run accumulation long before it reaches the
+ * documented 82 MB precedent. Soft — never gates exit. Tunable via runDoctor
+ * opts so tests can force WARN/PASS without writing megabytes of fixture
+ * files.
+ */
+export const WAVE_BRIEF_CORPUS_WARN_BYTES = 20 * 1024 * 1024;
 
 /**
  * Infer the repo root that hosts `.swarm/worktrees` from the control-plane
@@ -533,6 +582,149 @@ function checkStrandedWorktrees(repoPath, opts = {}) {
 }
 
 /**
+ * Immediate child directory names of `dir` that are REAL directories — a
+ * symlink or a Windows junction is deliberately excluded, checked with
+ * lstatSync (which reports the link itself and never follows it; a
+ * stat()-based check would silently traverse the exact Windows-junction trap
+ * check (7)'s own comment names). Missing / unreadable dir -> [].
+ *
+ * @param {string} dir
+ * @returns {string[]}
+ */
+function listRealDirs(dir) {
+  let names;
+  try {
+    names = readdirSync(dir);
+  } catch {
+    return [];
+  }
+  const out = [];
+  for (const name of names) {
+    let st;
+    try {
+      st = lstatSync(join(dir, name));
+    } catch {
+      continue; // raced away between readdir and lstat — skip, not fatal
+    }
+    if (st.isSymbolicLink()) continue; // never follow a symlink/junction
+    if (st.isDirectory()) out.push(name);
+  }
+  return out;
+}
+
+/**
+ * Immediate child REAL files (never a symlink, lstat-checked exactly like
+ * listRealDirs) under `dir` whose name ends in `.md`. Missing / unreadable
+ * dir -> [].
+ *
+ * @param {string} dir
+ * @returns {Array<{ name: string, path: string, size: number }>}
+ */
+function listRealMarkdownFiles(dir) {
+  let names;
+  try {
+    names = readdirSync(dir);
+  } catch {
+    return [];
+  }
+  const out = [];
+  for (const name of names) {
+    if (!name.toLowerCase().endsWith('.md')) continue;
+    const path = join(dir, name);
+    let st;
+    try {
+      st = lstatSync(path);
+    } catch {
+      continue;
+    }
+    if (st.isSymbolicLink()) continue; // never follow a symlinked brief
+    if (!st.isFile()) continue;
+    out.push({ name, path, size: st.size });
+  }
+  return out;
+}
+
+/**
+ * Check (8): wave-brief corpus bloat under cpDir's swarm-<runId> run dirs'
+ * wave-<N> subdirs' .md brief files. WARN-class. guardian-into-doctor
+ * (docs/housekeeping-ritual.md:25,31) — see this file's own header comment
+ * for the full rationale.
+ *
+ * Layout matched exactly: dispatch()/resume() each write one prompt file per
+ * domain directly under `<outputDir>/wave-<N>[-resume]/<domain>.md`
+ * (commands/dispatch.js's promptDirPath, commands/resume.js's promptDir),
+ * and `<outputDir>` is `<cpDir>/<runId>` (cli.js#getOutputDir) where runId's
+ * own format is `swarm-<...>` — hence cpDir's immediate `swarm-` prefixed
+ * subdirs, each one level further into a `wave-` subdir, each holding the
+ * `.md` briefs directly. Scanned non-recursively at each of the two
+ * directory levels; never descends into a brief subdirectory or any deeper
+ * tree under a wave dir.
+ *
+ * @param {string} cpDir
+ * @param {object} opts
+ * @param {number} opts.perBriefWarnBytes
+ * @param {number} opts.corpusWarnBytes
+ * @returns {{ id, status, message, hint? }}
+ */
+function checkWaveBriefBloat(cpDir, opts) {
+  const perBriefWarnBytes = opts.perBriefWarnBytes;
+  const corpusWarnBytes = opts.corpusWarnBytes;
+
+  let totalBytes = 0;
+  let fileCount = 0;
+  let largest = null; // { path, size, runName, waveName }
+
+  for (const runName of listRealDirs(cpDir)) {
+    if (!runName.startsWith('swarm-')) continue;
+    const runDir = join(cpDir, runName);
+    for (const waveName of listRealDirs(runDir)) {
+      const waveDir = join(runDir, waveName);
+      for (const f of listRealMarkdownFiles(waveDir)) {
+        totalBytes += f.size;
+        fileCount++;
+        if (!largest || f.size > largest.size) {
+          largest = { path: f.path, size: f.size, runName, waveName };
+        }
+      }
+    }
+  }
+
+  if (fileCount === 0) {
+    return {
+      id: 'wave-brief-bloat',
+      status: 'pass',
+      message: `no wave-brief .md files found under ${join(cpDir, 'swarm-*')}`,
+    };
+  }
+
+  const corpusDetail = `${formatBytes(totalBytes)} across ${fileCount} brief${fileCount === 1 ? '' : 's'}`;
+
+  if (largest.size >= perBriefWarnBytes) {
+    return {
+      id: 'wave-brief-bloat',
+      status: 'warn',
+      message: `${largest.runName}/${largest.waveName}/${basename(largest.path)} is ${formatBytes(largest.size)} (per-brief warn floor ${formatBytes(perBriefWarnBytes)}); corpus total is ${corpusDetail}`,
+      hint: 'diet wave briefs before next audit wave or clean finished run artifacts with `swarm clean <run-id>`',
+    };
+  }
+
+  if (totalBytes >= corpusWarnBytes) {
+    return {
+      id: 'wave-brief-bloat',
+      status: 'warn',
+      message: `wave-brief corpus under ${cpDir} is ${corpusDetail} (corpus warn ceiling ${formatBytes(corpusWarnBytes)}); largest is ${largest.runName}/${largest.waveName}/${basename(largest.path)} at ${formatBytes(largest.size)}`,
+      hint: 'diet wave briefs before next audit wave or clean finished run artifacts with `swarm clean <run-id>`',
+    };
+  }
+
+  return {
+    id: 'wave-brief-bloat',
+    status: 'pass',
+    message: `wave-brief corpus under ${cpDir} is ${corpusDetail} (largest ${formatBytes(largest.size)} vs per-brief floor ${formatBytes(perBriefWarnBytes)}; corpus ceiling ${formatBytes(corpusWarnBytes)})`,
+  };
+}
+
+/**
  * Run every preflight check and roll up an overall verdict + exit code.
  *
  * @param {object} opts
@@ -540,6 +732,8 @@ function checkStrandedWorktrees(repoPath, opts = {}) {
  * @param {string} [opts.repoPath] — repo hosting `.swarm/worktrees` (default: infer from dbPath / cwd).
  * @param {number} [opts.diskFreeWarnBytes] — override DISK_FREE_WARN_BYTES (tests).
  * @param {number} [opts.controlPlaneSizeWarnBytes] — override CONTROL_PLANE_SIZE_WARN_BYTES (tests).
+ * @param {number} [opts.waveBriefSizeWarnBytes] — override WAVE_BRIEF_SIZE_WARN_THRESHOLD_BYTES (tests). Never raise in production use (docs/housekeeping-ritual.md:31).
+ * @param {number} [opts.waveBriefCorpusWarnBytes] — override WAVE_BRIEF_CORPUS_WARN_BYTES (tests).
  * @param {typeof statfsSync} [opts.statfsSync] — inject fs.statfsSync (tests).
  * @param {typeof listWorktrees} [opts.listWorktrees] — inject listWorktrees (tests).
  * @param {typeof worktreeDisposition} [opts.worktreeDisposition] — inject disposition (tests).
@@ -563,6 +757,10 @@ export function runDoctor(opts) {
     checkStrandedWorktrees(repoPath, {
       listWorktrees: opts.listWorktrees,
       worktreeDisposition: opts.worktreeDisposition,
+    }),
+    checkWaveBriefBloat(cpDir, {
+      perBriefWarnBytes: opts.waveBriefSizeWarnBytes ?? WAVE_BRIEF_SIZE_WARN_THRESHOLD_BYTES,
+      corpusWarnBytes: opts.waveBriefCorpusWarnBytes ?? WAVE_BRIEF_CORPUS_WARN_BYTES,
     }),
   ];
 
