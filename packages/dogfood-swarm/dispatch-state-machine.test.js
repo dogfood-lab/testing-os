@@ -52,6 +52,7 @@ function setupRun(dbPath) {
   return db;
 }
 
+/** @pins F-002109-003 */
 describe('dispatch — state-machine routing (F-002109-003)', () => {
   let tmpDir;
   let dbPath;

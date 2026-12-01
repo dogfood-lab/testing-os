@@ -77,6 +77,7 @@ function openSeverityCounts(db, runId) {
   return counts;
 }
 
+/** @pins F-20bde286 */
 describe('cross-wave case collision vs an OPEN prior — higher-severity finding kept distinct (F-20bde286)', () => {
   for (const status of ['new', 'recurring', 'unverified']) {
     it(`status='${status}': a CRITICAL at the real spelling is inserted as NEW, not merged into a ${status} MEDIUM at a differently-cased spelling`, () => {

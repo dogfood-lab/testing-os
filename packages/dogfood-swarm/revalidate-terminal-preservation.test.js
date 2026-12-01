@@ -66,6 +66,7 @@ function setupRun(dbPath, tempDir, runId, phase) {
   return db;
 }
 
+/** @pins F-8efffdd1 */
 describe('revalidate — terminal statuses survive a corrected-envelope re-upsert', () => {
   let tempDir, dbPath, outputDir;
   const RUN_ID = 'test-reval-terminal';

@@ -147,6 +147,7 @@ describe('Runner — runStep', () => {
   });
 });
 
+/** @pins F-W1-BACK-003 */
 describe('Runner — subprocess invocation discipline (F-W1-BACK-003)', () => {
   // F-W1-BACK-003: runStep mirrors the v1.2.0 doctrine established in
   // lib/worktree.js's gitArgs() helper and lib/domains.js — every subprocess

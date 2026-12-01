@@ -83,6 +83,7 @@ describe('advance --check-only --format=json', () => {
   beforeEach(() => { fx = seedFixture(); });
   afterEach(() => { try { rmSync(fx.tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ } });
 
+  /** @pins F-feb78e7b */
   it('emits the checkGates() object as pure JSON', () => {
     const r = runCli(['advance', RUN_ID, '--check-only', '--format=json'], fx.dbPath);
     assert.equal(r.status, 0, `expected exit 0; got ${r.status}\nstderr: ${r.stderr}`);

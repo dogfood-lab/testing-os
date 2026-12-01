@@ -733,6 +733,7 @@ describe('fp-003: getActualTouchedFiles recovers space/non-ASCII paths verbatim'
 });
 
 describe('fp-006: git-touched-files diff cross-check is REAL code, not a comment promise', () => {
+  /** @pins F-4ba6036b */
   it('any `git diff --name-only` mention is backed by an actual execFileSync invocation', () => {
     const src = readFileSync(
       fileURLToPath(new URL('./lib/git-touched-files.js', import.meta.url)),

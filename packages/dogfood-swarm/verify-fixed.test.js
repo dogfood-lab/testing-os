@@ -87,6 +87,7 @@ function mkFinding(overrides = {}) {
 // 1. classifyFixedFinding — the four classification paths
 // ═══════════════════════════════════════════════════════════════════════
 
+/** @pins F-252713-002 */
 describe('classifyFixedFinding — verified', () => {
   it('classifies as verified when the anchor is gone from the bucket', () => {
     const finding = mkFinding({ symbol: 'doThing', line_number: 42 });

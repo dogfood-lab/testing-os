@@ -63,6 +63,7 @@ function schemaVersionKv(db) {
   return row ? row.value : null;
 }
 
+/** @pins F-1de6e6ca */
 describe('migrateDb — currentVersion has no effect on the resulting plan or DB state (F-1de6e6ca)', () => {
   it('a FRESH db produces an identical plan regardless of currentVersion (0, a stale number, SCHEMA_VERSION, undefined)', () => {
     const probeValues = [0, 3, SCHEMA_VERSION, 999, undefined];

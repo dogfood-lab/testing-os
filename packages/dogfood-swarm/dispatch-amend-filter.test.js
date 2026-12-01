@@ -135,6 +135,7 @@ describe('dispatch — amend findings filter (F-COORD-001)', () => {
   });
 });
 
+/** @pins F-742440-003 */
 describe('resume — amend findings filter (F-742440-003)', () => {
   let tmpDir;
   let dbPath;

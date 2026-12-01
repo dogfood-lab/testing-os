@@ -27,6 +27,7 @@ function setup(db, runId, waveStatus) {
     .run(runId, waveStatus);
 }
 
+/** @pins F-60309675 */
 describe('unfreezeDomains — a failed wave is treated as in-flight (F-60309675)', () => {
   it('refuses to unfreeze while the latest wave is "failed"', () => {
     const db = openMemoryDb();
