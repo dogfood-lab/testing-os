@@ -59,6 +59,7 @@ function makeExport(wave) {
   };
 }
 
+/** @pins F-1f8fd647 */
 describe('F-1f8fd647 — a zero-agent wave is never a vacuous pass', () => {
   it('zero agents + no verification receipt reports "blocked" (with a blocking_reason), never "pass"', () => {
     const exp = makeExport({ number: 1, phase: 'health-audit-a', agents: [], verification: null, violations: [] });

@@ -59,6 +59,7 @@ function makeExport({ status, items }) {
   };
 }
 
+/** @pins F-b721038e */
 describe('F-b721038e — computeRunVerdict no longer short-circuits complete before counting open findings', () => {
   it('a COMPLETE run with an open CRITICAL is fail, not pass', () => {
     const exp = makeExport({

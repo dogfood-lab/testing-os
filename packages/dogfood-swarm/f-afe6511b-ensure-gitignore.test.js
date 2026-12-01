@@ -42,6 +42,7 @@ function teardown(repo) {
   try { rmSync(repo, { recursive: true, force: true }); } catch { /* best-effort */ }
 }
 
+/** @pins F-afe6511b */
 describe('ensureGitignore — creates .gitignore when the repo has none (F-afe6511b)', () => {
   it('creates .gitignore containing .swarm/ when the repo has no .gitignore at all', () => {
     const repo = repoWithoutGitignore();

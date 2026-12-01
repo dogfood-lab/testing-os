@@ -72,6 +72,7 @@ function buildPriorContext(findings) {
 const CHECKLIST_FENCED_EXAMPLE =
   'Repro steps:\n```\n- [ ] run npm test\n- [x] observe the failure\n```\nThen apply the fix.';
 
+/** @pins F-f2dc3caf */
 describe('fenceSafeBlock via buildAuditPrompt — a finding-own checklist inside a legitimate fence no longer over-segments (F-f2dc3caf)', () => {
   it('a fenced repro-steps example embedding a checklist survives byte-identical', () => {
     const priorContext = buildPriorContext([
@@ -103,6 +104,7 @@ describe('fenceSafeBlock via buildAuditPrompt — a finding-own checklist inside
     assert.equal(parsed.domain, 'backend');
   });
 
+  /** @pins F-62e467be */
   it('a checklist-embedding finding sandwiched between two INDEPENDENT stray-backtick findings survives intact, while its neighbors are still isolated and neutralized on their own (F-62e467be regression guard)', () => {
     const findings = [
       { status: 'new', finding_id: 'F-11111111', file: 'src/1.js', description: 'a lone ``` stray marker, never closed within this finding' },

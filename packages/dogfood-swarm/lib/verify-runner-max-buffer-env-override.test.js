@@ -82,6 +82,7 @@ function bigOutputStep(name, bytes, extra = {}) {
   return { name, cmd: 'node', args: [emitFile], ...extra };
 }
 
+/** @pins F-014c22f0 */
 describe('runStep — SWARM_VERIFY_MAX_BUFFER_BYTES env override (F-014c22f0)', () => {
   it('the env override LOWERS the effective ceiling — actually honored by execFileSync, not just accepted', () => {
     process.env[ENV_VAR] = String(2 * 1024 * 1024); // 2 MB — far below the 64 MB module default

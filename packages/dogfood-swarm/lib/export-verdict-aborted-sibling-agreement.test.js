@@ -97,6 +97,7 @@ function buildBothArtifacts(exp) {
   return { verdict, submission, audit };
 }
 
+/** @pins F-6859e492 F-be8db3ee */
 describe('F-6859e492 — computeRunVerdict and buildAuditPayload agree on aborted runs across the finding-state matrix', () => {
   it('aborted + zero open findings: both artifacts report fail/blocking, neither reports a healthy pass', () => {
     const exp = makeExport({ status: 'aborted', items: [] });
