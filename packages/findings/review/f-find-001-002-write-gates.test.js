@@ -79,6 +79,7 @@ function teardown() {
   if (existsSync(TEST_ROOT)) rmSync(TEST_ROOT, { recursive: true });
 }
 
+/** @pins F-FIND-001 */
 describe('F-FIND-001: performAction schema-gates on-disk finding writes', () => {
   beforeEach(setup);
   afterEach(teardown);
@@ -172,6 +173,7 @@ describe('F-FIND-001: performMerge schema-gates the canonical write', () => {
   });
 });
 
+/** @pins F-FIND-002 */
 describe('F-FIND-002: state change and audit event cannot silently desync', () => {
   beforeEach(setup);
   afterEach(teardown);

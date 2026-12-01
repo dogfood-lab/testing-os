@@ -70,6 +70,7 @@ describe('provenance adapter coverage', () => {
     assert.equal(provenanceForProvider('bitbucket'), null);
   });
 
+  /** @pins F-2965699b */
   describe('F-2965699b: provenanceForProvider never resolves an inherited Object.prototype key', () => {
     for (const key of OBJECT_PROTOTYPE_KEYS) {
       it(`returns null (not the inherited method) for provider="${key}"`, () => {

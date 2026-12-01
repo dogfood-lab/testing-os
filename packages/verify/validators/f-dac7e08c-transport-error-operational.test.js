@@ -43,6 +43,7 @@ function transportError() {
 
 const noSleep = async () => {};
 
+/** @pins F-dac7e08c */
 describe('F-dac7e08c: transport errors are operational, not submission-bad (github)', () => {
   it('throws provenance: network error after exhausting retries', async () => {
     let calls = 0;

@@ -100,6 +100,7 @@ function assertObjectPrototypeClean(label) {
   assert.equal(({}).cli, undefined, `${label}: a fresh {} must not inherit a "cli" property from Object.prototype`);
 }
 
+/** @pins F-48672d32 */
 describe('F-48672d32: computeTrends output map keeps "__proto__" as a literal own key', () => {
   let repoRoot;
   beforeEach(() => {

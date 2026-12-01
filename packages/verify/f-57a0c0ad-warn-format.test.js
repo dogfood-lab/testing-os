@@ -22,6 +22,7 @@ function policyWithRules(rules) {
   return { policy_version: '1.0.0', defaults: {}, global_rules: rules };
 }
 
+/** @pins F-57a0c0ad */
 describe('F-57a0c0ad: legacy warn rules use the bracketed [rule-id] convention', () => {
   it('a non-declarative warn rule emits [id] description', () => {
     const { warnings } = validatePolicy(structuredClone(pilot0), {

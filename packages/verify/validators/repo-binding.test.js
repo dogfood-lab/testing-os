@@ -129,6 +129,7 @@ describe('repo-binding guard coverage (verify-B-001)', () => {
     assert.equal(parseRunUrlRepo('bitbucket', 'https://bitbucket.org/a/b/pipelines/1'), null);
   });
 
+  /** @pins F-7ce07baa */
   describe('F-7ce07baa: parseRunUrlRepo never resolves an inherited Object.prototype key', () => {
     for (const key of OBJECT_PROTOTYPE_KEYS) {
       it(`returns null (not the inherited method) for provider="${key}"`, () => {

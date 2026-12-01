@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 
 import { parseArgs } from './cli.js';
 
+/** @pins F-b4dbdc52 */
 describe('F-b4dbdc52: a flag is never consumed as another flag\'s value', () => {
   it('--file followed by --json throws the --file-requires-a-path OperatorError', () => {
     assert.throws(

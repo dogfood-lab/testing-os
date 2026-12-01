@@ -16,6 +16,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { generatePortfolio, parsePolicy } from './generate.js';
 
+/** @pins F-508a5675 */
 describe('parsePolicy freshness nesting (F-508a5675)', () => {
   it('reads thresholds from the schema-conformant nested freshness block', () => {
     const yamlText = [
