@@ -138,6 +138,18 @@ describe('atlas check in GitHub Actions', () => {
     assert.ok(readFileSync(summary, 'utf8').startsWith('## Atlas check passed, with notices\n'));
   });
 
+  it('puts an unparsed-workflow notice (D3, issue #164) as a warning on the line the yaml parser stopped at', () => {
+    const repo = mappedRepository(join(FIXTURES, 'door-unparsed'), { prefix: 'atlas-actions-door-unparsed-' });
+    roots.push(repo);
+    const summary = join(scratch(), 'summary.md');
+    const result = check(repo, { GITHUB_ACTIONS: 'true', GITHUB_WORKSPACE: repo, GITHUB_STEP_SUMMARY: summary });
+    assert.equal(result.status, 0, result.stdout);
+    const warnings = commands(result.stdout).filter((line) => line.startsWith('::warning '));
+    assert.equal(warnings.length, 1, result.stdout);
+    assert.equal(warnings[0], '::warning title=ATLAS_DOOR_UNPARSED,file=.github/workflows/broken.yml,line=11::A workflow file does not parse, so GitHub will not run it. .github/workflows/broken.yml does not parse at line 11: Nested mappings are not allowed in compact mappings; GitHub will not run this workflow file. What to do: fix the YAML so it parses, then run atlas map and commit atlas/.');
+    assert.ok(readFileSync(summary, 'utf8').startsWith('## Atlas check passed, with notices\n'));
+  });
+
   it('ends the details once, though a detail ends its own sentence', () => {
     // The live run of 2026-10-13 read "refuses to start.; read from".
     const notice = { code: 'ATLAS_DOOR_TOOLCHAIN', details: ['astro refuses to start.', 'read from a.yml:3'], whatToDo: 'pin Node 22', file: 'a.yml', line: 3 };

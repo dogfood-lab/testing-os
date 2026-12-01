@@ -579,7 +579,15 @@ function carryRun(run) {
 // A workflow carries no kind, so an artifact written before commands were
 // doors reads the same.
 function carryDoor(door) {
-  if (door.parseError) return { file: door.file, name: door.name, parseError: true };
+  if (door.parseError) {
+    return {
+      file: door.file,
+      name: door.name,
+      parseError: true,
+      parseErrorLine: door.parseErrorLine ?? 1,
+      ...(door.parseErrorMessage ? { parseErrorMessage: door.parseErrorMessage } : {}),
+    };
+  }
   return {
     ...(door.kind ? { kind: door.kind } : {}),
     ...(door.app ? { app: door.app } : {}),

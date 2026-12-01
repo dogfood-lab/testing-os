@@ -102,6 +102,49 @@ describe('atlas check with notices', () => {
   });
 });
 
+describe('ATLAS_DOOR_UNPARSED, a workflow file that does not parse (issue #164)', () => {
+  it('names the file and the line the yaml parser stopped at, and GitHub will not run it, without changing the exit code', () => {
+    const root = repository('door-unparsed');
+    const { status, stdout } = atlas(root, 'check');
+    assert.equal(status, 0, stdout);
+    assert.ok(stdout.includes('\nNotices\n'), stdout);
+    const block = stdout.slice(stdout.indexOf('Notices\n'));
+    assert.equal(block, [
+      'Notices',
+      'ATLAS_DOOR_UNPARSED  A workflow file does not parse, so GitHub will not run it.',
+      '  what changed:   .github/workflows/broken.yml does not parse at line 11: Nested mappings are not allowed in compact mappings; GitHub will not run this workflow file.',
+      '  what to do:     fix the YAML so it parses, then run atlas map and commit atlas/',
+      '',
+    ].join('\n'));
+  });
+
+  it('fails atlas check --strict, the same contract as D1 and D2', () => {
+    const root = repository('door-unparsed');
+    const strict = atlas(root, 'check', '--strict');
+    assert.equal(strict.status, 1, strict.stdout);
+    assert.ok(notices(strict.stdout).includes('ATLAS_DOOR_UNPARSED'));
+    assert.match(strict.stdout, /--strict: a notice fails the check\nexit 1\n$/);
+  });
+
+  it('says nothing about a workflow that parses', () => {
+    const root = repository('door-unparsed');
+    const { stdout } = atlas(root, 'check');
+    assert.doesNotMatch(stdout, /ATLAS_DOOR_UNPARSED[^\n]*ci\.yml/);
+    const clean = repository('explain-workflow');
+    const { stdout: cleanStdout } = atlas(clean, 'check');
+    assert.equal(cleanStdout, 'atlas check\n  boundaries match the committed map\n');
+  });
+
+  it('emits the notice in a door-only map too, a repository Atlas parses no source files in', () => {
+    const root = repository('door-only-unparsed');
+    const { status, stdout } = atlas(root, 'check');
+    assert.equal(status, 0, stdout);
+    assert.deepEqual(notices(stdout), ['ATLAS_DOOR_UNPARSED']);
+    assert.ok(stdout.includes('.github/workflows/broken.yml does not parse at line 11'), stdout);
+    assert.equal(atlas(root, 'check', '--strict').status, 1);
+  });
+});
+
 describe('an adopter on a map an older engine made', () => {
   function older(engine) {
     const root = repository('explain-workflow');
