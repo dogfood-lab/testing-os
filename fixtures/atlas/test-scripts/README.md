@@ -16,8 +16,11 @@ and no file imports it.
 - `typed/test_strip.ts`: its manifest's engines strip types (>=22.18.0), so node.
 - `legacy/test_old.ts`: engines >=20 and no runner, so no command.
 - `tools/test_named.mjs`: imports node:test; named in the run, not discovered.
-- `scripts/test_check.py` (exits 1 under its `__main__` guard) and
-  `scripts/test_flat.py` (exits at module level): no Python runner in CI.
+- `scripts/test_check.py` (exits 1 under its `__main__` guard),
+  `scripts/test_flat.py` (exits at module level), and
+  `scripts/test_main_call.py` (its `main()` exits, called by a bare
+  statement at module level with no `__main__` guard at all, the same
+  recall testing-os#161 asks for): no Python runner in CI.
   `scripts/helper_exit.py` exits inside a function and carries no test name.
 - Not tests, or run: `tools/test_helpers.mjs` (imported by a test),
   `tools/test_notes.mjs` (no check), `collected/test_collected.mjs` (vitest's

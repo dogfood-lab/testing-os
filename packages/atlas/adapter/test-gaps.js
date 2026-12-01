@@ -70,7 +70,13 @@ export function testGaps(structure, { statistics = null, repository = null, scop
   const workflows = doors.filter((door) => !door.kind && !door.parseError);
   const runs = workflows.flatMap((door) => (door.tests ?? []).map((run) => ({ workflow: door.file, ...run })));
   const attributed = runs.filter((run) => run.runner != null);
-  const notAttributed = runs.filter((run) => run.runner == null);
+  // The command of the same job and step, read for an unattributed run's
+  // scope (testing-os#162): its working directory and the programs on its
+  // command line, the only narrower reach Atlas has for a step whose runner
+  // it could not name.
+  const commandOf = new Map();
+  for (const door of workflows) for (const command of door.commands ?? []) commandOf.set(`${door.file}\0${command.job}\0${command.step}`, command);
+  const notAttributed = runs.filter((run) => run.runner == null).map((run) => ({ ...run, command: commandOf.get(`${run.workflow}\0${run.job}\0${run.step}`) }));
   const partOf = new Map();
   for (const boundary of structure.boundaries ?? []) for (const file of boundary.files ?? []) partOf.set(file.path, boundary.name);
   const fileOf = new Map([...(structure.boundaries ?? []).flatMap((boundary) => boundary.files ?? []), ...(structure.unassigned ?? []), ...(structure.overlaps ?? [])].map((file) => [file.path, file]));
@@ -184,16 +190,52 @@ function kindForFile(path, kind) {
   return own ? { kind: own, label: KIND_LABELS[own] } : kind;
 }
 
+// A program on an unattributed step's command line that names the family
+// of code it runs: node and the npm family run JavaScript and TypeScript;
+// python and its tools run Python; cargo runs Rust. A program not among
+// these, this repository's own script included, says nothing about what
+// the step can reach.
+const PROGRAM_FAMILY = {
+  node: 'script', npm: 'script', npx: 'script', yarn: 'script', pnpm: 'script', bun: 'script', deno: 'script', tsx: 'script', 'ts-node': 'script',
+  python: 'python', python3: 'python', pip: 'python', pip3: 'python', pipenv: 'python', poetry: 'python', pytest: 'python', tox: 'python', nox: 'python',
+  cargo: 'rust',
+};
+
+// What an unattributed test step could plausibly reach (testing-os#162): its
+// working directory, where it is one of this repository's own (not the
+// root, which narrows nothing), and the family its command's programs name,
+// when at least one does. Neither narrows it, and the step stays silent for
+// the whole repository rather than guessed at: a root script of a family
+// Atlas cannot read (./run-all.sh) may be the one that runs any file.
+function scopeOf(command) {
+  return {
+    dir: command?.dir ? command.dir : null,
+    families: new Set((command?.programs ?? []).map((program) => PROGRAM_FAMILY[program]).filter(Boolean)),
+  };
+}
+
+// Whether an unattributed step's scope could reach a file: true where its
+// directory or family is not known (nothing narrows it), or where the file
+// sits in its directory and, when a family is named too, is of it.
+function mayReach(scope, path, family) {
+  if (scope.dir != null && !path.startsWith(`${scope.dir}/`)) return false;
+  if (scope.families.size > 0 && !scope.families.has(family)) return false;
+  return true;
+}
+
 // G2: test files no workflow runs, grouped by the runner that would run
 // them: the framework a file imports, else the runner CI runs for its
-// family. Silent while a test step's runner is not attributed, since that
-// step may be the one that runs them; for a file a runner CI runs may run
-// though Atlas does not list its files; for one a runner's own
-// configuration leaves out on purpose, which the facts name instead; and
-// for one no framework and no runner in CI names, unless it fails by itself
-// (a script, testing-os#158), when it is said to run on its own.
+// family. Silent for a file an unattributed test step's scope could reach,
+// since that step may be the one that runs it (testing-os#162); for a file
+// a runner CI runs may run though Atlas does not list its files; for one a
+// runner's own configuration leaves out on purpose, which the facts name
+// instead; and for one no framework and no runner in CI names, unless it
+// fails by itself (a script, testing-os#158) or is a test by pytest's own
+// naming and collection convention, with none to credit it (testing-os#161),
+// when it is said to run on its own or to need pytest in CI.
 function notRunRule(files, { attributed, notAttributed, fileOf, leftOut, missed }) {
-  if (files.length === 0 || notAttributed.length > 0) return [];
+  if (files.length === 0) return [];
+  const scopes = notAttributed.map((run) => scopeOf(run.command));
   const excluded = new Set(leftOut.map((entry) => entry.path));
   const groups = new Map();
   const group = (key, entry, path) => {
@@ -204,6 +246,7 @@ function notRunRule(files, { attributed, notAttributed, fileOf, leftOut, missed 
     if (excluded.has(path)) continue;
     const file = fileOf.get(path);
     const family = LANGUAGE_FAMILY[languageOf(path)] ?? null;
+    if (scopes.some((scope) => mayReach(scope, path, family))) continue;
     const framework = file?.testFramework ?? null;
     const runs = (run) => runnerMayRun(run.runner, path, framework);
     if (attributed.some((run) => run.files == null && runs(run))) continue;
@@ -216,17 +259,20 @@ function notRunRule(files, { attributed, notAttributed, fileOf, leftOut, missed 
     }
     const listed = attributed.find((run) => run.files != null && runs(run))?.runner ?? null;
     // A file that imports no framework Atlas knows, of a family CI runs no
-    // runner for, may run itself (python test_gate.py): no runner is guessed,
-    // and it is named only when it fails by itself.
+    // runner for, may run itself (python test_gate.py): no runner is
+    // guessed, and it is named only when it fails by itself, or when it is
+    // a test by pytest's own naming and collection convention (a def test_
+    // function pytest's assertion rewriting needs no import to check).
     if (listed == null && framework == null) {
       if (file?.selfRun) group(`\0self\0${selfKind(file.selfRun)}`, { self: selfKind(file.selfRun) }, path);
+      else if (file?.pytestStyle) group('pytest\0convention', { framework: 'pytest', convention: true }, path);
       continue;
     }
     // sh reads ** as *, so a glob a shell expands can leave files out.
     const star = listed != null && missed.some((entry) => entry.twoStars && path.startsWith(entry.base));
     group(`${listed ?? framework ?? `\0${family}`}\0${star}`, { listed, framework, star }, path);
   }
-  return [...groups.values()].map(({ listed, framework, star, named, self, files: group }) => {
+  return [...groups.values()].map(({ listed, framework, star, named, self, convention, files: group }) => {
     const facts = { files: group.sort(), count: group.length };
     if (self != null) return selfRunEntry(facts, self, facts.files.map((path) => fileOf.get(path)?.selfRun ?? null));
     if (named != null) {
@@ -253,7 +299,12 @@ function notRunRule(files, { attributed, notAttributed, fileOf, leftOut, missed 
       rule: 'G2',
       facts,
       suggest: { runner: framework, text: `run them in CI with ${framework}, the runner they are written for` },
-      source: { from: 'external', text: `the test framework the files import (${FRAMEWORK_MODULES[framework] ?? framework})` },
+      source: {
+        from: 'external',
+        text: convention
+          ? "the file's own test_*.py or *_test.py name and its def test_... function, which pytest's discovery and assertion rewriting collect and check with no import of its own"
+          : `the test framework the files import (${FRAMEWORK_MODULES[framework] ?? framework})`,
+      },
     };
   });
 }

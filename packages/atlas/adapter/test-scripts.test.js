@@ -115,18 +115,19 @@ describe('G2 for a test_ script no workflow runs', () => {
     assert.match(named.suggest.text, /name each file in the node --test run/);
   });
 
-  it('runs a Python test that fails by itself, under its __main__ guard or at module level, where no runner covers it', () => {
+  it('runs a Python test that fails by itself, under its __main__ guard, at module level, or in a function a bare statement calls at module level', () => {
     // test_flat.py ends with sys.exit at module level, as ai-jam-sessions'
     // spaces/jam-actions-live/test_tools_local.py does (the #158 recall check).
+    // test_main_call.py's main() has no __main__ guard at all, and runs the
+    // same as one that does (testing-os#161).
     const python = g2Of('scripts/test_check.py');
-    assert.deepEqual(python.facts.files, ['scripts/test_check.py', 'scripts/test_flat.py']);
+    assert.deepEqual(python.facts.files, ['scripts/test_check.py', 'scripts/test_flat.py', 'scripts/test_main_call.py']);
     assert.equal(python.suggest.runner, 'python');
-    assert.match(python.suggest.text, /working-directory: scripts, run: python test_check\.py; working-directory: scripts, run: python test_flat\.py/);
+    assert.match(python.suggest.text, /working-directory: scripts, run: python test_check\.py; working-directory: scripts, run: python test_flat\.py; working-directory: scripts, run: python test_main_call\.py/);
   });
 
-  it('stays silent on a Python test of bare asserts with no exit, or one that exits inside a function called at module level: stated limits', () => {
+  it('stays silent on a Python test of bare asserts with no exit and no def test_ function: a stated limit', () => {
     assert.equal(g2Of('scripts/test_bare.py'), undefined);
-    assert.equal(g2Of('scripts/test_main_call.py'), undefined);
   });
 
   it('stays silent on a helper, a script that checks nothing, and fixture material', () => {
