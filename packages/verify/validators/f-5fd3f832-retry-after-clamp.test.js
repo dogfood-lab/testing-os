@@ -44,6 +44,7 @@ function collectSleeps() {
   return { waited, sleepImpl: async (ms) => { waited.push(ms); } };
 }
 
+/** @pins F-5fd3f832 */
 describe('F-5fd3f832: Retry-After waits are clamped (github adapter)', () => {
   it('clamps a huge delta-seconds Retry-After to MAX_RETRY_AFTER_MS', async () => {
     const { waited, sleepImpl } = collectSleeps();

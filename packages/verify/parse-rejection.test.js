@@ -208,6 +208,7 @@ describe('parseRejectionReason (F1-CONTRACTS-003)', () => {
   });
 });
 
+/** @pins F-f8952a50 */
 describe('parseRejectionReason retryable field (F-f8952a50, wave 10)', () => {
   // packages/ingest/persist.js's isRetryableRejection() keys a same-run_id
   // resubmission's retry eligibility off THIS field, per-prefix, not off

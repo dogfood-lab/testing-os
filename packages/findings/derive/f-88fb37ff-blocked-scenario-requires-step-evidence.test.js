@@ -99,6 +99,7 @@ function genuinelyBlockedRecord() {
   });
 }
 
+/** @pins F-88fb37ff */
 describe('F-88fb37ff: rule-blocked-scenario requires step evidence, not just the self-reported verdict', () => {
   it('does NOT derive a finding from a blocked verdict whose steps are ALL pass (mirrors the proven verify() repro)', () => {
     const candidates = deriveFromRecord(contradictoryBlockedRecord(), { rejected: true });
