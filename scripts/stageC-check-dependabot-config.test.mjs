@@ -36,6 +36,7 @@ test('.github/dependabot.yml exists', () => {
   assert.ok(existsSync(dependabotPath), `expected config at ${dependabotPath}`);
 });
 
+/** @pins F-W1-CI-032 */
 test('F-W1-CI-032: version 2, with exactly the 3 documented ecosystem entries (root npm, site/ npm, github-actions)', () => {
   const text = readFileSync(dependabotPath, 'utf8');
   assert.match(text, /^version:\s*2\s*$/m, 'dependabot.yml must declare version: 2');
@@ -67,6 +68,7 @@ test('F-W1-CI-032: version 2, with exactly the 3 documented ecosystem entries (r
   );
 });
 
+/** @pins F-7881db1c */
 test('F-7881db1c: schedule.interval is monthly on all 3 ecosystem entries (org rule requires monthly, not weekly)', () => {
   const text = readFileSync(dependabotPath, 'utf8');
   const intervals = [...text.matchAll(/interval:\s*(\w+)/g)].map((m) => m[1]);

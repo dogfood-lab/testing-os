@@ -57,6 +57,7 @@ test('ci.yml exists', () => {
   assert.ok(existsSync(ciPath), `expected workflow at ${ciPath}`);
 });
 
+/** @pins F-W1-CI-002 */
 test('F-W1-CI-002: workflow-level permissions declares contents: read explicitly, not inherited', () => {
   const text = readFileSync(ciPath, 'utf8');
   // Scope to the workflow-level block (before the top-level `jobs:` key) so
@@ -72,6 +73,7 @@ test('F-W1-CI-002: workflow-level permissions declares contents: read explicitly
   );
 });
 
+/** @pins F-W1-CI-010 */
 test('F-W1-CI-010: the Node test matrix is exactly [22, 24] — Node 20 (EOL 2026-04-30) is excluded, fail-fast stays false', () => {
   const text = readFileSync(ciPath, 'utf8');
   const jobsIdx = text.indexOf('\njobs:');

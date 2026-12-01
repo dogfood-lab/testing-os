@@ -57,6 +57,7 @@ test('pages.yml exists', () => {
   assert.ok(existsSync(pagesPath), `expected workflow at ${pagesPath}`);
 });
 
+/** @pins F-a52776d5 */
 test('F-a52776d5 pin (F-32c517c4): the pa11y step lives in a dedicated job with an EMPTY permissions block', () => {
   const yaml = readFileSync(pagesPath, 'utf8');
   const a11y = extractJob(yaml, 'a11y');
@@ -92,6 +93,7 @@ test('F-a52776d5 pin (F-32c517c4): pa11y does NOT run inside the elevated deploy
   );
 });
 
+/** @pins F-bc123f41 */
 test('F-bc123f41: no `run:` body in pages.yml inline-interpolates a ${{ }} expression (env-hoist discipline holds file-wide)', () => {
   const yaml = readFileSync(pagesPath, 'utf8');
   const lines = yaml.split(/\r?\n/);
@@ -117,6 +119,7 @@ test('F-bc123f41: no `run:` body in pages.yml inline-interpolates a ${{ }} expre
   );
 });
 
+/** @pins F-W1-CI-011 */
 test('F-W1-CI-011: the build job is guarded so workflow_dispatch cannot run it against a non-main branch', () => {
   // `branches: [main]` on the push trigger does NOT apply to
   // workflow_dispatch — a common misreading. workflow_dispatch can run on
@@ -135,6 +138,7 @@ test('F-W1-CI-011: the build job is guarded so workflow_dispatch cannot run it a
   );
 });
 
+/** @pins F-827321-030 */
 test('F-827321-030: the pa11y step retries each page on failure with backoff (Stage D amend FX5)', () => {
   // Pre-amend, each page's pa11y invocation ran ONCE — a transient chromium-
   // mirror blip during `npx -y`'s install broke an otherwise-successful

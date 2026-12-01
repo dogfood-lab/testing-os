@@ -103,6 +103,7 @@ test('PB-CI-001: a named-compensator note for the irreversible publish is presen
   );
 });
 
+/** @pins F-60f0c4f5 */
 test('F-60f0c4f5 pin (F-32c517c4): release concurrency group normalizes BOTH trigger forms to the same bare-tag group', () => {
   const text = readFileSync(releasePath, 'utf8');
   const jobsIdx = text.indexOf('\njobs:');
@@ -158,6 +159,7 @@ test('PB-CI-002: a per-package version guard asserts each publishable package ve
   );
 });
 
+/** @pins F-c0348ff6 */
 test('F-c0348ff6: the npm-OIDC sandbox install pins an EXACT npm version with --ignore-scripts (never npm@latest)', () => {
   // This publish job is the only one in the repo holding `id-token: write`
   // (npm OIDC trusted publishing) alongside `contents: write`. An unpinned
