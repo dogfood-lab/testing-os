@@ -261,6 +261,7 @@ describe('gitlabProvenance fetch timeout', () => {
     assert.ok(Date.now() - start < 5000, 'expected fast abort');
   });
 
+  /** @pins F-dac7e08c */
   it('throws provenance: network error on persistent transport failures (F-dac7e08c)', async () => {
     // Pre-F-dac7e08c this pinned `return false` — which classified a network
     // outage as submission-bad and permanently persisted a rejected record.

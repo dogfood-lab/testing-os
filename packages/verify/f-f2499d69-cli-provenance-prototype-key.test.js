@@ -63,6 +63,7 @@ function writeSubmissionWithProvider(provider) {
 }
 
 describe('F-f2499d69: an Object.prototype-key provider gets the SAME actionable error as an ordinary invalid provider', () => {
+  /** @pins F-2965699b */
   it('provider="valueOf" with --provenance=github: exit 2, "unknown provenance provider", WITH a hint', async () => {
     const file = writeSubmissionWithProvider('valueOf');
     const { io, stderr } = makeIo();

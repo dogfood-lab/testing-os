@@ -94,6 +94,7 @@ describe('loadJsonFile', () => {
 // loadYamlDir — the load-bearing invariant
 // ============================================================
 
+/** @pins F-721047-010 */
 describe('loadYamlDir — structured skip vs silent disappearance', () => {
   before(setup);
   after(teardown);

@@ -12,6 +12,7 @@ import assert from 'node:assert/strict';
 import { SUPPORTED_SCHEMA_VERSIONS } from '@dogfood-lab/schemas';
 import { buildSubmission } from './build-submission.js';
 
+/** @pins F-6fff020d */
 describe('F-6fff020d: schema_version derives from the contract package', () => {
   it('stamps SUPPORTED_SCHEMA_VERSIONS.recordSubmission.current', () => {
     const submission = buildSubmission({

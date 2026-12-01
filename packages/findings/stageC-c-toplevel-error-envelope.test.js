@@ -69,6 +69,7 @@ function runCli(extraEnv = {}) {
   });
 }
 
+/** @pins F-26179cb8 */
 describe('F-26179cb8: findings CLI top-level catch renders a structured envelope', () => {
   it('POSITIVE: unexpected throw → ERROR [<CODE>] + a Next: recovery line, exit 2, no default stack', () => {
     const { status, stderr } = runCli();

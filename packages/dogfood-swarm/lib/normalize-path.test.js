@@ -32,6 +32,7 @@ describe('normalizeFilePathForGlobMatch — shared path normalization (F-d656acc
     assert.equal(normalizeFilePathForGlobMatch('./lib/foo.js'), 'lib/foo.js');
   });
 
+  /** @pins F-c63da27b */
   it('collapses a leading ".//" to a clean path (no stray leading slash)', () => {
     // F-c63da27b: repeated-slash collapse MUST run before the leading-'./'
     // strip, or './/lib/foo.js' would strip to '/lib/foo.js' — a stray

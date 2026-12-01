@@ -63,6 +63,7 @@ const satisfiedFetcher = {
   }
 };
 
+/** @pins F-3bfc2885 */
 describe('F-3bfc2885: ingest passes loaded scenarios to verify()', () => {
   it('ingest() rejects when a required step has no step_result', async () => {
     setupTestRoot();
