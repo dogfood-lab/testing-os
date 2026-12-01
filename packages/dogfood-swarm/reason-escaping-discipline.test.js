@@ -203,6 +203,7 @@ function scanTargets() {
   });
 }
 
+/** @pins F-7c3e91a4 F-463c7179 */
 describe('Reason-escaping discipline (mechanical guard against a new unescaped render site)', () => {
   it('every commands/*.js + cli.js file that references a reason-shaped identifier also calls escapeReasonForDisplay, unless allowlisted', () => {
     const offenders = [];

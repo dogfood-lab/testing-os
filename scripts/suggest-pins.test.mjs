@@ -50,6 +50,7 @@ describe('legacy heuristics (ported, transcription smoke test)', () => {
     assert.equal(hasLegacyStructuralHit(text, 'F-100000-002', 'x.test.js'), true);
   });
 
+  /** @pins F-ec9622fd */
   test('hasLegacyStructuralHit: title-only with an EMPTY body is NOT recognized (F-ec9622fd bar preserved)', () => {
     const text = "test('F-100000-003: unrelated smoke test', () => {});\n";
     assert.equal(hasLegacyStructuralHit(text, 'F-100000-003', 'x.test.js'), false);

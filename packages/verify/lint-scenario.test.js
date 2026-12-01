@@ -20,6 +20,7 @@ const INVALID = resolve(__dirname, 'fixtures/scenarios/invalid');
 const VALID = resolve(__dirname, 'fixtures/scenarios/valid');
 const load = (dir, f) => yaml.load(readFileSync(resolve(dir, f), 'utf-8'));
 
+/** @pins F-BACKEND-003 */
 describe('lintScenario: required_steps naming an undeclared step is an ERROR', () => {
   const file = resolve(INVALID, 'required-step-undeclared.yaml');
   const res = lintScenario(load(INVALID, 'required-step-undeclared.yaml'), { file });

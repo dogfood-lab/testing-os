@@ -262,6 +262,7 @@ describe('@dogfood-lab/schemas validation harness', () => {
 
     // F-246817-001 — partial provenance_remediation (status without remediated_at)
     // was the wave-8 near-miss that motivated the whole Ajv harness.
+    /** @pins F-246817-001 */
     it('rejects a partial provenance_remediation (missing remediated_at, F-246817-001)', () => {
       const bad = {
         ...valid,

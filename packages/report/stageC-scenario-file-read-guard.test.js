@@ -90,6 +90,7 @@ function baseArgs(scenarioFile) {
 }
 
 describe('build-submission --scenario-file read guard (d3-ingest-B004)', () => {
+  /** @pins F-a9d91e67 */
   it('POSITIVE: a MISSING scenario file exits 2 (usage error) with a path-naming message, not a raw ENOENT stack', () => {
     const missing = resolve(tmpdir(), 'stageC-b004-does-not-exist-' + Date.now() + '.json');
     const { code, stderr } = runCli(baseArgs(missing));

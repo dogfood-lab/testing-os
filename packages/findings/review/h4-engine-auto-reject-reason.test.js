@@ -132,6 +132,7 @@ describe('H4 engine — auto-populate review.reject_reason on supersede/merge', 
     assert.equal(result.finding.review.reject_reason, 'duplicate', 'operator-supplied rejectReason wins');
   });
 
+  /** @pins F-FIND-001 */
   it('reject without operator-supplied rejectReason is refused (no silent default, no malformed persist)', () => {
     // The H4 fix is "auto-populate when reasonable defaults exist." For
     // explicit reject, defaulting would erase the operator's intent — they

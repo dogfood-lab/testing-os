@@ -227,6 +227,7 @@ describe('persist-results.js — schema conformance (C1)', () => {
     assert.equal(precheck.valid, true);
   });
 
+  /** @pins F-1f8fd647 */
   it('the zero-evidence step records non-execution rather than fabricating a run', () => {
     const submission = buildDogfoodSubmission(makeZeroAgentExport(), 'partial');
     const scenario = submission.scenario_results[0];

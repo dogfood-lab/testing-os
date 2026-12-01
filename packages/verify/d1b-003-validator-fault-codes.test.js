@@ -66,6 +66,7 @@ before(() => {
 // ─────────────────────────────────────────────────────────────────
 
 describe('D1B-003 — schema validator: VALIDATOR_FAULT_SCHEMA vs schema: prefixes', () => {
+  /** @pins F-82429f90 */
   it('POSITIVE crash: a validator-internal throw PROPAGATES as a coded VALIDATOR_FAULT_SCHEMA fault (F-82429f90)', async () => {
     // Inject a fault via the test-only `validators` override hook (see
     // index.js JSDoc). The override is the seam D1B-003 introduces so a

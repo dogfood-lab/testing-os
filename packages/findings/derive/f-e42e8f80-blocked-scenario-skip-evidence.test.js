@@ -81,6 +81,7 @@ describe('F-e42e8f80: rule-blocked-scenario derives on honest skip/partial step 
     assert.ok(match, `got: ${JSON.stringify(candidates.map(c => c.derived.rule_id))}`);
   });
 
+  /** @pins F-88fb37ff */
   it('REGRESSION: still does NOT derive when every step is actively "pass" (the F-88fb37ff contradiction case is unweakened)', () => {
     const candidates = deriveFromRecord(blockedRecordWithSteps(['pass', 'pass']));
     const match = candidates.find(c => c.derived.rule_id === 'rule-blocked-scenario');
