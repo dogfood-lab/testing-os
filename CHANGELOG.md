@@ -4,6 +4,23 @@ All notable changes to `testing-os` are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.26.1] - 2026-12-01
+
+- fix(atlas): refuse symlinked exported maps and prevent NTFS junction escape (#170) (#190)
+- feat(atlas): emit ATLAS_DOOR_UNPARSED notice for unparseable workflow files (#164) (#191)
+- feat(dogfood-swarm): add wave-brief-bloat preflight check to swarm doctor (#192)
+- feat(atlas): pytest-convention G2 recall and scoped unattributed test steps (#161, #162) (#193)
+- chore(pins): drain 22 vetted grandfathered finding regression pins (wave 1) (#194)
+- chore(pins): drain 30 vetted grandfathered finding regression pins (wave 2) (#195)
+- chore(pins): drain 33 vetted grandfathered pins (Wave 3) (#196)
+- docs(protocol): fix redrive <wave-id> arg and refresh audited pin allowlist (#197)
+- chore(pins): drain 33 vetted grandfathered pins in packages/ingest (Wave 4A) (#198)
+- chore(pins): drain 35 vetted grandfathered pins in packages/dogfood-swarm (Wave 4B) (#199)
+- chore(pins): drain 16 final non-SQLite grandfathered pins (Wave 4C) (#200)
+- chore(pins): declare 31 verified regression pins across 26 dogfood-swarm SQLite tests (Wave 5B) (#201)
+- chore(pins): declare 80 verified regression pins across 20 dogfood-swarm SQLite tests (Wave 5A) (#202)
+- fix(deps): resolve all 17 npm audit advisories incl. critical cross-spawn (#203)
+
 A red `atlas check` now says how to fix itself, and says it where people look (`docs/atlas-buildup.spec.md`, slice AM, ruled by R&D on 2026-10-13). The commonest failure in the fleet was a folder with no part, such as interlock's `receipts/`: each new file in it failed `check`, and regenerating the map pardoned only that one file. In the two weeks to 2026-10-13 it reddened main in at least five repositories, and in CI the failure showed only as "exit code 1".
 
 ### Added
