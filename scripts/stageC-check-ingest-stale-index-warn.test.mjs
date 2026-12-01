@@ -67,6 +67,7 @@ test('PB-CI-003: a step emits a ::warning:: when run.js signals a stale index (d
   );
 });
 
+/** @pins F-f05363e2 */
 test('F-f05363e2: a badge/trends regeneration failure ALSO writes a note to $GITHUB_STEP_SUMMARY (not just an inline ::warning::)', () => {
   const text = readFileSync(ingestPath, 'utf8');
   // The badge/trends regen step degrades a generate.js failure to a non-fatal
@@ -103,6 +104,7 @@ test('F-f05363e2: a badge/trends regeneration failure ALSO writes a note to $GIT
   );
 });
 
+/** @pins F-703e5eac */
 test("F-703e5eac: the badge/trends regen step ALSO fires when the result JSON was unparseable but a record was already persisted", () => {
   const text = readFileSync(ingestPath, 'utf8');
   // 'Read result' exits 0 (via parse_failed=true) BEFORE ever reaching the
@@ -168,6 +170,7 @@ test("F-e03646c0: the badge/trends regen step ALSO fires on either ingestion leg
   );
 });
 
+/** @pins F-W1-CI-008 */
 test('F-W1-CI-008: the checkout step keeps fetch-depth: 0 (full clone) so the push-retry rebase works against arbitrary history', () => {
   // The push-with-retry loop downstream does `git pull --rebase` on failure;
   // a shallow clone cannot rebase against history that diverged by more than

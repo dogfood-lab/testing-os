@@ -104,6 +104,7 @@ describe('submission builder', () => {
 // String(undefined) === "undefined" is a real, non-empty, schema-conformant
 // string that survives precheckSubmission silently instead of failing at
 // build time.
+/** @pins F-fc1bbffa */
 describe('submission builder — required params (F-fc1bbffa)', () => {
   it('throws when providerRunId is missing, instead of coercing to the literal string "undefined"', () => {
     const { providerRunId, ...rest } = BASE_PARAMS;
@@ -127,6 +128,7 @@ describe('submission builder — required params (F-fc1bbffa)', () => {
 // F-882513-002 — duration_ms must be omitted (never null) when timing is invalid,
 // so the result satisfies dogfood-record-submission.schema.json's
 // `duration_ms: { type: 'integer', minimum: 0 }` contract.
+/** @pins F-882513-002 */
 describe('submission timing.duration_ms (F-882513-002)', () => {
   it('includes duration_ms as positive integer when timing is valid', () => {
     const sub = buildSubmission(BASE_PARAMS);
@@ -234,6 +236,7 @@ describe('submission precheck', () => {
   // After the fix, precheck delegates to validatePayload from
   // @dogfood-lab/schemas and catches all of these locally.
 
+  /** @pins F-246817-006 */
   it('rejects step_id with capital letters and spaces (pattern, F-246817-006)', () => {
     const bad = buildSubmission(BASE_PARAMS);
     bad.scenario_results[0].step_results = [
@@ -306,6 +309,7 @@ describe('submission precheck', () => {
   // validatePayload but didn't add the null guard. These tests pin the
   // restored contract.
 
+  /** @pins F-721047-001 */
   it('rejects null submission with structured shape (F-721047-001)', () => {
     const result = precheckSubmission(null);
     assert.equal(result.valid, false);

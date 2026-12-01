@@ -126,6 +126,15 @@ test('ci.yml exists', () => {
   assert.ok(existsSync(ciPath), `expected workflow at ${ciPath}`);
 });
 
+/**
+ * @pins F-362d4131 F-41379e68
+ *
+ * REQUIRED_PATHS includes 'fixtures/**' + 'dogfood/**' (F-362d4131) and
+ * 'swarms/manifest-schema.json' + 'swarms/templates/**' (F-41379e68) — this
+ * loop asserts each required entry is present in the push paths filter, so
+ * it is genuine regression coverage for both findings, not a narrative
+ * mention.
+ */
 test('d6-infra-001: push paths filter covers every honesty surface + the schema-fixture tree', () => {
   const text = readFileSync(ciPath, 'utf8');
   const pushPaths = extractPathsFor(text, 'push');
@@ -138,6 +147,7 @@ test('d6-infra-001: push paths filter covers every honesty surface + the schema-
   }
 });
 
+/** @pins F-362d4131 F-41379e68 */
 test('d6-infra-001: pull_request paths filter covers every honesty surface + the schema-fixture tree', () => {
   const text = readFileSync(ciPath, 'utf8');
   const prPaths = extractPathsFor(text, 'pull_request');
@@ -164,6 +174,7 @@ test('d6-infra-001: the gated honesty-surface files actually exist at repo root 
   );
 });
 
+/** @pins F-5d126106 */
 test('F-5d126106: neither paths filter lists the dead swarm-outputs trigger (structurally unmatchable — swarms/.gitignore ignores swarm-*/ wholesale)', () => {
   const text = readFileSync(ciPath, 'utf8');
   const gitignorePath = resolve(repoRoot, 'swarms/.gitignore');

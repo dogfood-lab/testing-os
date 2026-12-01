@@ -342,6 +342,7 @@ test('d6-infra-B003: Read result — valid JSON extracts status/run_id/written i
   assert.match(ghOut, /written=true/, 'written=true must reach GITHUB_OUTPUT so the rejected record commits');
 });
 
+/** @pins F-b68c7e52 */
 test('F-b68c7e52: Read result — an embedded newline in run_id cannot forge an extra GITHUB_OUTPUT key (tr -d hardening)', (t) => {
   if (!CAN_EXEC) return t.skip('Linux-CI-targeted');
   const h = makeHarness(t);
@@ -401,6 +402,7 @@ test('d6-infra-B003 + F-caeeacc3: Read result — malformed JSON emits a structu
 // test below covers win32" the skip messages promise.
 // ─────────────────────────────────────────────────────────────────────────────
 
+/** @pins F-42e57a77 */
 test('STRUCTURAL d6-infra-B001 + F-42e57a77: both ingestion legs decouple node exit from step failure and DEFER faults', () => {
   const yaml = readFileSync(ingestYml, 'utf8');
   for (const step of ['Run ingestion \\(repository_dispatch\\)', 'Run ingestion \\(workflow_dispatch\\)']) {
@@ -465,6 +467,7 @@ function extractStepSection(yamlText, stepName) {
   return body.join('\n');
 }
 
+/** @pins F-caeeacc3 */
 test('STRUCTURAL F-caeeacc3: badge/trends regeneration is non-fatal (commit step always reachable)', () => {
   const yaml = readFileSync(ingestYml, 'utf8');
   const block = extractRunBlock(yaml, 'Regenerate served badges \\+ trends');
@@ -523,6 +526,7 @@ test('STRUCTURAL F-caeeacc3: a deferred-fail step reds the run after the evidenc
 // async writer.
 // ─────────────────────────────────────────────────────────────────────────────
 
+/** @pins F-50558cb2 */
 test('STRUCTURAL F-50558cb2: both ingestion legs capture stderr with a plain redirect, not a procsub, and replay it to the live log', () => {
   const yaml = readFileSync(ingestYml, 'utf8');
   for (const step of ['Run ingestion \\(repository_dispatch\\)', 'Run ingestion \\(workflow_dispatch\\)']) {
@@ -541,6 +545,7 @@ test('STRUCTURAL F-50558cb2: both ingestion legs capture stderr with a plain red
 // real terminus ('all 3 push attempts failed').
 // ─────────────────────────────────────────────────────────────────────────────
 
+/** @pins F-68818085 */
 test('STRUCTURAL F-68818085: git pull --rebase runs only inside the another-attempt-follows branch', () => {
   const block = extractRunBlock(readFileSync(ingestYml, 'utf8'), 'Commit records and indexes');
   const rebaseCount = (block.match(/git pull --rebase/g) ?? []).length;
@@ -572,6 +577,7 @@ test('STRUCTURAL F-68818085: git pull --rebase runs only inside the another-atte
 // annotations — mirroring the Stage D pa11y retry pattern in pages.yml.
 // ─────────────────────────────────────────────────────────────────────────────
 
+/** @pins F-FA-001 */
 test('STRUCTURAL F-FA-001: the push-retry loop makes 3 attempts with scaling backoff and per-attempt telemetry', () => {
   const block = extractRunBlock(readFileSync(ingestYml, 'utf8'), 'Commit records and indexes');
   assert.match(

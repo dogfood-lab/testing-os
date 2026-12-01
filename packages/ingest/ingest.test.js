@@ -152,6 +152,7 @@ describe('persist layer', () => {
 // into writeRecord pre-flight. These tests gate the enforcement.
 
 describe('persisted-record schema enforcement', () => {
+  /** @pins F-246817-001 */
   it('rejects a record with a malformed verification.provenance_remediation block (missing remediated_at)', () => {
     setupTestRoot();
     const record = buildValidRecord({ run_id: 'bad-remediation-001' });
