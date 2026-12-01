@@ -123,6 +123,7 @@ function buildRecord(overrides = {}) {
   };
 }
 
+/** @pins F-755d0f3f */
 describe('F-755d0f3f: canonicalize() does not drop an own "__proto__" key', () => {
   beforeEach(() => assertObjectPrototypeClean('precondition'));
   afterEach(() => assertObjectPrototypeClean('postcondition'));
@@ -172,6 +173,7 @@ describe('F-755d0f3f: canonicalize() does not drop an own "__proto__" key', () =
   });
 });
 
+/** @pins F-755d0f3f */
 describe('F-755d0f3f: verify-chain detects a "__proto__" tamper (the reachable path)', () => {
   let root;
   beforeEach(() => {

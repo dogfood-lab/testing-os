@@ -25,12 +25,14 @@ import { join } from 'node:path';
 import { isUnsafeSegment, UNSAFE_SEGMENT } from './lib/unsafe-segment.js';
 import { loadRepoPolicy } from './load-context.js';
 
+/** @pins F-3d2e6edf */
 describe('F-3d2e6edf — a lone-dot segment is unsafe', () => {
   it("isUnsafeSegment('.') is true", () => {
     assert.equal(isUnsafeSegment('.'), true);
     assert.equal(UNSAFE_SEGMENT.test('.'), true);
   });
 
+  /** @pins F-375053-006 */
   it('embedded dots remain legal (F-375053-006 must not regress)', () => {
     assert.equal(isUnsafeSegment('next.js'), false);
     assert.equal(isUnsafeSegment('mcp-tool-shop.github.io'), false);

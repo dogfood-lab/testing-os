@@ -128,6 +128,7 @@ describe('F-827321-034 — only the shared helper defines logStage', () => {
 // in ingest; ingest wrapper is hardened against the antipattern
 // ─────────────────────────────────────────────────────────────────
 
+/** @pins F-827321-035 */
 describe('F-827321-035 — outer stage survives the spread', () => {
   it('ingest run.js no longer passes inner `stage:` to logStage', () => {
     const RUN_JS = resolve(PACKAGES_DIR, 'ingest', 'run.js');

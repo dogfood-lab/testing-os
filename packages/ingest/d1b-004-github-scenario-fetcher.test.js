@@ -59,6 +59,7 @@ async function withMockFetch(mock, fn) {
 }
 
 describe('D1B-004 — githubScenarioFetcher AbortController + typed reason', () => {
+  /** @pins F-07ab7f86 */
   it('POSITIVE timeout: exhausting every attempt on a hang THROWS scenario-fetch-fault with "timeout" in the detail (F-07ab7f86)', async () => {
     // Mock fetch that never resolves UNTIL aborted — mimicking a hung
     // upstream. The fetcher must abort every attempt, then classify the

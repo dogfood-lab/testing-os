@@ -40,6 +40,7 @@ import assert from 'node:assert/strict';
 
 import * as loadContext from './load-context.js';
 
+/** @pins F-3be85850 */
 describe('F-3be85850: localScenarioFetcher removed as unreachable dead code', () => {
   it('is no longer exported from load-context.js', () => {
     assert.equal(

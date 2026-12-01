@@ -31,6 +31,7 @@ function runCliRaw(extraArgs, payload, extraEnv = {}) {
   });
 }
 
+/** @pins F-a2e40a09 */
 describe('F-a2e40a09: both CI branches agree on what "in CI" means', () => {
   it('CI=1 (truthy, not "true") defaults to REAL provenance — the error demands a token, not a flag', () => {
     const child = runCliRaw([], pilot0, { CI: '1' });
@@ -63,6 +64,7 @@ describe('F-a2e40a09: both CI branches agree on what "in CI" means', () => {
   // tools respect), not truthy CI signals. Pre-fix the bare truthiness check
   // classified them as CI: stub forbidden + real-by-default token demand,
   // against the operator's stated intent.
+  /** @pins F-5ca6c91a */
   it('CI=false is NOT CI — the no-flag path demands a flag, not a token', () => {
     const child = runCliRaw([], pilot0, { CI: 'false' });
     assert.equal(child.status, 2);

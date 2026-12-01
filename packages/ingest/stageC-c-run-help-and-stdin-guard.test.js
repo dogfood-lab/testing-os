@@ -57,6 +57,7 @@ after(() => {
   rmSync(sandbox, { recursive: true, force: true });
 });
 
+/** @pins F-9a65b10c */
 describe('F-9a65b10c: run.js ships a -h/--help USAGE block (exit 0)', () => {
   for (const flag of ['--help', '-h']) {
     it(`\`${flag}\` prints USAGE covering input modes + verbs and exits 0`, () => {
@@ -78,6 +79,7 @@ describe('F-9a65b10c: run.js ships a -h/--help USAGE block (exit 0)', () => {
   }
 });
 
+/** @pins F-aa67ea9a */
 describe('F-aa67ea9a: run.js with an interactive stdin fails fast instead of hanging', () => {
   it('POSITIVE: no input + isTTY → ERROR + hint naming --file/--payload/--help, exit 2 (no hang)', () => {
     const { status, stdout, stderr } = spawnSync(

@@ -84,6 +84,7 @@ const faultingProvenance = {
   }
 };
 
+/** @pins F-82429f90 */
 describe('F-82429f90 — provenance fault: propagate, persist nothing, never poison the run_id', () => {
   it('ingest() propagates the coded fault and writes NO record', async () => {
     setupTestRoot();

@@ -127,6 +127,7 @@ function unsafeSegmentRecord(overrides = {}) {
   };
 }
 
+/** @pins F-bbbe2e1f */
 describe('F-bbbe2e1f: writeRecord() classifies its second, post-validation computeRecordPath() failure', () => {
   it('PREMISE: validateRecord() alone accepts repo: "../etc" — the record schema pattern permits it', () => {
     // Nails down empirically (not just asserted in prose) that this class of
