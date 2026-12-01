@@ -57,14 +57,26 @@ function real(path) {
  */
 export function checkoutFingerprint(root) {
   const hash = createHash('sha256').update(head(root) ?? '');
+  const rootReal = real(root);
   const status = git(root, ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--no-renames']);
   for (const entry of String(status.stdout).split('\0').filter((line) => line.length >= 4).sort()) {
     hash.update(`\0${entry}`);
     const path = resolve(root, entry.slice(3));
     try {
-      // A link is hashed as the text it holds and never followed: it may lead
-      // out of the repository, and where it leads is what the checkout holds.
-      hash.update(lstatSync(path).isSymbolicLink() ? `\0link\0${readlinkSync(path)}` : readFileSync(path));
+      const link = lstatSync(path).isSymbolicLink();
+      // A link is hashed as the text it holds and never followed: it may
+      // lead out of the repository, and where it leads is what the checkout
+      // holds. A path reached through a directory junction is no different,
+      // though the file itself is not a link: Git for Windows descends into
+      // an untracked junction when it lists untracked files (git status
+      // --untracked-files=all, issue #170), naming each file under it on its
+      // own, and such a file's real path is hashed in place of its bytes
+      // whenever that path leads outside the repository.
+      if (link || !inside(real(path), rootReal)) {
+        hash.update(`\0link\0${link ? readlinkSync(path) : real(path)}`);
+      } else {
+        hash.update(readFileSync(path));
+      }
     } catch {
       hash.update('\0absent');
     }
