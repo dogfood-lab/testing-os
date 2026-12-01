@@ -76,6 +76,7 @@ function assertObjectPrototypeClean(label) {
   assert.equal(({}).cli, undefined, `${label}: a fresh {} must not inherit a "cli" property from Object.prototype`);
 }
 
+/** @pins F-89b7dcd5 */
 describe('F-89b7dcd5: rebuildIndexes never writes onto Object.prototype', () => {
   let repoRoot;
   beforeEach(() => {

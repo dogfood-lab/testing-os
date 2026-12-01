@@ -173,6 +173,7 @@ afterEach(() => {
   }
 });
 
+/** @pins F-0f9e4077 */
 describe('F-0f9e4077: an uncorrected retry of a schema-class rejection does not throw', () => {
   it('probe 1 — byte-identical resubmission: second ingest() resolves cleanly, does not throw', async () => {
     setupTestRoot();
@@ -232,6 +233,7 @@ describe('F-0f9e4077: an uncorrected retry of a schema-class rejection does not 
 });
 
 describe('F-0f9e4077: two separate CLI subprocesses (the real ingest.yml shape)', () => {
+  /** @pins F-7b97fbd4 */
   it('process 1 exits 1 cleanly; process 2 (uncorrected retry) exits 0 as a clean duplicate — never 2 (F-7b97fbd4)', () => {
     const sandbox = makeSandboxRoot();
     const RUN_ID = 'f-0f9e4077-cli-retry';
@@ -387,6 +389,7 @@ describe('F-0f9e4077: isDuplicate() rejected-path branch, unit level', () => {
   });
 });
 
+/** @pins F-f8952a50 */
 describe('F-f8952a50: the retryable carve-out covers the shape/addressing subset of submission-bad, not just schema:', () => {
   it('unit level: a non-schema, shape/addressing submission-bad rejection (repo:) no longer blocks an accepted-bound retry', () => {
     setupTestRoot();

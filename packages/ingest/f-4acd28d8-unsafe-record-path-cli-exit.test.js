@@ -93,6 +93,7 @@ function runCli(payload) {
   });
 }
 
+/** @pins F-4acd28d8 */
 describe('F-4acd28d8: the CLI exits 1 (not 2) for a schema-valid, traversal-unsafe repo', () => {
   it('a schema-valid submission with repo: "../etc" exits 1 with a rejected-status JSON body, not 2', () => {
     setupTestRoot();

@@ -351,6 +351,7 @@ describe('the persist-a-verdict doctrine is preserved', () => {
 // is simply never copied — validateRecord() never sees it, and writeRecord()
 // succeeds. This is where F-4036ae25's audit-trail promise is actually kept.
 
+/** @pins F-4036ae25 */
 describe('a genuinely filable schema-invalid submission persists to _rejected (F-4036ae25)', () => {
   it('an unexpected top-level property is schema-invalid but persists for real', async () => {
     setupTestRoot();

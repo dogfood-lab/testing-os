@@ -28,6 +28,7 @@ function makeRoot() {
   return root;
 }
 
+/** @pins F-54e5fde7 */
 describe('F-54e5fde7: nested subgroup slugs fail closed', () => {
   it('loadRepoPolicy returns null for a 3-segment slug even when the truncated path exists', () => {
     const root = makeRoot();

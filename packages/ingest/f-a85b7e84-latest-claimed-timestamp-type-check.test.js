@@ -73,6 +73,7 @@ function writeRawRecord(runId, extra = {}) {
   return path;
 }
 
+/** @pins F-a85b7e84 */
 describe('F-a85b7e84 — latestClaimedTimestamp rejects non-string values before Date coercion', () => {
   const nonStringCoercions = [
     ['boolean-true', true, 'boolean `true` (Date coerces to the number 1)'],
