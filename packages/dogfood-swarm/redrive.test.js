@@ -595,6 +595,7 @@ describe('redrive — receipt-byte-identity (proof gate)', () => {
 // F-a5f6b585 — independent watch-set + honest not_applicable reporting
 // ──────────────────────────────────────────────────────────────
 
+/** @pins F-a5f6b585 */
 describe('redrive — F-a5f6b585: receipts_checked + not_applicable (never vacuous true)', () => {
   it('zero complete agent_runs (the common redrive case) reports not_applicable, never true', () => {
     const { tempDir, dbPath } = setupFixture();
@@ -710,6 +711,7 @@ describe('redrive — F-a5f6b585: receipts_checked + not_applicable (never vacuo
 // standing between the DB's real 'complete' row and a silently-vacuous
 // report is the independent re-query this fix adds.
 describe('redrive — mutation proof: complete reclassified as eligible', () => {
+  /** @pins F-a5f6b585 F-ad3004f4 */
   it('the mutant (complete -> AGENT_ELIGIBLE_SOURCES) never reports success — it throws loudly and the whole tx rolls back', async () => {
     const { tempDir, dbPath } = setupFixture();
     try {
@@ -760,6 +762,7 @@ describe('redrive — mutation proof: complete reclassified as eligible', () => 
     }
   });
 
+  /** @pins F-a5f6b585 */
   it('computeReceiptHashes ignores a broken watch-set: a classification that sees ZERO agent_runs still finds the real complete row (F-a5f6b585 independence, isolated from the state-machine guard above)', async () => {
     const { tempDir, dbPath } = setupFixture();
     try {
@@ -837,6 +840,7 @@ describe('redrive — mutation proof: complete reclassified as eligible', () => 
 // F-67908e23 — the wrapped RECEIPT_BYTE_IDENTITY_VIOLATION error carries
 // waveId + hint, matching this file's sibling typed errors
 // ──────────────────────────────────────────────────────────────
+/** @pins F-67908e23 */
 describe('redrive — F-67908e23: wrapped RECEIPT_BYTE_IDENTITY_VIOLATION carries waveId + hint', () => {
   it('GATE: a forced violation throws with .code, .waveId, and a non-empty .hint', async () => {
     const { tempDir, dbPath } = setupFixture();

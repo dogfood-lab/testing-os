@@ -29,6 +29,7 @@ function seedRun(db) {
     .run(RUN_ID, 'org/test', '/tmp/test', 'c'.repeat(40));
 }
 
+/** @pins F-2c6d825d */
 describe('fixed-by-absence closure carries a distinguishing note (F-2c6d825d)', () => {
   it("a prior finding closed by absence gets a non-null 'fixed' finding_events note", () => {
     const db = openMemoryDb();

@@ -42,6 +42,7 @@ import { STATUS } from './db/schema.js';
 // (resume → collect must single-process AND log any swallowed transition)
 // ═══════════════════════════════════════════
 
+/** @pins F-375053-002 F-178610-005 */
 describe('collect — wave-10 coordinated: latest-per-domain + observable transitions', () => {
   let tmp;
   let dbPath;
@@ -203,6 +204,7 @@ describe('collect — wave-10 coordinated: latest-per-domain + observable transi
 // F-375053-005 — STATUS.run enum cross-doc consistency
 // ═══════════════════════════════════════════
 
+/** @pins F-375053-005 */
 describe('schema.js STATUS.run — wave-10 enum coverage', () => {
   it('includes the v1.1.0 stage-d phases that dispatch.js can write to runs.status', async () => {
     // Cross-doc consistency: dispatch.js sets runs.status = opts.phase

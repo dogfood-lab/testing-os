@@ -39,6 +39,7 @@ import { IsolationError, CollectUpsertError } from './lib/errors.js';
 // F-693631-001 — dispatch --isolate must throw, not silent-fallback
 // ═══════════════════════════════════════════
 
+/** @pins F-693631-001 */
 describe('dispatch — F-693631-001 --isolate failure surfaces IsolationError', () => {
   let tmp;
   let dbPath;
@@ -133,6 +134,7 @@ describe('dispatch — F-693631-001 --isolate failure surfaces IsolationError', 
 // F-693631-002 — collect upsertFindings failure surfaces CollectUpsertError
 // ═══════════════════════════════════════════
 
+/** @pins F-693631-002 */
 describe('collect — F-693631-002 upsertFindings failure surfaces CollectUpsertError', () => {
   let tmp;
   let dbPath;

@@ -56,6 +56,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 // F-252713-017 — Phase 7 wave 1 ci-tooling agent built the schema; this
 // suite is the wave 2 backend wiring closure that proves live agent JSONs
 // (not just CI fixtures) are gated.
+/** @pins F-252713-017 */
 describe('W2-BACK-001 — validateAgentOutput rejects malformed agent JSONs', () => {
   it('valid audit envelope passes through', () => {
     const out = validateAgentOutput({

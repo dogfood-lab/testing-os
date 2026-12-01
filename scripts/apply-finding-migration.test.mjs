@@ -242,6 +242,7 @@ function runMigration(args, cwd) {
   });
 }
 
+/** @pins F-6042850f */
 test('apply-finding-migration: a manifest F-id absent from the DB hard-fails (exit 1) naming the F-id, DB path, and run_id (F-6042850f)', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'afm-missing-'));
   try {

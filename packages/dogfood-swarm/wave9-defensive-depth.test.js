@@ -389,6 +389,7 @@ describe('ensureGitignore — F-375053-001 no shell', () => {
     assert.equal(after, 'node_modules/\n.swarm/\n');
   });
 
+  /** @pins F-afe6511b */
   it('creates .gitignore when the repo has none (F-afe6511b)', () => {
     // Behavior CHANGE, deliberate. This test previously asserted the opposite
     // ("must NOT create one — unchanged semantics from the original wave-1

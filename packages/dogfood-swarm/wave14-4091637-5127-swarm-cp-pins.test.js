@@ -142,6 +142,7 @@ function parseOverrideGroups(text) {
   return groups;
 }
 
+/** @pins F-fa23cc37 */
 test('F-fa23cc37: a reason containing the delimiter chars renders unambiguously — the stress case from the finding', () => {
   // Two REAL groups; the FIRST reason itself contains '; ' — pre-fix this
   // naive-'; '-split-misread as THREE clauses (a gate-less middle one).
@@ -167,6 +168,7 @@ test('F-fa23cc37: a reason containing the delimiter chars renders unambiguously 
   }
 });
 
+/** @pins F-fa23cc37 */
 test('F-fa23cc37: a reason containing a raw double-quote cannot forge a fake second clause', () => {
   // Naive "just add quotes, don't escape" would let this reason inject what
   // looks like its own closing quote followed by a second override.
@@ -205,6 +207,7 @@ test('F-fa23cc37 lens: two DIFFERENT plain reasons still read as two separate, c
   }
 });
 
+/** @pins F-fa23cc37 F-51fa8e13 */
 test('F-fa23cc37 lens: two gates sharing one identical reason still group into ONE clause (F-51fa8e13 not regressed)', () => {
   const fx = seedPromotion([
     { gate: 'adjudication', reason: 'accepting both flags for this wave' },
@@ -221,6 +224,7 @@ test('F-fa23cc37 lens: two gates sharing one identical reason still group into O
   }
 });
 
+/** @pins F-fa23cc37 */
 test('F-fa23cc37: --format=json stays lossless and UNESCAPED (the canonical form for punctuation-bearing reasons)', () => {
   const rawReason = 'fixing A; also B: extra "quoted" \\backslash';
   const fx = seedPromotion([{ gate: 'adjudication', reason: rawReason }]);
@@ -244,6 +248,7 @@ test('F-fa23cc37: --format=json stays lossless and UNESCAPED (the canonical form
 // one means a reason's own content forged an extra row.
 const REAL_ROW_LINE = /^ {2}\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} \| /;
 
+/** @pins F-11f0e453 */
 test('F-11f0e453: an embedded newline cannot forge a fake promotion-history row in the text view', () => {
   // Shaped like the finding's own PoC: a short, legitimate-looking prefix,
   // then a newline, then text mimicking a REAL row (2-space indent,
@@ -271,6 +276,7 @@ test('F-11f0e453: an embedded newline cannot forge a fake promotion-history row 
   }
 });
 
+/** @pins F-11f0e453 */
 test('F-11f0e453: \\r\\n (CRLF) and a bare \\t are neutralized the same way as a bare \\n', () => {
   const forgedRowText = '  2026-01-01 00:00:00 | health-audit-a -> stage-d-audit | 6/6 gates | director';
   const rawReason = `crlf-forged attempt\r\n${forgedRowText}\twith a trailing tab`;
@@ -289,6 +295,7 @@ test('F-11f0e453: \\r\\n (CRLF) and a bare \\t are neutralized the same way as a
   }
 });
 
+/** @pins F-11f0e453 */
 test('F-11f0e453: --format=json round-trips a reason containing a literal newline/CR/tab exactly, unescaped', () => {
   const rawReason = 'line one\nline two\r\nline three\twith a tab';
   const fx = seedPromotion([{ gate: 'adjudication', reason: rawReason }]);

@@ -55,6 +55,7 @@ function teardown(dir) {
 // the minimum promotable state: a collected health-audit-a wave with all
 // agents complete, a passing verification receipt, and no open findings /
 // violations, so checkGates returns ADVANCE and the Gates block must render.
+/** @pins F-0a888394 */
 test('F-0a888394: `swarm advance` prints the per-gate breakdown on a promoted advance', () => {
   const tmp = mkdtempSync(join(tmpdir(), 'w10-advance-'));
   try {
@@ -117,6 +118,7 @@ test('F-0a888394: `swarm advance` prints the per-gate breakdown on a promoted ad
 // (the wave lands on the amend phase BECAUSE it is still failing, not
 // because the override waived it) — that exclusion must be visible in the
 // SAME terminal output, not just inferable from the DB.
+/** @pins F-f33081a2 */
 test('F-3c8eb1c3: an amend-reroute override tags adjudication [OVERRIDDEN] but NOT finding_severity, which stays open', () => {
   const tmp = mkdtempSync(join(tmpdir(), 'w10-override-reroute-'));
   try {
@@ -228,6 +230,7 @@ test('F-0245118c: a single-gate override (ownership violation) tags only that ga
 });
 
 // ── F-1d972160 — the zero-match hint names a verb that actually emits ids ──
+/** @pins F-1d972160 */
 test('F-1d972160: the --ids zero-match hint points at `swarm findings --format=json`, not the `swarm status` dead end', () => {
   const tmp = mkdtempSync(join(tmpdir(), 'w10-nomatch-'));
   try {
