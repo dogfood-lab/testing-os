@@ -46,33 +46,18 @@ import { fileURLToPath } from 'node:url';
 import { CriterionIntentOverflowError } from '../errors.js';
 
 /**
- * The default prism jury roster. All NON-Claude, all free-local, distinct lineages.
+ * The default prism jury roster. All local-only (zero `:cloud`/`*-cloud` seats
+ * per the studio zero-Ollama-Cloud rule), verified installed on the 5090 rig,
+ * and chosen to fit prism's 30s per-criterion ceiling.
  *
- * `prism_family` is the prism ModelFamily SLOT the seat occupies, which is NOT the
- * same thing as `family`: prism's OllamaProvider labels every local model `local`, so
- * all local seats share that slot and are told apart by the model id pinned into it.
- * `family` stays the swarm's own lineage label — it is what buildJurySpec's Lock-1
- * check and the panel's cross-seat diversity are expressed in.
- *
- * Roster selection is budget-driven: prism caps a call at 30s (see the header), so
- * seats are chosen to fit that ceiling rather than for raw size. Larger local models
- * (granite4.1:30b, gemma4:31b) overrun it and abstain, which is why the local tier's
- * roster is not copied wholesale.
+ * `prism_family` is the prism ModelFamily SLOT the seat occupies (`local` for
+ * OllamaProvider), while `family` stays the swarm's own lineage label enforced
+ * by `buildJurySpec`'s Lock-1 check.
  */
 export const PRISM_JURY_SEATS = [
-  { family: 'mistral', model: 'mistral-small:24b', prism_family: 'local' },
-  { family: 'qwen', model: 'qwen2.5:7b', prism_family: 'local' },
-  { family: 'llama', model: 'llama3.1:8b', prism_family: 'local' },
-];
-
-/**
- * The paid cloud seat (F-14 recipe): gpt-oss served over Ollama's OpenAI-compatible
- * endpoint, occupying prism's `openai` slot so it is a genuinely distinct prism family
- * from the local seats. Opt-in — `swarm adjudicate --jury=prism --cloud`.
- */
-export const PRISM_CLOUD_SEATS = [
-  ...PRISM_JURY_SEATS,
-  { family: 'openai', model: 'gpt-oss:120b-cloud', prism_family: 'openai', base_url: 'http://localhost:11434' },
+  { family: 'mistral', model: 'mistral-small3.2:24b', prism_family: 'local' },
+  { family: 'granite', model: 'granite4.2:8b', prism_family: 'local' },
+  { family: 'qwen', model: 'qwen3-vl:8b-instruct', prism_family: 'local' },
 ];
 
 /** prism's Budget.max_latency_ms upper bound (pydantic `le=30000`). Not a preference. */

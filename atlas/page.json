@@ -120,26 +120,71 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 53,
       "assigned": 0,
-      "changed": 2,
+      "changed": 232,
       "moved": 0,
-      "parts": 1,
+      "parts": 18,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI runs 5 more files than before.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release runs 5 more files than before.",
+        "subjects": [
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "README.md is now also read by packages/atlas/adapter/test-pytest-convention.test.js, packages/atlas/core/script-tests.test.js and packages/dogfood-swarm/clean-worktree-lifecycle.test.js.",
+        "subjects": [
+          "README.md",
+          "packages/atlas/adapter/test-pytest-convention.test.js",
+          "packages/atlas/core/script-tests.test.js",
+          "packages/dogfood-swarm/clean-worktree-lifecycle.test.js"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "fixtures/atlas/ is now also read by packages/atlas/adapter/test-pytest-convention.test.js.",
+        "subjects": [
+          "fixtures/atlas/",
+          "packages/atlas/adapter/test-pytest-convention.test.js"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "fixtures/atlas/door-unparsed/ is now read by packages/atlas/adapter/check-actions.test.js.",
+        "subjects": [
+          "fixtures/atlas/door-unparsed/",
+          "packages/atlas/adapter/check-actions.test.js"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 7 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-10-15; 2 files changed content.",
+        "sentence": "53 files added and 232 changed content, across 18 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "ae0a0d88b54224e259f59ac7c6447f5d8d5ce69e",
-      "generatedAt": "2026-10-15T20:21:01.171Z"
+      "commit": "eb67a6b583b1f4b4b1f2e6d380d41eaa3cc2e42e",
+      "generatedAt": "2026-10-15T20:38:08.177Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
@@ -175,12 +220,12 @@
   ],
   "changesTogetherNote": [
     "2 files changed together with their own tests, as expected.",
-    "Window: 180 days; a pair counts from 10 shared commits, since 42 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do."
+    "Window: 180 days; a pair counts from 10 shared commits, since 39 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do."
   ],
   "changesTogetherWithTests": 2,
-  "commit": "eb67a6b583b1f4b4b1f2e6d380d41eaa3cc2e42e",
+  "commit": "24af7acafe35bcf31002a401f241551cca52293e",
   "defaultBranch": "main",
-  "derived": "23 parts, mostly JavaScript (1649 files), Python (243), TypeScript (227), Rust (100), GDScript (35), shell (18), HTML (16), Astro (9), C# (9), CSS (5) and PowerShell (2). Work enters through 14 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 12 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.",
+  "derived": "23 parts, mostly JavaScript (1664 files), Python (253), TypeScript (227), Rust (100), GDScript (35), shell (20), HTML (16), C# (10), Astro (9), CSS (5) and PowerShell (2). Work enters through 14 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 12 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.",
   "doors": [
     {
       "checks": [
@@ -213,7 +258,7 @@
         {
           "boundary": "atlas",
           "depth": 0,
-          "files": 381
+          "files": 385
         },
         {
           "boundary": "docker",
@@ -228,7 +273,7 @@
         {
           "boundary": "dogfood-swarm",
           "depth": 0,
-          "files": 353
+          "files": 355
         },
         {
           "boundary": "findings",
@@ -314,11 +359,11 @@
         "packages/atlas/sidecar/freshness.test.js",
         "packages/atlas/sidecar/injection.test.js",
         "packages/atlas/sidecar/inner-cursor.test.js",
+        "packages/atlas/sidecar/junction.test.js",
+        "packages/atlas/sidecar/map.test.js",
         "packages/atlas/sidecar/no-map.test.js",
         "packages/atlas/sidecar/read-only.test.js",
         "packages/atlas/sidecar/ref.test.js",
-        "packages/atlas/sidecar/refresh.test.js",
-        "packages/atlas/sidecar/repos.test.js",
         "packages/dogfood-swarm/a3-roadmap-envelope-conformance.test.js",
         "packages/dogfood-swarm/adjudicate-explicit-wave.test.js",
         "packages/dogfood-swarm/advance.test.js",
@@ -469,8 +514,8 @@
         "scripts/check-finding-regression-pins.test.mjs",
         "site/src/components/"
       ],
-      "runsCount": 789,
-      "runsMore": 804,
+      "runsCount": 794,
+      "runsMore": 809,
       "sends": [
         "publishes workspace packages to npm and a container image",
         "creates a GitHub release"
@@ -508,7 +553,7 @@
         {
           "boundary": "atlas",
           "depth": 0,
-          "files": 381
+          "files": 385
         },
         {
           "boundary": "dogfood",
@@ -518,7 +563,7 @@
         {
           "boundary": "dogfood-swarm",
           "depth": 0,
-          "files": 353
+          "files": 355
         },
         {
           "boundary": "findings",
@@ -604,11 +649,11 @@
         "packages/atlas/sidecar/freshness.test.js",
         "packages/atlas/sidecar/injection.test.js",
         "packages/atlas/sidecar/inner-cursor.test.js",
+        "packages/atlas/sidecar/junction.test.js",
+        "packages/atlas/sidecar/map.test.js",
         "packages/atlas/sidecar/no-map.test.js",
         "packages/atlas/sidecar/read-only.test.js",
         "packages/atlas/sidecar/ref.test.js",
-        "packages/atlas/sidecar/refresh.test.js",
-        "packages/atlas/sidecar/repos.test.js",
         "packages/dogfood-swarm/a3-roadmap-envelope-conformance.test.js",
         "packages/dogfood-swarm/adjudicate-explicit-wave.test.js",
         "packages/dogfood-swarm/advance.test.js",
@@ -762,8 +807,8 @@
         "scripts/check-handbook-imagery.test.mjs",
         "site/src/components/"
       ],
-      "runsCount": 788,
-      "runsMore": 803,
+      "runsCount": 793,
+      "runsMore": 808,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -990,7 +1035,7 @@
         {
           "boundary": "dogfood-swarm",
           "depth": 0,
-          "files": 87
+          "files": 88
         },
         {
           "boundary": "findings",
@@ -1370,7 +1415,7 @@
       "to": "schemas"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.26.2",
   "generated": [
     {
       "block": true,
@@ -1426,7 +1471,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-10-15T20:38:08.177Z",
+  "generatedAt": "2026-12-02T10:17:54.219Z",
   "limits": [
     "4 import sites name declared dependencies that share their names with local modules (datasets, docx and xrpl); they are read as the dependencies, which are not in this repository.",
     "179 imports could not be resolved: `dogfood/scenarios/validate-scenarios.test.mjs` imports `js-yaml`, which is not declared; `fixtures/atlas/build-config/scripts/use.mjs` imports `../dist/index.js`, which a build generates; `fixtures/atlas/build-output/app/use.js` imports `@ws/bundle`, which is not declared; and 176 more.",
@@ -1434,7 +1479,7 @@
     "13 files in fixtures use syntax the parser cannot read (fixtures/atlas/grammar-shapes/src/broken.ts, fixtures/atlas/grammars-rust-gdscript/scripts/broken.gd, fixtures/atlas/grammars-rust-gdscript/src/broken.rs and 10 more), so what they import is not known: a bare `&` in JSX text (1) and other syntax (12).",
     "11 writes and 37 reads use paths built at run time and are not named here.",
     "6 writes go to places this repository does not track, so they are not listed as generated.",
-    "78 writes and 659 reads go to a path their caller passes, not to this repository.",
+    "82 writes and 676 reads go to a path their caller passes, not to this repository.",
     "61 reads go to the directory the command is run in, not to this repository.",
     "10 writes and 7 reads go to a temporary directory, not to this repository.",
     "2 writes and 8 reads go to the directory the command is run in (.github/, dogfood/, policy.example.yaml and 2 more places) or a path their caller passes, not to this repository.",
@@ -1442,8 +1487,8 @@
     "29 commands are built at run time and not followed, 20 of them in tests.",
     "1 file belongs to no part: packages/.gitkeep.",
     "Readers marked (found by text) come from scanning unparsed files.",
-    "Release runs or checks 793 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 793.",
-    "CI runs or checks 789 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 789."
+    "Release runs or checks 798 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 798.",
+    "CI runs or checks 794 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 794."
   ],
   "mainDoor": ".github/workflows/ingest.yml",
   "partLabels": {
@@ -1479,7 +1524,7 @@
         "scripts/doc-drift-patterns.json (found by text)"
       ],
       "target": "README.md",
-      "tests": 29
+      "tests": 32
     },
     {
       "readers": [
@@ -1737,10 +1782,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 1031,
+  "testFiles": 1048,
   "testedBy": {
-    "atlas": 314,
-    "dogfood-swarm": 308,
+    "atlas": 318,
+    "dogfood-swarm": 309,
     "findings": 145,
     "ingest": 86,
     "portfolio": 23,

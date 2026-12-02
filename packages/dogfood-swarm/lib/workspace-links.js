@@ -279,6 +279,70 @@ export function provisionWorkspaceLinks(worktreePath) {
   };
 }
 
+/**
+ * When `SWARM_WORKTREE_ROOT` places an `--isolate` worktree OUTSIDE `repoPath`,
+ * Node's ancestor-directory `node_modules` walk no longer passes through
+ * `<repoPath>/node_modules`. Bridge third-party dependencies into
+ * `<worktreePath>/node_modules` via directory junctions WITHOUT overwriting any
+ * workspace self-link created by `provisionWorkspaceLinks()` (so every
+ * `@scope/pkg` workspace link continues to resolve strictly inside the
+ * worktree and passes `checkWorkspaceRealpathContainment`).
+ *
+ * @param {string} worktreePath
+ * @param {string} repoPath
+ * @param {{ isWorkspacesRepo: boolean }} provisioned
+ */
+export function provisionExternalNodeModules(worktreePath, repoPath, provisioned) {
+  const srcNodeModules = join(repoPath, 'node_modules');
+  if (!existsSync(srcNodeModules)) return;
+
+  const destNodeModules = join(worktreePath, 'node_modules');
+  if (!provisioned?.isWorkspacesRepo) {
+    if (!lstatSync(destNodeModules, { throwIfNoEntry: false })) {
+      symlinkSync(srcNodeModules, destNodeModules, 'junction');
+    }
+    return;
+  }
+
+  mkdirSync(destNodeModules, { recursive: true });
+  let entries = [];
+  try {
+    entries = readdirSync(srcNodeModules, { withFileTypes: true });
+  } catch {
+    return;
+  }
+
+  for (const entry of entries) {
+    if (!entry.isDirectory() && !entry.isSymbolicLink()) continue;
+    if (entry.name.startsWith('@')) {
+      const srcScope = join(srcNodeModules, entry.name);
+      const destScope = join(destNodeModules, entry.name);
+      mkdirSync(destScope, { recursive: true });
+      let scopedEntries = [];
+      try {
+        scopedEntries = readdirSync(srcScope, { withFileTypes: true });
+      } catch {
+        continue;
+      }
+      for (const scoped of scopedEntries) {
+        if (!scoped.isDirectory() && !scoped.isSymbolicLink()) continue;
+        const destPkg = join(destScope, scoped.name);
+        if (lstatSync(destPkg, { throwIfNoEntry: false })) continue;
+        try {
+          symlinkSync(join(srcScope, scoped.name), destPkg, 'junction');
+        } catch { /* best-effort third-party link */ }
+      }
+      continue;
+    }
+    if (entry.name.startsWith('.') && entry.name !== '.bin') continue;
+    const destEntry = join(destNodeModules, entry.name);
+    if (lstatSync(destEntry, { throwIfNoEntry: false })) continue;
+    try {
+      symlinkSync(join(srcNodeModules, entry.name), destEntry, 'junction');
+    } catch { /* best-effort third-party link */ }
+  }
+}
+
 /** true when childReal sits at or under rootReal (both already realpath'd;
  * path.win32.relative compares case-insensitively, so this holds on NTFS). */
 function isUnderRoot(childReal, rootReal) {

@@ -36,33 +36,27 @@ import { JUROR_ANSWERS } from './adjudicate.js';
 
 /**
  * A free, LOCAL, family-diverse jury roster — every model verified present and
- * runnable on the rig (no `:cloud` seats, so zero API cost), all NON-Claude, five
- * distinct lineages. qwen2.5:7b is chosen over qwen3.x deliberately: a thinking
- * model spends a bounded budget on hidden reasoning and can return empty JSON
- * (the prism `qwen3:32b` trap), and the 7B is fast.
+ * runnable on the rig (zero `:cloud` / `*-cloud` seats per studio policy),
+ * distinct non-producer lineages:
+ *   - mistral-small3.2:24b (32768 fallback ctx)
+ *   - granite4.2:8b        (131072 fallback ctx)
+ *   - qwen3-vl:8b-instruct (32768 fallback ctx — non-thinking instruct model, fast)
  *
  * Pass this as adjudicate(caseFile, { runJury, seats: LOCAL_JURY_SEATS }) — the
  * roster is a property of the jury SPEC (buildJurySpec), so it is chosen at the
- * adjudicate() call, not here. adjudicate's own DEFAULT_JURY_SEATS includes the
- * gpt-oss / glm `:cloud` seats (the strongest cross-family seats but not free);
- * this constant is the explicit free-local opt-in.
+ * adjudicate() call, not here.
  *
- * F-efe53969: DEFAULT_JURY_SEATS's non-cloud seats must stay in lockstep with
- * this list (same families, same model pins — including this qwen2.5:7b
- * choice, since the "thinking model" trap this comment describes applies to
- * the paid --cloud tier too). ./adjudicate.js cannot import this constant
- * directly (this file already imports FROM adjudicate.js, so the reverse
- * edge would cycle) — keep the two rosters synchronized by hand;
- * case-file-jury-seats-parity.test.js pins the relationship.
+ * F-efe53969: DEFAULT_JURY_SEATS in ./adjudicate.js stays in exact lockstep
+ * with this list (same families, same model pins, zero cloud seats).
+ * ./adjudicate.js cannot import this constant directly (this file already
+ * imports FROM adjudicate.js, so the reverse edge would cycle) — keep the two
+ * rosters synchronized by hand; case-file-jury-seats-parity.test.js pins the
+ * relationship.
  */
 export const LOCAL_JURY_SEATS = [
-  { family: 'mistral', model: 'mistral-small:24b' },
-  { family: 'granite', model: 'granite4.1:30b' },
-  { family: 'qwen', model: 'qwen2.5:7b' },
-  { family: 'gemma', model: 'gemma4:31b' },
-  // 2026-09-01: hermes3:8b (a llama-family finetune) was removed from the rig;
-  // the fifth seat is re-pinned to llama3.1:8b so the panel keeps five families.
-  { family: 'llama', model: 'llama3.1:8b' },
+  { family: 'mistral', model: 'mistral-small3.2:24b' },
+  { family: 'granite', model: 'granite4.2:8b' },
+  { family: 'qwen', model: 'qwen3-vl:8b-instruct' },
 ];
 
 const DEFAULT_BASE_URL = 'http://localhost:11434';
@@ -102,12 +96,9 @@ export const DEFAULT_ASSUMED_NUM_CTX = 32768;
  * unlisted model resolves to the assumed default alone (conservative).
  */
 export const FALLBACK_SEAT_CONTEXTS = {
-  'mistral-small:24b': 32768,
-  'granite4.1:30b': 131072,
-  'qwen2.5:7b': 32768,
-  'gemma4:31b': 262144,
-  'llama3.1:8b': 131072,
-  'gpt-oss:120b-cloud': 131072,
+  'mistral-small3.2:24b': 32768,
+  'granite4.2:8b': 131072,
+  'qwen3-vl:8b-instruct': 32768,
 };
 
 /**

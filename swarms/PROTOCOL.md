@@ -2,36 +2,42 @@
 
 ## Overview
 
-The Dogfood Swarm Protocol orchestrates a **model-tiered** fleet of Claude Code agents through a 10-phase play (Stage A Bug + Stage B Proactive + Stage C Humanization + Stage D Visual Polish, then Feature Pass phases 5-8, Final test phase 9, and Full Treatment phase 10) that first establishes a clean bill of health, then builds features to production readiness, and finally polishes for ship. A coordinator reads this document and executes it step by step.
+The Dogfood Swarm Protocol orchestrates a **model-tiered** fleet of agents through a 10-phase play (Stage A Bug + Stage B Proactive + Stage C Humanization + Stage D Visual Polish, then Feature Pass phases 5-8, Final test phase 9, and Full Treatment phase 10) that first establishes a clean bill of health, then builds features to production readiness, and finally polishes for ship.
 
-**The phases below describe the *play*. They do not describe the *verification*, and the two are not separable.** Opus executes by default (Sonnet where a task's shape suits it), Fable clerks and takes complex work, a family-different non-Claude jury renders the authoritative non-deterministic evidence, and `swarm verify` is the only thing that is law. Read **[The verification funnel](#the-verification-funnel-read-this-before-dispatching-anything)** immediately below before dispatching a single agent — a run that follows the phases while skipping the funnel produces a correlated single-model fleet whose wave advances on nobody's verdict.
+**Studio Delegation & Single-Swarm Law (Carbon Control Plane):**
+- **Antigravity (Carbon) is the Studio Orchestrator** and delegates active campaigns to a dedicated **Swarm Coordinator** (`1` active dogfood swarm at a time on the local 5090 rig — never run concurrent swarms competing for disk I/O or local Ollama VRAM).
+- Cross-project Orchestrator <-> Coordinator orders and checkpoint reports flow over the atomic Swarm Bus (`orders` / `reports`), while the Swarm Coordinator dispatches bounded worker subagents inside its own session using per-agent isolated git worktrees (`--isolate` default; set `SWARM_WORKTREE_ROOT` to keep worktrees outside the target repo tree, and `.swarm/.gdignore` is written automatically when `project.godot` is present).
+- **Hard escalation gates:** The Coordinator escalates to the Orchestrator (and Director for public release actions) before any `git merge` to `main`, `git push origin main`, public git tag / GitHub release, or `npm publish`.
+
+**Proportional verification (`swarm verify` is LAW; `swarm adjudicate` is local-only and opt-in).** Every fix or feature requires `swarm verify` (deterministic adapter suite: `node`, `python`, `rust`, or `godot`) **plus** real-entrypoint proof (shipped CLI binary, mounted UI, cross-package consumer, or `$0` non-stub dry-run with raw output and `path:line` citations). Read **[The verification funnel](#the-verification-funnel-read-this-before-dispatching-anything)** immediately below before dispatching a single agent.
 
 All artifacts live under `swarms/<run-id>/` (relative to repo root), where `<run-id>` is minted by `swarm init` as `swarm-<unix-timestamp>-<4-hex>`. Each wave writes agent prompts to `swarms/<run-id>/wave-N/<domain>.md`, and each agent drops its result at `swarms/<run-id>/wave-N/<domain>/output.json` — the layout `swarm collect --all` auto-discovers. The control plane itself is `swarms/control-plane.db`, and it — not any file on disk — is the source of truth for run state.
 
 ## The verification funnel (read this before dispatching anything)
 
-> **This section is load-bearing and post-dates the phase mechanics below.** A run that follows the 10-phase play while ignoring this section will dispatch a single-model agent fleet and advance a wave on nobody's verdict. That has happened. The authoritative spec is [`docs/case-file-contract.md`](../docs/case-file-contract.md); this section is the operator-facing summary, and the contract wins on any conflict.
+> **This section is load-bearing and governs proportional verification.** `swarm verify` + real-entrypoint proof is **LAW** on every wave. Cross-family jury adjudication (`swarm adjudicate`) is **strictly local-only (`0` `:cloud` / `*-cloud` models)** and **opt-in** for high-risk or contested waves (`lib/advance.js` treats absent adjudication as non-blocking, while a recorded non-`corroborate` adjudication blocks until fixed or explicitly overridden). The authoritative case-file spec is [`docs/case-file-contract.md`](../docs/case-file-contract.md).
 
 The swarm's verification layer is a **funnel**, and the seats are not interchangeable:
 
 | Seat | Model | Role | Authority |
 |------|-------|------|-----------|
-| **Coordinator / Director** | Opus | Orchestrates, authors every public surface, disposes. **Never a juror.** | final disposition |
-| **Executor** | **Opus** by default; **Sonnet** where the task's shape suits it (narrow, mechanical, well-specified); **Fable** for complex work | Audit + amend domain agents — the generators | proposes |
-| **Scout / mechanical** | **Sonnet** or **Haiku** | Cheap recon, path sweeps, enum sync, count checks | proposes |
-| **Clerk** | **Fable** | Assembles the neutral case-file. **Renders NO verdict.** | advisory, verdict-free by construction |
-| **Jury** | **non-Claude**, and the two tiers seat **different rosters**: `--jury=local` (5) — `mistral-small:24b` · `granite4.1:30b` · `qwen2.5:7b` · `gemma4:31b` · `hermes3:8b`; `--jury=prism` (3) — `mistral-small:24b` · `qwen2.5:7b` · `hermes3:8b`, the 30B pair excluded because prism's hard 30s ceiling makes them abstain (`--cloud`: the local tier switches to `DEFAULT_JURY_SEATS` — the same five local seats plus `gpt-oss:120b-cloud` and `glm-4.6:cloud`, seven in all, held in comment-pinned lockstep with `LOCAL_JURY_SEATS` and guarded by a parity test — while the prism tier appends `gpt-oss:120b-cloud` only) | The only family-different verification | **strong evidence** |
-| **Floor** | `swarm verify` (the real test suite) | Deterministic | **LAW — the only thing that is** |
+| **Studio Orchestrator / Director** | Antigravity (Carbon) + Director | Assigns campaigns, approves merges to `main` and public releases, disposes overrides. **Never a juror.** | studio control plane & final disposition |
+| **Swarm Coordinator** | Antigravity (Carbon) | Runs one active `dogfood-swarm` at a time, authors every public surface, runs serial `swarm verify` + real-entrypoint proofs. **Never a juror.** | campaign execution |
+| **Executor** | Native subagents (`invoke_subagent`) or headless builders in `--isolate` worktrees | Audit + amend domain agents — the generators | proposes |
+| **Scout / mechanical** | Fast subagent tier | Cheap recon, path sweeps, enum sync, count checks | proposes |
+| **Clerk** | Neutral case-file builder | Assembles the verdict-free case-file when opt-in adjudication is requested. **Renders NO verdict.** | advisory, verdict-free by construction |
+| **Jury (opt-in, local-only)** | **Non-producer local 5090 Ollama models (`0` `:cloud` seats)**: `mistral-small3.2:24b` · `granite4.2:8b` · `qwen3-vl:8b-instruct` (both `LOCAL_JURY_SEATS` and `DEFAULT_JURY_SEATS` in lockstep, `--cloud` hard-refused; override via `--seats <family:model,...>`) | Opt-in family-different verification for high-risk or contested waves | **advisory evidence** |
+| **Floor** | `swarm verify` + real-entrypoint CLI/UI proof | Deterministic | **LAW — the only thing that is** |
 
-**Why the jury cannot be a Claude model.** Every Claude model — Opus, Fable, Sonnet, Haiku — is one family, so no Claude model can independently verify another Claude model's work (Panickssery et al. NeurIPS 2024, arXiv:2404.13076: self-preference correlates linearly with self-recognition). `buildJurySpec` enforces this as **Lock 1** and throws if any seat is the producer family. A same-family "review" is a second opinion, not verification.
+**Dynamic Lock-1 producer exclusion (`--producer-family`) & Zero-Ollama-Cloud.** No model family can independently verify its own work (Panickssery et al. NeurIPS 2024, arXiv:2404.13076). `buildJurySpec` enforces **Lock 1** dynamically via `--producer-family <family>` (default `anthropic`, excluding `anthropic`/`claude`; pass `--producer-family gemini` when Antigravity Carbon authors work so `gemini`/`google`/`gemma` seats are excluded, or `openai`, etc.) and **hard-bans** all `*-cloud`, `:cloud`, and `ollama.com` models per studio policy.
 
-**Why a single-model agent fleet is a defect, not a convenience.** Knight & Leveson 1986 (DOI 10.1109/TSE.1986.6312924) and its coding-agent replication (Ron/Baudry/Monperrus 2026, arXiv:2606.20158 — **429 coincident failures vs 115 predicted, z=29.20**) both measure the same thing: independently-developed versions fail together far more than independence predicts. Six auditors on one model share a blind spot **by construction**. The seat that answers this is the **jury** — non-Claude, outside the family — not the tier of the generators. Ruled 2026-09-06: the executor seat defaults to Opus, Sonnet is used where a task's shape suits it, and Fable takes complex work and the clerk brief; the earlier Sonnet-executor default is withdrawn. Wave width is the operator's call, one agent per domain with work.
+**Why a single-model agent fleet needs deterministic gates (and opt-in cross-family checks on high-risk waves).** Knight & Leveson 1986 (DOI 10.1109/TSE.1986.6312924) and its coding-agent replication (Ron/Baudry/Monperrus 2026, arXiv:2606.20158 — **429 coincident failures vs 115 predicted, z=29.20**) show independently-developed versions on one model share blind spots. Proportional verification answers this without default multi-LLM ceremony bloat: deterministic `swarm verify` + real-entrypoint proof runs on every wave, and local cross-family `swarm adjudicate` is invoked selectively when a wave is contested or high-risk.
 
-**The wave gate.** `swarm adjudicate <run-id> --case-file <path> [--jury=local|prism] [--cloud]` dispatches the case-file to the family-different jury and records an **advisory** verdict on the current wave. `checkAdjudication` (schema v9, `lib/advance.js`) then gates advance: **corroborate** clears; anything else is an overridable BLOCK requiring Director disposition (`swarm advance --override --reason`). **An ungated advance is a protocol violation.** Even a unanimous corroborate does not advance a wave alone — `normalizeAdjudication` sets `advances_wave_alone: false`, because the deterministic floor must pass too and outranks the jury in gate precedence.
+**The opt-in wave gate.** `swarm adjudicate <run-id> --case-file <path> [--jury=local|prism] [--producer-family <family>] [--seats <family:model,...>]` dispatches the case-file to the local family-different jury and records an **advisory** verdict on the wave. When no adjudication row exists for a wave, `checkAdjudication` (`lib/advance.js`) passes non-blocking; when an adjudication row is recorded, **corroborate** clears and any other verdict is an overridable BLOCK requiring disposition (`swarm advance --override --reason`). Even a unanimous corroborate does not advance a wave alone (`advances_wave_alone: false`) — the deterministic floor must pass too and outranks the jury in gate precedence.
 
 **The clerk prepares; it must not persuade.** Two things flow from the producer side to the jury and they get opposite handling: the producer's **justification** ("it's right *because* Y") is persuasion and is stripped; the **task specification** (objective, falsifiable criteria, grounding evidence) is the rubric and must be provided — withholding it is what *causes* local jurors to hallucinate confident verdicts instead of abstaining. `toJuryRequest()` is **fail-closed**: it runs the neutrality lint and throws `CaseFileNeutralityError` before the jury is ever called.
 
-**The two tiers.** `--jury=local` (default, free) gives diversity **across** seats — one judgment per seat. `--jury=prism` gives L3 (four decorrelated lenses) + L4 (submodularity collapse-refusal) **within** each seat, per criterion, plus a signed Ed25519 receipt per call. Slower, abstains more, by design. prism needs `PRISM_SIGNING_KEY` or it fails closed on an unsigned receipt.
+**The two local tiers.** `--jury=local` (default, local Ollama) gives diversity **across** seats — one judgment per seat, unloading weights immediately (`keep_alive: 0`). `--jury=prism` gives L3 (four decorrelated lenses) + L4 (submodularity collapse-refusal) **within** each local seat, per criterion, plus a signed Ed25519 receipt per call (`PRISM_SIGNING_KEY` required).
 
 **Read `docs/case-file-contract.md` before your first `swarm adjudicate`.** Its "honest boundary" tables state what each tier does **not** give you — those are load-bearing, not caveats.
 
@@ -387,7 +393,7 @@ The swarm is not complete until the repo receives the Full Treatment. This phase
 
 Follow the 7 phases from `full-treatment.md` in order:
 
-1. **Phase 0 — Shipcheck gate**: `npx @mcptoolshop/shipcheck init` + audit. Version bump (v0.x → v1.0.0, or patch bump).
+1. **Phase 0 — Shipcheck gate**: `npx @mcptoolshop/shipcheck init` + audit. Version bump if releasing (`0.x` stays `0.x` until genuinely `1.0`; never auto-promote `0.x` to `1.0.0`).
 2. **Phase 1 — README + translations**: Logo, badges, footer. Hand user the translation command (user runs locally, NEVER Claude).
 3. **Phase 2 — Landing page**: `npx @mcptoolshop/site-theme init`, scaffold site-config, verify base path.
 4. **Phase 3 — Handbook**: `npx @mcptoolshop/site-theme handbook --accent <color>`, expand README into 3-7 real doc pages, build + verify.
@@ -721,7 +727,7 @@ The full contract, including the state machine and the `--force-arbitrary-ref` e
 
 Two are worth calling out because they are easy to miss:
 
-- **`swarm doctor`** — read-only preflight. Run it before `init` on a new rig: it checks Node ≥ 22, that the control-plane dir is writable **and hardlink-capable** (the file-lock CAS needs `link(2)`; exFAT/FAT32 fail), that the on-disk schema is not newer than the build, and that git is available for the ownership probe and `--isolate` worktrees.
+- **`swarm doctor`** — read-only preflight. Run it before `init` on a new rig: it checks Node ≥ 22, that the control-plane dir is writable **and hardlink-capable** (the file-lock CAS needs `link(2)`; exFAT/FAT32 fail), that `better-sqlite3` loads cleanly (hard FAIL on `ERR_DLOPEN_FAILED` / `MODULE_NOT_FOUND`) and the on-disk schema is not newer than the build, that git is available, and whether stranded `--isolate` worktrees exist under `.swarm/worktrees` or `SWARM_WORKTREE_ROOT`.
 - **`swarm defer` / `swarm reject`** — dispose of a finding without a fix. `defer` = consciously accepted/postponed; `reject` = triaged away as not-a-defect. Both close the finding for the gate, both require `--ids` and `--reason`, and neither has an `--all`. Use them instead of leaving a finding open to keep failing the exit gate.
 
 ---
@@ -783,7 +789,7 @@ FINAL
 FULL TREATMENT (Phase 10)
 28. [ ] Read full-treatment.md + handbook-playbook.md
 29. [ ] Shipcheck: npx @mcptoolshop/shipcheck audit (must exit 0)
-30. [ ] Version bump (v0.x → v1.0.0, or patch bump)
+30. [ ] Version bump if releasing (`0.x` stays `0.x` until genuinely `1.0`; patch/minor bump within current major)
 31. [ ] Logo to brand repo, README finalized
 32. [ ] Hand user translation command (user runs locally)
 33. [ ] Scaffold landing page (site-theme init)

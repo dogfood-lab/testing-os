@@ -22,6 +22,7 @@ import { stripComments } from './test-support/strip-comments.js';
 import { nodeAdapter } from './lib/verify/adapters/node.js';
 import { pythonAdapter } from './lib/verify/adapters/python.js';
 import { rustAdapter } from './lib/verify/adapters/rust.js';
+import { godotAdapter } from './lib/verify/adapters/godot.js';
 
 // ── Registry ──
 import { probeAll, selectAdapter, listAdapters } from './lib/verify/registry.js';
@@ -338,11 +339,92 @@ describe('Registry — selectAdapter', () => {
 });
 
 describe('Registry — listAdapters', () => {
-  it('lists all three adapters', () => {
+  it('lists all four adapters including godot', () => {
     const adapters = listAdapters();
     assert.ok(adapters.includes('node'));
     assert.ok(adapters.includes('python'));
     assert.ok(adapters.includes('rust'));
+    assert.ok(adapters.includes('godot'));
+  });
+});
+
+describe('Godot adapter — probe, tie-break, and commands', () => {
+  let fixtureRoot;
+
+  before(() => {
+    fixtureRoot = mkdtempSync(join(tmpdir(), 'verify-test-godot-'));
+  });
+  after(() => rmSync(fixtureRoot, { recursive: true, force: true }));
+
+  it('probes project.godot + scripts/verify.sh + site/package.json and beats node on polyglot repos', () => {
+    const dir = join(fixtureRoot, 'godot-polyglot');
+    mkdirSync(join(dir, 'scripts'), { recursive: true });
+    mkdirSync(join(dir, 'site'), { recursive: true });
+    mkdirSync(join(dir, 'node_modules'), { recursive: true });
+    writeFileSync(
+      join(dir, 'project.godot'),
+      'config_version=5\n\n[application]\nconfig/name="Fixture Horizon"\n',
+      'utf-8',
+    );
+    writeFileSync(join(dir, 'scripts', 'verify.sh'), '#!/usr/bin/env bash\necho VERIFY_OK\n', 'utf-8');
+    // Also place a full Node root manifest so nodeAdapter scores 80 (50+20+10),
+    // proving godot outranks node via both probe score and ADAPTER_TIE_BREAK.
+    writeFileSync(
+      join(dir, 'package.json'),
+      JSON.stringify({ name: 'godot-tooling', scripts: { test: 'node --test' } }),
+      'utf-8',
+    );
+    writeFileSync(
+      join(dir, 'site', 'package.json'),
+      JSON.stringify({ name: 'godot-site', scripts: { test: 'vitest run', build: 'astro build' } }),
+      'utf-8',
+    );
+
+    const probe = godotAdapter.probe(dir);
+    assert.equal(probe.score, 100);
+    assert.equal(probe.evidence.projectGodot, true);
+    assert.equal(probe.evidence.name, 'Fixture Horizon');
+    assert.equal(probe.evidence.hasVerifyScript, true);
+    assert.equal(probe.evidence.hasSitePackageJson, true);
+    assert.equal(probe.evidence.hasSiteTest, true);
+    assert.equal(probe.evidence.hasSiteBuild, true);
+
+    const selected = selectAdapter(dir);
+    assert.equal(selected.name, 'godot');
+
+    const steps = godotAdapter.commands({}, probe.evidence);
+    assert.deepEqual(
+      steps.map((s) => ({ name: s.name, cmd: s.cmd, args: s.args, optional: !!s.optional })),
+      [
+        { name: 'check', cmd: 'bash', args: ['scripts/verify.sh'], optional: false },
+        { name: 'test', cmd: 'npm', args: ['--prefix', 'site', 'test'], optional: true },
+        { name: 'build', cmd: 'npm', args: ['--prefix', 'site', 'run', 'build', '--if-present'], optional: true },
+      ],
+    );
+  });
+
+  it('falls back to headless godot --verify-only when scripts/verify.sh is absent and still outranks node on equal score', () => {
+    const dir = join(fixtureRoot, 'godot-bare');
+    mkdirSync(join(dir, 'node_modules'), { recursive: true });
+    writeFileSync(join(dir, 'project.godot'), 'config_version=5\n', 'utf-8');
+    // nodeAdapter scores 50 (package.json) + 20 (test) + 10 (node_modules) = 80;
+    // godotAdapter scores 80 (project.godot) -> tie broken by ADAPTER_TIE_BREAK (godot > node).
+    writeFileSync(
+      join(dir, 'package.json'),
+      JSON.stringify({ name: 'bare-tie', scripts: { test: 'node --test' } }),
+      'utf-8',
+    );
+
+    const selected = selectAdapter(dir);
+    assert.equal(selected.name, 'godot');
+
+    const steps = godotAdapter.commands({}, selected.probe.evidence);
+    assert.equal(steps.length, 1);
+    assert.deepEqual(steps[0], {
+      name: 'check',
+      cmd: 'godot',
+      args: ['--headless', '--path', '.', '--quit-after', '45', '--', '--verify-only'],
+    });
   });
 });
 

@@ -54,8 +54,8 @@ import {
   undoAdjudication, formatAdjudicationUndo,
 } from './commands/adjudicate.js';
 import { makeOllamaJury, LOCAL_JURY_SEATS, JuryBriefOverflowError } from './lib/case-file/ollama-jury.js';
-import { makePrismJury, PRISM_JURY_SEATS, PRISM_CLOUD_SEATS } from './lib/case-file/prism-jury.js';
-import { DEFAULT_JURY_SEATS } from './lib/case-file/adjudicate.js';
+import { makePrismJury, PRISM_JURY_SEATS } from './lib/case-file/prism-jury.js';
+import { isCloudJurySeat } from './lib/case-file/adjudicate.js';
 import { CaseFileNeutralityError } from './lib/case-file/handoff.js';
 import { readBoundedJson } from './lib/bounded-json-read.js';
 import { openDb } from './db/connection.js';
@@ -252,6 +252,95 @@ export function parseJuryFlag(args) {
   if (raw === undefined) return 'local';
   if (!JURY_TIERS.includes(raw)) throw juryError(raw);
   return raw;
+}
+
+function cloudForbiddenError(detail) {
+  const e = new Error(
+    detail || '--cloud is forbidden by the studio zero-Ollama-Cloud policy; swarm adjudicate runs local Ollama models only'
+  );
+  e.code = 'CLI_CLOUD_JURY_FORBIDDEN';
+  e.hint = 'remove --cloud; use the default local 5090 roster or pass local seats via `--seats mistral:mistral-small3.2:24b,...`';
+  return e;
+}
+
+/**
+ * Parse + validate `--producer-family <family>` (Lock-1 dynamic exclusion).
+ * Defaults to 'anthropic'; accepts 'gemini', 'openai', etc.
+ */
+export function parseProducerFamilyFlag(args) {
+  const raw = parseValueFlag(args, '--producer-family');
+  if (raw === undefined) {
+    if (args.includes('--producer-family')) {
+      const e = new Error('--producer-family requires a non-empty family name (e.g. `gemini`, `anthropic`, `openai`)');
+      e.code = 'CLI_INVALID_PRODUCER_FAMILY';
+      e.hint = 'pass `--producer-family gemini` (or `--producer-family=anthropic`)';
+      throw e;
+    }
+    return 'anthropic';
+  }
+  const trimmed = raw.trim().toLowerCase();
+  if (!trimmed || !/^[a-z0-9._-]+$/.test(trimmed)) {
+    const e = new Error(`--producer-family expects an alphanumeric family identifier; got ${JSON.stringify(raw)}`);
+    e.code = 'CLI_INVALID_PRODUCER_FAMILY';
+    e.received = raw;
+    e.hint = 'pass a family label such as `--producer-family gemini`, `--producer-family anthropic`, or `--producer-family openai`';
+    throw e;
+  }
+  return trimmed;
+}
+
+/**
+ * Parse + validate `--seats <family:model,...>` into `Array<{ family, model }>`.
+ * Splits each comma-separated entry on the FIRST colon so Ollama model tags
+ * containing `:` (e.g. `mistral:mistral-small3.2:24b`) remain intact.
+ */
+export function parseSeatsFlag(args) {
+  const raw = parseValueFlag(args, '--seats');
+  if (raw === undefined) {
+    if (args.includes('--seats')) {
+      const e = new Error('--seats requires a comma-separated list of family:model entries');
+      e.code = 'CLI_INVALID_SEATS';
+      e.hint = 'pass e.g. `--seats mistral:mistral-small3.2:24b,granite:granite4.2:8b,qwen:qwen3-vl:8b-instruct`';
+      throw e;
+    }
+    return undefined;
+  }
+  const parts = raw.split(',').map((s) => s.trim());
+  if (parts.length === 0 || parts.some((p) => p.length === 0)) {
+    const e = new Error(`--seats must be a non-empty comma-separated list of family:model entries; got ${JSON.stringify(raw)}`);
+    e.code = 'CLI_INVALID_SEATS';
+    e.received = raw;
+    e.hint = 'pass e.g. `--seats mistral:mistral-small3.2:24b,granite:granite4.2:8b`';
+    throw e;
+  }
+  const seats = [];
+  for (const entry of parts) {
+    const colonIdx = entry.indexOf(':');
+    if (colonIdx <= 0 || colonIdx === entry.length - 1) {
+      const e = new Error(`--seats entry ${JSON.stringify(entry)} must match <family>:<model>`);
+      e.code = 'CLI_INVALID_SEATS';
+      e.received = entry;
+      e.hint = 'separate family and model with `:` — e.g. `mistral:mistral-small3.2:24b`';
+      throw e;
+    }
+    const family = entry.slice(0, colonIdx).trim();
+    const model = entry.slice(colonIdx + 1).trim();
+    if (!/^[a-zA-Z0-9._-]+$/.test(family) || !model || /\s/.test(model)) {
+      const e = new Error(`--seats entry ${JSON.stringify(entry)} has an invalid family or model identifier`);
+      e.code = 'CLI_INVALID_SEATS';
+      e.received = entry;
+      e.hint = 'each entry must be `<family>:<model>` with no spaces — e.g. `qwen:qwen3-vl:8b-instruct`';
+      throw e;
+    }
+    const seat = { family, model };
+    if (isCloudJurySeat(seat)) {
+      throw cloudForbiddenError(
+        `Zero-Ollama-Cloud rule violation: seat '${family}:${model}' targets a cloud-routed model (*-cloud / :cloud)`
+      );
+    }
+    seats.push(seat);
+  }
+  return seats;
 }
 
 /**
@@ -1453,7 +1542,7 @@ function cmdHistory(args) {
 function cmdVerify(args) {
   const runId = args[0];
   if (!runId) {
-    console.error('Usage: swarm verify <run-id> [--adapter node|python|rust] [--probe-only] [--format=text|json]');
+    console.error('Usage: swarm verify <run-id> [--adapter node|python|rust|godot] [--probe-only] [--format=text|json]');
     process.exit(1);
   }
 
@@ -1835,27 +1924,31 @@ async function cmdAdjudicate(args) {
     return;
   }
 
+  // Hard-refuse --cloud up front (studio zero-Ollama-Cloud policy) before
+  // requiring --case-file or opening SQLite so any `--cloud` invocation fails
+  // fast with a clear, actionable refusal.
+  if (args.includes('--cloud') || args.some((a) => typeof a === 'string' && a.startsWith('--cloud='))) {
+    throw cloudForbiddenError();
+  }
+
   const caseFilePath = parseValueFlag(args, '--case-file');
   if (!runId || !caseFilePath) {
-    console.error('Usage: swarm adjudicate <run-id> --case-file <path> [--wave <n>] [--jury=local|prism] [--cloud] [--allow-oversize] [--format=json] [--dry-run]');
+    console.error('Usage: swarm adjudicate <run-id> --case-file <path> [--wave <n>] [--jury=local|prism] [--producer-family <family>] [--seats <family:model,...>] [--allow-oversize] [--format=json] [--dry-run]');
     console.error('   or: swarm adjudicate <run-id> --undo <adjudication-id> [--apply]');
     process.exit(1);
   }
 
   // F-a7eb2d09: parse + enum-validate EVERY flag up front, before ANY work
   // (DB open, case-file read, jury dispatch) runs — mirrors every sibling
-  // verb (cmdClean, cmdStatus, cmdHistory, parseVerifyFlags). adjudicate's
-  // own --jury/--cloud were already parsed here; --format was the lone
-  // straggler, validated AFTER runAdjudicate — a --format typo burned the
-  // entire (slow, and under --cloud BILLED) jury run and mutated the
-  // control plane before the CLI_INVALID_FORMAT throw ever fired.
-  const cloud = args.includes('--cloud');
+  // verb (cmdClean, cmdStatus, cmdHistory, parseVerifyFlags).
   const tier = parseJuryFlag(args);
+  const producerFamily = parseProducerFamilyFlag(args);
+  const customSeats = parseSeatsFlag(args);
   const format = parseFormatFlag(args);
   const dryRun = args.includes('--dry-run');
   // --wave <n>: bind the verdict to an explicit wave instead of the run's latest.
   // Validated here, before any work, like every other flag above: a typo must
-  // not burn a (possibly billed) jury run. The wave's existence is checked by
+  // not burn a jury run. The wave's existence is checked by
   // resolveAdjudicationWave (a typed CLI_WAVE_NOT_FOUND refusal, nothing persisted).
   const waveRaw = parseValueFlag(args, '--wave');
   let waveNumber;
@@ -1875,23 +1968,26 @@ async function cmdAdjudicate(args) {
   const db = openDb(getDbPath());
   const caseFile = readBoundedJson(resolve(caseFilePath));
 
-  // Two tiers behind ONE injected boundary. `local` is the free family-diverse panel
-  // (one judgment per seat). `prism` routes each seat through prism-verify per
-  // criterion, adding L3/L4 WITHIN the seat — stronger evidence, but slower and more
-  // abstention-prone (prism caps a call at 30s). Both default to free seats; --cloud
-  // opts into the paid cloud seats on either tier.
-  const seats = tier === 'prism'
-    ? (cloud ? PRISM_CLOUD_SEATS : PRISM_JURY_SEATS)
-    : (cloud ? DEFAULT_JURY_SEATS : LOCAL_JURY_SEATS);
+  // Strictly local-only tiers behind ONE injected boundary: `local` (one
+  // judgment per seat) and `prism` (per-criterion L3/L4 via prism-verify).
+  // `--seats` overrides the default local roster for either tier.
+  const seats = customSeats ?? (tier === 'prism' ? PRISM_JURY_SEATS : LOCAL_JURY_SEATS);
 
   // F-fa047531: --dry-run — resolves the wave and runs the SAME fail-closed
-  // neutrality gate the apply path runs first, reporting seats/tier/billing
-  // WITHOUT dispatching the jury or persisting. The highest-value preview
-  // in the verb set: adjudicate is the only verb that spends real money.
+  // neutrality + Lock-1 + zero-cloud gates the apply path runs first,
+  // reporting seats/tier WITHOUT dispatching the jury or persisting.
   if (dryRun) {
     let preview;
     try {
-      preview = previewAdjudicate(db, { runId, caseFile, seats, tier, cloud, waveNumber });
+      preview = previewAdjudicate(db, {
+        runId,
+        caseFile,
+        seats,
+        producerFamily,
+        tier,
+        cloud: false,
+        waveNumber,
+      });
     } catch (e) {
       if (e instanceof CaseFileNeutralityError) {
         console.error(`ADJUDICATION REFUSED: ${e.message}`);
@@ -1912,19 +2008,25 @@ async function cmdAdjudicate(args) {
   if (allowOversize && tier === 'prism') {
     console.error('note: --allow-oversize applies to the local tier only — the prism tier trims per criterion (receipted as criteria[].brief_omitted) instead of dispatching oversize.');
   }
-  const runJury = tier === 'prism' ? makePrismJury({ log }) : makeOllamaJury({ log, allowOversize });
+  const runJury = tier === 'prism'
+    ? makePrismJury({ log, callerFamily: producerFamily })
+    : makeOllamaJury({ log, allowOversize });
   // F-18a5579c: run-scoped output dir, matching every other artifact-writing
-  // verb — receipt (getOutputDir), persist, all four verify-*. Pre-fix this
-  // was dirname(getDbPath()), the swarms/ ROOT: every run's receipts piled
-  // into one flat swarms/adjudications/ dir (wave-1 receipts from every run
-  // of every repo sharing one directory), un-navigable and unreachable by
-  // run-scoped tooling like `swarm clean`.
+  // verb — receipt (getOutputDir), persist, all four verify-*.
   const swarmDir = getOutputDir(runId);
-  console.error(`Jury tier: ${tier}${cloud ? ' (--cloud: paid seats)' : ' (free seats)'} · wave: ${waveNumber === undefined ? 'latest' : `${waveNumber} (--wave, explicit)`}`);
+  console.error(`Jury tier: ${tier} (local seats, producer-family=${producerFamily}) · wave: ${waveNumber === undefined ? 'latest' : `${waveNumber} (--wave, explicit)`}`);
 
   let out;
   try {
-    out = await runAdjudicate(db, { runId, caseFile, runJury, seats, swarmDir, waveNumber });
+    out = await runAdjudicate(db, {
+      runId,
+      caseFile,
+      runJury,
+      seats,
+      producerFamily,
+      swarmDir,
+      waveNumber,
+    });
   } catch (e) {
     // A biasing case-file is refused before the jury runs — render it cleanly
     // (the neutrality error is handled here rather than graduated to the central
@@ -3971,14 +4073,14 @@ export const USAGE = {
     'other runs\' rows are never touched (re-verified inside the delete',
     'transaction — a violated invariant rolls everything back).',
   ].join('\n'),
-  verify: 'Usage: swarm verify <run-id> [--adapter node|python|rust] [--probe-only] [--format=text|json]',
+  verify: 'Usage: swarm verify <run-id> [--adapter node|python|rust|godot] [--probe-only] [--format=text|json]',
   'verify-fixed': 'Usage: swarm verify-fixed <run-id> [--threshold=N] [--format=text|markdown|json] [--legacy-v1]',
   'verify-recurring': 'Usage: swarm verify-recurring <run-id> [--threshold=N] [--format=text|markdown|json]',
   'verify-unverified': 'Usage: swarm verify-unverified <run-id> [--threshold=N] [--format=text|markdown|json]',
   'verify-approved': 'Usage: swarm verify-approved <run-id> [--threshold=N] [--format=text|markdown|json]',
   receipt: 'Usage: swarm receipt <run-id> [wave-number] [--format=json]',
   advance: 'Usage: swarm advance <run-id> [--override --reason "..."] [--check-only] [--history] [--format=json]',
-  adjudicate: 'Usage: swarm adjudicate <run-id> --case-file <path> [--wave <n>] [--jury=local|prism] [--cloud] [--format=json] [--dry-run]\n   or: swarm adjudicate <run-id> --undo <adjudication-id> [--apply]',
+  adjudicate: 'Usage: swarm adjudicate <run-id> --case-file <path> [--wave <n>] [--jury=local|prism] [--producer-family <family>] [--seats <family:model,...>] [--allow-oversize] [--format=json] [--dry-run]\n   or: swarm adjudicate <run-id> --undo <adjudication-id> [--apply]',
   status: 'Usage: swarm status <run-id> [--format=text|json]',
   resume: 'Usage: swarm resume <run-id> [--dry-run] [--force]',
   history: [
@@ -4443,21 +4545,22 @@ Commands:
                              --format=json emits the full getPromotions()
                              array (gates_checked/overrides included) with
                              no raw SQL needed.
-  adjudicate <run-id> --case-file <path> [--jury=local|prism] [--cloud] [--format=json] [--dry-run]
-                             Dispatch a case-file to the cross-family jury and
+  adjudicate <run-id> --case-file <path> [--jury=local|prism] [--producer-family <family>] [--seats <family:model,...>] [--format=json] [--dry-run]
+                             Dispatch a case-file to the cross-family local jury and
                              record the advisory verdict on the current wave (the
-                             checkAdjudication gate reads it). Free local panel by
-                             default; --cloud opts into paid gpt-oss/glm seats.
+                             checkAdjudication gate reads it). Strictly local Ollama
+                             panel only (--cloud is forbidden). --producer-family
+                             dynamically sets Lock-1 exclusion (default anthropic;
+                             pass gemini when Antigravity Carbon authors a wave).
                              --jury=prism routes each seat through prism-verify per
                              criterion, adding decorrelated multi-lens +
                              submodularity within a seat: stronger evidence, but
                              slower and more abstention-prone (prism caps a call at
                              30s). Needs prism-verify importable by python
                              (PRISM_PYTHON overrides the interpreter).
-                             --dry-run: resolve the wave, run the neutrality gate,
-                             and print seats/tier/billing WITHOUT dispatching the
-                             jury or persisting — adjudicate is the only verb that
-                             spends real money, so preview before you pay.
+                             --dry-run: resolve the wave, run the neutrality and
+                             Lock-1 gates, and print seats/tier WITHOUT dispatching
+                             the jury or persisting.
   adjudicate <run-id> --undo <adjudication-id> [--apply]
                              Compensator: remove a persisted adjudication row so
                              a mis-run or superseded verdict can be rolled back

@@ -108,14 +108,14 @@ describe('measureRenderedPrompt + estimateTokensFromChars — the labeled estima
 });
 
 describe('assessSeatFit — budget = context − output reserve, boundary-exact', () => {
-  const SEATS = [{ family: 'qwen', model: 'qwen2.5:7b' }];
+  const SEATS = [{ family: 'qwen', model: 'qwen3-vl:8b-instruct' }];
   const measurementOf = tokens => ({ chars: tokens * 4, estimated_tokens: tokens, estimator: PROMPT_TOKEN_ESTIMATOR });
 
   it('fits exactly at budget; overflows by 1 token past it', () => {
-    const contexts = { 'qwen2.5:7b': { context_tokens: 1000, source: 'injected-test' } };
+    const contexts = { 'qwen3-vl:8b-instruct': { context_tokens: 1000, source: 'injected-test' } };
     const atBudget = assessSeatFit(measurementOf(488), SEATS, contexts, { outputReserveTokens: 512 });
     assert.deepEqual(atBudget, [{
-      seat: 'qwen', model: 'qwen2.5:7b',
+      seat: 'qwen', model: 'qwen3-vl:8b-instruct',
       context_tokens: 1000, context_source: 'injected-test',
       budget_tokens: 488, fits: true, overflow_tokens: 0,
     }]);
@@ -126,8 +126,8 @@ describe('assessSeatFit — budget = context − output reserve, boundary-exact'
 
   it('a seat the resolver omitted degrades to the fallback floor, never dispatches unmeasured', () => {
     const [fit] = assessSeatFit(measurementOf(10), SEATS, {}, { outputReserveTokens: 512 });
-    // qwen2.5:7b trained ceiling (32768) ∧ assumed default (32768) — labeled fallback.
-    assert.equal(fit.context_tokens, Math.min(FALLBACK_SEAT_CONTEXTS['qwen2.5:7b'], DEFAULT_ASSUMED_NUM_CTX));
+    // qwen3-vl:8b-instruct trained ceiling (32768) ∧ assumed default (32768) — labeled fallback.
+    assert.equal(fit.context_tokens, Math.min(FALLBACK_SEAT_CONTEXTS['qwen3-vl:8b-instruct'], DEFAULT_ASSUMED_NUM_CTX));
     assert.equal(fit.context_source, 'fallback-table+assumed-default');
     const [unknown] = assessSeatFit(measurementOf(10), [{ family: 'x', model: 'not-a-model' }], {}, { outputReserveTokens: 512 });
     assert.equal(unknown.context_tokens, DEFAULT_ASSUMED_NUM_CTX);
@@ -155,7 +155,7 @@ describe('the guard refuses an oversized brief BEFORE any jury call (fail-closed
     assert.ok(err.measurement.chars > 216_000, 'measures the whole rendered prompt, artifact included');
     assert.equal(err.measurement.estimated_tokens, estimateTokensFromChars(err.measurement.chars));
     assert.match(err.message, /jury brief overflow/);
-    assert.match(err.message, /5 of 5 seat\(s\)/);
+    assert.match(err.message, /3 of 3 seat\(s\)/);
     assert.match(err.hint, /[Ss]plit the case-file|trim the artifact/);
 
     // The per-seat fit map: every roster seat present, every one overflowing
@@ -179,7 +179,7 @@ describe('the guard refuses an oversized brief BEFORE any jury call (fail-closed
     const calls = [];
     const bigSmall = async seats => Object.fromEntries(seats.map(s => [
       s.model,
-      { context_tokens: /granite|gemma/.test(s.model) ? 1_000_000 : 4096, source: 'injected-test' },
+      { context_tokens: /granite/.test(s.model) ? 1_000_000 : 4096, source: 'injected-test' },
     ]));
     const runJury = makeOllamaJury({ resolveSeatContexts: bigSmall, fetchImpl: recordingFetch(calls) });
 
@@ -191,8 +191,8 @@ describe('the guard refuses an oversized brief BEFORE any jury call (fail-closed
 
     const fitting = err.seat_fit.filter(s => s.fits).map(s => s.model).sort();
     const overflowing = err.seat_fit.filter(s => !s.fits).map(s => s.model).sort();
-    assert.deepEqual(fitting, ['gemma4:31b', 'granite4.1:30b'], 'the map shows exactly who could read it');
-    assert.deepEqual(overflowing, ['llama3.1:8b', 'mistral-small:24b', 'qwen2.5:7b']);
+    assert.deepEqual(fitting, ['granite4.2:8b'], 'the map shows exactly who could read it');
+    assert.deepEqual(overflowing, ['mistral-small3.2:24b', 'qwen3-vl:8b-instruct']);
     assert.equal(calls.length, 0, 'the fitting seats are refused too — whole panel or nothing');
   });
 });
@@ -340,7 +340,7 @@ describe('runAdjudicate — the verb core under the guard', () => {
     assert.equal(receipt.result.brief_size.seats[0].context_source, 'injected-test');
 
     // The human render is not blind to the field (the F-9acd2df3 lesson).
-    assert.match(formatAdjudication(out), /Brief: \d+ chars .*read whole by all 5 seats/);
+    assert.match(formatAdjudication(out), /Brief: \d+ chars .*read whole by all 3 seats/);
   });
 });
 
@@ -367,7 +367,7 @@ describe('--allow-oversize — the escape hatch is recorded, never silent', () =
     assert.ok(result.brief_size.seats.every(s => s.fits === false), 'per-seat map on the receipt');
     assert.match(
       formatAdjudication({ result, adjudicationId: 1, receiptPath: null }),
-      /OVERFLOWED 5 of 5 seats — dispatched under --allow-oversize/,
+      /OVERFLOWED 3 of 3 seats — dispatched under --allow-oversize/,
       'the human surface names the hatch and the truncated reads',
     );
   });

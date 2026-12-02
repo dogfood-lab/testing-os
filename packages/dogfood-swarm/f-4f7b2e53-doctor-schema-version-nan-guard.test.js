@@ -99,4 +99,36 @@ describe('F-4f7b2e53 — doctor checkSchemaVersion guards a corrupted (non-numer
     assert.equal(check.status, 'pass', 'a freshly-created, uncorrupted control-plane.db must report pass');
     assert.equal(report.exitCode, 0);
   });
+
+  it('ERR_DLOPEN_FAILED / MODULE_NOT_FOUND when loading better-sqlite3 reports FAIL and exits 1 (not WARN)', () => {
+    const dbPath = freshDbPath('f-4f7b2e53-dlopen-');
+
+    for (const code of ['ERR_DLOPEN_FAILED', 'MODULE_NOT_FOUND']) {
+      const report = runDoctor({
+        dbPath,
+        openDatabase: () => {
+          const e = new Error(`native addon load failed (${code})`);
+          e.code = code;
+          throw e;
+        },
+      });
+      const check = report.checks.find((c) => c.id === 'schema-version');
+      assert.equal(check.status, 'fail', `${code} must report fail, not warn`);
+      assert.equal(report.overallStatus, 'fail');
+      assert.equal(report.exitCode, 1);
+    }
+
+    // Genuine file-level lock / corrupt error remains WARN (exit 0).
+    const busyReport = runDoctor({
+      dbPath,
+      openDatabase: () => {
+        const e = new Error('database is locked');
+        e.code = 'SQLITE_BUSY';
+        throw e;
+      },
+    });
+    const busyCheck = busyReport.checks.find((c) => c.id === 'schema-version');
+    assert.equal(busyCheck.status, 'warn');
+    assert.equal(busyReport.exitCode, 0);
+  });
 });

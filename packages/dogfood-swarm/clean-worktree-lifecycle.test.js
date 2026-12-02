@@ -25,7 +25,10 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 import { openDb, closeDb } from './db/connection.js';
-import { createWorktree } from './lib/worktree.js';
+import { createWorktree, ensureGitignore, runShortOf } from './lib/worktree.js';
+import { saveDomainDraft, freezeDomains } from './lib/domains.js';
+import { dispatch } from './commands/dispatch.js';
+import { runDoctor } from './commands/doctor.js';
 import { clean } from './commands/clean.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -221,6 +224,91 @@ describe('clean — CLI surface', () => {
       }
     } finally {
       teardown(fx.repo);
+    }
+  });
+});
+
+describe('SWARM_WORKTREE_ROOT + Godot .gdignore protection', () => {
+  it('places worktrees at <SWARM_WORKTREE_ROOT>/<runShort>/w<wave>-<domain>, matches dispatch --dry-run, warns in doctor, and cleans cleanly', () => {
+    const extRoot = mkdtempSync(join(tmpdir(), 'ext-wt-root-'));
+    const repo = mkdtempSync(join(tmpdir(), 'ext-wt-repo-'));
+    try {
+      git(repo, ['init', '-q', '-b', 'main']);
+      git(repo, ['config', 'user.email', 'fixture@example.test']);
+      git(repo, ['config', 'user.name', 'Fixture']);
+      git(repo, ['config', 'commit.gpgsign', 'false']);
+      writeFileSync(join(repo, '.gitignore'), 'node_modules/\n', 'utf-8');
+      writeFileSync(join(repo, 'README.md'), '# ext\n', 'utf-8');
+      git(repo, ['add', '.']);
+      git(repo, ['commit', '-q', '-m', 'root']);
+
+      const runId = 'swarm-1799999999-cafe';
+      const runShort = runShortOf(runId);
+      const dbPath = join(repo, 'control-plane.db');
+      const db = openDb(dbPath);
+      db.prepare('INSERT INTO runs (id, repo, local_path, commit_sha) VALUES (?, ?, ?, ?)')
+        .run(runId, 'org/ext', repo, 'a'.repeat(40));
+      saveDomainDraft(db, runId, [{ name: 'backend', globs: ['README.md'], ownership_class: 'owned' }]);
+      freezeDomains(db, runId);
+      closeDb(dbPath);
+
+      const prevEnv = process.env.SWARM_WORKTREE_ROOT;
+      process.env.SWARM_WORKTREE_ROOT = extRoot;
+      try {
+        const preview = dispatch({
+          runId,
+          phase: 'health-audit-a',
+          dbPath,
+          outputDir: join(repo, 'out'),
+          isolate: true,
+          dryRun: true,
+        });
+        const expectedWt = join(extRoot, runShort, 'w1-backend');
+        assert.equal(preview.agents[0].worktreePath, expectedWt);
+
+        const created = createWorktree(repo, { runId, waveNumber: 1, domainName: 'backend' });
+        assert.equal(created.worktreePath, expectedWt);
+        assert.equal(existsSync(expectedWt), true);
+        assert.equal(existsSync(join(repo, '.swarm')), false, 'external root must not materialize <repo>/.swarm');
+
+        const docWarn = runDoctor({ dbPath, repoPath: repo });
+        const strandedCheck = docWarn.checks.find((c) => c.id === 'stranded-worktrees');
+        assert.equal(strandedCheck.status, 'warn');
+        assert.match(strandedCheck.message, /1 git-tracked/);
+
+        const cleaned = clean({ runId, dbPath, apply: true });
+        assert.equal(cleaned.removed, 1);
+        assert.equal(existsSync(expectedWt), false);
+        assert.equal(existsSync(join(extRoot, runShort)), false, 'empty <runShort> directory pruned');
+
+        const docPass = runDoctor({ dbPath, repoPath: repo });
+        assert.equal(docPass.checks.find((c) => c.id === 'stranded-worktrees').status, 'pass');
+      } finally {
+        if (prevEnv === undefined) delete process.env.SWARM_WORKTREE_ROOT;
+        else process.env.SWARM_WORKTREE_ROOT = prevEnv;
+      }
+    } finally {
+      teardown(repo);
+      teardown(extRoot);
+    }
+  });
+
+  it('writes an empty <repo>/.swarm/.gdignore whenever project.godot exists under default .swarm layout', () => {
+    const repo = mkdtempSync(join(tmpdir(), 'godot-gdignore-'));
+    try {
+      git(repo, ['init', '-q', '-b', 'main']);
+      git(repo, ['config', 'user.email', 'fixture@example.test']);
+      git(repo, ['config', 'user.name', 'Fixture']);
+      git(repo, ['config', 'commit.gpgsign', 'false']);
+      writeFileSync(join(repo, 'project.godot'), 'config_version=5\n', 'utf-8');
+      git(repo, ['add', '.']);
+      git(repo, ['commit', '-q', '-m', 'root']);
+
+      ensureGitignore(repo);
+      const gdignore = join(repo, '.swarm', '.gdignore');
+      assert.equal(existsSync(gdignore), true, '.swarm/.gdignore must be created for Godot 4 projects');
+    } finally {
+      teardown(repo);
     }
   });
 });

@@ -97,10 +97,17 @@ import {
   statSync, lstatSync, readdirSync, statfsSync,
 } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { basename, dirname, join } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { randomBytes } from 'node:crypto';
 import { SCHEMA_VERSION } from '../db/schema.js';
-import { listWorktrees, worktreeDisposition } from '../lib/worktree.js';
+import {
+  listWorktrees,
+  worktreeDisposition,
+  isUnderSwarmWorktrees,
+  resolveWorktreeRoot,
+  resolveExternalWorktreeRoot,
+} from '../lib/worktree.js';
+import { readBoundedText } from '../lib/bounded-json-read.js';
 import { WAVE_BRIEF_SIZE_WARN_THRESHOLD_BYTES } from './dispatch.js';
 
 /** The package `engines.node` floor — keep in lockstep with package.json. */
@@ -274,18 +281,53 @@ function checkControlPlaneWritable(cpDir) {
   }
 }
 
+const NATIVE_ADDON_LOAD_CODES = new Set([
+  'ERR_DLOPEN_FAILED',
+  'MODULE_NOT_FOUND',
+  'ERR_MODULE_NOT_FOUND',
+]);
+
+function isNativeSqliteAddonFailure(err) {
+  if (!err) return false;
+  if (NATIVE_ADDON_LOAD_CODES.has(err.code)) return true;
+  if (err.cause && NATIVE_ADDON_LOAD_CODES.has(err.cause.code)) return true;
+  const msg = String(err.message || '');
+  return /ERR_DLOPEN_FAILED|NODE_MODULE_VERSION|Could not locate the bindings file/i.test(msg);
+}
+
 /**
- * Check (3): the on-disk control-plane.db schema version is not NEWER than this
- * build understands. Read-only — opens the DB `readonly` and reads the kv
- * version directly; NEVER calls openDb (which throws ControlPlaneSchemaTooNewError
- * on a too-new DB and would mutate/migrate an older one). A missing DB file is a
- * PASS (openDb will create it fresh at the current version on first real use).
+ * Check (3): the SQLite native addon loads cleanly AND the on-disk
+ * control-plane.db schema version is not NEWER than this build understands.
+ * Read-only — opens the DB `readonly` and reads the kv version directly;
+ * NEVER calls openDb (which throws ControlPlaneSchemaTooNewError on a too-new
+ * DB and would mutate/migrate an older one). A missing DB file still probes
+ * `:memory:` so a broken `better-sqlite3` ABI (`ERR_DLOPEN_FAILED`) fails
+ * preflight instead of falsely reporting PASS/WARN.
  *
  * @param {string} dbPath
+ * @param {object} [opts]
+ * @param {(path: string, options?: object) => import('better-sqlite3').Database} [opts.openDatabase]
  * @returns {{ id, status, message, hint }}
  */
-function checkSchemaVersion(dbPath) {
+function checkSchemaVersion(dbPath, opts = {}) {
+  const openDatabase = opts.openDatabase || ((p, o) => new Database(p, o));
+
   if (!existsSync(dbPath)) {
+    let memDb = null;
+    try {
+      memDb = openDatabase(':memory:', {});
+    } catch (e) {
+      if (isNativeSqliteAddonFailure(e)) {
+        return {
+          id: 'schema-version',
+          status: 'fail',
+          message: `SQLite native addon failed to load (${e.code || e.message})`,
+          hint: 'rebuild better-sqlite3 for the active Node ABI (`npm --prefix node_modules/better-sqlite3 run install` or `npm rebuild better-sqlite3 --foreground-scripts`)',
+        };
+      }
+    } finally {
+      if (memDb) { try { memDb.close(); } catch { /* */ } }
+    }
     return {
       id: 'schema-version',
       status: 'pass',
@@ -297,14 +339,22 @@ function checkSchemaVersion(dbPath) {
   let rawValue;
   let db = null;
   try {
-    db = new Database(dbPath, { readonly: true, fileMustExist: true });
+    db = openDatabase(dbPath, { readonly: true, fileMustExist: true });
     const row = db.prepare("SELECT value FROM kv WHERE key = 'schema_version'").get();
     rawValue = row ? row.value : undefined;
     onDisk = row ? parseInt(row.value, 10) : 0;
   } catch (e) {
-    // A DB we cannot even read for its version (corrupt, locked exclusively) is
-    // a WARN, not a FAIL — doctor is a preflight, not a repair tool, and the
-    // real openDb path will surface a precise error.
+    if (isNativeSqliteAddonFailure(e)) {
+      return {
+        id: 'schema-version',
+        status: 'fail',
+        message: `could not open SQLite native addon for ${dbPath} (${e.code || e.message})`,
+        hint: 'rebuild better-sqlite3 for the active Node ABI (`npm --prefix node_modules/better-sqlite3 run install` or `npm rebuild better-sqlite3 --foreground-scripts`)',
+      };
+    }
+    // A DB we cannot read due to file-level state (corrupt, locked exclusively)
+    // stays a WARN, not a FAIL — doctor is a preflight, not a repair tool, and
+    // the real openDb path will surface a precise error.
     return {
       id: 'schema-version',
       status: 'warn',
@@ -490,10 +540,29 @@ function checkControlPlaneSize(dbPath, opts) {
  * @param {typeof worktreeDisposition} [opts.worktreeDisposition]
  * @returns {{ id, status, message, hint? }}
  */
+function isForeignActiveWorktree(dirPath, repoPath) {
+  const dotGit = join(dirPath, '.git');
+  if (!existsSync(dotGit)) return false;
+  try {
+    const text = readBoundedText(dotGit);
+    const m = text.match(/^gitdir:\s*(.+)$/m);
+    if (!m) return false;
+    const adminDir = resolve(dirPath, m[1].trim());
+    if (!existsSync(adminDir)) return false;
+    const repoGitNorm = resolve(repoPath, '.git').replace(/\\/g, '/').toLowerCase();
+    const adminNorm = adminDir.replace(/\\/g, '/').toLowerCase();
+    return !adminNorm.startsWith(`${repoGitNorm}/`);
+  } catch {
+    return false;
+  }
+}
+
 function checkStrandedWorktrees(repoPath, opts = {}) {
-  const listFn = opts.listWorktrees || listWorktrees;
+  const env = opts.env || process.env;
+  const listFn = opts.listWorktrees || ((rp) => listWorktrees(rp, env));
   const dispositionFn = opts.worktreeDisposition || worktreeDisposition;
-  const wtRoot = join(repoPath, '.swarm', 'worktrees');
+  const externalRoot = resolveExternalWorktreeRoot(env);
+  const wtRoot = resolveWorktreeRoot(repoPath, env);
 
   let tracked = [];
   try {
@@ -507,13 +576,9 @@ function checkStrandedWorktrees(repoPath, opts = {}) {
     };
   }
 
-  // Only --isolate residue under THIS repo's .swarm/worktrees. git worktree
-  // list from a nested cwd still returns the whole clone's worktrees.
-  const rootNorm = wtRoot.replace(/\\/g, '/').toLowerCase();
-  tracked = tracked.filter((w) => {
-    const p = (w.path || '').replace(/\\/g, '/').toLowerCase();
-    return p === rootNorm || p.startsWith(`${rootNorm}/`);
-  });
+  // Filter to --isolate residue under THIS repo's `.swarm/worktrees` OR the
+  // configured `SWARM_WORKTREE_ROOT`.
+  tracked = tracked.filter((w) => isUnderSwarmWorktrees(repoPath, w.path || '', env));
 
   let atRisk = 0;
   const runShorts = new Set();
@@ -529,21 +594,29 @@ function checkStrandedWorktrees(repoPath, opts = {}) {
   }
 
   // Windows --isolate strand: git worktree list is already clean but the
-  // directory remains under .swarm/worktrees. Count dirs that are not among
-  // the porcelain paths (normalize for separator / case differences).
+  // directory remains under .swarm/worktrees (1 level deep) or
+  // <SWARM_WORKTREE_ROOT>/<runShort>/<wN-domain> (2 levels deep).
   const trackedPaths = new Set(
-    tracked.map((w) => (w.path || '').replace(/\\/g, '/').toLowerCase()),
+    tracked.map((w) => resolve(w.path || '').replace(/\\/g, '/').toLowerCase()),
   );
   let orphanDirs = 0;
   if (existsSync(wtRoot)) {
-    let entries = [];
-    try {
-      entries = readdirSync(wtRoot, { withFileTypes: true });
-    } catch { /* advisory */ }
-    for (const ent of entries) {
-      if (!ent.isDirectory()) continue;
-      const full = join(wtRoot, ent.name).replace(/\\/g, '/').toLowerCase();
-      if (!trackedPaths.has(full)) orphanDirs++;
+    if (externalRoot) {
+      for (const runDirName of listRealDirs(wtRoot)) {
+        const runDirPath = join(wtRoot, runDirName);
+        for (const leafName of listRealDirs(runDirPath)) {
+          const leafPath = join(runDirPath, leafName);
+          const norm = resolve(leafPath).replace(/\\/g, '/').toLowerCase();
+          if (trackedPaths.has(norm)) continue;
+          if (isForeignActiveWorktree(leafPath, repoPath)) continue;
+          orphanDirs++;
+        }
+      }
+    } else {
+      for (const dirName of listRealDirs(wtRoot)) {
+        const full = resolve(join(wtRoot, dirName)).replace(/\\/g, '/').toLowerCase();
+        if (!trackedPaths.has(full)) orphanDirs++;
+      }
     }
   }
 
@@ -745,7 +818,7 @@ export function runDoctor(opts) {
   const checks = [
     checkNodeVersion(),
     checkControlPlaneWritable(cpDir),
-    checkSchemaVersion(opts.dbPath),
+    checkSchemaVersion(opts.dbPath, { openDatabase: opts.openDatabase }),
     checkGitAvailable(),
     checkDiskFree(cpDir, {
       warnBytes: opts.diskFreeWarnBytes ?? DISK_FREE_WARN_BYTES,
@@ -757,6 +830,7 @@ export function runDoctor(opts) {
     checkStrandedWorktrees(repoPath, {
       listWorktrees: opts.listWorktrees,
       worktreeDisposition: opts.worktreeDisposition,
+      env: opts.env,
     }),
     checkWaveBriefBloat(cpDir, {
       perBriefWarnBytes: opts.waveBriefSizeWarnBytes ?? WAVE_BRIEF_SIZE_WARN_THRESHOLD_BYTES,

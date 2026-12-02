@@ -37,6 +37,7 @@ const VERIFY_JS_SRC = readFileSync(join(__dirname, 'commands', 'verify.js'), 'ut
 const NODE_ADAPTER_SRC = readFileSync(join(__dirname, 'lib', 'verify', 'adapters', 'node.js'), 'utf-8');
 const PYTHON_ADAPTER_SRC = readFileSync(join(__dirname, 'lib', 'verify', 'adapters', 'python.js'), 'utf-8');
 const RUST_ADAPTER_SRC = readFileSync(join(__dirname, 'lib', 'verify', 'adapters', 'rust.js'), 'utf-8');
+const GODOT_ADAPTER_SRC = readFileSync(join(__dirname, 'lib', 'verify', 'adapters', 'godot.js'), 'utf-8');
 const RUNNER_SRC = readFileSync(join(__dirname, 'lib', 'verify', 'runner.js'), 'utf-8');
 
 /** @pins F-26adaf33 */
@@ -85,6 +86,7 @@ describe('F-26adaf33 -- the "result.reason is safe by construction" invariant is
       ...nameLiterals(NODE_ADAPTER_SRC),
       ...nameLiterals(PYTHON_ADAPTER_SRC),
       ...nameLiterals(RUST_ADAPTER_SRC),
+      ...nameLiterals(GODOT_ADAPTER_SRC),
     ]);
     assert.deepEqual(
       [...allNames].sort(),

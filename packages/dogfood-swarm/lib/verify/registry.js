@@ -13,27 +13,32 @@
 import { nodeAdapter } from './adapters/node.js';
 import { pythonAdapter } from './adapters/python.js';
 import { rustAdapter } from './adapters/rust.js';
+import { godotAdapter } from './adapters/godot.js';
 
 const ADAPTERS = new Map([
   ['node', nodeAdapter],
   ['python', pythonAdapter],
   ['rust', rustAdapter],
+  ['godot', godotAdapter],
 ]);
 
 /**
  * Deterministic tie-break priority for equal-confidence probes (ve-p-006).
  *
  * A polyglot repo can legitimately score equally under two adapters (e.g. a
- * Rust core with a Node tooling layer). Sorting by score alone left the winner
- * to the Map's insertion order — an implicit, undocumented precedence that
- * grows more fragile as adapters are added. This makes the precedence explicit
- * and testable: HIGHER wins on a score tie. The ordering reflects marker
- * exclusivity — `Cargo.toml` is a near-certain Rust signal, `pyproject.toml`
- * is Python-specific, and `package.json` is the most common file to appear
- * incidentally in a non-Node repo (build tooling, JS assets), so it loses ties.
- * An operator can always force a choice with `--adapter`.
+ * Godot 4 game or Rust core with a Node tooling/site layer). Sorting by score
+ * alone left the winner to the Map's insertion order — an implicit,
+ * undocumented precedence that grows more fragile as adapters are added. This
+ * makes the precedence explicit and testable: HIGHER wins on a score tie. The
+ * ordering reflects marker exclusivity — `project.godot` is an unmistakable
+ * Godot 4 engine root, `Cargo.toml` is a near-certain Rust signal,
+ * `pyproject.toml` is Python-specific, and `package.json` is the most common
+ * file to appear incidentally in a non-Node repo (build tooling, JS/site
+ * assets), so it loses ties. An operator can always force a choice with
+ * `--adapter`.
  */
 const ADAPTER_TIE_BREAK = new Map([
+  ['godot', 4],
   ['rust', 3],
   ['python', 2],
   ['node', 1],

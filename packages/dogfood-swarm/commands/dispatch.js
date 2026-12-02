@@ -22,7 +22,7 @@ import { getDomains, aredomainsFrozen, freezeDomains, takeDomainSnapshot } from 
 import { buildAuditPrompt, buildAmendPrompt, buildFeatureAuditPrompt } from '../lib/templates.js';
 import { buildPriorMap } from '../lib/fingerprint.js';
 import { isOpenFinding } from '../lib/finding-status.js';
-import { createWorktree, runShortOf } from '../lib/worktree.js';
+import { createWorktree, runShortOf, resolveWorktreePath } from '../lib/worktree.js';
 import { findingsForDomain } from '../lib/findings-filter.js';
 import { transitionAgent } from '../lib/state-machine.js';
 import { IsolationError, DispatchPreconditionError } from '../lib/errors.js';
@@ -156,12 +156,14 @@ export const WAVE_BRIEF_SIZE_WARN_THRESHOLD_BYTES = 750_000;
  * @param {string} runId
  * @returns {{ worktreePath: string, branch: string }}
  */
-function previewWorktree(repoPath, waveNumber, domainName, runId) {
+function previewWorktree(repoPath, waveNumber, domainName, runId, env = process.env) {
   const runShort = runShortOf(runId);
   const branch = `swarm/${runShort}/w${waveNumber}-${domainName}`;
-  // F-527dc73e: run-short slug in the directory name — must stay byte-for-byte
-  // with lib/worktree.js#createWorktree.
-  const worktreePath = join(repoPath, '.swarm', 'worktrees', `w${waveNumber}-${domainName}-${runShort}`);
+  const worktreePath = resolveWorktreePath(
+    repoPath,
+    { runId, waveNumber, domainName },
+    env,
+  );
   return { worktreePath, branch };
 }
 
