@@ -1,11 +1,11 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { afterEach, describe, it } from 'node:test';
 import { withoutGitLocation } from './git-env.js';
-import { analyzeHistory, decideFloor, loadHistory } from './history.js';
+import { analyzeHistory, decideFloor, loadHistory, readAuthorship, readCommits } from './history.js';
 
 const roots = [];
 const params = {
@@ -204,5 +204,25 @@ describe('git history', () => {
       { ...params, inScope: 3 },
     );
     assert.deepEqual(analyzed.churn.map((entry) => entry.path), ['a.js', 'm.js', 'z.js']);
+  });
+
+  /** @pins F-06ad92de */
+  it('rejects option-like or malformed start values in readCommits and readAuthorship without writing files', () => {
+    const root = repo();
+    commit(root, { 'a.js': 'v1\n' });
+    commit(root, { 'b.js': 'v2\n' });
+    const commits = readCommits(root, { start: 'HEAD~1' });
+    assert.equal(commits.length, 1);
+    assert.equal(commits[0].files[0].path, 'b.js');
+    const authored = readAuthorship(root, { start: 'HEAD~1' });
+    assert.equal(authored.commits.length, 1);
+    assert.deepEqual(authored.commits[0].paths, ['b.js']);
+
+    const injected = join(root, 'injected.txt');
+    for (const badStart of [`--output=${injected}`, '-n1', ' --output=evil', 'HEAD --output=evil', 'HEAD\n--output=evil', 'a..b']) {
+      assert.equal(readCommits(root, { start: badStart }), null, JSON.stringify(badStart));
+      assert.equal(readAuthorship(root, { start: badStart }), null, JSON.stringify(badStart));
+      assert.equal(existsSync(injected), false, `git log must not write ${injected}`);
+    }
   });
 });

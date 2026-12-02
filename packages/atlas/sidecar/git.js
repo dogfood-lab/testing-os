@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
-import { LOCATION_VARIABLES, withoutGitLocation } from '../core/git-env.js';
+import { LOCATION_VARIABLES, REF_PATTERN, isRefShaped, withoutGitLocation } from '../core/git-env.js';
 
-export { LOCATION_VARIABLES, withoutGitLocation };
+export { LOCATION_VARIABLES, REF_PATTERN, isRefShaped, withoutGitLocation };
 
 /**
  * The only way the sidecar runs git. It reads and never writes: each call is
@@ -16,18 +16,6 @@ export { LOCATION_VARIABLES, withoutGitLocation };
  */
 
 const READ_COMMANDS = new Set(['cat-file', 'diff', 'ls-files', 'ls-tree', 'merge-base', 'rev-list', 'rev-parse', 'show', 'status']);
-
-/**
- * A ref git reads: a commit, a branch, a tag, HEAD~3, origin/main; never an
- * option. Every ref an asker passes is held to it before git sees it.
- */
-export const REF_PATTERN = '^[A-Za-z0-9._/~^@{}][A-Za-z0-9._/~^@{}-]*$';
-const REF = new RegExp(REF_PATTERN);
-
-/** Whether text has the shape of a ref git may be given. */
-export function isRefShaped(text) {
-  return typeof text === 'string' && text.length > 0 && text.length <= 200 && REF.test(text);
-}
 
 // A map is a few megabytes on a large repository, and git show returns it whole.
 const MAX_BUFFER = 64 * 1024 * 1024;

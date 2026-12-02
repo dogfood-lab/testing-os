@@ -1,4 +1,5 @@
-import { readFileSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
@@ -177,5 +178,50 @@ describe('doors', () => {
 
   it('describes the same doors byte for byte from a second copy of the fixture', () => {
     assert.equal(JSON.stringify(map().doors), JSON.stringify(doors));
+  });
+
+  /** @pins F-39c37cd5 */
+  it('skips unrolling for-loops whose variable name is not a valid shell identifier instead of throwing SyntaxError', async () => {
+    const { spawnSync } = await import('node:child_process');
+    const custom = mkdtempSync(join(tmpdir(), 'atlas-doors-loop-'));
+    roots.push(custom);
+    mkdirSync(join(custom, '.github', 'workflows'), { recursive: true });
+    mkdirSync(join(custom, 'packages', 'a'), { recursive: true });
+    mkdirSync(join(custom, 'tools'), { recursive: true });
+    writeFileSync(join(custom, 'packages', 'a', 'package.json'), '{"name":"@acme/a","version":"1.0.0"}\n');
+    writeFileSync(join(custom, 'tools', 'ok.js'), 'export const ok = true;\n');
+    writeFileSync(join(custom, '.github', 'workflows', 'ci.yml'), [
+      'on: push',
+      'jobs:',
+      '  build:',
+      '    runs-on: ubuntu-latest',
+      '    steps:',
+      '      - run: |',
+      '          for (x in a b; do echo "$(x)"; done',
+      '          for [x in a b; do echo "$[x"; done',
+      '          for + in a b; do echo "$+"; done',
+      '          for * in a b; do echo "$*"; done',
+      '          for dir in packages/a; do',
+      '            (cd "$dir" && npm publish)',
+      '          done',
+      '      - run: node tools/ok.js',
+      '',
+    ].join('\n'));
+    for (const args of [['init'], ['config', 'core.autocrlf', 'false'], ['add', '-A'], ['-c', 'user.email=atlas@example.com', '-c', 'user.name=atlas', 'commit', '-q', '-m', 'loop']]) {
+      const res = spawnSync('git', args, { cwd: custom, encoding: 'utf8' });
+      if (res.status !== 0) throw new Error(res.stderr);
+    }
+    const mapped = mapRepository({
+      repoPath: custom,
+      boundaries: [
+        { name: 'packages', globs: ['packages/**'], role: 'code' },
+        { name: 'tools', globs: ['tools/**'], role: 'code' },
+      ],
+    });
+    const ci = mapped.doors.find((item) => item.file === '.github/workflows/ci.yml');
+    assert.ok(ci, 'workflow should map without SyntaxError');
+    assert.equal(ci.sends.publishes, true);
+    assert.deepEqual(ci.sends.publishesTo, ['npm']);
+    assert.ok(ci.runs.some((run) => run.path === 'tools/ok.js'));
   });
 });
