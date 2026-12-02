@@ -54,6 +54,10 @@ export async function main(argv, io = {}) {
   const write = io.write ?? ((text) => process.stdout.write(text));
   const exec = io.exec ?? runCommand;
   const args = parseArgs(argv);
+  if (args.help) {
+    write(USAGE);
+    return 0;
+  }
   if (args.error) {
     write(`codecov-rollout: ${args.error}\n${USAGE}`);
     return 2;
@@ -65,6 +69,9 @@ export async function main(argv, io = {}) {
 }
 
 function parseArgs(argv) {
+  // F-13e3789b: handle -h and --help before subcommand validation so
+  // `--help` / `-h` (top-level or with a subcommand) prints USAGE and exits 0.
+  if (argv.includes('-h') || argv.includes('--help')) return { help: true };
   const [command, ...rest] = argv;
   if (command == null) return { error: 'name a command' };
   if (!COMMANDS.has(command)) return { error: `unknown command ${command}` };

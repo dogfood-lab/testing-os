@@ -295,4 +295,17 @@ describe('codecov-rollout usage', () => {
       assert.match(out, /^usage: node scripts\/codecov-rollout\.mjs <check\|plan\|apply\|delivered>/m);
     }
   });
+
+  /** @pins F-13e3789b */
+  it('prints USAGE and exits 0 on -h and --help (top-level or with a subcommand)', async () => {
+    for (const argv of [['--help'], ['-h'], ['check', '--help'], ['plan', '-h'], ['delivered', '--help']]) {
+      const { code, out } = await run(argv);
+      assert.equal(code, 0, argv.join(' '));
+      assert.match(out, /^usage: node scripts\/codecov-rollout\.mjs <check\|plan\|apply\|delivered>/, argv.join(' '));
+      assert.doesNotMatch(out, /^codecov-rollout:/, argv.join(' '));
+    }
+    const cli = spawnSync(process.execPath, [fileURLToPath(new URL('./codecov-rollout.mjs', import.meta.url)), '--help'], { encoding: 'utf8' });
+    assert.equal(cli.status, 0);
+    assert.match(cli.stdout, /^usage: node scripts\/codecov-rollout\.mjs <check\|plan\|apply\|delivered>/);
+  });
 });

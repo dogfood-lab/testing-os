@@ -562,3 +562,49 @@ describe('F-690964a1: portfolio CLI executes when invoked via symlinked .bin ali
     assert.equal(stdout, '', 'importing generate.js with synthetic argv[1] must not execute main()');
   });
 });
+
+describe('F-58ea181e: portfolio CLI --output parsing', () => {
+  const GENERATE_JS = resolve(import.meta.dirname, 'generate.js');
+
+  function runCli(repoRoot, args) {
+    try {
+      const stdout = execFileSync(process.execPath, [GENERATE_JS, ...args], {
+        env: { ...process.env, PORTFOLIO_REPO_ROOT: repoRoot },
+        encoding: 'utf-8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+      return { code: 0, stdout, stderr: '' };
+    } catch (err) {
+      return {
+        code: err.status ?? 1,
+        stdout: err.stdout ? err.stdout.toString() : '',
+        stderr: err.stderr ? err.stderr.toString() : '',
+      };
+    }
+  }
+
+  /** @pins F-58ea181e */
+  it('rejects missing, empty (--output=), or --flag-prefixed --output values with exit 2 and supports --output=<path>', () => {
+    const root = mkdtempSync(join(tmpdir(), 'portfolio-f-58ea181e-'));
+    try {
+      mkdirSync(join(root, 'policies', 'repos'), { recursive: true });
+      for (const badArgs of [['--output', '--no-trends'], ['--output'], ['--output='], ['--output=', 'out.json']]) {
+        const res = runCli(root, badArgs);
+        assert.equal(res.code, 2, `expected exit 2 for ${badArgs.join(' ')}; stderr=${res.stderr}`);
+        assert.match(res.stderr, /--output requires a path/, `stderr=${res.stderr}`);
+        assert.doesNotMatch(res.stderr, /Index not found/, `must reject before reading index: ${badArgs.join(' ')}`);
+        assert.equal(existsSync(join(root, '--no-trends')), false, 'must not write a literal --no-trends file');
+      }
+
+      mkdirSync(join(root, 'indexes'), { recursive: true });
+      writeFileSync(join(root, 'indexes', 'latest-by-repo.json'), '{}', 'utf-8');
+      const customOut = join(root, 'custom', 'report.json');
+      const ok = runCli(root, [`--output=${customOut}`, '--no-trends', '--no-badges']);
+      assert.equal(ok.code, 0, `expected exit 0 for --output=<path>; stderr=${ok.stderr}`);
+      assert.equal(existsSync(customOut), true, '--output=<path> must write the portfolio report');
+      assert.equal(existsSync(join(root, 'indexes', 'trends.json')), false, '--no-trends must be honored');
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});

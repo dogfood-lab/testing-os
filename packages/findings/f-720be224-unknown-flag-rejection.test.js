@@ -210,3 +210,30 @@ describe('F-51c5667d: findings edit handles --set __proto__=val and --set=field=
     }
   });
 });
+
+describe('F-a7c4c19f: findings CLI honors -h and --help at top-level and after subcommands', () => {
+  /** @pins F-a7c4c19f */
+  it('prints usage and exits 0 for -h and for --help / -h after any subcommand', () => {
+    const root = emptySandbox('f-a7c4c19f-help-');
+    try {
+      const cases = [
+        ['-h'],
+        ['--help'],
+        ['list', '--help'],
+        ['list', '-h'],
+        ['validate', '--help'],
+        ['derive', '--help'],
+        ['show', '-h'],
+        ['patterns', 'list', '--help'],
+      ];
+      for (const args of cases) {
+        const res = runCli(root, args);
+        assert.equal(res.code, 0, `expected exit 0 for ${args.join(' ')}; stderr=${res.stderr}`);
+        assert.match(res.stdout, /^dogfood findings — finding contract spine \+ derivation engine/, `args=${args.join(' ')}`);
+        assert.equal(res.stderr, '', `unexpected stderr for ${args.join(' ')}: ${res.stderr}`);
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});

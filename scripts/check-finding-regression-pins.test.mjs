@@ -971,7 +971,7 @@ test('formatHuman: a clean result WITH outstanding grandfather debt reports coun
   assert.match(text, /F-2/);
 });
 
-/** @pins F-6bb40914 */
+/** @pins F-6bb40914 F-ccb933ce */
 test('formatHuman: grandfatherDueForRevalidation entries produce a distinct WARN block from allowlist dueForRevalidation', () => {
   const result = {
     ok: true,
@@ -994,9 +994,10 @@ test('formatHuman: grandfatherDueForRevalidation entries produce a distinct WARN
   const text = formatHuman(result, '/repo');
   assert.match(text, /WARN — grandfathered entries past their revalidate_by date/);
   assert.match(text, /F-9 — was due 2000-01-01 \(owner: coordinator\)/);
-  assert.match(text, /How to fix: re-read the entry; refresh revalidate_by with a reason if the exemption still holds/);
-  assert.match(text, /OR delete the entry if the mention is gone or unused/);
-  assert.match(text, /OR land \/\*\* @pins F-id \*\/ and drop the allowlist row/);
+  assert.match(text, /How to fix: land \/\*\* @pins F-id \*\/ on the covering test \(or add a regression-pin-allowlist\.json entry/);
+  assert.match(text, /for prose cross-references\) so the ID drains at runtime without touching grandfathered-pins\.json,/);
+  assert.match(text, /OR follow the lawful drain procedure in grandfathered-pins\.json \$comment and update EXPECTED_GRANDFATHER_MANIFEST_HASH in the same commit\./);
+  assert.doesNotMatch(text, /refresh revalidate_by with a reason|drop the allowlist row/);
   assert.match(text, /OK —/, 'overdue grandfather WARN must stay warn-not-block');
 });
 
