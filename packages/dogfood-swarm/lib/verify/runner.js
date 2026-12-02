@@ -255,7 +255,17 @@ export function runStep(repoPath, step, opts = {}) {
   const start = Date.now();
 
   try {
+    // Strip coordinator-ambient SWARM_DB / SWARM_WORKTREE_ROOT (case-insensitively
+    // on Windows) before spawning target-repo verification steps so self-dogfood
+    // `swarm verify` never leaks the live control-plane DB or external worktree
+    // root into the target repo's own test suite.
     const stepEnv = { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1' };
+    for (const k of Object.keys(stepEnv)) {
+      const upper = k.toUpperCase();
+      if (upper === 'SWARM_DB' || upper === 'SWARM_WORKTREE_ROOT') {
+        delete stepEnv[k];
+      }
+    }
     // F-f5fd1689: drop `shell: true` to eliminate Node 26 DEP0190 warnings.
     // Windows `.cmd`/`.bat` shims (e.g. npm.cmd, npx.cmd) run through
     // `cmd.exe /d /s /c` with escaped single-string command + `windowsVerbatimArguments: true`;

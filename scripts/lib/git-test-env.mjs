@@ -98,3 +98,14 @@ for (const [key, value] of Object.entries(quiet)) {
 export const ACTIONS_OUTPUT_VARIABLES = Object.freeze(['GITHUB_ACTIONS', 'GITHUB_STEP_SUMMARY']);
 
 for (const key of ACTIONS_OUTPUT_VARIABLES) delete process.env[key];
+
+/**
+ * Ambient coordinator worktree-root override: if set in the operator's shell
+ * while running `npm test` / `npm run verify`, parallel worktree tests with
+ * short fixture runIds (`r1`, `r-commit`, etc.) would collide inside the live
+ * external worktree root instead of each test's own `mkdtempSync` repo. Tests
+ * exercising `SWARM_WORKTREE_ROOT` pass it explicitly in `env`.
+ */
+for (const key of Object.keys(process.env)) {
+  if (key.toUpperCase() === 'SWARM_WORKTREE_ROOT') delete process.env[key];
+}

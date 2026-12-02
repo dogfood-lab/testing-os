@@ -563,6 +563,43 @@ describe('F-f5fd1689 — runStep runs without DEP0190 and executes Windows .cmd 
       rmSync(probeDir, { recursive: true, force: true });
     }
   });
+
+  it('strips coordinator-ambient SWARM_DB and SWARM_WORKTREE_ROOT from target verification steps', () => {
+    const runnerUrl = pathToFileURL(join(dirname(fileURLToPath(import.meta.url)), 'lib', 'verify', 'runner.js')).href;
+    const probeDir = mkdtempSync(join(tmpdir(), 'verify-env-strip-'));
+    const childScript = join(probeDir, 'child.mjs');
+    const runnerScript = join(probeDir, 'run.mjs');
+    writeFileSync(
+      childScript,
+      'console.log(JSON.stringify({ db: process.env.SWARM_DB ?? null, wt: process.env.SWARM_WORKTREE_ROOT ?? null }));\n',
+      'utf-8',
+    );
+    writeFileSync(
+      runnerScript,
+      [
+        `import { runStep } from ${JSON.stringify(runnerUrl)};`,
+        `const res = runStep(process.cwd(), { name: 'test', cmd: 'node', args: [${JSON.stringify(childScript)}] });`,
+        `if (!res.passed) process.exit(2);`,
+        `process.stdout.write(res.stdout);`,
+      ].join('\n'),
+      'utf-8',
+    );
+    try {
+      const r = spawnSync(process.execPath, [runnerScript], {
+        encoding: 'utf-8',
+        env: {
+          ...process.env,
+          SWARM_DB: join(probeDir, 'live-control-plane.db'),
+          SWARM_WORKTREE_ROOT: join(probeDir, 'live-worktrees'),
+        },
+      });
+      assert.equal(r.status, 0, `probe exited ${r.status}; stderr=${r.stderr}`);
+      const parsed = JSON.parse(r.stdout.trim());
+      assert.deepEqual(parsed, { db: null, wt: null });
+    } finally {
+      rmSync(probeDir, { recursive: true, force: true });
+    }
+  });
 });
 
 describe('Python adapter — commands', () => {

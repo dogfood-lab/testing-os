@@ -94,7 +94,7 @@ describe('the environment every test process shares', () => {
       ],
       {
         cwd: ROOT,
-        env: { ...process.env, ...polluted },
+        env: { ...process.env, ...polluted, SWARM_WORKTREE_ROOT: '/live/worktrees' },
         encoding: 'utf8',
         stdio: ['ignore', 'pipe', 'pipe'],
       },
@@ -106,5 +106,22 @@ describe('the environment every test process shares', () => {
       assert.equal(upper.has(key), false, `preloaded process.env must not retain ${key}`);
     }
     assert.equal(upper.has('GIT_CEILING_DIRECTORIES'), false, 'must not set GIT_CEILING_DIRECTORIES globally');
+
+    const wtProbe = spawnSync(
+      process.execPath,
+      [
+        '--import=./scripts/lib/git-test-env.mjs',
+        '-e',
+        'console.log(JSON.stringify({ wt: process.env.SWARM_WORKTREE_ROOT ?? null }))',
+      ],
+      {
+        cwd: ROOT,
+        env: { ...process.env, SWARM_WORKTREE_ROOT: '/live/worktrees' },
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      },
+    );
+    assert.equal(wtProbe.status, 0, wtProbe.stderr);
+    assert.deepEqual(JSON.parse(wtProbe.stdout), { wt: null });
   });
 });
