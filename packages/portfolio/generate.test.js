@@ -1,8 +1,10 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { statSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { statSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { generatePortfolio, computeFreshnessDays, parsePolicy, loadPolicies } from './generate.js';
 
 const REPORT_PATH = resolve(import.meta.dirname, '..', '..', 'reports', 'dogfood-portfolio.json');
@@ -526,5 +528,37 @@ describe('module-import side effects (F-002109-016)', () => {
 
     assert.equal(after, before,
       `importing generate.js mutated ${REPORT_PATH} (mtime ${before} -> ${after}) — main() ran on import`);
+  });
+});
+
+/** @pins F-690964a1 */
+describe('F-690964a1: portfolio CLI executes when invoked via symlinked .bin alias', () => {
+  it('runs --help when process.argv[1] is a symlink named portfolio', () => {
+    const binDir = mkdtempSync(join(tmpdir(), 'portfolio-bin-sym-'));
+    try {
+      const linkPath = join(binDir, 'portfolio');
+      symlinkSync(resolve(import.meta.dirname, 'generate.js'), linkPath, 'file');
+      const stdout = execFileSync(process.execPath, [linkPath, '--help'], {
+        encoding: 'utf-8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+      assert.match(stdout, /Usage: portfolio/, 'symlinked portfolio bin must print --help instead of exiting silently');
+    } finally {
+      rmSync(binDir, { recursive: true, force: true });
+    }
+  });
+
+  it('evaluates isMain to false without throwing when imported with synthetic non-existent process.argv[1]', () => {
+    const generateUrl = pathToFileURL(resolve(import.meta.dirname, 'generate.js')).href;
+    const stdout = execFileSync(
+      process.execPath,
+      [
+        '--input-type=module',
+        '-e',
+        `process.argv[1] = '/nonexistent/synthetic/portfolio'; const m = await import(${JSON.stringify(generateUrl)}); if (typeof m.generatePortfolio !== 'function') process.exit(9);`,
+      ],
+      { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'pipe'] },
+    );
+    assert.equal(stdout, '', 'importing generate.js with synthetic argv[1] must not execute main()');
   });
 });
