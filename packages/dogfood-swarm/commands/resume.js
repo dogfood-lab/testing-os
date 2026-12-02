@@ -690,7 +690,8 @@ export function formatResume(r) {
       const detail = a.error ? escapeReasonForDisplay(a.error) : 'no details';
       lines.push(`  [STOP] ${a.domain} — ${a.status}: ${detail}`);
     }
-    lines.push(`  Recovery: \`swarm revalidate <run-id> --reason "<text>" --domain=<domain>:<corrected.json> --apply\` (lawful override; dry-run without --apply).`);
+    // F-adb804ed: interpolate actual r.runId, falling back to '<run-id>' only when absent.
+    lines.push(`  Recovery: \`swarm revalidate ${r.runId ?? '<run-id>'} --reason "<text>" --domain=<domain>:<corrected.json> --apply\` (lawful override; dry-run without --apply).`);
   }
 
   // F-1a094f15: `unknown` is the one terminal action that means "I cannot

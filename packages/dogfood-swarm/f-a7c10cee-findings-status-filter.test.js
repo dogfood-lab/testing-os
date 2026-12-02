@@ -51,6 +51,7 @@ import { fileURLToPath } from 'node:url';
 import { openDb, closeDb } from './db/connection.js';
 import { STATUS } from './db/schema.js';
 import { parseFindingStatusFlag, queryFindingsByStatus, renderFindingsByStatusText } from './cli.js';
+import { displayWidth } from './lib/display-width.js';
 import { stripComments } from './test-support/strip-comments.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -346,5 +347,96 @@ describe('F-a7c10cee — sibling sweep: no other verb shares the wave-artifact-v
         `${name} appears ${callSites} times as a call in cli.js — expected exactly the one call site inside ` +
         `cmdFindings; any other count means this sibling sweep's premise (cmdFindings is the sole consumer) is stale`);
     }
+  });
+});
+
+// ──────────────────────────────────────────────────────────────
+// F-16163d4a — renderFindingsByStatusText() table polish + display width
+// ──────────────────────────────────────────────────────────────
+
+/** @pins F-16163d4a */
+describe('F-16163d4a — renderFindingsByStatusText sizes File dynamically, emits separator rule, and uses displayWidth', () => {
+  it('sizes File column dynamically for paths > 40 chars without mid-filename truncation and emits a dashed separator rule', () => {
+    const longPath = 'packages/dogfood-swarm/commands/very-deeply-nested-directory/handler-impl.js';
+    assert.ok(longPath.length > 40, 'fixture path must exceed old hardcoded FILE_W=40');
+    const out = renderFindingsByStatusText({
+      runId: 'run-wide-file',
+      statuses: ['fixed'],
+      count: 1,
+      findings: [{
+        finding_id: 'F-LONGPATH',
+        severity: 'HIGH',
+        status: 'fixed',
+        category: 'quality',
+        first_seen_wave: 1,
+        last_seen_wave: 2,
+        file_path: longPath,
+        description: 'short description',
+      }],
+    });
+    const lines = out.split('\n');
+    const colHeaderIdx = lines.findIndex((l) => l.startsWith('ID') && l.includes('File') && l.includes('Description'));
+    assert.ok(colHeaderIdx >= 0, `expected table header row in:\n${out}`);
+    const colHeader = lines[colHeaderIdx];
+    const dashRow = lines[colHeaderIdx + 1];
+    const dataRow = lines[colHeaderIdx + 2];
+
+    assert.match(dashRow, /^-+(  -+){7}$/, `expected 8-column dashed separator row beneath header; got: "${dashRow}"`);
+    assert.ok(dataRow.includes(longPath), `full >40 char path must not be truncated mid-filename:\n${dataRow}`);
+    assert.doesNotMatch(dataRow, /handler-im\.\.\./);
+
+    const descColHeader = colHeader.indexOf('Description');
+    assert.equal(dashRow.length, colHeader.length, 'dash row must match header column span');
+    assert.equal(dataRow.indexOf('short description'), descColHeader, 'Description column must align with header');
+  });
+
+  it('matches header underline and Description alignment in displayWidth when runId, file_path, or description use wide/combining Unicode or escapes', () => {
+    const out = renderFindingsByStatusText({
+      runId: 'run-漢字-e\u0301',
+      statuses: ['new'],
+      count: 2,
+      findings: [
+        {
+          finding_id: 'F-CJK00001',
+          severity: 'MEDIUM',
+          status: 'new',
+          category: 'quality',
+          first_seen_wave: 1,
+          last_seen_wave: 1,
+          file_path: 'src/日本語パス/file.js',
+          description: 'a'.repeat(96) + '\x1b' + 'trailing',
+        },
+        {
+          finding_id: 'F-ASC00002',
+          severity: 'LOW',
+          status: 'new',
+          category: 'quality',
+          first_seen_wave: 1,
+          last_seen_wave: 1,
+          file_path: 'src/plain.js',
+          description: 'plain desc',
+        },
+      ],
+    });
+    const lines = out.split('\n');
+    assert.equal(lines[1].length, displayWidth(lines[0]),
+      `underline length (${lines[1].length}) must match header displayWidth (${displayWidth(lines[0])})`);
+
+    const colHeaderIdx = lines.findIndex((l) => l.startsWith('ID') && l.includes('File'));
+    const descDisplayCol = displayWidth(lines[colHeaderIdx].slice(0, lines[colHeaderIdx].indexOf('Description')));
+    const cjkRow = lines[colHeaderIdx + 2];
+    const ascRow = lines[colHeaderIdx + 3];
+
+    assert.equal(
+      displayWidth(cjkRow.slice(0, cjkRow.indexOf('aaaa'))),
+      descDisplayCol,
+      'Description column must stay aligned in terminal display columns after wide CJK file_path',
+    );
+    assert.equal(
+      displayWidth(ascRow.slice(0, ascRow.indexOf('plain desc'))),
+      descDisplayCol,
+    );
+    assert.doesNotMatch(cjkRow, /\\x[0-9a-fA-F]?\.\.\.$/, 'description truncation must back up past dangling \\x escape prefix');
+    assert.ok(cjkRow.endsWith('a'.repeat(96) + '...'), `expected clean backup before ellipsis in:\n${cjkRow}`);
   });
 });

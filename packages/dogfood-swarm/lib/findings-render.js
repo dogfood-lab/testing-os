@@ -82,7 +82,7 @@
  */
 
 import { escapeReasonForDisplay, escapePathForDisplay } from '../commands/lib/escape-reason.js';
-import { displayWidth, sliceToDisplayWidth } from './display-width.js';
+import { displayWidth, sliceToDisplayWidth, backUpIncompleteEscape } from './display-width.js';
 
 const SEV_SHORT = { CRITICAL: 'CRIT', HIGH: 'HIGH', MEDIUM: 'MED', LOW: 'LOW' };
 
@@ -374,39 +374,8 @@ function formatSymbol(symbol) {
   return symbol ? escapeReasonForDisplay(String(symbol)) : '—';
 }
 
-// F-391f3e5d: matches a DANGLING escape-token prefix sitting at the very end
-// of an already-escaped string — i.e. the point where a character-count
-// slice cut through the middle of one of escapeReasonForDisplay's
-// multi-character tokens instead of landing cleanly before or after it.
-// escapeReasonForDisplay only ever emits a backslash as the FIRST character
-// of a fixed-shape token (\\, \", \n, \r, \t, \v, \f, \xHH, \uHHHH, \u{H+});
-// a literal backslash in the SOURCE text is always doubled to `\\` by that
-// same function's first pass, so any backslash reaching here that does not
-// resolve to one of the closed shapes below by end-of-string is provably a
-// token the slice cut through, never a coincidental lone literal backslash.
-// Each alternative is capped one short of its complete form (`x` + 0-1 hex
-// of the required 2, `u` + 0-3 hex of the required 4, `u{` + hex with no
-// closing `}`) so a COMPLETE token immediately followed by more literal text
-// is correctly left alone — see backUpIncompleteEscape's own tests for the
-// boundary proof.
-const DANGLING_ESCAPE_TAIL = /\\(?:x[0-9a-fA-F]?|u(?:[0-9a-fA-F]{0,3}|\{[0-9a-fA-F]*)?)?$/;
-
-/**
- * Back a truncated, already-escaped string up to the last complete
- * escape-token boundary when the character-count slice happened to land
- * mid-token (F-391f3e5d). Purely a display-quality fix — the security
- * property truncate() documents below (a raw dangerous byte can never
- * resurface) already holds regardless of where the cut lands, because
- * escaping runs BEFORE the slice; this only prevents the ESCAPED
- * representation itself from being sliced into a confusing half-token.
- *
- * @param {string} str
- * @returns {string}
- */
-function backUpIncompleteEscape(str) {
-  const m = DANGLING_ESCAPE_TAIL.exec(str);
-  return m ? str.slice(0, m.index) : str;
-}
+// F-391f3e5d / F-62a94719: backUpIncompleteEscape() now lives in
+// lib/display-width.js and is shared with commands/history.js.
 
 function truncate(s, n) {
   if (!s) return '';
@@ -452,11 +421,11 @@ function pad(s, width) {
   return w >= width ? str : str + ' '.repeat(width - w);
 }
 
-function dash(width) {
+export function dash(width) {
   return '-'.repeat(Math.max(1, width));
 }
 
-function maxWidth(rows, key, header) {
+export function maxWidth(rows, key, header) {
   // F-44200377: renderText()/renderVerifyFixedText() compute a column's
   // width from the widest CELL in that column (this file's own header
   // comment: "aligned columns via String.padEnd matching the widest cell per
@@ -549,9 +518,57 @@ export function renderVerifyFixedJson(model) {
   return JSON.stringify(model, null, 2);
 }
 
+// F-1c7e76b1: parameterize title, summary noun, empty-state text, and
+// non-approved headline copy across the four verify-* delta verbs while keeping
+// verify-fixed's existing strings unchanged (and verify-approved's non-empty
+// headline delegated to buildVerifyApprovedHeadline).
+const VERIFY_VERB_META = {
+  'verify-fixed': {
+    title: 'Verify-Fixed Delta',
+    summaryNoun: 'fixed findings',
+    emptyMarkdown: '_No findings with status=`fixed` to verify._',
+    emptyText: 'No findings with status=fixed to verify.',
+    emptyHeadline: 'No fixed findings to verify',
+    brokenDetail: 'every fixed finding is unverifiable; human review required',
+    claimNoun: 'fix claim(s)',
+  },
+  'verify-recurring': {
+    title: 'Verify-Recurring Delta',
+    summaryNoun: 'recurring findings',
+    emptyMarkdown: '_No recurring findings to verify._',
+    emptyText: 'No recurring findings to verify.',
+    emptyHeadline: 'No recurring findings to verify',
+    brokenDetail: 'every recurring finding is unverifiable; human review required',
+    claimNoun: 'recurring fix claim(s)',
+  },
+  'verify-unverified': {
+    title: 'Verify-Unverified Delta',
+    summaryNoun: 'unverified findings',
+    emptyMarkdown: '_No findings with status=`unverified` to verify._',
+    emptyText: 'No findings with status=unverified to verify.',
+    emptyHeadline: 'No unverified findings to verify',
+    brokenDetail: 'every unverified finding is unverifiable; human review required',
+    claimNoun: 'unverified finding(s)',
+  },
+  'verify-approved': {
+    title: 'Verify-Approved Delta',
+    summaryNoun: 'approved findings',
+    emptyMarkdown: '_No findings with status=`approved` to verify._',
+    emptyText: 'No findings with status=approved to verify.',
+    emptyHeadline: 'No approved findings to verify',
+    brokenDetail: 'at least one approved finding is unverifiable; amend dispatch blocked',
+    claimNoun: 'approval anchor(s)',
+  },
+};
+
+function verifyVerbMeta(model) {
+  return VERIFY_VERB_META[model?.verb] || VERIFY_VERB_META['verify-fixed'];
+}
+
 export function renderVerifyFixedMarkdown(model) {
+  const meta = verifyVerbMeta(model);
   const lines = [];
-  lines.push(`# Verify-Fixed Delta — ${model.runId}${model.waveNumber != null ? ' wave ' + model.waveNumber : ''}`);
+  lines.push(`# ${meta.title} — ${model.runId}${model.waveNumber != null ? ' wave ' + model.waveNumber : ''}`);
   lines.push('');
   lines.push(`Checked: ${model.checkedAt}`);
   lines.push('');
@@ -560,7 +577,7 @@ export function renderVerifyFixedMarkdown(model) {
   lines.push('');
 
   const s = model.summary;
-  lines.push(`**Summary:** ${s.total} fixed findings | ${s.verified} verified | ${s.regressed} regressed | ${s.claimedButStillPresent} claimed-but-still-present | ${s.unverifiable} unverifiable`);
+  lines.push(`**Summary:** ${s.total} ${meta.summaryNoun} | ${s.verified} verified | ${s.regressed} regressed | ${s.claimedButStillPresent} claimed-but-still-present | ${s.unverifiable} unverifiable`);
   lines.push('');
 
   if (model.threshold > 0 || model.thresholdExceeded) {
@@ -571,7 +588,7 @@ export function renderVerifyFixedMarkdown(model) {
   }
 
   if (model.findings.length === 0) {
-    lines.push('_No findings with status=`fixed` to verify._');
+    lines.push(meta.emptyMarkdown);
     return lines.join('\n');
   }
 
@@ -591,8 +608,9 @@ export function renderVerifyFixedMarkdown(model) {
 }
 
 export function renderVerifyFixedText(model) {
+  const meta = verifyVerbMeta(model);
   const lines = [];
-  lines.push(underline(`Verify-Fixed Delta — ${model.runId}${model.waveNumber != null ? ' wave ' + model.waveNumber : ''}`, '='));
+  lines.push(underline(`${meta.title} — ${model.runId}${model.waveNumber != null ? ' wave ' + model.waveNumber : ''}`, '='));
   lines.push('');
   lines.push(`Checked: ${model.checkedAt}`);
   lines.push('');
@@ -613,7 +631,7 @@ export function renderVerifyFixedText(model) {
   lines.push('');
 
   if (model.findings.length === 0) {
-    lines.push('No findings with status=fixed to verify.');
+    lines.push(meta.emptyText);
     return lines.join('\n');
   }
 
@@ -654,24 +672,25 @@ export function renderVerifyFixedText(model) {
 }
 
 function buildVerifyFixedHeadline(model, emph) {
+  const meta = verifyVerbMeta(model);
   const s = model.summary;
   if (s.total === 0) {
-    return `${emph}No fixed findings to verify${emph}`;
+    return `${emph}${meta.emptyHeadline}${emph}`;
   }
   if (model.verb === 'verify-approved') {
     return buildVerifyApprovedHeadline(model, emph);
   }
   if (model.exitCode === 2) {
-    return `${emph}Verify pipeline broken${emph} — every fixed finding is unverifiable; human review required`;
+    return `${emph}Verify pipeline broken${emph} — ${meta.brokenDetail}`;
   }
   const offending = verifyOffending(model).count;
   if (model.thresholdExceeded) {
-    return `${emph}${offending} fix claim(s) failed verification${emph} (threshold ${model.threshold})`;
+    return `${emph}${offending} ${meta.claimNoun} failed verification${emph} (threshold ${model.threshold})`;
   }
   if (offending > 0) {
-    return `${emph}${offending} fix claim(s) failed verification${emph} (within threshold ${model.threshold})`;
+    return `${emph}${offending} ${meta.claimNoun} failed verification${emph} (within threshold ${model.threshold})`;
   }
-  return `${emph}All ${s.verified} fix claim(s) verified${emph}`;
+  return `${emph}All ${s.verified} ${meta.claimNoun} verified${emph}`;
 }
 
 // verify-approved is a pre-amend anchor gate, not a fix-claim verifier, so

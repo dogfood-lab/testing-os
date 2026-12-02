@@ -538,6 +538,8 @@ function truncateReason(s, w) {
   return str.slice(0, w - 3) + '...';
 }
 
+// F-7a42a3d5: cover all 9 STATUS.agent_run values including 'aborted_for_rewind'
+// (4-char bracket tag matching commands/resume.js's `[RWND]` sigil).
 const STATUS_ICONS = {
   complete: 'OK  ',
   dispatched: '..  ',
@@ -547,6 +549,7 @@ const STATUS_ICONS = {
   timed_out: 'TIME',
   invalid_output: 'BAD ',
   ownership_violation: 'VIOL',
+  aborted_for_rewind: 'RWND',
 };
 
 /**
@@ -577,8 +580,11 @@ export function blockerHintForStatus(status, ctx = {}) {
 }
 
 export function computeAssessment(wave, agents, openBySeverity, blocked, inFlight, ctx = {}) {
+  // F-adb804ed: interpolate actual runId whenever available, falling back to
+  // '<run-id>' only when callers invoke computeAssessment() without ctx.runId.
+  const runId = ctx.runId ?? '<run-id>';
   if (!wave) {
-    return { state: 'NO WAVE', blockers: [], nextAction: 'Run `swarm dispatch <run-id> <phase>`' };
+    return { state: 'NO WAVE', blockers: [], nextAction: `Run \`swarm dispatch ${runId} <phase>\`` };
   }
 
   const blockers = [];
@@ -716,11 +722,16 @@ export function computeAssessment(wave, agents, openBySeverity, blocked, inFligh
     // final verification names the coordinator's verify as the authoritative
     // pass). State distinguishes "collected but serial-verify pending" from
     // "collected and verified".
+    // F-adb804ed: preserve `npm run verify` + `serial` phrasing while accurately
+    // telling operators `swarm verify <run-id>` is required to record the passing
+    // receipt and unblock `swarm advance` (lib/advance.js:607-616 hard-blocks with VERIFY).
     if (wave.serial_verify_required && ctx.lastVerificationPassed !== true) {
       return {
         state: 'VERIFY REQUIRED',
         blockers,
-        nextAction: 'Run `npm run verify` against the cumulative tree (one serial pass — see PROTOCOL.md §Serial final verification). Advancing without it skips the authoritative verification for this wave.',
+        nextAction:
+          `Run \`npm run verify\` against the cumulative tree (one serial pass — see PROTOCOL.md §Serial final verification), ` +
+          `then \`swarm verify ${runId}\` to record the passing receipt and unblock \`swarm advance ${runId}\`.`,
       };
     }
     // Check severity gates. The set of finding-gated phases is owned by
@@ -733,7 +744,7 @@ export function computeAssessment(wave, agents, openBySeverity, blocked, inFligh
       return {
         state: 'AMEND NEEDED',
         blockers,
-        nextAction: `${openBySeverity.CRITICAL} CRITICAL + ${openBySeverity.HIGH} HIGH open. Run \`swarm approve\` then \`swarm dispatch <run-id> ${amendPhase}\`.`,
+        nextAction: `${openBySeverity.CRITICAL} CRITICAL + ${openBySeverity.HIGH} HIGH open. Run \`swarm approve ${runId}\` then \`swarm dispatch ${runId} ${amendPhase}\`.`,
       };
     }
     // F-64e6da30: do not claim READY TO ADVANCE when declarations evaporated

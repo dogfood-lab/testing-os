@@ -192,3 +192,28 @@ export function sliceToDisplayWidth(str, maxColumns) {
   }
   return s.slice(0, idx);
 }
+
+// F-391f3e5d / F-62a94719: matches a dangling escape-token prefix at the end
+// of an already-escaped string (`\x`, `\xH`, `\u`, `\uH..`, `\u{H...`, or an
+// unpaired trailing `\`). Because escapeReasonForDisplay doubles every literal
+// backslash to `\\`, an EVEN run of backslashes closes cleanly while an ODD
+// run indicates the final `\` opened a token cut mid-sequence.
+const DANGLING_ESCAPE_TAIL_RE = /(\\+)(?:x[0-9a-fA-F]?|u(?:[0-9a-fA-F]{0,3}|\{[0-9a-fA-F]*)?)?$/;
+
+/**
+ * Back a truncated, already-escaped string up to the last complete
+ * escape-token boundary when a slice landed mid-token (`\xHH`, `\uHHHH`,
+ * `\u{H+}`, or an unpaired `\`). Purely cosmetic — escaping already ran
+ * upstream so raw control bytes cannot resurface.
+ *
+ * @param {string} str
+ * @returns {string}
+ */
+export function backUpIncompleteEscape(str) {
+  const s = String(str ?? '');
+  const m = DANGLING_ESCAPE_TAIL_RE.exec(s);
+  if (!m) return s;
+  const slashRunLen = m[1].length;
+  if (slashRunLen % 2 === 0) return s;
+  return s.slice(0, m.index + slashRunLen - 1);
+}
