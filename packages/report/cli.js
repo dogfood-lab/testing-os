@@ -92,7 +92,7 @@ Exit codes:
      confirmed recorded + accepted + fresh.
   1  submission built but failed precheck — OR --status found the run rejected,
      unrecorded, or stale.
-  2  usage error (missing/invalid flag, unreadable --scenario-file).
+  2  usage error (missing/invalid flag, unreadable --scenario-file, unwritable --output).
 `;
 
 /** The valid --status --format enum. Mirrors the swarm verbs' format guard. */
@@ -382,9 +382,22 @@ export function run(argv) {
   if (output === '-') {
     process.stdout.write(json);
   } else {
-    writeFileSync(resolve(output), json, 'utf-8');
+    const outputPath = resolve(output);
+    // F-0edc0079: guard --output writes like readScenarioResults so ENOENT/
+    // EISDIR/EACCES emit ERROR [OUTPUT_UNWRITABLE] at exit 2, not a raw stack.
+    try {
+      writeFileSync(outputPath, json, 'utf-8');
+    } catch (err) {
+      const reason = err && err.message ? err.message : String(err);
+      emitError(
+        'OUTPUT_UNWRITABLE',
+        `could not write --output ${outputPath}: ${reason}`,
+        'Point --output at a writable file inside an existing directory (or pass "-" for stdout).'
+      );
+      return EXIT_USAGE;
+    }
     // Confirmation goes to stderr so stdout stays pure even when writing a file.
-    process.stderr.write(`Wrote submission to ${resolve(output)}\n`);
+    process.stderr.write(`Wrote submission to ${outputPath}\n`);
   }
   return EXIT_OK;
 }
@@ -404,5 +417,11 @@ function isDirectExecution() {
   }
 }
 if (isDirectExecution()) {
-  Promise.resolve(run(process.argv.slice(2))).then((code) => process.exit(code));
+  Promise.resolve(run(process.argv.slice(2)))
+    .then((code) => process.exit(code))
+    .catch((err) => {
+      const reason = err && err.message ? err.message : String(err);
+      emitError((err && err.code) || 'CLI_FAILED', reason, err && err.hint);
+      process.exit(EXIT_USAGE);
+    });
 }

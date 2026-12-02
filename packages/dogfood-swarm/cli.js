@@ -486,7 +486,8 @@ export function renderProbeDegradedAgents(result) {
 
 function cmdInit(args) {
   const repoPath = args[0];
-  if (!repoPath) {
+  // F-a25b489f: reject flag-first invocations when <repo-path> is omitted.
+  if (!repoPath || repoPath.startsWith('--')) {
     console.error('Usage: swarm init <repo-path> [--repo org/name] [--seed-from-roadmap[=<run-id>|latest]] [--no-atlas] [--domains <n>] [--tests-domain]');
     process.exit(1);
   }
@@ -581,7 +582,8 @@ function printAtlasDraft(domains, placed) {
 
 function cmdDomains(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm domains <run-id> [--freeze | --unfreeze --reason "..." [--force] | --edit <name> [opts] | --add <name> [opts] | --remove <name> | --history | --from-atlas [--domains <n>] [--tests-domain]]');
     process.exit(1);
   }
@@ -762,7 +764,8 @@ function cmdDomains(args) {
 function cmdDispatch(args) {
   const runId = args[0];
   const phase = args[1];
-  if (!runId || !phase) {
+  // F-a25b489f: reject flag-first invocations when <run-id> or <phase> is omitted.
+  if (!runId || runId.startsWith('--') || !phase || phase.startsWith('--')) {
     console.error('Usage: swarm dispatch <run-id> <phase> [--auto-freeze] [--isolate] [--no-isolate] [--skip-verify] [--dry-run|--preview] [--seed-roadmap] [--no-roadmap-digest] [--roadmap-digest=<run-id>]');
     console.error(`Phases: ${renderPhaseList()}`);
     process.exit(1);
@@ -868,7 +871,8 @@ function cmdDispatch(args) {
 
 function cmdCollect(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm collect <run-id> (--all | --domain=name:path [--domain=name:path ...])');
     process.exit(1);
   }
@@ -1089,7 +1093,8 @@ function cmdDoctor(args) {
 
 function cmdRevalidate(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm revalidate <run-id> --reason "<text>" --domain=name:path [--domain=name:path ...] [--apply]');
     process.exit(1);
   }
@@ -1169,7 +1174,8 @@ function buildStatusJSON(s) {
 
 function cmdStatus(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm status <run-id> [--format=text|json]');
     process.exit(1);
   }
@@ -1193,7 +1199,8 @@ function cmdStatus(args) {
 
 function cmdResume(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm resume <run-id> [--dry-run] [--force]');
     process.exit(1);
   }
@@ -1482,7 +1489,8 @@ function cmdHistory(args) {
   // F-264ab3aa: --help/-h is centralized in main() now — see USAGE.history
   // above `const commands` (cmdRewind's note above has the full rationale).
   const idArg = args[0];
-  if (!idArg) {
+  // F-a25b489f: reject flag-first invocations when <wave-id>|<finding-id> is omitted.
+  if (!idArg || idArg.startsWith('--')) {
     console.error('Usage: swarm history <wave-id>|<finding-id> [--run <run-id>] [--format=text|json]');
     process.exit(1);
   }
@@ -1542,7 +1550,8 @@ function cmdHistory(args) {
 
 function cmdVerify(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm verify <run-id> [--adapter node|python|rust|godot] [--probe-only] [--format=text|json]');
     process.exit(1);
   }
@@ -1712,7 +1721,8 @@ export function parseVerifyFlags(args) {
 
 function cmdVerifyFixed(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm verify-fixed <run-id> [--threshold=N] [--format=text|markdown|json] [--legacy-v1]');
     process.exit(1);
   }
@@ -1755,7 +1765,8 @@ function cmdVerifyFixed(args) {
 
 function cmdVerifyRecurring(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm verify-recurring <run-id> [--threshold=N] [--format=text|markdown|json]');
     process.exit(1);
   }
@@ -1779,7 +1790,8 @@ function cmdVerifyRecurring(args) {
 
 function cmdVerifyUnverified(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm verify-unverified <run-id> [--threshold=N] [--format=text|markdown|json]');
     process.exit(1);
   }
@@ -1803,7 +1815,8 @@ function cmdVerifyUnverified(args) {
 
 function cmdVerifyApproved(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm verify-approved <run-id> [--threshold=N] [--format=text|markdown|json]');
     process.exit(1);
   }
@@ -1829,7 +1842,8 @@ function cmdVerifyApproved(args) {
 
 function cmdReceipt(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm receipt <run-id> [wave-number] [--format=json]');
     process.exit(1);
   }
@@ -1906,7 +1920,8 @@ async function cmdAdjudicate(args) {
   // case-file. Dry-run by default like every other recovery verb.
   const undoRaw = parseValueFlag(args, '--undo');
   if (undoRaw !== undefined) {
-    if (!runId) {
+    // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+    if (!runId || runId.startsWith('--')) {
       console.error('Usage: swarm adjudicate <run-id> --undo <adjudication-id> [--apply]');
       process.exit(1);
     }
@@ -1933,7 +1948,8 @@ async function cmdAdjudicate(args) {
   }
 
   const caseFilePath = parseValueFlag(args, '--case-file');
-  if (!runId || !caseFilePath) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--') || !caseFilePath) {
     console.error('Usage: swarm adjudicate <run-id> --case-file <path> [--wave <n>] [--jury=local|prism] [--producer-family <family>] [--seats <family:model,...>] [--allow-oversize] [--format=json] [--dry-run]');
     console.error('   or: swarm adjudicate <run-id> --undo <adjudication-id> [--apply]');
     process.exit(1);
@@ -2149,7 +2165,8 @@ function buildPromotionsJSON(promotions) {
 
 function cmdAdvance(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm advance <run-id> [--override --reason "..."] [--check-only] [--history] [--format=json]');
     process.exit(1);
   }
@@ -2297,7 +2314,8 @@ function cmdAdvance(args) {
 
 function cmdApprove(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm approve <run-id> [--all | --ids F-c63c7498,F-xxxxxxxx]');
     process.exit(1);
   }
@@ -2393,7 +2411,8 @@ function cmdApprove(args) {
 
 function cmdPersist(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm persist <run-id> [--ingest] [--dry-run]');
     process.exit(1);
   }
@@ -2514,7 +2533,8 @@ function refuseIfNoIdsExist(db, runId, ids, idsUpper) {
  */
 function disposeFindings(verb, status, label, args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error(`Usage: swarm ${verb} <run-id> --ids F-c63c7498,F-xxxxxxxx --reason "<text>"`);
     process.exit(1);
   }
@@ -3450,7 +3470,8 @@ export function renderFindingsByStatusText(model) {
 
 function cmdFindings(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm findings <run-id> [wave-number] [--status=<status>[,<status>...]] [--format=text|markdown|json]');
     process.exit(1);
   }
@@ -4074,7 +4095,17 @@ export const USAGE = {
     'other runs\' rows are never touched (re-verified inside the delete',
     'transaction — a violated invariant rolls everything back).',
   ].join('\n'),
-  verify: 'Usage: swarm verify <run-id> [--adapter node|python|rust|godot] [--probe-only] [--format=text|json]',
+  // F-cc3f06a0: document both verification runner environment overrides on `swarm verify --help`.
+  verify: [
+    'Usage: swarm verify <run-id> [--adapter node|python|rust|godot] [--probe-only] [--format=text|json]',
+    '',
+    'Run build/test verification (auto-detected or --adapter) and persist the',
+    'receipt on the current wave. Exits 0 only on a clean pass.',
+    '',
+    'Environment overrides (read per step unless overridden programmatically):',
+    '  SWARM_VERIFY_STEP_TIMEOUT_MS     Per-step timeout in ms (default: 300000)',
+    '  SWARM_VERIFY_MAX_BUFFER_BYTES    Per-step stdout+stderr capture limit in bytes (default: 67108864)',
+  ].join('\n'),
   'verify-fixed': 'Usage: swarm verify-fixed <run-id> [--threshold=N] [--format=text|markdown|json] [--legacy-v1]',
   'verify-recurring': 'Usage: swarm verify-recurring <run-id> [--threshold=N] [--format=text|markdown|json]',
   'verify-unverified': 'Usage: swarm verify-unverified <run-id> [--threshold=N] [--format=text|markdown|json]',

@@ -545,3 +545,59 @@ describe('F-828993c9 — `swarm init` Next hint directs to `swarm domains <run-i
     }
   });
 });
+
+describe('F-a25b489f — flag-first invocations with omitted positional argument print Usage and exit 1', () => {
+  /** @pins F-a25b489f */
+  it('all 20 affected positional handlers reject --flag-first args with Usage on stderr, empty stdout, and exit 1', () => {
+    const cases = [
+      [['init', '--no-atlas'], /Usage: swarm init /],
+      [['domains', '--freeze'], /Usage: swarm domains /],
+      [['dispatch', '--dry-run'], /Usage: swarm dispatch /],
+      [['dispatch', 'r1', '--dry-run'], /Usage: swarm dispatch /],
+      [['collect', '--all'], /Usage: swarm collect /],
+      [['revalidate', '--apply'], /Usage: swarm revalidate /],
+      [['status', '--format=json'], /Usage: swarm status /],
+      [['resume', '--dry-run'], /Usage: swarm resume /],
+      [['history', '--format=json'], /Usage: swarm history /],
+      [['verify', '--probe-only'], /Usage: swarm verify /],
+      [['verify-fixed', '--format=json'], /Usage: swarm verify-fixed /],
+      [['verify-recurring', '--format=json'], /Usage: swarm verify-recurring /],
+      [['verify-unverified', '--format=json'], /Usage: swarm verify-unverified /],
+      [['verify-approved', '--format=json'], /Usage: swarm verify-approved /],
+      [['receipt', '--format=json'], /Usage: swarm receipt /],
+      [['adjudicate', '--case-file', 'case.json'], /Usage: swarm adjudicate /],
+      [['adjudicate', '--undo', '1'], /Usage: swarm adjudicate <run-id> --undo /],
+      [['advance', '--check-only'], /Usage: swarm advance /],
+      [['approve', '--all'], /Usage: swarm approve /],
+      [['persist', '--dry-run'], /Usage: swarm persist /],
+      [['defer', '--ids', 'F-00000001', '--reason', 'later'], /Usage: swarm defer /],
+      [['reject', '--ids', 'F-00000001', '--reason', 'wontfix'], /Usage: swarm reject /],
+      [['findings', '--format=json', '--status=new'], /Usage: swarm findings /],
+    ];
+
+    for (const [argv, usageRe] of cases) {
+      const r = runCli(argv);
+      assert.equal(r.status, 1, `expected exit 1 for \`swarm ${argv.join(' ')}\`; got ${r.status}\nstderr: ${r.stderr}`);
+      assert.equal(r.stdout, '', `expected empty stdout for \`swarm ${argv.join(' ')}\`; got:\n${r.stdout}`);
+      assert.match(r.stderr, usageRe, `expected Usage line on stderr for \`swarm ${argv.join(' ')}\`; got:\n${r.stderr}`);
+      assert.doesNotMatch(
+        r.stderr,
+        /Run not found|CLI_RUN_NOT_FOUND|FINDINGS_RUN_DIR_NOT_FOUND/,
+        `flag token leaked into lookup for \`swarm ${argv.join(' ')}\`:\n${r.stderr}`,
+      );
+    }
+  });
+
+  it('PRECISION GUARD: non-positional commands and per-verb --help still succeed', () => {
+    for (const argv of [
+      ['doctor', '--format=json'],
+      ['runs', '--format=json'],
+      ['trends', '--query=recurring', '--format=json'],
+      ['verify', '--help'],
+      ['approve', '--help'],
+    ]) {
+      const r = runCli(argv);
+      assert.equal(r.status, 0, `expected exit 0 for \`swarm ${argv.join(' ')}\`; got ${r.status}\nstderr: ${r.stderr}`);
+    }
+  });
+});
