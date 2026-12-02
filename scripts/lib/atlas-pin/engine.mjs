@@ -17,21 +17,37 @@ export function engineRunner({ version, engine = null, exec }) {
   return { label: spec, run: (verb, cwd) => exec('npx', ['--yes', spec, verb], cwd) };
 }
 
+function quoteWinCmdArg(arg) {
+  if (/^[A-Za-z0-9._/@:\\-]+$/.test(arg)) return arg;
+  return `"${String(arg).replace(/"/g, '\\"')}"`;
+}
+
 /**
- * Runs a command and keeps its output. npx is a .cmd script on Windows, which
- * Node starts only through a shell; everything else runs without one.
+ * Runs a command and keeps its output.
+ *
+ * F-fd34cea5: `npx` is a `.cmd` shim on Windows, but passing an args array with
+ * `shell: true` triggers Node DEP0190. Invoke `cmd.exe /d /s /c` with an
+ * explicitly quoted command string and `windowsVerbatimArguments: true`; native
+ * binaries (`node`, `git`) run directly with `shell: false`.
  *
  * @param {NodeJS.ProcessEnv} env
  */
 export function commandRunner(env) {
   return (command, args, cwd) => {
-    const result = spawnSync(command, args, {
-      cwd,
-      env,
-      encoding: 'utf8',
-      maxBuffer: 256 * 1024 * 1024,
-      shell: command === 'npx' && process.platform === 'win32',
-    });
+    const needsWinCmd = command === 'npx' && process.platform === 'win32';
+    const result = needsWinCmd
+      ? spawnSync(
+          env.ComSpec || process.env.ComSpec || 'cmd.exe',
+          ['/d', '/s', '/c', `"${[quoteWinCmdArg(command), ...args.map(quoteWinCmdArg)].join(' ')}"`],
+          { cwd, env, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, shell: false, windowsVerbatimArguments: true },
+        )
+      : spawnSync(command, args, {
+          cwd,
+          env,
+          encoding: 'utf8',
+          maxBuffer: 256 * 1024 * 1024,
+          shell: false,
+        });
     return { status: result.status ?? 1, stdout: result.stdout ?? '', stderr: `${result.stderr ?? ''}${result.error ? result.error.message : ''}` };
   };
 }

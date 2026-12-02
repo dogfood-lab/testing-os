@@ -190,7 +190,13 @@ function apply({ targets, step, reports, trailers }, write, exec) {
       continue;
     }
     const slug = slugOf(root);
-    const bodyFile = join(root, '.git', 'codecov-rollout-pr.md');
+    // F-6814431d: resolve the actual git directory (in a linked worktree `.git`
+    // is a regular file containing `gitdir: ...`, not a directory).
+    const gitDirResult = git(['rev-parse', '--absolute-git-dir']);
+    const gitDir = gitDirResult.status === 0 && gitDirResult.stdout.trim()
+      ? gitDirResult.stdout.trim()
+      : join(root, '.git');
+    const bodyFile = join(gitDir, 'codecov-rollout-pr.md');
     writeFileSync(bodyFile, `${body}\n\nMade with scripts/codecov-rollout.mjs (dogfood-lab/testing-os). Delivery is confirmed after the first upload from the default branch: node scripts/codecov-rollout.mjs delivered ${slug ?? '<owner/name>'}\n`);
     write(`   committed on ${BRANCH}; next:\n   git -C ${quote(root)} push -u origin ${BRANCH}\n`);
     if (slug) write(`   gh pr create --repo ${slug} --head ${BRANCH} --draft --title "${TITLE}" --body-file ${quote(bodyFile)}\n`);
@@ -236,9 +242,29 @@ function quote(path) {
   return /^[\w./:@-]+$/.test(path) ? path : `"${path}"`;
 }
 
-// npx is a .cmd script on Windows, which Node starts only through a shell.
-function runCommand(command, args, cwd) {
-  const result = spawnSync(command, args, { cwd, encoding: 'utf8', shell: process.platform === 'win32' });
+function quoteWinCmdArg(arg) {
+  if (/^[A-Za-z0-9._/@:\\-]+$/.test(arg)) return arg;
+  return `"${String(arg).replace(/"/g, '\\"')}"`;
+}
+
+// F-9e994fe4: `.cmd` shims on Windows (npx/npm/pnpm) cannot run with shell: false
+// directly, and passing an args array with shell: true triggers Node DEP0190.
+// Invoke cmd.exe /d /s /c with an explicitly quoted command line and
+// windowsVerbatimArguments: true; native .exe binaries (git, node) run directly.
+export function runCommand(command, args, cwd) {
+  const needsWinCmd =
+    process.platform === 'win32'
+    && command !== process.execPath
+    && command !== 'node'
+    && command !== 'git'
+    && !/\.exe$/i.test(command);
+  const result = needsWinCmd
+    ? spawnSync(
+        process.env.ComSpec || 'cmd.exe',
+        ['/d', '/s', '/c', `"${[quoteWinCmdArg(command), ...args.map(quoteWinCmdArg)].join(' ')}"`],
+        { cwd, encoding: 'utf8', shell: false, windowsVerbatimArguments: true },
+      )
+    : spawnSync(command, args, { cwd, encoding: 'utf8', shell: false });
   return { status: result.status ?? 1, output: `${result.stdout ?? ''}${result.stderr ?? ''}` };
 }
 

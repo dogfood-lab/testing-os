@@ -31,11 +31,12 @@
  */
 
 import { resolve } from 'node:path';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import yaml from 'js-yaml';
 
 import { isUnsafeSegment } from '@dogfood-lab/ingest/lib/unsafe-segment.js';
 import { atomicWriteFileSync } from '../lib/atomic-write.js';
+import { loadYamlFile } from '../lib/safe-yaml-load.js';
 import { findArtifactById } from '../review/review-artifacts.js';
 import { createEvent, appendEvent } from '../review/event-log.js';
 
@@ -200,16 +201,16 @@ export function applyRecommendation(rootDir, params) {
     );
   }
 
-  let policy;
-  try {
-    policy = yaml.load(readFileSync(policyPath, 'utf-8')) || {};
-  } catch (err) {
+  // F-50c98cc5: delegate policy YAML loading to loadYamlFile (MAX_YAML_BYTES + CORE_SCHEMA).
+  const { data: loadedPolicy, error: loadError } = loadYamlFile(policyPath);
+  if (loadError) {
     return structuredError(
       'RECOMMENDATION_TARGET_POLICY_UNREADABLE',
-      `could not parse policy ${params.policyRepo}: ${err.message}`,
+      `could not parse policy ${params.policyRepo}: ${loadError}`,
       'Fix the policy YAML, then re-run.'
     );
   }
+  const policy = loadedPolicy || {};
 
   // Apply the structured intent: add target to surfaces.<surface>.required_scenarios.
   //

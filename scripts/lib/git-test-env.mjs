@@ -19,19 +19,54 @@ export const MAINTENANCE_OFF = Object.freeze([
 ]);
 
 /**
- * The environment with git's background maintenance turned off: each setting
- * appended after the configuration the environment already carries, and none
- * added twice, so loading this again in a child process changes nothing.
+ * F-7cc970b8: git repository-location variables that override `cwd` and
+ * redirect temporary-repo `git init` / `git config` calls into an inherited
+ * repo or worktree `.git/config` (mirrors packages/atlas/sidecar/git.js).
+ * Stripped case-insensitively on load and inside `withMaintenanceOff`; we
+ * deliberately do NOT set `GIT_CEILING_DIRECTORIES` globally because tests
+ * such as `protocol-atlas.test.mjs` legitimately run `git` against the real
+ * repository root.
+ */
+export const LOCATION_VARIABLES = Object.freeze([
+  'GIT_DIR',
+  'GIT_WORK_TREE',
+  'GIT_INDEX_FILE',
+  'GIT_OBJECT_DIRECTORY',
+  'GIT_ALTERNATE_OBJECT_DIRECTORIES',
+  'GIT_COMMON_DIR',
+  'GIT_NAMESPACE',
+]);
+
+/**
+ * Return a copy of `env` with git repository-location variables removed
+ * (case-insensitive for Windows).
+ *
+ * @param {NodeJS.ProcessEnv} env
+ * @returns {NodeJS.ProcessEnv}
+ */
+export function withoutGitLocation(env) {
+  const out = { ...env };
+  for (const key of Object.keys(out)) {
+    if (LOCATION_VARIABLES.includes(key.toUpperCase())) delete out[key];
+  }
+  return out;
+}
+
+/**
+ * The environment with git's background maintenance turned off and git
+ * location variables stripped: each setting appended after the configuration
+ * the environment already carries, and none added twice, so loading this
+ * again in a child process changes nothing.
  *
  * @param {NodeJS.ProcessEnv} env
  * @returns {NodeJS.ProcessEnv}
  */
 export function withMaintenanceOff(env) {
-  const parsed = Number.parseInt(env.GIT_CONFIG_COUNT ?? '', 10);
+  const next = withoutGitLocation(env);
+  const parsed = Number.parseInt(next.GIT_CONFIG_COUNT ?? '', 10);
   let count = Number.isInteger(parsed) && parsed > 0 ? parsed : 0;
   const present = new Set();
-  for (let i = 0; i < count; i += 1) present.add(`${env[`GIT_CONFIG_KEY_${i}`]}=${env[`GIT_CONFIG_VALUE_${i}`]}`);
-  const next = { ...env };
+  for (let i = 0; i < count; i += 1) present.add(`${next[`GIT_CONFIG_KEY_${i}`]}=${next[`GIT_CONFIG_VALUE_${i}`]}`);
   for (const [key, value] of MAINTENANCE_OFF) {
     if (present.has(`${key}=${value}`)) continue;
     next[`GIT_CONFIG_KEY_${count}`] = key;
@@ -40,6 +75,10 @@ export function withMaintenanceOff(env) {
   }
   if (count > 0) next.GIT_CONFIG_COUNT = String(count);
   return next;
+}
+
+for (const key of Object.keys(process.env)) {
+  if (LOCATION_VARIABLES.includes(key.toUpperCase())) delete process.env[key];
 }
 
 const quiet = withMaintenanceOff(process.env);

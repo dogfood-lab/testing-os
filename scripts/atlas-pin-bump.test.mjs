@@ -73,10 +73,10 @@ function cloneOf(remote, { crlf = false, identity = true } = {}) {
   const root = join(temporary('atlas-pin-bump-clone-'), 'fleet');
   execFileSync('git', ['clone', '-q', '-c', `core.autocrlf=${crlf}`, remote, root]);
   const git = gitAt(root);
-  for (const [key, value] of [['maintenance.auto', 'false'], ['gc.auto', '0']]) git('config', key, value);
+  for (const [key, value] of [['maintenance.auto', 'false'], ['gc.auto', '0']]) git('config', '--local', key, value);
   if (identity) {
-    git('config', 'user.name', 'fleet');
-    git('config', 'user.email', 'fleet@example.com');
+    git('config', '--local', 'user.name', 'fleet');
+    git('config', '--local', 'user.email', 'fleet@example.com');
   }
   return { root, remote, git };
 }
@@ -508,5 +508,29 @@ describe('atlas-pin-bump exit codes and errors', () => {
     assert.doesNotMatch(out, /\n\s+at \S+ \(/, 'no stack');
     assert.equal(broken.git('status', '--porcelain'), '');
     assert.equal(broken.git('branch', '--list', BRANCH), '');
+  });
+
+  /** @pins F-fd34cea5 */
+  it('commandRunner runs npx and node without triggering Node DEP0190 (--throw-deprecation)', () => {
+    const engineUrl = pathToFileURL(resolve(HERE, 'lib/atlas-pin/engine.mjs')).href;
+    const probe = spawnSync(
+      process.execPath,
+      [
+        '--throw-deprecation',
+        '--input-type=module',
+        '-e',
+        `import { commandRunner } from ${JSON.stringify(engineUrl)};
+         const exec = commandRunner(process.env);
+         const nodeRes = exec(process.execPath, ['--version'], ${JSON.stringify(tmpdir())});
+         if (nodeRes.status !== 0) { console.error(nodeRes.stderr); process.exit(1); }
+         if (process.platform === 'win32') {
+           const npxRes = exec('npx', ['--version'], ${JSON.stringify(tmpdir())});
+           if (npxRes.status !== 0) { console.error(npxRes.stderr); process.exit(1); }
+         }`,
+      ],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+    );
+    assert.equal(probe.status, 0, `DEP0190 or command failure: ${probe.stderr}\n${probe.stdout}`);
+    assert.doesNotMatch(probe.stderr, /DEP0190/);
   });
 });
