@@ -15,7 +15,7 @@ import { ENGINE } from './engine.js';
 import { formatFailure, formatNotice } from './errors.js';
 import { explainCommand } from './explain.js';
 import { gapsCommand } from './gaps.js';
-import { initCommand } from './init.js';
+import { initCommand, parseInitArgs } from './init.js';
 import { isEmptySuggestion, suggestBoundaries, suggestionLines } from './suggest.js';
 import { annotationLines, inActions, stepSummary, writeStepSummary } from './actions.js';
 import { buildEnvelope, hitsFromStatistics } from './divergence.js';
@@ -24,11 +24,82 @@ import { buildStatistics, parametersFrom, serializeStatistics, statisticsProblem
 import { writeArtifactSync } from './write.js';
 import { exportedRoot } from '../sidecar/map.js';
 
+const MAIN_HELP = [
+  'Usage: atlas <command> [options]',
+  '',
+  'Commands:',
+  '  init       Propose atlas/boundaries.yaml and ignore rules',
+  '  map        Map the tracked repository into atlas/',
+  '  check      Check the working tree against the committed map',
+  '  explain    Explain a file, directory, or part from the committed map',
+  '  gaps       Report test reach and code gaps from the committed map',
+  '  diff       Show structural changes since a base ref',
+  '  mcp        Start the MCP stdio server',
+  '',
+  'Run `atlas <command> --help` for command options.',
+  '',
+].join('\n');
+
+const MCP_HELP = [
+  'Usage: atlas mcp [--repos <file>]',
+  '',
+  'Start the Atlas Model Context Protocol server on stdio.',
+  '',
+  'Options:',
+  '  --repos <file>  File listing repository roots to serve',
+  '  -h, --help      Show this help',
+  '',
+].join('\n');
+
+const MAP_HELP = [
+  'Usage: atlas map [--name <owner/repo>] [--baseline <dir>] [--divergence <path> [--previous <path>]]',
+  '',
+  'Map the tracked tree and write atlas/structure.json, statistics.json, README.md, and page.json.',
+  '',
+  'Options:',
+  '  --name <owner/repo>  Repository name when origin is absent or local',
+  '  --baseline <dir>     Directory holding a baseline structure.json',
+  '  --divergence <path>  Write divergence report JSON to <path>',
+  '  --previous <path>    Prior divergence report JSON (requires --divergence)',
+  '  -h, --help           Show this help',
+  '',
+].join('\n');
+
+const CHECK_HELP = [
+  'Usage: atlas check [--strict]',
+  '',
+  'Check the working tree against the committed atlas/ map.',
+  '',
+  'Options:',
+  '  --strict    Exit 1 if any notice is emitted',
+  '  -h, --help  Show this help',
+  '',
+].join('\n');
+
+const DIFF_HELP = [
+  'Usage: atlas diff --base <ref> [--json]',
+  '',
+  'Show structural changes between the map at --base and the working tree.',
+  '',
+  'Options:',
+  '  --base <ref>  Base git ref holding a committed map (required)',
+  '  --json        Print diff as JSON',
+  '  -h, --help    Show this help',
+  '',
+].join('\n');
+
+function printHelp(text) {
+  process.stdout.write(text);
+  return 0;
+}
+
 /**
  * @returns {number | Promise<number>} the exit code; `mcp` settles it when
  *   the host closes the server's input
  */
 export function main(argv, cwd) {
+  // F-9f069ad2: handle --help/-h at top level and in every subcommand.
+  if (argv[0] === '--help' || argv[0] === '-h') return printHelp(MAIN_HELP);
   if (argv[0] === 'init') return initAt(cwd, argv.slice(1));
   if (argv[0] === 'map') return mapCommand(cwd, argv.slice(1));
   if (argv[0] === 'check') return checkCommand(cwd, argv.slice(1));
@@ -45,6 +116,9 @@ export function main(argv, cwd) {
 // --repos <file>, the repositories the server answers for, read and checked
 // before it serves anything (docs/atlas-buildup.spec.md, slice AN).
 async function mcpCommand(cwd, argv) {
+  if (argv[0] === '--help' || argv[0] === '-h' || (argv[0] === '--repos' && argv.length >= 2 && (argv[2] === '--help' || argv[2] === '-h'))) {
+    return printHelp(MCP_HELP);
+  }
   if (argv.length > 0 && !(argv[0] === '--repos' && argv.length === 2 && argv[1] !== '')) {
     const got = argv[0] === '--repos' ? (argv.length < 2 ? '--repos with no file' : `${argv.slice(2).join(' ') || 'an empty file name'} after it`) : argv[0];
     process.stderr.write(`atlas: mcp takes only --repos <file>, got ${got}\nexit 2\n`);
@@ -74,6 +148,8 @@ function forCore(boundaries) {
 }
 
 function initAt(cwd, argv) {
+  const parsed = parseInitArgs(argv);
+  if (parsed.help || parsed.error) return initCommand(cwd, argv);
   const repo = repoRoot(cwd);
   if (!repo) return notARepository(cwd, 'init');
   return initCommand(repo, argv);
@@ -84,6 +160,9 @@ function initAt(cwd, argv) {
 // A tree exported without its git history is answered from the atlas/ it
 // holds, and says so.
 function explainAt(cwd, argv) {
+  if (argv.some((arg, i) => (arg === '--help' || arg === '-h') && argv[i - 1] !== '--ref')) {
+    return explainCommand(cwd, '', ['--help']);
+  }
   const repo = repoRoot(cwd);
   if (repo && !argv.includes('--ref') && unborn(repo)) return noCommit('explain');
   if (repo) return explainCommand(repo, showPrefix(cwd), argv);
@@ -95,6 +174,9 @@ function explainAt(cwd, argv) {
 // Gaps, like explain, reads only the committed artifacts; the repository's
 // name decides which house rules a suggestion cites.
 function gapsAt(cwd, argv) {
+  if (argv.some((arg, i) => (arg === '--help' || arg === '-h') && argv[i - 1] !== '--ref')) {
+    return gapsCommand(cwd, '', ['--help']);
+  }
   const repo = repoRoot(cwd);
   if (repo && !argv.includes('--ref') && unborn(repo)) return noCommit('gaps');
   if (repo) return gapsCommand(repo, showPrefix(cwd), argv, { repository: repositoryName(repo) });
@@ -113,6 +195,7 @@ function exportedPrefix(root, cwd) {
 export function mapCommand(cwd, argv = []) {
   const mapStarted = Date.now();
   const flags = parseMapArgs(argv);
+  if (flags.help) return printHelp(MAP_HELP);
   if (flags.error) return usage(flags.error);
   const repo = repoRoot(cwd);
   if (!repo) return notARepository(cwd, 'map');
@@ -226,8 +309,10 @@ export function writeMap(dir, { artifact, statistics, page }) {
 }
 
 export function checkCommand(cwd, argv = []) {
-  const unknown = argv.find((arg) => arg !== '--strict');
-  if (unknown !== undefined) return usage(`atlas: unknown argument ${unknown}; check takes --strict`);
+  for (const arg of argv) {
+    if (arg === '--help' || arg === '-h') return printHelp(CHECK_HELP);
+    if (arg !== '--strict') return usage(`atlas: unknown argument ${arg}; check takes --strict`);
+  }
   const strict = argv.includes('--strict');
   const repo = repoRoot(cwd);
   if (!repo) return notARepository(cwd, 'check');
@@ -410,6 +495,7 @@ function withNotices(notices, code, strict) {
  */
 export function diffCommand(cwd, argv = []) {
   const flags = parseDiffArgs(argv);
+  if (flags.help) return printHelp(DIFF_HELP);
   if (flags.error) return usage(flags.error);
   const repo = repoRoot(cwd);
   if (!repo) return notARepository(cwd, 'diff');
@@ -496,6 +582,7 @@ function parseMapArgs(argv) {
   let baseline = null;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
+    if (arg === '--help' || arg === '-h') return { help: true };
     if (arg === '--name') {
       name = argv[i + 1];
       if (!name || !REPOSITORY_NAME.test(name) || name.split('/').some((part) => /^\.+$/.test(part))) {
@@ -548,6 +635,7 @@ function parseDiffArgs(argv) {
   let json = false;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
+    if (arg === '--help' || arg === '-h') return { help: true };
     if (arg === '--base') {
       base = argv[i + 1];
       if (!base || base.startsWith('-')) return { error: 'atlas: --base needs a ref, such as --base origin/main' };

@@ -86,11 +86,15 @@ function hashAt(root, path, attributes, rev) {
   if (rev) {
     const shown = git(root, ['show', `${rev}:${path}`], { encoding: 'buffer' });
     if (shown.ok) bytes = shown.stdout;
-  } else if (existsSync(join(root, path))) {
-    try {
-      bytes = readFileSync(join(root, path));
-    } catch {
-      bytes = null;
+  } else {
+    // F-90613bd2: never follow a symlink or junction outside the repository root.
+    if (escapesRoot(root, path)) return null;
+    if (existsSync(join(root, path))) {
+      try {
+        bytes = readFileSync(join(root, path));
+      } catch {
+        bytes = null;
+      }
     }
   }
   return bytes == null ? null : createHash('sha256').update(storedBytes(bytes, attributes.get(path))).digest('hex');

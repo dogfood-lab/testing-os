@@ -126,8 +126,39 @@ function usesPrettier(pkg) {
   return declared || scripts.some((script) => typeof script === 'string' && /\bprettier\b/.test(script));
 }
 
-export function initCommand(repo, argv) {
-  const force = argv.includes('--force');
+const INIT_HELP = [
+  'Usage: atlas init [--force]',
+  '',
+  'Propose atlas/boundaries.yaml and add atlas/ to matching ignore files.',
+  '',
+  'Options:',
+  '  --force     Regenerate atlas/boundaries.yaml if untouched by a person',
+  '  -h, --help  Show this help',
+  '',
+].join('\n');
+
+// F-60d74bc7: validate all elements of argv so unknown flags/positionals never mutate files.
+export function parseInitArgs(argv = []) {
+  let force = false;
+  for (const arg of argv) {
+    if (arg === '--help' || arg === '-h') return { help: true, force: false };
+    if (arg === '--force') force = true;
+    else return { error: `atlas: unknown argument ${arg}; init takes --force` };
+  }
+  return { help: false, force };
+}
+
+export function initCommand(repo, argv = []) {
+  const parsed = parseInitArgs(argv);
+  if (parsed.help) {
+    process.stdout.write(INIT_HELP);
+    return 0;
+  }
+  if (parsed.error) {
+    process.stderr.write(`${parsed.error}\nexit 2\n`);
+    return 2;
+  }
+  const force = parsed.force;
   const file = join(repo, 'atlas', 'boundaries.yaml');
   if (existsSync(file)) {
     const existing = readBoundaryFile(repo);
