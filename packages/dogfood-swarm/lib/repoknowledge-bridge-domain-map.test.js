@@ -43,6 +43,7 @@ import {
   CATEGORY_TO_AUDIT_DOMAIN,
   RK_AUDIT_DOMAINS as MODULE_RK_AUDIT_DOMAINS,
 } from './persist/repoknowledge-bridge.js';
+import { AUDIT_CATEGORIES } from './output-schema.js';
 
 const COMMIT_SHA = 'd'.repeat(40);
 
@@ -159,5 +160,21 @@ describe('persist bridge: category→domain map is a rk-valid contract (class gu
 
   it('docs specifically maps to inventory (the incident fix)', () => {
     assert.equal(CATEGORY_TO_AUDIT_DOMAIN.docs, 'inventory');
+  });
+
+  /** @pins F-13e16b44 */
+  it('CATEGORY_TO_AUDIT_DOMAIN explicitly maps every category in AUDIT_CATEGORIES (all 17)', () => {
+    const mappedKeys = Object.keys(CATEGORY_TO_AUDIT_DOMAIN).sort();
+    const expectedKeys = [...AUDIT_CATEGORIES].sort();
+    assert.deepEqual(
+      mappedKeys,
+      expectedKeys,
+      'every canonical AUDIT_CATEGORIES entry must have an explicit entry in CATEGORY_TO_AUDIT_DOMAIN',
+    );
+    assert.equal(CATEGORY_TO_AUDIT_DOMAIN.tests_coverage, 'testing');
+    assert.equal(CATEGORY_TO_AUDIT_DOMAIN.hygiene, 'inventory');
+    for (const cat of ['future-proofing', 'error_message_quality', 'cli_help_quality', 'silent_failure']) {
+      assert.equal(CATEGORY_TO_AUDIT_DOMAIN[cat], 'code_quality');
+    }
   });
 });

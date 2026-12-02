@@ -30,7 +30,7 @@
 
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import {
   existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync,
   rmSync, symlinkSync, unlinkSync, rmdirSync, writeFileSync,
@@ -43,6 +43,7 @@ import { createWorktree } from './lib/worktree.js';
 import {
   enumerateWorkspacePackages,
   provisionWorkspaceLinks,
+  provisionWorkspaceBuildOutputs,
   checkWorkspaceRealpathContainment,
   WORKSPACE_CONTAINMENT_CHECK_ID,
 } from './lib/workspace-links.js';
@@ -358,5 +359,129 @@ describe('workspace-links — agent-prompt setup note (isolatedWorktree)', () =>
     }
     const shared = buildAuditPrompt({ ...base, phase: 'health-audit-a' });
     assert.ok(!/Isolated worktree/.test(shared), 'shared-tree prompts carry no worktree note');
+  });
+});
+
+/** @pins F-c156c466 */
+describe('F-c156c466 — provisionWorkspaceBuildOutputs copies missing gitignored dist dirs into isolated worktrees', () => {
+  function setupBuiltWorkspacesFixture() {
+    const repo = mkdtempSync(join(tmpdir(), 'wslinks-dist-'));
+    git(repo, ['init', '-q', '-b', 'main']);
+    git(repo, ['config', '--local', 'user.email', 'fixture@example.test']);
+    git(repo, ['config', '--local', 'user.name', 'Fixture']);
+    git(repo, ['config', '--local', 'commit.gpgsign', 'false']);
+    git(repo, ['config', '--local', 'core.autocrlf', 'false']);
+    writeFileSync(join(repo, '.gitignore'), '.swarm/\nnode_modules/\ndist/\n', 'utf-8');
+    writeFileSync(join(repo, 'package.json'), JSON.stringify({
+      name: 'fx-dist-root', private: true, version: '1.0.0', workspaces: ['packages/*'],
+    }, null, 2) + '\n', 'utf-8');
+
+    const schemasDir = join(repo, 'packages', 'schemas');
+    mkdirSync(join(schemasDir, 'src', 'json'), { recursive: true });
+    writeFileSync(join(schemasDir, 'package.json'), JSON.stringify({
+      name: '@fx/schemas',
+      version: '1.0.0',
+      type: 'module',
+      main: 'dist/index.js',
+      types: 'dist/index.d.ts',
+      exports: {
+        '.': { types: './dist/index.d.ts', import: './dist/index.js' },
+        './json/*': './src/json/*',
+      },
+    }, null, 2) + '\n', 'utf-8');
+    writeFileSync(join(schemasDir, 'src', 'json', 'sample.json'), '{}\n', 'utf-8');
+
+    const reportDir = join(repo, 'packages', 'report');
+    mkdirSync(reportDir, { recursive: true });
+    writeFileSync(join(reportDir, 'package.json'), JSON.stringify({
+      name: '@fx/report', version: '1.0.0', type: 'module', main: 'index.js',
+    }, null, 2) + '\n', 'utf-8');
+    writeFileSync(join(reportDir, 'index.js'), 'export const ok = true;\n', 'utf-8');
+    writeFileSync(join(reportDir, 'probe.mjs'), [
+      "import { realpathSync } from 'node:fs';",
+      "import { fileURLToPath } from 'node:url';",
+      "import { schemaVersion } from '@fx/schemas';",
+      "console.log(JSON.stringify({ schemaVersion, resolved: realpathSync(fileURLToPath(import.meta.resolve('@fx/schemas'))) }));",
+    ].join('\n') + '\n', 'utf-8');
+
+    git(repo, ['add', '.']);
+    git(repo, ['commit', '-q', '-m', 'root']);
+
+    // Build output exists in repoPath (gitignored, not committed).
+    mkdirSync(join(schemasDir, 'dist'), { recursive: true });
+    writeFileSync(join(schemasDir, 'dist', 'index.js'), 'export const schemaVersion = 1;\n', 'utf-8');
+    writeFileSync(join(schemasDir, 'dist', 'index.d.ts'), 'export declare const schemaVersion: number;\n', 'utf-8');
+    return repo;
+  }
+
+  it('copies missing gitignored dist/ via cpSync (not symlink), keeps containment in-worktree, and isolates rebuilds', () => {
+    const repo = setupBuiltWorkspacesFixture();
+    try {
+      // Pre-fix shape: bare worktree + workspace links only (no dist copied) fails ESM import with ERR_MODULE_NOT_FOUND.
+      const bareWt = bareWorktreeAdd(repo, 'w1-no-dist');
+      provisionWorkspaceLinks(bareWt);
+      assert.equal(existsSync(join(bareWt, 'packages', 'schemas', 'dist')), false,
+        'precondition: git worktree add omits gitignored dist/');
+      const bareProbe = spawnSync(process.execPath, [join(bareWt, 'packages', 'report', 'probe.mjs')], {
+        cwd: bareWt, encoding: 'utf-8',
+      });
+      assert.notEqual(bareProbe.status, 0, 'without build outputs provisioned, importing @fx/schemas fails');
+      assert.match(bareProbe.stderr, /ERR_MODULE_NOT_FOUND/,
+        `expected ERR_MODULE_NOT_FOUND on missing dist/index.js, got:\n${bareProbe.stderr}`);
+
+      // Fixed production path: createWorktree provisions links AND copies dist/.
+      const { worktreePath } = createWorktree(repo, {
+        runId: 'swarm-wsdist00001', waveNumber: 1, domainName: 'report',
+      });
+      const wtDist = join(worktreePath, 'packages', 'schemas', 'dist');
+      const wtDistIndex = join(wtDist, 'index.js');
+      assert.equal(existsSync(wtDistIndex), true, 'dist/index.js must be provisioned in worktree');
+      assert.equal(lstatSync(wtDist).isSymbolicLink(), false,
+        'dist/ must be a physical copy, never a symlink/junction into repoPath');
+
+      const containment = checkWorkspaceRealpathContainment(worktreePath);
+      assert.equal(containment.status, 'pass', containment.message);
+
+      const wtReal = realpathSync(worktreePath);
+      const wtProbe = spawnSync(process.execPath, [join(worktreePath, 'packages', 'report', 'probe.mjs')], {
+        cwd: worktreePath, encoding: 'utf-8',
+      });
+      assert.equal(wtProbe.status, 0, `expected ESM import of @fx/schemas to succeed:\n${wtProbe.stderr}`);
+      const parsed = JSON.parse(wtProbe.stdout.trim());
+      assert.equal(parsed.schemaVersion, 1);
+      assert.equal(parsed.resolved, join(wtReal, 'packages', 'schemas', 'dist', 'index.js'),
+        'workspace import must resolve inside the worktree');
+
+      // Isolation check: editing worktree dist/ must not affect repoPath dist/.
+      writeFileSync(wtDistIndex, 'export const schemaVersion = 2;\n', 'utf-8');
+      assert.match(readFileSync(join(repo, 'packages', 'schemas', 'dist', 'index.js'), 'utf-8'), /schemaVersion = 1/);
+      assert.equal(git(worktreePath, ['status', '--porcelain']).trim(), '',
+        'copied gitignored dist/ must leave worktree git status clean');
+    } finally {
+      teardown(repo);
+    }
+  });
+
+  it('degrades cleanly when repoPath lacks dist/ and ignores traversal paths in package.json exports', () => {
+    const repo = setupWorkspacesFixture({ installMain: false });
+    try {
+      const evil = join(repo, 'packages', 'evil');
+      mkdirSync(evil, { recursive: true });
+      writeFileSync(join(evil, 'package.json'), JSON.stringify({
+        name: '@fx/evil',
+        version: '1.0.0',
+        main: '../../outside/index.js',
+        exports: { '.': './missing-dist/index.js' },
+      }) + '\n', 'utf-8');
+      git(repo, ['add', '.']);
+      git(repo, ['commit', '-q', '-m', 'add evil']);
+
+      const wt = bareWorktreeAdd(repo, 'w1-dist-edge');
+      const res = provisionWorkspaceBuildOutputs(repo, wt);
+      assert.deepEqual(res.copied, []);
+      assert.equal(existsSync(join(wt, 'outside')), false);
+    } finally {
+      teardown(repo);
+    }
   });
 });

@@ -23,7 +23,7 @@ import { buildAuditPrompt, buildAmendPrompt, buildFeatureAuditPrompt } from '../
 import { buildPriorMap } from '../lib/fingerprint.js';
 import { isOpenFinding } from '../lib/finding-status.js';
 import { createWorktree, runShortOf, resolveWorktreePath } from '../lib/worktree.js';
-import { findingsForDomain } from '../lib/findings-filter.js';
+import { findingsForDomain, matchesAnyGlob } from '../lib/findings-filter.js';
 import { transitionAgent } from '../lib/state-machine.js';
 import { IsolationError, DispatchPreconditionError } from '../lib/errors.js';
 import { logStage } from '../lib/log-stage.js';
@@ -882,21 +882,11 @@ export function dispatch(opts) {
   // with no amend wave anywhere between them and the prior audit. Closed priors
   // are unaffected — classifyFindings already treats them as terminal-when-
   // absent, so nothing is ever inferred from silence about them.
-  let priorContext = '';
-  let openPriorContext = '';
-  if (isAudit) {
-    const priorMap = buildPriorMap(db, opts.runId);
-    if (priorMap.size > 0) {
-      const closedLines = [];
-      const openLines = [];
-      for (const [, f] of priorMap) {
-        const line = `- [${f.status}] ${f.finding_id}: ${f.description} (${f.file_path || '?'})`;
-        (isOpenFinding(f.status) ? openLines : closedLines).push(line);
-      }
-      priorContext = closedLines.join('\n');
-      openPriorContext = openLines.join('\n');
-    }
-  }
+  //
+  // F-c75319f0: Fetch priorMap once for the wave, then filter per target domain
+  // inside the agent prompt loop (buildDomainPriorContexts) instead of splicing
+  // every domain's findings verbatim into every brief.
+  const priorMap = isAudit ? buildPriorMap(db, opts.runId) : null;
 
   // 4. Wave-build tx (D3B-002): waves INSERT + runs UPDATE + per-domain
   // INSERT agent_runs + transitionAgent ALL land or none do. Prompts and
@@ -1078,6 +1068,7 @@ export function dispatch(opts) {
 
     let prompt;
     if (isAudit) {
+      const { priorContext, openPriorContext } = buildDomainPriorContexts(priorMap, domain);
       if (opts.phase === 'feature-audit') {
         // F-f86e42eb consumer half (coordinator, wave-39 merge): the template
         // accepts the prior/CONFIRM context; pass it the same way the audit
@@ -1170,5 +1161,36 @@ export function dispatch(opts) {
     promptDir,
     unroutedApprovedFindings,
     supersededFailedWave,
+  };
+}
+
+/**
+ * F-c75319f0: Build domain-scoped closed (`priorContext`) and open
+ * (`openPriorContext`) prior lists from the run-wide `priorMap`.
+ *
+ * Includes findings whose `file_path` matches `domain.globs` plus file-less
+ * findings (`!f.file_path`) filed by this domain or with no recorded filer.
+ *
+ * @param {Map<string, object> | null} priorMap
+ * @param {{ name: string, globs: string[] }} domain
+ * @returns {{ priorContext: string, openPriorContext: string }}
+ */
+function buildDomainPriorContexts(priorMap, domain) {
+  if (!priorMap || priorMap.size === 0) {
+    return { priorContext: '', openPriorContext: '' };
+  }
+  const closedLines = [];
+  const openLines = [];
+  for (const [, f] of priorMap) {
+    const inDomain = f.file_path
+      ? matchesAnyGlob(f.file_path, domain.globs)
+      : (!f.filed_by_domain || f.filed_by_domain === domain.name);
+    if (!inDomain) continue;
+    const line = `- [${f.status}] ${f.finding_id}: ${f.description} (${f.file_path || '?'})`;
+    (isOpenFinding(f.status) ? openLines : closedLines).push(line);
+  }
+  return {
+    priorContext: closedLines.join('\n'),
+    openPriorContext: openLines.join('\n'),
   };
 }
