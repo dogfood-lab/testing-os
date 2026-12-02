@@ -13,6 +13,8 @@
  * inherit it.
  */
 
+import { createRequire, syncBuiltinESMExports } from 'node:module';
+
 export const MAINTENANCE_OFF = Object.freeze([
   ['maintenance.auto', 'false'],
   ['gc.auto', '0'],
@@ -108,4 +110,38 @@ for (const key of ACTIONS_OUTPUT_VARIABLES) delete process.env[key];
  */
 for (const key of Object.keys(process.env)) {
   if (key.toUpperCase() === 'SWARM_WORKTREE_ROOT') delete process.env[key];
+}
+
+/**
+ * Windows NTFS handle-release window (`ReadDirectoryChangesW` IDE watchers /
+ * Defender / exiting child processes): bare `rmSync(dir, { recursive: true, force: true })`
+ * defaults to `maxRetries: 0` and transiently throws `EPERM` / `EBUSY` /
+ * `ENOTEMPTY` when a test creates and tears down `__test_*` directories inside
+ * the watched workspace. Patching `node:fs.rmSync` + `syncBuiltinESMExports()`
+ * here covers every test file preloaded with `--import=.../git-test-env.mjs`.
+ */
+if (process.platform === 'win32') {
+  const require = createRequire(import.meta.url);
+  const cjsFs = require('node:fs');
+  const origRmSync = cjsFs.rmSync;
+  const waitBuf = new Int32Array(new SharedArrayBuffer(4));
+  cjsFs.rmSync = function rmSyncWithWinRetry(targetPath, options) {
+    if (!options || typeof options !== 'object' || !options.recursive) {
+      return origRmSync.call(this, targetPath, options);
+    }
+    const merged = options.maxRetries === undefined
+      ? { ...options, maxRetries: 10, retryDelay: 50 }
+      : options;
+    const maxAttempts = 8;
+    for (let attempt = 1; ; attempt += 1) {
+      try {
+        return origRmSync.call(this, targetPath, merged);
+      } catch (err) {
+        const retryable = err && (err.code === 'EPERM' || err.code === 'EBUSY' || err.code === 'ENOTEMPTY');
+        if (!retryable || attempt >= maxAttempts) throw err;
+        Atomics.wait(waitBuf, 0, 0, attempt * 35);
+      }
+    }
+  };
+  syncBuiltinESMExports();
 }

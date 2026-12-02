@@ -124,4 +124,9 @@ describe('the environment every test process shares', () => {
     assert.equal(wtProbe.status, 0, wtProbe.stderr);
     assert.deepEqual(JSON.parse(wtProbe.stdout), { wt: null });
   });
+
+  it('retries transient Windows EPERM/EBUSY/ENOTEMPTY on recursive rmSync', { skip: process.platform !== 'win32' }, async () => {
+    const fsMod = await import('node:fs');
+    assert.equal(fsMod.rmSync.name, 'rmSyncWithWinRetry');
+  });
 });
