@@ -48,6 +48,7 @@ import { openDb, closeDb } from './db/connection.js';
 import { saveDomainDraft, freezeDomains } from './lib/domains.js';
 import { formatCleanClaims } from './commands/clean-claims.js';
 import { formatReceiptMarkdown } from './commands/receipt.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CLI_PATH = join(__dirname, 'cli.js');
@@ -296,18 +297,19 @@ describe('F-463c7179: `swarm status <run-id>` breadcrumb neutralizes the reason-
 
 function seedMinimalGitRun(runId) {
   const tempDir = mkdtempSync(join(tmpdir(), 'w18-echo-'));
-  execFileSync('git', ['init', '-q', '-b', 'main', tempDir], { stdio: ['ignore', 'pipe', 'pipe'] });
-  execFileSync('git', ['config', 'user.email', 'fixture@example.test'], { cwd: tempDir });
-  execFileSync('git', ['config', 'user.name', 'Fixture'], { cwd: tempDir });
-  execFileSync('git', ['config', 'commit.gpgsign', 'false'], { cwd: tempDir });
+  const gitEnv = cleanGitEnv();
+  execFileSync('git', ['init', '-q', '-b', 'main', tempDir], { stdio: ['ignore', 'pipe', 'pipe'], env: gitEnv });
+  execFileSync('git', ['config', '--local', 'user.email', 'fixture@example.test'], { cwd: tempDir, env: gitEnv });
+  execFileSync('git', ['config', '--local', 'user.name', 'Fixture'], { cwd: tempDir, env: gitEnv });
+  execFileSync('git', ['config', '--local', 'commit.gpgsign', 'false'], { cwd: tempDir, env: gitEnv });
   writeFileSync(join(tempDir, '.gitignore'), '*.db\n*.db-wal\n*.db-shm\n', 'utf-8');
   writeFileSync(join(tempDir, 'README.md'), '# fixture\n', 'utf-8');
-  execFileSync('git', ['add', '.'], { cwd: tempDir });
+  execFileSync('git', ['add', '.'], { cwd: tempDir, env: gitEnv });
   execFileSync('git', ['commit', '-q', '-m', 'fixture: initial'], {
     cwd: tempDir,
-    env: { ...process.env, GIT_AUTHOR_NAME: 'Fixture', GIT_AUTHOR_EMAIL: 'fixture@example.test', GIT_COMMITTER_NAME: 'Fixture', GIT_COMMITTER_EMAIL: 'fixture@example.test' },
+    env: { ...gitEnv, GIT_AUTHOR_NAME: 'Fixture', GIT_AUTHOR_EMAIL: 'fixture@example.test', GIT_COMMITTER_NAME: 'Fixture', GIT_COMMITTER_EMAIL: 'fixture@example.test' },
   });
-  execFileSync('git', ['tag', 'swarm-save-w18'], { cwd: tempDir });
+  execFileSync('git', ['tag', 'swarm-save-w18'], { cwd: tempDir, env: gitEnv });
 
   const dbPath = join(tempDir, 'control-plane.db');
   const db = openDb(dbPath);

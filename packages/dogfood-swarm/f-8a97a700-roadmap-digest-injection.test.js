@@ -284,3 +284,32 @@ describe('F-8a97a700(c) — roadmap digest is OPT-IN, never silently read from a
       `makes the negative test above meaningful once both pass together.`);
   });
 });
+
+/** @pins F-698ec829 */
+describe('F-698ec829 — loadRoadmapDigestSource ignores pointer.path traversing outside repoLocalPath', () => {
+  it('seedRoadmap ignores latest.json whose pointer.path escapes repoLocalPath', () => {
+    const runId = 'digest-escape-r1';
+    const { dbPath, repoDir } = setupDispatchFixture(runId);
+    const outsideMarker = 'packages/a/src/OUTSIDE_SECRET_MARKER.js';
+    const parentDir = makeTmpDir('digest-outside-');
+    const outsideFile = join(parentDir, 'outside.json');
+    writeFileSync(outsideFile, JSON.stringify({
+      attention: { advisory: true, items: [{ file: outsideMarker, score: 1, components: { churn: 1, recency: 1, fragmentation: 1 } }] },
+      drain_queue: { entries: [], overdue_ids: [] },
+      operator_notes: [],
+    }), 'utf-8');
+    mkdirSync(join(repoDir, 'dogfood', 'roadmap'), { recursive: true });
+    writeFileSync(join(repoDir, 'dogfood', 'roadmap', 'latest.json'), JSON.stringify({
+      run_id: 'evil',
+      sequence: 1,
+      path: outsideFile,
+    }), 'utf-8');
+
+    const result = dispatch({
+      runId, phase: 'health-audit-a', dbPath, outputDir: makeTmpDir('digest-escape-out-'),
+      seedRoadmap: true,
+    });
+    const promptText = readFileSync(result.agents[0].promptPath, 'utf-8');
+    assert.ok(!promptText.includes(outsideMarker), 'outside file via absolute pointer.path must never leak into brief');
+  });
+});

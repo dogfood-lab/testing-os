@@ -35,6 +35,7 @@ import { isOpenFinding } from './lib/finding-status.js';
 import { classifyFindings } from './lib/fingerprint.js';
 import { revalidate } from './commands/revalidate.js';
 import { buildSummary } from './commands/collect.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CLI_PATH = join(__dirname, 'cli.js');
@@ -56,15 +57,15 @@ function spawnCli(verb, args, dbPath) {
 }
 
 function git(cwd, args) {
-  return execFileSync('git', args, { cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
+  return execFileSync('git', args, { cwd, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
 }
 
 function initGitRepo(repoPath) {
   mkdirSync(repoPath, { recursive: true });
   git(repoPath, ['init', '-q', '-b', 'main']);
-  git(repoPath, ['config', 'user.email', 't@t.t']);
-  git(repoPath, ['config', 'user.name', 't']);
-  git(repoPath, ['config', 'commit.gpgsign', 'false']);
+  git(repoPath, ['config', '--local', 'user.email', 't@t.t']);
+  git(repoPath, ['config', '--local', 'user.name', 't']);
+  git(repoPath, ['config', '--local', 'commit.gpgsign', 'false']);
   writeFileSync(join(repoPath, '.gitignore'), '.swarm/\n');
   writeFileSync(join(repoPath, 'README.md'), 'seed\n');
   git(repoPath, ['add', '.']);

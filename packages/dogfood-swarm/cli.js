@@ -5,7 +5,7 @@
  *
  * Commands:
  *   swarm init <repo-path>           — Create run, detect domains, save draft
- *   swarm freeze <run-id>            — Freeze domain map
+ *   swarm domains <run-id> --freeze  — Freeze domain map
  *   swarm dispatch <run-id> <phase>  — Create wave + agent prompts
  *   swarm collect <run-id> [outputs] — Validate, enforce ownership, merge, dedup
  *   swarm status <run-id>            — Control plane status
@@ -544,7 +544,8 @@ function cmdInit(args) {
   if (result.unmatched.length > 0) {
     console.log(`\n  ${pluralize(result.unmatched.length, 'unmatched file')} (will go to "shared" or remain unassigned)`);
   }
-  console.log(`\nNext: review domains, then run: swarm freeze ${result.runId}`);
+  // F-828993c9: direct operators to `swarm domains <run-id> --freeze` (registered command).
+  console.log(`\nNext: review domains, then run: swarm domains ${result.runId} --freeze`);
 }
 
 /**

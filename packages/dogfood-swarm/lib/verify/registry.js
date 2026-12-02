@@ -117,12 +117,14 @@ export function selectAdapter(repoPath, override) {
 export function runVerification(repoPath, opts = {}) {
   const selection = selectAdapter(repoPath, opts.override);
   if (!selection) {
+    // F-88c82390: always populate duration_ms so skip receipts match VerificationResult.
     return {
       adapter: null,
       probe: null,
       steps: [],
       verdict: 'skip',
       reason: 'No adapter matched this repo',
+      duration_ms: 0,
     };
   }
 

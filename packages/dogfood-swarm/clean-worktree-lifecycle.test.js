@@ -30,13 +30,14 @@ import { saveDomainDraft, freezeDomains } from './lib/domains.js';
 import { dispatch } from './commands/dispatch.js';
 import { runDoctor } from './commands/doctor.js';
 import { clean } from './commands/clean.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const CLI_PATH = join(__dirname, 'cli.js');
 
 function git(cwd, args) {
-  return execFileSync('git', args, { cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
+  return execFileSync('git', args, { cwd, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
 }
 
 function runCli(args, dbPath) {
@@ -58,9 +59,9 @@ function runCli(args, dbPath) {
 function setupFixture({ runId = 'swarm-cleanfix01', domains = ['backend', 'tests'] } = {}) {
   const repo = mkdtempSync(join(tmpdir(), 'clean-fixture-'));
   git(repo, ['init', '-q', '-b', 'main']);
-  git(repo, ['config', 'user.email', 'fixture@example.test']);
-  git(repo, ['config', 'user.name', 'Fixture']);
-  git(repo, ['config', 'commit.gpgsign', 'false']);
+  git(repo, ['config', '--local', 'user.email', 'fixture@example.test']);
+  git(repo, ['config', '--local', 'user.name', 'Fixture']);
+  git(repo, ['config', '--local', 'commit.gpgsign', 'false']);
   writeFileSync(join(repo, '.gitignore'), '.swarm/\n', 'utf-8');
   writeFileSync(join(repo, 'README.md'), '# fixture\n', 'utf-8');
   git(repo, ['add', '.']);
@@ -234,9 +235,9 @@ describe('SWARM_WORKTREE_ROOT + Godot .gdignore protection', () => {
     const repo = mkdtempSync(join(tmpdir(), 'ext-wt-repo-'));
     try {
       git(repo, ['init', '-q', '-b', 'main']);
-      git(repo, ['config', 'user.email', 'fixture@example.test']);
-      git(repo, ['config', 'user.name', 'Fixture']);
-      git(repo, ['config', 'commit.gpgsign', 'false']);
+      git(repo, ['config', '--local', 'user.email', 'fixture@example.test']);
+      git(repo, ['config', '--local', 'user.name', 'Fixture']);
+      git(repo, ['config', '--local', 'commit.gpgsign', 'false']);
       writeFileSync(join(repo, '.gitignore'), 'node_modules/\n', 'utf-8');
       writeFileSync(join(repo, 'README.md'), '# ext\n', 'utf-8');
       git(repo, ['add', '.']);
@@ -297,9 +298,9 @@ describe('SWARM_WORKTREE_ROOT + Godot .gdignore protection', () => {
     const repo = mkdtempSync(join(tmpdir(), 'godot-gdignore-'));
     try {
       git(repo, ['init', '-q', '-b', 'main']);
-      git(repo, ['config', 'user.email', 'fixture@example.test']);
-      git(repo, ['config', 'user.name', 'Fixture']);
-      git(repo, ['config', 'commit.gpgsign', 'false']);
+      git(repo, ['config', '--local', 'user.email', 'fixture@example.test']);
+      git(repo, ['config', '--local', 'user.name', 'Fixture']);
+      git(repo, ['config', '--local', 'commit.gpgsign', 'false']);
       writeFileSync(join(repo, 'project.godot'), 'config_version=5\n', 'utf-8');
       git(repo, ['add', '.']);
       git(repo, ['commit', '-q', '-m', 'root']);
@@ -309,6 +310,51 @@ describe('SWARM_WORKTREE_ROOT + Godot .gdignore protection', () => {
       assert.equal(existsSync(gdignore), true, '.swarm/.gdignore must be created for Godot 4 projects');
     } finally {
       teardown(repo);
+    }
+  });
+});
+
+/** @pins F-18153d00 */
+describe('F-18153d00 — clean() inspects fsOrphan directories for dirty/unmerged work before removing', () => {
+  it('skips an fsOrphan worktree containing uncommitted files unless --force is passed (both SWARM_WORKTREE_ROOT and .swarm/worktrees)', () => {
+    const extRoot = mkdtempSync(join(tmpdir(), 'clean-fsorphan-ext-'));
+    const fx = setupFixture({ runId: 'swarm-fsorphan01', domains: [] });
+    try {
+      const env = { ...process.env, SWARM_WORKTREE_ROOT: extRoot };
+      const wtExt = createWorktree(fx.repo, { runId: fx.runId, waveNumber: 1, domainName: 'backend', env });
+      writeFileSync(join(wtExt.worktreePath, 'uncommitted-orphan.js'), '// precious\n', 'utf-8');
+      // Strand the worktree: drop its .git pointer and prune git's admin metadata.
+      rmSync(join(wtExt.worktreePath, '.git'), { recursive: true, force: true });
+      git(fx.repo, ['worktree', 'prune']);
+
+      // Also create an unmerged committed fsOrphan under default .swarm/worktrees.
+      const wtLocal = createWorktree(fx.repo, { runId: fx.runId, waveNumber: 1, domainName: 'docs' });
+      writeFileSync(join(wtLocal.worktreePath, 'committed.js'), '// unmerged\n', 'utf-8');
+      git(wtLocal.worktreePath, ['add', '.']);
+      git(wtLocal.worktreePath, ['commit', '-q', '-m', 'unmerged orphan commit']);
+      rmSync(join(wtLocal.worktreePath, '.git'), { recursive: true, force: true });
+      git(fx.repo, ['worktree', 'prune']);
+
+      const dry = clean({ runId: fx.runId, dbPath: fx.dbPath, env });
+      assert.equal(dry.total, 2, 'both fsOrphan directories must be detected');
+      const extEntry = dry.worktrees.find((w) => w.path === wtExt.worktreePath);
+      const localEntry = dry.worktrees.find((w) => w.path === wtLocal.worktreePath);
+      assert.equal(extEntry.dirty, true, 'dirty fsOrphan with remaining file must report dirty: true');
+      assert.equal(localEntry.unmerged, true, 'fsOrphan with unmerged branch must report unmerged: true');
+
+      const applyNoForce = clean({ runId: fx.runId, dbPath: fx.dbPath, apply: true, env });
+      assert.equal(applyNoForce.removed, 0, '--apply without --force must skip dirty/unmerged fsOrphans');
+      assert.equal(applyNoForce.skippedAtRisk, 2);
+      assert.ok(existsSync(join(wtExt.worktreePath, 'uncommitted-orphan.js')), 'uncommitted file in fsOrphan must survive --apply without --force');
+      assert.ok(existsSync(wtLocal.worktreePath), 'unmerged fsOrphan dir must survive --apply without --force');
+
+      const applyForce = clean({ runId: fx.runId, dbPath: fx.dbPath, apply: true, force: true, env });
+      assert.equal(applyForce.removed, 2, '--apply --force removes both fsOrphans');
+      assert.ok(!existsSync(wtExt.worktreePath));
+      assert.ok(!existsSync(wtLocal.worktreePath));
+    } finally {
+      teardown(extRoot);
+      teardown(fx.repo);
     }
   });
 });

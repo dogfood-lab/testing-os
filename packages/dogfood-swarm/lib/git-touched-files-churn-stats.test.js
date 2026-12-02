@@ -18,19 +18,20 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
 import { getChurnStats } from './git-touched-files.js';
+import { cleanGitEnv } from '../test-support/git-env.js';
 
 function git(cwd, args, extraEnv) {
   return execFileSync('git', args, {
     cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'],
-    env: extraEnv ? { ...process.env, ...extraEnv } : process.env,
+    env: extraEnv ? { ...cleanGitEnv(), ...extraEnv } : cleanGitEnv(),
   });
 }
 
 function initGitRepo(repoPath) {
   mkdirSync(repoPath, { recursive: true });
   git(repoPath, ['init', '-q', '-b', 'main']);
-  git(repoPath, ['config', 'user.email', 't@t.t']);
-  git(repoPath, ['config', 'user.name', 't']);
+  git(repoPath, ['config', '--local', 'user.email', 't@t.t']);
+  git(repoPath, ['config', '--local', 'user.name', 't']);
 }
 
 function commitAll(repoPath, message) {

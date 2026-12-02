@@ -44,6 +44,7 @@ import { fileURLToPath } from 'node:url';
 import { openDb, closeDb } from './db/connection.js';
 import { buildRoadmapArtifact } from './commands/roadmap.js';
 import { readRoadmapSeedLineage } from './commands/lib/roadmap-seed.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -62,15 +63,15 @@ after(() => {
 });
 
 function git(cwd, args) {
-  return execFileSync('git', args, { cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
+  return execFileSync('git', args, { cwd, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
 }
 
 /** A minimal real git repo `swarm init` can target — clean tree, one commit. */
 function makeGitRepo() {
   const dir = makeTmpDir('roadmap-seed-repo-');
   git(dir, ['init', '-q']);
-  git(dir, ['config', 'user.email', 'test@example.com']);
-  git(dir, ['config', 'user.name', 'Test']);
+  git(dir, ['config', '--local', 'user.email', 'test@example.com']);
+  git(dir, ['config', '--local', 'user.name', 'Test']);
   writeFileSync(join(dir, 'README.md'), '# fixture\n');
   git(dir, ['add', '.']);
   git(dir, ['commit', '-q', '-m', 'initial']);
@@ -410,5 +411,70 @@ describe('F-d110f547 — swarm dispatch: seeded-run auto-injection + escape hatc
     const promptDir = result.stdout.match(/Prompts written to: (\S+)/)[1];
     const promptText = readFirstPromptText(promptDir);
     assert.doesNotMatch(promptText, /Roadmap Digest/);
+  });
+});
+
+/** @pins F-698ec829 */
+describe('F-698ec829 — roadmap seed & digest path traversal containment', () => {
+  it('resolveRoadmapSeed rejects latest.json pointer.path escaping repoRoot (.. traversal or absolute path)', () => {
+    const dbDir = makeTmpDir('f698-seed-escape-db-');
+    const dbPath = join(dbDir, 'control-plane.db');
+    const outsideDir = makeTmpDir('f698-outside-');
+    const secretFile = join(outsideDir, 'secret-roadmap.json');
+    writeFileSync(secretFile, JSON.stringify({ run_id: 'evil', sequence: 1 }), 'utf-8');
+
+    const repoDir = makeGitRepo();
+    mkdirSync(join(repoDir, 'dogfood', 'roadmap'), { recursive: true });
+    writeFileSync(
+      join(repoDir, 'dogfood', 'roadmap', 'latest.json'),
+      JSON.stringify({ run_id: 'evil', sequence: 1, path: '../outside.json' }),
+      'utf-8',
+    );
+    git(repoDir, ['add', '.']);
+    git(repoDir, ['commit', '-q', '-m', 'fixture: traversal pointer']);
+
+    const r1 = runCli(['init', repoDir, '--seed-from-roadmap=latest'], { env: { ...process.env, SWARM_DB: dbPath } });
+    assert.notEqual(r1.status, 0);
+    assert.match(r1.stderr + r1.stdout, /ROADMAP_SEED_PATH_ESCAPE/);
+
+    // Also test absolute path pointer.
+    writeFileSync(
+      join(repoDir, 'dogfood', 'roadmap', 'latest.json'),
+      JSON.stringify({ run_id: 'evil', sequence: 1, path: secretFile }),
+      'utf-8',
+    );
+    git(repoDir, ['add', '.']);
+    git(repoDir, ['commit', '-q', '-m', 'fixture: absolute pointer']);
+    const r2 = runCli(['init', repoDir, '--seed-from-roadmap=latest'], { env: { ...process.env, SWARM_DB: dbPath } });
+    assert.notEqual(r2.status, 0);
+    assert.match(r2.stderr + r2.stdout, /ROADMAP_SEED_PATH_ESCAPE/);
+  });
+
+  it('--roadmap-digest=../../<outside> cannot read files outside dogfood/roadmap/', () => {
+    const dbDir = makeTmpDir('f698-digest-escape-db-');
+    const dbPath = join(dbDir, 'control-plane.db');
+    const parentDir = makeTmpDir('f698-digest-parent-');
+    const repoDir = join(parentDir, 'repo');
+    mkdirSync(repoDir, { recursive: true });
+    git(repoDir, ['init', '-q']);
+    git(repoDir, ['config', '--local', 'user.email', 'test@example.com']);
+    git(repoDir, ['config', '--local', 'user.name', 'Test']);
+    writeFileSync(join(repoDir, 'README.md'), '# fixture\n');
+    git(repoDir, ['add', '.']);
+    git(repoDir, ['commit', '-q', '-m', 'initial']);
+    writeFileSync(join(parentDir, 'outside.json'), JSON.stringify({
+      attention: { advisory: true, items: [{ file: 'src/SECRET.js', score: 1, components: { churn: 1, recency: 1, fragmentation: 1 } }] },
+    }), 'utf-8');
+
+    const initRes = runCli(['init', repoDir, '--repo', 'org/repo'], { env: { ...process.env, SWARM_DB: dbPath } });
+    assert.equal(initRes.status, 0, initRes.stderr);
+    const runId = initRes.stdout.match(/Run created: (\S+)/)[1];
+    assert.equal(runCli(['domains', runId, '--freeze'], { env: { ...process.env, SWARM_DB: dbPath } }).status, 0);
+
+    const res = runCli(['dispatch', runId, 'health-audit-a', '--roadmap-digest=../../outside'], {
+      env: { ...process.env, SWARM_DB: dbPath },
+    });
+    assert.notEqual(res.status, 0);
+    assert.match(res.stderr + res.stdout, /DISPATCH_ROADMAP_DIGEST_NOT_FOUND/);
   });
 });

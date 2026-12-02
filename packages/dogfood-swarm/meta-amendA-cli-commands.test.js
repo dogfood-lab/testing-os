@@ -39,6 +39,7 @@ import { openDb, closeDb } from './db/connection.js';
 import { rewind } from './commands/rewind.js';
 import { parseVerifyFlags } from './cli.js';
 import { status } from './commands/status.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -51,7 +52,7 @@ let ACTUAL_HEAD_AT_SUITE_START = null;
 function recordActualHead() {
   try {
     return execFileSync('git', ['rev-parse', '--verify', 'HEAD^{commit}'], {
-      cwd: ACTUAL_REPO_ROOT, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'pipe'],
+      cwd: ACTUAL_REPO_ROOT, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['ignore', 'pipe', 'pipe'],
     }).trim();
   } catch { return null; }
 }
@@ -78,20 +79,21 @@ function teardown(...dirs) {
 function setupTwoRunFixture() {
   const treeA = mkdtempSync(join(tmpdir(), 'meta-rewind-A-'));
   const dirB = mkdtempSync(join(tmpdir(), 'meta-rewind-B-'));
+  const gitEnv = cleanGitEnv();
 
-  execFileSync('git', ['init', '-q', '-b', 'main', treeA], { stdio: ['ignore', 'pipe', 'pipe'] });
-  execFileSync('git', ['config', 'user.email', 'fixture@example.test'], { cwd: treeA });
-  execFileSync('git', ['config', 'user.name', 'Fixture'], { cwd: treeA });
-  execFileSync('git', ['config', 'commit.gpgsign', 'false'], { cwd: treeA });
+  execFileSync('git', ['init', '-q', '-b', 'main', treeA], { stdio: ['ignore', 'pipe', 'pipe'], env: gitEnv });
+  execFileSync('git', ['config', '--local', 'user.email', 'fixture@example.test'], { cwd: treeA, env: gitEnv });
+  execFileSync('git', ['config', '--local', 'user.name', 'Fixture'], { cwd: treeA, env: gitEnv });
+  execFileSync('git', ['config', '--local', 'commit.gpgsign', 'false'], { cwd: treeA, env: gitEnv });
 
   writeFileSync(join(treeA, '.gitignore'), '*.db\n*.db-wal\n*.db-shm\n', 'utf-8');
   writeFileSync(join(treeA, 'README.md'), '# fixture A\n', 'utf-8');
-  const env = { ...process.env, GIT_AUTHOR_NAME: 'Fixture', GIT_AUTHOR_EMAIL: 'fixture@example.test', GIT_COMMITTER_NAME: 'Fixture', GIT_COMMITTER_EMAIL: 'fixture@example.test' };
-  execFileSync('git', ['add', '.'], { cwd: treeA });
+  const env = { ...gitEnv, GIT_AUTHOR_NAME: 'Fixture', GIT_AUTHOR_EMAIL: 'fixture@example.test', GIT_COMMITTER_NAME: 'Fixture', GIT_COMMITTER_EMAIL: 'fixture@example.test' };
+  execFileSync('git', ['add', '.'], { cwd: treeA, env: gitEnv });
   execFileSync('git', ['commit', '-q', '-m', 'A: initial'], { cwd: treeA, env });
-  execFileSync('git', ['tag', 'swarm-save-A-1'], { cwd: treeA });
+  execFileSync('git', ['tag', 'swarm-save-A-1'], { cwd: treeA, env: gitEnv });
   writeFileSync(join(treeA, 'README.md'), '# fixture A\n\nsecond\n', 'utf-8');
-  execFileSync('git', ['add', '.'], { cwd: treeA });
+  execFileSync('git', ['add', '.'], { cwd: treeA, env: gitEnv });
   execFileSync('git', ['commit', '-q', '-m', 'A: second'], { cwd: treeA, env });
 
   const dbPath = join(treeA, 'control-plane.db');

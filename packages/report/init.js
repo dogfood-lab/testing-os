@@ -35,7 +35,7 @@
  * report/cli.js and report/build-submission.js.
  */
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, realpathSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -609,7 +609,16 @@ export function run(argv) {
 }
 
 // CLI entrypoint — only runs when invoked directly, not when imported by tests.
-const isMain = process.argv[1]?.endsWith('init.js');
-if (isMain) {
+// F-e20e885d: compare canonical realpaths so npm .bin symlinks (`dogfood-init`) run.
+function isDirectExecution() {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return realpathSync(resolve(entry)) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return resolve(entry) === fileURLToPath(import.meta.url);
+  }
+}
+if (isDirectExecution()) {
   process.exit(run(process.argv.slice(2)));
 }

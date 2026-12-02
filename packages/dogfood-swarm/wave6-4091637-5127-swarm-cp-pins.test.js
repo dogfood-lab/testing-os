@@ -589,19 +589,9 @@ describe('F-59f22202: verify() persists a coherent exit_code for a no-failing-st
   // no-ops (mirrors meta-amendB-operator-output.test.js's
   // SAFE_OPTIONAL_OVERRIDES) so the test never shells out to npx/tsc.
   const SAFE_OPTIONAL_OVERRIDES = {
-    // NOTE: `cmd: 'node'` (bare, PATH-resolved) — NOT process.execPath. With
-    // shell:true (runStep's invocation shape), a process.execPath containing
-    // a space (e.g. Windows' default "C:\Program Files\nodejs\node.exe")
-    // gets split by the shell at the space and misreports tool_missing;
-    // bare 'node' matches the proven-working pattern already used by
-    // verify.test.js's runStep tests and lib/verify-runner-output-exceeded.test.js.
-    // The inner quotes are that same rule carried to `args`, which this NOTE
-    // originally stopped short of: an unquoted `(` reaches /bin/sh as a subshell
-    // metachar and the step dies POSIX-only (cmd.exe tolerates it). Optional
-    // steps swallow the failure, so it was silent on both platforms.
-    lint: { name: 'lint', cmd: 'node', args: ['-e', '"process.exit(0)"'], optional: true },
-    typecheck: { name: 'typecheck', cmd: 'node', args: ['-e', '"process.exit(0)"'], optional: true },
-    build: { name: 'build', cmd: 'node', args: ['-e', '"process.exit(0)"'], optional: true },
+    lint: { name: 'lint', cmd: 'node', args: ['-e', 'process.exitCode=0'], optional: true },
+    typecheck: { name: 'typecheck', cmd: 'node', args: ['-e', 'process.exitCode=0'], optional: true },
+    build: { name: 'build', cmd: 'node', args: ['-e', 'process.exitCode=0'], optional: true },
   };
 
   let fixtureRoot, repoPath, dbPath;
@@ -653,10 +643,7 @@ describe('F-59f22202: verify() persists a coherent exit_code for a no-failing-st
       dbPath,
       commandOverrides: {
         ...SAFE_OPTIONAL_OVERRIDES,
-        // Quoted: unquoted, /bin/sh rejects `(` as a syntax error and returns
-        // exit 2 — so this test asserted exit 1 against the SHELL's failure, not
-        // the authored process.exit(1). It measured nothing it claimed to.
-        test: { name: 'test', cmd: 'node', args: ['-e', '"process.exit(1)"'] },
+        test: { name: 'test', cmd: 'node', args: ['-e', 'process.exitCode=1'] },
       },
     });
     assert.equal(result.verdict, 'fail');
@@ -669,20 +656,14 @@ describe('F-59f22202: verify() persists a coherent exit_code for a no-failing-st
   });
 
   it('LENS (unchanged direction): a genuine pass still persists exit_code 0', () => {
+    const passScript = join(fixtureRoot, 'pass-tap.mjs');
+    writeFileSync(passScript, "console.log('# tests 1');\n", 'utf-8');
     const result = runVerify({
       runId: 'r1',
       dbPath,
       commandOverrides: {
         ...SAFE_OPTIONAL_OVERRIDES,
-        // Prints a recognizable node --test TAP summary line so the runner
-        // measures a positive test_count (tests_ran=true) and assigns a
-        // genuine 'pass' verdict rather than downgrading to no_tests. The
-        // whole -e payload is wrapped in literal double quotes — under
-        // shell:true (runStep's invocation shape) on Windows, an unwrapped
-        // payload containing a single-quoted string gets mis-split by the
-        // shell (proven empirically); the literal-double-quote wrap is the
-        // same convention verify.test.js's own runStep tests already use.
-        test: { name: 'test', cmd: 'node', args: ['-e', "\"console.log('# tests 1'); process.exit(0);\""] },
+        test: { name: 'test', cmd: 'node', args: [passScript] },
       },
     });
     assert.equal(result.verdict, 'pass');
@@ -772,19 +753,9 @@ describe('F-1997e7c8: verify() forwards output_exceeded/timed_out (top level AND
   const MAX_BUFFER_BYTES = 64 * 1024 * 1024; // mirrors lib/verify/runner.js
 
   const SAFE_OPTIONAL_OVERRIDES = {
-    // NOTE: `cmd: 'node'` (bare, PATH-resolved) — NOT process.execPath. With
-    // shell:true (runStep's invocation shape), a process.execPath containing
-    // a space (e.g. Windows' default "C:\Program Files\nodejs\node.exe")
-    // gets split by the shell at the space and misreports tool_missing;
-    // bare 'node' matches the proven-working pattern already used by
-    // verify.test.js's runStep tests and lib/verify-runner-output-exceeded.test.js.
-    // The inner quotes are that same rule carried to `args`, which this NOTE
-    // originally stopped short of: an unquoted `(` reaches /bin/sh as a subshell
-    // metachar and the step dies POSIX-only (cmd.exe tolerates it). Optional
-    // steps swallow the failure, so it was silent on both platforms.
-    lint: { name: 'lint', cmd: 'node', args: ['-e', '"process.exit(0)"'], optional: true },
-    typecheck: { name: 'typecheck', cmd: 'node', args: ['-e', '"process.exit(0)"'], optional: true },
-    build: { name: 'build', cmd: 'node', args: ['-e', '"process.exit(0)"'], optional: true },
+    lint: { name: 'lint', cmd: 'node', args: ['-e', 'process.exitCode=0'], optional: true },
+    typecheck: { name: 'typecheck', cmd: 'node', args: ['-e', 'process.exitCode=0'], optional: true },
+    build: { name: 'build', cmd: 'node', args: ['-e', 'process.exitCode=0'], optional: true },
   };
 
   let fixtureRoot, repoPath, dbPath;

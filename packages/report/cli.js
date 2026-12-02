@@ -26,8 +26,9 @@
  * only composes the two exported functions.
  */
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { buildSubmission, precheckSubmission } from '@dogfood-lab/report';
 import {
@@ -316,6 +317,23 @@ export function run(argv) {
   const runId = process.env.GITHUB_RUN_ID;
   const repoSlug = repo;
 
+  // F-2cd53c89: validate attempt as a positive finite integer before building
+  // so malformed --attempt / GITHUB_RUN_ATTEMPT values fail as INVALID_ATTEMPT (exit 2)
+  // rather than passing NaN (which serializes as attempt: null).
+  const rawAttempt =
+    flags['--attempt'] !== undefined
+      ? flags['--attempt']
+      : (process.env.GITHUB_RUN_ATTEMPT || '1');
+  const attempt = rawAttempt.trim() === '' ? NaN : Number(rawAttempt);
+  if (!Number.isInteger(attempt) || attempt < 1) {
+    emitError(
+      'INVALID_ATTEMPT',
+      `invalid attempt value ${JSON.stringify(rawAttempt)}: expected a positive integer (>= 1).`,
+      'Pass a positive integer to --attempt <n> (or GITHUB_RUN_ATTEMPT), e.g. --attempt 1.'
+    );
+    return EXIT_USAGE;
+  }
+
   let submission;
   try {
     submission = buildSubmission({
@@ -330,7 +348,7 @@ export function run(argv) {
         (repoSlug && runId
           ? `https://github.com/${repoSlug}/actions/runs/${runId}`
           : undefined),
-      attempt: Number(flags['--attempt'] || process.env.GITHUB_RUN_ATTEMPT || 1),
+      attempt,
       actor: flags['--actor'] || process.env.GITHUB_ACTOR,
       startedAt: flags['--started-at'] || new Date().toISOString(),
       finishedAt: flags['--finished-at'] || new Date().toISOString(),
@@ -372,7 +390,17 @@ export function run(argv) {
 // CLI entrypoint — only runs when invoked directly, not when imported by tests.
 // run() returns a number for the synchronous build path and a Promise<number>
 // for the async --status path; await-via-Promise.resolve handles both.
-const isMain = process.argv[1]?.endsWith('cli.js');
-if (isMain) {
+// F-e20e885d: resolve symlinks on process.argv[1] so npm .bin aliases
+// (`dogfood-report`, `report`) execute instead of silently exiting 0.
+function isDirectExecution() {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return realpathSync(resolve(entry)) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return resolve(entry) === fileURLToPath(import.meta.url);
+  }
+}
+if (isDirectExecution()) {
   Promise.resolve(run(process.argv.slice(2))).then((code) => process.exit(code));
 }

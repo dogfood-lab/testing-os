@@ -47,9 +47,10 @@ import {
   WORKSPACE_CONTAINMENT_CHECK_ID,
 } from './lib/workspace-links.js';
 import { buildAuditPrompt, buildAmendPrompt, buildFeatureAuditPrompt } from './lib/templates.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 function git(cwd, args) {
-  return execFileSync('git', args, { cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
+  return execFileSync('git', args, { cwd, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
 }
 
 function isUnder(child, root) {
@@ -72,14 +73,14 @@ const LOCKFILE_BYTES = JSON.stringify(
 function setupWorkspacesFixture({ workspaces = ['packages/*'], installMain = true } = {}) {
   const repo = mkdtempSync(join(tmpdir(), 'wslinks-fixture-'));
   git(repo, ['init', '-q', '-b', 'main']);
-  git(repo, ['config', 'user.email', 'fixture@example.test']);
-  git(repo, ['config', 'user.name', 'Fixture']);
-  git(repo, ['config', 'commit.gpgsign', 'false']);
+  git(repo, ['config', '--local', 'user.email', 'fixture@example.test']);
+  git(repo, ['config', '--local', 'user.name', 'Fixture']);
+  git(repo, ['config', '--local', 'commit.gpgsign', 'false']);
   // The lockfile byte-identity assertion compares the WORKTREE'S checkout to
   // the source working file. A global core.autocrlf=true would CRLF-smudge
   // the worktree checkout on Windows and fail the comparison for reasons
   // that have nothing to do with provisioning — pin it off in the fixture.
-  git(repo, ['config', 'core.autocrlf', 'false']);
+  git(repo, ['config', '--local', 'core.autocrlf', 'false']);
   writeFileSync(join(repo, '.gitignore'), '.swarm/\nnode_modules/\n', 'utf-8');
   writeFileSync(join(repo, 'package.json'), JSON.stringify({
     name: 'fx-root', private: true, version: '1.0.0', workspaces,
@@ -274,9 +275,9 @@ describe('workspace-links — createWorktree end-to-end (the wired production pa
     const repo = mkdtempSync(join(tmpdir(), 'wslinks-plain-'));
     try {
       git(repo, ['init', '-q', '-b', 'main']);
-      git(repo, ['config', 'user.email', 'fixture@example.test']);
-      git(repo, ['config', 'user.name', 'Fixture']);
-      git(repo, ['config', 'commit.gpgsign', 'false']);
+      git(repo, ['config', '--local', 'user.email', 'fixture@example.test']);
+      git(repo, ['config', '--local', 'user.name', 'Fixture']);
+      git(repo, ['config', '--local', 'commit.gpgsign', 'false']);
       writeFileSync(join(repo, '.gitignore'), '.swarm/\n', 'utf-8');
       writeFileSync(join(repo, 'README.md'), '# plain\n', 'utf-8');
       git(repo, ['add', '.']);

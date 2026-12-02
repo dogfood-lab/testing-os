@@ -54,6 +54,7 @@ import {
   createWorktree, removeWorktree, listWorktrees, forceRemoveDir,
 } from './lib/worktree.js';
 import { clean } from './commands/clean.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -61,16 +62,16 @@ const CLI_PATH = join(__dirname, 'cli.js');
 const isWindows = process.platform === 'win32';
 
 function git(cwd, args) {
-  return execFileSync('git', args, { cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
+  return execFileSync('git', args, { cwd, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
 }
 
 /** Init a bare git repo with the swarm .gitignore + a root commit. */
 function initRepo(extraFiles = {}) {
   const root = mkdtempSync(join(tmpdir(), 'wt-win-'));
   git(root, ['init', '-q', '-b', 'main']);
-  git(root, ['config', 'user.email', 'fixture@example.test']);
-  git(root, ['config', 'user.name', 'Fixture']);
-  git(root, ['config', 'commit.gpgsign', 'false']);
+  git(root, ['config', '--local', 'user.email', 'fixture@example.test']);
+  git(root, ['config', '--local', 'user.name', 'Fixture']);
+  git(root, ['config', '--local', 'commit.gpgsign', 'false']);
   writeFileSync(join(root, '.gitignore'), '.swarm/\nnode_modules/\n', 'utf-8');
   writeFileSync(join(root, 'README.md'), '# fixture\n', 'utf-8');
   for (const [rel, body] of Object.entries(extraFiles)) {

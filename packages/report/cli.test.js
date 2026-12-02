@@ -15,7 +15,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -254,5 +254,63 @@ describe('F-e0bcbc47 (sibling): cli.js rejects an unrecognized flag instead of s
       'these flags are documented in --help but parseArgs rejects them as unknown ' +
       '— the valueFlags/booleans enumeration has drifted from the documented population:\n' +
       rejectedAsUnknown.map((f) => `  ${f}`).join('\n'));
+  });
+});
+
+/** @pins F-2cd53c89 */
+describe('F-2cd53c89: cli.js validates --attempt / GITHUB_RUN_ATTEMPT as a positive integer', () => {
+  it('exits 2 with INVALID_ATTEMPT when --attempt is non-numeric (even with --no-precheck)', () => {
+    withScenarioFile(VALID_SCENARIO_RESULTS, (file) => {
+      const { code, stdout, stderr } = runCli([...baseArgs(file), '--attempt', 'abc', '--no-precheck']);
+      assert.equal(code, 2, `malformed --attempt must exit 2; stderr=${stderr}`);
+      assert.match(stderr, /^ERROR \[INVALID_ATTEMPT\]:/m, `stderr=${stderr}`);
+      assert.equal(stdout, '', 'stdout must stay empty on usage error');
+    });
+  });
+
+  it('exits 2 with INVALID_ATTEMPT when GITHUB_RUN_ATTEMPT is malformed, zero, or fractional', () => {
+    withScenarioFile(VALID_SCENARIO_RESULTS, (file) => {
+      for (const bad of ['abc', '0', '-1', '1.5']) {
+        const { code, stdout, stderr } = runCli(baseArgs(file), { env: { GITHUB_RUN_ATTEMPT: bad } });
+        assert.equal(code, 2, `GITHUB_RUN_ATTEMPT=${bad} must exit 2; stderr=${stderr}`);
+        assert.match(stderr, /^ERROR \[INVALID_ATTEMPT\]:/m, `stderr=${stderr}`);
+        assert.equal(stdout, '');
+      }
+    });
+  });
+
+  it('accepts a valid positive integer --attempt', () => {
+    withScenarioFile(VALID_SCENARIO_RESULTS, (file) => {
+      const { code, stdout, stderr } = runCli([...baseArgs(file), '--attempt', '3']);
+      assert.equal(code, 0, `stderr=${stderr}`);
+      const submission = JSON.parse(stdout);
+      assert.equal(submission.source.attempt, 3);
+    });
+  });
+});
+
+/** @pins F-e20e885d */
+describe('F-e20e885d: cli.js, init.js, and build-submission.js execute when invoked via symlinked .bin aliases', () => {
+  it('runs cli.js, init.js, and build-submission.js when process.argv[1] is a symlink named dogfood-report / dogfood-init / alias', () => {
+    const binDir = mkdtempSync(join(tmpdir(), 'report-bin-sym-'));
+    try {
+      const cases = [
+        ['dogfood-report', resolve(__dirname, 'cli.js'), /dogfood-report/],
+        ['dogfood-init', resolve(__dirname, 'init.js'), /dogfood-init/],
+        ['build-alias', resolve(__dirname, 'build-submission.js'), /dogfood-report/],
+      ];
+      for (const [aliasName, targetPath, expectedMatch] of cases) {
+        const linkPath = join(binDir, aliasName);
+        symlinkSync(targetPath, linkPath, 'file');
+        const stdout = execFileSync(process.execPath, [linkPath, '--help'], {
+          encoding: 'utf-8',
+          stdio: ['ignore', 'pipe', 'pipe'],
+          env: { PATH: process.env.PATH },
+        });
+        assert.match(stdout, expectedMatch, `symlinked ${aliasName} -> ${targetPath} must execute --help instead of exiting silently`);
+      }
+    } finally {
+      rmSync(binDir, { recursive: true, force: true });
+    }
   });
 });

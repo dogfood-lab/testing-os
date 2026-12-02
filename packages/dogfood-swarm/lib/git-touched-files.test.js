@@ -40,16 +40,17 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
 import { getActualTouchedFiles } from './git-touched-files.js';
+import { cleanGitEnv } from '../test-support/git-env.js';
 
 function git(cwd, args) {
-  return execFileSync('git', args, { cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
+  return execFileSync('git', args, { cwd, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
 }
 
 function initGitRepo(repoPath) {
   mkdirSync(repoPath, { recursive: true });
   git(repoPath, ['init', '-q', '-b', 'main']);
-  git(repoPath, ['config', 'user.email', 't@t.t']);
-  git(repoPath, ['config', 'user.name', 't']);
+  git(repoPath, ['config', '--local', 'user.email', 't@t.t']);
+  git(repoPath, ['config', '--local', 'user.name', 't']);
 }
 
 function commitAll(repoPath, message) {
