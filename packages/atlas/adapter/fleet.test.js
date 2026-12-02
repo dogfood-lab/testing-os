@@ -489,3 +489,30 @@ describe('atlas map --name and --baseline', () => {
     assert.match(unnamed.stdout, /or --name/);
   });
 });
+
+describe('atlas-fleet bin', () => {
+  const FLEET_BIN = fileURLToPath(new URL('../bin/atlas-fleet.js', import.meta.url));
+
+  /** @pins F-5c8496ab */
+  it('prints usage on --help/-h and rejects unexpected arguments on stderr with exit 2', () => {
+    const dataDir = scratch('atlas-fleet-help-');
+    const env = { ...process.env, ATLAS_DATA: dataDir, ATLAS_ASSETS: ASSETS };
+    for (const flag of ['--help', '-h']) {
+      const help = spawnSync(process.execPath, [FLEET_BIN, flag], { encoding: 'utf8', env });
+      assert.equal(help.status, 0, help.stdout + help.stderr);
+      assert.match(help.stdout, /Usage: atlas-fleet \[-h\|--help\]/);
+      assert.match(help.stdout, /ATLAS_DATA/);
+      assert.match(help.stdout, /ATLAS_ASSETS/);
+      assert.equal(help.stderr, '');
+    }
+    for (const bad of [['--unknown'], ['extra'], ['--port', '8080']]) {
+      const res = spawnSync(process.execPath, [FLEET_BIN, ...bad], { encoding: 'utf8', env });
+      assert.equal(res.status, 2, bad.join(' '));
+      assert.equal(res.stdout, '', bad.join(' '));
+      assert.equal(res.stderr, `atlas-fleet: unknown argument ${bad[0]}; atlas-fleet takes no arguments\nexit 2\n`);
+    }
+    const noArgs = spawnSync(process.execPath, [FLEET_BIN], { encoding: 'utf8', env });
+    assert.equal(noArgs.status, 2);
+    assert.match(noArgs.stdout, /^atlas-fleet: no fleet file at /);
+  });
+});

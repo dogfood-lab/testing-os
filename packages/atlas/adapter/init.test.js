@@ -232,6 +232,30 @@ describe('atlas init', () => {
       assert.equal(readFileSync(join(root, '.prettierignore'), 'utf8'), beforeIgnore);
     }
   });
+
+  /** @pins F-969e12f4 */
+  it('pads boundary columns cleanly and singularizes 1 file while keeping unassigned format unchanged', () => {
+    const root = scratch();
+    writeJson(join(root, 'package.json'), { name: 'aligned', workspaces: ['packages/*'] });
+    writeJson(join(root, 'packages', 'a', 'package.json'), { name: 'a', main: './index.js' });
+    writeJson(join(root, 'packages', 'longer-pkg', 'package.json'), { name: 'longer-pkg', main: './index.js' });
+    writeFileSync(join(root, 'packages', 'longer-pkg', 'index.js'), 'export const x = 1;\n');
+    writeFileSync(join(root, 'README.md'), '# Aligned\n');
+    commitTree(root);
+    const result = atlas(root, ['init']);
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    const lines = result.stdout.split('\n');
+    const rows = lines.filter((line) => line.startsWith('  ') && line.includes('  entry: '));
+    assert.equal(rows.length, 3);
+    const entryColumns = rows.map((line) => line.indexOf('entry: '));
+    assert.equal(new Set(entryColumns).size, 1, `expected aligned entry columns:\n${rows.join('\n')}`);
+    const aRow = rows.find((line) => line.trimStart().startsWith('a '));
+    assert.match(aRow, /\b1 file\b/);
+    assert.doesNotMatch(aRow, /\b1 files\b/);
+    const longerRow = rows.find((line) => line.trimStart().startsWith('longer-pkg '));
+    assert.match(longerRow, /\b2 files\b/);
+    assert.match(result.stdout, /\nunassigned {2}0 files\n/);
+  });
 });
 
 function existsBoundaries(root) {
