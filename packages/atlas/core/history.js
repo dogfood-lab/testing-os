@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { withoutGitLocation } from './git-env.js';
 
 /**
  * Churn counts every commit in the window, including merges and commits
@@ -8,7 +9,8 @@ import { spawnSync } from 'node:child_process';
  */
 
 function git(repo, args) {
-  const result = spawnSync('git', args, { cwd: repo, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  // F-639b9eb5: strip git location variables so history reads the explicit repo.
+  const result = spawnSync('git', args, { cwd: repo, encoding: 'utf8', env: withoutGitLocation(process.env), maxBuffer: 64 * 1024 * 1024 });
   if (result.status !== 0) return null;
   return result.stdout;
 }
@@ -215,7 +217,8 @@ export function analyzeHistory(commits, options) {
     appliedChangesetLimit: limit,
     churn: [...churn.entries()]
       .map(([path, row]) => ({ path, commits: row.commits, lines: row.lines }))
-      .sort((a, b) => (a.path < b.path ? -1 : 1)),
+      // F-3025a052: three-way comparator preserves strict weak ordering on equal paths.
+      .sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0)),
     pairs,
   };
 }

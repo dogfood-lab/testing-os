@@ -5,7 +5,7 @@
  * the service's own handling of the clone, not a remote's.
  */
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -26,6 +26,7 @@ import {
   runFleetOnce,
   servedShell,
   startFleetService,
+  unauthenticatedGitEnv,
 } from './fleet.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -332,6 +333,53 @@ describe('fleet server', () => {
     }
     for (const path of ['/atlas/llms.txt', '/indexes/atlas/llms.txt']) {
       assert.equal(await (await fetch(base + path)).text(), text, `${path}, where the branch keeps it`);
+    }
+  });
+
+  /** @pins F-23e2e3be */
+  it('returns 404 without crashing on missing assets, directories, or symlinks escaping atlasDir', async (t) => {
+    const repo = checkoutOf('doors', 'https://github.com/acme/doors.git');
+    const dataDir = scratch('atlas-fleet-data-');
+    const assetsCopy = scratch('atlas-fleet-assets-');
+    cpSync(ASSETS, assetsCopy, { recursive: true });
+    rmSync(join(assetsCopy, 'render.js'));
+    await once(dataDir, configFor([`  - path: ${JSON.stringify(repo)}`]));
+    const outside = scratch('atlas-fleet-outside-');
+    writeFileSync(join(outside, 'page.json'), '{"secret":"token-value"}\n');
+    const atlasDir = join(dataDir, 'atlas');
+    mkdirSync(join(atlasDir, 'acme', 'dir', 'page.json'), { recursive: true });
+    mkdirSync(join(atlasDir, 'acme'), { recursive: true });
+    symlinkSync(outside, join(atlasDir, 'acme', 'escape'), process.platform === 'win32' ? 'junction' : 'dir');
+
+    const server = createFleetServer({ dataDir, assetsDir: assetsCopy });
+    await new Promise((done) => server.listen(0, '127.0.0.1', done));
+    t.after(() => new Promise((done) => server.close(done)));
+    const base = `http://127.0.0.1:${server.address().port}`;
+
+    assert.equal((await fetch(`${base}/render.js`)).status, 404, 'missing asset returns 404');
+    assert.equal((await fetch(`${base}/atlas/acme/dir/page.json`)).status, 404, 'directory at data path returns 404');
+    const escaped = await fetch(`${base}/atlas/acme/escape/page.json`);
+    assert.equal(escaped.status, 404, 'junction escaping atlasDir is refused');
+    assert.doesNotMatch(await escaped.text(), /token-value/);
+    assert.equal((await fetch(`${base}/`)).status, 200, 'server remains healthy after refused reads');
+  });
+
+  /** @pins F-639b9eb5 */
+  it('strips git location variables from unauthenticatedGitEnv', () => {
+    const prevDir = process.env.GIT_DIR;
+    const prevCommon = process.env.GIT_COMMON_DIR;
+    process.env.GIT_DIR = '/decoy/.git';
+    process.env.GIT_COMMON_DIR = '/decoy/.git';
+    try {
+      const env = unauthenticatedGitEnv();
+      assert.equal(env.GIT_DIR, undefined);
+      assert.equal(env.GIT_COMMON_DIR, undefined);
+      assert.equal(env.GIT_TERMINAL_PROMPT, '0');
+    } finally {
+      if (prevDir === undefined) delete process.env.GIT_DIR;
+      else process.env.GIT_DIR = prevDir;
+      if (prevCommon === undefined) delete process.env.GIT_COMMON_DIR;
+      else process.env.GIT_COMMON_DIR = prevCommon;
     }
   });
 });

@@ -44,8 +44,6 @@ function dirLink(target, path) {
 function repo() {
   const root = tmp('atlas-junction-repo-');
   git(root, ['init', '-q']);
-  git(root, ['config', 'user.email', 'atlas@example.com']);
-  git(root, ['config', 'user.name', 'atlas']);
   writeFileSync(join(root, 'tracked.txt'), 'tracked\n');
   commitAll(root, 'first');
   return root;

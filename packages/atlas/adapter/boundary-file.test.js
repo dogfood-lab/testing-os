@@ -98,4 +98,19 @@ describe('atlas boundary file', () => {
     assert.equal(role.ok, false);
     assert.deepEqual(role.details, ['boundaries[0].role must be code, test, docs, config, site, or data']);
   });
+
+  /** @pins F-c07b1de1 */
+  it('rejects non-finite, non-positive, or empty window values instead of crashing atlas map', () => {
+    for (const badWindow of ['.nan', '.inf', '-.inf', '0', '-30', '""', 'true']) {
+      const root = repoWith(`window: ${badWindow}\nboundaries:\n  - name: pkg\n    globs: [pkg/**]\n`);
+      const doc = readBoundaryFile(root);
+      assert.equal(doc.ok, false, `window: ${badWindow} should be rejected`);
+      assert.deepEqual(doc.details, ['window must be a positive finite number or a non-empty string']);
+      const mapped = spawnSync(process.execPath, [CLI, 'map'], { cwd: root, encoding: 'utf8' });
+      assert.equal(mapped.status, 2);
+      assert.match(mapped.stdout, /ATLAS_BOUNDARY_FILE_INVALID/);
+    }
+    assert.equal(readBoundaryFile(repoWith('window: 90\nboundaries:\n  - name: pkg\n    globs: [pkg/**]\n')).ok, true);
+    assert.equal(readBoundaryFile(repoWith('window: "2026-01-01"\nboundaries:\n  - name: pkg\n    globs: [pkg/**]\n')).ok, true);
+  });
 });

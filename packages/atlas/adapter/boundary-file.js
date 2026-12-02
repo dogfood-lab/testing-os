@@ -77,6 +77,12 @@ function validate(doc) {
     if (!TOP_LEVEL.has(key) && !RETIRED_TOP_LEVEL.has(key)) return `unknown field ${key}`;
   }
   if (doc.summary != null && typeof doc.summary !== 'string') return 'summary must be a string';
+  // F-c07b1de1: reject non-finite/non-positive numeric windows (such as .nan/.inf) and invalid types.
+  if (doc.window != null) {
+    const validNumber = typeof doc.window === 'number' && Number.isFinite(doc.window) && doc.window > 0;
+    const validString = typeof doc.window === 'string' && doc.window.trim() !== '';
+    if (!validNumber && !validString) return 'window must be a positive finite number or a non-empty string';
+  }
   if (!Array.isArray(doc.boundaries)) return 'boundaries must be an array';
   const names = new Set();
   for (let i = 0; i < doc.boundaries.length; i += 1) {

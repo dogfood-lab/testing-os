@@ -1,4 +1,7 @@
 import { spawnSync } from 'node:child_process';
+import { LOCATION_VARIABLES, withoutGitLocation } from '../core/git-env.js';
+
+export { LOCATION_VARIABLES, withoutGitLocation };
 
 /**
  * The only way the sidecar runs git. It reads and never writes: each call is
@@ -31,22 +34,7 @@ const MAX_BUFFER = 64 * 1024 * 1024;
 
 export const READ_ONLY_ENV = Object.freeze({ GIT_NO_LAZY_FETCH: '1', GIT_OPTIONAL_LOCKS: '0', GIT_TERMINAL_PROMPT: '0' });
 
-/**
- * The variables that tell git which repository to use instead of the
- * directory it runs in. The sidecar chooses a repository by its directory
- * alone (docs/atlas-buildup.spec.md, slice AN), so none of them reaches a
- * git it starts: a GIT_DIR in the environment the host started the server
- * with would answer every question from another repository.
- */
-export const LOCATION_VARIABLES = Object.freeze(['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY',
-  'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_COMMON_DIR', 'GIT_NAMESPACE']);
-
-/** An environment without git's location variables, however Windows spells their case. */
-export function withoutGitLocation(env) {
-  const out = { ...env };
-  for (const key of Object.keys(out)) if (LOCATION_VARIABLES.includes(key.toUpperCase())) delete out[key];
-  return out;
-}
+// F-639b9eb5: shared LOCATION_VARIABLES and withoutGitLocation live in ../core/git-env.js.
 
 // show and diff never run a program a repository's attributes name: no
 // textconv filter and no external diff. A clone carries no driver, but a

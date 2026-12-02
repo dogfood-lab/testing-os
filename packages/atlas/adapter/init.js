@@ -157,7 +157,8 @@ export function initCommand(repo, argv) {
   mkdirSync(join(repo, 'atlas'), { recursive: true });
   const text = stringify({ summary: '', boundaries });
   writeArtifactSync(file, text.endsWith('\n') ? text : `${text}\n`);
-  const unassigned = mapped.unassigned.filter((file) => !inAtlas(file.path)).sort((a, b) => (a.path < b.path ? -1 : 1));
+  // F-3025a052: three-way comparator preserves strict weak ordering on equal paths.
+  const unassigned = mapped.unassigned.filter((file) => !inAtlas(file.path)).sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
   const lines = ['atlas init', `proposed ${boundaries.length} boundaries from ${source}`, ''];
   for (const boundary of boundaries) {
     const live = byName.get(boundary.name);

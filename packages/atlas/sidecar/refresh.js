@@ -172,7 +172,8 @@ export function createRefresher({ spawnWorker = forkWorker, env = process.env, n
         }
         return { name: entry.name, finishedAt: meta?.finishedAt ?? '' };
       })
-      .sort((a, b) => (a.finishedAt < b.finishedAt ? 1 : -1));
+      // F-3025a052: strict weak ordering descending by finishedAt, tie-broken deterministically by name.
+      .sort((a, b) => (b.finishedAt < a.finishedAt ? -1 : b.finishedAt > a.finishedAt ? 1 : a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
     for (const stale of snapshots.slice(KEPT)) remove(resolve(dir, stale.name));
   }
 

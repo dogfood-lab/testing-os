@@ -5,6 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
+import { withoutGitLocation } from '../core/git-env.js';
 
 const CLI = fileURLToPath(new URL('../cli.js', import.meta.url));
 const HOST = resolve(dirname(fileURLToPath(import.meta.url)), '../../../fixtures/atlas/host');
@@ -12,7 +13,7 @@ const roots = [];
 let golden;
 
 function git(cwd, args) {
-  const result = spawnSync('git', args, { cwd, encoding: 'utf8' });
+  const result = spawnSync('git', args, { cwd, encoding: 'utf8', env: withoutGitLocation(process.env) });
   if (result.status !== 0) throw new Error(`${args.join(' ')}\n${result.stderr || result.stdout}`);
   return result.stdout;
 }
@@ -32,7 +33,7 @@ function cloneOf(depth) {
   const args = ['clone'];
   if (depth) args.push('--depth', String(depth));
   args.push(golden, dest);
-  const result = spawnSync('git', ['-c', 'core.autocrlf=false', ...args], { encoding: 'utf8' });
+  const result = spawnSync('git', ['-c', 'core.autocrlf=false', ...args], { cwd: tmpdir(), encoding: 'utf8', env: withoutGitLocation(process.env) });
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
   return dest;
 }
