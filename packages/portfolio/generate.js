@@ -12,9 +12,9 @@
  *   node tools/portfolio/generate.js --output /tmp/portfolio.json
  */
 
-import { readFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdirSync, existsSync, realpathSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import yaml from 'js-yaml';
 
@@ -592,6 +592,23 @@ function main() {
 // the importing process. Sibling packages/report/build-submission.js uses an endsWith
 // guard; we use the stricter file-URL form because the bin entry resolves through a
 // shim and `process.argv[1]` may be the absolute path, not the package-relative one.
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+// F-690964a1: resolve symlinks on process.argv[1] (and import.meta.url) so
+// invoking `portfolio` via a node_modules/.bin symlink executes main().
+const isMain = (() => {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  let selfPath;
+  try {
+    selfPath = realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    selfPath = fileURLToPath(import.meta.url);
+  }
+  try {
+    return pathToFileURL(realpathSync(resolve(entry))).href === pathToFileURL(selfPath).href;
+  } catch {
+    return pathToFileURL(resolve(entry)).href === pathToFileURL(selfPath).href;
+  }
+})();
+if (isMain) {
   main();
 }

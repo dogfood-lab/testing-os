@@ -41,7 +41,7 @@
  *       submission.
  */
 
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, statSync, realpathSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
@@ -270,11 +270,25 @@ function summarizePolicySchemaErrors(errors) {
   return trimmed.join('; ') + ellipsis;
 }
 
+// F-0537e620: cap policy YAML reads at 8 MiB before buffering and parse with
+// yaml.CORE_SCHEMA (matching cli-lint.js) so untrusted policies under
+// VERIFY_REPO_ROOT cannot trigger YAML 1.1 merge-key (`<<`) expansion DoS
+// or diverge from `dogfood-verify lint`.
+const MAX_YAML_BYTES = 8 * 1024 * 1024;
+
+function loadPolicyYaml(filePath, kind) {
+  const { size } = statSync(filePath);
+  if (size > MAX_YAML_BYTES) {
+    throw new Error(`${kind} policy YAML exceeds ${MAX_YAML_BYTES}-byte cap (${size} bytes)`);
+  }
+  return yaml.load(readFileSync(filePath, 'utf-8'), { schema: yaml.CORE_SCHEMA });
+}
+
 function loadPolicies(submission, repoRoot) {
   const globalPath = join(repoRoot, 'policies', 'global-policy.yaml');
   let globalPolicy;
   try {
-    globalPolicy = yaml.load(readFileSync(globalPath, 'utf-8'));
+    globalPolicy = loadPolicyYaml(globalPath, 'global');
   } catch (e) {
     throw new OperatorError(`global policy unreadable: ${globalPath} — ${e.message}`,
       'run from the testing-os repo root, or set VERIFY_REPO_ROOT to it');
@@ -317,7 +331,7 @@ function loadPolicies(submission, repoRoot) {
       // divergences.
       if (existsSync(repoPath)) {
         try {
-          repoPolicy = yaml.load(readFileSync(repoPath, 'utf-8'));
+          repoPolicy = loadPolicyYaml(repoPath, 'repo');
         } catch (e) {
           repoPolicy = { __torn: true, reason: e && e.message ? e.message : String(e), path: repoPath };
         }
@@ -545,7 +559,17 @@ export async function main(argv, io = {}) {
 }
 
 // --- CLI entrypoint ---
-const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(__dirname, 'cli.js');
+// F-ea3ef126: resolve symlinks on process.argv[1] so npm .bin symlinks
+// (`dogfood-verify`) execute instead of silently exiting 0.
+const isMain = (() => {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return realpathSync(resolve(entry)) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return resolve(entry) === fileURLToPath(import.meta.url);
+  }
+})();
 if (isMain) {
   main(process.argv.slice(2)).then((code) => process.exit(code));
 }
