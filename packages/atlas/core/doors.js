@@ -1450,7 +1450,8 @@ function unrolled(lines, depth = 0, expand = () => null, via = null) {
       return found == null ? [{ word, glob: null }] : found.map((value) => ({ word: value, glob: word }));
     });
     const words = passes.map((pass) => pass.word);
-    if (tokens[0] !== 'for' || tokens[2] !== 'in' || depth > 2 || words.length === 0 || words.some((word) => /[$*?[{`]/.test(word))) {
+    // F-39c37cd5: require a valid shell identifier for the loop variable before building a RegExp.
+    if (tokens[0] !== 'for' || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(tokens[1] ?? '') || tokens[2] !== 'in' || depth > 2 || words.length === 0 || words.some((word) => /[$*?[{`]/.test(word))) {
       out.push(tokens);
       continue;
     }
@@ -1467,7 +1468,7 @@ function unrolled(lines, depth = 0, expand = () => null, via = null) {
       .map((line) => (line[0] === 'do' ? line.slice(1) : line))
       .filter((line) => line.length > 0);
     const name = tokens[1];
-    const spelled = (word, value) => word.replaceAll(`\${${name}}`, value).replace(new RegExp(`\\$${name}(?![A-Za-z0-9_])`, 'g'), value);
+    const spelled = (word, value) => word.replaceAll(`\${${name}}`, value).replace(new RegExp(`\\$${name}(?![A-Za-z0-9_])`, 'g'), () => value);
     for (const { word: value, glob } of passes) {
       out.push([LOOP_TURN, words.indexOf(value), glob ?? via]);
       out.push(...unrolled(body.map((line) => line.map((word) => spelled(word, value))), depth + 1, expand, glob ?? via));

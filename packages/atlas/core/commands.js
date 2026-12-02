@@ -402,7 +402,13 @@ function shellSegment(segment) {
       }
     } else source += ch.replace(/[.+^${}()|\\]/g, '\\$&');
   }
-  const re = new RegExp(`^${source}$`);
+  let re;
+  try {
+    // F-4b9819b7: invalid bracket expressions (such as reversed ranges [z-a]) match nothing instead of throwing SyntaxError.
+    re = new RegExp(`^${source}$`);
+  } catch {
+    return () => false;
+  }
   const dotted = segment.startsWith('.');
   return (name) => (dotted || !name.startsWith('.')) && re.test(name);
 }

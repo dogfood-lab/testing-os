@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { withoutGitLocation } from './git-env.js';
+import { isValidWindowStart, withoutGitLocation } from './git-env.js';
 
 /**
  * Churn counts every commit in the window, including merges and commits
@@ -140,8 +140,13 @@ function parseNumstat(text) {
 export function readCommits(repo, { since, start } = {}) {
   const args = ['log', '-m', '--numstat', '--find-renames', '-M', '--pretty=format:@@@%n%H%n%P'];
   if (since) args.push(`--since=${since}`);
-  if (start) args.push(`${start}..HEAD`);
-  else args.push('HEAD');
+  // F-06ad92de: validate start and separate options from revisions with --end-of-options.
+  if (start != null && start !== '') {
+    if (!isValidWindowStart(start)) return null;
+    args.push('--end-of-options', `${start}..HEAD`);
+  } else {
+    args.push('--end-of-options', 'HEAD');
+  }
   const text = git(repo, args);
   if (text == null) return null;
   return parseNumstat(text);
@@ -263,9 +268,15 @@ function parseAuthored(text) {
 export function readAuthorship(repo, { since = null, start = null } = {}) {
   const args = ['log', '--no-merges', '--no-renames', '--name-only', '--format=@@@%n%an%n%ae'];
   if (since) args.push(`--since=${since}`);
-  args.push(start ? `${start}..HEAD` : 'HEAD');
+  // F-06ad92de: validate start and separate options from revisions with --end-of-options.
+  if (start != null && start !== '') {
+    if (!isValidWindowStart(start)) return null;
+    args.push('--end-of-options', `${start}..HEAD`);
+  } else {
+    args.push('--end-of-options', 'HEAD');
+  }
   const window = git(repo, args);
-  const adds = git(repo, ['log', '--diff-filter=A', '--no-renames', '--name-only', '--format=@@@%n%an%n%ae', 'HEAD']);
+  const adds = git(repo, ['log', '--diff-filter=A', '--no-renames', '--name-only', '--format=@@@%n%an%n%ae', '--end-of-options', 'HEAD']);
   if (window == null || adds == null) return null;
   const addedBy = new Map();
   // git log lists newest first, so the last add of a path is its first.

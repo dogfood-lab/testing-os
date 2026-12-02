@@ -159,4 +159,13 @@ describe('the floor across maps', () => {
     }
     assert.equal(parametersFrom({ window: 90 }).windowDays, 90);
   });
+
+  /** @pins F-06ad92de */
+  it('drops unsafe string window values from pinnedStart while forwarding valid refs and dates', () => {
+    for (const bad of ['--output=/tmp/evil', ' -n1', 'HEAD --output=evil', 'HEAD\n--output=evil', 'a..b', 'bad$ref']) {
+      assert.equal(parametersFrom({ window: bad }).pinnedStart, null, JSON.stringify(bad));
+    }
+    assert.equal(parametersFrom({ window: 'v1.0.0' }).pinnedStart, 'v1.0.0');
+    assert.equal(parametersFrom({ window: '2026-01-01' }).pinnedStart, '2026-01-01');
+  });
 });

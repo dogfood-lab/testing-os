@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { isValidWindowStart } from '../core/git-env.js';
 import { SOURCE_EXTENSIONS, SOURCE_FILE_REACH, SOURCE_FILE_RISE, isBotIdentity, isSourcePath, loadHistory, readAuthorship } from '../core/history.js';
 
 const CHURN_DEFINITION = 'commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.';
@@ -19,8 +20,9 @@ export function parametersFrom(document) {
   const window = document?.window;
   return {
     // F-c07b1de1: require finite positive windowDays instead of propagating NaN/Infinity/<=0.
+    // F-06ad92de: only forward pinnedStart when window passes ref/date validation.
     windowDays: typeof window === 'number' && Number.isFinite(window) && window > 0 ? window : 180,
-    pinnedStart: typeof window === 'string' && window.trim() ? window.trim() : null,
+    pinnedStart: isValidWindowStart(window) ? window : null,
     changeset: numberOr(thresholds.changeset, 50),
     changesetFraction: numberOr(thresholds.changesetFraction, 0.25),
     shared: numberOr(thresholds.shared, 10),

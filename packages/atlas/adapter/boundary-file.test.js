@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -112,5 +112,22 @@ describe('atlas boundary file', () => {
     }
     assert.equal(readBoundaryFile(repoWith('window: 90\nboundaries:\n  - name: pkg\n    globs: [pkg/**]\n')).ok, true);
     assert.equal(readBoundaryFile(repoWith('window: "2026-01-01"\nboundaries:\n  - name: pkg\n    globs: [pkg/**]\n')).ok, true);
+  });
+
+  /** @pins F-06ad92de */
+  it('rejects string windows with leading dashes, whitespace, control characters, or invalid refs before git log runs', () => {
+    for (const badWindow of ['"--output=injected.txt"', '"-n 1"', '" --output=injected.txt"', '"HEAD --output=x"', '"HEAD\\n--output=x"', '"bad$ref"', '"a..b"']) {
+      const root = repoWith(`window: ${badWindow}\nboundaries:\n  - name: pkg\n    globs: [pkg/**]\n`);
+      const doc = readBoundaryFile(root);
+      assert.equal(doc.ok, false, `window: ${badWindow} should be rejected`);
+      assert.deepEqual(doc.details, ['window must be a positive finite number or a valid ref or ISO date']);
+      const mapped = spawnSync(process.execPath, [CLI, 'map'], { cwd: root, encoding: 'utf8' });
+      assert.equal(mapped.status, 2);
+      assert.match(mapped.stdout, /ATLAS_BOUNDARY_FILE_INVALID/);
+      assert.equal(existsSync(join(root, 'injected.txt')), false);
+    }
+    for (const goodWindow of ['"v1.0.0"', '"origin/main"', '"HEAD~3"', '"2026-01-01T00:00:00Z"']) {
+      assert.equal(readBoundaryFile(repoWith(`window: ${goodWindow}\nboundaries:\n  - name: pkg\n    globs: [pkg/**]\n`)).ok, true, goodWindow);
+    }
   });
 });

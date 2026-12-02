@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
+import { isValidWindowStart } from '../core/git-env.js';
 
 const TOP_LEVEL = new Set(['summary', 'window', 'thresholds', 'boundaries']);
 const BOUNDARY_FIELDS = new Set(['name', 'globs', 'role', 'rebaseline']);
@@ -78,10 +79,14 @@ function validate(doc) {
   }
   if (doc.summary != null && typeof doc.summary !== 'string') return 'summary must be a string';
   // F-c07b1de1: reject non-finite/non-positive numeric windows (such as .nan/.inf) and invalid types.
+  // F-06ad92de: reject string windows with leading dashes, whitespace, control characters, or invalid ref/date forms.
   if (doc.window != null) {
     const validNumber = typeof doc.window === 'number' && Number.isFinite(doc.window) && doc.window > 0;
     const validString = typeof doc.window === 'string' && doc.window.trim() !== '';
     if (!validNumber && !validString) return 'window must be a positive finite number or a non-empty string';
+    if (typeof doc.window === 'string' && !isValidWindowStart(doc.window)) {
+      return 'window must be a positive finite number or a valid ref or ISO date';
+    }
   }
   if (!Array.isArray(doc.boundaries)) return 'boundaries must be an array';
   const names = new Set();

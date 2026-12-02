@@ -73,6 +73,13 @@ describe('command reader', () => {
       { path: 'tools/b.py', matched: true, via: 'ruff', runKind: 'checks' },
     ]);
   });
+
+  /** @pins F-4b9819b7 */
+  it('treats invalid character-class globs such as reversed ranges as unmatched instead of throwing', () => {
+    assert.deepEqual(repo.shellGlob('', 'tools/[z-a].js'), []);
+    assert.deepEqual(repo.shellGlob('', '[9-0]'), []);
+    assert.deepEqual(runs(repo, 'node tools/[z-a].js && node tools/a.js'), [{ path: 'tools/a.js' }]);
+  });
 });
 
 describe('failure conditions', () => {
