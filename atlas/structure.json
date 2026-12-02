@@ -29,7 +29,7 @@
           "path": ".github/workflows/ingest.yml"
         },
         {
-          "hash": "06669ce7671ca6746cf3b5ac05059d4716153789f1e47ece0060b4c4918f029c",
+          "hash": "d9d5e5ab7aa4eaae3472ad4f64994d3ee73e7eff4eb321497b7889b6f2948bab",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -37,7 +37,7 @@
           "path": ".github/workflows/release.yml"
         },
         {
-          "hash": "473ac6e4d0cb764faa1e55aada009ed090052f7c3c0a33cdbadfea791e41cd3e",
+          "hash": "e8c95add8fe3011c7e3970244558214bbf58991c2b61cd61899567f10b29728d",
           "path": ".github/workflows/self-dogfood.yml"
         }
       ],
@@ -159,15 +159,15 @@
             {
               "in": "readBoundaryFile",
               "kind": "catch",
-              "line": 20
+              "line": 21
             },
             {
               "in": "readBoundaryFile",
               "kind": "catch",
-              "line": 27
+              "line": 28
             }
           ],
-          "hash": "f6ceb29ccf9fbccb0da4deb49af54c9b1fafdf240743459755cadae5107282f7",
+          "hash": "2329a184c790345711294d3a8f0621c68b0298cb7fb5e3952fdb55c03077e14a",
           "importNames": [
             {
               "form": "import",
@@ -182,6 +182,9 @@
               "typeOnly": false
             }
           ],
+          "importsFiles": [
+            "packages/atlas/core/git-env.js"
+          ],
           "packages": [
             {
               "manifest": "packages/atlas/package.json",
@@ -191,7 +194,7 @@
           "path": "packages/atlas/adapter/boundary-file.js"
         },
         {
-          "hash": "52b90cce6eb491aa55d55e93f2454d4ef0f3f24272a60f6c78812e589f8cae68",
+          "hash": "ac2081c889aa6daa42011e47c5c0f8bca7417ea51301af7d810157c9547900b5",
           "importsFiles": [
             "packages/atlas/adapter/boundary-file.js"
           ],
@@ -3526,22 +3529,23 @@
             {
               "in": "buildStatistics",
               "kind": "catch",
-              "line": 178
+              "line": 180
             },
             {
               "in": "statisticsProblem",
               "kind": "catch",
-              "line": 268
+              "line": 270
             }
           ],
-          "hash": "e0808d9db74e054154ea3a36ae8dc3dc0626991789dad871e9d4632558589377",
+          "hash": "ffd07c0b88f0870b89731374758f60c126a8b750752d13e2842d18ef2b3d2d8e",
           "importsFiles": [
+            "packages/atlas/core/git-env.js",
             "packages/atlas/core/history.js"
           ],
           "path": "packages/atlas/adapter/statistics.js"
         },
         {
-          "hash": "aa48e2fabd71b2fcd3dea9268dc3a5bc71894d333ef93a0da36eac232a0e9756",
+          "hash": "b7a98d0a850abf2ccfa13691f7e203e7cbcb6e5954c03fed93f3e4f2de19b708",
           "importOrder": [
             "packages/atlas/core/git-env.js",
             "packages/atlas/adapter/statistics.js"
@@ -4277,27 +4281,32 @@
               "line": 204
             },
             {
+              "in": "shellSegment",
+              "kind": "catch",
+              "line": 409
+            },
+            {
               "in": "tauriApp",
               "kind": "catch",
-              "line": 2096
+              "line": 2102
             },
             {
               "in": "instructionWords",
               "kind": "catch",
-              "line": 2146
+              "line": 2152
             },
             {
               "in": "patternOf",
               "kind": "catch",
-              "line": 2308
+              "line": 2314
             },
             {
               "in": "pnpmWorkspaceGlobs",
               "kind": "catch",
-              "line": 2738
+              "line": 2744
             }
           ],
-          "hash": "7a134a4efe36fca57953a149d9f5fde13566517acf5e6c3ad18022ed47e83591",
+          "hash": "32ac1c5e05dde6009380ff51f65c7a24764f06dc0939b318add6a19034520bc6",
           "importNames": [
             {
               "form": "import",
@@ -4355,7 +4364,7 @@
           "path": "packages/atlas/core/commands.js"
         },
         {
-          "hash": "241f666121b595193de98a0efaa83395fb22ee2b8cb41b1b4bf7448b427d1d2a",
+          "hash": "6e2f325e94bea0705518870c565a424c29ff81ac74406a619e851dc56df3ed8d",
           "importsFiles": [
             "packages/atlas/core/commands.js",
             "packages/atlas/core/doors.js",
@@ -4532,7 +4541,7 @@
               "line": 345
             }
           ],
-          "hash": "f3ed152a3577af1c1b37427d9b71c0a96739ac13d3a2b8900754b7573ca41c91",
+          "hash": "c54c2a34b6debf6798dc0737d5f04fb30083cc6f8e96a40b8851950812cf3aad",
           "importNames": [
             {
               "form": "import",
@@ -4595,11 +4604,11 @@
           "path": "packages/atlas/core/doors.js"
         },
         {
-          "hash": "144caa305a3b0c737d97e83cd514a00b71db8129721760c61cb320fe71a7fc73",
+          "hash": "4a6d2e6672b01ca05047f2e51b0896c85e9a4f073961eded3d83e7ae13f3b4d1",
           "importNames": [
             {
               "form": "import",
-              "line": 5,
+              "line": 6,
               "names": [
                 {
                   "name": "parse"
@@ -4843,9 +4852,11 @@
         },
         {
           "exports": [
+            "isRefShaped",
+            "isValidWindowStart",
             "withoutGitLocation"
           ],
-          "hash": "eceb99973de1540dcc706c1c919b8777a9e25b06899866a2f214ea7eb3dfa324",
+          "hash": "06116c3a11eb8661faff1399af1d6a5666622348ba4e58a389b8a86eddef09df",
           "path": "packages/atlas/core/git-env.js"
         },
         {
@@ -5000,14 +5011,14 @@
             "trackedCount",
             "windowStart"
           ],
-          "hash": "5aa156e5ac7c0cdaab8a4b8851c60a6178aa0ee4194f5f9f96bd57d68949d741",
+          "hash": "ef1b6064cb89b074a4ed46f03e8606e4a3a4e2caeb476a346ac81da29f0a1f2e",
           "importsFiles": [
             "packages/atlas/core/git-env.js"
           ],
           "path": "packages/atlas/core/history.js"
         },
         {
-          "hash": "8730fb3158e0fd5393373c65effe79bcbfaa10e9789104c28a433851de97d841",
+          "hash": "49a76b9622a178360e749c41d0ffb0afc39fce285d4bed04ea8e1c002ff49bbb",
           "importsFiles": [
             "packages/atlas/core/git-env.js",
             "packages/atlas/core/history.js"
@@ -6971,7 +6982,6 @@
             "git",
             "head",
             "inHistory",
-            "isRefShaped",
             "isShallow",
             "topLevel",
             "trackedAt",
@@ -6982,15 +6992,15 @@
             {
               "in": "git",
               "kind": "throw",
-              "line": 51
+              "line": 39
             },
             {
               "in": "topLevel",
               "kind": "catch",
-              "line": 70
+              "line": 58
             }
           ],
-          "hash": "367ce7f49aeeba73bf0e94890c464bf7d48c940803b020011b85bc11cf1fd488",
+          "hash": "28ce46ab55f0dd9b0004abc6db0b5070ab8233ac9756f684532baddfe017a4c6",
           "importsFiles": [
             "packages/atlas/core/git-env.js"
           ],
@@ -21490,7 +21500,7 @@
               "line": 46
             }
           ],
-          "hash": "32c322196cf189ab92064f0844bfe07b87b9bd50a9d84ba62e7ee79f64f78134",
+          "hash": "e646ba3c2c8687b31f7932e9a5c75f35b53b26fdcdec4baf2c907c22fdb54bd0",
           "path": "packages/dogfood-swarm/lib/win-cmd.js"
         },
         {
@@ -22796,7 +22806,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "408c76c06a6f492eb2165d40d7344a198b3d78a762317bf90f8bfedaeb3dee65",
+          "hash": "4ecdc75b397d0bc06017b1bccf0ed56b0bf3b893f036d6570112308ba6410407",
           "importOrder": [
             "packages/dogfood-swarm/test-support/strip-comments.js",
             "packages/dogfood-swarm/lib/verify/adapters/node.js",
@@ -22806,6 +22816,7 @@
             "packages/dogfood-swarm/lib/verify/registry.js",
             "packages/dogfood-swarm/commands/verify.js",
             "packages/dogfood-swarm/lib/verify/runner.js",
+            "packages/dogfood-swarm/lib/win-cmd.js",
             "packages/dogfood-swarm/db/connection.js",
             "packages/dogfood-swarm/lib/domains.js"
           ],
@@ -22819,6 +22830,7 @@
             "packages/dogfood-swarm/lib/verify/adapters/rust.js",
             "packages/dogfood-swarm/lib/verify/registry.js",
             "packages/dogfood-swarm/lib/verify/runner.js",
+            "packages/dogfood-swarm/lib/win-cmd.js",
             "packages/dogfood-swarm/test-support/strip-comments.js"
           ],
           "path": "packages/dogfood-swarm/verify.test.js",
@@ -46045,8 +46057,8 @@
     },
     {
       "dynamicReads": 1,
-      "dynamicSpawns": 0,
-      "dynamicSpawnsInTests": 0,
+      "dynamicSpawns": 1,
+      "dynamicSpawnsInTests": 1,
       "dynamicWrites": 1,
       "entryPoints": [
         "packages/ingest/run.js"
@@ -46453,7 +46465,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "2cb7d4673ff67a8bc8bce80aeb74b088f8d75668a0d648f06aa607c05283c8d0",
+          "hash": "4d5de822247c5e5587f629a91c460211fbcf235ccbe4f6828c56194f34ae0aee",
           "path": "packages/ingest/equals-form-args.test.js",
           "spawns": [
             "packages/ingest/run.js"
@@ -47828,60 +47840,64 @@
             {
               "in": "ingest",
               "kind": "throw",
-              "line": 320
+              "line": 321
             },
             {
               "in": "ingest",
               "kind": "catch",
-              "line": 384
+              "line": 385
             },
             {
               "in": "ingest",
               "kind": "catch",
-              "line": 503
+              "line": 504
             },
             {
               "in": "ingest",
               "kind": "throw",
-              "line": 529
+              "line": 530
             },
             {
               "in": "ingest",
               "kind": "catch",
-              "line": 591
+              "line": 592
             },
             {
               "in": "verifyOnly",
               "kind": "throw",
-              "line": 679
+              "line": 680
             },
             {
               "in": "verifyOnly",
               "kind": "catch",
-              "line": 777
+              "line": 778
             },
             {
               "kind": "catch",
-              "line": 986
+              "line": 881
             },
             {
               "kind": "catch",
-              "line": 1169
+              "line": 996
             },
             {
               "kind": "catch",
-              "line": 1230
+              "line": 1179
             },
             {
               "kind": "catch",
-              "line": 1404
+              "line": 1240
+            },
+            {
+              "kind": "catch",
+              "line": 1414
             }
           ],
-          "hash": "7c0f1cd98bfb7f2ecdafbd248ef1f810f943d985ff96c04f91be88bc872f4cb4",
+          "hash": "1e1624e3d87ea1582aa02f69d6d5de6340d09c85f31b2fd33fcbf9bb5a26cec6",
           "importNames": [
             {
               "form": "import",
-              "line": 24,
+              "line": 25,
               "names": [
                 {
                   "name": "verify"
@@ -47893,7 +47909,7 @@
             },
             {
               "form": "import",
-              "line": 25,
+              "line": 26,
               "names": [
                 {
                   "name": "stubProvenance"
@@ -47908,7 +47924,7 @@
             },
             {
               "form": "import",
-              "line": 26,
+              "line": 27,
               "names": [
                 {
                   "name": "logStage"
@@ -47945,7 +47961,7 @@
             {
               "calls": [
                 {
-                  "line": 71,
+                  "line": 72,
                   "name": "provenanceForProvider",
                   "target": {
                     "file": "packages/verify/validators/provenance.js"
@@ -47960,7 +47976,7 @@
             {
               "calls": [
                 {
-                  "line": 144,
+                  "line": 145,
                   "name": "githubScenarioFetcher",
                   "target": {
                     "file": "packages/ingest/load-context.js"
@@ -47976,7 +47992,7 @@
             {
               "calls": [
                 {
-                  "line": 144,
+                  "line": 145,
                   "name": "githubScenarioFetcher",
                   "target": {
                     "file": "packages/ingest/load-context.js"
@@ -47991,7 +48007,7 @@
             {
               "calls": [
                 {
-                  "line": 250,
+                  "line": 251,
                   "name": "logStage",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/log-stage.js"
@@ -48006,7 +48022,7 @@
             {
               "calls": [
                 {
-                  "line": 250,
+                  "line": 251,
                   "name": "logStage",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/log-stage.js"
@@ -48033,7 +48049,7 @@
                       "via": "isRetryableRejection"
                     }
                   ],
-                  "line": 383,
+                  "line": 384,
                   "name": "isDuplicate",
                   "target": {
                     "file": "packages/ingest/persist.js"
@@ -48049,7 +48065,7 @@
                       }
                     }
                   ],
-                  "line": 403,
+                  "line": 404,
                   "name": "loadGlobalPolicy",
                   "target": {
                     "file": "packages/ingest/load-context.js"
@@ -48080,7 +48096,7 @@
                       }
                     }
                   ],
-                  "line": 404,
+                  "line": 405,
                   "name": "loadRepoPolicy",
                   "target": {
                     "file": "packages/ingest/load-context.js"
@@ -48099,7 +48115,7 @@
                       "target": null
                     }
                   ],
-                  "line": 430,
+                  "line": 431,
                   "name": "loadScenarios",
                   "target": {
                     "file": "packages/ingest/load-context.js"
@@ -48162,7 +48178,7 @@
                       }
                     }
                   ],
-                  "line": 437,
+                  "line": 438,
                   "name": "verify",
                   "target": {
                     "file": "packages/verify/index.js"
@@ -48216,7 +48232,7 @@
                       }
                     }
                   ],
-                  "line": 502,
+                  "line": 503,
                   "name": "writeRecord",
                   "target": {
                     "file": "packages/ingest/persist.js"
@@ -48257,7 +48273,7 @@
                       "via": "commitGroupRename"
                     }
                   ],
-                  "line": 582,
+                  "line": 583,
                   "name": "rebuildIndexes",
                   "target": {
                     "file": "packages/ingest/rebuild-indexes.js"
@@ -48272,7 +48288,7 @@
             {
               "calls": [
                 {
-                  "line": 250,
+                  "line": 251,
                   "name": "logStage",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/log-stage.js"
@@ -48280,35 +48296,35 @@
                   "via": "logStage"
                 },
                 {
-                  "line": 699,
+                  "line": 700,
                   "name": "loadGlobalPolicy",
                   "target": {
                     "file": "packages/ingest/load-context.js"
                   }
                 },
                 {
-                  "line": 700,
+                  "line": 701,
                   "name": "loadRepoPolicy",
                   "target": {
                     "file": "packages/ingest/load-context.js"
                   }
                 },
                 {
-                  "line": 718,
+                  "line": 719,
                   "name": "loadScenarios",
                   "target": {
                     "file": "packages/ingest/load-context.js"
                   }
                 },
                 {
-                  "line": 725,
+                  "line": 726,
                   "name": "verify",
                   "target": {
                     "file": "packages/verify/index.js"
                   }
                 },
                 {
-                  "line": 776,
+                  "line": 777,
                   "name": "computeRecordPath",
                   "target": {
                     "file": "packages/ingest/persist.js"
@@ -48323,7 +48339,7 @@
             {
               "calls": [
                 {
-                  "line": 250,
+                  "line": 251,
                   "name": "logStage",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/log-stage.js"
@@ -48956,8 +48972,8 @@
     },
     {
       "dynamicReads": 4,
-      "dynamicSpawns": 0,
-      "dynamicSpawnsInTests": 0,
+      "dynamicSpawns": 1,
+      "dynamicSpawnsInTests": 1,
       "dynamicWrites": 0,
       "entryPoints": [
         "packages/portfolio/generate.js"
@@ -49053,9 +49069,17 @@
               "in": "main",
               "kind": "catch",
               "line": 482
+            },
+            {
+              "kind": "catch",
+              "line": 603
+            },
+            {
+              "kind": "catch",
+              "line": 608
             }
           ],
-          "hash": "94bc1169fdb33e6d8eb36413cfa92918071ea4d69d6d095ee34b22eb69aba6ce",
+          "hash": "299c13c0bb15cedbaf34512cda1a1f7177112b693015a52bab5b2db879fa7abf",
           "importNames": [
             {
               "form": "import",
@@ -49157,7 +49181,7 @@
           ]
         },
         {
-          "hash": "97bb85a8efa186e31e57ca8ea3d2c5be15eb1b4b0681cef32fa3ba3b5f5d55f8",
+          "hash": "b4f32b3df7265249903d2f2b00a238539e412668144238ae7d3e7a77a9ce8c75",
           "importsFiles": [
             "packages/portfolio/generate.js"
           ],
@@ -50359,55 +50383,55 @@
             {
               "in": "parseArgs",
               "kind": "throw",
-              "line": 171
+              "line": 173
             },
             {
               "in": "readScenarioResults",
               "kind": "catch",
-              "line": 184
+              "line": 186
             },
             {
               "in": "readScenarioResults",
               "kind": "throw",
-              "line": 189
+              "line": 191
             },
             {
               "in": "statusFormat",
               "kind": "throw",
-              "line": 207
+              "line": 209
             },
             {
               "in": "runStatusCommand",
               "kind": "catch",
-              "line": 225
+              "line": 227
             },
             {
               "in": "runStatusCommand",
               "kind": "catch",
-              "line": 247
+              "line": 249
             },
             {
               "in": "run",
               "kind": "catch",
-              "line": 266
+              "line": 268
             },
             {
               "in": "run",
               "kind": "catch",
-              "line": 295
+              "line": 297
             },
             {
               "in": "run",
               "kind": "catch",
-              "line": 359
+              "line": 361
             },
             {
               "in": "isDirectExecution",
               "kind": "catch",
-              "line": 400
+              "line": 402
             }
           ],
-          "hash": "710e722b6547f4228911d7162e859448a20633d72a5cdadcb64a6cece0891431",
+          "hash": "301126a1f4c692c067262137bc5490560263f1b6eb4aec7e03d9291e0dc464ec",
           "importNames": [
             {
               "form": "import",
@@ -50462,21 +50486,21 @@
             {
               "calls": [
                 {
-                  "line": 242,
+                  "line": 244,
                   "name": "runStatus",
                   "target": {
                     "file": "packages/report/status.js"
                   }
                 },
                 {
-                  "line": 255,
+                  "line": 257,
                   "name": "buildStatusJSON",
                   "target": {
                     "file": "packages/report/status.js"
                   }
                 },
                 {
-                  "line": 257,
+                  "line": 259,
                   "name": "formatStatus",
                   "target": {
                     "file": "packages/report/status.js"
@@ -50492,7 +50516,7 @@
               "calls": [
                 {
                   "branch": "flags['--status']",
-                  "line": 242,
+                  "line": 244,
                   "name": "runStatus",
                   "target": {
                     "file": "packages/report/status.js"
@@ -50501,7 +50525,7 @@
                 },
                 {
                   "branch": "flags['--status']",
-                  "line": 255,
+                  "line": 257,
                   "name": "buildStatusJSON",
                   "target": {
                     "file": "packages/report/status.js"
@@ -50510,7 +50534,7 @@
                 },
                 {
                   "branch": "flags['--status']",
-                  "line": 257,
+                  "line": 259,
                   "name": "formatStatus",
                   "target": {
                     "file": "packages/report/status.js"
@@ -50518,7 +50542,7 @@
                   "via": "runStatusCommand"
                 },
                 {
-                  "line": 339,
+                  "line": 341,
                   "name": "buildSubmission",
                   "target": {
                     "file": "packages/report/build-submission.js"
@@ -50534,7 +50558,7 @@
                       }
                     }
                   ],
-                  "line": 369,
+                  "line": 371,
                   "name": "precheckSubmission",
                   "target": {
                     "file": "packages/report/build-submission.js"
@@ -50549,7 +50573,7 @@
           ]
         },
         {
-          "hash": "63f27e37a4b49e325c87b8cd502a1212c75b3dd9266d0e4e299eec65a4027675",
+          "hash": "7044aa43f1e0fab41e8f1ce958546a6100dd8b4b63f34b1fb19b18eed6193095",
           "names": [
             "packages/report/build-submission.js"
           ],
@@ -55474,8 +55498,8 @@
     },
     {
       "dynamicReads": 1,
-      "dynamicSpawns": 0,
-      "dynamicSpawnsInTests": 0,
+      "dynamicSpawns": 1,
+      "dynamicSpawnsInTests": 1,
       "dynamicWrites": 0,
       "entryPoints": [
         "packages/verify/cli.js",
@@ -55727,47 +55751,56 @@
               "line": 238
             },
             {
-              "in": "loadPolicies",
-              "kind": "catch",
-              "line": 278
-            },
-            {
-              "in": "loadPolicies",
+              "in": "loadPolicyYaml",
               "kind": "throw",
-              "line": 279
-            },
-            {
-              "in": "loadPolicies",
-              "kind": "throw",
-              "line": 290
+              "line": 282
             },
             {
               "in": "loadPolicies",
               "kind": "catch",
-              "line": 321
+              "line": 292
+            },
+            {
+              "in": "loadPolicies",
+              "kind": "throw",
+              "line": 293
+            },
+            {
+              "in": "loadPolicies",
+              "kind": "throw",
+              "line": 304
+            },
+            {
+              "in": "loadPolicies",
+              "kind": "catch",
+              "line": 335
             },
             {
               "in": "resolveProvenance",
               "kind": "throw",
-              "line": 358
+              "line": 372
             },
             {
               "in": "resolveProvenance",
               "kind": "throw",
-              "line": 366
+              "line": 380
             },
             {
               "in": "run",
               "kind": "catch",
-              "line": 493
+              "line": 507
             },
             {
               "in": "run",
               "kind": "catch",
-              "line": 510
+              "line": 524
+            },
+            {
+              "kind": "catch",
+              "line": 569
             }
           ],
-          "hash": "6bedc1ecff871895f76eb127c0a4b4e1f603ffb2991c1ef35e83144e2972c51d",
+          "hash": "e4d8cb53eb17c98fbf01c459d78a8f286550041636faade836ce20c33c623ad1",
           "importNames": [
             {
               "form": "import",
@@ -55815,7 +55848,7 @@
             {
               "calls": [
                 {
-                  "line": 288,
+                  "line": 302,
                   "name": "validatePayload",
                   "target": {
                     "file": "packages/schemas/src/index.ts"
@@ -55831,7 +55864,7 @@
               "calls": [
                 {
                   "branch": "provenanceMode === 'github'",
-                  "line": 356,
+                  "line": 370,
                   "name": "provenanceForProvider",
                   "target": {
                     "file": "packages/verify/validators/provenance.js"
@@ -55846,7 +55879,7 @@
             {
               "calls": [
                 {
-                  "line": 426,
+                  "line": 440,
                   "name": "parseRejectionReason",
                   "target": {
                     "file": "packages/verify/index.js"
@@ -55861,7 +55894,7 @@
             {
               "calls": [
                 {
-                  "line": 469,
+                  "line": 483,
                   "name": "parseRejectionReason",
                   "target": {
                     "file": "packages/verify/index.js"
@@ -55876,7 +55909,7 @@
             {
               "calls": [
                 {
-                  "line": 288,
+                  "line": 302,
                   "name": "validatePayload",
                   "target": {
                     "file": "packages/schemas/src/index.ts"
@@ -55885,7 +55918,7 @@
                 },
                 {
                   "branch": "provenanceMode === 'github'",
-                  "line": 356,
+                  "line": 370,
                   "name": "provenanceForProvider",
                   "target": {
                     "file": "packages/verify/validators/provenance.js"
@@ -55893,14 +55926,14 @@
                   "via": "resolveProvenance"
                 },
                 {
-                  "line": 509,
+                  "line": 523,
                   "name": "verify",
                   "target": {
                     "file": "packages/verify/index.js"
                   }
                 },
                 {
-                  "line": 469,
+                  "line": 483,
                   "name": "parseRejectionReason",
                   "target": {
                     "file": "packages/verify/index.js"
@@ -55937,14 +55970,14 @@
                       "via": "lintOneFile"
                     }
                   ],
-                  "line": 542,
+                  "line": 556,
                   "name": "runLint",
                   "target": {
                     "file": "packages/verify/cli-lint.js"
                   }
                 },
                 {
-                  "line": 288,
+                  "line": 302,
                   "name": "validatePayload",
                   "target": {
                     "file": "packages/schemas/src/index.ts"
@@ -55953,7 +55986,7 @@
                 },
                 {
                   "branch": "provenanceMode === 'github'",
-                  "line": 356,
+                  "line": 370,
                   "name": "provenanceForProvider",
                   "target": {
                     "file": "packages/verify/validators/provenance.js"
@@ -56017,7 +56050,7 @@
                       }
                     }
                   ],
-                  "line": 509,
+                  "line": 523,
                   "name": "verify",
                   "target": {
                     "file": "packages/verify/index.js"
@@ -56025,7 +56058,7 @@
                   "via": "run"
                 },
                 {
-                  "line": 469,
+                  "line": 483,
                   "name": "parseRejectionReason",
                   "target": {
                     "file": "packages/verify/index.js"
@@ -56041,7 +56074,7 @@
           ]
         },
         {
-          "hash": "a096173ac96a82fa9928dbbd4f3b0f5ffde3bb61fada8ecc37ec0b065806164f",
+          "hash": "dbf0bd4565d71b371fde325dd3078f377f8213faf23ffba531c0b48670f31a82",
           "importsFiles": [
             "packages/verify/cli.js"
           ],
@@ -57513,12 +57546,15 @@
         "dogfood/roadmap/*.*.json",
         "dogfood/roadmap/latest.json",
         "indexes",
+        "indexes/badges",
         "indexes/integrity/anchors",
         "indexes/integrity/chain.jsonl",
+        "indexes/trends.json",
         "package-lock.json",
         "policies/repos",
         "records",
-        "records/_rejected"
+        "records/_rejected",
+        "reports/dogfood-portfolio.json"
       ],
       "mentions": [
         {
@@ -58103,6 +58139,18 @@
           "target": "indexes"
         },
         {
+          "by": "packages/portfolio/generate.js",
+          "call": "existsSync",
+          "confidence": "ast",
+          "target": "indexes/badges"
+        },
+        {
+          "by": "site/public/dashboard/index.html",
+          "call": "literal",
+          "confidence": "text",
+          "target": "indexes/badges"
+        },
+        {
           "by": "packages/ingest/anchor/compute-root.js",
           "call": "existsSync",
           "confidence": "ast",
@@ -58144,6 +58192,57 @@
           "call": "readFileSync",
           "confidence": "ast",
           "target": "indexes/integrity/chain.jsonl"
+        },
+        {
+          "by": "packages/atlas/core/doors.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "indexes/trends.json"
+        },
+        {
+          "by": "packages/atlas/core/landings.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "indexes/trends.json"
+        },
+        {
+          "by": "packages/ingest/rebuild-indexes.js",
+          "call": "existsSync",
+          "confidence": "ast",
+          "target": "indexes/trends.json"
+        },
+        {
+          "by": "packages/ingest/rebuild-indexes.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "target": "indexes/trends.json"
+        },
+        {
+          "by": "packages/ingest/rebuild-indexes.js",
+          "call": "readdirSync",
+          "confidence": "ast",
+          "target": "indexes/trends.json"
+        },
+        {
+          "by": "packages/portfolio/generate.js",
+          "call": "existsSync",
+          "confidence": "ast",
+          "target": "indexes/trends.json"
+        },
+        {
+          "by": "site/public/dashboard/index.html",
+          "call": "literal",
+          "confidence": "text",
+          "target": "indexes/trends.json"
+        },
+        {
+          "by": "site/src/components/atlas-page.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "indexes/trends.json"
         },
         {
           "by": "packages/atlas/adapter/package-facts-map.test.js",
@@ -58289,6 +58388,12 @@
         {
           "by": "packages/verify/cli.js",
           "call": "readFileSync",
+          "confidence": "ast",
+          "target": "policies/repos"
+        },
+        {
+          "by": "packages/verify/cli.js",
+          "call": "statSync",
           "confidence": "ast",
           "target": "policies/repos"
         },
@@ -58533,6 +58638,33 @@
           "call": "readdirSync",
           "confidence": "ast",
           "target": "records/_rejected"
+        },
+        {
+          "by": "packages/atlas/adapter/page.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "reports/dogfood-portfolio.json"
+        },
+        {
+          "by": "packages/portfolio/generate.js",
+          "call": "existsSync",
+          "confidence": "ast",
+          "target": "reports/dogfood-portfolio.json"
+        },
+        {
+          "by": "packages/portfolio/generate.test.js",
+          "call": "existsSync",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "reports/dogfood-portfolio.json"
+        },
+        {
+          "by": "packages/portfolio/generate.test.js",
+          "call": "statSync",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "reports/dogfood-portfolio.json"
         }
       ],
       "runs": [
@@ -60962,6 +61094,12 @@
           "target": "policies/repos"
         },
         {
+          "by": "packages/verify/cli.js",
+          "call": "statSync",
+          "confidence": "ast",
+          "target": "policies/repos"
+        },
+        {
           "by": "packages/verify/contract-schema-version-gate.test.js",
           "call": "readFileSync",
           "confidence": "ast",
@@ -61693,12 +61831,15 @@
         "dogfood/roadmap/*.*.json",
         "dogfood/roadmap/latest.json",
         "indexes",
+        "indexes/badges",
         "indexes/integrity/anchors",
         "indexes/integrity/chain.jsonl",
+        "indexes/trends.json",
         "package-lock.json",
         "policies/repos",
         "records",
-        "records/_rejected"
+        "records/_rejected",
+        "reports/dogfood-portfolio.json"
       ],
       "mentions": [
         {
@@ -62289,6 +62430,18 @@
           "target": "indexes"
         },
         {
+          "by": "packages/portfolio/generate.js",
+          "call": "existsSync",
+          "confidence": "ast",
+          "target": "indexes/badges"
+        },
+        {
+          "by": "site/public/dashboard/index.html",
+          "call": "literal",
+          "confidence": "text",
+          "target": "indexes/badges"
+        },
+        {
           "by": "packages/ingest/anchor/compute-root.js",
           "call": "existsSync",
           "confidence": "ast",
@@ -62330,6 +62483,57 @@
           "call": "readFileSync",
           "confidence": "ast",
           "target": "indexes/integrity/chain.jsonl"
+        },
+        {
+          "by": "packages/atlas/core/doors.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "indexes/trends.json"
+        },
+        {
+          "by": "packages/atlas/core/landings.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "indexes/trends.json"
+        },
+        {
+          "by": "packages/ingest/rebuild-indexes.js",
+          "call": "existsSync",
+          "confidence": "ast",
+          "target": "indexes/trends.json"
+        },
+        {
+          "by": "packages/ingest/rebuild-indexes.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "target": "indexes/trends.json"
+        },
+        {
+          "by": "packages/ingest/rebuild-indexes.js",
+          "call": "readdirSync",
+          "confidence": "ast",
+          "target": "indexes/trends.json"
+        },
+        {
+          "by": "packages/portfolio/generate.js",
+          "call": "existsSync",
+          "confidence": "ast",
+          "target": "indexes/trends.json"
+        },
+        {
+          "by": "site/public/dashboard/index.html",
+          "call": "literal",
+          "confidence": "text",
+          "target": "indexes/trends.json"
+        },
+        {
+          "by": "site/src/components/atlas-page.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "indexes/trends.json"
         },
         {
           "by": "packages/atlas/adapter/package-facts-map.test.js",
@@ -62475,6 +62679,12 @@
         {
           "by": "packages/verify/cli.js",
           "call": "readFileSync",
+          "confidence": "ast",
+          "target": "policies/repos"
+        },
+        {
+          "by": "packages/verify/cli.js",
+          "call": "statSync",
           "confidence": "ast",
           "target": "policies/repos"
         },
@@ -62719,6 +62929,33 @@
           "call": "readdirSync",
           "confidence": "ast",
           "target": "records/_rejected"
+        },
+        {
+          "by": "packages/atlas/adapter/page.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "reports/dogfood-portfolio.json"
+        },
+        {
+          "by": "packages/portfolio/generate.js",
+          "call": "existsSync",
+          "confidence": "ast",
+          "target": "reports/dogfood-portfolio.json"
+        },
+        {
+          "by": "packages/portfolio/generate.test.js",
+          "call": "existsSync",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "reports/dogfood-portfolio.json"
+        },
+        {
+          "by": "packages/portfolio/generate.test.js",
+          "call": "statSync",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "reports/dogfood-portfolio.json"
         }
       ],
       "runs": [
@@ -65220,6 +65457,12 @@
           "target": "policies/repos"
         },
         {
+          "by": "packages/verify/cli.js",
+          "call": "statSync",
+          "confidence": "ast",
+          "target": "policies/repos"
+        },
+        {
           "by": "packages/verify/contract-schema-version-gate.test.js",
           "call": "readFileSync",
           "confidence": "ast",
@@ -65613,6 +65856,12 @@
         {
           "by": "packages/verify/cli.js",
           "call": "readFileSync",
+          "confidence": "ast",
+          "target": "policies/repos"
+        },
+        {
+          "by": "packages/verify/cli.js",
+          "call": "statSync",
           "confidence": "ast",
           "target": "policies/repos"
         },
@@ -66019,7 +66268,7 @@
   ],
   "engine": "1.26.2",
   "generatedFrom": {
-    "commit": "2ac02680fe311b838eead0af5b5c38b66f183a24",
+    "commit": "f25db3c0e8f9e03935e6bd9563f49b7d1d5cd11f",
     "tracked": 4402
   },
   "landings": [
@@ -66349,6 +66598,12 @@
         },
         {
           "by": "packages/atlas/core/closure-roots.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "packages/atlas/core/doors.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
@@ -73119,10 +73374,7 @@
       "writers": [
         {
           "by": "packages/portfolio/generate.js",
-          "confidence": "ast",
-          "unless": [
-            "main"
-          ]
+          "confidence": "ast"
         }
       ]
     },
@@ -73271,10 +73523,7 @@
       "writers": [
         {
           "by": "packages/portfolio/generate.js",
-          "confidence": "ast",
-          "unless": [
-            "main"
-          ]
+          "confidence": "ast"
         }
       ]
     },
@@ -76644,6 +76893,12 @@
           "fromTests": true
         },
         {
+          "by": "packages/portfolio/generate.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "packages/portfolio/lib/f-48672d32-compute-trends-output-proto-key.test.js",
           "call": "literal",
           "confidence": "ast",
@@ -77172,6 +77427,12 @@
     {
       "readers": [
         {
+          "by": "packages/verify/cli.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "packages/verify/w4-f-99aa42bc-global-policy-schema-gate.test.js",
           "call": "readFileSync",
           "confidence": "ast",
@@ -77671,6 +77932,17 @@
           "confidence": "ast"
         },
         {
+          "by": "packages/verify/cli.js",
+          "call": "statSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "packages/verify/cli.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "packages/verify/contract-schema-version-gate.test.js",
           "call": "readFileSync",
           "confidence": "ast",
@@ -77783,6 +78055,11 @@
         {
           "by": "packages/verify/cli.js",
           "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "packages/verify/cli.js",
+          "call": "statSync",
           "confidence": "ast"
         }
       ],
@@ -78130,10 +78407,7 @@
       "writers": [
         {
           "by": "packages/portfolio/generate.js",
-          "confidence": "ast",
-          "unless": [
-            "main"
-          ]
+          "confidence": "ast"
         }
       ]
     },
