@@ -1,17 +1,14 @@
 # testing-os: how it works
 
-Mapped at 2026-12-02 from commit a785328 by Atlas 1.26.2.
+Mapped at 2026-12-02 from commit 9c130d9 by Atlas 1.26.2.
 
 ## What this is
 
 23 parts, mostly JavaScript (1667 files), Python (253), TypeScript (227), Rust (100), GDScript (35), shell (20), HTML (16), C# (10), Astro (9), CSS (5) and PowerShell (2). Work enters through 14 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 12 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.
 
-## What changed since 2026-12-02 (6c689d8)
+## What changed since 2026-12-02 (a785328)
 
-- packages/report/build-submission.js is now also read by packages/report/cli.test.js.
-- packages/report/init.js is now also read by packages/report/cli.test.js.
-- policies/repos/ is now also read by packages/findings/lib/safe-yaml-load.js.
-- 3 files added and 118 changed content, across 11 parts.
+Nothing structural changed since 2026-12-02; 4 files changed content.
 
 ## What comes in
 
@@ -150,7 +147,7 @@ Read those in order to follow one dogfood submission end to end.
 - 10 writes and 7 reads go to a temporary directory, not to this repository.
 - 2 writes and 8 reads go to the directory the command is run in (.github/, dogfood/, policy.example.yaml and 2 more places) or a path their caller passes, not to this repository.
 - 2 writes and 3 reads go to a temporary directory or a path their caller passes, not to this repository.
-- 35 commands are built at run time and not followed, 24 of them in tests.
+- 36 commands are built at run time and not followed, 25 of them in tests.
 - 1 file belongs to no part: packages/.gitkeep.
 - Readers marked (found by text) come from scanning unparsed files.
 - Release runs or checks 798 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 798.
