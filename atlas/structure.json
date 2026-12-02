@@ -325,35 +325,35 @@
             {
               "in": "mapCommand",
               "kind": "catch",
-              "line": 214
+              "line": 223
             },
             {
               "in": "checkCommand",
               "kind": "catch",
-              "line": 341
+              "line": 350
             },
             {
               "in": "readBaseline",
               "kind": "catch",
-              "line": 618
+              "line": 627
             },
             {
               "in": "readBaseline",
               "kind": "catch",
-              "line": 625
+              "line": 634
             },
             {
               "in": "manifestName",
               "kind": "catch",
-              "line": 680
+              "line": 689
             },
             {
               "in": "committedJson",
               "kind": "catch",
-              "line": 745
+              "line": 754
             }
           ],
-          "hash": "43ea923c43da2853e0a06e5d768c3e711f6b6441b3f9d0d39fc211de30cc0490",
+          "hash": "d82a04e0ca41024fb25bbda895266a9cd0949e4933d9f258388f55d2a9122eee",
           "importNames": [
             {
               "form": "import",
@@ -1114,7 +1114,7 @@
           ]
         },
         {
-          "hash": "99361604434c7371865b458cdd4778a01038d2827f295ecaa93a55a053043401",
+          "hash": "e9067536d99d8a3d6816c531cc2fe9b5d245780721587b37294526500685cb15",
           "importOrder": [
             "packages/atlas/core/checkout-state.js",
             "packages/atlas/adapter/fleet.js"
@@ -1482,8 +1482,9 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "47d97ee877ce7377d2c48a83167ffcbe0bbc8caa8143fb928f3befd36ef1168f",
+          "hash": "22568dd10f5aea069cc714f30a4676aa2c786e8de675cbb981d47139e5ba5183",
           "importsFiles": [
+            "packages/atlas/adapter/engine.js",
             "packages/atlas/adapter/errors.js"
           ],
           "path": "packages/atlas/adapter/not-a-repository.test.js",
@@ -3887,11 +3888,12 @@
           "failurePaths": [
             {
               "kind": "catch",
-              "line": 43
+              "line": 50
             }
           ],
-          "hash": "054e4e3c7a43e307606e081f436fc2b0ecbda9f99cd9e237483ae353a7cd28f8",
+          "hash": "d0258f0cdd0a43ad7b00289be28c0cd88e8338b883124450220e492e566db25c",
           "importsFiles": [
+            "packages/atlas/adapter/engine.js",
             "packages/atlas/adapter/fleet.js"
           ],
           "path": "packages/atlas/bin/atlas-fleet.js"
@@ -8238,8 +8240,8 @@
     },
     {
       "dynamicReads": 21,
-      "dynamicSpawns": 14,
-      "dynamicSpawnsInTests": 7,
+      "dynamicSpawns": 16,
+      "dynamicSpawnsInTests": 9,
       "dynamicWrites": 1,
       "entryPoints": [
         "packages/dogfood-swarm/cli.js"
@@ -11483,56 +11485,57 @@
             {
               "in": "clean",
               "kind": "throw",
-              "line": 88
+              "line": 89
             },
             {
               "in": "clean",
               "kind": "throw",
-              "line": 91
+              "line": 92
             },
             {
               "in": "clean",
               "kind": "throw",
-              "line": 100
+              "line": 101
             },
             {
               "in": "clean",
               "kind": "throw",
-              "line": 105
+              "line": 106
             },
             {
               "in": "clean",
               "kind": "throw",
-              "line": 135
+              "line": 136
             },
             {
               "in": "clean",
               "kind": "catch",
-              "line": 161
+              "line": 162
             },
             {
               "in": "clean",
               "kind": "catch",
-              "line": 165
+              "line": 166
             },
             {
               "in": "clean",
               "kind": "catch",
-              "line": 181
+              "line": 182
             },
             {
               "in": "clean",
               "kind": "catch",
-              "line": 187
+              "line": 188
             },
             {
               "in": "orphanHasRemainingFiles",
               "kind": "catch",
-              "line": 307
+              "line": 311
             }
           ],
-          "hash": "1cf4d6e842a7e514915378a618174339bdb0220ca9422aa2bed48668ed892718",
+          "hash": "06b6ff27f90849ea92406afbb2625710d7fa13006dffc80e9cf9df170effd3cb",
           "importsFiles": [
+            "packages/dogfood-swarm/commands/lib/escape-reason.js",
             "packages/dogfood-swarm/db/connection.js",
             "packages/dogfood-swarm/lib/log-stage.js",
             "packages/dogfood-swarm/lib/worktree.js"
@@ -11542,49 +11545,49 @@
             {
               "calls": [
                 {
-                  "line": 94,
+                  "line": 95,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
                   }
                 },
                 {
-                  "line": 144,
+                  "line": 145,
                   "name": "runShortOf",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/worktree.js"
                   }
                 },
                 {
-                  "line": 146,
+                  "line": 147,
                   "name": "listWorktrees",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/worktree.js"
                   }
                 },
                 {
-                  "line": 156,
+                  "line": 157,
                   "name": "resolveExternalWorktreeRoot",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/worktree.js"
                   }
                 },
                 {
-                  "line": 223,
+                  "line": 224,
                   "name": "worktreeDisposition",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/worktree.js"
                   }
                 },
                 {
-                  "line": 259,
+                  "line": 260,
                   "name": "removeWorktree",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/worktree.js"
                   }
                 },
                 {
-                  "line": 280,
+                  "line": 284,
                   "name": "logStage",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/log-stage.js"
@@ -11595,6 +11598,21 @@
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "clean"
+            },
+            {
+              "calls": [
+                {
+                  "line": 396,
+                  "name": "escapeReasonForDisplay",
+                  "target": {
+                    "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "formatClean"
             }
           ]
         },
@@ -12143,25 +12161,25 @@
             {
               "in": "dispatch",
               "kind": "catch",
-              "line": 917
+              "line": 907
             },
             {
               "in": "dispatch",
               "kind": "catch",
-              "line": 970
+              "line": 960
             },
             {
               "in": "dispatch",
               "kind": "throw",
-              "line": 984
+              "line": 974
             },
             {
               "in": "dispatch",
               "kind": "catch",
-              "line": 1046
+              "line": 1036
             }
           ],
-          "hash": "3b5d54949afaf3e40874e315a07f3841b1a8e555180fc06e5211536d1b188845",
+          "hash": "72a76b93673e2ec0c815ea6d82d6e9be2feafbcdb1e59f081b313cba0509f0b3",
           "importNames": [
             {
               "form": "import",
@@ -12552,6 +12570,28 @@
               "isDefaultExport": false,
               "name": "dispatch",
               "truncated": true
+            },
+            {
+              "calls": [
+                {
+                  "line": 1186,
+                  "name": "matchesAnyGlob",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/findings-filter.js"
+                  }
+                },
+                {
+                  "line": 1190,
+                  "name": "isOpenFinding",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/finding-status.js"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "buildDomainPriorContexts"
             }
           ]
         },
@@ -19620,7 +19660,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "ae77ba3d5cf4a499ad3b6166848fcbef3eb00ff381e978953ff2fb595484d50c",
+          "hash": "2b2910ba44757a4928392fa1bad61928f35197d8792c52a4a23495cd44c8eb4b",
           "importsFiles": [
             "packages/dogfood-swarm/lib/templates.js"
           ],
@@ -19669,7 +19709,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "c7d5a1e47b4ec34d902ecf05cf8509a97e9750be6d98261d881f0e8fb3f27bc0",
+          "hash": "2004e5a2d1d39fcb660be953e789de0b023994044cd2dac9b527dfbc65a3e6cf",
           "importsFiles": [
             "packages/dogfood-swarm/lib/templates.js"
           ],
@@ -20827,7 +20867,7 @@
             "buildAuditPayload",
             "formatAuditStatusLine"
           ],
-          "hash": "d80dffe7e4dc4b641d9380fc3bbe308f6842b019ddc203287f45bbe88bf35c2f",
+          "hash": "cebe7bcd4cd393f4d151c557b988ab9cc8fb9ce0c706d341e199b73274938d2a",
           "importsFiles": [
             "packages/dogfood-swarm/lib/finding-status.js"
           ],
@@ -20981,8 +21021,13 @@
           "path": "packages/dogfood-swarm/lib/queries/latest-agent-runs.js"
         },
         {
-          "hash": "192c4b26faa299df223e461a22fc6811c0392ad2f6510ba6d930f4ce296ee82f",
+          "hash": "abd8723ca810bed243bcf3bcdf26ae512acd4889eeab9d8cbd7534aa006c6c5c",
+          "importOrder": [
+            "packages/dogfood-swarm/lib/persist/repoknowledge-bridge.js",
+            "packages/dogfood-swarm/lib/output-schema.js"
+          ],
           "importsFiles": [
+            "packages/dogfood-swarm/lib/output-schema.js",
             "packages/dogfood-swarm/lib/persist/repoknowledge-bridge.js"
           ],
           "path": "packages/dogfood-swarm/lib/repoknowledge-bridge-domain-map.test.js",
@@ -21334,30 +21379,30 @@
             {
               "in": "detectPythonImportRoots",
               "kind": "catch",
-              "line": 554
+              "line": 549
             },
             {
               "in": "scan",
               "kind": "catch",
-              "line": 565
+              "line": 560
             },
             {
               "in": "scan",
               "kind": "catch",
-              "line": 573
+              "line": 568
             },
             {
               "in": "detectPythonImportRoots",
               "kind": "catch",
-              "line": 583
+              "line": 578
             },
             {
               "in": "buildAuditPrompt",
               "kind": "throw",
-              "line": 859
+              "line": 854
             }
           ],
-          "hash": "940cd0edbdd5430e47cb64ecbd11d15a3227d1a9bc1a987a2f9c6142839a0bef",
+          "hash": "0be6860040e82c61544c59169ea8b32e07f21d4c84aebab9ec0882c70344cbb2",
           "importsFiles": [
             "packages/dogfood-swarm/commands/lib/escape-reason.js",
             "packages/schemas/src/json/agent-output.schema.json"
@@ -21834,6 +21879,7 @@
             "checkWorkspaceRealpathContainment",
             "enumerateWorkspacePackages",
             "provisionExternalNodeModules",
+            "provisionWorkspaceBuildOutputs",
             "provisionWorkspaceLinks"
           ],
           "failurePaths": [
@@ -21873,37 +21919,62 @@
               "line": 265
             },
             {
-              "in": "provisionExternalNodeModules",
+              "in": "provisionWorkspaceBuildOutputs",
               "kind": "catch",
-              "line": 311
+              "line": 331
+            },
+            {
+              "in": "provisionWorkspaceBuildOutputs",
+              "kind": "catch",
+              "line": 344
+            },
+            {
+              "in": "provisionWorkspaceBuildOutputs",
+              "kind": "catch",
+              "line": 355
+            },
+            {
+              "in": "provisionWorkspaceBuildOutputs",
+              "kind": "catch",
+              "line": 387
+            },
+            {
+              "in": "provisionWorkspaceBuildOutputs",
+              "kind": "catch",
+              "line": 395
             },
             {
               "in": "provisionExternalNodeModules",
               "kind": "catch",
-              "line": 324
+              "line": 445
             },
             {
               "in": "provisionExternalNodeModules",
               "kind": "catch",
-              "line": 333
+              "line": 458
             },
             {
               "in": "provisionExternalNodeModules",
               "kind": "catch",
-              "line": 342
+              "line": 467
+            },
+            {
+              "in": "provisionExternalNodeModules",
+              "kind": "catch",
+              "line": 476
             },
             {
               "in": "checkWorkspaceRealpathContainment",
               "kind": "catch",
-              "line": 386
+              "line": 520
             },
             {
               "in": "checkWorkspaceRealpathContainment",
               "kind": "catch",
-              "line": 407
+              "line": 541
             }
           ],
-          "hash": "d39954939de353190eb9d52f0e419d7792fe3e65a39cc0c9db80575419c6bc86",
+          "hash": "2bc05777cf852d00a0017d3f8fb20eff3d7a7d175b2a8772a59078ca6dc67ed3",
           "importsFiles": [
             "packages/dogfood-swarm/lib/bounded-json-read.js"
           ],
@@ -21932,130 +22003,140 @@
             {
               "in": "createWorktree",
               "kind": "throw",
-              "line": 159
+              "line": 160
             },
             {
               "in": "createWorktree",
               "kind": "throw",
-              "line": 164
+              "line": 165
             },
             {
               "in": "createWorktree",
               "kind": "catch",
-              "line": 206
+              "line": 207
             },
             {
               "in": "createWorktree",
               "kind": "catch",
-              "line": 223
+              "line": 224
             },
             {
               "in": "createWorktree",
               "kind": "catch",
-              "line": 233
+              "line": 234
             },
             {
               "in": "createWorktree",
               "kind": "catch",
-              "line": 238
+              "line": 239
             },
             {
               "in": "createWorktree",
               "kind": "throw",
-              "line": 275
+              "line": 283
             },
             {
               "in": "mergeWorktree",
               "kind": "catch",
-              "line": 295
+              "line": 303
             },
             {
               "in": "mergeWorktree",
               "kind": "throw",
-              "line": 311
+              "line": 319
             },
             {
               "in": "clearReadonlyRecursive",
               "kind": "catch",
-              "line": 357
+              "line": 365
             },
             {
               "in": "clearReadonlyRecursive",
               "kind": "catch",
-              "line": 359
+              "line": 367
             },
             {
               "in": "clearReadonlyRecursive",
               "kind": "catch",
-              "line": 362
+              "line": 370
             },
             {
               "in": "forceRemoveDir",
               "kind": "catch",
-              "line": 394
-            },
-            {
-              "in": "forceRemoveDir",
-              "kind": "catch",
-              "line": 398
+              "line": 425
             },
             {
               "in": "forceRemoveDir",
               "kind": "throw",
-              "line": 399
+              "line": 428
+            },
+            {
+              "in": "forceRemoveDir",
+              "kind": "throw",
+              "line": 433
+            },
+            {
+              "in": "rmdirEmptyWithRetry",
+              "kind": "catch",
+              "line": 455
+            },
+            {
+              "in": "rmdirEmptyWithRetry",
+              "kind": "throw",
+              "line": 457
             },
             {
               "in": "removeWorktree",
               "kind": "catch",
-              "line": 432
+              "line": 495
             },
             {
               "in": "removeWorktree",
               "kind": "catch",
-              "line": 443
+              "line": 510
             },
             {
               "in": "removeWorktree",
               "kind": "catch",
-              "line": 446
+              "line": 517
             },
             {
               "in": "removeWorktree",
               "kind": "catch",
-              "line": 450
+              "line": 521
             },
             {
               "in": "removeWorktree",
               "kind": "catch",
-              "line": 462
+              "line": 533
             },
             {
               "in": "listWorktrees",
               "kind": "catch",
-              "line": 515
+              "line": 597
             },
             {
               "in": "cleanupAllWorktrees",
               "kind": "catch",
-              "line": 546
+              "line": 628
             },
             {
               "in": "worktreeDisposition",
               "kind": "catch",
-              "line": 585
+              "line": 667
             },
             {
               "in": "worktreeDisposition",
               "kind": "catch",
-              "line": 591
+              "line": 673
             },
             {
               "in": "cleanupRunWorktrees",
               "kind": "catch",
-              "line": 657
+              "line": 739
             }
           ],
-          "hash": "982defa867996b00df920702d9a4b865dd1b619286327e20140238d10d45a118",
+          "hash": "582568c931765aa95f719bbb36b63906c1bede0d47db5fbb1577365f45dfe54b",
           "importNames": [
             {
               "form": "import",
@@ -22271,7 +22352,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "525ee42e989f4773aa3977d064492767ca1fe3c60f48dad90e6ee976434032b4",
+          "hash": "cf2c7baa631ecd1ffec73dc7ff277f4cfb33677951c49da3b82654f40606c043",
           "importOrder": [
             "packages/dogfood-swarm/lib/templates.js",
             "packages/dogfood-swarm/lib/finding-status.js",
@@ -23783,7 +23864,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "2b7a77ff1232eaff472ef72cb0ee18fe5242bea4a2e9a3cf6f91f2c888b29a73",
+          "hash": "33d307fb406f32bdb39f7f979c45010c04a1de4f058b3b4db1d328ea0adccf66",
           "importsFiles": [
             "packages/dogfood-swarm/db/connection.js"
           ],
@@ -23858,7 +23939,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "a9394dec3c4431c827f2ccae6fdee59abf81bdcb3200a11f2c740f18b22180be",
+          "hash": "c978ae08cffe38e1590842564c83e2d3c76a0ae62501d26e5cbdc7f0c2f14a86",
           "importOrder": [
             "packages/dogfood-swarm/db/connection.js",
             "packages/dogfood-swarm/lib/worktree.js",
@@ -23878,7 +23959,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "69879be99865ab450bc724a9e963fae6de86ede8f883d229c9a5f0b186408835",
+          "hash": "eb50b1a10c54c232a933f95623502c6ced96b50bb48f324bc7ced3f04d5c76c3",
           "importOrder": [
             "packages/dogfood-swarm/lib/worktree.js",
             "packages/dogfood-swarm/lib/workspace-links.js",
@@ -23903,7 +23984,7 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 202,
+          "reads": 204,
           "where": [
             "caller"
           ],
@@ -23959,7 +24040,7 @@
           "writes": 1
         }
       ],
-      "outsideReads": 209,
+      "outsideReads": 211,
       "outsideWrites": 34,
       "role": "code",
       "testRunners": [
@@ -53768,7 +53849,7 @@
           "sequences": []
         },
         {
-          "hash": "1d4973ccfa9e00d2d225e1ee698de85f54c9c363791006cc2c6c4979c7b3dad0",
+          "hash": "4afb497334b119fc850f568eebeb55ff1fb43bcb7b715e683f499176dc748b37",
           "importsFiles": [
             "scripts/check-doc-drift.mjs"
           ],
@@ -53885,40 +53966,40 @@
             {
               "in": "parseArgs",
               "kind": "throw",
-              "line": 718
+              "line": 720
             },
             {
               "in": "parseArgs",
               "kind": "throw",
-              "line": 721
+              "line": 723
             },
             {
               "in": "parseArgs",
               "kind": "throw",
-              "line": 724
+              "line": 726
             },
             {
               "in": "parseArgs",
               "kind": "throw",
-              "line": 727
+              "line": 729
             },
             {
               "in": "parseArgs",
               "kind": "throw",
-              "line": 731
+              "line": 733
             },
             {
               "in": "main",
               "kind": "catch",
-              "line": 776
+              "line": 778
             },
             {
               "in": "main",
               "kind": "catch",
-              "line": 791
+              "line": 793
             }
           ],
-          "hash": "a47896968c57016fd16fec14f396e8fa17902d5bf886c5381075300cb0bb8aba",
+          "hash": "21d35c9df441d30609c51139a703d34795009339915fcc53f6de6a51ddb0e550",
           "importsFiles": [
             "packages/ingest/lib/integrity.js",
             "packages/portfolio/lib/parse-regression-pins.js",
@@ -53961,21 +54042,21 @@
             {
               "calls": [
                 {
-                  "line": 534,
+                  "line": 536,
                   "name": "parseRegressionPins",
                   "target": {
                     "file": "packages/portfolio/lib/parse-regression-pins.js"
                   }
                 },
                 {
-                  "line": 535,
+                  "line": 537,
                   "name": "toJSON",
                   "target": {
                     "file": "packages/portfolio/lib/parse-regression-pins.js"
                   }
                 },
                 {
-                  "line": 538,
+                  "line": 540,
                   "name": "scanRepoForDeclaredPins",
                   "target": {
                     "file": "scripts/pin-declarations.mjs"
@@ -53990,14 +54071,14 @@
                   "via": "grandfatherManifestFingerprint"
                 },
                 {
-                  "line": 564,
+                  "line": 566,
                   "name": "defaultToday",
                   "target": {
                     "file": "scripts/lib/revalidation-cadence.mjs"
                   }
                 },
                 {
-                  "line": 565,
+                  "line": 567,
                   "name": "selectDueForRevalidation",
                   "target": {
                     "file": "scripts/lib/revalidation-cadence.mjs"
@@ -54022,7 +54103,7 @@
                       "via": "walkSourceFiles"
                     }
                   ],
-                  "line": 534,
+                  "line": 536,
                   "name": "parseRegressionPins",
                   "target": {
                     "file": "packages/portfolio/lib/parse-regression-pins.js"
@@ -54030,7 +54111,7 @@
                   "via": "runRegressionPinGate"
                 },
                 {
-                  "line": 535,
+                  "line": 537,
                   "name": "toJSON",
                   "target": {
                     "file": "packages/portfolio/lib/parse-regression-pins.js"
@@ -54038,7 +54119,7 @@
                   "via": "runRegressionPinGate"
                 },
                 {
-                  "line": 538,
+                  "line": 540,
                   "name": "scanRepoForDeclaredPins",
                   "target": {
                     "file": "scripts/pin-declarations.mjs"
@@ -54054,7 +54135,7 @@
                   "via": "grandfatherManifestFingerprint"
                 },
                 {
-                  "line": 564,
+                  "line": 566,
                   "name": "defaultToday",
                   "target": {
                     "file": "scripts/lib/revalidation-cadence.mjs"
@@ -54062,7 +54143,7 @@
                   "via": "runRegressionPinGate"
                 },
                 {
-                  "line": 565,
+                  "line": 567,
                   "name": "selectDueForRevalidation",
                   "target": {
                     "file": "scripts/lib/revalidation-cadence.mjs"
@@ -54078,7 +54159,7 @@
           ]
         },
         {
-          "hash": "ecacde357deb960edefb95793ea510e2e59850f6d1eebec3a09248255f79418b",
+          "hash": "753ec26ced9586e1d8fde6a7c79960b8e8f46889dda6c765100a9b2f7b96eb85",
           "importsFiles": [
             "scripts/check-finding-regression-pins.mjs",
             "scripts/pin-declarations.mjs",
@@ -54982,7 +55063,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "d303702d17746caf908e8a3b2e4c9bdcf3d4caac37462c2e42f6a7056dae4177",
+          "hash": "149a832941cb9b6c84c2f2be2ea58916296ead0f0b02937e45e7595fa5888a07",
           "path": "scripts/regression-pin-allowlist.json"
         },
         {
@@ -55059,7 +55140,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "44e99c986ce0aec2457702e65357675c4b9f46dd449793a9268d99d18135f7ca",
+          "hash": "edeb6afbaa0d30fccc76a1777b7fc69cba96646b3925f6c0a372e8da901d0db5",
           "path": "scripts/stageA-check-ci-honesty-paths.test.mjs",
           "testFramework": "node --test"
         },
@@ -55243,7 +55324,7 @@
           "sequences": []
         },
         {
-          "hash": "e583438d67e7c17b322eda05d8649808d88cd7527f825a28bc6f25bbc20c9040",
+          "hash": "c684523ab459b816dff977b67c600f809317b71841168b5a181c954c70c6c5b9",
           "importOrder": [
             "scripts/sync-version.mjs",
             "scripts/check-lockfile-drift.test.mjs"
@@ -66623,8 +66704,8 @@
   ],
   "engine": "1.26.2",
   "generatedFrom": {
-    "commit": "7df8a93f5551c12bb8803f4295f11d36b67b06f2",
-    "tracked": 4402
+    "commit": "a1801a00f19ecc90987a88f3a266a440d6c8f4d4",
+    "tracked": 4401
   },
   "landings": [
     {
@@ -74138,6 +74219,11 @@
           "confidence": "weak"
         },
         {
+          "by": "packages/dogfood-swarm/lib/workspace-links.js",
+          "call": "literal",
+          "confidence": "weak"
+        },
+        {
           "by": "packages/dogfood-swarm/stageA-ds-mut-003-ownership-bypass.test.js",
           "call": "literal",
           "confidence": "ast",
@@ -79365,6 +79451,11 @@
     {
       "readers": [
         {
+          "by": "scripts/regression-pin-allowlist.json",
+          "call": "literal",
+          "confidence": "text"
+        },
+        {
           "by": "scripts/suggest-pins.test.mjs",
           "call": "literal",
           "confidence": "ast",
@@ -83811,12 +83902,7 @@
     }
   ],
   "testFiles": 1048,
-  "unassigned": [
-    {
-      "hash": "ae8cd9e48976f29e3293dbbe6a4b41aff3f2b9b968fcfb551ce183a0b08ed8cc",
-      "path": "packages/.gitkeep"
-    }
-  ],
+  "unassigned": [],
   "workspaces": [
     "packages/atlas",
     "packages/dogfood-swarm",

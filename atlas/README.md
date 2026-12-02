@@ -1,14 +1,15 @@
 # testing-os: how it works
 
-Mapped at 2026-12-02 from commit 7df8a93 by Atlas 1.26.2.
+Mapped at 2026-12-02 from commit a1801a0 by Atlas 1.26.2.
 
 ## What this is
 
 23 parts, mostly JavaScript (1667 files), Python (253), TypeScript (227), Rust (100), GDScript (35), shell (20), HTML (16), C# (10), Astro (9), CSS (5) and PowerShell (2). Work enters through 14 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 12 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.
 
-## What changed since 2026-12-02 (9920ab9)
+## What changed since 2026-12-02 (7df8a93)
 
-Nothing structural changed since 2026-12-02; 31 files changed content.
+- scripts/suggest-pins.mjs is now also read by scripts/regression-pin-allowlist.json.
+- 1 file removed and 23 changed content, across 3 parts.
 
 ## What comes in
 
@@ -95,7 +96,7 @@ Nothing structural changed since 2026-12-02; 31 files changed content.
 
 2 files changed together with their own tests, as expected.
 
-Window: 180 days; a pair counts from 10 shared commits, since 44 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do.
+Window: 180 days; a pair counts from 10 shared commits, since 45 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do.
 
 ## What no test touches
 
@@ -142,13 +143,12 @@ Read those in order to follow one dogfood submission end to end.
 - 13 files in fixtures use syntax the parser cannot read (fixtures/atlas/grammar-shapes/src/broken.ts, fixtures/atlas/grammars-rust-gdscript/scripts/broken.gd, fixtures/atlas/grammars-rust-gdscript/src/broken.rs and 10 more), so what they import is not known: a bare `&` in JSX text (1) and other syntax (12).
 - 11 writes and 42 reads use paths built at run time and are not named here.
 - 6 writes go to places this repository does not track, so they are not listed as generated.
-- 82 writes and 675 reads go to a path their caller passes, not to this repository.
+- 82 writes and 677 reads go to a path their caller passes, not to this repository.
 - 1 write and 62 reads go to the directory the command is run in, not to this repository.
 - 10 writes and 7 reads go to a temporary directory, not to this repository.
 - 2 writes and 8 reads go to the directory the command is run in (.github/, dogfood/, policy.example.yaml and 2 more places) or a path their caller passes, not to this repository.
 - 2 writes and 3 reads go to a temporary directory or a path their caller passes, not to this repository.
-- 39 commands are built at run time and not followed, 28 of them in tests.
-- 1 file belongs to no part: packages/.gitkeep.
+- 41 commands are built at run time and not followed, 30 of them in tests.
 - Readers marked (found by text) come from scanning unparsed files.
 - Release runs or checks 798 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 798.
 - CI runs or checks 794 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 794.
