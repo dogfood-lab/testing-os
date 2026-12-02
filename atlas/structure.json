@@ -54036,7 +54036,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "2581ddbf565c8ddb07838b6a1ef7b09d56b75986877626e69601af0c2e3c7ae8",
+          "hash": "1d72c0e86cf57cd4e7ea343be2b5cd5cac0044a9cda978f87d61ddb0fef75fb2",
           "importsFiles": [
             "scripts/lib/git-test-env.mjs"
           ],
@@ -54382,7 +54382,19 @@
             "withMaintenanceOff",
             "withoutGitLocation"
           ],
-          "hash": "426345ab5c1333bde5e3ad9a1253c6a01dc61b753a96bb58ac3d8ee42b508809",
+          "failurePaths": [
+            {
+              "in": "rmSyncWithWinRetry",
+              "kind": "catch",
+              "line": 139
+            },
+            {
+              "in": "rmSyncWithWinRetry",
+              "kind": "throw",
+              "line": 141
+            }
+          ],
+          "hash": "ba2e3dddeac61b605a621cfa34e86219d795b894661e2cf84651ef1334479c01",
           "path": "scripts/lib/git-test-env.mjs",
           "sequences": []
         },
@@ -66007,7 +66019,7 @@
   ],
   "engine": "1.26.2",
   "generatedFrom": {
-    "commit": "9c130d9175a2f8b208041d05855405d289573ea2",
+    "commit": "2ac02680fe311b838eead0af5b5c38b66f183a24",
     "tracked": 4402
   },
   "landings": [

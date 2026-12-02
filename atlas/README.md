@@ -1,14 +1,14 @@
 # testing-os: how it works
 
-Mapped at 2026-12-02 from commit 9c130d9 by Atlas 1.26.2.
+Mapped at 2026-12-02 from commit 2ac0268 by Atlas 1.26.2.
 
 ## What this is
 
 23 parts, mostly JavaScript (1667 files), Python (253), TypeScript (227), Rust (100), GDScript (35), shell (20), HTML (16), C# (10), Astro (9), CSS (5) and PowerShell (2). Work enters through 14 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 12 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.
 
-## What changed since 2026-12-02 (a785328)
+## What changed since 2026-12-02 (9c130d9)
 
-Nothing structural changed since 2026-12-02; 4 files changed content.
+Nothing structural changed since 2026-12-02; 2 files changed content.
 
 ## What comes in
 
