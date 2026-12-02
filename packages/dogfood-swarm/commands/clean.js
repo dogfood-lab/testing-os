@@ -69,6 +69,7 @@ import {
   resolveExternalWorktreeRoot,
 } from '../lib/worktree.js';
 import { logStage } from '../lib/log-stage.js';
+import { escapeReasonForDisplay } from './lib/escape-reason.js';
 
 /**
  * @param {object} opts
@@ -260,6 +261,9 @@ export function clean(opts) {
       entry.removed = outcome.removed;
       entry.stranded = outcome.stranded;
       if (outcome.stranded) {
+        // F-35fe85d0: preserve underlying removal error for --format=json and formatClean().
+        entry.errorCode = outcome.errorCode ?? null;
+        entry.error = outcome.error ?? null;
         report.stranded++;
       } else {
         report.removed++;
@@ -381,11 +385,17 @@ export function formatClean(report) {
         riskNote = `  [!] ${risk.join(' + ')} — --apply alone will SKIP this; add --force to destroy it`;
       } else if (w.skipped_at_risk) {
         riskNote = `  [!] ${risk.join(' + ')} — skipped; re-run with --apply --force to destroy it`;
-      } else {
+      } else if (w.removed) {
         riskNote = `  [!] ${risk.join(' + ')} — destroyed (--force was set)`;
+      } else {
+        riskNote = `  [!] ${risk.join(' + ')} — removal failed (--force was set)`;
       }
     }
-    out += `  ${tag} ${w.path}  (branch ${w.branch})${riskNote}\n`;
+    // F-35fe85d0: surface entry.error inline on [STRANDED] lines for operator visibility.
+    const errorNote = tag === '[STRANDED]' && w.error
+      ? ` — ${w.errorCode && !String(w.error).startsWith(w.errorCode) ? `${w.errorCode}: ` : ''}${escapeReasonForDisplay(w.error)}`
+      : '';
+    out += `  ${tag} ${w.path}  (branch ${w.branch})${riskNote}${errorNote}\n`;
   }
   return out;
 }
