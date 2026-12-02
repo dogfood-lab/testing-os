@@ -58,8 +58,16 @@
  *     it override a dirty/unmerged guard" is answerable by grep.
  */
 
+import { existsSync, readdirSync, lstatSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { openDb } from '../db/connection.js';
-import { listWorktrees, removeWorktree, runShortOf, worktreeDisposition } from '../lib/worktree.js';
+import {
+  listWorktrees,
+  removeWorktree,
+  runShortOf,
+  worktreeDisposition,
+  resolveExternalWorktreeRoot,
+} from '../lib/worktree.js';
 import { logStage } from '../lib/log-stage.js';
 
 /**
@@ -132,13 +140,39 @@ export function clean(opts) {
   // swarm/<run-short>/... so the branch prefix is the run boundary. A sibling
   // run's worktrees in the same repo carry a different short slug and are left
   // untouched.
+  const env = opts.env || process.env;
   const runShort = runShortOf(opts.runId);
   const branchPrefix = `swarm/${runShort}/`;
-  const all = listWorktrees(run.local_path);
+  const all = listWorktrees(run.local_path, env);
   const mine = all.filter(w => {
     const branch = (w.branch || '').replace(/^refs\/heads\//, '');
     return branch.includes(branchPrefix);
   });
+
+  // Also capture fs-only orphan dirs under `<SWARM_WORKTREE_ROOT>/<runShort>/*`
+  // when `git worktree list` already dropped the admin ref (Windows junction strand).
+  const externalRoot = resolveExternalWorktreeRoot(env);
+  if (externalRoot) {
+    const runExtDir = join(externalRoot, runShort);
+    if (existsSync(runExtDir)) {
+      const seenPaths = new Set(mine.map((w) => resolve(w.path).replace(/\\/g, '/').toLowerCase()));
+      let entries = [];
+      try { entries = readdirSync(runExtDir); } catch { entries = []; }
+      for (const name of entries) {
+        const fullPath = join(runExtDir, name);
+        let st;
+        try { st = lstatSync(fullPath); } catch { continue; }
+        if (st.isSymbolicLink() || !st.isDirectory()) continue;
+        const norm = resolve(fullPath).replace(/\\/g, '/').toLowerCase();
+        if (seenPaths.has(norm)) continue;
+        mine.push({
+          path: fullPath,
+          branch: `swarm/${runShort}/${name}`,
+          fsOrphan: true,
+        });
+      }
+    }
+  }
 
   const report = {
     runId: opts.runId,
@@ -162,9 +196,11 @@ export function clean(opts) {
     // but the operator sees the blast radius before consenting.
     worktrees: mine.map(w => {
       const branch = (w.branch || '').replace(/^refs\/heads\//, '');
-      const disposition = worktreeDisposition(
-        run.local_path, w.path, branch, run.branch || 'HEAD'
-      );
+      const disposition = w.fsOrphan
+        ? { dirty: false, unmerged: false }
+        : worktreeDisposition(
+            run.local_path, w.path, branch, run.branch || 'HEAD'
+          );
       return {
         path: w.path,
         branch,
@@ -191,7 +227,7 @@ export function clean(opts) {
         report.skippedAtRisk++;
         continue;
       }
-      const outcome = removeWorktree(run.local_path, entry.path, entry.branch);
+      const outcome = removeWorktree(run.local_path, entry.path, entry.branch, env);
       entry.removed = outcome.removed;
       entry.stranded = outcome.stranded;
       if (outcome.stranded) {

@@ -33,13 +33,17 @@
 
 import { execSync, execFileSync } from 'node:child_process';
 import {
-  existsSync, mkdirSync, readFileSync, appendFileSync, rmSync,
+  existsSync, mkdirSync, readFileSync, appendFileSync, rmSync, rmdirSync,
   lstatSync, readdirSync, chmodSync,
 } from 'node:fs';
 import { atomicWriteFileSync } from '@dogfood-lab/findings/lib/atomic-write.js';
-import { join, relative, isAbsolute } from 'node:path';
+import { dirname, join, relative, resolve, isAbsolute } from 'node:path';
 import { logStage } from './log-stage.js';
-import { provisionWorkspaceLinks, checkWorkspaceRealpathContainment } from './workspace-links.js';
+import {
+  provisionWorkspaceLinks,
+  provisionExternalNodeModules,
+  checkWorkspaceRealpathContainment,
+} from './workspace-links.js';
 
 /**
  * Validate that a domain name is safe to interpolate into both a filesystem
@@ -93,6 +97,52 @@ export function runShortOf(runId) {
 }
 
 /**
+ * Return the resolved `SWARM_WORKTREE_ROOT` directory when configured and
+ * non-empty, or `null` when default `<repo>/.swarm/worktrees` layout applies.
+ *
+ * @param {NodeJS.ProcessEnv} [env]
+ * @returns {string | null}
+ */
+export function resolveExternalWorktreeRoot(env = process.env) {
+  const raw = env?.SWARM_WORKTREE_ROOT;
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  return trimmed.length > 0 ? resolve(trimmed) : null;
+}
+
+/**
+ * Resolve the root directory holding `--isolate` worktrees:
+ * `<SWARM_WORKTREE_ROOT>` when configured, otherwise `<repoPath>/.swarm/worktrees`.
+ *
+ * @param {string} repoPath
+ * @param {NodeJS.ProcessEnv} [env]
+ * @returns {string}
+ */
+export function resolveWorktreeRoot(repoPath, env = process.env) {
+  return resolveExternalWorktreeRoot(env) || join(repoPath, '.swarm', 'worktrees');
+}
+
+/**
+ * Resolve the per-agent worktree path. Single source of truth shared by
+ * `createWorktree()` and `commands/dispatch.js#previewWorktree`:
+ *   - Default (`SWARM_WORKTREE_ROOT` unset): `<repo>/.swarm/worktrees/w<wave>-<domain>-<runShort>`
+ *   - External (`SWARM_WORKTREE_ROOT` set):  `<SWARM_WORKTREE_ROOT>/<runShort>/w<wave>-<domain>`
+ *
+ * @param {string} repoPath
+ * @param {{ runId: string, waveNumber: number, domainName: string }} opts
+ * @param {NodeJS.ProcessEnv} [env]
+ * @returns {string}
+ */
+export function resolveWorktreePath(repoPath, opts, env = process.env) {
+  const runShort = runShortOf(opts.runId);
+  const externalRoot = resolveExternalWorktreeRoot(env);
+  if (externalRoot) {
+    return join(externalRoot, runShort, `w${opts.waveNumber}-${opts.domainName}`);
+  }
+  return join(repoPath, '.swarm', 'worktrees', `w${opts.waveNumber}-${opts.domainName}-${runShort}`);
+}
+
+/**
  * Create a worktree for an agent.
  *
  * @param {string} repoPath — main repo path
@@ -100,6 +150,7 @@ export function runShortOf(runId) {
  * @param {string} opts.runId
  * @param {number} opts.waveNumber
  * @param {string} opts.domainName
+ * @param {NodeJS.ProcessEnv} [opts.env]
  * @returns {{ worktreePath: string, branch: string }}
  */
 export function createWorktree(repoPath, opts) {
@@ -111,19 +162,24 @@ export function createWorktree(repoPath, opts) {
   if (!Number.isInteger(opts.waveNumber) || opts.waveNumber < 0) {
     throw new Error(`Unsafe wave number: ${JSON.stringify(opts.waveNumber)}`);
   }
+  const env = opts.env || process.env;
   const runShort = runShortOf(opts.runId);
   const branch = `swarm/${runShort}/w${opts.waveNumber}-${opts.domainName}`;
-  // F-527dc73e: the run-short slug is folded into the DIRECTORY name so two
-  // runs against the same repo can never collide on the path (the stale-remove
-  // below would otherwise destroy the other run's live worktree).
-  const wtDir = join(repoPath, '.swarm', 'worktrees', `w${opts.waveNumber}-${opts.domainName}-${runShort}`);
+  const externalRoot = resolveExternalWorktreeRoot(env);
+  const wtDir = resolveWorktreePath(repoPath, opts, env);
 
-  // Ensure .swarm/worktrees exists
-  const parentDir = join(repoPath, '.swarm', 'worktrees');
+  const parentDir = dirname(wtDir);
   if (!existsSync(parentDir)) mkdirSync(parentDir, { recursive: true });
 
-  // Ensure .swarm is in .gitignore
-  ensureGitignore(repoPath);
+  if (!externalRoot) {
+    // Default in-repo layout: ensure .swarm/ is ignored by both Git and Godot 4.
+    ensureGitignore(repoPath);
+    ensureGodotIgnore(repoPath);
+  } else if (existsSync(join(repoPath, '.swarm'))) {
+    // External worktree root active, but if a legacy `<repo>/.swarm` directory
+    // already exists in a Godot project, make sure `.gdignore` is present too.
+    ensureGodotIgnore(repoPath);
+  }
 
   // Remove stale worktree if it exists. Argv-array form bypasses the shell
   // so wtDir cannot trigger metacharacter interpretation.
@@ -154,7 +210,7 @@ export function createWorktree(repoPath, opts) {
         err: e.message,
       });
     }
-    if (existsSync(wtDir) && isUnderSwarmWorktrees(repoPath, wtDir)) {
+    if (existsSync(wtDir) && isUnderSwarmWorktrees(repoPath, wtDir, env)) {
       try {
         forceRemoveDir(wtDir);
         logStage('worktree_stale_fs_reclaimed', {
@@ -194,6 +250,9 @@ export function createWorktree(repoPath, opts) {
   // same fail-loud isolation contract as F-693631-001 — dispatch/resume wrap
   // this into IsolationError. No-op for non-npm-workspaces repos.
   const provisioned = provisionWorkspaceLinks(wtDir);
+  if (externalRoot) {
+    provisionExternalNodeModules(wtDir, repoPath, provisioned);
+  }
   if (provisioned.isWorkspacesRepo) {
     logStage('worktree_workspace_links_provisioned', {
       component: 'dogfood-swarm',
@@ -261,10 +320,25 @@ export function mergeWorktree(repoPath, branch) {
  * this jail is left stranded rather than force-removed — defense in depth so a
  * mis-derived path can never turn removeWorktree into an arbitrary `rm -rf`.
  */
-function isUnderSwarmWorktrees(repoPath, worktreePath) {
+/**
+ * True when worktreePath sits inside `<repoPath>/.swarm/worktrees/` OR inside
+ * the configured `SWARM_WORKTREE_ROOT` — the only jails the fs-level
+ * force-remove (`forceRemoveDir`, below) is ever allowed to bulldoze.
+ */
+export function isUnderSwarmWorktrees(repoPath, worktreePath, env = process.env) {
   const base = join(repoPath, '.swarm', 'worktrees');
   const rel = relative(base, worktreePath);
-  return rel !== '' && !rel.startsWith('..') && !isAbsolute(rel);
+  if (rel !== '' && !rel.startsWith('..') && !isAbsolute(rel)) {
+    return true;
+  }
+  const externalRoot = resolveExternalWorktreeRoot(env);
+  if (externalRoot) {
+    const extRel = relative(externalRoot, worktreePath);
+    if (extRel !== '' && !extRel.startsWith('..') && !isAbsolute(extRel)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /**
@@ -348,16 +422,17 @@ export function forceRemoveDir(dir) {
  * @param {string} [branch] — if provided, also delete the branch
  * @returns {{ removed: boolean, stranded: boolean }}
  */
-export function removeWorktree(repoPath, worktreePath, branch) {
+export function removeWorktree(repoPath, worktreePath, branch, env = process.env) {
   try {
     gitArgs(repoPath, ['worktree', 'remove', worktreePath, '--force']);
   } catch { /* fall through to the fs-level reclaim below */ }
 
   // git left the path on disk (the Windows junction strand, or a plain orphan
   // git no longer tracks). Reclaim it — but only inside the swarm-worktrees
-  // jail, so a mis-derived path can never become an arbitrary force-remove.
+  // jail (.swarm/worktrees or SWARM_WORKTREE_ROOT), so a mis-derived path can
+  // never become an arbitrary force-remove.
   let fsReclaimAttempted = false;
-  if (existsSync(worktreePath) && isUnderSwarmWorktrees(repoPath, worktreePath)) {
+  if (existsSync(worktreePath) && isUnderSwarmWorktrees(repoPath, worktreePath, env)) {
     fsReclaimAttempted = true;
     try {
       forceRemoveDir(worktreePath);
@@ -369,6 +444,19 @@ export function removeWorktree(repoPath, worktreePath, branch) {
 
   if (branch) {
     try { gitArgs(repoPath, ['branch', '-D', branch]); } catch { /* already deleted / not present */ }
+  }
+
+  // Under SWARM_WORKTREE_ROOT (<root>/<runShort>/w<wave>-<domain>), prune the
+  // empty <runShort> parent directory once its last worktree is gone.
+  const externalRoot = resolveExternalWorktreeRoot(env);
+  if (externalRoot && !existsSync(worktreePath)) {
+    const parent = dirname(worktreePath);
+    const relParent = relative(externalRoot, parent);
+    if (relParent && !relParent.startsWith('..') && !isAbsolute(relParent)) {
+      try {
+        if (readdirSync(parent).length === 0) rmdirSync(parent);
+      } catch { /* non-empty or raced */ }
+    }
   }
 
   if (existsSync(worktreePath)) {
@@ -396,9 +484,10 @@ export function removeWorktree(repoPath, worktreePath, branch) {
 }
 
 /**
- * List all swarm worktrees for a repo.
+ * List all swarm worktrees for a repo (both default `.swarm/worktrees` and
+ * `SWARM_WORKTREE_ROOT` placements).
  */
-export function listWorktrees(repoPath) {
+export function listWorktrees(repoPath, env = process.env) {
   try {
     const output = git(repoPath, 'worktree list --porcelain');
     const worktrees = [];
@@ -416,7 +505,9 @@ export function listWorktrees(repoPath) {
     }
     if (current.path) worktrees.push(current);
 
-    return worktrees.filter(w => w.branch?.includes('swarm/'));
+    return worktrees.filter(
+      (w) => w.branch?.includes('swarm/') || isUnderSwarmWorktrees(repoPath, w.path, env),
+    );
   } catch {
     return [];
   }
@@ -612,7 +703,31 @@ function gitArgs(cwd, args) {
  * creating the .gitignore when absent is a strictly smaller surprise than
  * leaving the swarm's own jail untracked and undocumented.
  */
+/**
+ * Write an empty `<repoPath>/.swarm/.gdignore` marker whenever `project.godot`
+ * exists in `repoPath`. Prevents Godot 4 from scanning `.swarm/worktrees` and
+ * double-importing duplicate `class_name` scripts or `.import` UIDs.
+ *
+ * @param {string} repoPath
+ * @returns {boolean} true if `project.godot` exists and `.swarm/.gdignore` is present
+ */
+export function ensureGodotIgnore(repoPath) {
+  if (!existsSync(join(repoPath, 'project.godot'))) return false;
+  const swarmDir = join(repoPath, '.swarm');
+  const gdignorePath = join(swarmDir, '.gdignore');
+  if (existsSync(gdignorePath)) return true;
+  mkdirSync(swarmDir, { recursive: true });
+  atomicWriteFileSync(gdignorePath, '', 'utf-8');
+  logStage('gdignore_created_for_swarm', {
+    component: 'dogfood-swarm',
+    repoPath,
+    gdignorePath,
+  });
+  return true;
+}
+
 export function ensureGitignore(repoPath) {
+  ensureGodotIgnore(repoPath);
   const gitignorePath = join(repoPath, '.gitignore');
 
   if (!existsSync(gitignorePath)) {

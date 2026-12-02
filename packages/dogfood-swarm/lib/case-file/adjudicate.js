@@ -41,41 +41,27 @@
 import { toJuryRequest } from './handoff.js';
 
 /**
- * The default cross-family jury roster. All NON-Claude by construction — the
- * only seats that can independently verify Claude-produced work. Cloud seats
- * (gpt-oss / glm) route through Ollama's OpenAI-compatible endpoint per the F-14
- * recipe; local seats are distinct lineages the rig serves at ~24-32B. Override
- * via opts.seats.
+ * The default cross-family jury roster — strictly LOCAL-ONLY (zero `:cloud` /
+ * `*-cloud` models per the studio zero-Ollama-Cloud rule) and pinned to the
+ * models verified installed on the 5090 rig (2026-12-02). Override via
+ * opts.seats / `--seats <family:model,...>`.
  *
- * F-efe53969: this roster's non-cloud seats MUST stay in lockstep with
- * ./ollama-jury.js's LOCAL_JURY_SEATS — same families, same model pins. That
- * file's own header states the intended relationship: "DEFAULT_JURY_SEATS
- * includes the gpt-oss / glm `:cloud` seats ... LOCAL_JURY_SEATS is the
- * explicit free-local opt-in", i.e. DEFAULT = LOCAL + the two cloud seats
- * below. A prior revision let this roster drift (missing the hermes seat,
- * qwen re-pinned to qwen3.6) with no comment explaining either change — an
- * unintentional divergence confirmed via commit history (LOCAL_JURY_SEATS's
- * qwen2.5:7b-over-qwen3.x "thinking model can return empty JSON" rationale
- * was written AFTER this roster and never backported). Cannot import
- * LOCAL_JURY_SEATS directly here (ollama-jury.js imports FROM this module —
- * see its header — so importing back would cycle); keep the two lists
- * synchronized by hand and let case-file-jury-seats-parity.test.js catch a
- * future re-drift.
+ * F-efe53969: this roster MUST stay in exact lockstep with ./ollama-jury.js's
+ * LOCAL_JURY_SEATS — same families, same model pins, zero cloud seats. Cannot
+ * import LOCAL_JURY_SEATS directly here (ollama-jury.js imports FROM this
+ * module, so importing back would cycle); keep the two lists synchronized by
+ * hand and let case-file-jury-seats-parity.test.js catch a future re-drift.
  */
 export const DEFAULT_JURY_SEATS = [
-  { family: 'openai', model: 'gpt-oss:120b-cloud', base_url: 'http://localhost:11434' },
-  { family: 'zhipu', model: 'glm-4.6:cloud', base_url: 'http://localhost:11434' },
-  { family: 'mistral', model: 'mistral-small:24b' },
-  { family: 'granite', model: 'granite4.1:30b' },
-  { family: 'qwen', model: 'qwen2.5:7b' },
-  { family: 'gemma', model: 'gemma4:31b' },
-  { family: 'llama', model: 'llama3.1:8b' },
+  { family: 'mistral', model: 'mistral-small3.2:24b' },
+  { family: 'granite', model: 'granite4.2:8b' },
+  { family: 'qwen', model: 'qwen3-vl:8b-instruct' },
 ];
 
 /**
- * The producer family that must never sit on the jury (Lock 1). Matched
- * case-insensitively against both the family label and a `claude` alias, so a
- * Claude seat under any naming is refused.
+ * The default producer family that must never sit on the jury (Lock 1).
+ * Callers can override via opts.producerFamily / `--producer-family <family>`
+ * (e.g. `'gemini'` when Antigravity Carbon authors a wave, `'openai'`, etc.).
  */
 export const EXCLUDED_FAMILY = 'anthropic';
 
@@ -86,37 +72,94 @@ export const JUROR_ANSWERS = ['pass', 'fail', 'insufficient_context'];
  * below this the criterion is `insufficient_context` (a brief gap). */
 export const DEFAULT_MIN_DECIDING_RATIO = 0.5;
 
-function isExcludedFamily(family) {
-  const f = String(family || '').toLowerCase();
-  return f.includes(EXCLUDED_FAMILY) || f.includes('claude');
+const PRODUCER_FAMILY_ALIASES = {
+  anthropic: ['anthropic', 'claude'],
+  claude: ['anthropic', 'claude'],
+  gemini: ['gemini', 'google', 'gemma'],
+  google: ['gemini', 'google', 'gemma'],
+  gemma: ['gemini', 'google', 'gemma'],
+  openai: ['openai', 'gpt'],
+  gpt: ['openai', 'gpt'],
+  meta: ['meta', 'llama'],
+  llama: ['meta', 'llama'],
+};
+
+/**
+ * Normalize a producer-family token and return the lineage aliases Lock 1 must
+ * exclude from both `seat.family` and `seat.model`.
+ *
+ * @param {string} [producerFamily]
+ * @returns {{ canonical: string, aliases: string[] }}
+ */
+export function resolveProducerFamily(producerFamily = EXCLUDED_FAMILY) {
+  const raw = String(producerFamily ?? '').trim().toLowerCase();
+  if (!raw) {
+    throw new Error('producerFamily must be a non-empty family name (e.g. "anthropic", "gemini", "openai")');
+  }
+  const aliases = PRODUCER_FAMILY_ALIASES[raw] || [raw];
+  return { canonical: raw, aliases };
+}
+
+function isExcludedSeat(seat, aliases) {
+  const f = String(seat?.family || '').toLowerCase();
+  const m = String(seat?.model || '').toLowerCase();
+  return aliases.some(alias => f.includes(alias) || m.includes(alias));
+}
+
+/**
+ * True if a seat routes to an Ollama Cloud model (`*-cloud`, `:cloud`) or an
+ * `ollama.com` endpoint — strictly forbidden by the studio zero-Ollama-Cloud rule.
+ *
+ * @param {{ family?: string, model?: string, base_url?: string }} seat
+ * @returns {boolean}
+ */
+export function isCloudJurySeat(seat) {
+  const model = String(seat?.model || '');
+  const baseUrl = String(seat?.base_url || '');
+  return /(?::|-)cloud(?:$|[:/-])/i.test(model) || /(?:^|[./])ollama\.com(?:$|[/:])/i.test(baseUrl);
 }
 
 /**
  * Build the cross-family jury invocation spec from a neutral jury request.
- * Deterministic and pure. Enforces Lock 1 by refusing any producer-family seat.
+ * Deterministic and pure. Hard-bans Ollama Cloud models and enforces Lock 1
+ * dynamically against the wave's producer family.
  *
  * @param {object} juryRequest — output of handoff.toJuryRequest()
  * @param {object} [opts]
  * @param {Array<{family: string, model: string, base_url?: string}>} [opts.seats]
+ * @param {string} [opts.producerFamily] — defaults to EXCLUDED_FAMILY ('anthropic')
  * @returns {object} the invocation spec (seats, F-14 env recipe, payload, attestations)
- * @throws {Error} if a seat is the excluded producer family (Lock 1 violation)
+ * @throws {Error} if any seat uses Ollama Cloud or matches the excluded producer family
  */
 export function buildJurySpec(juryRequest, opts = {}) {
   const seats = opts.seats || DEFAULT_JURY_SEATS;
+  if (!Array.isArray(seats) || seats.length === 0) {
+    throw new Error('buildJurySpec requires at least one jury seat.');
+  }
 
-  const offending = seats.filter(s => isExcludedFamily(s.family));
+  const cloudOffending = seats.filter(isCloudJurySeat);
+  if (cloudOffending.length > 0) {
+    const err = new Error(
+      'Zero-Ollama-Cloud rule violation: cloud-routed jury models (*-cloud, :cloud, ollama.com) are forbidden. ' +
+      `Offending seat(s): ${cloudOffending.map(s => `${s.family}:${s.model}`).join(', ')}. ` +
+      'Use local Ollama models installed on the rig only.',
+    );
+    err.code = 'JURY_CLOUD_MODEL_FORBIDDEN';
+    throw err;
+  }
+
+  const { canonical: excludedFamily, aliases } = resolveProducerFamily(opts.producerFamily);
+  const offending = seats.filter(s => isExcludedSeat(s, aliases));
   if (offending.length > 0) {
     throw new Error(
-      `Lock-1 violation: the producer family (${EXCLUDED_FAMILY}/claude) cannot sit on the jury. ` +
+      `Lock-1 violation: the producer family (${aliases.join('/')}) cannot sit on the jury. ` +
       `Offending seat(s): ${offending.map(s => `${s.family}:${s.model}`).join(', ')}. ` +
-      'Your generation crew is Claude-family; only a non-Claude jury independently verifies its work.',
+      'Only a family-different jury independently verifies producer work.',
     );
   }
 
   // F-14 config registry recipe: PRISM_VERIFIER_MODEL_<FAMILY> selects each seat's
-  // model; PRISM_<PROVIDER>_BASE_URL points the provider at Ollama's OpenAI-compat
-  // endpoint. OPENAI_API_KEY=ollama is the auth stub the recipe uses when an
-  // OpenAI-family cloud seat routes through Ollama.
+  // model; PRISM_<PROVIDER>_BASE_URL points the provider at the local Ollama endpoint.
   const env = {};
   for (const seat of seats) {
     const F = seat.family.toUpperCase();
@@ -129,7 +172,7 @@ export function buildJurySpec(juryRequest, opts = {}) {
 
   return {
     seats: seats.map(s => ({ family: s.family, model: s.model })),
-    excluded_family: EXCLUDED_FAMILY,
+    excluded_family: excludedFamily,
     env,
     payload: {
       artifact: juryRequest.artifact,
@@ -333,6 +376,8 @@ export function normalizeAdjudication(jurorVerdicts, juryRequest, opts = {}) {
       }
     : undefined;
 
+  const { canonical: excludedFamily } = resolveProducerFamily(opts.producerFamily);
+
   return {
     overall,
     authority: 'advisory',       // the jury is EVIDENCE, not law
@@ -344,7 +389,7 @@ export function normalizeAdjudication(jurorVerdicts, juryRequest, opts = {}) {
     seats: jurorVerdicts.map(jv => jv.seat).filter(Boolean),
     seats_errored: seatsErrored,
     ...(briefSize ? { brief_size: briefSize } : {}),
-    excluded_family: EXCLUDED_FAMILY,
+    excluded_family: excludedFamily,
   };
 }
 
@@ -359,6 +404,7 @@ export function normalizeAdjudication(jurorVerdicts, juryRequest, opts = {}) {
  *   the jury boundary: given the invocation spec, returns one verdict per juror.
  *   Live implementation shells `prism verify` per seat; tests inject a mock.
  * @param {Array<{family: string, model: string, base_url?: string}>} [deps.seats]
+ * @param {string} [deps.producerFamily]
  * @param {number} [deps.minDecidingRatio]
  * @returns {Promise<object>} the adjudication result
  * @throws {import('./handoff.js').CaseFileNeutralityError} if the case-file fails the neutrality gate
@@ -368,9 +414,13 @@ export async function adjudicate(caseFile, deps) {
     throw new Error('adjudicate requires a runJury boundary: adjudicate(caseFile, { runJury }).');
   }
   const juryRequest = toJuryRequest(caseFile); // fail-closed on a biasing case-file
-  const spec = buildJurySpec(juryRequest, { seats: deps.seats });
+  const spec = buildJurySpec(juryRequest, {
+    seats: deps.seats,
+    producerFamily: deps.producerFamily,
+  });
   const jurorVerdicts = await deps.runJury(spec);
   return normalizeAdjudication(jurorVerdicts, juryRequest, {
     minDecidingRatio: deps.minDecidingRatio,
+    producerFamily: deps.producerFamily,
   });
 }

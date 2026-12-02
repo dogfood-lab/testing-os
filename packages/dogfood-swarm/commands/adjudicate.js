@@ -117,7 +117,16 @@ export function resolveAdjudicationWave(db, runId, waveNumber) {
  * @throws {import('../lib/case-file/handoff.js').CaseFileNeutralityError} if the case-file fails the neutrality gate (nothing is persisted)
  */
 export async function runAdjudicate(db, opts) {
-  const { runId, caseFile, runJury, seats, swarmDir, waveNumber, writeReceipt = defaultWriteReceipt } = opts;
+  const {
+    runId,
+    caseFile,
+    runJury,
+    seats,
+    producerFamily,
+    swarmDir,
+    waveNumber,
+    writeReceipt = defaultWriteReceipt,
+  } = opts;
 
   const run = db.prepare('SELECT * FROM runs WHERE id = ?').get(runId);
   if (!run) throw runNotFoundError(runId);
@@ -126,7 +135,7 @@ export async function runAdjudicate(db, opts) {
   // Fail-closed on a biasing case-file: adjudicate() runs the neutrality gate
   // (toJuryRequest) before the jury is ever called; a CaseFileNeutralityError
   // propagates and nothing below runs — no jury dispatch, no persistence.
-  const result = await adjudicate(caseFile, { runJury, seats });
+  const result = await adjudicate(caseFile, { runJury, seats, producerFamily });
 
   const caseFileRef = caseFile?.artifact_under_test?.ref ?? null;
   const receiptContent = JSON.stringify(
@@ -174,14 +183,14 @@ export async function runAdjudicate(db, opts) {
  * @throws {import('../lib/case-file/handoff.js').CaseFileNeutralityError} if the case-file fails the neutrality gate
  */
 export function previewAdjudicate(db, opts) {
-  const { runId, caseFile, seats, tier, cloud, waveNumber } = opts;
+  const { runId, caseFile, seats, producerFamily, tier, cloud, waveNumber } = opts;
 
   const run = db.prepare('SELECT * FROM runs WHERE id = ?').get(runId);
   if (!run) throw runNotFoundError(runId);
   const wave = resolveAdjudicationWave(db, runId, waveNumber);
 
   const juryRequest = toJuryRequest(caseFile); // fail-closed on a biasing case-file
-  const spec = buildJurySpec(juryRequest, { seats });
+  const spec = buildJurySpec(juryRequest, { seats, producerFamily });
 
   return {
     dryRun: true,
@@ -192,6 +201,7 @@ export function previewAdjudicate(db, opts) {
     tier: tier || 'local',
     cloud: !!cloud,
     billed: !!cloud,
+    excludedFamily: spec.excluded_family,
     seats: spec.seats,
     criteriaCount: juryRequest.rubric.acceptance_criteria.length,
   };
@@ -277,7 +287,10 @@ export function undoAdjudication(db, opts) {
 export function formatAdjudicationPreview(preview) {
   const lines = [];
   lines.push(`Adjudicate (DRY-RUN) — run ${preview.runId}, wave ${preview.waveNumber}${preview.waveSelection === 'explicit' ? ' (--wave, explicit)' : ' (latest)'}`);
-  lines.push(`  Jury tier: ${preview.tier}${preview.cloud ? ' (--cloud: PAID seats — this run would be billed)' : ' (free seats)'}`);
+  lines.push(`  Jury tier: ${preview.tier} (local-only seats)`);
+  if (preview.excludedFamily) {
+    lines.push(`  Lock-1 excluded producer family: ${preview.excludedFamily}`);
+  }
   lines.push(`  Panel (${preview.seats.length}): ${preview.seats.map(s => `${s.family}:${s.model}`).join(', ') || '(none)'}`);
   lines.push(`  Criteria to judge: ${preview.criteriaCount}`);
   lines.push('  Case-file passed the neutrality gate. Nothing was dispatched, written, or persisted.');

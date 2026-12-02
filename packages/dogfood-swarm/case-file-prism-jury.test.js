@@ -14,7 +14,6 @@ import assert from 'node:assert/strict';
 
 import {
   PRISM_JURY_SEATS,
-  PRISM_CLOUD_SEATS,
   PRISM_VERDICT_TO_ANSWER,
   MAX_PRISM_LATENCY_MS,
   MAX_INTENT_CHARS,
@@ -97,10 +96,10 @@ describe('buildSeatEnv — nothing ambient survives into a seat', () => {
     assert.equal(env.PRISM_VERIFIER_MODEL_OPENAI, undefined);
   });
 
-  it('wires the cloud seat through the Ollama OpenAI-compatible endpoint (F-14)', () => {
-    const seat = { family: 'openai', model: 'gpt-oss:120b-cloud', prism_family: 'openai', base_url: 'http://localhost:11434' };
+  it('wires an OpenAI-compatible local seat through the Ollama endpoint (F-14)', () => {
+    const seat = { family: 'openai', model: 'gpt-oss:20b', prism_family: 'openai', base_url: 'http://localhost:11434' };
     const env = buildSeatEnv(seat, {});
-    assert.equal(env.PRISM_VERIFIER_MODEL_OPENAI, 'gpt-oss:120b-cloud');
+    assert.equal(env.PRISM_VERIFIER_MODEL_OPENAI, 'gpt-oss:20b');
     assert.equal(env.OPENAI_API_KEY, 'ollama');
     assert.equal(env.PRISM_OPENAI_BASE_URL, 'http://localhost:11434');
   });
@@ -263,7 +262,7 @@ describe('makePrismJury — the seat-major panel loop', () => {
       assert.deepEqual(Object.keys(v.criteria).sort(), ['AC-1', 'AC-2']);
       assert.deepEqual(v.criteria, { 'AC-1': 'pass', 'AC-2': 'pass' });
     }
-    assert.deepEqual(verdicts.map(v => v.seat), ['mistral', 'qwen', 'llama']);
+    assert.deepEqual(verdicts.map(v => v.seat), ['mistral', 'granite', 'qwen']);
   });
 
   it('issues exactly one call per (seat × criterion), seat-major', async () => {
@@ -278,9 +277,9 @@ describe('makePrismJury — the seat-major panel loop', () => {
 
     assert.equal(order.length, PRISM_JURY_SEATS.length * 2);
     assert.deepEqual(order, [
-      'mistral-small:24b:AC-1', 'mistral-small:24b:AC-2',
-      'qwen2.5:7b:AC-1', 'qwen2.5:7b:AC-2',
-      'llama3.1:8b:AC-1', 'llama3.1:8b:AC-2',
+      'mistral-small3.2:24b:AC-1', 'mistral-small3.2:24b:AC-2',
+      'granite4.2:8b:AC-1', 'granite4.2:8b:AC-2',
+      'qwen3-vl:8b-instruct:AC-1', 'qwen3-vl:8b-instruct:AC-2',
     ], 'all criteria for one seat before the next — one weight-load per seat');
   });
 
@@ -301,7 +300,7 @@ describe('makePrismJury — the seat-major panel loop', () => {
 
   it('a dead seat abstains on every criterion instead of crashing the panel', async () => {
     const runJury = makePrismJury({
-      runSeat: async (env) => (env.PRISM_VERIFIER_MODEL_LOCAL === 'qwen2.5:7b'
+      runSeat: async (env) => (env.PRISM_VERIFIER_MODEL_LOCAL === 'qwen3-vl:8b-instruct'
         ? '{"error":{"reason":"VERIFIER_UNAVAILABLE","detail":"ollama down"}}'
         : prismResponse('accept')),
     });
@@ -356,13 +355,5 @@ describe('the roster — free by default, non-Claude by construction', () => {
     const models = new Set(PRISM_JURY_SEATS.map(s => s.model));
     assert.equal(families.size, PRISM_JURY_SEATS.length);
     assert.equal(models.size, PRISM_JURY_SEATS.length);
-  });
-
-  it('opts the paid seat in only via the cloud roster', () => {
-    assert.ok(PRISM_CLOUD_SEATS.some(s => /cloud/.test(s.model)));
-    assert.ok(PRISM_CLOUD_SEATS.length > PRISM_JURY_SEATS.length);
-    for (const seat of PRISM_CLOUD_SEATS) {
-      assert.doesNotMatch(seat.family.toLowerCase(), /anthropic|claude/, 'L1 holds on the cloud roster too');
-    }
   });
 });

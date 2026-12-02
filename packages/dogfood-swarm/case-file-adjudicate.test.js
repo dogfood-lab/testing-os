@@ -64,11 +64,11 @@ describe('buildJurySpec — Lock 1 + the F-14 cross-family recipe', () => {
     }
   });
 
-  it('emits the F-14 env recipe wiring gpt-oss as the OpenAI-family seat via Ollama', () => {
+  it('emits the F-14 env recipe wiring local 5090 seats with zero cloud models', () => {
     const spec = buildJurySpec(REQ);
-    assert.equal(spec.env.PRISM_VERIFIER_MODEL_OPENAI, 'gpt-oss:120b-cloud');
-    assert.equal(spec.env.PRISM_OPENAI_BASE_URL, 'http://localhost:11434');
-    assert.equal(spec.env.OPENAI_API_KEY, 'ollama');
+    assert.equal(spec.env.PRISM_VERIFIER_MODEL_MISTRAL, 'mistral-small3.2:24b');
+    assert.equal(spec.env.PRISM_VERIFIER_MODEL_GRANITE, 'granite4.2:8b');
+    assert.equal(spec.env.PRISM_VERIFIER_MODEL_QWEN, 'qwen3-vl:8b-instruct');
     assert.equal(spec.excluded_family, EXCLUDED_FAMILY);
     assert.equal(spec.reasoning_stripped, true);
     assert.equal(spec.payload.instruction, 'ABSTAIN-RUBRIC');
@@ -193,7 +193,7 @@ describe('adjudicate — fail-closed end-to-end orchestration', () => {
     assert.equal(r.authority, 'advisory');
     assert.equal(r.advances_wave_alone, false);
     // the jury boundary received the F-14 spec, not raw files
-    assert.equal(receivedSpec.env.PRISM_VERIFIER_MODEL_OPENAI, 'gpt-oss:120b-cloud');
+    assert.equal(receivedSpec.env.PRISM_VERIFIER_MODEL_MISTRAL, 'mistral-small3.2:24b');
     assert.equal(receivedSpec.payload.artifact.ref, 'packages/auth/refresh.js@a1b2c3d');
   });
 

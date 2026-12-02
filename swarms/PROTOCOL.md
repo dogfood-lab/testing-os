@@ -2,38 +2,39 @@
 
 ## Overview
 
-The Dogfood Swarm Protocol orchestrates a **model-tiered** fleet of Claude Code agents through a 10-phase play (Stage A Bug + Stage B Proactive + Stage C Humanization + Stage D Visual Polish, then Feature Pass phases 5-8, Final test phase 9, and Full Treatment phase 10) that first establishes a clean bill of health, then builds features to production readiness, and finally polishes for ship. A coordinator reads this document and executes it step by step.
+The Dogfood Swarm Protocol orchestrates a **model-tiered** fleet of native Antigravity subagents (`Carbon`, `Hydrogen`, and `Neon`) through a 10-phase play (Stage A Bug + Stage B Proactive + Stage C Humanization + Stage D Visual Polish, then Feature Pass phases 5-8, Final test phase 9, and Full Treatment phase 10) that first establishes a clean bill of health, then builds features to production readiness, and finally polishes for ship.
 
-**The phases below describe the *play*. They do not describe the *verification*, and the two are not separable.** Opus executes by default (Sonnet where a task's shape suits it), Fable clerks and takes complex work, a family-different non-Claude jury renders the authoritative non-deterministic evidence, and `swarm verify` is the only thing that is law. Read **[The verification funnel](#the-verification-funnel-read-this-before-dispatching-anything)** immediately below before dispatching a single agent — a run that follows the phases while skipping the funnel produces a correlated single-model fleet whose wave advances on nobody's verdict.
+**Studio Delegation & Single-Swarm Law (Carbon Control Plane):**
+- **Antigravity (`Carbon`) is the Studio Orchestrator** and delegates active campaigns to a dedicated **Swarm Coordinator (`Carbon`)** (`1` active dogfood swarm at a time on the local rig — never run concurrent swarms competing for disk I/O or GPU resources).
+- Cross-project Orchestrator <-> Coordinator orders and checkpoint reports flow over the atomic Swarm Bus (`orders` / `reports`), while the Swarm Coordinator dispatches bounded `Hydrogen` and `Neon` worker subagents via `invoke_subagent` / `run_workflow` (`parallel()`) inside per-agent isolated git worktrees (`--isolate` default; set `SWARM_WORKTREE_ROOT` to keep worktrees outside the target repo tree, and `.swarm/.gdignore` is written automatically when `project.godot` is present).
+- **Hard escalation gates:** The Coordinator escalates to the Orchestrator (and Director for public release actions) before any `git merge` to `main`, `git push origin main`, public git tag / GitHub release, or `npm publish`.
+
+**Wave Verification Gate (`swarm verify` + Coordinator Code Review is LAW):**
+- **`swarm verify` (deterministic adapter suite: `node`, `python`, `rust`, or `godot` + real-entrypoint CLI/UI proof) + Coordinator code review** is the **sole wave verification gate**.
+- Parallel subagent waves always run with `--skip-verify`; the Coordinator runs **one** authoritative serial `swarm verify` on the merged tree after `swarm collect`.
+- **Zero Local Text/Code LLMs in Swarms:** Do **not** use local Ollama text/code LLMs for auditing, amending, clerking, or `swarm adjudicate` juries during dogfood swarms. The mandatory Clerk + Multi-LLM Jury wave ceremony is retired (`lib/advance.js` treats absent adjudication as non-blocking, and `--cloud` / `*-cloud` / `:cloud` / `ollama.com` remain hard-refused in `lib/case-file/adjudicate.js` + `cli.js` so nothing can ever bill Ollama Cloud).
+- **Creative & Translation GPU Lanes:** The local RTX 5090 **is** authorized and encouraged for creative and translation workloads — art generation (local ComfyUI + studio LoRAs), sound/audio synthesis, and Phase 10 README translations (`translategemma:27b-16k` via `polyglot-mcp` on Director release request). In addition, **Nano Banana Pro** and the full **Google AI Studio** suite are available via the Studio Orchestrator's browser pane for Stage D / Phase 10 logos, crests, icons, and hero visuals (escalate via `reports/` anytime a swarm needs AI Studio assets).
 
 All artifacts live under `swarms/<run-id>/` (relative to repo root), where `<run-id>` is minted by `swarm init` as `swarm-<unix-timestamp>-<4-hex>`. Each wave writes agent prompts to `swarms/<run-id>/wave-N/<domain>.md`, and each agent drops its result at `swarms/<run-id>/wave-N/<domain>/output.json` — the layout `swarm collect --all` auto-discovers. The control plane itself is `swarms/control-plane.db`, and it — not any file on disk — is the source of truth for run state.
 
-## The verification funnel (read this before dispatching anything)
+## Model tiers & wave verification gate (read this before dispatching anything)
 
-> **This section is load-bearing and post-dates the phase mechanics below.** A run that follows the 10-phase play while ignoring this section will dispatch a single-model agent fleet and advance a wave on nobody's verdict. That has happened. The authoritative spec is [`docs/case-file-contract.md`](../docs/case-file-contract.md); this section is the operator-facing summary, and the contract wins on any conflict.
+> **This section is load-bearing.** All domain waves run on native Antigravity `Hydrogen` and `Neon` subagents (`invoke_subagent` / `run_workflow`). **`swarm verify` + real-entrypoint proof + Coordinator code review** is the sole wave verification gate; local text/code LLMs and Clerk/Jury wave ceremony are not used in live swarms.
 
-The swarm's verification layer is a **funnel**, and the seats are not interchangeable:
+The swarm's seats and model tiers are strictly defined:
 
-| Seat | Model | Role | Authority |
-|------|-------|------|-----------|
-| **Coordinator / Director** | Opus | Orchestrates, authors every public surface, disposes. **Never a juror.** | final disposition |
-| **Executor** | **Opus** by default; **Sonnet** where the task's shape suits it (narrow, mechanical, well-specified); **Fable** for complex work | Audit + amend domain agents — the generators | proposes |
-| **Scout / mechanical** | **Sonnet** or **Haiku** | Cheap recon, path sweeps, enum sync, count checks | proposes |
-| **Clerk** | **Fable** | Assembles the neutral case-file. **Renders NO verdict.** | advisory, verdict-free by construction |
-| **Jury** | **non-Claude**, and the two tiers seat **different rosters**: `--jury=local` (5) — `mistral-small:24b` · `granite4.1:30b` · `qwen2.5:7b` · `gemma4:31b` · `hermes3:8b`; `--jury=prism` (3) — `mistral-small:24b` · `qwen2.5:7b` · `hermes3:8b`, the 30B pair excluded because prism's hard 30s ceiling makes them abstain (`--cloud`: the local tier switches to `DEFAULT_JURY_SEATS` — the same five local seats plus `gpt-oss:120b-cloud` and `glm-4.6:cloud`, seven in all, held in comment-pinned lockstep with `LOCAL_JURY_SEATS` and guarded by a parity test — while the prism tier appends `gpt-oss:120b-cloud` only) | The only family-different verification | **strong evidence** |
-| **Floor** | `swarm verify` (the real test suite) | Deterministic | **LAW — the only thing that is** |
+| Seat | Model Tier | Role | Authority |
+|------|------------|------|-----------|
+| **Studio Orchestrator** | `Carbon` (Antigravity) | Cross-repo priority, PR/merge & release approval, and Google AI Studio / Nano Banana Pro browser-pane visual assets on Coordinator escalation. | studio control plane & final disposition |
+| **Swarm Coordinator** | `Carbon` (Antigravity) | Runs `swarm` CLI control plane (`1` active swarm at a time), authors all public surfaces personally (Law 0), dispatches waves via `invoke_subagent` / `run_workflow` (`parallel()`), reviews diffs, and runs the single authoritative serial `swarm verify`. | campaign execution & diff review |
+| **High-Fan-Out Audit / Mechanical Amend / Scout** | `Hydrogen` (`Model: "flash"` or `"flash_lite"`) | Default worker tier for parallel domain audits (Stages A–D), mechanical/well-specified amends, and path/enum/count sweeps (`--skip-verify` in parallel waves). | proposes |
+| **Complex Amend / Deep Architectural Audit / Feature Execution** | `Neon` (`Model: "pro"`) | Reserved for multi-file invariants, concurrency/state-machine fixes, and heavy `feature-execute` lanes (`--skip-verify` in parallel waves). | proposes |
+| **Creative & Translation Lanes (Stage D / Phase 10)** | Local RTX 5090 (ComfyUI + LoRAs, sound/audio, `translategemma:27b-16k`) + AI Studio / Nano Banana Pro | Art generation, sound synthesis, opt-in Phase 10 README translations (`polyglot-mcp`), and Orchestrator browser-pane brand/hero visuals. **Zero local text/code LLMs in swarm waves.** | creative & localization assets |
+| **Floor** | `swarm verify` + real-entrypoint CLI/UI proof + Coordinator code review | Deterministic suite (`node` / `python` / `rust` / `godot`) + real binary/UI proof + personal diff review | **LAW — sole wave verification gate** |
 
-**Why the jury cannot be a Claude model.** Every Claude model — Opus, Fable, Sonnet, Haiku — is one family, so no Claude model can independently verify another Claude model's work (Panickssery et al. NeurIPS 2024, arXiv:2404.13076: self-preference correlates linearly with self-recognition). `buildJurySpec` enforces this as **Lock 1** and throws if any seat is the producer family. A same-family "review" is a second opinion, not verification.
+**Why deterministic verification + real-entrypoint proof outranks multi-LLM ceremony.** Knight & Leveson 1986 (DOI 10.1109/TSE.1986.6312924) and its coding-agent replication (Ron/Baudry/Monperrus 2026, arXiv:2606.20158 — **429 coincident failures vs 115 predicted, z=29.20**) show correlated LLM blind spots cannot be reliably voted away by adding prose clerks or local small-model juries. Instead, every wave enforces deterministic `swarm verify` on the merged tree, real-entrypoint CLI/UI execution with raw output and `path:line` citations, exclusive `--isolate` worktree attribution, and Coordinator code review.
 
-**Why a single-model agent fleet is a defect, not a convenience.** Knight & Leveson 1986 (DOI 10.1109/TSE.1986.6312924) and its coding-agent replication (Ron/Baudry/Monperrus 2026, arXiv:2606.20158 — **429 coincident failures vs 115 predicted, z=29.20**) both measure the same thing: independently-developed versions fail together far more than independence predicts. Six auditors on one model share a blind spot **by construction**. The seat that answers this is the **jury** — non-Claude, outside the family — not the tier of the generators. Ruled 2026-09-06: the executor seat defaults to Opus, Sonnet is used where a task's shape suits it, and Fable takes complex work and the clerk brief; the earlier Sonnet-executor default is withdrawn. Wave width is the operator's call, one agent per domain with work.
-
-**The wave gate.** `swarm adjudicate <run-id> --case-file <path> [--jury=local|prism] [--cloud]` dispatches the case-file to the family-different jury and records an **advisory** verdict on the current wave. `checkAdjudication` (schema v9, `lib/advance.js`) then gates advance: **corroborate** clears; anything else is an overridable BLOCK requiring Director disposition (`swarm advance --override --reason`). **An ungated advance is a protocol violation.** Even a unanimous corroborate does not advance a wave alone — `normalizeAdjudication` sets `advances_wave_alone: false`, because the deterministic floor must pass too and outranks the jury in gate precedence.
-
-**The clerk prepares; it must not persuade.** Two things flow from the producer side to the jury and they get opposite handling: the producer's **justification** ("it's right *because* Y") is persuasion and is stripped; the **task specification** (objective, falsifiable criteria, grounding evidence) is the rubric and must be provided — withholding it is what *causes* local jurors to hallucinate confident verdicts instead of abstaining. `toJuryRequest()` is **fail-closed**: it runs the neutrality lint and throws `CaseFileNeutralityError` before the jury is ever called.
-
-**The two tiers.** `--jury=local` (default, free) gives diversity **across** seats — one judgment per seat. `--jury=prism` gives L3 (four decorrelated lenses) + L4 (submodularity collapse-refusal) **within** each seat, per criterion, plus a signed Ed25519 receipt per call. Slower, abstains more, by design. prism needs `PRISM_SIGNING_KEY` or it fails closed on an unsigned receipt.
-
-**Read `docs/case-file-contract.md` before your first `swarm adjudicate`.** Its "honest boundary" tables state what each tier does **not** give you — those are load-bearing, not caveats.
+**Zero-Ollama-Cloud safety guard (`adjudicate`).** `swarm adjudicate` is unused in live swarm waves (`checkAdjudication` in `lib/advance.js` passes non-blocking whenever no adjudication row exists). For historical compatibility and safety, `lib/case-file/adjudicate.js` (`buildJurySpec`) and `cli.js` (`cmdAdjudicate`) remain tested in-tree and **hard-refuse** `--cloud`, `*-cloud`, `:cloud`, and `ollama.com` (`CLI_CLOUD_JURY_FORBIDDEN`) so no invocation can ever incur Ollama Cloud spend.
 
 ## Standards compliance
 
@@ -46,7 +47,7 @@ Scored against the six [workflow standards](../.claude/rules/workflow-standards.
 | NAMED_COMPENSATORS | **2** | The compensators table below is now complete and every swarm-state action has a named, dry-run-by-default, reason-required undo (`rewind` / `redrive` / `revalidate` / `clean`), each writing its own audit row. | **Not a 3: no rollback meta-test exists.** A compensator that has never been proven to restore is prose. P1: a drill that mutates state, runs the compensator, and asserts the pre-state is restored. (`redrive`'s integrity assert, previously listed here as running after its transaction commits, now runs inside the transaction and rolls back on mismatch — F-ad3004f4, wave 2.) |
 | DECOMPOSE_BY_SECRETS | **3** with an Atlas map, **2** without | The frozen domain map is exactly this standard: draft → edit → freeze, exclusive file ownership, glob-specificity arbitration via `resolveExclusiveOwner`, enforced at collect time against the snapshot captured at dispatch. Every change is logged to `domain_events`. **With an Atlas map the decomposition is derived and checked, not asserted:** the domains are unions of the repository's own parts, the draft is proven to cover every tracked file exactly once, and the freeze records a passing `atlas check` and the map commit (see [When the repository has an Atlas map](#when-the-repository-has-an-atlas-map); `packages/dogfood-swarm/atlas-domain-map.test.js` proves it on a fixture, twice: by minimatch over `git ls-files`, and by the Atlas engine reading the derived domains as a boundary file). Without a map it stays a hand draft, so a 2. | **`--isolate` is the CLI default** (F-80afe435). Omitted flag creates per-agent git worktrees so collect can independently attribute edits. `--no-isolate` is the explicit shared-worktree escape (unsound for multi-domain amends: an agent that silently edits out-of-domain *and* omits the file from `files_changed` is not independently caught). Ji et al. 2026 (arXiv:2607.02294) measured **55.8–67.8% of coding-agent runs violating at least one boundary**. See §Ownership attribution in non-isolated parallel amend waves. |
 | UNCERTAINTY_GATED_HUMANS | **1** | The `[!] OWNERSHIP PROBE DEGRADED [!]` banner is a genuine uncertainty surface: it tells the operator the guarantee weakened and names the remedy. In a repository with an Atlas map, every audit brief carries the map's "What this map cannot see" list, which names the unknowns (unresolved imports, run-time paths, unparsed files) a lane must not read as absences. | **The review gates fire on phase boundary, not uncertainty** — Phase 2 and Phase 6 checkpoint every time regardless of how certain the wave is, which trains the operator to rubber-stamp. No checkpoint uses contrastive framing ("you probably expected X; I did Y because…"). P1: gate the review on disagreement/uncertainty, and frame contrastively (Buçinca et al. 2024, arXiv:2410.04253). |
-| EXTERNAL_VERIFIER | **2** | `swarm adjudicate` runs a live cross-family jury with a prism-per-seat tier (L3/L4 per seat), and the citation gate defers to a different model family with the caller's reasoning stripped. The standard is implemented, not just named. | **One live hole, and one closed.** CLOSED: `buildSeatEnv` was a *denylist* over the ambient env; it is now an explicit `AMBIENT_PASSTHROUGH_KEYS` allowlist (Saltzer & Schroeder 1975 — base access decisions on permission, not exclusion), so ambient config can no longer silently weaken what the jury guarantees. OPEN (P0): **severity is assigned by the same agent that authored the finding** — the self-preference configuration Panickssery et al. 2024 (arXiv:2404.13076) predicts inflates. Remedy: a cross-family severity panel (Verga et al. 2024, arXiv:2404.18796) with an anchored rubric (Kim et al. 2024, arXiv:2310.08491); keep pointwise labels — Tripathi et al. 2025 (arXiv:2504.14716) measures pairwise flipping 35% vs pointwise 9%. |
+| EXTERNAL_VERIFIER | **2** | Deterministic `swarm verify` (`node` / `python` / `rust` / `godot`) + independent git ownership attribution (`lib/git-touched-files.js` across `--isolate` worktrees) + Coordinator code review verify every wave outside the generator subagent's own session (`Hydrogen` / `Neon` -> `Carbon`). Historical `swarm adjudicate` retains its `AMBIENT_PASSTHROUGH_KEYS` allowlist (Saltzer & Schroeder 1975) and hard-refuses cloud endpoints while remaining unused in live waves. | OPEN (P0): **severity is assigned by the same agent that authored the finding** — the self-preference configuration Panickssery et al. 2024 (arXiv:2404.13076) predicts inflates; Coordinator triage during Phase 2 (`swarm approve` / `defer` / `reject`) currently bounds this manually. Remedy: an anchored deterministic severity rubric (Kim et al. 2024, arXiv:2310.08491); keep pointwise labels — Tripathi et al. 2025 (arXiv:2504.14716) measures pairwise flipping 35% vs pointwise 9%. |
 
 > **A retracted number, kept visible on purpose (2026-07-15).** Earlier revisions of this table
 > cited "this repo's measured 16→6 HIGH deflation" as established history, and it circulated for a
@@ -365,7 +366,7 @@ npm run verify
 swarm doctor
 ```
 
-On this repo, `npm run verify` is the comprehensive pass (sync-version, doc-drift, Class #14 pins, build, `atlas check`, script tests, workspace tests). Unpiped. Keep the log. In another repository with an Atlas map, run `npx --yes @dogfood-lab/atlas@1.15.0 check` as part of the pass unless its own verify already does; a repository without a boundary file has nothing to check. `swarm doctor` is part of the pass (stranded-worktrees WARN is not a delete; reclaim with `swarm clean`).
+On this repo, `npm run verify` is the comprehensive pass (sync-version, doc-drift, Class #14 pins, build, `atlas check`, script tests, workspace tests). Unpiped. Keep the log. In another repository with an Atlas map, run `npx --yes @dogfood-lab/atlas@1.26.2 check` as part of the pass unless its own verify already does; a repository without a boundary file has nothing to check. `swarm doctor` is part of the pass (stranded-worktrees WARN is not a delete; reclaim with `swarm clean`).
 
 Do **not** advance again. Next promotion is `treatment` → `complete`. Leave the run sitting on `test` until Phase 10 is called. Do not `complete`. `--check-only` showing BLOCK (wave status: advanced) is the waypoint, not a next dispatch.
 
@@ -387,8 +388,8 @@ The swarm is not complete until the repo receives the Full Treatment. This phase
 
 Follow the 7 phases from `full-treatment.md` in order:
 
-1. **Phase 0 — Shipcheck gate**: `npx @mcptoolshop/shipcheck init` + audit. Version bump (v0.x → v1.0.0, or patch bump).
-2. **Phase 1 — README + translations**: Logo, badges, footer. Hand user the translation command (user runs locally, NEVER Claude).
+1. **Phase 0 — Shipcheck gate**: `npx @mcptoolshop/shipcheck init` + audit. Version bump if releasing (`0.x` stays `0.x` until genuinely `1.0`; never auto-promote `0.x` to `1.0.0`).
+2. **Phase 1 — README + translations**: Logo, badges, footer (logos/crests/hero visuals may use local RTX 5090 ComfyUI + studio LoRAs or escalate via `reports/` for Nano Banana Pro / Google AI Studio on the Orchestrator browser pane). Opt-in 7-language README translations run locally on the RTX 5090 via `translategemma:27b-16k` (`node E:/AI/polyglot-mcp/scripts/translate-all.mjs`) when requested for a major public release — never generated by cloud/subagent prose.
 3. **Phase 2 — Landing page**: `npx @mcptoolshop/site-theme init`, scaffold site-config, verify base path.
 4. **Phase 3 — Handbook**: `npx @mcptoolshop/site-theme handbook --accent <color>`, expand README into 3-7 real doc pages, build + verify.
 5. **Phase 4 — Repo metadata + coverage**: GitHub description/homepage/topics, coverage badge if applicable.
@@ -399,8 +400,8 @@ Follow the 7 phases from `full-treatment.md` in order:
 
 The treatment leaves the repository mapped, so the next swarm on it drafts its domains from the parts, briefs its lanes with their blast radius, and records each amend wave's structural delta. The engine reads JavaScript, TypeScript, TSX and Python; a repository in another language completes the treatment without a boundary file, and the completion record says so. Atlas is never a prerequisite for the treatment, only its result where the engine can read the code. A repository that already has `atlas/` re-maps and checks, and skips 1.
 
-1. **Map it.** `npx --yes @dogfood-lab/atlas@1.15.0 init` proposes `atlas/boundaries.yaml`; correct the names and globs where the proposal is wrong (the one line a person may add is `summary`). Then `npx --yes @dogfood-lab/atlas@1.15.0 map` and `npx --yes @dogfood-lab/atlas@1.15.0 check`, and commit `atlas/`.
-2. **The CI step.** `npx --yes @dogfood-lab/atlas@1.15.0 check` in the existing test job, right after its Node setup (a job with no Node gets `actions/setup-node` pinned to the SHA the repository already uses, on one matrix cell only), and `atlas/**` added to the push paths filter and to any pull-request paths filter. No new workflow file; the check costs seconds on most repositories, and under a minute on the largest the fleet has (12,875 files, from Atlas 1.26.0; it took eight minutes before), so it is a step, not a job.
+1. **Map it.** `npx --yes @dogfood-lab/atlas@1.26.2 init` proposes `atlas/boundaries.yaml`; correct the names and globs where the proposal is wrong (the one line a person may add is `summary`). Then `npx --yes @dogfood-lab/atlas@1.26.2 map` and `npx --yes @dogfood-lab/atlas@1.26.2 check`, and commit `atlas/`.
+2. **The CI step.** `npx --yes @dogfood-lab/atlas@1.26.2 check` in the existing test job, right after its Node setup (a job with no Node gets `actions/setup-node` pinned to the SHA the repository already uses, on one matrix cell only), and `atlas/**` added to the push paths filter and to any pull-request paths filter. No new workflow file; the check costs seconds on most repositories, and under a minute on the largest the fleet has (12,875 files, from Atlas 1.26.0; it took eight minutes before), so it is a step, not a job.
 3. **The pull request, in the fleet shape.** One paragraph saying what Atlas is (a generated map, regenerated with `atlas map`, never written by a person) and what the CI step does; the page's "What this is" and "What comes in" sections as `atlas map` wrote them; one line that the weekly render puts the page on the testing-os site once the pull request merges; then the **Odd:** paragraph.
 4. **Odd:** read the page as a newcomer would, and name every sentence that misleads: a part called generated that people edit, an entry point the page misses, a door counted wrong, a role that does not fit. Those findings go to testing-os as a slice brief for the engine, fixed at the class there with a fixture that fails against the old engine. They are never edited into the page by hand, and the code is never bent to suit the map.
 
@@ -413,7 +414,7 @@ After Phase 7 (post-deploy verification) passes:
 ### Do NOT
 
 - Skip any treatment phase — they are sequential and interdependent.
-- Run translations from Claude — user runs locally via Ollama (zero cost).
+- Generate translations via cloud/subagent prose — Phase 10 translations run strictly on local RTX 5090 `translategemma:27b-16k` (`polyglot-mcp`, zero API cost).
 - Skip the repo-knowledge DB entry — it's part of the swarm now.
 - Mark the swarm complete before the landing page + handbook are live.
 
@@ -436,7 +437,7 @@ Skip the directive when dispatching a single-agent wave or when agents are not r
 
 An amend lane is sent to fix findings. When its fix also rearranges the system (a part that now imports another, a cycle, a second writer to a place), the tests can pass and the confirming audit can still miss it, because each lane audits its own domain and the change lives between two. A repository that has adopted Atlas records its structure, so the serial verify compares it. **Atlas is never a prerequisite:** in a repository without `atlas/boundaries.yaml` none of this runs, and `swarm verify` is what it always was.
 
-1. **After the amend wave's collect and the merge of its worktrees, regenerate the map**: `npx --yes @dogfood-lab/atlas@1.15.0 map`. The page belongs to the `atlas-map` coordinator domain; no lane edits it.
+1. **After the amend wave's collect and the merge of its worktrees, regenerate the map**: `npx --yes @dogfood-lab/atlas@1.26.2 map`. The page belongs to the `atlas-map` coordinator domain; no lane edits it.
 2. **`swarm verify <run-id>` runs `atlas check` as a required step.** A map that no longer matches the tree fails the verify, whatever the tests said. The verify is LAW; a stale map is a failing floor.
 3. **On an amend wave, the same verify records the structural delta**: `atlas diff --base <the commit the wave was dispatched at> --json`, kept on the wave and printed with the verify. The base is the wave's dispatch commit, not the run's save point, so each wave is compared with the tree it started from and an earlier wave's disposed change does not fire again.
 4. **A delta that adds an import between parts, closes or extends a cycle, or gives a place a new writer is an andon.** `swarm advance` blocks on the `atlas_delta` gate (the seventh gate, overridable) until the wave is reviewed. Whether an approved finding asked for the change is the Director's call, not the verb's: if one did, `swarm advance <run-id> --override --reason "<finding id> asked for <the change>"` records that in the promotion; if none did, the change goes back as a finding. Every other delta (content, readers, file counts, "nothing structural changed") is information, and passes.
@@ -444,27 +445,20 @@ An amend lane is sent to fix findings. When its fix also rearranges the system (
 
 Standards compliance for this step: ANDON_AUTHORITY gains the delta gate, a halt that fires on a structural surprise rather than on every wave; UNCERTAINTY_GATED_HUMANS gains a human checkpoint that fires only when the delta holds one, framed with the sentence Atlas wrote for it.
 
-## Cost bounds for parallel amend waves (earned armature, 2026-09-06)
+## Cost bounds for parallel amend waves (earned armature, 2026-09-06; updated 2026-12-02)
 
-Three waves in one day on a 7,500-test repo — seven parallel Opus agents, two full suite legs per agent, a
-pre-edit floor run per agent, per-agent pin re-derivation, multi-thousand-word relay posts, and a Fable
-clerk rebuilding the case-file each wave — consumed the account's weekly token budget: ≈ 1.8M subagent
-tokens for a seven-domain audit, ≈ 2.9M for a six-domain amend, ≈ 0.3–0.6M per clerk, and the
-coordinator's own context on top. The serial-final-verify section above already forbade per-agent
+Three historical waves in one day on a 7,500-test repo — seven parallel heavy-tier agents, two full suite legs per agent, a
+pre-edit floor run per agent, per-agent pin re-derivation, multi-thousand-word relay posts, and a per-wave clerk
+rebuilding a case-file — consumed an entire weekly token budget (≈ 1.8M subagent tokens for a seven-domain audit,
+≈ 2.9M for a six-domain amend, ≈ 0.3–0.6M per clerk, plus coordinator context). The serial-final-verify section above already forbade per-agent
 verification; the coordinator's briefs overrode it. These bounds are the harness's own law and the
 dispatch directive carries them into every parallel amend prompt (`SKIP_VERIFY_DIRECTIVE`,
 `packages/dogfood-swarm/commands/dispatch.js`):
 
-1. **An agent never runs the full suite** — no pre-edit floor, no post-fix full leg, no `-O` leg. It runs
-   the test modules its fixes touch, once. The coordinator's serial verify on the merged tree is the one
-   authoritative run; `verify.ps1` / `npm run verify` is the coordinator's second leg.
-2. **Pins are measured once, at the merge, by the coordinator** with each module's own derivation. Agents
-   update only a literal inside a module they own and say so.
-3. **Relay posts are bounded** — one before the first edit only when a shared surface is at stake, one at
-   commit, each under 300 words, facts only.
-4. **The clerk brief is Fable's seat** (ruled 2026-09-06), fed by the run's build script: the case-file's fix
-   entries, raise sites, criteria and out-of-scope list are mechanical, so the script assembles them and the
-   clerk seat reads facts instead of re-deriving the tree.
+1. **An agent never runs the full suite** — no pre-edit floor, no post-fix full leg, no `-O` leg. Parallel waves run with `--skip-verify`; the coordinator's serial `swarm verify` on the merged tree is the one authoritative run (`verify.ps1` / `npm run verify`).
+2. **Pins are measured once, at the merge, by the coordinator** with each module's own derivation. Agents update only a literal inside a module they own and say so.
+3. **Relay posts are bounded** — one before the first edit only when a shared surface is at stake, one at commit, each under 300 words, facts only.
+4. **Tier subagents deliberately (`Hydrogen` default, `Neon` reserved) & zero Clerk/Jury ceremony** — parallel domain audits, mechanical amends, and sweeps dispatch on `Hydrogen` (`Model: "flash"` / `"flash_lite"`), reserving `Neon` (`Model: "pro"`) for complex multi-file invariants, concurrency/state-machine fixes, and heavy `feature-execute` lanes; per-wave Clerk/Multi-LLM Jury ceremony is retired (`2026-12-02`).
 5. **The shape is the bound.** Under 1–4 a wave costs a fraction of the old one by construction; nothing is written or read before a dispatch beyond the brief.
 
 *Withdrawn the same day it was written (2026-09-06): a rule capping a wave at three agents. Wave width is the
@@ -636,7 +630,7 @@ The draft rule, as `swarm init` and `swarm domains <run-id> --from-atlas` apply 
 3. **Parts merge until there are five domains** (`--domains <n>` up to ten, Key Principle #2). The smallest goes first and joins the domain that imports it most: production importers, then importers only from tests, then the domain it imports, then one with the same role, then the smallest. A domain is named after its largest part, and its description lists its parts.
 4. **Every domain's globs are the union of its parts' globs**, so exclusivity is inherited from the boundary file, not argued again. A file the committed map lists as unassigned joins the domain owning the most files in its nearest directory, as a literal path, and the draft names it. `atlas/` itself becomes the `coordinator` domain `atlas-map`: the page is regenerated with `atlas map` by the coordinator after the serial verify, never edited by a lane.
 5. **The draft is checked against `git ls-files`**, not against the map: every tracked file is in exactly one domain, or the draft refuses and names the files. A file that is new since the map needs a part first: add it to the boundary file, run `atlas map`, commit `atlas/`.
-6. **The freeze is the receipt.** `swarm domains <run-id> --freeze` (and `dispatch --auto-freeze`) re-runs the coverage check, since a hand edit after the draft can break it, then runs `atlas check` with the pinned `@dogfood-lab/atlas@1.15.0`, fetched by npx into its cache and run from there, so a repository whose own workspace holds Atlas still gets the pinned version. A failed check refuses the freeze. A passing one records, in every domain's `frozen` event and in the run's `atlas_map:<run-id>` record, the map commit the draft came from, the HEAD it was checked at, and whether the draft was edited by hand before the freeze.
+6. **The freeze is the receipt.** `swarm domains <run-id> --freeze` (and `dispatch --auto-freeze`) re-runs the coverage check, since a hand edit after the draft can break it, then runs `atlas check` with the pinned `@dogfood-lab/atlas@1.26.2`, fetched by npx into its cache and run from there, so a repository whose own workspace holds Atlas still gets the pinned version. A failed check refuses the freeze. A passing one records, in every domain's `frozen` event and in the run's `atlas_map:<run-id>` record, the map commit the draft came from, the HEAD it was checked at, and whether the draft was edited by hand before the freeze.
 
 The coordinator still reviews the draft before freezing it, as with the table: the rule decides where a part goes, not whether the result suits the run. `--edit`, `--add` and `--remove` work on an Atlas draft as on any other, and the freeze says when they were used.
 
@@ -721,7 +715,7 @@ The full contract, including the state machine and the `--force-arbitrary-ref` e
 
 Two are worth calling out because they are easy to miss:
 
-- **`swarm doctor`** — read-only preflight. Run it before `init` on a new rig: it checks Node ≥ 22, that the control-plane dir is writable **and hardlink-capable** (the file-lock CAS needs `link(2)`; exFAT/FAT32 fail), that the on-disk schema is not newer than the build, and that git is available for the ownership probe and `--isolate` worktrees.
+- **`swarm doctor`** — read-only preflight. Run it before `init` on a new rig: it checks Node ≥ 22, that the control-plane dir is writable **and hardlink-capable** (the file-lock CAS needs `link(2)`; exFAT/FAT32 fail), that `better-sqlite3` loads cleanly (hard FAIL on `ERR_DLOPEN_FAILED` / `MODULE_NOT_FOUND`) and the on-disk schema is not newer than the build, that git is available, and whether stranded `--isolate` worktrees exist under `.swarm/worktrees` or `SWARM_WORKTREE_ROOT`.
 - **`swarm defer` / `swarm reject`** — dispose of a finding without a fix. `defer` = consciously accepted/postponed; `reject` = triaged away as not-a-defect. Both close the finding for the gate, both require `--ids` and `--reason`, and neither has an `--all`. Use them instead of leaving a finding open to keep failing the exit gate.
 
 ---
@@ -783,9 +777,9 @@ FINAL
 FULL TREATMENT (Phase 10)
 28. [ ] Read full-treatment.md + handbook-playbook.md
 29. [ ] Shipcheck: npx @mcptoolshop/shipcheck audit (must exit 0)
-30. [ ] Version bump (v0.x → v1.0.0, or patch bump)
-31. [ ] Logo to brand repo, README finalized
-32. [ ] Hand user translation command (user runs locally)
+30. [ ] Version bump if releasing (`0.x` stays `0.x` until genuinely `1.0`; patch/minor bump within current major)
+31. [ ] Logo to brand repo, README finalized (5090 ComfyUI or escalate to Orchestrator AI Studio / Nano Banana Pro)
+32. [ ] Opt-in 7-language README translations on local 5090 (`translategemma:27b-16k` via `polyglot-mcp` when requested for public release)
 33. [ ] Scaffold landing page (site-theme init)
 34. [ ] Scaffold + write handbook (3-7 pages from README)
 35. [ ] Build + verify site: npm run build in site/

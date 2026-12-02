@@ -38,51 +38,126 @@
 
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
 
-import { DEFAULT_JURY_SEATS } from './case-file/adjudicate.js';
-import { LOCAL_JURY_SEATS } from './case-file/ollama-jury.js';
+import {
+  DEFAULT_JURY_SEATS,
+  buildJurySpec,
+  isCloudJurySeat,
+} from './case-file/adjudicate.js';
+import {
+  LOCAL_JURY_SEATS,
+  FALLBACK_SEAT_CONTEXTS,
+} from './case-file/ollama-jury.js';
+import {
+  parseProducerFamilyFlag,
+  parseSeatsFlag,
+} from '../cli.js';
 
-const CLOUD_FAMILIES = new Set(['openai', 'zhipu']);
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const CLI_PATH = join(__dirname, '..', 'cli.js');
+
+const REQ = {
+  artifact: { kind: 'diff', ref: 'src/x.js@1' },
+  rubric: {
+    objective: 'the widget renders without throwing',
+    acceptance_criteria: [{ id: 'AC-1', check: 'render() returns an element' }],
+    out_of_scope: [],
+  },
+  evidence: [],
+  abstention: 'ABSTAIN-RUBRIC',
+  neutrality: { verdict_free: true, gated_by: 'case-file-lint' },
+};
 
 /** @pins F-efe53969 */
-describe('DEFAULT_JURY_SEATS — parity with LOCAL_JURY_SEATS plus the two cloud seats (F-efe53969)', () => {
-  it('DEFAULT_JURY_SEATS carries every LOCAL_JURY_SEATS family, with the IDENTICAL model pin', () => {
-    for (const localSeat of LOCAL_JURY_SEATS) {
-      const matching = DEFAULT_JURY_SEATS.find(s => s.family === localSeat.family);
-      assert.ok(matching, `DEFAULT_JURY_SEATS is missing the '${localSeat.family}' family LOCAL_JURY_SEATS carries`);
-      assert.equal(matching.model, localSeat.model,
-        `DEFAULT_JURY_SEATS pins '${localSeat.family}' to a different model (${matching.model}) than ` +
-        `LOCAL_JURY_SEATS's deliberate choice (${localSeat.model}) — the qwen2.5:7b-over-qwen3.x "thinking model ` +
-        'trap" rationale applies equally to the cloud tier');
+describe('DEFAULT_JURY_SEATS — strict local-only lockstep with LOCAL_JURY_SEATS (F-efe53969)', () => {
+  it('DEFAULT_JURY_SEATS and LOCAL_JURY_SEATS are byte-for-byte identical with zero cloud seats', () => {
+    assert.deepEqual(DEFAULT_JURY_SEATS, LOCAL_JURY_SEATS);
+    assert.deepEqual(LOCAL_JURY_SEATS, [
+      { family: 'mistral', model: 'mistral-small3.2:24b' },
+      { family: 'granite', model: 'granite4.2:8b' },
+      { family: 'qwen', model: 'qwen3-vl:8b-instruct' },
+    ]);
+    for (const seat of DEFAULT_JURY_SEATS) {
+      assert.equal(isCloudJurySeat(seat), false);
+      assert.doesNotMatch(seat.model.toLowerCase(), /cloud/);
     }
   });
 
-  it('specifically: the fifth llama-family seat is present (the finding\'s named omission; re-pinned 2026-09-01 from hermes3:8b to llama3.1:8b after hermes left the rig)', () => {
-    const llama = DEFAULT_JURY_SEATS.find(s => s.family === 'llama');
-    assert.ok(llama, 'DEFAULT_JURY_SEATS must carry the llama seat LOCAL_JURY_SEATS carries');
-    assert.equal(llama.model, 'llama3.1:8b');
+  it('FALLBACK_SEAT_CONTEXTS pins the exact trained ceilings for every LOCAL_JURY_SEATS model', () => {
+    assert.equal(FALLBACK_SEAT_CONTEXTS['mistral-small3.2:24b'], 32768);
+    assert.equal(FALLBACK_SEAT_CONTEXTS['granite4.2:8b'], 131072);
+    assert.equal(FALLBACK_SEAT_CONTEXTS['qwen3-vl:8b-instruct'], 32768);
+    for (const key of Object.keys(FALLBACK_SEAT_CONTEXTS)) {
+      assert.doesNotMatch(key.toLowerCase(), /cloud/);
+    }
   });
 
-  it('specifically: qwen is re-pinned to qwen2.5:7b, not qwen3.6 (the finding\'s named re-pin)', () => {
-    const qwen = DEFAULT_JURY_SEATS.find(s => s.family === 'qwen');
-    assert.ok(qwen);
-    assert.equal(qwen.model, 'qwen2.5:7b');
+  it('buildJurySpec hard-bans *-cloud, :cloud, and ollama.com seats', () => {
+    assert.throws(
+      () => buildJurySpec(REQ, { seats: [{ family: 'openai', model: 'gpt-oss:120b-cloud' }] }),
+      /Zero-Ollama-Cloud/,
+    );
+    assert.throws(
+      () => buildJurySpec(REQ, { seats: [{ family: 'zhipu', model: 'glm-4.6:cloud' }] }),
+      /Zero-Ollama-Cloud/,
+    );
+    assert.throws(
+      () => buildJurySpec(REQ, { seats: [{ family: 'mistral', model: 'mistral-small3.2:24b', base_url: 'https://ollama.com/api' }] }),
+      /Zero-Ollama-Cloud/,
+    );
   });
 
-  it('DEFAULT_JURY_SEATS adds exactly the two documented cloud seats on top of the local roster', () => {
-    const nonCloud = DEFAULT_JURY_SEATS.filter(s => !CLOUD_FAMILIES.has(s.family));
-    assert.equal(nonCloud.length, LOCAL_JURY_SEATS.length,
-      'DEFAULT_JURY_SEATS\'s non-cloud seat count must equal LOCAL_JURY_SEATS\'s seat count — no extra drift, no extra omission');
-
-    const cloud = DEFAULT_JURY_SEATS.filter(s => CLOUD_FAMILIES.has(s.family));
-    assert.equal(cloud.length, 2);
-    assert.ok(cloud.some(s => s.family === 'openai' && s.model === 'gpt-oss:120b-cloud'));
-    assert.ok(cloud.some(s => s.family === 'zhipu' && s.model === 'glm-4.6:cloud'));
+  it('buildJurySpec dynamically enforces Lock 1 for --producer-family (anthropic/claude and gemini/gemma)', () => {
+    assert.throws(
+      () => buildJurySpec(REQ, {
+        producerFamily: 'gemini',
+        seats: [{ family: 'gemma', model: 'translategemma:27b' }],
+      }),
+      /Lock-1 violation.*gemini\/google\/gemma/,
+    );
+    const geminiSpec = buildJurySpec(REQ, { producerFamily: 'gemini' });
+    assert.equal(geminiSpec.excluded_family, 'gemini');
+    assert.equal(geminiSpec.seats.length, 3);
   });
 
-  it('every DEFAULT_JURY_SEATS seat remains non-Claude (Lock 1 must survive this alignment)', () => {
-    for (const seat of DEFAULT_JURY_SEATS) {
-      assert.doesNotMatch(seat.family.toLowerCase(), /anthropic|claude/);
+  it('CLI flag parsers handle --producer-family, --seats (preserving colons in model tags), and refuse --cloud', () => {
+    assert.equal(parseProducerFamilyFlag([]), 'anthropic');
+    assert.equal(parseProducerFamilyFlag(['--producer-family', 'gemini']), 'gemini');
+    assert.equal(parseProducerFamilyFlag(['--producer-family=openai']), 'openai');
+
+    const seats = parseSeatsFlag([
+      '--seats',
+      'mistral:mistral-small3.2:24b,qwen:qwen3-vl:8b-instruct',
+    ]);
+    assert.deepEqual(seats, [
+      { family: 'mistral', model: 'mistral-small3.2:24b' },
+      { family: 'qwen', model: 'qwen3-vl:8b-instruct' },
+    ]);
+
+    assert.throws(
+      () => parseSeatsFlag(['--seats', 'openai:gpt-oss:120b-cloud']),
+      (e) => e.code === 'CLI_CLOUD_JURY_FORBIDDEN',
+    );
+
+    const tmp = mkdtempSync(join(tmpdir(), 'jury-cloud-refusal-'));
+    try {
+      const cliRun = spawnSync(
+        process.execPath,
+        [CLI_PATH, 'adjudicate', 'r1', '--case-file', 'x.json', '--cloud'],
+        {
+          encoding: 'utf-8',
+          env: { ...process.env, SWARM_DB: join(tmp, 'control-plane.db') },
+        },
+      );
+      assert.equal(cliRun.status, 1);
+      assert.match(cliRun.stderr, /CLI_CLOUD_JURY_FORBIDDEN|zero-Ollama-Cloud/i);
+    } finally {
+      try { rmSync(tmp, { recursive: true, force: true }); } catch { /* best-effort */ }
     }
   });
 });

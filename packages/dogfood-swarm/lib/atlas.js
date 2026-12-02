@@ -25,7 +25,7 @@ import { spawnSync, execFileSync } from 'node:child_process';
 import { readBoundedJson } from './bounded-json-read.js';
 
 /** The published Atlas the swarm runs. Bump with the lockstep release. */
-export const ATLAS_VERSION = '1.15.0';
+export const ATLAS_VERSION = '1.26.2';
 export const ATLAS_PACKAGE = `@dogfood-lab/atlas@${ATLAS_VERSION}`;
 
 // A committed map is a few megabytes on a large repository; the swarm's other
@@ -114,7 +114,7 @@ export function resolvePinnedAtlasCli() {
     "for(const d of (process.env.PATH||'').split(delimiter)){const c=join(d,'..','@dogfood-lab','atlas');" +
     "const f=join(c,'package.json');if(existsSync(f)&&require(f).version===process.argv[1])" +
     "{process.stdout.write(join(c,'cli.js'));break}}";
-  const args = ['--yes', '--prefer-offline', `--package=${ATLAS_PACKAGE}`, '--', 'node', '-e', script, ATLAS_VERSION];
+  const args = ['--yes', `--package=${ATLAS_PACKAGE}`, '--', 'node', '-e', script, ATLAS_VERSION];
   // npx is a .cmd shim on Windows, which Node spawns only through a shell. The
   // arguments here are constants; the quoting keeps cmd.exe from reading the
   // script's parentheses and pipes.

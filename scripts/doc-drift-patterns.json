@@ -606,6 +606,15 @@
           "captureGroup": 1,
           "resolver": "version",
           "hint": "Update README.md's 'Six packages publish to npm under `@dogfood-lab` at vX.Y.Z in lockstep' to the current package.json version."
+        },
+        {
+          "id": "swarm-atlas-version-pin",
+          "title": "packages/dogfood-swarm/lib/atlas.js ATLAS_VERSION matches package.json",
+          "target": "packages/dogfood-swarm/lib/atlas.js",
+          "pattern": "export const ATLAS_VERSION = '([0-9]+\\.[0-9]+\\.[0-9]+)'",
+          "captureGroup": 1,
+          "resolver": "version",
+          "hint": "Update ATLAS_VERSION in packages/dogfood-swarm/lib/atlas.js (and @dogfood-lab/atlas@X.Y.Z references in swarms/PROTOCOL.md, enforced by scripts/protocol-atlas.test.mjs) to match root package.json."
         }
       ]
     }
