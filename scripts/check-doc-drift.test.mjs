@@ -2993,6 +2993,7 @@ test('F-1b9456a0: allowStructuralFallback:true opts into the degraded validator 
   assert.equal(result.reports.length, 1, 'good.json must pass; only bad.json drifts');
 });
 
+/** @pins F-de02ea22 */
 test('F-de02ea22 META: an untagged fence indented inside a list item is flagged (previously invisible to the column-0 state machine)', async (t) => {
   const fx = makeFixture(t);
   fx.write('docs/list.md', [
@@ -3025,6 +3026,7 @@ test('F-de02ea22 META: an untagged fence indented inside a list item is flagged 
   assert.match(result.reports[0].file, /docs\/list\.md:5/, 'drift must anchor to the opener line');
 });
 
+/** @pins F-de02ea22 */
 test('F-de02ea22: a fence opened directly on a list-marker line (`- ```) is flagged when untagged', async (t) => {
   const fx = makeFixture(t);
   fx.write('docs/marker.md', [
@@ -3050,6 +3052,7 @@ test('F-de02ea22: a fence opened directly on a list-marker line (`- ```) is flag
   assert.match(result.reports[0].file, /docs\/marker\.md:1/);
 });
 
+/** @pins F-1c99c064 */
 test('F-1c99c064 META: a four-backtick fence wrapping bare ``` examples closes correctly and does not false-flag the inner lines', async (t) => {
   const fx = makeFixture(t);
   fx.write('docs/nested.md', [
@@ -3084,6 +3087,7 @@ test('F-1c99c064 META: a four-backtick fence wrapping bare ``` examples closes c
   assert.match(result.reports[0].file, /docs\/nested\.md:9$/, 'drift must anchor to the real opener, not the example lines inside the 4-backtick block');
 });
 
+/** @pins F-1c99c064 */
 test('F-1c99c064: an opener whose info string contains a backtick is not a fence (CommonMark)', async (t) => {
   const fx = makeFixture(t);
   fx.write('docs/notafence.md', [

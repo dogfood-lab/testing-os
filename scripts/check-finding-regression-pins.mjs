@@ -478,6 +478,8 @@ export function classifyCoverage({ sourceIds, declared, allowlist, grandfatherMa
   // heuristic (suggest-pins.mjs's hasLegacyStructuralHit) is never invoked
   // live here. See scripts/grandfathered-pins.json and this file's module
   // docstring's GRANDFATHERED bucket paragraph.
+  // F-376b4577: ids migrate out of grandfatheredIds live via declared @pins
+  // tags or vetted allowlist entries without editing the frozen manifest.
   const { grandfathered: grandfatheredIds, orphans } = applyGrandfatherManifest(remainingAfterAllowlist, grandfatherManifest);
 
   const sourceIdSet = new Set(sourceIds);
