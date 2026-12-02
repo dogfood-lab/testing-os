@@ -7,7 +7,7 @@ import { godotProjects, projectOf, resPath } from './godot.js';
 import { isCodePath } from './languages.js';
 import { isTestFile } from './test-names.js';
 import { wheelPackages } from './python-manifest.js';
-import { storedText } from './text.js';
+import { escapesRoot, storedText } from './text.js';
 import {
   tscEmits,
   eslintTargets,
@@ -187,7 +187,8 @@ export function repositoryView({ repoPath, tracked, spawned = new Map(), command
       if (!texts.has(path)) {
         let text = null;
         try {
-          text = storedText(readFileSync(joinFs(repoPath, path), 'utf8'));
+          // F-62920ed2: reject symlinks/junctions whose resolved path escapes repoPath.
+          if (!escapesRoot(repoPath, path)) text = storedText(readFileSync(joinFs(repoPath, path), 'utf8'));
         } catch {
           text = null;
         }
@@ -401,7 +402,13 @@ function shellSegment(segment) {
       }
     } else source += ch.replace(/[.+^${}()|\\]/g, '\\$&');
   }
-  const re = new RegExp(`^${source}$`);
+  let re;
+  try {
+    // F-4b9819b7: invalid bracket expressions (such as reversed ranges [z-a]) match nothing instead of throwing SyntaxError.
+    re = new RegExp(`^${source}$`);
+  } catch {
+    return () => false;
+  }
   const dotted = segment.startsWith('.');
   return (name) => (dotted || !name.startsWith('.')) && re.test(name);
 }

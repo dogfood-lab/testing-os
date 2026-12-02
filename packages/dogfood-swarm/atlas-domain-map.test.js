@@ -19,15 +19,16 @@
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync, appendFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, mkdirSync, chmodSync, readFileSync, rmSync, writeFileSync, appendFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { dirname, join, resolve, delimiter } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { minimatch } from 'minimatch';
 
 import { init } from './commands/init.js';
 import { openDb } from './db/connection.js';
 import { detectDomains, freezeDomains, getDomains, getDomainEvents } from './lib/domains.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, '..', '..');
@@ -47,7 +48,7 @@ function git(cwd, args) {
   return execFileSync('git', args, {
     cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'],
     env: {
-      ...process.env,
+      ...cleanGitEnv(),
       GIT_AUTHOR_NAME: 'Fixture', GIT_AUTHOR_EMAIL: 'fixture@example.test',
       GIT_COMMITTER_NAME: 'Fixture', GIT_COMMITTER_EMAIL: 'fixture@example.test',
     },
@@ -59,8 +60,8 @@ function repoFrom(fixture) {
   cleanup.push(repoPath);
   cpSync(fixture, repoPath, { recursive: true });
   git(repoPath, ['init', '-q', '-b', 'main']);
-  git(repoPath, ['config', 'commit.gpgsign', 'false']);
-  git(repoPath, ['config', 'core.autocrlf', 'false']);
+  git(repoPath, ['config', '--local', 'commit.gpgsign', 'false']);
+  git(repoPath, ['config', '--local', 'core.autocrlf', 'false']);
   git(repoPath, ['add', '-A']);
   git(repoPath, ['commit', '-q', '-m', 'fixture']);
   return repoPath;
@@ -262,5 +263,59 @@ describe('swarm init and swarm domains flags', () => {
     const refused = swarm(['domains', runId, '--from-atlas'], dbPath);
     assert.notEqual(refused.status, 0);
     assert.match(refused.stdout + refused.stderr, /atlas\/boundaries\.yaml/);
+  });
+});
+
+/** @pins F-c584f462 */
+describe('F-c584f462 — resolvePinnedAtlasCli runs without DEP0190 or cmd.exe quoting leaks', () => {
+  it('invokes npx without emitting DEP0190 and preserves script metacharacters cleanly', () => {
+    const binDir = mkdtempSync(join(tmpdir(), 'atlas-npx-shim-'));
+    cleanup.push(binDir);
+    const dummyCli = join(binDir, 'fake-atlas-cli.js');
+    writeFileSync(dummyCli, '// dummy atlas cli\n', 'utf-8');
+    const argsCapture = join(binDir, 'captured-args.json');
+
+    const readerScript = join(binDir, 'capture.cjs');
+    writeFileSync(
+      readerScript,
+      `const fs=require('fs');fs.writeFileSync(${JSON.stringify(argsCapture)},JSON.stringify(process.argv.slice(2)));process.stdout.write(${JSON.stringify(dummyCli)});`,
+      'utf-8',
+    );
+    if (process.platform === 'win32') {
+      writeFileSync(
+        join(binDir, 'npx.cmd'),
+        `@echo off\r\n"${process.execPath}" "${readerScript}" %*\r\n`,
+        'utf-8',
+      );
+    } else {
+      const shShim = join(binDir, 'npx');
+      writeFileSync(shShim, `#!/bin/sh\nexec "${process.execPath}" "${readerScript}" "$@"\n`, 'utf-8');
+      chmodSync(shShim, 0o755);
+    }
+
+    const atlasModUrl = pathToFileURL(join(HERE, 'lib', 'atlas.js')).href;
+    const probeScript = join(binDir, 'probe-resolve.mjs');
+    writeFileSync(
+      probeScript,
+      `import { resolvePinnedAtlasCli } from ${JSON.stringify(atlasModUrl)};\n` +
+      `const res = resolvePinnedAtlasCli();\n` +
+      `process.stdout.write(JSON.stringify(res));\n`,
+      'utf-8',
+    );
+
+    const r = spawnSync(process.execPath, [probeScript], {
+      encoding: 'utf-8',
+      env: { ...process.env, PATH: `${binDir}${delimiter}${process.env.PATH || ''}` },
+    });
+    assert.equal(r.status, 0, `probe exited ${r.status}; stderr=${r.stderr}`);
+    assert.doesNotMatch(r.stderr, /DEP0190/, `resolvePinnedAtlasCli must not emit DEP0190; stderr=${r.stderr}`);
+    const res = JSON.parse(r.stdout);
+    assert.equal(res.cli, dummyCli);
+    assert.equal(res.problem, null);
+    const captured = JSON.parse(readFileSync(argsCapture, 'utf-8'));
+    assert.equal(captured[0], '--yes');
+    assert.equal(captured[3], 'node');
+    assert.equal(captured[4], '-e');
+    assert.ok(captured[5].includes("require('fs')") && captured[5].includes('||'), 'inline JS script must survive cmd.exe intact');
   });
 });

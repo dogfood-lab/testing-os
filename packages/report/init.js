@@ -35,7 +35,7 @@
  * report/cli.js and report/build-submission.js.
  */
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, realpathSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -82,8 +82,8 @@ Exit codes:
   0  scaffolded successfully — OR --check found no hard failures (warns allowed).
   1  --check found a hard failure (missing DOGFOOD_TOKEN, malformed/precheck-
      failing scenario-results.json).
-  2  operator error: target workflow exists without --force, bad flag, or
-     unreadable bundled template.
+  2  operator error: target workflow exists without --force, bad flag,
+     unreadable bundled template, or unwritable target path.
 `;
 
 /**
@@ -199,9 +199,20 @@ function parseSlugFromRemote(url) {
   return `${parts[0]}/${parts[1]}`;
 }
 
+// F-0edc0079: wrap directory creation and file writes so ENOENT/EISDIR/EACCES/
+// ENOTDIR surface as structured ERROR [OUTPUT_UNWRITABLE] instead of a stack.
 function writeFileMakingDirs(path, contents) {
-  mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, contents, 'utf-8');
+  const dest = resolve(path);
+  try {
+    mkdirSync(dirname(dest), { recursive: true });
+    writeFileSync(dest, contents, 'utf-8');
+  } catch (err) {
+    const reason = err && err.message ? err.message : String(err);
+    const e = new Error(`could not write ${dest}: ${reason}`);
+    e.code = 'OUTPUT_UNWRITABLE';
+    e.hint = 'Check that --dir points to a writable directory and no conflicting directory or read-only file sits at the target path.';
+    throw e;
+  }
 }
 
 /**
@@ -598,9 +609,16 @@ export function run(argv) {
     ? scenarioTemplate.split(SLUG_PLACEHOLDER).join(slug)
     : scenarioTemplate;
 
-  writeFileMakingDirs(workflowPath, workflowTemplate);
-  writeFileMakingDirs(join(targetDir, 'scenario-results.example.json'), scenarioOut);
-  writeFileMakingDirs(join(targetDir, 'policy.example.yaml'), policyTemplate);
+  // F-0edc0079: catch filesystem errors (ENOENT/EISDIR/EACCES/ENOTDIR) and
+  // emit the structured ERROR [OUTPUT_UNWRITABLE] envelope at exit 2.
+  try {
+    writeFileMakingDirs(workflowPath, workflowTemplate);
+    writeFileMakingDirs(join(targetDir, 'scenario-results.example.json'), scenarioOut);
+    writeFileMakingDirs(join(targetDir, 'policy.example.yaml'), policyTemplate);
+  } catch (err) {
+    emitError(err.code || 'OUTPUT_UNWRITABLE', err.message, err.hint);
+    return EXIT_USAGE;
+  }
 
   process.stdout.write(
     nextSteps({ workflowPath, slug: slug || SLUG_PLACEHOLDER, slugDetected })
@@ -609,7 +627,16 @@ export function run(argv) {
 }
 
 // CLI entrypoint — only runs when invoked directly, not when imported by tests.
-const isMain = process.argv[1]?.endsWith('init.js');
-if (isMain) {
+// F-e20e885d: compare canonical realpaths so npm .bin symlinks (`dogfood-init`) run.
+function isDirectExecution() {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return realpathSync(resolve(entry)) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return resolve(entry) === fileURLToPath(import.meta.url);
+  }
+}
+if (isDirectExecution()) {
   process.exit(run(process.argv.slice(2)));
 }

@@ -53,6 +53,10 @@ export async function main(argv, io = {}) {
   const write = io.write ?? ((text) => process.stdout.write(text));
   const env = io.env ?? process.env;
   const args = parseArgs(argv);
+  if (args.help) {
+    write(USAGE);
+    return 0;
+  }
   if (args.error) {
     write(`${formatError(problem('PIN_BUMP_USAGE', args.error, args.hint))}${USAGE}`);
     return 2;
@@ -70,6 +74,9 @@ export async function main(argv, io = {}) {
 }
 
 function parseArgs(argv) {
+  // F-13e3789b: handle -h and --help before subcommand validation so
+  // `--help` / `-h` (top-level or with a subcommand) prints USAGE and exits 0.
+  if (argv.includes('-h') || argv.includes('--help')) return { help: true };
   const [command, ...rest] = argv;
   const commands = 'run check, plan or apply';
   if (command == null) return { error: 'no command was named', hint: commands };

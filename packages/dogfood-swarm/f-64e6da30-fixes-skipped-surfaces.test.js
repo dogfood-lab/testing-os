@@ -31,18 +31,20 @@ import { status, formatStatus } from './commands/status.js';
 import { buildReceipt, formatReceiptMarkdown } from './commands/receipt.js';
 import { readWaveFixesSkipped } from './commands/lib/fixes-skipped.js';
 import { isAgentBearingDomain } from './commands/lib/agent-bearing.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 const RUN_ID = 'test-f-64e6da30';
 
 function initGitRepo(repoPath) {
   mkdirSync(repoPath, { recursive: true });
-  execFileSync('git', ['init', '-q'], { cwd: repoPath });
-  execFileSync('git', ['config', 'user.email', 't@t.t'], { cwd: repoPath });
-  execFileSync('git', ['config', 'user.name', 't'], { cwd: repoPath });
-  execFileSync('git', ['config', 'commit.gpgsign', 'false'], { cwd: repoPath });
+  const env = cleanGitEnv();
+  execFileSync('git', ['init', '-q'], { cwd: repoPath, env });
+  execFileSync('git', ['config', '--local', 'user.email', 't@t.t'], { cwd: repoPath, env });
+  execFileSync('git', ['config', '--local', 'user.name', 't'], { cwd: repoPath, env });
+  execFileSync('git', ['config', '--local', 'commit.gpgsign', 'false'], { cwd: repoPath, env });
   writeFileSync(join(repoPath, 'README.md'), 'seed\n');
-  execFileSync('git', ['add', '.'], { cwd: repoPath });
-  execFileSync('git', ['commit', '-q', '-m', 'seed'], { cwd: repoPath });
+  execFileSync('git', ['add', '.'], { cwd: repoPath, env });
+  execFileSync('git', ['commit', '-q', '-m', 'seed'], { cwd: repoPath, env });
 }
 
 function setupRun(dbPath, repoPath) {

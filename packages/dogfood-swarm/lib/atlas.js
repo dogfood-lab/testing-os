@@ -23,6 +23,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { readBoundedJson } from './bounded-json-read.js';
+import { resolveWindowsShim, buildCmdExeCommand, resolveWindowsShell } from './win-cmd.js';
 
 /** The published Atlas the swarm runs. Bump with the lockstep release. */
 export const ATLAS_VERSION = '1.26.2';
@@ -115,13 +116,19 @@ export function resolvePinnedAtlasCli() {
     "const f=join(c,'package.json');if(existsSync(f)&&require(f).version===process.argv[1])" +
     "{process.stdout.write(join(c,'cli.js'));break}}";
   const args = ['--yes', `--package=${ATLAS_PACKAGE}`, '--', 'node', '-e', script, ATLAS_VERSION];
-  // npx is a .cmd shim on Windows, which Node spawns only through a shell. The
-  // arguments here are constants; the quoting keeps cmd.exe from reading the
-  // script's parentheses and pipes.
-  const win = process.platform === 'win32';
-  const result = spawnSync('npx', win ? args.map((a) => (/[\s"'()&|<>^;,]/.test(a) ? `"${a}"` : a)) : args, {
-    cwd: tmpdir(), encoding: 'utf-8', shell: win, timeout: 5 * 60 * 1000,
-  });
+  // F-c584f462: avoid `{ shell: true }` with an args array (Node 26 DEP0190).
+  // On Windows, resolve the `npx.cmd` shim and invoke `cmd.exe /d /s /c` with a
+  // single escaped command string and `windowsVerbatimArguments: true`.
+  const npxShim = resolveWindowsShim('npx', tmpdir(), process.env);
+  const result = npxShim
+    ? spawnSync(
+        resolveWindowsShell(process.env),
+        ['/d', '/s', '/c', buildCmdExeCommand(npxShim, args)],
+        { cwd: tmpdir(), encoding: 'utf-8', timeout: 5 * 60 * 1000, windowsVerbatimArguments: true },
+      )
+    : spawnSync('npx', args, {
+        cwd: tmpdir(), encoding: 'utf-8', timeout: 5 * 60 * 1000,
+      });
   const cli = (result.stdout ?? '').trim();
   if (result.status !== 0 || !cli || !existsSync(cli)) {
     const why = (result.stderr || result.error?.message || `exit ${result.status}`).trim().split(/\r?\n/).slice(-3).join(' ');

@@ -26,8 +26,9 @@
  * only composes the two exported functions.
  */
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { buildSubmission, precheckSubmission } from '@dogfood-lab/report';
 import {
@@ -91,7 +92,7 @@ Exit codes:
      confirmed recorded + accepted + fresh.
   1  submission built but failed precheck — OR --status found the run rejected,
      unrecorded, or stale.
-  2  usage error (missing/invalid flag, unreadable --scenario-file).
+  2  usage error (missing/invalid flag, unreadable --scenario-file, unwritable --output).
 `;
 
 /** The valid --status --format enum. Mirrors the swarm verbs' format guard. */
@@ -163,7 +164,9 @@ function parseArgs(argv) {
     const value = argv[i + 1];
     // A value flag at the end of argv, or immediately followed by another flag,
     // has no value — that is an operator typo, not an empty-string intent.
-    if (value === undefined || value.startsWith('-')) {
+    // F-aeadf0cd: allow a bare '-' value token (e.g. `--output -` for stdout as
+    // documented in USAGE) while still rejecting flag-like tokens (`--foo`, `-h`).
+    if (value === undefined || (value !== '-' && value.startsWith('-'))) {
       const err = new Error(`flag "${arg}" expects a value`);
       err.code = 'BAD_ARGS';
       err.hint = `Pass a value: ${arg} <value>. Run --help for usage.`;
@@ -316,6 +319,23 @@ export function run(argv) {
   const runId = process.env.GITHUB_RUN_ID;
   const repoSlug = repo;
 
+  // F-2cd53c89: validate attempt as a positive finite integer before building
+  // so malformed --attempt / GITHUB_RUN_ATTEMPT values fail as INVALID_ATTEMPT (exit 2)
+  // rather than passing NaN (which serializes as attempt: null).
+  const rawAttempt =
+    flags['--attempt'] !== undefined
+      ? flags['--attempt']
+      : (process.env.GITHUB_RUN_ATTEMPT || '1');
+  const attempt = rawAttempt.trim() === '' ? NaN : Number(rawAttempt);
+  if (!Number.isInteger(attempt) || attempt < 1) {
+    emitError(
+      'INVALID_ATTEMPT',
+      `invalid attempt value ${JSON.stringify(rawAttempt)}: expected a positive integer (>= 1).`,
+      'Pass a positive integer to --attempt <n> (or GITHUB_RUN_ATTEMPT), e.g. --attempt 1.'
+    );
+    return EXIT_USAGE;
+  }
+
   let submission;
   try {
     submission = buildSubmission({
@@ -330,7 +350,7 @@ export function run(argv) {
         (repoSlug && runId
           ? `https://github.com/${repoSlug}/actions/runs/${runId}`
           : undefined),
-      attempt: Number(flags['--attempt'] || process.env.GITHUB_RUN_ATTEMPT || 1),
+      attempt,
       actor: flags['--actor'] || process.env.GITHUB_ACTOR,
       startedAt: flags['--started-at'] || new Date().toISOString(),
       finishedAt: flags['--finished-at'] || new Date().toISOString(),
@@ -362,9 +382,22 @@ export function run(argv) {
   if (output === '-') {
     process.stdout.write(json);
   } else {
-    writeFileSync(resolve(output), json, 'utf-8');
+    const outputPath = resolve(output);
+    // F-0edc0079: guard --output writes like readScenarioResults so ENOENT/
+    // EISDIR/EACCES emit ERROR [OUTPUT_UNWRITABLE] at exit 2, not a raw stack.
+    try {
+      writeFileSync(outputPath, json, 'utf-8');
+    } catch (err) {
+      const reason = err && err.message ? err.message : String(err);
+      emitError(
+        'OUTPUT_UNWRITABLE',
+        `could not write --output ${outputPath}: ${reason}`,
+        'Point --output at a writable file inside an existing directory (or pass "-" for stdout).'
+      );
+      return EXIT_USAGE;
+    }
     // Confirmation goes to stderr so stdout stays pure even when writing a file.
-    process.stderr.write(`Wrote submission to ${resolve(output)}\n`);
+    process.stderr.write(`Wrote submission to ${outputPath}\n`);
   }
   return EXIT_OK;
 }
@@ -372,7 +405,23 @@ export function run(argv) {
 // CLI entrypoint — only runs when invoked directly, not when imported by tests.
 // run() returns a number for the synchronous build path and a Promise<number>
 // for the async --status path; await-via-Promise.resolve handles both.
-const isMain = process.argv[1]?.endsWith('cli.js');
-if (isMain) {
-  Promise.resolve(run(process.argv.slice(2))).then((code) => process.exit(code));
+// F-e20e885d: resolve symlinks on process.argv[1] so npm .bin aliases
+// (`dogfood-report`, `report`) execute instead of silently exiting 0.
+function isDirectExecution() {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return realpathSync(resolve(entry)) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return resolve(entry) === fileURLToPath(import.meta.url);
+  }
+}
+if (isDirectExecution()) {
+  Promise.resolve(run(process.argv.slice(2)))
+    .then((code) => process.exit(code))
+    .catch((err) => {
+      const reason = err && err.message ? err.message : String(err);
+      emitError((err && err.code) || 'CLI_FAILED', reason, err && err.hint);
+      process.exit(EXIT_USAGE);
+    });
 }

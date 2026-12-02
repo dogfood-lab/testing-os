@@ -73,10 +73,10 @@ function cloneOf(remote, { crlf = false, identity = true } = {}) {
   const root = join(temporary('atlas-pin-bump-clone-'), 'fleet');
   execFileSync('git', ['clone', '-q', '-c', `core.autocrlf=${crlf}`, remote, root]);
   const git = gitAt(root);
-  for (const [key, value] of [['maintenance.auto', 'false'], ['gc.auto', '0']]) git('config', key, value);
+  for (const [key, value] of [['maintenance.auto', 'false'], ['gc.auto', '0']]) git('config', '--local', key, value);
   if (identity) {
-    git('config', 'user.name', 'fleet');
-    git('config', 'user.email', 'fleet@example.com');
+    git('config', '--local', 'user.name', 'fleet');
+    git('config', '--local', 'user.email', 'fleet@example.com');
   }
   return { root, remote, git };
 }
@@ -495,6 +495,19 @@ describe('atlas-pin-bump exit codes and errors', () => {
     assert.match(result.stdout, /^atlas-pin-bump: PIN_BUMP_USAGE {2}plan needs at least one clone\n {2}hint: pass the path to a local clone of the repository\n/);
   });
 
+  /** @pins F-13e3789b */
+  it('prints USAGE and exits 0 on -h and --help (top-level or with a subcommand)', async () => {
+    for (const argv of [['--help'], ['-h'], ['check', '--help'], ['plan', '-h'], ['apply', '--help']]) {
+      const { code, out } = await run(argv);
+      assert.equal(code, 0, argv.join(' '));
+      assert.match(out, /^usage: node scripts\/atlas-pin-bump\.mjs <check\|plan\|apply>/, argv.join(' '));
+      assert.doesNotMatch(out, /PIN_BUMP_USAGE/, argv.join(' '));
+    }
+    const cli = spawnSync(process.execPath, [resolve(HERE, 'atlas-pin-bump.mjs'), '--help'], { encoding: 'utf8' });
+    assert.equal(cli.status, 0);
+    assert.match(cli.stdout, /^usage: node scripts\/atlas-pin-bump\.mjs <check\|plan\|apply>/);
+  });
+
   it('turns a fault on one clone into a reason for a person, with no stack, and goes on to the next', async () => {
     const broken = fleetClone();
     const done = fleetClone({ pin: TARGET, engine: 'as-made' });
@@ -508,5 +521,29 @@ describe('atlas-pin-bump exit codes and errors', () => {
     assert.doesNotMatch(out, /\n\s+at \S+ \(/, 'no stack');
     assert.equal(broken.git('status', '--porcelain'), '');
     assert.equal(broken.git('branch', '--list', BRANCH), '');
+  });
+
+  /** @pins F-fd34cea5 */
+  it('commandRunner runs npx and node without triggering Node DEP0190 (--throw-deprecation)', () => {
+    const engineUrl = pathToFileURL(resolve(HERE, 'lib/atlas-pin/engine.mjs')).href;
+    const probe = spawnSync(
+      process.execPath,
+      [
+        '--throw-deprecation',
+        '--input-type=module',
+        '-e',
+        `import { commandRunner } from ${JSON.stringify(engineUrl)};
+         const exec = commandRunner(process.env);
+         const nodeRes = exec(process.execPath, ['--version'], ${JSON.stringify(tmpdir())});
+         if (nodeRes.status !== 0) { console.error(nodeRes.stderr); process.exit(1); }
+         if (process.platform === 'win32') {
+           const npxRes = exec('npx', ['--version'], ${JSON.stringify(tmpdir())});
+           if (npxRes.status !== 0) { console.error(npxRes.stderr); process.exit(1); }
+         }`,
+      ],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+    );
+    assert.equal(probe.status, 0, `DEP0190 or command failure: ${probe.stderr}\n${probe.stdout}`);
+    assert.doesNotMatch(probe.stderr, /DEP0190/);
   });
 });

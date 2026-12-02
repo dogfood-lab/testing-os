@@ -25,6 +25,7 @@ import { mkdirSync, writeFileSync, rmSync, existsSync, readFileSync } from 'node
 import yaml from 'js-yaml';
 
 import { applyRecommendation } from './apply-recommendation.js';
+import { MAX_YAML_BYTES } from '../lib/safe-yaml-load.js';
 import { getAllEvents } from '../review/event-log.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -270,5 +271,45 @@ describe('featF-INTEL-003: honest refusal on ambiguous / free-text-only intent',
     const res = applyRecommendation(TEST_ROOT, { id: 'drec-featf-003', mode: 'write', actor: 'mike', policyRepo: 'mcp-tool-shop-org/widget' });
     assert.equal(res.success, false);
     assert.equal(res.error.code, 'RECOMMENDATION_AMBIGUOUS_TARGET');
+  });
+});
+
+/** @pins F-50c98cc5 */
+describe('F-50c98cc5: applyRecommendation loads policy YAML with CORE_SCHEMA and MAX_YAML_BYTES', () => {
+  beforeEach(setupTestRoot);
+  after(teardown);
+
+  it('does not expand YAML 1.1 << merge keys when reading target policy', () => {
+    writeRecFile('drec-featf-003', makeRec());
+    const orgDir = resolve(TEST_ROOT, 'policies', 'repos', 'mcp-tool-shop-org');
+    mkdirSync(orgDir, { recursive: true });
+    writeFileSync(resolve(orgDir, 'widget.yaml'), [
+      'repo: mcp-tool-shop-org/widget',
+      'policy_version: "1.0.0"',
+      'surfaces:',
+      '  cli:',
+      '    required_scenarios:',
+      '      - install-and-run',
+      '<<: &anchor_src',
+      '  injected_via_merge: true',
+      '',
+    ].join('\n'), 'utf-8');
+
+    const res = applyRecommendation(TEST_ROOT, { id: 'drec-featf-003', mode: 'write', actor: 'mike', policyRepo: 'mcp-tool-shop-org/widget' });
+    assert.equal(res.success, true, JSON.stringify(res.error));
+    const policy = readPolicy('mcp-tool-shop-org/widget');
+    assert.equal(policy.injected_via_merge, undefined, 'CORE_SCHEMA must not expand << merge keys');
+  });
+
+  it('refuses an oversized target policy YAML exceeding MAX_YAML_BYTES', () => {
+    writeRecFile('drec-featf-003', makeRec());
+    const orgDir = resolve(TEST_ROOT, 'policies', 'repos', 'mcp-tool-shop-org');
+    mkdirSync(orgDir, { recursive: true });
+    writeFileSync(resolve(orgDir, 'widget.yaml'), 'big: "' + 'a'.repeat(MAX_YAML_BYTES) + '"\n', 'utf-8');
+
+    const res = applyRecommendation(TEST_ROOT, { id: 'drec-featf-003', mode: 'write', actor: 'mike', policyRepo: 'mcp-tool-shop-org/widget' });
+    assert.equal(res.success, false);
+    assert.equal(res.error.code, 'RECOMMENDATION_TARGET_POLICY_UNREADABLE');
+    assert.match(res.error.message, /too large|exceeds/i);
   });
 });

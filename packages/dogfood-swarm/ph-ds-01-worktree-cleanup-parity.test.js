@@ -55,17 +55,18 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { createWorktree, removeWorktree, cleanupAllWorktrees, listWorktrees } from './lib/worktree.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 function git(cwd, args) {
-  return execFileSync('git', args, { cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
+  return execFileSync('git', args, { cwd, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
 }
 
 function initRepo() {
   const root = mkdtempSync(join(tmpdir(), 'ph-ds-01-'));
   git(root, ['init', '-q', '-b', 'main']);
-  git(root, ['config', 'user.email', 'fixture@example.test']);
-  git(root, ['config', 'user.name', 'Fixture']);
-  git(root, ['config', 'commit.gpgsign', 'false']);
+  git(root, ['config', '--local', 'user.email', 'fixture@example.test']);
+  git(root, ['config', '--local', 'user.name', 'Fixture']);
+  git(root, ['config', '--local', 'commit.gpgsign', 'false']);
   writeFileSync(join(root, '.gitignore'), '.swarm/\n', 'utf-8');
   writeFileSync(join(root, 'README.md'), '# fixture\n', 'utf-8');
   git(root, ['add', '.']);

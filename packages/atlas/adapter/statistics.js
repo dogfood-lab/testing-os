@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { isValidWindowStart } from '../core/git-env.js';
 import { SOURCE_EXTENSIONS, SOURCE_FILE_REACH, SOURCE_FILE_RISE, isBotIdentity, isSourcePath, loadHistory, readAuthorship } from '../core/history.js';
 
 const CHURN_DEFINITION = 'commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.';
@@ -18,8 +19,10 @@ export function parametersFrom(document) {
   const thresholds = document?.thresholds && typeof document.thresholds === 'object' ? document.thresholds : {};
   const window = document?.window;
   return {
-    windowDays: typeof window === 'number' ? window : 180,
-    pinnedStart: typeof window === 'string' && window.trim() ? window.trim() : null,
+    // F-c07b1de1: require finite positive windowDays instead of propagating NaN/Infinity/<=0.
+    // F-06ad92de: only forward pinnedStart when window passes ref/date validation.
+    windowDays: typeof window === 'number' && Number.isFinite(window) && window > 0 ? window : 180,
+    pinnedStart: isValidWindowStart(window) ? window : null,
     changeset: numberOr(thresholds.changeset, 50),
     changesetFraction: numberOr(thresholds.changesetFraction, 0.25),
     shared: numberOr(thresholds.shared, 10),
@@ -213,7 +216,8 @@ export function buildStatistics({ repo, commit, document, artifact, generatedAt,
     churn: { definition: CHURN_DEFINITION, files: measured.churn },
     strengthDefinition: STRENGTH_DEFINITION,
     pairs: measured.pairs,
-    boundaries: applyMarks(rows, previous, measured.floor === 'fallen').sort((a, b) => (a.name < b.name ? -1 : 1)),
+    // F-3025a052: three-way comparator preserves strict weak ordering on equal names.
+    boundaries: applyMarks(rows, previous, measured.floor === 'fallen').sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)),
     // What the package facts left out of the files' packages (core/package-facts.js), counted.
     ...(packageImports ? { packageImports } : {}),
   };

@@ -364,11 +364,12 @@ export function resume(opts) {
   // silent-isolation-fallback class as F-693631-001/F-742440-007, fixed on
   // the dispatch path but not here; redrive.js funnels into the same INSERT
   // shape). Design call, documented: the worktree is RECREATED FRESH via
-  // createWorktree (which force-removes and re-adds from HEAD) — a fresh
-  // agent must not inherit the dead agent's partial edits, and collect's
-  // diff-vs-branch-point attribution stays consistent because the new branch
-  // point is the recreation-time HEAD. If the worktree cannot be recreated we
-  // fail LOUD with IsolationError (isolation is a contract, never a silent
+  // createWorktree (which force-removes and re-adds from wave.dispatch_sha when
+  // recorded, else HEAD) — a fresh agent must not inherit the dead agent's
+  // partial edits, and collect's diff-vs-dispatch_sha attribution stays
+  // consistent because the new branch point matches the wave's dispatch_sha. If
+  // the worktree cannot be recreated we fail LOUD with IsolationError
+  // (isolation is a contract, never a silent
   // downgrade); the tx rolls back every redispatch row, and worktrees already
   // recreated for earlier candidates remain as FS orphans (the documented
   // D3B-002 trade-off).
@@ -383,6 +384,10 @@ export function resume(opts) {
             runId: opts.runId,
             waveNumber: wave.wave_number,
             domainName: ar.domain_name,
+            // F-88fbc6aa: anchor resumed isolated worktrees to wave.dispatch_sha
+            // when present so collect()/revalidate() diffing against dispatch_sha
+            // never attributes intervening commits on run.local_path to this agent.
+            ...(wave.dispatch_sha ? { baseRef: wave.dispatch_sha } : {}),
           });
           worktreePath = wt.worktreePath;
           worktreeBranch = wt.branch;
@@ -685,7 +690,8 @@ export function formatResume(r) {
       const detail = a.error ? escapeReasonForDisplay(a.error) : 'no details';
       lines.push(`  [STOP] ${a.domain} — ${a.status}: ${detail}`);
     }
-    lines.push(`  Recovery: \`swarm revalidate <run-id> --reason "<text>" --domain=<domain>:<corrected.json> --apply\` (lawful override; dry-run without --apply).`);
+    // F-adb804ed: interpolate actual r.runId, falling back to '<run-id>' only when absent.
+    lines.push(`  Recovery: \`swarm revalidate ${r.runId ?? '<run-id>'} --reason "<text>" --domain=<domain>:<corrected.json> --apply\` (lawful override; dry-run without --apply).`);
   }
 
   // F-1a094f15: `unknown` is the one terminal action that means "I cannot

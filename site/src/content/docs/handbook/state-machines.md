@@ -33,10 +33,10 @@ Two terminal states, written into every persisted record:
 
 ```text
                 +-------------------+
-[submission] -->| Verifier (7 step) |
+[submission] -->| Verifier (8 step) |
                 +---------+---------+
                           |
-              all 7 pass  |  any check fails
+              all 8 pass  |  any check fails
                   +-------+-------+
                   v               v
             [ accepted ]     [ rejected ]

@@ -53,6 +53,7 @@ import { openDb, closeDb } from './db/connection.js';
 import { transitionAgent, TERMINAL_STATUSES as AGENT_TERMINAL_STATUSES } from './lib/state-machine.js';
 import { transitionWave } from './lib/wave-state-machine.js';
 import { rewind } from './commands/rewind.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -68,6 +69,7 @@ function recordActualHead() {
   try {
     return execFileSync('git', ['rev-parse', '--verify', 'HEAD^{commit}'], {
       cwd: ACTUAL_REPO_ROOT,
+      env: cleanGitEnv(),
       encoding: 'utf-8',
       stdio: ['ignore', 'pipe', 'pipe'],
     }).trim();
@@ -99,13 +101,14 @@ before(() => {
 
 function setupFixture({ withDb = true, withDomains = true } = {}) {
   const tempDir = mkdtempSync(join(tmpdir(), 'rewind-fixture-'));
+  const gitEnv = cleanGitEnv();
 
   // Fixture git repo. -q to keep test output clean. Configure a local
   // identity so commits work even when the host git has no user.email.
-  execFileSync('git', ['init', '-q', '-b', 'main', tempDir], { stdio: ['ignore', 'pipe', 'pipe'] });
-  execFileSync('git', ['config', 'user.email', 'fixture@example.test'], { cwd: tempDir });
-  execFileSync('git', ['config', 'user.name', 'Fixture'], { cwd: tempDir });
-  execFileSync('git', ['config', 'commit.gpgsign', 'false'], { cwd: tempDir });
+  execFileSync('git', ['init', '-q', '-b', 'main', tempDir], { stdio: ['ignore', 'pipe', 'pipe'], env: gitEnv });
+  execFileSync('git', ['config', '--local', 'user.email', 'fixture@example.test'], { cwd: tempDir, env: gitEnv });
+  execFileSync('git', ['config', '--local', 'user.name', 'Fixture'], { cwd: tempDir, env: gitEnv });
+  execFileSync('git', ['config', '--local', 'commit.gpgsign', 'false'], { cwd: tempDir, env: gitEnv });
 
   // Ignore the control-plane DB + WAL/SHM sidecars from the start — they
   // are session artifacts, not tree state. Otherwise the dirty-tree guard
@@ -113,25 +116,25 @@ function setupFixture({ withDb = true, withDomains = true } = {}) {
   // asserts. Same shape as a real repo's .gitignore.
   writeFileSync(join(tempDir, '.gitignore'), '*.db\n*.db-wal\n*.db-shm\n', 'utf-8');
   writeFileSync(join(tempDir, 'README.md'), '# fixture\n', 'utf-8');
-  execFileSync('git', ['add', '.'], { cwd: tempDir });
+  execFileSync('git', ['add', '.'], { cwd: tempDir, env: gitEnv });
   execFileSync('git', ['commit', '-q', '-m', 'fixture: initial'], {
     cwd: tempDir,
-    env: { ...process.env, GIT_AUTHOR_NAME: 'Fixture', GIT_AUTHOR_EMAIL: 'fixture@example.test', GIT_COMMITTER_NAME: 'Fixture', GIT_COMMITTER_EMAIL: 'fixture@example.test' },
+    env: { ...gitEnv, GIT_AUTHOR_NAME: 'Fixture', GIT_AUTHOR_EMAIL: 'fixture@example.test', GIT_COMMITTER_NAME: 'Fixture', GIT_COMMITTER_EMAIL: 'fixture@example.test' },
   });
 
   // Save-point tag at the initial commit — this is what rewind will resolve.
-  execFileSync('git', ['tag', 'swarm-save-fixture-1'], { cwd: tempDir });
+  execFileSync('git', ['tag', 'swarm-save-fixture-1'], { cwd: tempDir, env: gitEnv });
 
   // Second commit on top so HEAD differs from the save-point.
   writeFileSync(join(tempDir, 'README.md'), '# fixture\n\nsecond line\n', 'utf-8');
-  execFileSync('git', ['add', '.'], { cwd: tempDir });
+  execFileSync('git', ['add', '.'], { cwd: tempDir, env: gitEnv });
   execFileSync('git', ['commit', '-q', '-m', 'fixture: second commit'], {
     cwd: tempDir,
-    env: { ...process.env, GIT_AUTHOR_NAME: 'Fixture', GIT_AUTHOR_EMAIL: 'fixture@example.test', GIT_COMMITTER_NAME: 'Fixture', GIT_COMMITTER_EMAIL: 'fixture@example.test' },
+    env: { ...gitEnv, GIT_AUTHOR_NAME: 'Fixture', GIT_AUTHOR_EMAIL: 'fixture@example.test', GIT_COMMITTER_NAME: 'Fixture', GIT_COMMITTER_EMAIL: 'fixture@example.test' },
   });
 
   // A non-save-point tag for the glob-scope test
-  execFileSync('git', ['tag', 'arbitrary-tag'], { cwd: tempDir });
+  execFileSync('git', ['tag', 'arbitrary-tag'], { cwd: tempDir, env: gitEnv });
 
   let dbPath = null;
   if (withDb) {
@@ -197,7 +200,7 @@ function teardown(tempDir, dbPath) {
 
 function gitHead(cwd) {
   return execFileSync('git', ['rev-parse', '--verify', 'HEAD^{commit}'], {
-    cwd, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'pipe'],
+    cwd, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['ignore', 'pipe', 'pipe'],
   }).trim();
 }
 
@@ -727,7 +730,7 @@ describe('rewind — edge cases', () => {
     try {
       // Move HEAD to the save-point tag manually so the target equals HEAD.
       execFileSync('git', ['reset', '--hard', 'swarm-save-fixture-1', '-q'], {
-        cwd: tempDir, stdio: ['ignore', 'pipe', 'pipe'],
+        cwd: tempDir, env: cleanGitEnv(), stdio: ['ignore', 'pipe', 'pipe'],
       });
       seedWaveWithAgents(dbPath, { agentStatuses: ['dispatched'] });
       const headBefore = gitHead(tempDir);

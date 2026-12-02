@@ -6,6 +6,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
+import { withoutGitLocation } from '../core/git-env.js';
 import { diffAgainstBase, diffMarkdown } from './diff.js';
 
 const CLI = fileURLToPath(new URL('../cli.js', import.meta.url));
@@ -14,7 +15,7 @@ const HEADING = '## Atlas: what this change does to the map';
 const roots = [];
 
 function git(cwd, args) {
-  const result = spawnSync('git', args, { cwd, encoding: 'utf8' });
+  const result = spawnSync('git', args, { cwd, encoding: 'utf8', env: withoutGitLocation(process.env) });
   if (result.status !== 0) throw new Error(`${args.join(' ')}\n${result.stderr || result.stdout}`);
   return result.stdout;
 }
@@ -209,5 +210,45 @@ describe('atlas diff on a capped door', () => {
     assert.equal(shifted.unchanged, true, diffMarkdown(shifted));
     const grown = diffAgainstBase(base, map([door(['tests/a/9.test.js', 'tests/b/4.test.js'], 402)]));
     assert.equal(diffMarkdown(grown).split('\n')[2], '- CI runs 2 more files than before.');
+  });
+
+  /** @pins F-639b9eb5 */
+  it('ignores inherited GIT_DIR/GIT_COMMON_DIR/GIT_WORK_TREE in production git commands', () => {
+    const target = mappedHost();
+    const decoy = mkdtempSync(join(tmpdir(), 'atlas-decoy-'));
+    roots.push(decoy);
+    git(decoy, ['init']);
+    git(decoy, ['config', 'core.autocrlf', 'false']);
+    writeFileSync(join(decoy, 'decoy.js'), 'export const decoy = 1;\n');
+    git(decoy, ['add', '-A']);
+    commit(decoy, 'decoy');
+
+    const pollutedEnv = {
+      ...process.env,
+      GIT_DIR: join(decoy, '.git'),
+      GIT_COMMON_DIR: join(decoy, '.git'),
+      GIT_WORK_TREE: decoy,
+    };
+    const mapped = spawnSync(process.execPath, [CLI, 'map'], { cwd: target, encoding: 'utf8', env: pollutedEnv });
+    assert.equal(mapped.status, 0, mapped.stdout + mapped.stderr);
+    const structure = JSON.parse(readFileSync(join(target, 'atlas', 'structure.json'), 'utf8'));
+    const paths = structure.boundaries.flatMap((b) => b.files.map((f) => f.path));
+    assert.ok(paths.includes('pkg/alpha/index.js'), 'mapped target repository');
+    assert.equal(paths.includes('decoy.js'), false, 'did not read decoy repository');
+
+    const diffed = spawnSync(process.execPath, [CLI, 'diff', '--base', 'HEAD', '--json'], { cwd: target, encoding: 'utf8', env: pollutedEnv });
+    assert.equal(diffed.status, 0, diffed.stdout + diffed.stderr);
+    assert.equal(JSON.parse(diffed.stdout).unchanged, true);
+
+    const fresh = mkdtempSync(join(tmpdir(), 'atlas-fresh-'));
+    roots.push(fresh);
+    mkdirSync(join(fresh, 'src'));
+    writeFileSync(join(fresh, 'src', 'app.js'), 'export const app = 1;\n');
+    git(fresh, ['init']);
+    git(fresh, ['add', '-A']);
+    commit(fresh, 'fresh');
+    const inited = spawnSync(process.execPath, [CLI, 'init'], { cwd: fresh, encoding: 'utf8', env: pollutedEnv });
+    assert.equal(inited.status, 0, inited.stdout + inited.stderr);
+    assert.match(readFileSync(join(fresh, 'atlas', 'boundaries.yaml'), 'utf8'), /name: src/);
   });
 });

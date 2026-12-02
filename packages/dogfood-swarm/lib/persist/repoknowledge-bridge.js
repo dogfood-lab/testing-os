@@ -42,6 +42,11 @@ export const RK_AUDIT_DOMAINS = Object.freeze([
  * queryable as a DISTINCT domain rather than collapsing them into the
  * `code_quality` fallback that already absorbs seven other categories.
  *
+ * F-13e16b44: Explicitly covers all 17 canonical AUDIT_CATEGORIES defined in
+ * lib/output-schema.js (including tests_coverage → testing, hygiene → inventory,
+ * and code_quality for future-proofing / error_message_quality /
+ * cli_help_quality / silent_failure).
+ *
  * An unmapped category falls back to `code_quality` (see the `||` at the call
  * site) — the neutral general bucket, also a valid rk domain.
  */
@@ -55,8 +60,14 @@ export const CATEGORY_TO_AUDIT_DOMAIN = Object.freeze({
   defensive: 'code_quality',
   observability: 'monitoring',
   degradation: 'code_quality',
+  'future-proofing': 'code_quality',
   ux: 'code_quality',
   accessibility: 'code_quality',
+  hygiene: 'inventory',
+  error_message_quality: 'code_quality',
+  cli_help_quality: 'code_quality',
+  silent_failure: 'code_quality',
+  tests_coverage: 'testing',
 });
 
 /**

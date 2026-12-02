@@ -7,14 +7,16 @@ import assert from 'node:assert/strict';
 import { after, describe, it } from 'node:test';
 import Ajv from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
+import { withoutGitLocation } from '../core/git-env.js';
 
 const CLI = fileURLToPath(new URL('../cli.js', import.meta.url));
 const SCHEMA = resolve(dirname(fileURLToPath(import.meta.url)), '../../../packages/schemas/src/json/atlas-divergence.schema.json');
 const roots = [];
 
-function git(cwd, args) {
-  const result = spawnSync('git', args, { cwd, encoding: 'utf8' });
+function git(cwd, args, env = process.env) {
+  const result = spawnSync('git', args, { cwd, encoding: 'utf8', env: withoutGitLocation(env) });
   if (result.status !== 0) throw new Error(`${args.join(' ')}\n${result.stderr || result.stdout}`);
+  return result.stdout;
 }
 
 function atlas(cwd, args) {
@@ -26,8 +28,6 @@ function fixture() {
   roots.push(root);
   git(root, ['init']);
   git(root, ['config', 'core.autocrlf', 'false']);
-  git(root, ['config', 'user.email', 'atlas@example.com']);
-  git(root, ['config', 'user.name', 'atlas']);
   git(root, ['remote', 'add', 'origin', 'https://github.com/example/host.git']);
   mkdirSync(join(root, 'atlas'));
   mkdirSync(join(root, 'alpha'));
@@ -47,12 +47,12 @@ function fixture() {
   ].join('\n'));
   for (let i = 0; i < 12; i += 1) writeFileSync(join(root, `pad${i}.txt`), 'p\n');
   git(root, ['add', '-A']);
-  git(root, ['commit', '-m', 'pad']);
+  git(root, ['-c', 'user.email=atlas@example.com', '-c', 'user.name=atlas', 'commit', '-m', 'pad']);
   for (let i = 0; i < 5; i += 1) {
     writeFileSync(join(root, 'alpha', 'a.js'), `a${i}\n`);
     writeFileSync(join(root, 'beta', 'b.js'), `b${i}\n`);
     git(root, ['add', '-A']);
-    git(root, ['commit', '-m', `couple ${i}`]);
+    git(root, ['-c', 'user.email=atlas@example.com', '-c', 'user.name=atlas', 'commit', '-m', `couple ${i}`]);
   }
   return root;
 }
@@ -114,5 +114,40 @@ describe('divergence envelope', () => {
     assert.equal(ghost.state, 'cleared');
     assert.equal(ghost.first_seen, '2020-01-01T00:00:00Z');
     assert.equal(ghost.last_seen, '2020-06-01T00:00:00Z');
+  });
+
+  /** @pins F-190d7e13 */
+  it('isolates test git helpers from inherited GIT_DIR/GIT_COMMON_DIR and writes no local user identity config', () => {
+    const parent = mkdtempSync(join(tmpdir(), 'atlas-parent-'));
+    const child = mkdtempSync(join(tmpdir(), 'atlas-child-'));
+    roots.push(parent, child);
+    git(parent, ['init']);
+    git(parent, ['config', 'user.email', 'parent@example.com']);
+    git(parent, ['config', 'user.name', 'parent']);
+    writeFileSync(join(parent, 'p.txt'), 'p\n');
+    git(parent, ['add', '-A']);
+    git(parent, ['commit', '-m', 'parent']);
+
+    const pollutedEnv = {
+      ...process.env,
+      GIT_DIR: join(parent, '.git'),
+      GIT_COMMON_DIR: join(parent, '.git'),
+      GIT_WORK_TREE: parent,
+    };
+    git(child, ['init'], pollutedEnv);
+    git(child, ['config', 'core.autocrlf', 'false'], pollutedEnv);
+    writeFileSync(join(child, 'c.txt'), 'c\n');
+    git(child, ['add', '-A'], pollutedEnv);
+    git(child, ['-c', 'user.email=atlas@example.com', '-c', 'user.name=atlas', 'commit', '-m', 'child'], pollutedEnv);
+
+    const localEmail = spawnSync('git', ['config', '--local', '--get', 'user.email'], {
+      cwd: child,
+      encoding: 'utf8',
+      env: withoutGitLocation(process.env),
+    });
+    assert.notEqual(localEmail.status, 0);
+    assert.equal(localEmail.stdout.trim(), '');
+    assert.equal(git(parent, ['config', '--local', '--get', 'user.email']).trim(), 'parent@example.com');
+    assert.notEqual(git(child, ['rev-parse', 'HEAD'], pollutedEnv).trim(), git(parent, ['rev-parse', 'HEAD']).trim());
   });
 });

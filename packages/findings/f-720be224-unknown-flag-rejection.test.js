@@ -149,3 +149,104 @@ describe('F-720be224: findings CLI rejects unrecognized --flags at parse time', 
     }
   });
 });
+
+/** @pins F-51c5667d */
+describe('F-51c5667d: findings edit handles --set __proto__=val and --set=field=value', () => {
+  function seedFinding(root, findingId = 'dfind-f51c5667d-edit') {
+    const finding = {
+      schema_version: '1.0.0',
+      finding_id: findingId,
+      title: 'Initial title',
+      status: 'candidate',
+      repo: 'org/widget',
+      product_surface: 'cli',
+      journey_stage: 'first_run',
+      issue_kind: 'entrypoint_truth',
+      root_cause_kind: 'docs_code_drift',
+      remediation_kind: 'scenario_change',
+      transfer_scope: 'repo_local',
+      summary: 'Seed for edit CLI flag test.',
+      source_record_ids: ['widget-run-1'],
+      evidence: [{ evidence_kind: 'record', record_id: 'widget-run-1' }],
+    };
+    const dir = join(root, 'findings', 'org', 'widget');
+    mkdirSync(dir, { recursive: true });
+    const filePath = join(dir, `${findingId}.yaml`);
+    writeFileSync(filePath, yaml.dump(finding, { lineWidth: 120, noRefs: true }), 'utf-8');
+    return filePath;
+  }
+
+  it('rejects --set __proto__=val via review-engine reserved-key guard instead of "No field changes specified"', () => {
+    const root = emptySandbox('f-51c5667d-proto-');
+    try {
+      seedFinding(root);
+      const r1 = runCli(root, ['edit', 'dfind-f51c5667d-edit', '--set', '__proto__=polluted']);
+      assert.equal(r1.code, 1, `expected exit 1 reserved-key rejection; stderr=${r1.stderr}`);
+      assert.match(r1.stderr, /reserved\/unsafe key/);
+      assert.doesNotMatch(r1.stderr, /No field changes specified/);
+
+      const r2 = runCli(root, ['edit', 'dfind-f51c5667d-edit', '--set=__proto__=polluted']);
+      assert.equal(r2.code, 1, `expected exit 1 reserved-key rejection for --set=; stderr=${r2.stderr}`);
+      assert.match(r2.stderr, /reserved\/unsafe key/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('accepts --set=field=value and --set field=value, and rejects --set without "="', () => {
+    const root = emptySandbox('f-51c5667d-eq-');
+    try {
+      const filePath = seedFinding(root);
+      const r = runCli(root, ['edit', 'dfind-f51c5667d-edit', '--set=title=Updated=Title']);
+      assert.equal(r.code, 0, `expected exit 0; stderr=${r.stderr}`);
+      const updated = yaml.load(execFileSync(process.execPath, ['-e', `process.stdout.write(require('fs').readFileSync(${JSON.stringify(filePath)}, 'utf8'))`], { encoding: 'utf8' }));
+      assert.equal(updated.title, 'Updated=Title');
+
+      const bad = runCli(root, ['edit', 'dfind-f51c5667d-edit', '--set=missingeq']);
+      assert.equal(bad.code, 2);
+      assert.match(bad.stderr, /Invalid --set value/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('F-a7c4c19f: findings CLI honors -h and --help at top-level and after subcommands', () => {
+  /** @pins F-a7c4c19f */
+  it('prints usage and exits 0 for -h and for --help / -h after any subcommand', () => {
+    const root = emptySandbox('f-a7c4c19f-help-');
+    try {
+      const cases = [
+        ['-h'],
+        ['--help'],
+        ['list', '--help'],
+        ['list', '-h'],
+        ['validate', '--help'],
+        ['derive', '--help'],
+        ['show', '-h'],
+        ['patterns', 'list', '--help'],
+      ];
+      for (const args of cases) {
+        const res = runCli(root, args);
+        assert.equal(res.code, 0, `expected exit 0 for ${args.join(' ')}; stderr=${res.stderr}`);
+        assert.match(res.stdout, /^dogfood findings — finding contract spine \+ derivation engine/, `args=${args.join(' ')}`);
+        assert.equal(res.stderr, '', `unexpected stderr for ${args.join(' ')}: ${res.stderr}`);
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  /** @pins F-6aa29917 */
+  it('recommendations usage line omits unsupported invalidate verb', () => {
+    const root = emptySandbox('f-6aa29917-rec-usage-');
+    try {
+      const res = runCli(root, ['recommendations']);
+      assert.equal(res.code, 2, `expected exit 2; stderr=${res.stderr}`);
+      assert.match(res.stderr, /Usage: dogfood findings recommendations <derive\|list\|show\|apply\|accept\|reject\|queue>/);
+      assert.doesNotMatch(res.stderr, /invalidate/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});

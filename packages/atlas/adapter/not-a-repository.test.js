@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { after, describe, it } from 'node:test';
+import { ENGINE } from './engine.js';
 import { ERRORS } from './errors.js';
 
 /**
@@ -36,7 +37,7 @@ function run(cwd, args) {
     encoding: 'utf8',
     env: { ...process.env, GIT_CEILING_DIRECTORIES: dirname(cwd) },
   });
-  return { status: result.status, stdout: result.stdout, lines: result.stdout.trimEnd().split('\n') };
+  return { status: result.status, stdout: result.stdout, stderr: result.stderr, lines: result.stdout.trimEnd().split('\n') };
 }
 
 describe('a command outside any git repository', () => {
@@ -56,4 +57,49 @@ describe('a command outside any git repository', () => {
       assert.ok(!result.stdout.includes('atlas: not a git repository'), 'no bare usage line');
     });
   }
+
+  /** @pins F-9f069ad2 */
+  it('prints usage and exits 0 on --help and -h at top level and on every subcommand', () => {
+    const dir = looseDirectory();
+    for (const flag of ['--help', '-h']) {
+      const top = run(dir, [flag]);
+      assert.equal(top.status, 0, top.stdout + top.stderr);
+      assert.equal(top.stderr, '');
+      assert.match(top.stdout, /Usage: atlas <command>/);
+      for (const verb of ['init', 'map', 'check', 'explain', 'gaps', 'diff', 'mcp']) {
+        assert.match(top.stdout, new RegExp(`\\b${verb}\\b`), verb);
+      }
+    }
+    const subcommands = [
+      ['init', [/Usage: atlas init/, /--force/]],
+      ['map', [/Usage: atlas map/, /--name/, /--baseline/, /--divergence/, /--previous/]],
+      ['check', [/Usage: atlas check/, /--strict/]],
+      ['explain', [/Usage: atlas explain/, /--json/, /--ref/]],
+      ['gaps', [/Usage: atlas gaps/, /--json/, /--ref/]],
+      ['diff', [/Usage: atlas diff/, /--base/, /--json/]],
+      ['mcp', [/Usage: atlas mcp/, /--repos/]],
+    ];
+    for (const [cmd, patterns] of subcommands) {
+      for (const flag of ['--help', '-h']) {
+        const res = run(dir, [cmd, flag]);
+        assert.equal(res.status, 0, `${cmd} ${flag}: ${res.stdout}${res.stderr}`);
+        assert.equal(res.stderr, '', `${cmd} ${flag}`);
+        for (const pattern of patterns) assert.match(res.stdout, pattern, `${cmd} ${flag}`);
+      }
+    }
+  });
+
+  /** @pins F-b87c3b89 */
+  it('prints ENGINE and exits 0 on --version and -V and documents them in --help', () => {
+    const dir = looseDirectory();
+    for (const flag of ['--version', '-V']) {
+      const res = run(dir, [flag]);
+      assert.equal(res.status, 0, `${flag}: ${res.stdout}${res.stderr}`);
+      assert.equal(res.stderr, '', flag);
+      assert.equal(res.stdout, `${ENGINE}\n`, flag);
+    }
+    const help = run(dir, ['--help']);
+    assert.equal(help.status, 0, help.stdout + help.stderr);
+    assert.match(help.stdout, /-V,\s*--version/);
+  });
 });

@@ -33,7 +33,7 @@ Baseline at the pre-v1.0.0 migration handoff (sourced from [`HANDOFF.md`](HANDOF
 |----------|------|-----------------|
 | 1 | Reconcile SECURITY.md scope + the "all 7 private" claim across README/SHIP_GATE/HANDOFF/CHANGELOG | 1 swarm wave (landed) |
 | 2 | Fill SCORECARD with honest deltas; soften drift traps in m5-validation, CHANGELOG line-number citations, handbook test breakdowns | 1 swarm wave (landed) |
-| 3 | Wire Dependabot + structured-error-shape contract across the seven packages + formal SECURITY.md threat-model expansion | follow-up sessions; tracked under remaining 6-point gap |
+| 3 | Wire Dependabot + structured-error-shape contract across the eight packages + formal SECURITY.md threat-model expansion | follow-up sessions; tracked under remaining 6-point gap |
 
 ## Post-Remediation
 
@@ -51,7 +51,7 @@ Sourced primarily from [`SHIP_GATE.md`](SHIP_GATE.md): at v1.26.2 (re-affirmed 2
 The remaining 6 points to a perfect 50 are explicitly tracked rather than papered over:
 
 - **Security (1 point)** — formal SECURITY.md threat-model expansion (named CVE classes per package surface, not just submission/provenance shapes) — depends on the structured-error-shape contract landing first.
-- **Error handling (2 points)** — a `@dogfood-lab/errors` shared contract across all 7 packages so callers catch one shape uniformly. Today each package shapes errors independently.
+- **Error handling (2 points)** — a `@dogfood-lab/errors` shared contract across all 8 packages so callers catch one shape uniformly. Today each package shapes errors independently.
 - **Shipping hygiene (1 point)** — Dependabot config in `.github/dependabot.yml` + `npm audit` in `ci.yml` matrix. Tracked as SHIP_GATE D-48/D-49 SKIPs.
 - **Identity (2 points)** — repo metadata polish (GitHub topics, social preview image, About-text refinement); minor but unfinished.
 

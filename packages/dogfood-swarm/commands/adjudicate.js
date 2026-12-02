@@ -322,7 +322,10 @@ export function formatAdjudicationUndo(report) {
  * Format an adjudication result for the CLI. Verdict-first, then per-criterion,
  * then the advisory framing + the next-step hint.
  */
-export function formatAdjudication({ result, adjudicationId, receiptPath }) {
+// F-adb804ed: accept runId / wave (runAdjudicate returns `wave` with `wave.run_id`)
+// so Next: hints print the concrete run ID instead of `<run-id>` whenever known.
+export function formatAdjudication({ result, adjudicationId, receiptPath, runId, wave }) {
+  const targetRun = runId ?? wave?.run_id ?? '<run-id>';
   const lines = [];
   lines.push(`Adjudication: ${result.overall.toUpperCase()}  (advisory — the deterministic floor is law)`);
   lines.push(`Panel: ${result.seats.join(', ') || '(none)'}`);
@@ -392,9 +395,9 @@ export function formatAdjudication({ result, adjudicationId, receiptPath }) {
   lines.push('');
   lines.push(`Recorded adjudication #${adjudicationId}${receiptPath ? ` — receipt ${receiptPath}` : ''}`);
   if (result.overall === 'corroborate') {
-    lines.push('Next: swarm advance <run-id>  (the adjudication gate clears)');
+    lines.push(`Next: swarm advance ${targetRun}  (the adjudication gate clears)`);
   } else {
-    lines.push(`Next: address the flagged criteria, or dispose with \`swarm advance <run-id> --override --reason "..."\``);
+    lines.push(`Next: address the flagged criteria, or dispose with \`swarm advance ${targetRun} --override --reason "..."\``);
   }
   return lines.join('\n');
 }

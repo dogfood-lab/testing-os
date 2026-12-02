@@ -174,7 +174,7 @@ test('d6-infra-001: the gated honesty-surface files actually exist at repo root 
   );
 });
 
-/** @pins F-5d126106 */
+/** @pins F-5d126106 F-CI-001 */
 test('F-5d126106: neither paths filter lists the dead swarm-outputs trigger (structurally unmatchable — swarms/.gitignore ignores swarm-*/ wholesale)', () => {
   const text = readFileSync(ciPath, 'utf8');
   const gitignorePath = resolve(repoRoot, 'swarms/.gitignore');

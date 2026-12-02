@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, realpathSync } from 'node:fs';
-import { isAbsolute, join, relative, resolve, sep } from 'node:path';
-import { storedBytes, textAttributes } from '../core/text.js';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { escapesRoot, storedBytes, textAttributes } from '../core/text.js';
 import { git, head } from './git.js';
 
 /**
@@ -23,30 +23,7 @@ function inAtlas(path) {
   return path === 'atlas' || path.startsWith('atlas/');
 }
 
-// Whether path, once every link along it is resolved, leaves root: the path
-// itself a link, or, since Git for Windows descends into a directory
-// junction when it lists untracked files (git status --untracked-files=all,
-// used below; verified under Windows, issue #170: a junctioned directory's
-// files are each listed on their own, not the junction as one entry), a path
-// inside one that leads outside root. git status names the path, but the
-// checkout is never read through it to find out: this is checked before the
-// path is kept as part of the checkout at all.
-function escapesRoot(root, path) {
-  let real;
-  try {
-    real = realpathSync.native(join(root, path));
-  } catch {
-    return false;
-  }
-  let base;
-  try {
-    base = realpathSync.native(root);
-  } catch {
-    base = resolve(root);
-  }
-  const rel = relative(base, real);
-  return rel !== '' && (rel === '..' || rel.startsWith(`..${sep}`) || isAbsolute(rel));
-}
+// F-62920ed2: escapesRoot now lives in ../core/text.js so freshness, check-change, and core share it.
 
 /**
  * @param {string} root
@@ -109,11 +86,15 @@ function hashAt(root, path, attributes, rev) {
   if (rev) {
     const shown = git(root, ['show', `${rev}:${path}`], { encoding: 'buffer' });
     if (shown.ok) bytes = shown.stdout;
-  } else if (existsSync(join(root, path))) {
-    try {
-      bytes = readFileSync(join(root, path));
-    } catch {
-      bytes = null;
+  } else {
+    // F-90613bd2: never follow a symlink or junction outside the repository root.
+    if (escapesRoot(root, path)) return null;
+    if (existsSync(join(root, path))) {
+      try {
+        bytes = readFileSync(join(root, path));
+      } catch {
+        bytes = null;
+      }
     }
   }
   return bytes == null ? null : createHash('sha256').update(storedBytes(bytes, attributes.get(path))).digest('hex');

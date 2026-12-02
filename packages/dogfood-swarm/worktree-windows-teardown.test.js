@@ -40,9 +40,9 @@
 
 import { describe, it, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import {
-  mkdtempSync, rmSync, writeFileSync, mkdirSync, existsSync, chmodSync,
+  mkdtempSync, rmSync, rmdirSync, writeFileSync, mkdirSync, existsSync, chmodSync,
   symlinkSync,
 } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -51,9 +51,10 @@ import { fileURLToPath } from 'node:url';
 
 import { openDb, closeDb } from './db/connection.js';
 import {
-  createWorktree, removeWorktree, listWorktrees, forceRemoveDir,
+  createWorktree, removeWorktree, listWorktrees, forceRemoveDir, runShortOf,
 } from './lib/worktree.js';
-import { clean } from './commands/clean.js';
+import { clean, formatClean } from './commands/clean.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -61,16 +62,16 @@ const CLI_PATH = join(__dirname, 'cli.js');
 const isWindows = process.platform === 'win32';
 
 function git(cwd, args) {
-  return execFileSync('git', args, { cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
+  return execFileSync('git', args, { cwd, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
 }
 
 /** Init a bare git repo with the swarm .gitignore + a root commit. */
 function initRepo(extraFiles = {}) {
   const root = mkdtempSync(join(tmpdir(), 'wt-win-'));
   git(root, ['init', '-q', '-b', 'main']);
-  git(root, ['config', 'user.email', 'fixture@example.test']);
-  git(root, ['config', 'user.name', 'Fixture']);
-  git(root, ['config', 'commit.gpgsign', 'false']);
+  git(root, ['config', '--local', 'user.email', 'fixture@example.test']);
+  git(root, ['config', '--local', 'user.name', 'Fixture']);
+  git(root, ['config', '--local', 'commit.gpgsign', 'false']);
   writeFileSync(join(root, '.gitignore'), '.swarm/\nnode_modules/\n', 'utf-8');
   writeFileSync(join(root, 'README.md'), '# fixture\n', 'utf-8');
   for (const [rel, body] of Object.entries(extraFiles)) {
@@ -412,5 +413,186 @@ describe('createWorktree — reclaims a stale strand before re-creating', () => 
     assert.ok(existsSync(join(second.worktreePath, 'node_modules', '@fx', 'core')),
       'workspace junctions are re-provisioned in the fresh worktree');
     assert.equal(listWorktrees(repo).length, 1, 'exactly one live worktree survives for this run');
+  });
+});
+
+// ════════════════════════════════════════════════════════════════════════
+// F-35fe85d0 — transient-lock retry, error capture, and inline clean output
+// ════════════════════════════════════════════════════════════════════════
+
+/** @pins F-35fe85d0 */
+describe('F-35fe85d0 — transient-lock retry budget, errorCode/error surfacing, and parent rmdir retry', () => {
+  let root;
+  beforeEach(() => { root = mkdtempSync(join(tmpdir(), 'wt-f35fe85d0-')); });
+  afterEach(() => cleanup(root));
+
+  it('forceRemoveDir passes expanded retry budget (maxRetries>=10, retryDelay>=100) and retries transient EBUSY/EPERM/ENOTEMPTY via bounded backoff', () => {
+    const target = join(root, 'locked-dir');
+    mkdirSync(target, { recursive: true });
+    writeFileSync(join(target, 'a.txt'), 'hi\n', 'utf-8');
+
+    for (const code of ['EBUSY', 'EPERM', 'ENOTEMPTY']) {
+      let calls = 0;
+      const sleeps = [];
+      let observedRmOpts = null;
+      forceRemoveDir(target, {
+        lockRetries: 3,
+        lockRetryDelayMs: 5,
+        sleep: (ms) => sleeps.push(ms),
+        rmSync: (_dir, opts) => {
+          observedRmOpts = opts;
+          calls++;
+          if (calls <= 2) {
+            const err = new Error(`${code}: transient lock`);
+            err.code = code;
+            throw err;
+          }
+        },
+      });
+      assert.ok(observedRmOpts.maxRetries >= 10, `expected maxRetries >= 10, got ${observedRmOpts.maxRetries}`);
+      assert.ok(observedRmOpts.retryDelay >= 100, `expected retryDelay >= 100, got ${observedRmOpts.retryDelay}`);
+      assert.equal(calls, 3, `${code}: retries via bounded backoff and succeeds on 3rd call`);
+      assert.equal(sleeps.length, 2, `${code}: bounded sleep invoked before each retry`);
+    }
+  });
+
+  it('removeWorktree retries empty <runShort> parent rmdir on transient lock under SWARM_WORKTREE_ROOT', () => {
+    const repo = initRepo();
+    const extRoot = mkdtempSync(join(tmpdir(), 'wt-ext-f35-'));
+    try {
+      const env = { ...process.env, SWARM_WORKTREE_ROOT: extRoot };
+      const runId = 'swarm-1796212026-f350';
+      const wt = createWorktree(repo, { runId, waveNumber: 1, domainName: 'backend', env });
+      const parentDir = dirname(wt.worktreePath);
+      assert.equal(parentDir, join(extRoot, runShortOf(runId)));
+
+      let rmdirAttempts = 0;
+      const sleeps = [];
+      const res = removeWorktree(repo, wt.worktreePath, wt.branch, env, {
+        parentRmdirRetries: 3,
+        parentRmdirDelayMs: 5,
+        sleep: (ms) => sleeps.push(ms),
+        rmdirSync: (d) => {
+          rmdirAttempts++;
+          if (rmdirAttempts < 3) {
+            const err = new Error('EBUSY: parent directory briefly locked');
+            err.code = 'EBUSY';
+            throw err;
+          }
+          rmdirSync(d);
+        },
+      });
+
+      assert.equal(res.removed, true);
+      assert.equal(res.stranded, false);
+      assert.equal(rmdirAttempts, 3, 'parent rmdir retried through transient EBUSY');
+      assert.equal(sleeps.length, 2, 'slept between the two failed parent rmdir attempts');
+      assert.equal(existsSync(parentDir), false, 'empty <runShort> parent directory pruned');
+    } finally {
+      cleanup(repo);
+      cleanup(extRoot);
+    }
+  });
+
+  it('removeWorktree captures forceRemoveDir error into worktree_cleanup_failed (errorCode/errorMessage) and returns { removed, stranded, errorCode, error }', () => {
+    const repo = initRepo();
+    try {
+      const wt = createWorktree(repo, { runId: 'swarm-f35err01', waveNumber: 1, domainName: 'backend' });
+      strandGitRegistration(repo, wt.worktreePath);
+
+      const { value, rows } = capture(() => removeWorktree(repo, wt.worktreePath, wt.branch, process.env, {
+        lockRetries: 0,
+        rmSync: () => {
+          const err = new Error(`EBUSY: resource busy or locked, rmdir '${wt.worktreePath}'`);
+          err.code = 'EBUSY';
+          throw err;
+        },
+      }));
+
+      assert.equal(value.removed, false);
+      assert.equal(value.stranded, true);
+      assert.equal(value.errorCode, 'EBUSY');
+      assert.match(value.error, /EBUSY: resource busy or locked/);
+
+      const failed = rows.find(r => r.stage === 'worktree_cleanup_failed');
+      assert.ok(failed, 'worktree_cleanup_failed event emitted');
+      assert.equal(failed.errorCode, 'EBUSY');
+      assert.match(failed.errorMessage, /EBUSY: resource busy or locked/);
+    } finally {
+      cleanup(repo);
+    }
+  });
+
+  it('Windows live lock: removeWorktree captures real EBUSY when a child process holds cwd inside the worktree', { skip: !isWindows }, async () => {
+    const repo = initRepo();
+    let child = null;
+    try {
+      const wt = createWorktree(repo, { runId: 'swarm-f35win01', waveNumber: 1, domainName: 'backend' });
+      strandGitRegistration(repo, wt.worktreePath);
+
+      child = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 10000)'], {
+        cwd: wt.worktreePath,
+        stdio: 'ignore',
+      });
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      const { value, rows } = capture(() => removeWorktree(repo, wt.worktreePath, wt.branch, process.env, {
+        maxRetries: 0,
+        retryDelay: 0,
+        lockRetries: 0,
+      }));
+
+      assert.equal(value.removed, false);
+      assert.equal(value.stranded, true);
+      assert.ok(value.errorCode === 'EBUSY' || value.errorCode === 'EPERM',
+        `expected EBUSY or EPERM on Windows cwd lock, got ${value.errorCode}`);
+      assert.match(value.error, /EBUSY|EPERM/);
+      const failed = rows.find(r => r.stage === 'worktree_cleanup_failed');
+      assert.ok(failed);
+      assert.equal(failed.errorCode, value.errorCode);
+      assert.match(failed.errorMessage, /EBUSY|EPERM/);
+    } finally {
+      if (child) {
+        try { child.kill(); } catch { /* */ }
+        if (child.exitCode === null && child.signalCode === null) {
+          await new Promise(resolve => {
+            const t = setTimeout(resolve, 1000);
+            child.once('exit', () => { clearTimeout(t); resolve(); });
+          });
+        }
+      }
+      cleanup(repo);
+    }
+  });
+
+  it('commands/clean.js#formatClean surfaces entry.error inline on [STRANDED] lines (and escapes control bytes)', () => {
+    const text = formatClean({
+      runId: 'swarm-f35fmt01',
+      repo: 'org/r',
+      apply: true,
+      summary: 'Clean (APPLIED) — run swarm-f35fmt01 (org/r)\n  Worktrees for this run: 1\n  Removed:  0\n  Stranded: 1 (see worktree_cleanup_failed breadcrumbs)',
+      worktrees: [
+        {
+          path: 'E:/repo/.swarm/worktrees/w1-backend-f35fmt01',
+          branch: 'swarm/f35fmt01/w1-backend',
+          dirty: false,
+          unmerged: false,
+          removed: false,
+          stranded: true,
+          skipped_at_risk: false,
+          errorCode: 'EBUSY',
+          error: 'EBUSY: resource busy or locked\nforged-line',
+        },
+      ],
+    });
+
+    const strandedLine = text.split('\n').find(l => l.includes('[STRANDED]'));
+    assert.ok(strandedLine, `expected [STRANDED] line in:\n${text}`);
+    assert.match(strandedLine, /EBUSY: resource busy or locked/,
+      'formatClean must render entry.error inline on the [STRANDED] line');
+    assert.match(strandedLine, /\\nforged-line/,
+      'formatClean must escape newlines/control chars in entry.error');
+    assert.ok(!text.split('\n').some(l => l.trim() === 'forged-line'),
+      'embedded newline in entry.error must not forge a new line');
   });
 });

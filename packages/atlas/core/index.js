@@ -21,7 +21,8 @@ import { walkReach } from './reach.js';
 import { attachResolution, emittedFiles, registerBuilds, resolveDeclaredPath } from './resolve.js';
 import { attachSequences, sequenceFacts } from './sequence.js';
 import { settleSpawnHelpers, spawnedCommands } from './spawned.js';
-import { storedBytes, textAttributes } from './text.js';
+import { storedBytes, escapesRoot, textAttributes } from './text.js';
+import { withoutGitLocation } from './git-env.js';
 import { rustCalls, rustImports, rustPaths, rustSequence, settleRustPaths } from './rust.js';
 import { cargoProject, owningCrate } from './cargo.js';
 import { unseenParts } from './unseen.js';
@@ -358,6 +359,8 @@ export function rereadFiles({ repoPath, boundaries, paths, content = null, doors
   const bytesOf = (path) => {
     if (content && paths.includes(path)) return content(path);
     if (tree) return tree.bytes(path);
+    // F-62920ed2: refuse symlinks/junctions whose resolved path leaves repoPath.
+    if (escapesRoot(repoPath, path)) return null;
     try {
       return readFileSync(join(repoPath, path));
     } catch {
@@ -791,9 +794,11 @@ function listTracked(repoPath) {
   // is raised because the default 1 MiB is a few tens of thousands of paths,
   // which real repositories in the fleet exceed. --stage is how symlink and
   // gitlink modes are visible; without it both look like ordinary paths.
+  // F-639b9eb5: strip git location variables so ls-files runs against repoPath.
   const result = spawnSync('git', ['ls-files', '-z', '--stage'], {
     cwd: repoPath,
     encoding: 'utf8',
+    env: withoutGitLocation(process.env),
     maxBuffer: 64 * 1024 * 1024,
   });
   if (result.status !== 0) {
@@ -840,7 +845,8 @@ function parseStageLine(line) {
 // checkout with core.symlinks false writes the link as a file holding the
 // target, and readlink fails there, so the map would differ by host.
 function symlinkTarget(repoPath, oid) {
-  const result = spawnSync('git', ['cat-file', 'blob', oid], { cwd: repoPath, encoding: 'utf8' });
+  // F-639b9eb5: strip git location variables so cat-file reads repoPath.
+  const result = spawnSync('git', ['cat-file', 'blob', oid], { cwd: repoPath, encoding: 'utf8', env: withoutGitLocation(process.env) });
   // A blob that cannot be read is still no file to hash, and the walk must
   // not throw on it.
   if (result.status !== 0) return null;
@@ -854,6 +860,10 @@ function symlinkTarget(repoPath, oid) {
 // spawns and failure paths alone (parseFile); structure is a reading for the
 // structure atlas check compares (STRUCTURE_SKIPS).
 function describeFile(repoPath, path, places, facts, spawned, attributes, builds, raw = null, { reread = false, structure = false } = {}) {
+  // F-62920ed2: reject symlinks/junctions whose resolved path escapes repoPath.
+  if (raw == null && escapesRoot(repoPath, path)) {
+    throw new Error(`refusing to read path escaping repository root: ${path}`);
+  }
   const bytes = storedBytes(raw ?? readFileSync(join(repoPath, path)), attributes);
   const hash = createHash('sha256').update(bytes).digest('hex');
   // An Astro file's frontmatter (the --- fenced script at its top) is

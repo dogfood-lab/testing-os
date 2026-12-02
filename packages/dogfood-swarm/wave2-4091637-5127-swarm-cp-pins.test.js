@@ -56,21 +56,22 @@ import { status } from './commands/status.js';
 import { collect } from './commands/collect.js';
 import { clean } from './commands/clean.js';
 import { previewAdjudicate, undoAdjudication } from './commands/adjudicate.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CLI_SRC = readFileSync(join(__dirname, 'cli.js'), 'utf-8');
 const PERSIST_SRC = readFileSync(join(__dirname, 'commands', 'persist.js'), 'utf-8');
 
 function git(cwd, args) {
-  return execFileSync('git', args, { cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
+  return execFileSync('git', args, { cwd, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
 }
 
 function initGitRepo(repoPath) {
   mkdirSync(repoPath, { recursive: true });
   git(repoPath, ['init', '-q', '-b', 'main']);
-  git(repoPath, ['config', 'user.email', 't@t.t']);
-  git(repoPath, ['config', 'user.name', 't']);
-  git(repoPath, ['config', 'commit.gpgsign', 'false']);
+  git(repoPath, ['config', '--local', 'user.email', 't@t.t']);
+  git(repoPath, ['config', '--local', 'user.name', 't']);
+  git(repoPath, ['config', '--local', 'commit.gpgsign', 'false']);
   writeFileSync(join(repoPath, '.gitignore'), '.swarm/\n');
   writeFileSync(join(repoPath, 'README.md'), 'seed\n');
   git(repoPath, ['add', '.']);
@@ -508,14 +509,14 @@ describe('F-fa047531 — adjudicate --undo compensator (undoAdjudication)', () =
 
 /** @pins F-a7eb2d09 */
 describe('F-a7eb2d09 — cmdAdjudicate parses --format before runAdjudicate, not after', () => {
-  it('source order: parseFormatFlag(args) appears BEFORE the runAdjudicate( call, not after', () => {
+  it('source order: parseTextJsonFormatFlag(args) appears BEFORE the runAdjudicate( call, not after', () => {
     const cmdAdjudicateBody = CLI_SRC.slice(
       CLI_SRC.indexOf('async function cmdAdjudicate'),
       CLI_SRC.indexOf('\nfunction cmdAdvance'),
     );
-    const formatIdx = cmdAdjudicateBody.indexOf('const format = parseFormatFlag(args);');
+    const formatIdx = cmdAdjudicateBody.indexOf('const format = parseTextJsonFormatFlag(args);');
     const runAdjudicateCallIdx = cmdAdjudicateBody.indexOf('await runAdjudicate(');
-    assert.ok(formatIdx >= 0, 'parseFormatFlag(args) call not found — pin is stale');
+    assert.ok(formatIdx >= 0, 'parseTextJsonFormatFlag(args) call not found — pin is stale');
     assert.ok(runAdjudicateCallIdx >= 0, 'runAdjudicate( call not found — pin is stale');
     assert.ok(formatIdx < runAdjudicateCallIdx,
       'pre-fix: --format was validated AFTER runAdjudicate had already dispatched the (slow, possibly billed) jury and persisted a row');

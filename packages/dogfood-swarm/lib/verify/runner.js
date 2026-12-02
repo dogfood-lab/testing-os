@@ -8,6 +8,7 @@
 import { execFileSync } from 'node:child_process';
 
 import { logStage } from '../log-stage.js';
+import { resolveWindowsShim, buildCmdExeCommand, resolveWindowsShell } from '../win-cmd.js';
 
 /**
  * Per-step wall-clock budget. A step that exceeds this is killed and tagged
@@ -205,28 +206,13 @@ const TOOL_NOT_FOUND_STDERR = /is not recognized as an internal or external comm
 /**
  * Run a single verification step.
  *
- * Uses `execFileSync` with the `(step.cmd, step.args[])` argv-array form to
- * mirror the v1.2.0 F-W1-BACK-003 doctrine
- * (`packages/dogfood-swarm/lib/worktree.js`,
- * `packages/dogfood-swarm/lib/domains.js`) and keep the import + call shape
- * consistent across the package.
- *
- * SECURITY — the actual guarantee (ve-006). `shell: true` is retained
- * because production adapters invoke `npm`/`npx` (Windows `.cmd` wrappers
- * that need PATHEXT resolution from a shell). With `shell: true`, Node joins
- * `file` + `args` into a single string and hands it to the shell, so the
- * argv array does NOT neutralize shell metacharacters: every arg IS subject
- * to shell interpretation. This code path is safe ONLY because every live
- * `step.args` is a hardcoded literal (verified across
- * `adapters/{node,python,rust}.js` and the commandOverrides callers); the
- * one piece of untrusted, target-repo-influenced data is `cwd` (repoPath),
- * which never reaches the command string.
- *
- * Therefore, before landing any `step.cmd`/`step.args` value derived from
- * target-repo or user input, you MUST either drop `shell: true` (and resolve
- * the npm/npx `.cmd` shim explicitly on win32) or shell-escape the value.
- * The argv-array shape is a readability/consistency convention here, not a
- * sanitizer — do not treat it as one.
+ * Uses `execFileSync` without `shell: true` (F-f5fd1689: eliminates Node 26
+ * DEP0190 warnings), mirroring the v1.2.0 F-W1-BACK-003 argv-array doctrine. Direct binaries (`node`, `cargo`, `pytest`, `godot`) run
+ * with `(step.cmd, cmdArgs)` directly; Windows `.cmd`/`.bat` shims (`npm.cmd`,
+ * `npx.cmd`) are resolved via `resolveWindowsShim()` and invoked through
+ * `cmd.exe /d /s /c` with `escapeCmdExeArg()` quoting and
+ * `windowsVerbatimArguments: true`. The only target-repo-influenced input on
+ * adapter steps is `cwd` (`repoPath`).
  *
  * @param {string} repoPath — cwd for the command (the only untrusted input;
  *   it is passed as `cwd`, never concatenated into the command string)
@@ -236,11 +222,11 @@ const TOOL_NOT_FOUND_STDERR = /is not recognized as an internal or external comm
  *   "failure" that is really "didn't finish in 5 min". `maxBufferBytes`
  *   (F-3a098ded) overrides the default stdout+stderr capture ceiling
  *   (F-8d355b64, MAX_BUFFER_BYTES) the same way, for a step whose own output
- *   legitimately exceeds 64 MB. Both are programmatic-only (no `swarm verify`
- *   CLI flag threads into either); `maxBufferBytes` additionally has a
- *   terminal-reachable escape hatch (F-014c22f0) — the
- *   `SWARM_VERIFY_MAX_BUFFER_BYTES` environment variable, read fresh per call
- *   and applied when `step.maxBufferBytes` is absent (see
+ *   legitimately exceeds 64 MB. Neither has a `swarm verify` CLI flag, so both
+ *   carry terminal-reachable environment-variable escape hatches read fresh per
+ *   call and applied when the corresponding `step.*` property is absent:
+ *   `SWARM_VERIFY_STEP_TIMEOUT_MS` (F-cc3f06a0, see readEnvStepTimeoutMs
+ *   below) and `SWARM_VERIFY_MAX_BUFFER_BYTES` (F-014c22f0, see
  *   readEnvMaxBufferBytes below).
  * @param {object} [opts]
  * @param {Set<string>} [opts.warnedMaxBufferValues] — dedup scope for the
@@ -248,6 +234,11 @@ const TOOL_NOT_FOUND_STDERR = /is not recognized as an internal or external comm
  *   readEnvMaxBufferBytes's `seen` param). runSteps() passes a Set scoped to
  *   its own invocation; a bare runStep() call omits this and falls back to
  *   readEnvMaxBufferBytes's own module-level default.
+ * @param {Set<string>} [opts.warnedStepTimeoutValues] — dedup scope for the
+ *   SWARM_VERIFY_STEP_TIMEOUT_MS malformed-value warning (F-cc3f06a0, see
+ *   readEnvStepTimeoutMs's `seen` param). runSteps() passes a Set scoped to
+ *   its own invocation; a bare runStep() call omits this and falls back to
+ *   readEnvStepTimeoutMs's own module-level default.
  * @returns {object} — StepResult
  */
 export function runStep(repoPath, step, opts = {}) {
@@ -269,15 +260,44 @@ export function runStep(repoPath, step, opts = {}) {
   const start = Date.now();
 
   try {
-    const stdout = execFileSync(step.cmd, cmdArgs, {
-      cwd: repoPath,
-      encoding: 'utf-8',
-      stdio: ['pipe', 'pipe', 'pipe'],
-      timeout: timeoutMs,
-      maxBuffer: maxBufferBytes,
-      env: { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1' },
-      shell: true,
-    });
+    // Strip coordinator-ambient SWARM_DB / SWARM_WORKTREE_ROOT (case-insensitively
+    // on Windows) before spawning target-repo verification steps so self-dogfood
+    // `swarm verify` never leaks the live control-plane DB or external worktree
+    // root into the target repo's own test suite.
+    const stepEnv = { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1' };
+    for (const k of Object.keys(stepEnv)) {
+      const upper = k.toUpperCase();
+      if (upper === 'SWARM_DB' || upper === 'SWARM_WORKTREE_ROOT') {
+        delete stepEnv[k];
+      }
+    }
+    // F-f5fd1689: drop `shell: true` to eliminate Node 26 DEP0190 warnings.
+    // Windows `.cmd`/`.bat` shims (e.g. npm.cmd, npx.cmd) run through
+    // `cmd.exe /d /s /c` with escaped single-string command + `windowsVerbatimArguments: true`;
+    // native executables (`node`, `cargo`, `pytest`, `godot`) run directly with `shell: false`.
+    const shimPath = resolveWindowsShim(step.cmd, repoPath, stepEnv);
+    const stdout = shimPath
+      ? execFileSync(
+          resolveWindowsShell(stepEnv),
+          ['/d', '/s', '/c', buildCmdExeCommand(shimPath, cmdArgs)],
+          {
+            cwd: repoPath,
+            encoding: 'utf-8',
+            stdio: ['pipe', 'pipe', 'pipe'],
+            timeout: timeoutMs,
+            maxBuffer: maxBufferBytes,
+            env: stepEnv,
+            windowsVerbatimArguments: true,
+          },
+        )
+      : execFileSync(step.cmd, cmdArgs, {
+          cwd: repoPath,
+          encoding: 'utf-8',
+          stdio: ['pipe', 'pipe', 'pipe'],
+          timeout: timeoutMs,
+          maxBuffer: maxBufferBytes,
+          env: stepEnv,
+        });
 
     const out = truncate(stdout, MAX_STEP_OUTPUT_CHARS);
     return {
@@ -375,7 +395,9 @@ export function runStep(repoPath, step, opts = {}) {
           // chain, most-specific-wins).
           ? `step \`${step.name}\` output exceeded execFileSync's ${maxBufferBytes.toLocaleString()}-byte maxBuffer — this is NOT a timeout (the overflow kill reports SIGTERM, which duration_ms confirms was reached in ${duration_ms}ms, not near ${timeoutMs}ms); set SWARM_VERIFY_MAX_BUFFER_BYTES above ${maxBufferBytes.toLocaleString()} before re-running \`swarm verify\` (or step.maxBufferBytes for programmatic callers) or reduce step output`
           : timedOut
-            ? `step \`${step.name}\` timed out after ${timeoutMs}ms`
+            // F-cc3f06a0: preserve the leading substring and mirror
+            // outputExceeded above with terminal-reachable remediation.
+            ? `step \`${step.name}\` timed out after ${timeoutMs}ms — set SWARM_VERIFY_STEP_TIMEOUT_MS above ${timeoutMs} before re-running \`swarm verify\` (or step.timeoutMs for programmatic callers)`
             : undefined,
       optional: !!step.optional,
     };
@@ -397,26 +419,29 @@ export function runStep(repoPath, step, opts = {}) {
  *   every non-pass verdict the runner originates, absent on a plain `pass`.
  *   `output_exceeded` (F-8d355b64) is a step-level capture-overflow signal,
  *   distinct from `timed_out` — see runStep's MAX_BUFFER_BYTES comment.
- *   F-d535bde5: the SWARM_VERIFY_MAX_BUFFER_BYTES malformed-value warning
- *   (see readEnvMaxBufferBytes) is deduplicated per runSteps() invocation,
- *   not for the life of the process — a persistent host calling runSteps()
- *   repeatedly gets one warning per call, not one ever.
+ *   F-d535bde5 / F-cc3f06a0: the SWARM_VERIFY_MAX_BUFFER_BYTES and
+ *   SWARM_VERIFY_STEP_TIMEOUT_MS malformed-value warnings (see
+ *   readEnvMaxBufferBytes and readEnvStepTimeoutMs) are deduplicated per
+ *   runSteps() invocation, not for the life of the process — a persistent
+ *   host calling runSteps() repeatedly gets one warning per call, not one
+ *   ever.
  */
 export function runSteps(repoPath, steps, opts = {}) {
   const results = [];
   const totalStart = Date.now();
   let testCount = null;
-  // F-d535bde5: fresh per invocation rather than readEnvMaxBufferBytes's
-  // module-level default — see that function's header for why this is what
+  // F-d535bde5 / F-cc3f06a0: fresh per invocation rather than module-level
+  // defaults — see readEnvMaxBufferBytes/readEnvStepTimeoutMs for why this
   // makes "once per swarm verify invocation" hold for a persistent host
   // embedding this module via the package's `./lib/*` export, not just for
   // the one-shot CLI process where the two used to coincide by accident.
   const warnedMaxBufferValues = new Set();
+  const warnedStepTimeoutValues = new Set();
 
   for (const step of steps) {
     if (!step) continue; // null steps are skipped (adapter said "not applicable")
 
-    const result = runStep(repoPath, step, { warnedMaxBufferValues });
+    const result = runStep(repoPath, step, { warnedMaxBufferValues, warnedStepTimeoutValues });
     results.push(result);
 
     // ve-trunc-001: the count is measured inside runStep against the FULL

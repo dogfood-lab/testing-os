@@ -20,6 +20,9 @@
  */
 
 import { randomBytes } from 'node:crypto';
+import { realpathSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { validatePayload, SUPPORTED_SCHEMA_VERSIONS } from '@dogfood-lab/schemas';
 
 // F-6fff020d: the stamped schema_version derives from the contract package —
@@ -214,9 +217,18 @@ export function precheckSubmission(submission) {
 // 1 precheck) to keep in parity. The import is dynamic so importing this
 // module as the package main never loads the CLI layer, and so there is no
 // static import cycle (cli.js imports this module's exports).
-const isMain = process.argv[1]?.endsWith('build-submission.js');
+// F-e20e885d: compare canonical realpaths so symlinked invocations run.
+function isDirectExecution() {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return realpathSync(resolve(entry)) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return resolve(entry) === fileURLToPath(import.meta.url);
+  }
+}
 
-if (isMain) {
+if (isDirectExecution()) {
   import('./cli.js')
     .then(({ run }) => run(process.argv.slice(2)))
     .then((code) => process.exit(code));

@@ -5,7 +5,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { afterEach, describe, it } from 'node:test';
-import { applyMarks, statisticsProblem } from './statistics.js';
+import { withoutGitLocation } from '../core/git-env.js';
+import { applyMarks, parametersFrom, statisticsProblem } from './statistics.js';
 
 const CLI = fileURLToPath(new URL('../cli.js', import.meta.url));
 const roots = [];
@@ -25,16 +26,14 @@ describe('statistical snapshot', () => {
     const root = mkdtempSync(join(tmpdir(), 'atlas-stats-'));
     roots.push(root);
     const git = (args) => {
-      const result = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+      const result = spawnSync('git', args, { cwd: root, encoding: 'utf8', env: withoutGitLocation(process.env) });
       if (result.status !== 0) throw new Error(result.stderr);
     };
     git(['init']);
     git(['config', 'core.autocrlf', 'false']);
-    git(['config', 'user.email', 'atlas@example.com']);
-    git(['config', 'user.name', 'atlas']);
     writeFileSync(join(root, 'readme.txt'), 'hello\n');
     git(['add', '-A']);
-    git(['commit', '-m', 'start']);
+    git(['-c', 'user.email=atlas@example.com', '-c', 'user.name=atlas', 'commit', '-m', 'start']);
     const atlas = (args) => spawnSync(process.execPath, [CLI, ...args], { cwd: root, encoding: 'utf8' });
     assert.equal(atlas(['init']).status, 0);
     assert.equal(atlas(['map']).status, 0);
@@ -44,7 +43,7 @@ describe('statistical snapshot', () => {
     dated.generatedAt = '';
     writeFileSync(file, `${JSON.stringify(dated)}\n`);
     git(['add', '-A']);
-    git(['commit', '-m', 'map']);
+    git(['-c', 'user.email=atlas@example.com', '-c', 'user.name=atlas', 'commit', '-m', 'map']);
     const missing = atlas(['check']);
     assert.equal(missing.status, 1);
     assert.match(missing.stdout, /ATLAS_STATISTICS_UNDATED/);
@@ -88,19 +87,17 @@ describe('the floor across maps', () => {
     const root = mkdtempSync(join(tmpdir(), 'atlas-stats-'));
     roots.push(root);
     const git = (args) => {
-      const result = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+      const result = spawnSync('git', args, { cwd: root, encoding: 'utf8', env: withoutGitLocation(process.env) });
       if (result.status !== 0) throw new Error(`${args.join(' ')}\n${result.stderr}`);
       return result.stdout;
     };
     git(['init']);
     git(['config', 'core.autocrlf', 'false']);
-    git(['config', 'user.email', 'atlas@example.com']);
-    git(['config', 'user.name', 'atlas']);
     mkdirSync(join(root, 'src'));
     mkdirSync(join(root, 'atlas'));
     writeFileSync(join(root, 'atlas', 'boundaries.yaml'), 'boundaries:\n  - name: src\n    globs:\n      - src/**\n    role: code\n');
     git(['add', '-A']);
-    git(['commit', '-q', '-m', 'boundaries']);
+    git(['-c', 'user.email=atlas@example.com', '-c', 'user.name=atlas', 'commit', '-q', '-m', 'boundaries']);
     const files = 22;
     for (let step = 0; step < files * 2; step += 1) {
       for (let k = 0; k < 5; k += 1) {
@@ -108,7 +105,7 @@ describe('the floor across maps', () => {
         writeFileSync(join(root, 'src', `f${file}.js`), `export const v = ${step};\n`);
       }
       git(['add', '-A']);
-      git(['commit', '-q', '-m', `step ${step}`]);
+      git(['-c', 'user.email=atlas@example.com', '-c', 'user.name=atlas', 'commit', '-q', '-m', `step ${step}`]);
     }
     return { root, git };
   }
@@ -117,7 +114,7 @@ describe('the floor across maps', () => {
     if (floor) {
       writeFileSync(join(root, 'atlas', 'statistics.json'), `${JSON.stringify({ generatedAt: '2026-01-01T00:00:00.000Z', parameters: { floor } })}\n`);
       git(['add', '-A']);
-      git(['commit', '-q', '-m', `prior ${floor}`]);
+      git(['-c', 'user.email=atlas@example.com', '-c', 'user.name=atlas', 'commit', '-q', '-m', `prior ${floor}`]);
     }
     const mapped = spawnSync(process.execPath, [CLI, 'map'], { cwd: root, encoding: 'utf8' });
     assert.equal(mapped.status, 0, mapped.stdout + mapped.stderr);
@@ -153,5 +150,22 @@ describe('the floor across maps', () => {
     assert.equal(mapped.status, 0, mapped.stdout + mapped.stderr);
     const statistics = JSON.parse(readFileSync(join(repo.root, 'atlas', 'statistics.json'), 'utf8'));
     assert.deepEqual([statistics.parameters.floor, statistics.parameters.priorFloor], ['fallen', 'fallen']);
+  });
+
+  /** @pins F-c07b1de1 */
+  it('defaults windowDays to 180 when window is NaN, Infinity, zero, or negative', () => {
+    for (const bad of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY, 0, -10]) {
+      assert.equal(parametersFrom({ window: bad }).windowDays, 180, String(bad));
+    }
+    assert.equal(parametersFrom({ window: 90 }).windowDays, 90);
+  });
+
+  /** @pins F-06ad92de */
+  it('drops unsafe string window values from pinnedStart while forwarding valid refs and dates', () => {
+    for (const bad of ['--output=/tmp/evil', ' -n1', 'HEAD --output=evil', 'HEAD\n--output=evil', 'a..b', 'bad$ref']) {
+      assert.equal(parametersFrom({ window: bad }).pinnedStart, null, JSON.stringify(bad));
+    }
+    assert.equal(parametersFrom({ window: 'v1.0.0' }).pinnedStart, 'v1.0.0');
+    assert.equal(parametersFrom({ window: '2026-01-01' }).pinnedStart, '2026-01-01');
   });
 });

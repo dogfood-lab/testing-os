@@ -302,7 +302,7 @@ describe('ve-005 — runSteps does not report `pass` for an empty/all-skipped st
     // true, which pre-fix yielded `pass`. Post-fix this is `skip`: nothing
     // required ran, so it cannot be reported as a passing verification.
     const steps = [
-      { name: 'lint', cmd: 'node', args: ['-e', '"process.exit(0)"'], optional: true },
+      { name: 'lint', cmd: 'node', args: ['-e', 'process.exitCode=0'], optional: true },
     ];
     const result = runSteps('.', steps);
     assert.notEqual(result.verdict, 'pass');
@@ -310,11 +310,18 @@ describe('ve-005 — runSteps does not report `pass` for an empty/all-skipped st
   });
 
   it('a required step that passes still yields `pass` (fix is scoped to the empty case)', () => {
-    const steps = [
-      { name: 'test', cmd: 'node', args: ['-e', '"console.log(\'# tests 1\')"'] },
-    ];
-    const result = runSteps('.', steps);
-    assert.equal(result.verdict, 'pass');
+    const dir = mkdtempSync(join(tmpdir(), 've005-pass-'));
+    const script = join(dir, 'pass.mjs');
+    writeFileSync(script, "console.log('# tests 1');\n", 'utf-8');
+    try {
+      const steps = [
+        { name: 'test', cmd: 'node', args: [script] },
+      ];
+      const result = runSteps('.', steps);
+      assert.equal(result.verdict, 'pass');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 
@@ -328,13 +335,13 @@ describe('ve-006 — runStep literal-arg execution path still behaves correctly'
   // the hardcoded-literal-arg execution path (the safe path the corrected
   // docstring describes) continues to run and report exit codes correctly.
   it('runs a literal-arg command and reports a passing exit code', () => {
-    const r = runStep('.', { name: 'ok', cmd: 'node', args: ['-e', '"process.exit(0)"'] });
+    const r = runStep('.', { name: 'ok', cmd: 'node', args: ['-e', 'process.exitCode=0'] });
     assert.equal(r.passed, true);
     assert.equal(r.exit_code, 0);
   });
 
   it('reports a failing exit code for a literal-arg command', () => {
-    const r = runStep('.', { name: 'bad', cmd: 'node', args: ['-e', '"process.exit(3)"'] });
+    const r = runStep('.', { name: 'bad', cmd: 'node', args: ['-e', 'process.exitCode=3'] });
     assert.equal(r.passed, false);
     assert.equal(r.exit_code, 3);
   });

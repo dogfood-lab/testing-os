@@ -24,7 +24,7 @@
  *     an over-cap target returns null (→ unverifiable/skip).
  */
 
-import { describe, it } from 'node:test';
+import { describe, it, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { resolve, join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -36,6 +36,20 @@ import { classifyFixedFinding } from './lib/verify-fixed.js';
 import { MAX_AGENT_OUTPUT_BYTES } from './lib/bounded-json-read.js';
 
 const REPO = join(tmpdir(), 'stageA-ds-verify-engine-repo');
+const stepFixtureDirs = [];
+after(() => {
+  for (const d of stepFixtureDirs) {
+    try { rmSync(d, { recursive: true, force: true }); } catch { /* Windows lock lag */ }
+  }
+});
+
+function nodeScriptStep(name, code) {
+  const dir = mkdtempSync(join(tmpdir(), 'ds-verify-step-'));
+  stepFixtureDirs.push(dir);
+  const file = join(dir, 'step.mjs');
+  writeFileSync(file, code, 'utf-8');
+  return { name, cmd: 'node', args: [file] };
+}
 
 /**
  * Fake-filesystem reader: `{ repo-relative path → lines[] }`. Resolved through
@@ -90,7 +104,7 @@ describe('ds-verify-001 — a clean-compile / zero-test run yields no_tests, not
     // `0 != null` === true, so the run scored a clean pass despite running
     // nothing. The runner-level downgrade now fires.
     const result = runSteps('.', [
-      { name: 'test', cmd: 'node', args: ['-e', '"console.log(\'# tests 0\')"'] },
+      nodeScriptStep('test', "console.log('# tests 0');\n"),
     ]);
     assert.equal(result.test_count, 0, 'the parser must read the explicit zero');
     assert.notEqual(result.verdict, 'pass', 'a zero-test run must not be a verified pass');
@@ -105,7 +119,7 @@ describe('ds-verify-001 — a clean-compile / zero-test run yields no_tests, not
     // a clean `cargo check` + `0 passed` scored a pass. The runner now downgrades
     // uniformly regardless of the adapter that produced the output shape.
     const result = runSteps('.', [
-      { name: 'test', cmd: 'node', args: ['-e', '"console.log(\'test result: ok. 0 passed; 0 failed\')"'] },
+      nodeScriptStep('test', "console.log('test result: ok. 0 passed; 0 failed');\n"),
     ]);
     assert.equal(result.test_count, 0);
     assert.equal(result.verdict, 'no_tests');
@@ -118,7 +132,7 @@ describe('ds-verify-001 — a clean-compile / zero-test run yields no_tests, not
     // `test result: ok. 0 passed` from a doc-test target with no tests.
     // The count is the sum. The trailing zero adds nothing and does not win.
     const result = runSteps('.', [
-      { name: 'test', cmd: 'node', args: ['-e', '"console.log(\'test result: ok. 34 passed; 0 failed\'); console.log(\'test result: ok. 5 passed; 0 failed\'); console.log(\'test result: ok. 0 passed; 0 failed\')"'] },
+      nodeScriptStep('test', "console.log('test result: ok. 34 passed; 0 failed'); console.log('test result: ok. 5 passed; 0 failed'); console.log('test result: ok. 0 passed; 0 failed');\n"),
     ]);
     assert.equal(result.test_count, 39);
     assert.equal(result.verdict, 'pass');
@@ -127,7 +141,7 @@ describe('ds-verify-001 — a clean-compile / zero-test run yields no_tests, not
 
   it('a POSITIVE count still yields a clean pass (fix is scoped to zero/no-count)', () => {
     const result = runSteps('.', [
-      { name: 'test', cmd: 'node', args: ['-e', '"console.log(\'# tests 3\')"'] },
+      nodeScriptStep('test', "console.log('# tests 3');\n"),
     ]);
     assert.equal(result.test_count, 3);
     assert.equal(result.verdict, 'pass');

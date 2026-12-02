@@ -5,7 +5,7 @@
  *
  * Commands:
  *   swarm init <repo-path>           — Create run, detect domains, save draft
- *   swarm freeze <run-id>            — Freeze domain map
+ *   swarm domains <run-id> --freeze  — Freeze domain map
  *   swarm dispatch <run-id> <phase>  — Create wave + agent prompts
  *   swarm collect <run-id> [outputs] — Validate, enforce ownership, merge, dedup
  *   swarm status <run-id>            — Control plane status
@@ -79,7 +79,8 @@ import { STATUS } from './db/schema.js';
 // buildDigest is untouched and still exported for lib/findings-digest.js's
 // own `node findings-digest.js <run-id>` direct-execution entry point.
 import { findLatestWave, loadDomainOutputs, buildDigestModel } from './lib/findings-digest.js';
-import { renderDigest } from './lib/findings-render.js';
+import { renderDigest, maxWidth, dash } from './lib/findings-render.js';
+import { displayWidth } from './lib/display-width.js';
 import { renderTopLevelError } from './lib/error-render.js';
 import { CliInvalidGlobsError } from './lib/errors.js';
 import { renderPhaseList, renderPhaseColumns, isDispatchablePhase } from './lib/phases.js';
@@ -360,6 +361,38 @@ export function parseFormatFlag(args) {
   return raw;
 }
 
+// F-d8f90e42: promoted from cmdReopen/cmdClose's parseClosureFormatFlag so all
+// verbs that implement ONLY text|json reject `--format=markdown` with
+// CLI_INVALID_FORMAT instead of silently degrading to plain text. Reserving
+// parseFormatFlag() (text|markdown|json) exclusively for `swarm findings`
+// (wave digest) and the four `verify-*` delta commands.
+const TEXT_JSON_FORMATS = ['text', 'json'];
+
+function textJsonFormatError(raw) {
+  const e = new Error(
+    `--format expects one of ${TEXT_JSON_FORMATS.join('|')}; got '${raw}'`
+  );
+  e.code = 'CLI_INVALID_FORMAT';
+  e.received = raw;
+  e.hint = `pass one of: ${TEXT_JSON_FORMATS.join(', ')} — e.g. \`--format json\``;
+  return e;
+}
+
+/**
+ * Parse + enum-validate a `--format` flag for text|json-only verbs.
+ * Defaults to `'text'` when absent; throws CLI_INVALID_FORMAT on any other
+ * value (including `'markdown'`).
+ *
+ * @param {string[]} args
+ * @returns {'text'|'json'}
+ */
+export function parseTextJsonFormatFlag(args) {
+  const raw = parseValueFlag(args, '--format');
+  if (raw === undefined) return 'text';
+  if (!TEXT_JSON_FORMATS.includes(raw)) throw textJsonFormatError(raw);
+  return raw;
+}
+
 // ── Resolve DB path ──
 // Default: <repo root>/swarms/control-plane.db (resolved relative to this package)
 const DEFAULT_SWARM_DIR = resolve(import.meta.dirname, '../../swarms');
@@ -486,7 +519,8 @@ export function renderProbeDegradedAgents(result) {
 
 function cmdInit(args) {
   const repoPath = args[0];
-  if (!repoPath) {
+  // F-a25b489f: reject flag-first invocations when <repo-path> is omitted.
+  if (!repoPath || repoPath.startsWith('--')) {
     console.error('Usage: swarm init <repo-path> [--repo org/name] [--seed-from-roadmap[=<run-id>|latest]] [--no-atlas] [--domains <n>] [--tests-domain]');
     process.exit(1);
   }
@@ -544,7 +578,8 @@ function cmdInit(args) {
   if (result.unmatched.length > 0) {
     console.log(`\n  ${pluralize(result.unmatched.length, 'unmatched file')} (will go to "shared" or remain unassigned)`);
   }
-  console.log(`\nNext: review domains, then run: swarm freeze ${result.runId}`);
+  // F-828993c9: direct operators to `swarm domains <run-id> --freeze` (registered command).
+  console.log(`\nNext: review domains, then run: swarm domains ${result.runId} --freeze`);
 }
 
 /**
@@ -580,7 +615,8 @@ function printAtlasDraft(domains, placed) {
 
 function cmdDomains(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm domains <run-id> [--freeze | --unfreeze --reason "..." [--force] | --edit <name> [opts] | --add <name> [opts] | --remove <name> | --history | --from-atlas [--domains <n>] [--tests-domain]]');
     process.exit(1);
   }
@@ -761,7 +797,8 @@ function cmdDomains(args) {
 function cmdDispatch(args) {
   const runId = args[0];
   const phase = args[1];
-  if (!runId || !phase) {
+  // F-a25b489f: reject flag-first invocations when <run-id> or <phase> is omitted.
+  if (!runId || runId.startsWith('--') || !phase || phase.startsWith('--')) {
     console.error('Usage: swarm dispatch <run-id> <phase> [--auto-freeze] [--isolate] [--no-isolate] [--skip-verify] [--dry-run|--preview] [--seed-roadmap] [--no-roadmap-digest] [--roadmap-digest=<run-id>]');
     console.error(`Phases: ${renderPhaseList()}`);
     process.exit(1);
@@ -867,7 +904,8 @@ function cmdDispatch(args) {
 
 function cmdCollect(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm collect <run-id> (--all | --domain=name:path [--domain=name:path ...])');
     process.exit(1);
   }
@@ -1076,7 +1114,7 @@ function cmdCollect(args) {
  * in either format.
  */
 function cmdDoctor(args) {
-  const format = parseFormatFlag(args);
+  const format = parseTextJsonFormatFlag(args);
   const report = runDoctor({ dbPath: getDbPath() });
   if (format === 'json') {
     console.log(JSON.stringify(report, null, 2));
@@ -1088,7 +1126,8 @@ function cmdDoctor(args) {
 
 function cmdRevalidate(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm revalidate <run-id> --reason "<text>" --domain=name:path [--domain=name:path ...] [--apply]');
     process.exit(1);
   }
@@ -1168,19 +1207,17 @@ function buildStatusJSON(s) {
 
 function cmdStatus(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm status <run-id> [--format=text|json]');
     process.exit(1);
   }
 
-  // F4-CP-02: --format=json emits the structured object status() returns
-  // instead of the text frame. parseFormatFlag enum-validates (throw
-  // CLI_INVALID_FORMAT on a bad value) + carries the `--`-swallow guard, same
-  // as the verify-* / findings sites. Default (undefined) stays text. Note:
-  // status carries no 'markdown' renderer, so 'markdown' falls through to the
-  // text formatter — the shared enum allows it, the verb just has no distinct
-  // markdown shape. Exit code is unchanged (status is informational, exit 0).
-  const format = parseFormatFlag(args);
+  // F4-CP-02 / F-d8f90e42: --format=json emits the structured object status()
+  // returns instead of the text frame. parseTextJsonFormatFlag enum-validates
+  // text|json only (throws CLI_INVALID_FORMAT on 'markdown' or bad values) +
+  // carries the `--`-swallow guard. Default stays text.
+  const format = parseTextJsonFormatFlag(args);
 
   const s = status({ runId, dbPath: getDbPath() });
   if (format === 'json') {
@@ -1192,7 +1229,8 @@ function cmdStatus(args) {
 
 function cmdResume(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm resume <run-id> [--dry-run] [--force]');
     process.exit(1);
   }
@@ -1407,7 +1445,7 @@ function cmdClean(args) {
     process.exit(1);
   }
 
-  const format = parseFormatFlag(args);
+  const format = parseTextJsonFormatFlag(args);
   const apply = args.includes('--apply');
   // F-d2025a4d(b): --force is required in ADDITION to --apply to remove a
   // dirty/unmerged worktree — mirrors rewind's --force-on-top-of---apply.
@@ -1446,7 +1484,7 @@ function cmdCleanClaims(args) {
     process.exit(1);
   }
 
-  const format = parseFormatFlag(args);
+  const format = parseTextJsonFormatFlag(args);
   const apply = args.includes('--apply');
   const reason = parseValueFlag(args, '--reason');
   const wave = parseValueFlag(args, '--wave');
@@ -1481,7 +1519,8 @@ function cmdHistory(args) {
   // F-264ab3aa: --help/-h is centralized in main() now — see USAGE.history
   // above `const commands` (cmdRewind's note above has the full rationale).
   const idArg = args[0];
-  if (!idArg) {
+  // F-a25b489f: reject flag-first invocations when <wave-id>|<finding-id> is omitted.
+  if (!idArg || idArg.startsWith('--')) {
     console.error('Usage: swarm history <wave-id>|<finding-id> [--run <run-id>] [--format=text|json]');
     process.exit(1);
   }
@@ -1489,8 +1528,8 @@ function cmdHistory(args) {
   // --format=json emits the structured history()/findingHistory() report
   // instead of the text table. Both reports are already JSON-serializable —
   // the identity-projection seam matches the status/runs sites.
-  // parseFormatFlag enum-validates + carries the `--`-swallow guard.
-  const format = parseFormatFlag(args);
+  // parseTextJsonFormatFlag enum-validates text|json + carries `--`-swallow guard.
+  const format = parseTextJsonFormatFlag(args);
 
   // F-e4557bf5: dispatch on the SHAPE of the FIRST argument, checked BEFORE
   // the wave-id branch so the two paths can never both fire for one
@@ -1541,16 +1580,14 @@ function cmdHistory(args) {
 
 function cmdVerify(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm verify <run-id> [--adapter node|python|rust|godot] [--probe-only] [--format=text|json]');
     process.exit(1);
   }
 
-  // F-04ecea6d: --format=json, enum-validated by the SAME parseFormatFlag/
-  // VERIFY_FORMATS guard the four verify-* sibling verbs already share —
-  // pre-fix, neither this normal-run branch nor --probe-only below had any
-  // machine-readable output at all.
-  const format = parseFormatFlag(args);
+  // F-04ecea6d / F-d8f90e42: --format=text|json, enum-validated by parseTextJsonFormatFlag.
+  const format = parseTextJsonFormatFlag(args);
 
   // --probe-only: just show probe results
   if (args.includes('--probe-only')) {
@@ -1711,7 +1748,8 @@ export function parseVerifyFlags(args) {
 
 function cmdVerifyFixed(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm verify-fixed <run-id> [--threshold=N] [--format=text|markdown|json] [--legacy-v1]');
     process.exit(1);
   }
@@ -1754,7 +1792,8 @@ function cmdVerifyFixed(args) {
 
 function cmdVerifyRecurring(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm verify-recurring <run-id> [--threshold=N] [--format=text|markdown|json]');
     process.exit(1);
   }
@@ -1778,7 +1817,8 @@ function cmdVerifyRecurring(args) {
 
 function cmdVerifyUnverified(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm verify-unverified <run-id> [--threshold=N] [--format=text|markdown|json]');
     process.exit(1);
   }
@@ -1802,7 +1842,8 @@ function cmdVerifyUnverified(args) {
 
 function cmdVerifyApproved(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm verify-approved <run-id> [--threshold=N] [--format=text|markdown|json]');
     process.exit(1);
   }
@@ -1828,7 +1869,8 @@ function cmdVerifyApproved(args) {
 
 function cmdReceipt(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm receipt <run-id> [wave-number] [--format=json]');
     process.exit(1);
   }
@@ -1842,8 +1884,8 @@ function cmdReceipt(args) {
   // footer that would corrupt `... --format=json | jq`). The export-to-disk +
   // control-plane store still happen — those are the verb's durable artifacts
   // and write to files/DB, not stdout, so stdout stays parseable. Mirrors the
-  // DSW-D-001 verify-* purity rule. parseFormatFlag enum-validates.
-  const format = parseFormatFlag(args);
+  // DSW-D-001 verify-* purity rule. parseTextJsonFormatFlag enum-validates text|json.
+  const format = parseTextJsonFormatFlag(args);
 
   const receipt = buildReceipt({
     runId,
@@ -1905,7 +1947,8 @@ async function cmdAdjudicate(args) {
   // case-file. Dry-run by default like every other recovery verb.
   const undoRaw = parseValueFlag(args, '--undo');
   if (undoRaw !== undefined) {
-    if (!runId) {
+    // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+    if (!runId || runId.startsWith('--')) {
       console.error('Usage: swarm adjudicate <run-id> --undo <adjudication-id> [--apply]');
       process.exit(1);
     }
@@ -1932,7 +1975,8 @@ async function cmdAdjudicate(args) {
   }
 
   const caseFilePath = parseValueFlag(args, '--case-file');
-  if (!runId || !caseFilePath) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--') || !caseFilePath) {
     console.error('Usage: swarm adjudicate <run-id> --case-file <path> [--wave <n>] [--jury=local|prism] [--producer-family <family>] [--seats <family:model,...>] [--allow-oversize] [--format=json] [--dry-run]');
     console.error('   or: swarm adjudicate <run-id> --undo <adjudication-id> [--apply]');
     process.exit(1);
@@ -1944,7 +1988,7 @@ async function cmdAdjudicate(args) {
   const tier = parseJuryFlag(args);
   const producerFamily = parseProducerFamilyFlag(args);
   const customSeats = parseSeatsFlag(args);
-  const format = parseFormatFlag(args);
+  const format = parseTextJsonFormatFlag(args);
   const dryRun = args.includes('--dry-run');
   // --wave <n>: bind the verdict to an explicit wave instead of the run's latest.
   // Validated here, before any work, like every other flag above: a typo must
@@ -2061,7 +2105,7 @@ async function cmdAdjudicate(args) {
       2,
     ));
   } else {
-    console.log(formatAdjudication(out));
+    console.log(formatAdjudication({ ...out, runId }));
   }
   // Exit 0 ONLY on corroborate — a non-corroborate verdict is a non-zero signal
   // for CI, mirroring `swarm verify`'s pass-only-exit-0 contract. The advisory
@@ -2148,7 +2192,8 @@ function buildPromotionsJSON(promotions) {
 
 function cmdAdvance(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm advance <run-id> [--override --reason "..."] [--check-only] [--history] [--format=json]');
     process.exit(1);
   }
@@ -2162,7 +2207,7 @@ function cmdAdvance(args) {
   // SAME object the text formatter consumes). parseFormatFlag enum-validates +
   // carries the `--`-swallow guard, same as the status/runs sites.
   if (args.includes('--check-only')) {
-    const format = parseFormatFlag(args);
+    const format = parseTextJsonFormatFlag(args);
     const result = checkGates(db, runId);
     if (format === 'json') {
       console.log(JSON.stringify(buildCheckGatesJSON(result), null, 2));
@@ -2185,7 +2230,7 @@ function cmdAdvance(args) {
   // function's docstring and F-51fa8e13 for why this branch previously had no
   // machine-readable escape hatch.
   if (args.includes('--history')) {
-    const format = parseFormatFlag(args);
+    const format = parseTextJsonFormatFlag(args);
     const promotions = getPromotions(db, runId);
     if (format === 'json') {
       console.log(JSON.stringify(buildPromotionsJSON(promotions), null, 2));
@@ -2296,7 +2341,8 @@ function cmdAdvance(args) {
 
 function cmdApprove(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm approve <run-id> [--all | --ids F-c63c7498,F-xxxxxxxx]');
     process.exit(1);
   }
@@ -2392,7 +2438,8 @@ function cmdApprove(args) {
 
 function cmdPersist(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm persist <run-id> [--ingest] [--dry-run]');
     process.exit(1);
   }
@@ -2513,7 +2560,8 @@ function refuseIfNoIdsExist(db, runId, ids, idsUpper) {
  */
 function disposeFindings(verb, status, label, args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error(`Usage: swarm ${verb} <run-id> --ids F-c63c7498,F-xxxxxxxx --reason "<text>"`);
     process.exit(1);
   }
@@ -2621,29 +2669,9 @@ function verifiedHowError(raw) {
   return e;
 }
 
-// reopen/close's own --format enum. Deliberately narrower than the shared
-// VERIFY_FORMATS (text|markdown|json): neither verb has a markdown rendering,
-// and this package's own culture (swarms/CLAUDE.md "honesty is a feature of
-// the artifact") treats an accepted-but-unimplemented enum value as the same
-// class of overclaim as a gate that reports more than it verified.
-const CLOSURE_VERB_FORMATS = ['text', 'json'];
-
-function closureFormatError(raw) {
-  const e = new Error(
-    `--format expects one of ${CLOSURE_VERB_FORMATS.join('|')}; got '${raw}'`
-  );
-  e.code = 'CLI_INVALID_FORMAT';
-  e.received = raw;
-  e.hint = `pass one of: ${CLOSURE_VERB_FORMATS.join(', ')} — e.g. \`--format json\``;
-  return e;
-}
-
-function parseClosureFormatFlag(args) {
-  const raw = parseValueFlag(args, '--format');
-  if (raw === undefined) return 'text';
-  if (!CLOSURE_VERB_FORMATS.includes(raw)) throw closureFormatError(raw);
-  return raw;
-}
+// F-d8f90e42: CLOSURE_VERB_FORMATS / closureFormatError / parseClosureFormatFlag
+// were promoted to top-of-file parseTextJsonFormatFlag() so every verb without
+// a markdown renderer shares that single enum-validated parser.
 
 /**
  * Shared core for `swarm reopen` (C1) and `swarm close` (C2) — a
@@ -2879,7 +2907,7 @@ function cmdReopen(args) {
 
   // Enum-validate --format BEFORE any DB work, mirroring cmdAdjudicate's
   // F-a7eb2d09 "parse + enum-validate every flag up front" discipline.
-  const format = parseClosureFormatFlag(args);
+  const format = parseTextJsonFormatFlag(args);
   const apply = args.includes('--apply');
   const dbPath = getDbPath();
   const idsUpper = ids.map(s => s.toUpperCase());
@@ -3020,7 +3048,7 @@ function cmdClose(args) {
     throw verifiedHowError(verifiedHowRaw);
   }
 
-  const format = parseClosureFormatFlag(args);
+  const format = parseTextJsonFormatFlag(args);
   const apply = args.includes('--apply');
   const dbPath = getDbPath();
   const idsUpper = ids.map(s => s.toUpperCase());
@@ -3122,7 +3150,7 @@ function cmdResolve(args) {
   }
   const reason = reasonRaw ?? evidence;
 
-  const format = parseClosureFormatFlag(args);
+  const format = parseTextJsonFormatFlag(args);
   const apply = args.includes('--apply');
   const dbPath = getDbPath();
   const idsUpper = ids.map(s => s.toUpperCase());
@@ -3394,9 +3422,13 @@ export function queryFindingsByStatus(db, runId, statuses) {
  */
 export function renderFindingsByStatusText(model) {
   const lines = [];
+  // F-16163d4a: size the File column dynamically via maxWidth(), emit a
+  // dashed separator rule beneath the column header, and route underline,
+  // padding, and truncation through displayWidth()/sliceToDisplayWidth() +
+  // escape-boundary-safe slicing.
   const header = `Findings — ${model.runId} — status: ${model.statuses.join(', ')} (live query)`;
   lines.push(header);
-  lines.push('='.repeat(header.length));
+  lines.push('='.repeat(displayWidth(header)));
   lines.push('');
 
   if (model.count === 0) {
@@ -3411,15 +3443,13 @@ export function renderFindingsByStatusText(model) {
   lines.push(`Total: ${model.count} | CRITICAL ${counts.CRITICAL} | HIGH ${counts.HIGH} | MEDIUM ${counts.MEDIUM} | LOW ${counts.LOW}`);
   lines.push('');
 
-  const ID_W = 12, SEV_W = 8, STATUS_W = 10, CATEGORY_W = 22, WAVE_W = 5, FILE_W = 40;
+  const ID_W = 12, SEV_W = 8, STATUS_W = 10, CATEGORY_W = 22, WAVE_W = 5;
 
-  // Raw rows — deliberately UNESCAPED here. escapeReasonForDisplay/
-  // escapePathForDisplay are called INLINE on the render line below, not in
-  // this mapping step: reason-escaping-discipline.test.js's field-family
-  // sweep requires the escaping call to sit on the SAME line as the audited-
-  // field access (file_path/description), so an auditor scanning render
-  // lines sees the escaping happen at the point of render, not several lines
-  // away in a different function scope.
+  // file_path is pre-escaped into `fileCell` BEFORE maxWidth() so column width
+  // measures the rendered escaped representation (and avoids tripping
+  // reason-escaping-discipline.test.js's raw `.file_path` template scan);
+  // description keeps its inline escapeReasonForDisplay() call on the render
+  // line below.
   const rows = model.findings.map((f) => ({
     id: f.finding_id || '—',
     sev: f.severity || '?',
@@ -3427,19 +3457,25 @@ export function renderFindingsByStatusText(model) {
     category: f.category || '—',
     first: f.first_seen_wave != null ? String(f.first_seen_wave) : '—',
     last: f.last_seen_wave != null ? String(f.last_seen_wave) : '—',
-    file_path: f.file_path || null,
+    fileCell: f.file_path ? escapePathForDisplay(String(f.file_path)) : '(no file)',
     description: f.description || '',
   }));
 
+  const fileW = maxWidth(rows, 'fileCell', 'File');
+
   lines.push(
     `${pad('ID', ID_W)}  ${pad('Sev', SEV_W)}  ${pad('Status', STATUS_W)}  ${pad('Category', CATEGORY_W)}  ` +
-    `${pad('First', WAVE_W)}  ${pad('Last', WAVE_W)}  ${pad('File', FILE_W)}  Description`
+    `${pad('First', WAVE_W)}  ${pad('Last', WAVE_W)}  ${pad('File', fileW)}  Description`
+  );
+  lines.push(
+    `${dash(ID_W)}  ${dash(SEV_W)}  ${dash(STATUS_W)}  ${dash(CATEGORY_W)}  ` +
+    `${dash(WAVE_W)}  ${dash(WAVE_W)}  ${dash(fileW)}  ${dash(11)}`
   );
   for (const r of rows) {
     lines.push(
       `${pad(r.id, ID_W)}  ${pad(r.sev, SEV_W)}  ${pad(r.status, STATUS_W)}  ${pad(escapeReasonForDisplay(String(r.category)), CATEGORY_W)}  ` +
       `${pad(r.first, WAVE_W)}  ${pad(r.last, WAVE_W)}  ` +
-      `${pad(r.file_path ? escapePathForDisplay(String(r.file_path)) : '(no file)', FILE_W)}  ` +
+      `${pad(r.fileCell, fileW)}  ` +
       `${truncate(escapeReasonForDisplay(String(r.description)), 100)}`
     );
   }
@@ -3449,7 +3485,8 @@ export function renderFindingsByStatusText(model) {
 
 function cmdFindings(args) {
   const runId = args[0];
-  if (!runId) {
+  // F-a25b489f: reject flag-first invocations when <run-id> is omitted.
+  if (!runId || runId.startsWith('--')) {
     console.error('Usage: swarm findings <run-id> [wave-number] [--status=<status>[,<status>...]] [--format=text|markdown|json]');
     process.exit(1);
   }
@@ -3458,48 +3495,15 @@ function cmdFindings(args) {
   // wave) is parsed below as a flag rather than misread as a wave id.
   const waveArg = args[1] && /^\d+$/.test(args[1]) ? args[1] : undefined;
 
-  // F-827321-002 (wave-23) — TTY-aware multi-format renderer.
-  //   --format=text|markdown|json overrides the auto-detect.
-  //   DOGFOOD_FINDINGS_FORMAT env var overrides both (raw|human|json,
-  //   symmetric to wave-17's DOGFOOD_LOG_HUMAN).
-  // Default: text on TTY, markdown when piped/redirected (back-compat for
-  // `swarm findings <run> > digest.md` and CI scrapers).
-  // d5-swarm-cli-003 (Stage A): same enum-validate + `--`-swallow guard as
-  // parseVerifyFlags — the space-form `--format` here previously took the next
-  // token raw, silently emitting a DIFFERENT format than requested (or
-  // swallowing a following flag). parseFormatFlag closes both gaps.
-  const format = parseFormatFlag(args.slice(1));
-
-  // F-a7c10cee: --status=<status>[,...] is an ADDITIVE bypass — when
-  // present, this verb answers "what does the LIVE control-plane DB say
-  // right now" instead of "what did this wave's agents report", skipping
-  // wave-artifact resolution ENTIRELY (no wave-N directory needs to exist on
-  // disk for this path — a run whose artifacts were pruned, or a fresh
-  // clone with only the DB, still answers). Checked here, before any of the
-  // waveArg/runDir/findLatestWave resolution below, so that logic is
-  // completely unreached — and therefore provably byte-identical to before
-  // this feature — whenever --status is absent. Any stray wave-number
-  // positional is silently ignored on this path (bypass is total, not
-  // partial): --status answers a different question than "which wave", so
-  // there is nothing to reconcile between the two.
-  //
-  // Deliberately informational, not a gate: unlike the wave-artifact path's
-  // 3-way exitCode (buildDigestModel's clean/findings/pipeline_broken),
-  // this path always exits 0 on a successful query — "here are the findings
-  // matching this status filter" carries no pass/fail verdict of its own,
-  // the way a raw SQL SELECT would not. Only a thrown CLI_INVALID_STATUS
-  // (bad --status value) exits non-zero, via main()'s renderTopLevelError
-  // seam, matching cmdRuns/cmdTrends's identical live-DB-read posture.
-  //
-  // Format is deliberately text/json only (no markdown mode): the
-  // wave-artifact path's markdown mode exists for CI-pipe back-compat with
-  // pre-wave-23 output specific to THAT code path; this is a brand-new flag
-  // with no back-compat obligation, and the finding's own recommendation
-  // names only "the existing findings-render idiom for text" + a lossless
-  // JSON — so an explicit `--format=markdown` here renders the same text
-  // table rather than inventing a third renderer nothing asked for.
+  // F-a7c10cee / F-d8f90e42: check --status FIRST so the live-DB query branch
+  // validates --format against text|json ONLY via parseTextJsonFormatFlag()
+  // (rejecting --format=markdown with CLI_INVALID_FORMAT), while the wave-
+  // artifact digest branch below continues to accept text|markdown|json via
+  // parseFormatFlag(). Keeping statusFilter before `const swarmsDir` also
+  // preserves the pre-digest bypass ordering pinned by f-a7c10cee tests.
   const statusFilter = parseFindingStatusFlag(args.slice(1));
   if (statusFilter !== undefined) {
+    const format = parseTextJsonFormatFlag(args.slice(1));
     const db = openDb(getDbPath());
     const findingsModel = queryFindingsByStatus(db, runId, statusFilter);
     if (format === 'json') {
@@ -3513,6 +3517,12 @@ function cmdFindings(args) {
     }
     return;
   }
+
+  // F-827321-002 (wave-23) — TTY-aware multi-format renderer for wave digests.
+  //   --format=text|markdown|json overrides the auto-detect.
+  //   DOGFOOD_FINDINGS_FORMAT env var overrides both (raw|human|json).
+  // Default: text on TTY, markdown when piped/redirected.
+  const format = parseFormatFlag(args.slice(1));
 
   // F-19f86582: resolve digest artifacts relative to the ACTIVE control
   // plane (dirname(getDbPath())) — mirrors cmdCollect's --all
@@ -3621,12 +3631,8 @@ function buildRunsJSON(db) {
 function cmdRuns(args = []) {
   const db = openDb(getDbPath());
 
-  // F4-CP-02: --format=json emits the per-run rollup as a JSON array (always
-  // an array, even when empty — `[]` rather than the human "No runs found."
-  // text, so a scraper gets a parseable empty list). parseFormatFlag enum-
-  // validates + carries the `--`-swallow guard. Default stays text. status is
-  // informational so the exit code is unchanged.
-  const format = parseFormatFlag(args);
+  // F4-CP-02 / F-d8f90e42: --format=json emits the per-run rollup as a JSON array.
+  const format = parseTextJsonFormatFlag(args);
   if (format === 'json') {
     console.log(JSON.stringify(buildRunsJSON(db), null, 2));
     return;
@@ -3686,9 +3692,9 @@ function cmdTrends(args) {
     process.exit(1);
   }
 
-  // Shared --format enum guard (throws CLI_INVALID_FORMAT on a bad value,
-  // rejects a swallowed following flag). Default undefined → text.
-  const format = parseFormatFlag(args);
+  // Shared text|json --format enum guard (throws CLI_INVALID_FORMAT on 'markdown'
+  // or bad values, rejects swallowed following flags). Default is 'text'.
+  const format = parseTextJsonFormatFlag(args);
 
   const db = openDb(getDbPath());
 
@@ -3814,7 +3820,7 @@ async function cmdRoadmap(args) {
     process.exit(1);
   }
 
-  const format = parseClosureFormatFlag(args); // text|json — roadmap has no markdown rendering either
+  const format = parseTextJsonFormatFlag(args); // text|json — roadmap has no markdown rendering either
   const dbPath = getDbPath();
 
   const {
@@ -4073,7 +4079,17 @@ export const USAGE = {
     'other runs\' rows are never touched (re-verified inside the delete',
     'transaction — a violated invariant rolls everything back).',
   ].join('\n'),
-  verify: 'Usage: swarm verify <run-id> [--adapter node|python|rust|godot] [--probe-only] [--format=text|json]',
+  // F-cc3f06a0: document both verification runner environment overrides on `swarm verify --help`.
+  verify: [
+    'Usage: swarm verify <run-id> [--adapter node|python|rust|godot] [--probe-only] [--format=text|json]',
+    '',
+    'Run build/test verification (auto-detected or --adapter) and persist the',
+    'receipt on the current wave. Exits 0 only on a clean pass.',
+    '',
+    'Environment overrides (read per step unless overridden programmatically):',
+    '  SWARM_VERIFY_STEP_TIMEOUT_MS     Per-step timeout in ms (default: 300000)',
+    '  SWARM_VERIFY_MAX_BUFFER_BYTES    Per-step stdout+stderr capture limit in bytes (default: 67108864)',
+  ].join('\n'),
   'verify-fixed': 'Usage: swarm verify-fixed <run-id> [--threshold=N] [--format=text|markdown|json] [--legacy-v1]',
   'verify-recurring': 'Usage: swarm verify-recurring <run-id> [--threshold=N] [--format=text|markdown|json]',
   'verify-unverified': 'Usage: swarm verify-unverified <run-id> [--threshold=N] [--format=text|markdown|json]',
@@ -4117,6 +4133,7 @@ export const USAGE = {
   approve: 'Usage: swarm approve <run-id> [--all | --ids F-c63c7498,F-xxxxxxxx]',
   defer: 'Usage: swarm defer <run-id> --ids F-c63c7498,F-xxxxxxxx --reason "<text>"',
   reject: 'Usage: swarm reject <run-id> --ids F-c63c7498,F-xxxxxxxx --reason "<text>"',
+  // F-28237357: align Required/Optional option descriptions consistently at col 31 across reopen/close/resolve.
   reopen: [
     'Usage: swarm reopen <run-id> --ids F-c63c7498,F-xxxxxxxx --reason "<text>" --evidence "<text>" [--apply] [--format=text|json]',
     '',
@@ -4128,14 +4145,14 @@ export const USAGE = {
     'history, mirroring the recovery-verb family\'s --apply gate instead).',
     '',
     'Required:',
-    '  --ids F-c63c7498,F-xxxxxxxx       Targeted finding ids (case-insensitive)',
-    '  --reason "<text>"       Non-empty audit reason',
-    '  --evidence "<text>"     Non-empty supporting evidence (mandatory —',
-    '                          a reason without evidence is not enough)',
+    '  --ids F-c63c7498,F-xxxxxxxx  Targeted finding ids (case-insensitive)',
+    '  --reason "<text>"            Non-empty audit reason',
+    '  --evidence "<text>"          Non-empty supporting evidence (mandatory —',
+    '                               a reason without evidence is not enough)',
     '',
     'Optional:',
-    '  --apply                 Mutate (default: dry-run preview)',
-    '  --format=text|json       Output format (default: text)',
+    '  --apply                      Mutate (default: dry-run preview)',
+    '  --format=text|json           Output format (default: text)',
     '',
     'Resets the finding\'s closure_kind/verified_how; the PRIOR closure\'s',
     'finding_events row is never touched (append-only history survives).',
@@ -4153,16 +4170,17 @@ export const USAGE = {
     'to mutate.',
     '',
     'Required:',
-    '  --ids F-c63c7498,F-xxxxxxxx       Targeted finding ids (case-insensitive)',
-    '  --reason "<text>"       Non-empty audit reason',
-    '  --evidence "<text>"     Non-empty supporting evidence (mandatory)',
-    '  --verified-how <v>      One of: independent | self_attested | operator_evidence',
-    '                          (load-bearing — predicts reopen risk; never optional)',
+    '  --ids F-c63c7498,F-xxxxxxxx  Targeted finding ids (case-insensitive)',
+    '  --reason "<text>"            Non-empty audit reason',
+    '  --evidence "<text>"          Non-empty supporting evidence (mandatory)',
+    '  --verified-how <v>           One of: independent | self_attested |',
+    '                               operator_evidence (load-bearing — predicts',
+    '                               reopen risk; never optional)',
     '',
     'Optional:',
-    '  --as fixed               Forward-compat placeholder; \'fixed\' is the only value',
-    '  --apply                  Mutate (default: dry-run preview)',
-    '  --format=text|json        Output format (default: text)',
+    '  --as fixed                   Forward-compat placeholder; \'fixed\' is only value',
+    '  --apply                      Mutate (default: dry-run preview)',
+    '  --format=text|json           Output format (default: text)',
     '',
     'Persists closure_kind=\'operator\' (never \'declared\' or \'absence\').',
     'Writes one finding_events row per finding actually flipped;',
@@ -4183,15 +4201,15 @@ export const USAGE = {
     'mutate.',
     '',
     'Required:',
-    '  --ids F-c63c7498,F-xxxxxxxx       Targeted finding ids (case-insensitive)',
-    '  --evidence "<text>"     Non-empty evidence line, persisted on the row',
-    '                          (findings.verified_via_evidence)',
+    '  --ids F-c63c7498,F-xxxxxxxx  Targeted finding ids (case-insensitive)',
+    '  --evidence "<text>"          Non-empty evidence line, persisted on the row',
+    '                               (findings.verified_via_evidence)',
     '',
     'Optional:',
-    '  --reason "<text>"       Separate rationale; the evidence doubles as',
-    '                          the reason when omitted',
-    '  --apply                 Mutate (default: dry-run preview)',
-    '  --format=text|json       Output format (default: text)',
+    '  --reason "<text>"            Separate rationale; the evidence doubles as',
+    '                               the reason when omitted',
+    '  --apply                      Mutate (default: dry-run preview)',
+    '  --format=text|json           Output format (default: text)',
     '',
     'Persists closure_kind=\'operator\', verified_how=\'operator_evidence\'.',
     'How it differs from `swarm close`: close records how YOU verified',
@@ -4380,6 +4398,10 @@ function main() {
   }
 
   if (!command || isExplicitHelp) {
+    // F-28237357: clean <=80-column wrapping, consistent col-29 description
+    // alignment, fixed Domain commands continuation indent, and USAGE-synced
+    // sub-forms (adjudicate [--wave <n>] [--allow-oversize], history <finding-id>,
+    // findings --status=..., roadmap compile --undo).
     console.log(`swarm — Truthful swarm control plane for repo work
 
 Commands:
@@ -4391,20 +4413,20 @@ Commands:
                              Flags: --auto-freeze, --isolate, --no-isolate,
                              --skip-verify, --dry-run (alias --preview)
                              Isolate is ON by default (F-80afe435): each agent
-                             gets its own git worktree so edits are independently
-                             attributable (collect diffs the agent's branch, not
-                             just self-reported files_changed). Bare
-                             \`swarm dispatch <run> <phase>\` isolates; --isolate
-                             remains accepted and is idempotent. --no-isolate
-                             shares one worktree (single-domain / intentional
-                             shared-tree escape). If both --isolate and
-                             --no-isolate are present, --no-isolate wins.
-                             Non-isolated multi-domain amend waves cannot
-                             independently catch a cross-domain write
-                             (OWNERSHIP PROBE DEGRADED); omit --no-isolate
+                             gets its own git worktree so edits are
+                             independently attributable (collect diffs the
+                             agent's branch, not just self-reported
+                             files_changed). Bare \`swarm dispatch <run> <phase>\`
+                             isolates; --isolate remains accepted and is
+                             idempotent. --no-isolate shares one worktree
+                             (single-domain / intentional shared-tree escape).
+                             If both --isolate and --no-isolate are present,
+                             --no-isolate wins. Non-isolated multi-domain amend
+                             waves cannot independently catch a cross-domain
+                             write (OWNERSHIP PROBE DEGRADED); omit --no-isolate
                              (or re-dispatch without it) to restore full
-                             attribution. Requires
-                             git (see swarm doctor's git-available check).
+                             attribution. Requires git (see swarm doctor's
+                             git-available check).
                              --dry-run: preview the wave shape (which domains
                              become agents, the prompt paths that WOULD be
                              written, amend-phase approved-finding routing
@@ -4445,9 +4467,12 @@ Commands:
   revalidate <run-id> [opts] Lawful recovery for blocked agent_runs
                              (invalid_output / ownership_violation).
                              Usage: swarm revalidate <run-id> [flags]
-                               --reason "<text>"   Required: non-empty audit reason
-                               --domain=name:path  Required: repeatable, one per agent
-                               --apply             Required to mutate (default: dry-run)
+                               --reason "<text>"   Required: non-empty audit
+                                                   reason
+                               --domain=name:path  Required: repeatable, one per
+                                                   agent
+                               --apply             Required to mutate
+                                                   (default: dry-run)
                              Wraps the override path that exists in state-
                              machine.js but had no operator surface. Re-runs
                              the same validators as 'collect'; on pass,
@@ -4462,10 +4487,14 @@ Commands:
                              transitionAgent/transitionWave (override path) with
                              rewind: prefix on every audit row. Dry-run by
                              default.
-                               --reason "<text>"       Required: non-empty audit reason
-                               --apply                 Required to mutate (default: dry-run)
-                               --force                 Allow rewind despite uncommitted changes
-                               --force-arbitrary-ref   Allow tags outside swarm-save-* glob
+                               --reason "<text>"       Required: non-empty audit
+                                                       reason
+                               --apply                 Required to mutate
+                                                       (default: dry-run)
+                               --force                 Allow rewind despite
+                                                       uncommitted changes
+                               --force-arbitrary-ref   Allow tags outside
+                                                       swarm-save-* glob
                              Audit visibility: wave_state_events and
                              agent_state_events both gain a row per affected
                              row (status -> aborted_for_rewind, reason prefix
@@ -4545,29 +4574,33 @@ Commands:
                              --format=json emits the full getPromotions()
                              array (gates_checked/overrides included) with
                              no raw SQL needed.
-  adjudicate <run-id> --case-file <path> [--jury=local|prism] [--producer-family <family>] [--seats <family:model,...>] [--format=json] [--dry-run]
-                             Dispatch a case-file to the cross-family local jury and
-                             record the advisory verdict on the current wave (the
-                             checkAdjudication gate reads it). Strictly local Ollama
-                             panel only (--cloud is forbidden). --producer-family
-                             dynamically sets Lock-1 exclusion (default anthropic;
-                             pass gemini when Antigravity Carbon authors a wave).
-                             --jury=prism routes each seat through prism-verify per
+  adjudicate <run-id> --case-file <path> [--wave <n>] [--jury=local|prism]
+             [--producer-family <family>] [--seats <family:model,...>]
+             [--allow-oversize] [--format=json] [--dry-run]
+                             Dispatch a case-file to the cross-family local jury
+                             and record the advisory verdict on the current wave
+                             (the checkAdjudication gate reads it). Strictly
+                             local Ollama panel only (--cloud is forbidden).
+                             --producer-family dynamically sets Lock-1
+                             exclusion (default anthropic; pass gemini when
+                             Antigravity Carbon authors a wave). --jury=prism
+                             routes each seat through prism-verify per
                              criterion, adding decorrelated multi-lens +
                              submodularity within a seat: stronger evidence, but
-                             slower and more abstention-prone (prism caps a call at
-                             30s). Needs prism-verify importable by python
+                             slower and more abstention-prone (prism caps a call
+                             at 30s). Needs prism-verify importable by python
                              (PRISM_PYTHON overrides the interpreter).
                              --dry-run: resolve the wave, run the neutrality and
-                             Lock-1 gates, and print seats/tier WITHOUT dispatching
-                             the jury or persisting.
+                             Lock-1 gates, and print seats/tier WITHOUT
+                             dispatching the jury or persisting.
   adjudicate <run-id> --undo <adjudication-id> [--apply]
                              Compensator: remove a persisted adjudication row so
                              a mis-run or superseded verdict can be rolled back
                              without raw SQL. Dry-run by default; the gate then
                              falls back to the prior adjudication for the wave
-                             (or none). The full receipt artifact on disk is left
-                             in place — only the gate-readable summary row goes.
+                             (or none). The full receipt artifact on disk is
+                             left in place — only the gate-readable summary row
+                             goes.
   persist <run-id> [opts]    Export canonical truth to downstream systems
   status <run-id> [--format=text|json]
                              Control plane status. --format=json emits the
@@ -4593,13 +4626,16 @@ Commands:
                              name the at-risk worktree(s); no undo once --force
                              accepts the loss).
   history <wave-id> [--format=text|json]
+     or: history <finding-id> [--run <run-id>] [--format=text|json]
                              Render the wave_state_events transition chain for
-                             a wave. Deep audit verb for the override-and-reason
-                             record written by \`swarm revalidate --apply\` (and
-                             any future override-bearing transition). \`swarm
-                             status\` surfaces a one-line breadcrumb pointing at
-                             this verb when the wave has interesting history.
-                             --format=json emits the {waveId,wave,events} report.
+                             a wave, or a finding's full finding_events
+                             lifecycle across waves. Deep audit verb for
+                             override/disposition history (\`swarm revalidate
+                             --apply\`, etc.). \`swarm status\` surfaces a one-
+                             line breadcrumb pointing here when a wave has
+                             interesting history. --format=json emits the
+                             {waveId,wave,events} or {findingId,runId,events}
+                             report.
   approve <run-id> [opts]    Approve findings for amend (--all | --ids). To
                              DISPOSE of a finding without a fix, use the
                              standalone \`swarm defer\` / \`swarm reject\` verbs.
@@ -4611,13 +4647,15 @@ Commands:
                              Mark targeted findings 'rejected' (triaged away as
                              not-a-defect — closed for the gate). Same contract
                              as defer.
-  reopen <run-id> --ids F-c63c7498,F-xxxxxxxx --reason "<text>" --evidence "<text>" [opts]
-                             C1: move fixed|deferred|rejected -> recurring (open,
-                             amendable) — the lawful undo for a wrongly-closed
-                             finding. Targeted only (no --all). --reason AND
-                             --evidence both required. Dry-run by default;
+  reopen <run-id> --ids F-c63c7498,F-xxxxxxxx --reason "<text>"
+         --evidence "<text>" [opts]
+                             C1: move fixed|deferred|rejected -> recurring
+                             (open, amendable) — the lawful undo for a wrongly-
+                             closed finding. Targeted only (no --all). --reason
+                             AND --evidence both required. Dry-run by default;
                              --apply required to mutate. --format=text|json.
-  close <run-id> --ids F-c63c7498,F-xxxxxxxx [--as fixed] --reason "<text>" --evidence "<text>" --verified-how <v> [opts]
+  close <run-id> --ids F-c63c7498,F-xxxxxxxx [--as fixed] --reason "<text>"
+        --evidence "<text>" --verified-how <v> [opts]
                              C2: operator closure for OPEN rows structurally
                              unclosable by declaration (e.g. unowned files).
                              --as supports ONLY 'fixed' (defer/reject stay
@@ -4638,10 +4676,12 @@ Commands:
                              as the reason). Targeted only. Dry-run by
                              default; --apply required to mutate.
   findings <run-id> [wave] [--format=text|markdown|json]
-                             Findings digest for a wave (default: latest).
-                             Format auto-detects: text on TTY, markdown when
-                             piped/redirected. DOGFOOD_FINDINGS_FORMAT env var
-                             (raw|human|json) overrides both.
+     or: findings <run-id> --status=<status>[,<status>...] [--format=text|json]
+                             Findings digest for a wave (default: latest), or
+                             live control-plane DB query when --status is set.
+                             Digest format auto-detects: text on TTY, markdown
+                             when piped/redirected (DOGFOOD_FINDINGS_FORMAT env
+                             overrides). --status uses text|json only.
   runs [--format=text|json]  List all runs. --format=json emits a JSON array
                              of per-run rollups (id/repo/status/waveCount/
                              findingCount/created); default is text.
@@ -4652,7 +4692,7 @@ Commands:
                              --query recurrence  recurrence-rate stats
                                                  (optional --window-days N)
                              --format=text|json  (default text)
-  roadmap compile <run-id> [--format=text|json]
+  roadmap compile <run-id> [--undo <sequence> --apply] [--format=text|json]
                              T1: compile the trajectory-layer artifact from the
                              control-plane DB + git alone (never authored) —
                              open/deferred/approved findings, drain-queue
@@ -4670,10 +4710,10 @@ Domain commands:
   domains <run-id>                          Show current map
   domains <run-id> --freeze                 Lock for the run
   domains <run-id> --unfreeze --reason "."  Unlock (requires reason). Refuses
-                                             while a wave is in flight
-                                             (dispatched/collecting/failed);
-                                             add --force to override once
-                                             you've halted the wave by hand.
+                                            while a wave is in flight
+                                            (dispatched/collecting/failed);
+                                            add --force to override once
+                                            you've halted the wave by hand.
   domains <run-id> --edit <name> [opts]     Modify globs/ownership/desc
   domains <run-id> --add <name> --globs ... Add new domain
   domains <run-id> --remove <name>          Remove domain

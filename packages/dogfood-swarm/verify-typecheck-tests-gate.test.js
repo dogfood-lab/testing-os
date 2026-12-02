@@ -47,13 +47,9 @@ import { join } from 'node:path';
 import { nodeAdapter } from './lib/verify/adapters/node.js';
 import { runSteps } from './lib/verify/runner.js';
 
-// The bare `node` + the inner quotes are load-bearing under runStep's
-// `shell: true`, which joins cmd+args into ONE string for the shell — the
-// exact reasoning meta-amendB-operator-output.test.js documents for its own
-// no-op overrides. Neutralizes the default `npx tsc --noEmit` typecheck step
-// so the fixtures never shell out to npx (which could hang or fetch on a CI
-// host). Optional, so it never affects the verdict either way.
-const SAFE_NOOP_TYPECHECK = { name: 'typecheck', cmd: 'node', args: ['-e', '"process.exit(0)"'], optional: true };
+// Bare `node` + metachar-free `-e process.exitCode=0` keep the override clean
+// under both direct `shell: false` execution (runStep) and `sh -n` checks.
+const SAFE_NOOP_TYPECHECK = { name: 'typecheck', cmd: 'node', args: ['-e', 'process.exitCode=0'], optional: true };
 
 /**
  * A synthetic Node repo. With `withGate`, it declares a `typecheck:tests`

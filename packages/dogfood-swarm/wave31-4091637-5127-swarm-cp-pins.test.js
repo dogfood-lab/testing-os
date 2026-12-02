@@ -318,3 +318,66 @@ describe('F-dd3e6587 — a re-exported wave receipt is greppable instead of sile
     assert.equal(rows.length, 1, 'this fix must not change wave_receipts into an append-only table — that needs a db/schema.js change out of domain');
   });
 });
+
+// ──────────────────────────────────────────────────────────────
+// F-28237357 — USAGE & top-level --help column alignment and sub-form sync
+// ──────────────────────────────────────────────────────────────
+
+/** @pins F-28237357 */
+describe('F-28237357 — USAGE.reopen/close/resolve & main() --help stay aligned and <=80 columns', () => {
+  it('USAGE.reopen, USAGE.close, and USAGE.resolve align every option description to the same column', () => {
+    for (const verb of ['reopen', 'close', 'resolve']) {
+      const lines = USAGE[verb].split('\n');
+      const optLines = lines.filter((l) => /^  --/.test(l));
+      assert.ok(optLines.length >= 4, `expected option lines in USAGE.${verb}`);
+      for (const line of optLines) {
+        const m = line.match(/^(  --\S+(?: <[^>]+>| [^ ]+)?  +)(\S)/);
+        assert.ok(m, `option line did not match expected two-column layout in USAGE.${verb}: "${line}"`);
+        assert.equal(m[1].length, 31, `USAGE.${verb} option description must start at col 31; got ${m[1].length}: "${line}"`);
+      }
+      const contLines = lines.filter((l) => /^ {20,}\S/.test(l));
+      for (const line of contLines) {
+        const lead = line.match(/^( +)/)[1].length;
+        assert.equal(lead, 31, `USAGE.${verb} continuation line must start at col 31; got ${lead}: "${line}"`);
+      }
+    }
+  });
+
+  it('top-level `swarm --help` wraps lines cleanly <= 80 cols, keeps runs aligned, and syncs missing USAGE sub-forms', () => {
+    const tempDir = mkdtempSync(join(tmpdir(), 'w31-tophelp-'));
+    let r;
+    try {
+      r = spawnSync(process.execPath, [CLI_PATH, '--help'], {
+        encoding: 'utf-8',
+        cwd: __dirname,
+        env: { ...process.env, SWARM_DB: join(tempDir, 'control-plane.db') },
+      });
+    } finally {
+      try { rmSync(tempDir, { recursive: true, force: true }); } catch { /* Windows lock lag */ }
+    }
+    assert.equal(r.status, 0, `--help must exit 0; stderr: ${r.stderr}`);
+    const out = r.stdout;
+    const lines = out.split(/\r?\n/);
+
+    const over80 = lines.filter((l) => l.length > 80);
+    assert.deepEqual(over80, [], `top-level --help lines must fit within 80 columns:\n${over80.join('\n')}`);
+
+    assert.doesNotMatch(out, /attribution\. Requires\r?\n\s+git/, 'premature wrap at "Requires\\ngit" must be fixed');
+    assert.match(out, /adjudicate <run-id>[\s\S]*?\[--wave <n>\][\s\S]*?\[--allow-oversize\]/,
+      'adjudicate help signature must stay synced with USAGE.adjudicate flags');
+    assert.match(out, /history <finding-id> \[--run <run-id>\] \[--format=text\|json\]/);
+    assert.match(out, /findings <run-id> --status=<status>\[,<status>\.\.\.\] \[--format=text\|json\]/);
+    assert.match(out, /roadmap compile <run-id> \[--undo <sequence> --apply\] \[--format=text\|json\]/);
+
+    const runsLine = lines.find((l) => l.startsWith('  runs '));
+    const trendsLine = lines.find((l) => l.startsWith('  trends '));
+    assert.ok(runsLine && trendsLine);
+    assert.equal(runsLine.indexOf('List all runs.'), 29, 'runs description must align cleanly at col 29');
+    assert.equal(trendsLine.indexOf('Cross-run analytics'), 29);
+
+    const unfreezeLine = lines.find((l) => l.includes('--unfreeze --reason'));
+    const unfreezeCont = lines[lines.indexOf(unfreezeLine) + 1];
+    assert.equal(unfreezeLine.indexOf('Unlock'), 44);
+    assert.equal(unfreezeCont.search(/\S/), 44, 'Domain commands continuation lines must match Unlock col 44');
+  });
+});

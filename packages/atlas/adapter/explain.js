@@ -50,12 +50,25 @@ function readJson(path) {
   }
 }
 
+const EXPLAIN_HELP = [
+  'Usage: atlas explain <path-or-part> [--json] [--ref <ref>]',
+  '',
+  'Explain a file, directory, or part from the committed map.',
+  '',
+  'Options:',
+  '  --json       Print facts as JSON',
+  '  --ref <ref>  Read the map committed at <ref>',
+  '  -h, --help   Show this help',
+  '',
+].join('\n');
+
 function parseArgs(argv) {
   let json = false;
   let target = null;
   let ref = null;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
+    if (arg === '--help' || arg === '-h') return { help: true };
     if (arg === '--json') json = true;
     else if (arg === '--ref') {
       ref = argv[i + 1];
@@ -802,6 +815,10 @@ export function readAnswerMap(repo, ref, noMap, { exported = false } = {}) {
  */
 export function explainCommand(repo, prefix, argv, { exported = false } = {}) {
   const args = parseArgs(argv);
+  if (args.help) {
+    process.stdout.write(EXPLAIN_HELP);
+    return 0;
+  }
   if (args.error) {
     process.stdout.write(`${args.error}\nexit 2\n`);
     return 2;

@@ -33,11 +33,12 @@
 
 import { describe, it, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawnSync, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 import { formatStatus } from './commands/status.js';
 import { openDb, closeDb } from './db/connection.js';
@@ -501,6 +502,102 @@ describe('swarm history <wave-id> — subprocess smoke (Phase 5B-0)', () => {
         `fresh-wave history must say "No transitions yet"; got:\n${r.stdout}`);
     } finally {
       teardownFixtureDb();
+    }
+  });
+});
+
+/** @pins F-828993c9 */
+describe('F-828993c9 — `swarm init` Next hint directs to `swarm domains <run-id> --freeze`', () => {
+  it('prints a Next: hint using the real `swarm domains <run-id> --freeze` command and never `swarm freeze`', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'init-freeze-hint-'));
+    const repo = join(tmp, 'repo');
+    const dbPath = join(tmp, 'control-plane.db');
+    const gitEnv = cleanGitEnv();
+    try {
+      execFileSync('git', ['init', '-q', '-b', 'main', repo], { env: gitEnv });
+      execFileSync('git', ['config', '--local', 'user.email', 'fixture@example.test'], { cwd: repo, env: gitEnv });
+      execFileSync('git', ['config', '--local', 'user.name', 'Fixture'], { cwd: repo, env: gitEnv });
+      execFileSync('git', ['config', '--local', 'commit.gpgsign', 'false'], { cwd: repo, env: gitEnv });
+      writeFileSync(join(repo, 'README.md'), '# test\n', 'utf-8');
+      execFileSync('git', ['add', '.'], { cwd: repo, env: gitEnv });
+      execFileSync('git', ['commit', '-q', '-m', 'init'], { cwd: repo, env: gitEnv });
+
+      const initRes = spawnSync(process.execPath, [CLI_PATH, 'init', repo, '--no-atlas'], {
+        encoding: 'utf-8',
+        cwd: __dirname,
+        env: { ...process.env, SWARM_DB: dbPath },
+      });
+      assert.equal(initRes.status, 0, `init failed: ${initRes.stderr}`);
+      const runId = /Run created: (\S+)/.exec(initRes.stdout)?.[1];
+      assert.ok(runId, `missing runId in init stdout:\n${initRes.stdout}`);
+      assert.doesNotMatch(initRes.stdout, /swarm freeze\b/, 'must not instruct nonexistent `swarm freeze` command');
+      assert.match(initRes.stdout, new RegExp(`swarm domains ${runId} --freeze`), 'must instruct `swarm domains <run-id> --freeze`');
+
+      const freezeRes = spawnSync(process.execPath, [CLI_PATH, 'domains', runId, '--freeze'], {
+        encoding: 'utf-8',
+        cwd: __dirname,
+        env: { ...process.env, SWARM_DB: dbPath },
+      });
+      assert.equal(freezeRes.status, 0, `following the printed Next hint must succeed; stderr=${freezeRes.stderr}`);
+    } finally {
+      try { closeDb(dbPath); } catch { /* */ }
+      try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ }
+    }
+  });
+});
+
+describe('F-a25b489f — flag-first invocations with omitted positional argument print Usage and exit 1', () => {
+  /** @pins F-a25b489f */
+  it('all 20 affected positional handlers reject --flag-first args with Usage on stderr, empty stdout, and exit 1', () => {
+    const cases = [
+      [['init', '--no-atlas'], /Usage: swarm init /],
+      [['domains', '--freeze'], /Usage: swarm domains /],
+      [['dispatch', '--dry-run'], /Usage: swarm dispatch /],
+      [['dispatch', 'r1', '--dry-run'], /Usage: swarm dispatch /],
+      [['collect', '--all'], /Usage: swarm collect /],
+      [['revalidate', '--apply'], /Usage: swarm revalidate /],
+      [['status', '--format=json'], /Usage: swarm status /],
+      [['resume', '--dry-run'], /Usage: swarm resume /],
+      [['history', '--format=json'], /Usage: swarm history /],
+      [['verify', '--probe-only'], /Usage: swarm verify /],
+      [['verify-fixed', '--format=json'], /Usage: swarm verify-fixed /],
+      [['verify-recurring', '--format=json'], /Usage: swarm verify-recurring /],
+      [['verify-unverified', '--format=json'], /Usage: swarm verify-unverified /],
+      [['verify-approved', '--format=json'], /Usage: swarm verify-approved /],
+      [['receipt', '--format=json'], /Usage: swarm receipt /],
+      [['adjudicate', '--case-file', 'case.json'], /Usage: swarm adjudicate /],
+      [['adjudicate', '--undo', '1'], /Usage: swarm adjudicate <run-id> --undo /],
+      [['advance', '--check-only'], /Usage: swarm advance /],
+      [['approve', '--all'], /Usage: swarm approve /],
+      [['persist', '--dry-run'], /Usage: swarm persist /],
+      [['defer', '--ids', 'F-00000001', '--reason', 'later'], /Usage: swarm defer /],
+      [['reject', '--ids', 'F-00000001', '--reason', 'wontfix'], /Usage: swarm reject /],
+      [['findings', '--format=json', '--status=new'], /Usage: swarm findings /],
+    ];
+
+    for (const [argv, usageRe] of cases) {
+      const r = runCli(argv);
+      assert.equal(r.status, 1, `expected exit 1 for \`swarm ${argv.join(' ')}\`; got ${r.status}\nstderr: ${r.stderr}`);
+      assert.equal(r.stdout, '', `expected empty stdout for \`swarm ${argv.join(' ')}\`; got:\n${r.stdout}`);
+      assert.match(r.stderr, usageRe, `expected Usage line on stderr for \`swarm ${argv.join(' ')}\`; got:\n${r.stderr}`);
+      assert.doesNotMatch(
+        r.stderr,
+        /Run not found|CLI_RUN_NOT_FOUND|FINDINGS_RUN_DIR_NOT_FOUND/,
+        `flag token leaked into lookup for \`swarm ${argv.join(' ')}\`:\n${r.stderr}`,
+      );
+    }
+  });
+
+  it('PRECISION GUARD: non-positional commands and per-verb --help still succeed', () => {
+    for (const argv of [
+      ['doctor', '--format=json'],
+      ['runs', '--format=json'],
+      ['trends', '--query=recurring', '--format=json'],
+      ['verify', '--help'],
+      ['approve', '--help'],
+    ]) {
+      const r = runCli(argv);
+      assert.equal(r.status, 0, `expected exit 0 for \`swarm ${argv.join(' ')}\`; got ${r.status}\nstderr: ${r.stderr}`);
     }
   });
 });

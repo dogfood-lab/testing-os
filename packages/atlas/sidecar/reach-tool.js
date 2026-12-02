@@ -201,7 +201,8 @@ export function reachAnswer(snapshot, paths) {
   if (partEdges.length > 0) facts.push(group('partEdges', 'parsed', partEdges, { grain: 'part' }));
 
   const pairs = (snapshot.statistics?.pairs ?? []).filter((pair) => asked.has(pair.a) || asked.has(pair.b))
-    .sort((x, y) => y.strength - x.strength || y.shared - x.shared || (x.a < y.a ? -1 : 1))
+    // F-3025a052: three-way comparator on a, tie-broken by b, preserving strict weak ordering.
+    .sort((x, y) => y.strength - x.strength || y.shared - x.shared || (x.a < y.a ? -1 : x.a > y.a ? 1 : x.b < y.b ? -1 : x.b > y.b ? 1 : 0))
     .map((pair) => (asked.has(pair.a)
       ? { file: pair.a, with: pair.b, shared: pair.shared, either: pair.either, strength: pair.strength }
       : { file: pair.b, with: pair.a, shared: pair.shared, either: pair.either, strength: pair.strength }));

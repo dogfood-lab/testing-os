@@ -1,9 +1,10 @@
 import { describe, it, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, copyFileSync, symlinkSync, rmSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 import { run, parseArgs, renderExplain, buildJsonResult } from './cli.js';
 
@@ -338,5 +339,141 @@ describe('renderExplain / buildJsonResult helpers', () => {
     assert.match(text, /\[SUBMISSION/, `got:\n${text}`);
     const json = buildJsonResult(rejected);
     assert.equal(json.rejection_reasons[0].class, 'submission-bad');
+  });
+});
+
+/** @pins F-ea3ef126 */
+describe('F-ea3ef126: verify CLI executes when invoked via symlinked .bin alias', () => {
+  it('runs --help when process.argv[1] is a symlink named dogfood-verify', () => {
+    const binDir = mkdtempSync(join(tmpdir(), 'verify-bin-sym-'));
+    try {
+      const linkPath = join(binDir, 'dogfood-verify');
+      symlinkSync(resolve(__dirname, 'cli.js'), linkPath, 'file');
+      const stdout = execFileSync(process.execPath, [linkPath, '--help'], {
+        encoding: 'utf-8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+      assert.match(stdout, /Usage:/, 'symlinked dogfood-verify must print --help instead of exiting silently');
+    } finally {
+      rmSync(binDir, { recursive: true, force: true });
+    }
+  });
+
+  /** @pins F-92607b0e */
+  it('documents the dogfood-verify binary name and lint subcommand in --help', async () => {
+    const { io, stdout } = makeIo();
+    const code = await run(['--help'], io);
+    assert.equal(code, 0);
+    assert.match(stdout(), /^dogfood-verify —/);
+    assert.match(stdout(), /dogfood-verify lint <policy-file\|dir>/);
+    assert.match(stdout(), /dogfood-verify lint --help/);
+  });
+
+  it('evaluates isMain to false without throwing when imported with synthetic non-existent process.argv[1]', () => {
+    const cliUrl = pathToFileURL(resolve(__dirname, 'cli.js')).href;
+    const stdout = execFileSync(
+      process.execPath,
+      [
+        '--input-type=module',
+        '-e',
+        `process.argv[1] = '/nonexistent/synthetic/dogfood-verify'; const m = await import(${JSON.stringify(cliUrl)}); if (typeof m.main !== 'function') process.exit(9);`,
+      ],
+      { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'pipe'] },
+    );
+    assert.equal(stdout, '', 'importing cli.js with synthetic argv[1] must not execute main()');
+  });
+});
+
+/** @pins F-0537e620 */
+describe('F-0537e620: verify CLI loadPolicies enforces MAX_YAML_BYTES and CORE_SCHEMA', () => {
+  function withPolicyRoot(globalYaml, repoYaml, fn) {
+    const root = mkdtempSync(join(tmpdir(), 'verify-cli-yaml-'));
+    try {
+      mkdirSync(join(root, 'policies', 'repos', 'mcp-tool-shop-org'), { recursive: true });
+      if (globalYaml !== null) {
+        writeFileSync(join(root, 'policies', 'global-policy.yaml'), globalYaml, 'utf-8');
+      } else {
+        copyFileSync(
+          join(REPO_ROOT, 'policies', 'global-policy.yaml'),
+          join(root, 'policies', 'global-policy.yaml'),
+        );
+      }
+      if (repoYaml !== null) {
+        writeFileSync(
+          join(root, 'policies', 'repos', 'mcp-tool-shop-org', 'dogfood-labs.yaml'),
+          repoYaml,
+          'utf-8',
+        );
+      }
+      return fn(root);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+
+  it('rejects global policy YAML exceeding 8 MiB before parsing (exit 2)', async () => {
+    const oversized = 'policy_version: "' + 'a'.repeat(8 * 1024 * 1024) + '"\n';
+    await withPolicyRoot(oversized, null, async (root) => {
+      const { io, stderr } = makeIo(root);
+      const code = await run(['--file', goodFile], io);
+      assert.equal(code, 2, `expected exit 2, got ${code}\n${stderr()}`);
+      assert.match(stderr(), /global policy unreadable/);
+      assert.match(stderr(), /exceeds \d+-byte cap/);
+    });
+  });
+
+  it('does not expand YAML 1.1 << merge keys in global policy (CORE_SCHEMA, exit 2)', async () => {
+    const mergeGlobal = [
+      'policy_version: "1.0.0"',
+      'enforcement:',
+      '  mode: required',
+      '  <<: &enf_src',
+      '    reason: "merged from anchor"',
+      'surfaces:',
+      '  cli:',
+      '    required_scenarios:',
+      '      - install-and-run',
+      '',
+    ].join('\n');
+    await withPolicyRoot(mergeGlobal, null, async (root) => {
+      const { io, stderr } = makeIo(root);
+      const code = await run(['--file', goodFile], io);
+      assert.equal(code, 2, `CORE_SCHEMA must leave << as unknown property; stderr=${stderr()}`);
+      assert.match(stderr(), /global policy schema-invalid/);
+    });
+  });
+
+  it('rejects repo policy YAML exceeding 8 MiB as torn policy (exit 1)', async () => {
+    const oversized = 'policy_version: "' + 'a'.repeat(8 * 1024 * 1024) + '"\n';
+    await withPolicyRoot(null, oversized, async (root) => {
+      const { io, stdout } = makeIo(root);
+      const code = await run(['--file', goodFile, '--explain'], io);
+      assert.equal(code, 1, `expected exit 1, got ${code}\n${stdout()}`);
+      assert.match(stdout(), /repo policy unreadable/);
+      assert.match(stdout(), /exceeds \d+-byte cap/);
+    });
+  });
+
+  it('does not expand YAML 1.1 << merge keys in repo policy (CORE_SCHEMA, exit 1)', async () => {
+    const mergeRepo = [
+      'policy_version: "1.0.0"',
+      'repo: mcp-tool-shop-org/dogfood-labs',
+      'enforcement:',
+      '  mode: required',
+      '  <<: &enf_src',
+      '    reason: "merged from anchor"',
+      'surfaces:',
+      '  cli:',
+      '    required_scenarios:',
+      '      - smoke',
+      '',
+    ].join('\n');
+    await withPolicyRoot(null, mergeRepo, async (root) => {
+      const { io, stdout } = makeIo(root);
+      const code = await run(['--file', goodFile, '--explain'], io);
+      assert.equal(code, 1, `CORE_SCHEMA must leave << as unknown property; stdout=${stdout()}`);
+      assert.match(stdout(), /repo policy unreadable/);
+      assert.match(stdout(), /schema-invalid/);
+    });
   });
 });

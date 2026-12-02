@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
+import { withoutGitLocation } from '../core/git-env.js';
 import { mapRepository } from '../core/index.js';
 import { buildArtifact, serializeArtifact } from './artifact.js';
 import { ignoredNotice, readBoundaryFile } from './boundary-file.js';
@@ -14,7 +15,7 @@ import { ENGINE } from './engine.js';
 import { formatFailure, formatNotice } from './errors.js';
 import { explainCommand } from './explain.js';
 import { gapsCommand } from './gaps.js';
-import { initCommand } from './init.js';
+import { initCommand, parseInitArgs } from './init.js';
 import { isEmptySuggestion, suggestBoundaries, suggestionLines } from './suggest.js';
 import { annotationLines, inActions, stepSummary, writeStepSummary } from './actions.js';
 import { buildEnvelope, hitsFromStatistics } from './divergence.js';
@@ -23,11 +24,91 @@ import { buildStatistics, parametersFrom, serializeStatistics, statisticsProblem
 import { writeArtifactSync } from './write.js';
 import { exportedRoot } from '../sidecar/map.js';
 
+const MAIN_HELP = [
+  'Usage: atlas <command> [options]',
+  '',
+  'Commands:',
+  '  init       Propose atlas/boundaries.yaml and ignore rules',
+  '  map        Map the tracked repository into atlas/',
+  '  check      Check the working tree against the committed map',
+  '  explain    Explain a file, directory, or part from the committed map',
+  '  gaps       Report test reach and code gaps from the committed map',
+  '  diff       Show structural changes since a base ref',
+  '  mcp        Start the MCP stdio server',
+  '',
+  'Options:',
+  '  -V, --version  Show the version',
+  '  -h, --help     Show this help',
+  '',
+  'Run `atlas <command> --help` for command options.',
+  '',
+].join('\n');
+
+const MCP_HELP = [
+  'Usage: atlas mcp [--repos <file>]',
+  '',
+  'Start the Atlas Model Context Protocol server on stdio.',
+  '',
+  'Options:',
+  '  --repos <file>  File listing repository roots to serve',
+  '  -h, --help      Show this help',
+  '',
+].join('\n');
+
+const MAP_HELP = [
+  'Usage: atlas map [--name <owner/repo>] [--baseline <dir>] [--divergence <path> [--previous <path>]]',
+  '',
+  'Map the tracked tree and write atlas/structure.json, statistics.json, README.md, and page.json.',
+  '',
+  'Options:',
+  '  --name <owner/repo>  Repository name when origin is absent or local',
+  '  --baseline <dir>     Directory holding a baseline structure.json',
+  '  --divergence <path>  Write divergence report JSON to <path>',
+  '  --previous <path>    Prior divergence report JSON (requires --divergence)',
+  '  -h, --help           Show this help',
+  '',
+].join('\n');
+
+const CHECK_HELP = [
+  'Usage: atlas check [--strict]',
+  '',
+  'Check the working tree against the committed atlas/ map.',
+  '',
+  'Options:',
+  '  --strict    Exit 1 if any notice is emitted',
+  '  -h, --help  Show this help',
+  '',
+].join('\n');
+
+const DIFF_HELP = [
+  'Usage: atlas diff --base <ref> [--json]',
+  '',
+  'Show structural changes between the map at --base and the working tree.',
+  '',
+  'Options:',
+  '  --base <ref>  Base git ref holding a committed map (required)',
+  '  --json        Print diff as JSON',
+  '  -h, --help    Show this help',
+  '',
+].join('\n');
+
+function printHelp(text) {
+  process.stdout.write(text);
+  return 0;
+}
+
 /**
  * @returns {number | Promise<number>} the exit code; `mcp` settles it when
  *   the host closes the server's input
  */
 export function main(argv, cwd) {
+  // F-9f069ad2: handle --help/-h at top level and in every subcommand.
+  if (argv[0] === '--help' || argv[0] === '-h') return printHelp(MAIN_HELP);
+  // F-b87c3b89: handle --version/-V at top level using ENGINE from ./engine.js.
+  if (argv[0] === '--version' || argv[0] === '-V') {
+    process.stdout.write(`${ENGINE}\n`);
+    return 0;
+  }
   if (argv[0] === 'init') return initAt(cwd, argv.slice(1));
   if (argv[0] === 'map') return mapCommand(cwd, argv.slice(1));
   if (argv[0] === 'check') return checkCommand(cwd, argv.slice(1));
@@ -44,6 +125,9 @@ export function main(argv, cwd) {
 // --repos <file>, the repositories the server answers for, read and checked
 // before it serves anything (docs/atlas-buildup.spec.md, slice AN).
 async function mcpCommand(cwd, argv) {
+  if (argv[0] === '--help' || argv[0] === '-h' || (argv[0] === '--repos' && argv.length >= 2 && (argv[2] === '--help' || argv[2] === '-h'))) {
+    return printHelp(MCP_HELP);
+  }
   if (argv.length > 0 && !(argv[0] === '--repos' && argv.length === 2 && argv[1] !== '')) {
     const got = argv[0] === '--repos' ? (argv.length < 2 ? '--repos with no file' : `${argv.slice(2).join(' ') || 'an empty file name'} after it`) : argv[0];
     process.stderr.write(`atlas: mcp takes only --repos <file>, got ${got}\nexit 2\n`);
@@ -73,6 +157,8 @@ function forCore(boundaries) {
 }
 
 function initAt(cwd, argv) {
+  const parsed = parseInitArgs(argv);
+  if (parsed.help || parsed.error) return initCommand(cwd, argv);
   const repo = repoRoot(cwd);
   if (!repo) return notARepository(cwd, 'init');
   return initCommand(repo, argv);
@@ -83,6 +169,9 @@ function initAt(cwd, argv) {
 // A tree exported without its git history is answered from the atlas/ it
 // holds, and says so.
 function explainAt(cwd, argv) {
+  if (argv.some((arg, i) => (arg === '--help' || arg === '-h') && argv[i - 1] !== '--ref')) {
+    return explainCommand(cwd, '', ['--help']);
+  }
   const repo = repoRoot(cwd);
   if (repo && !argv.includes('--ref') && unborn(repo)) return noCommit('explain');
   if (repo) return explainCommand(repo, showPrefix(cwd), argv);
@@ -94,6 +183,9 @@ function explainAt(cwd, argv) {
 // Gaps, like explain, reads only the committed artifacts; the repository's
 // name decides which house rules a suggestion cites.
 function gapsAt(cwd, argv) {
+  if (argv.some((arg, i) => (arg === '--help' || arg === '-h') && argv[i - 1] !== '--ref')) {
+    return gapsCommand(cwd, '', ['--help']);
+  }
   const repo = repoRoot(cwd);
   if (repo && !argv.includes('--ref') && unborn(repo)) return noCommit('gaps');
   if (repo) return gapsCommand(repo, showPrefix(cwd), argv, { repository: repositoryName(repo) });
@@ -112,6 +204,7 @@ function exportedPrefix(root, cwd) {
 export function mapCommand(cwd, argv = []) {
   const mapStarted = Date.now();
   const flags = parseMapArgs(argv);
+  if (flags.help) return printHelp(MAP_HELP);
   if (flags.error) return usage(flags.error);
   const repo = repoRoot(cwd);
   if (!repo) return notARepository(cwd, 'map');
@@ -225,8 +318,10 @@ export function writeMap(dir, { artifact, statistics, page }) {
 }
 
 export function checkCommand(cwd, argv = []) {
-  const unknown = argv.find((arg) => arg !== '--strict');
-  if (unknown !== undefined) return usage(`atlas: unknown argument ${unknown}; check takes --strict`);
+  for (const arg of argv) {
+    if (arg === '--help' || arg === '-h') return printHelp(CHECK_HELP);
+    if (arg !== '--strict') return usage(`atlas: unknown argument ${arg}; check takes --strict`);
+  }
   const strict = argv.includes('--strict');
   const repo = repoRoot(cwd);
   if (!repo) return notARepository(cwd, 'check');
@@ -409,6 +504,7 @@ function withNotices(notices, code, strict) {
  */
 export function diffCommand(cwd, argv = []) {
   const flags = parseDiffArgs(argv);
+  if (flags.help) return printHelp(DIFF_HELP);
   if (flags.error) return usage(flags.error);
   const repo = repoRoot(cwd);
   if (!repo) return notARepository(cwd, 'diff');
@@ -459,14 +555,19 @@ function notARepository(cwd, command) {
   return 2;
 }
 
+// F-639b9eb5: strip git location variables so every CLI git query targets its explicit cwd.
+function git(cwd, args, options = {}) {
+  return spawnSync('git', args, { cwd, encoding: 'utf8', env: withoutGitLocation(process.env), ...options });
+}
+
 /**
  * Whether the repository has no commit yet: HEAD names a branch that does
  * not exist. A map is stamped with HEAD and read at HEAD, so there is none to
  * make or read. init is the one command that runs before a first commit.
  */
 function unborn(repo) {
-  if (spawnSync('git', ['rev-parse', '--verify', '--quiet', 'HEAD^{commit}'], { cwd: repo, encoding: 'utf8' }).status === 0) return false;
-  return spawnSync('git', ['symbolic-ref', '--quiet', 'HEAD'], { cwd: repo, encoding: 'utf8' }).status === 0;
+  if (git(repo, ['rev-parse', '--verify', '--quiet', 'HEAD^{commit}']).status === 0) return false;
+  return git(repo, ['symbolic-ref', '--quiet', 'HEAD']).status === 0;
 }
 
 // explain and gaps given --ref read that ref's map, which a clone that has
@@ -490,6 +591,7 @@ function parseMapArgs(argv) {
   let baseline = null;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
+    if (arg === '--help' || arg === '-h') return { help: true };
     if (arg === '--name') {
       name = argv[i + 1];
       if (!name || !REPOSITORY_NAME.test(name) || name.split('/').some((part) => /^\.+$/.test(part))) {
@@ -542,6 +644,7 @@ function parseDiffArgs(argv) {
   let json = false;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
+    if (arg === '--help' || arg === '-h') return { help: true };
     if (arg === '--base') {
       base = argv[i + 1];
       if (!base || base.startsWith('-')) return { error: 'atlas: --base needs a ref, such as --base origin/main' };
@@ -555,7 +658,7 @@ function parseDiffArgs(argv) {
 
 /** The org/repo a GitHub origin names, or null for any other origin or none. */
 export function repositoryName(repo) {
-  const result = spawnSync('git', ['remote', 'get-url', 'origin'], { cwd: repo, encoding: 'utf8' });
+  const result = git(repo, ['remote', 'get-url', 'origin']);
   if (result.status !== 0) return null;
   const match = /github\.com[:/]([^/\s]+)\/([^/\s]+?)(?:\.git)?\s*$/i.exec(result.stdout.trim());
   if (!match) return null;
@@ -569,10 +672,10 @@ export function repositoryName(repo) {
  * default is not main is not sent to a branch it does not have.
  */
 function defaultBranch(repo) {
-  const remote = spawnSync('git', ['symbolic-ref', '--quiet', 'refs/remotes/origin/HEAD'], { cwd: repo, encoding: 'utf8' });
+  const remote = git(repo, ['symbolic-ref', '--quiet', 'refs/remotes/origin/HEAD']);
   const named = remote.status === 0 ? /^refs\/remotes\/origin\/(.+)$/.exec(remote.stdout.trim()) : null;
   if (named) return named[1];
-  const current = spawnSync('git', ['symbolic-ref', '--quiet', '--short', 'HEAD'], { cwd: repo, encoding: 'utf8' });
+  const current = git(repo, ['symbolic-ref', '--quiet', '--short', 'HEAD']);
   const branch = current.status === 0 ? current.stdout.trim() : '';
   return branch || 'main';
 }
@@ -622,7 +725,7 @@ const UNTRACKED_NAMED = 5;
  * track it yet.
  */
 function untrackedWarning(repo) {
-  const result = spawnSync('git', ['ls-files', '--others', '--exclude-standard', '-z'], { cwd: repo, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const result = git(repo, ['ls-files', '--others', '--exclude-standard', '-z'], { maxBuffer: 64 * 1024 * 1024 });
   if (result.status !== 0) return '';
   const paths = result.stdout.split('\0').filter((path) => path !== '' && path !== 'atlas' && !path.startsWith('atlas/')).sort(cmpPaths);
   if (paths.length === 0) return '';
@@ -640,15 +743,11 @@ function cmpPaths(a, b) {
 }
 
 function committedAtHead(repo, path) {
-  return spawnSync('git', ['cat-file', '-e', `HEAD:${path}`], { cwd: repo, encoding: 'utf8' }).status === 0;
+  return git(repo, ['cat-file', '-e', `HEAD:${path}`]).status === 0;
 }
 
 function committedJson(repo, path) {
-  const result = spawnSync('git', ['show', '--no-textconv', `HEAD:${path}`], {
-    cwd: repo,
-    encoding: 'utf8',
-    maxBuffer: 64 * 1024 * 1024,
-  });
+  const result = git(repo, ['show', '--no-textconv', `HEAD:${path}`], { maxBuffer: 64 * 1024 * 1024 });
   if (result.status !== 0) return null;
   try {
     return JSON.parse(result.stdout);
@@ -660,18 +759,18 @@ function committedJson(repo, path) {
 }
 
 function repoRoot(cwd) {
-  const result = spawnSync('git', ['rev-parse', '--show-toplevel'], { cwd, encoding: 'utf8' });
+  const result = git(cwd, ['rev-parse', '--show-toplevel']);
   if (result.status !== 0) return null;
   return result.stdout.trim();
 }
 
 function showPrefix(cwd) {
-  const result = spawnSync('git', ['rev-parse', '--show-prefix'], { cwd, encoding: 'utf8' });
+  const result = git(cwd, ['rev-parse', '--show-prefix']);
   return result.status === 0 ? result.stdout.trim() : '';
 }
 
 function head(repo) {
-  const result = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8' });
+  const result = git(repo, ['rev-parse', 'HEAD']);
   if (result.status !== 0) return null;
   return result.stdout.trim();
 }

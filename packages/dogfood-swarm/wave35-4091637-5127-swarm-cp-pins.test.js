@@ -83,7 +83,8 @@ import { openDb, closeDb, openMemoryDb } from './db/connection.js';
 import { buildSummary } from './commands/collect.js';
 import { formatReceiptMarkdown } from './commands/receipt.js';
 import { formatStatus } from './commands/status.js';
-import { formatHistory } from './commands/history.js';
+import { formatHistory, pad, truncate } from './commands/history.js';
+import { displayWidth } from './lib/display-width.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CLI_PATH = join(__dirname, 'cli.js');
@@ -378,5 +379,54 @@ describe('F-4e4b88f7 — `swarm history` fixed-column contract holds for a long 
     assert.equal(rowLine.indexOf('2026-07-17 05:00:00'), whenColOffset, 'WHEN column must align with the header');
     assert.match(rowLine, /normal collect$/, 'REASON must render in full, uncorrupted');
     assert.doesNotMatch(rowLine, /\.\.\./, 'a short status name must never be truncated');
+  });
+});
+
+// ──────────────────────────────────────────────────────────────
+// F-62a94719 — history.js pad()/truncate() use displayWidth + escape-safe slice
+// ──────────────────────────────────────────────────────────────
+
+/** @pins F-62a94719 */
+describe('F-62a94719 — commands/history.js pad() and truncate() handle wide/combining Unicode and escape boundaries', () => {
+  it('pad() measures display columns so CJK wide glyphs and combining marks keep table columns aligned', () => {
+    const wide = pad('中文', 8);
+    assert.equal(displayWidth(wide), 8, `wide CJK cell must span 8 display columns: ${JSON.stringify(wide)}`);
+    assert.equal(wide, '中文    ', 'two 2-col glyphs (4 cols) + 4 trailing spaces = 8 display columns');
+
+    const combining = pad('e\u0301clair', 8);
+    assert.equal(displayWidth(combining), 8, `combining accent must count 0 columns: ${JSON.stringify(combining)}`);
+    assert.equal(combining, 'e\u0301clair  ');
+
+    const clippedWide = pad('漢字テストabc', 6);
+    assert.equal(displayWidth(clippedWide), 6, `truncated CJK cell padded back to 6 cols: ${JSON.stringify(clippedWide)}`);
+    assert.equal(clippedWide, '漢... ');
+  });
+
+  it('formatHistory keeps WHEN/REASON column display widths aligned across wide-glyph statuses', () => {
+    const text = formatHistory({
+      wave: { id: 1, run_id: 'r1', wave_number: 1, phase: 'health-audit-a', status: 'collected' },
+      events: [
+        { from_status: 'dispatched', to_status: 'collected', created_at: '2026-07-17 05:00:00', reason: 'normal' },
+        { from_status: '状態漢字', to_status: 'collected', created_at: '2026-07-17 05:01:00', reason: 'wide status' },
+      ],
+    });
+    const lines = text.split('\n');
+    const header = lines.find((l) => l.startsWith('FROM'));
+    const row1 = lines.find((l) => l.includes('05:00:00'));
+    const row2 = lines.find((l) => l.includes('05:01:00'));
+    assert.equal(displayWidth(header.slice(0, header.indexOf('WHEN'))), displayWidth(row1.slice(0, row1.indexOf('2026-07-17 05:00:00'))));
+    assert.equal(displayWidth(header.slice(0, header.indexOf('WHEN'))), displayWidth(row2.slice(0, row2.indexOf('2026-07-17 05:01:00'))));
+  });
+
+  it('truncate() backs up past dangling \\xHH, \\uHHHH, \\u{H+}, and trailing \\ prefixes before appending ...', () => {
+    assert.equal(truncate('a'.repeat(56) + '\\x1b' + 'ZZZ', 60), 'a'.repeat(56) + '...');
+    assert.equal(truncate('b'.repeat(54) + '\\u202e' + 'ZZZ', 60), 'b'.repeat(54) + '...');
+    assert.equal(truncate('c'.repeat(52) + '\\u{e0041}' + 'ZZZ', 60), 'c'.repeat(52) + '...');
+    assert.equal(truncate('d'.repeat(56) + '\\n' + 'ZZZ', 60), 'd'.repeat(56) + '...');
+  });
+
+  it('truncate() preserves complete escaped backslash pairs (\\\\) instead of stripping valid backslashes', () => {
+    const out = truncate('a'.repeat(15) + '\\\\' + 'xZZZZ', 20);
+    assert.equal(out, 'a'.repeat(15) + '\\\\' + '...');
   });
 });

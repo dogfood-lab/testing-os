@@ -48,6 +48,7 @@ import { openDb, openMemoryDb, closeDb } from './db/connection.js';
 import { SCHEMA_VERSION } from './db/schema.js';
 import { saveDomainDraft, freezeDomains, aredomainsFrozen } from './lib/domains.js';
 import { createWorktree, cleanupAllWorktrees } from './lib/worktree.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 function seedRun(db, runId, domains) {
   db.prepare('INSERT INTO runs (id, repo, local_path, commit_sha) VALUES (?, ?, ?, ?)')
@@ -202,10 +203,10 @@ describe('sm-p-003 — worktree cleanup failures emit a forensic NDJSON row', ()
 
   function initRepo() {
     const root = mkdtempSync(join(tmpdir(), 'smp3-'));
-    const git = (args) => execFileSync('git', args, { cwd: root, stdio: ['pipe', 'pipe', 'pipe'] });
+    const git = (args) => execFileSync('git', args, { cwd: root, env: cleanGitEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
     git(['init', '-q']);
-    git(['config', 'user.email', 't@t.t']);
-    git(['config', 'user.name', 't']);
+    git(['config', '--local', 'user.email', 't@t.t']);
+    git(['config', '--local', 'user.name', 't']);
     git(['commit', '--allow-empty', '-q', '-m', 'root']);
     return root;
   }

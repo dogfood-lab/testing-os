@@ -52,8 +52,8 @@
  */
 
 import {
-  existsSync, lstatSync, mkdirSync, readdirSync, realpathSync, rmSync,
-  rmdirSync, symlinkSync, unlinkSync,
+  cpSync, existsSync, lstatSync, mkdirSync, readdirSync, realpathSync, rmSync,
+  rmdirSync, statSync, symlinkSync, unlinkSync,
 } from 'node:fs';
 import { dirname, isAbsolute, join, relative, sep } from 'node:path';
 import { readBoundedJson } from './bounded-json-read.js';
@@ -277,6 +277,140 @@ export function provisionWorkspaceLinks(worktreePath) {
     unsupportedPatterns: enumeration.unsupportedPatterns,
     skipped: enumeration.skipped,
   };
+}
+
+function collectExportPaths(node, out = []) {
+  if (typeof node === 'string') {
+    out.push(node);
+  } else if (Array.isArray(node)) {
+    for (const item of node) collectExportPaths(item, out);
+  } else if (node && typeof node === 'object') {
+    for (const value of Object.values(node)) collectExportPaths(value, out);
+  }
+  return out;
+}
+
+function collectManifestEntrypoints(manifest) {
+  const out = [];
+  for (const key of ['main', 'module', 'types', 'typings']) {
+    if (typeof manifest[key] === 'string') out.push(manifest[key]);
+  }
+  if (manifest.exports !== undefined) {
+    collectExportPaths(manifest.exports, out);
+  }
+  return out;
+}
+
+/**
+ * F-c156c466: Copy missing gitignored workspace build output directories
+ * (such as `packages/schemas/dist/`) from `repoPath` into `worktreePath`.
+ *
+ * `git worktree add` materializes tracked files only, so a workspace package
+ * whose `main`/`exports` point into a gitignored build directory fails with
+ * `ERR_MODULE_NOT_FOUND` in an isolated worktree even though `provisionWorkspaceLinks()`
+ * links `node_modules/<name>` to `<worktree>/<pkg>` and `repoPath` already has
+ * the built output. Copies via `cpSync(srcDir, destDir, { recursive: true })`
+ * rather than symlinking into `repoPath`, keeping `checkWorkspaceRealpathContainment()`
+ * strictly inside `worktreePath` and leaving any agent rebuild isolated.
+ *
+ * @param {string} repoPath
+ * @param {string} worktreePath
+ * @returns {{
+ *   copied: Array<{ name: string, dir: string, srcDir: string, destDir: string }>,
+ * }}
+ */
+export function provisionWorkspaceBuildOutputs(repoPath, worktreePath) {
+  const enumeration = enumerateWorkspacePackages(worktreePath);
+  if (!enumeration) return { copied: [] };
+
+  let repoReal;
+  let wtReal;
+  try {
+    repoReal = realpathSync(repoPath);
+    wtReal = realpathSync(worktreePath);
+  } catch {
+    return { copied: [] };
+  }
+
+  const copied = [];
+  const seenDestDirs = new Set();
+
+  for (const ws of enumeration.workspaces) {
+    const relWs = relative(worktreePath, ws.dir);
+    if (!relWs || relWs.startsWith('..') || isAbsolute(relWs)) continue;
+    let wsReal;
+    try {
+      wsReal = realpathSync(ws.dir);
+    } catch {
+      continue;
+    }
+    if (!isUnderRoot(wsReal, wtReal)) continue;
+
+    const repoWsDir = join(repoPath, relWs);
+    if (!existsSync(repoWsDir)) continue;
+
+    let manifest;
+    try {
+      manifest = readBoundedJson(join(ws.dir, 'package.json'));
+    } catch {
+      continue;
+    }
+    if (!manifest || typeof manifest !== 'object') continue;
+
+    const entrypoints = collectManifestEntrypoints(manifest);
+    for (const rawEntry of entrypoints) {
+      const cleaned = rawEntry.replace(/\\/g, '/').replace(/^\.\//, '');
+      if (!cleaned || cleaned.startsWith('/') || isAbsolute(rawEntry)) continue;
+      const rawSegments = cleaned.split('/').filter(s => s !== '' && s !== '.');
+      if (rawSegments.length < 2) continue;
+      if (rawSegments.some(s => s === '..' || s === '.git' || s === 'node_modules')) continue;
+
+      const dirSegments = [];
+      for (const seg of rawSegments.slice(0, -1)) {
+        if (seg.includes('*')) break;
+        dirSegments.push(seg);
+      }
+      if (dirSegments.length === 0) continue;
+
+      for (let i = 0; i < dirSegments.length; i++) {
+        const prefix = dirSegments.slice(0, i + 1);
+        const destDir = join(ws.dir, ...prefix);
+        if (lstatSync(destDir, { throwIfNoEntry: false })) {
+          continue;
+        }
+        if (seenDestDirs.has(destDir)) break;
+
+        const srcDir = join(repoWsDir, ...prefix);
+        let srcStat;
+        try {
+          srcStat = statSync(srcDir);
+        } catch {
+          break;
+        }
+        if (!srcStat.isDirectory()) break;
+
+        let srcReal;
+        try {
+          srcReal = realpathSync(srcDir);
+        } catch {
+          break;
+        }
+        if (!isUnderRoot(srcReal, repoReal)) break;
+
+        seenDestDirs.add(destDir);
+        cpSync(srcDir, destDir, { recursive: true });
+        copied.push({
+          name: ws.name,
+          dir: prefix.join('/'),
+          srcDir,
+          destDir,
+        });
+        break;
+      }
+    }
+  }
+
+  return { copied };
 }
 
 /**

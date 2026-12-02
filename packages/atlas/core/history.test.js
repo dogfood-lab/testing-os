@@ -1,10 +1,11 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { afterEach, describe, it } from 'node:test';
-import { decideFloor, loadHistory } from './history.js';
+import { withoutGitLocation } from './git-env.js';
+import { analyzeHistory, decideFloor, loadHistory, readAuthorship, readCommits } from './history.js';
 
 const roots = [];
 const params = {
@@ -24,7 +25,7 @@ afterEach(() => {
 });
 
 function git(cwd, args) {
-  const result = spawnSync('git', args, { cwd, encoding: 'utf8' });
+  const result = spawnSync('git', args, { cwd, encoding: 'utf8', env: withoutGitLocation(process.env) });
   if (result.status !== 0) throw new Error(`${args.join(' ')}\n${result.stderr || result.stdout}`);
   return result.stdout.trim();
 }
@@ -34,8 +35,6 @@ function repo() {
   roots.push(root);
   git(root, ['init']);
   git(root, ['config', 'core.autocrlf', 'false']);
-  git(root, ['config', 'user.email', 'atlas@example.com']);
-  git(root, ['config', 'user.name', 'atlas']);
   return root;
 }
 
@@ -54,7 +53,7 @@ function reachDepth(root) {
 function commit(root, paths) {
   for (const [path, text] of Object.entries(paths)) write(root, path, text);
   git(root, ['add', '-A']);
-  git(root, ['commit', '-m', 'change']);
+  git(root, ['-c', 'user.email=atlas@example.com', '-c', 'user.name=atlas', 'commit', '-m', 'change']);
   return git(root, ['rev-parse', 'HEAD']);
 }
 
@@ -100,7 +99,7 @@ describe('git history', () => {
     git(root, ['checkout', branch]);
     const side = git(root, ['rev-parse', 'side']);
     commit(root, { 'b.txt': 'b\n' });
-    git(root, ['merge', '--no-ff', side, '-m', 'merge']);
+    git(root, ['-c', 'user.email=atlas@example.com', '-c', 'user.name=atlas', 'merge', '--no-ff', side, '-m', 'merge']);
     const merge = git(root, ['rev-parse', 'HEAD']);
     const history = loadHistory(root, params);
     const churn = history.churn.find((file) => file.path === 'a.txt');
@@ -187,11 +186,43 @@ describe('git history', () => {
     commit(root, { 'a.txt': 'one\n' });
     commit(root, { 'a.txt': 'one\ntwo\n' });
     git(root, ['mv', 'a.txt', 'b.txt']);
-    git(root, ['commit', '-m', 'rename']);
+    git(root, ['-c', 'user.email=atlas@example.com', '-c', 'user.name=atlas', 'commit', '-m', 'rename']);
     commit(root, { 'b.txt': 'one\ntwo\nthree\n' });
     const history = loadHistory(root, params);
     const churn = history.churn.find((file) => file.path === 'b.txt');
     assert.ok(churn.commits >= 4);
     assert.equal(history.churn.some((file) => file.path === 'a.txt'), false);
+  });
+
+  /** @pins F-3025a052 */
+  it('sorts churn deterministically across equal and distinct paths', () => {
+    const analyzed = analyzeHistory(
+      [
+        { hash: '1', parents: [], files: [{ path: 'z.js', added: 1, deleted: 0 }, { path: 'a.js', added: 1, deleted: 0 }] },
+        { hash: '2', parents: [], files: [{ path: 'm.js', added: 2, deleted: 1 }, { path: 'a.js', added: 1, deleted: 0 }] },
+      ],
+      { ...params, inScope: 3 },
+    );
+    assert.deepEqual(analyzed.churn.map((entry) => entry.path), ['a.js', 'm.js', 'z.js']);
+  });
+
+  /** @pins F-06ad92de */
+  it('rejects option-like or malformed start values in readCommits and readAuthorship without writing files', () => {
+    const root = repo();
+    commit(root, { 'a.js': 'v1\n' });
+    commit(root, { 'b.js': 'v2\n' });
+    const commits = readCommits(root, { start: 'HEAD~1' });
+    assert.equal(commits.length, 1);
+    assert.equal(commits[0].files[0].path, 'b.js');
+    const authored = readAuthorship(root, { start: 'HEAD~1' });
+    assert.equal(authored.commits.length, 1);
+    assert.deepEqual(authored.commits[0].paths, ['b.js']);
+
+    const injected = join(root, 'injected.txt');
+    for (const badStart of [`--output=${injected}`, '-n1', ' --output=evil', 'HEAD --output=evil', 'HEAD\n--output=evil', 'a..b']) {
+      assert.equal(readCommits(root, { start: badStart }), null, JSON.stringify(badStart));
+      assert.equal(readAuthorship(root, { start: badStart }), null, JSON.stringify(badStart));
+      assert.equal(existsSync(injected), false, `git log must not write ${injected}`);
+    }
   });
 });

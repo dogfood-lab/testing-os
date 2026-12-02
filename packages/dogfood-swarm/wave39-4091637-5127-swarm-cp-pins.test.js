@@ -576,3 +576,21 @@ describe('F-338c8c46 — splitExpiredNotes: T3 "listed as EXPIRED, not silently 
     assert.equal(active.length, 0);
   });
 });
+
+/** @pins F-698ec829 */
+describe('F-698ec829 — validateNote rejects enforced_by paths escaping repoRoot', () => {
+  it('refuses .. traversal and absolute paths in note.enforced_by with ROADMAP_ENFORCER_OUTSIDE_REPO', () => {
+    for (const badPath of ['../../etc/passwd', '/etc/passwd', 'C:\\Windows\\System32\\cmd.exe']) {
+      assert.throws(
+        () => readOperatorNotes('/repo', {
+          existsSyncFn: () => true,
+          readFileSyncFn: () => JSON.stringify([
+            { kind: 'invariant', text: 'must stay in repo', enforced_by: badPath },
+          ]),
+        }),
+        (e) => e.code === 'ROADMAP_ENFORCER_OUTSIDE_REPO',
+        `expected ROADMAP_ENFORCER_OUTSIDE_REPO for ${badPath}`,
+      );
+    }
+  });
+});

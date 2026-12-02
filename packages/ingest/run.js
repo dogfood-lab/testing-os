@@ -17,6 +17,7 @@
  * - regenerate indexes
  */
 
+import { realpathSync } from 'node:fs';
 import { resolve, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
@@ -871,7 +872,16 @@ Standalone audit verbs (no submission, no stdin, no --provenance):
 Exit codes:
   0  success     1  integrity/audit break     2  operator error (flags / IO / JSON)`;
 
-const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(__dirname, 'run.js');
+// F-ea3ef126: resolve symlinks on process.argv[1] so symlinked CLI invocations execute.
+const isMain = (() => {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return realpathSync(resolve(entry)) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return resolve(entry) === fileURLToPath(import.meta.url);
+  }
+})();
 
 if (isMain) {
   const args = process.argv.slice(2);

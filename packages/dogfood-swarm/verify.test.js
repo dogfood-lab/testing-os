@@ -13,8 +13,10 @@
 import { describe, it, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { stripComments } from './test-support/strip-comments.js';
 
@@ -25,10 +27,12 @@ import { rustAdapter } from './lib/verify/adapters/rust.js';
 import { godotAdapter } from './lib/verify/adapters/godot.js';
 
 // ── Registry ──
-import { probeAll, selectAdapter, listAdapters } from './lib/verify/registry.js';
+import { probeAll, selectAdapter, listAdapters, runVerification } from './lib/verify/registry.js';
+import { formatVerify } from './commands/verify.js';
 
 // ── Runner ──
 import { runStep } from './lib/verify/runner.js';
+import { escapeCmdExeArg, buildCmdExeCommand } from './lib/win-cmd.js';
 
 // ── Control plane integration ──
 import { openMemoryDb } from './db/connection.js';
@@ -123,7 +127,7 @@ function makeEmptyFixture(parent) {
 
 describe('Runner — runStep', () => {
   it('captures passing command', () => {
-    const result = runStep('.', { name: 'echo', cmd: 'node', args: ['-e', '"process.exit(0)"'] });
+    const result = runStep('.', { name: 'echo', cmd: 'node', args: ['-e', 'process.exitCode=0'] });
     assert.equal(result.passed, true);
     assert.equal(result.exit_code, 0);
     assert.ok(result.duration_ms >= 0);
@@ -131,18 +135,25 @@ describe('Runner — runStep', () => {
   });
 
   it('captures failing command', () => {
-    const result = runStep('.', { name: 'fail', cmd: 'node', args: ['-e', '"process.exit(1)"'] });
+    const result = runStep('.', { name: 'fail', cmd: 'node', args: ['-e', 'process.exitCode=1'] });
     assert.equal(result.passed, false);
     assert.equal(result.exit_code, 1);
   });
 
   it('captures stdout', () => {
-    const result = runStep('.', { name: 'out', cmd: 'node', args: ['-e', '"console.log(42)"'] });
-    assert.ok(result.stdout.includes('42'));
+    const dir = mkdtempSync(join(tmpdir(), 'verify-step-out-'));
+    const script = join(dir, 'out.mjs');
+    writeFileSync(script, 'console.log(42);\n', 'utf-8');
+    try {
+      const result = runStep('.', { name: 'out', cmd: 'node', args: [script] });
+      assert.ok(result.stdout.includes('42'));
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('marks optional flag', () => {
-    const result = runStep('.', { name: 'opt', cmd: 'node', args: ['-e', '"process.exit(1)"'], optional: true });
+    const result = runStep('.', { name: 'opt', cmd: 'node', args: ['-e', 'process.exitCode=1'], optional: true });
     assert.equal(result.passed, false);
     assert.equal(result.optional, true);
   });
@@ -509,6 +520,89 @@ describe('Node adapter — commands', () => {
   });
 });
 
+/** @pins F-88c82390 */
+describe('F-88c82390 — skip verification includes duration_ms and formatVerify omits missing duration', () => {
+  it('runVerification() sets duration_ms: 0 on unmatched repo skip, and formatVerify never prints undefinedms', () => {
+    const empty = mkdtempSync(join(tmpdir(), 'verify-skip-dur-'));
+    try {
+      const res = runVerification(empty);
+      assert.equal(res.verdict, 'skip');
+      assert.equal(res.duration_ms, 0);
+      const rendered = formatVerify(res);
+      assert.doesNotMatch(rendered, /undefinedms/);
+      assert.match(rendered, /Duration: 0ms/);
+      const partialRendered = formatVerify({ verdict: 'skip', adapter: null, probe: null, steps: [] });
+      assert.doesNotMatch(partialRendered, /undefinedms/);
+    } finally {
+      rmSync(empty, { recursive: true, force: true });
+    }
+  });
+});
+
+/** @pins F-f5fd1689 */
+describe('F-f5fd1689 — runStep runs without DEP0190 and executes Windows .cmd shims safely', () => {
+  it('spawning runStep in a fresh Node process emits no DEP0190 warning (and resolves npm .cmd on win32)', () => {
+    const runnerUrl = pathToFileURL(join(dirname(fileURLToPath(import.meta.url)), 'lib', 'verify', 'runner.js')).href;
+    const probeDir = mkdtempSync(join(tmpdir(), 'verify-dep0190-'));
+    const probeScript = join(probeDir, 'probe.mjs');
+    writeFileSync(
+      probeScript,
+      [
+        `import { runStep } from ${JSON.stringify(runnerUrl)};`,
+        `const r1 = runStep(process.cwd(), { name: 'node-ok', cmd: 'node', args: ['-e', 'process.exitCode=0'] });`,
+        `if (!r1.passed) process.exit(2);`,
+        `const r2 = runStep(process.cwd(), { name: 'npm-ver', cmd: 'npm', args: ['--version'] });`,
+        `if (!r2.passed || !/\\d+\\.\\d+/.test(r2.stdout)) process.exit(3);`,
+      ].join('\n'),
+      'utf-8',
+    );
+    try {
+      const r = spawnSync(process.execPath, [probeScript], { encoding: 'utf-8' });
+      assert.equal(r.status, 0, `probe exited ${r.status}; stderr=${r.stderr}`);
+      assert.doesNotMatch(r.stderr, /DEP0190/, `DEP0190 must not be emitted; stderr=${r.stderr}`);
+    } finally {
+      rmSync(probeDir, { recursive: true, force: true });
+    }
+  });
+
+  it('strips coordinator-ambient SWARM_DB and SWARM_WORKTREE_ROOT from target verification steps', () => {
+    const runnerUrl = pathToFileURL(join(dirname(fileURLToPath(import.meta.url)), 'lib', 'verify', 'runner.js')).href;
+    const probeDir = mkdtempSync(join(tmpdir(), 'verify-env-strip-'));
+    const childScript = join(probeDir, 'child.mjs');
+    const runnerScript = join(probeDir, 'run.mjs');
+    writeFileSync(
+      childScript,
+      'console.log(JSON.stringify({ db: process.env.SWARM_DB ?? null, wt: process.env.SWARM_WORKTREE_ROOT ?? null }));\n',
+      'utf-8',
+    );
+    writeFileSync(
+      runnerScript,
+      [
+        `import { runStep } from ${JSON.stringify(runnerUrl)};`,
+        `const res = runStep(process.cwd(), { name: 'test', cmd: 'node', args: [${JSON.stringify(childScript)}] });`,
+        `if (!res.passed) process.exit(2);`,
+        `process.stdout.write(res.stdout);`,
+      ].join('\n'),
+      'utf-8',
+    );
+    try {
+      const r = spawnSync(process.execPath, [runnerScript], {
+        encoding: 'utf-8',
+        env: {
+          ...process.env,
+          SWARM_DB: join(probeDir, 'live-control-plane.db'),
+          SWARM_WORKTREE_ROOT: join(probeDir, 'live-worktrees'),
+        },
+      });
+      assert.equal(r.status, 0, `probe exited ${r.status}; stderr=${r.stderr}`);
+      const parsed = JSON.parse(r.stdout.trim());
+      assert.deepEqual(parsed, { db: null, wt: null });
+    } finally {
+      rmSync(probeDir, { recursive: true, force: true });
+    }
+  });
+});
+
 describe('Python adapter — commands', () => {
   it('produces correct default steps', () => {
     const steps = pythonAdapter.commands();
@@ -524,5 +618,47 @@ describe('Rust adapter — commands', () => {
     const names = steps.map(s => s.name);
     assert.ok(names.includes('check'));
     assert.ok(names.includes('test'));
+  });
+});
+
+/** @pins F-64928826 */
+describe('F-64928826 — escapeCmdExeArg doubles backslashes before closing quote prior to % or !', () => {
+  it('doubles backslashes before closing quote when % or ! follows one or more backslashes', () => {
+    assert.equal(escapeCmdExeArg('a\\%b'), '"a\\\\"^%"b"');
+    assert.equal(escapeCmdExeArg('\\%b'), '"\\\\"^%"b"');
+    assert.equal(escapeCmdExeArg('a\\!b'), '"a\\\\"^!"b"');
+    assert.equal(escapeCmdExeArg('a\\\\%b'), '"a\\\\\\\\"^%"b"');
+    assert.equal(escapeCmdExeArg('a\\%'), '"a\\\\"^%');
+  });
+
+  it('preserves backslash+% and backslash+! args across cmd.exe /d /s /c shim round-trip without swallowing subsequent args', () => {
+    if (process.platform !== 'win32') return;
+    const probeDir = mkdtempSync(join(tmpdir(), 'win-cmd-bs-pct-'));
+    const capturePath = join(probeDir, 'argv.json');
+    const receiverScript = join(probeDir, 'recv.cjs');
+    const shimPath = join(probeDir, 'shim.cmd');
+    writeFileSync(
+      receiverScript,
+      `require('fs').writeFileSync(${JSON.stringify(capturePath)}, JSON.stringify(process.argv.slice(2)));\n`,
+      'utf-8',
+    );
+    writeFileSync(
+      shimPath,
+      `@echo off\r\n"${process.execPath}" "${receiverScript}" %*\r\n`,
+      'utf-8',
+    );
+    const inputArgs = ['a\\%b', 'SECOND', '\\%!x', 'a\\!b', 'THIRD'];
+    try {
+      const cmdStr = buildCmdExeCommand(shimPath, inputArgs);
+      const r = spawnSync('cmd.exe', ['/d', '/s', '/c', cmdStr], {
+        windowsVerbatimArguments: true,
+        encoding: 'utf-8',
+      });
+      assert.equal(r.status, 0, `cmd.exe exited ${r.status}; stderr=${r.stderr}`);
+      const captured = JSON.parse(readFileSync(capturePath, 'utf-8'));
+      assert.deepEqual(captured, inputArgs);
+    } finally {
+      rmSync(probeDir, { recursive: true, force: true });
+    }
   });
 });

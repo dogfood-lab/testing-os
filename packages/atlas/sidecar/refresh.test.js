@@ -277,6 +277,30 @@ describe('atlas_refresh with a worker the test finishes', () => {
     assert.equal(existsSync(workers[0].out), false);
     assert.deepEqual(readdirSync(first.cache), []);
   });
+
+  /** @pins F-3025a052 */
+  it('prunes older snapshots deterministically even when multiple snapshots lack snapshot.json', async () => {
+    const repo = repository();
+    const cache = directory('atlas-refresh-cache-');
+    const { workers, spawnWorker } = handDriven();
+    const refresher = createRefresher({ spawnWorker, env: cacheEnv(cache) });
+    const tools = createTools({ refresher });
+    const cacheDir = refresher.cacheDir(repo);
+    mkdirSync(cacheDir, { recursive: true });
+    for (const ch of ['a', 'b', 'c', 'd']) {
+      mkdirSync(join(cacheDir, ch.repeat(40)), { recursive: true });
+    }
+    const dated = 'e'.repeat(40);
+    mkdirSync(join(cacheDir, dated), { recursive: true });
+    writeFileSync(join(cacheDir, dated, 'snapshot.json'), `${JSON.stringify({ finishedAt: '2025-01-01T00:00:00.000Z' })}\n`);
+    const head = git(repo, ['rev-parse', 'HEAD']);
+    const started = refreshOf(await tools.callTool('atlas_refresh', {}, { roots: [], cwd: repo }));
+    assert.equal(started.state, 'started');
+    workers[0].finish();
+    const done = refreshOf(await tools.callTool('atlas_refresh', {}, { roots: [], cwd: repo }));
+    assert.equal(done.state, 'done');
+    assert.deepEqual(readdirSync(cacheDir).sort(), ['a'.repeat(40), dated, head].sort());
+  });
 });
 
 describe('atlas_refresh through the SDK client', () => {

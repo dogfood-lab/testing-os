@@ -202,7 +202,70 @@ describe('atlas init', () => {
       ['packages/lib', 'vendor/lib'],
     );
   });
+
+  /** @pins F-60d74bc7 */
+  it('prints help on --help/-h and rejects unknown flags or positionals on stderr without mutating files', () => {
+    const root = scratch();
+    cpSync(FLAT, root, { recursive: true });
+    writeFileSync(join(root, '.prettierignore'), 'dist/\n');
+    writeJson(join(root, 'package.json'), { name: 'flat', devDependencies: { prettier: '^3.0.0' } });
+    commitTree(root);
+
+    const beforeIgnore = readFileSync(join(root, '.prettierignore'), 'utf8');
+    for (const flag of ['--help', '-h']) {
+      const help = atlas(root, ['init', flag]);
+      assert.equal(help.status, 0, help.stdout + help.stderr);
+      assert.match(help.stdout, /Usage: atlas init \[--force\]/);
+      assert.match(help.stdout, /--force/);
+      assert.equal(help.stderr, '');
+      assert.equal(existsBoundaries(root), false);
+      assert.equal(readFileSync(join(root, '.prettierignore'), 'utf8'), beforeIgnore);
+    }
+
+    for (const bad of [['--dry-run'], ['--froce'], ['extra'], ['--force', '--bogus']]) {
+      const res = atlas(root, ['init', ...bad]);
+      assert.equal(res.status, 2, bad.join(' '));
+      assert.equal(res.stdout, '', bad.join(' '));
+      const arg = bad.at(-1);
+      assert.equal(res.stderr, `atlas: unknown argument ${arg}; init takes --force\nexit 2\n`);
+      assert.equal(existsBoundaries(root), false);
+      assert.equal(readFileSync(join(root, '.prettierignore'), 'utf8'), beforeIgnore);
+    }
+  });
+
+  /** @pins F-969e12f4 */
+  it('pads boundary columns cleanly and singularizes 1 file while keeping unassigned format unchanged', () => {
+    const root = scratch();
+    writeJson(join(root, 'package.json'), { name: 'aligned', workspaces: ['packages/*'] });
+    writeJson(join(root, 'packages', 'a', 'package.json'), { name: 'a', main: './index.js' });
+    writeJson(join(root, 'packages', 'longer-pkg', 'package.json'), { name: 'longer-pkg', main: './index.js' });
+    writeFileSync(join(root, 'packages', 'longer-pkg', 'index.js'), 'export const x = 1;\n');
+    writeFileSync(join(root, 'README.md'), '# Aligned\n');
+    commitTree(root);
+    const result = atlas(root, ['init']);
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    const lines = result.stdout.split('\n');
+    const rows = lines.filter((line) => line.startsWith('  ') && line.includes('  entry: '));
+    assert.equal(rows.length, 3);
+    const entryColumns = rows.map((line) => line.indexOf('entry: '));
+    assert.equal(new Set(entryColumns).size, 1, `expected aligned entry columns:\n${rows.join('\n')}`);
+    const aRow = rows.find((line) => line.trimStart().startsWith('a '));
+    assert.match(aRow, /\b1 file\b/);
+    assert.doesNotMatch(aRow, /\b1 files\b/);
+    const longerRow = rows.find((line) => line.trimStart().startsWith('longer-pkg '));
+    assert.match(longerRow, /\b2 files\b/);
+    assert.match(result.stdout, /\nunassigned {2}0 files\n/);
+  });
 });
+
+function existsBoundaries(root) {
+  try {
+    readFileSync(join(root, 'atlas', 'boundaries.yaml'));
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 function existsStructure(root) {
   try {

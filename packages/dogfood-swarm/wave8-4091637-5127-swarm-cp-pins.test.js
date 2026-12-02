@@ -358,7 +358,7 @@ describe('F-87dc7b35: status.js\'s violations aggregator cross-references the sh
   // this file's header — so the only real, testable surface this domain
   // owns is that the cross-reference itself survives, sits at the right
   // place, and says something concrete rather than a vague gesture.
-  /** @pins F-87dc7b35 */
+  /** @pins F-87dc7b35 F-9c41a2b7 */
   it('the comment sits directly above the violations query and names the cross-reference, the shared filter, and the concrete reachability path', () => {
     const statusPath = join(__dirname, 'commands', 'status.js');
     const statusSrc = readFileSync(statusPath, 'utf-8');

@@ -51,38 +51,42 @@ const BASE = {
 // that names packages/report/status.js).
 const CROSS_DOMAIN_LINE = '- [approved] F-19d78ede: something is wrong (packages/report/status.js)';
 
-/** @pins F-8f44c67f */
-describe('F-8f44c67f — the CONFIRM-queue heading does not claim a scope dispatch.js never filters to', () => {
-  it('GATE: the heading no longer asserts the queue below is "in your scope" as an unconditional fact', () => {
+/** @pins F-8f44c67f F-c75319f0 */
+describe('F-8f44c67f / F-c75319f0 — the CONFIRM-queue heading matches dispatch.js domain-scoped priors honestly', () => {
+  it('GATE: the heading reflects domain-scoped filtering and drops the obsolete run-wide claims', () => {
     const prompt = buildAuditPrompt({ ...BASE, openPriorContext: CROSS_DOMAIN_LINE });
 
-    assert.ok(
-      !/## Known OPEN findings in your scope — CONFIRM each one/.test(prompt),
-      'pre-fix: the heading claimed domain-scoping that commands/dispatch.js (unfiltered buildPriorMap) never performs',
-    );
     assert.match(
-      prompt, /## Known OPEN findings across the run/,
-      'the heading must describe the queue as run-wide, matching what dispatch.js actually builds',
+      prompt, /## Known OPEN findings in your scope — CONFIRM each one/,
+      'F-c75319f0: once dispatch.js scopes priors per domain, the heading accurately states in-scope priors',
+    );
+    assert.ok(
+      !/from EVERY domain in this run/i.test(prompt),
+      'must no longer claim the list comes from EVERY domain in the run',
+    );
+    assert.ok(
+      !/Most of this list will name files outside the globs/i.test(prompt),
+      'must no longer claim most entries sit outside the domain globs',
     );
   });
 
-  it('the body tells the agent a listed id may belong to another domain, and what to do about it', () => {
+  it('the body explains unattributed file-less items and how to report unchecked items in summary', () => {
     const prompt = buildAuditPrompt({ ...BASE, openPriorContext: CROSS_DOMAIN_LINE });
     assert.match(
-      prompt, /outside your domain|outside the globs/i,
-      'must disclose that entries outside this domain\'s own globs are expected, not an error',
+      prompt, /unattributed\s+file-less/i,
+      'must disclose why an unattributed file-less finding can still appear in the scoped queue',
     );
     assert.match(
-      prompt, /different agent|another (agent|domain)|domain owns/i,
-      'must say the out-of-domain entries belong to a different agent/domain, not silently drop the point',
+      prompt, /outside your domain/i,
+      'must tell the agent how to handle an unattributed file-less item outside its domain',
     );
     assert.match(
       prompt, /summary/i,
-      'must still give the agent a way to disclose an out-of-domain (or unchecked) id',
+      'must still give the agent a way to disclose an unchecked or out-of-domain id',
     );
   });
 
-  it('non-regression: the wave-28/CP4 confirm mechanism this heading sits above is untouched by the wording fix', () => {
+  it('non-regression: the wave-28/CP4 confirm mechanism this heading sits above is untouched by the wording update', () => {
     const prompt = buildAuditPrompt({ ...BASE, openPriorContext: CROSS_DOMAIN_LINE });
     // Same load-bearing wording open-prior-confirmation-brief.test.js pins
     // (package-root, out of this domain) — re-asserted here as a guard against
@@ -98,12 +102,12 @@ describe('F-8f44c67f — the CONFIRM-queue heading does not claim a scope dispat
     assert.ok(!/silence is the ONLY thing that closes it/i.test(prompt));
   });
 
-  it('healthy path: an in-domain entry still renders under the corrected heading (no vacuous match)', () => {
+  it('healthy path: an in-domain entry renders under the domain-scoped heading', () => {
     const prompt = buildAuditPrompt({
       ...BASE,
       openPriorContext: '- [approved] F-IN-DOMAIN: something is wrong (packages/verify/x.js)',
     });
-    assert.match(prompt, /## Known OPEN findings across the run/);
+    assert.match(prompt, /## Known OPEN findings in your scope — CONFIRM each one/);
     assert.ok(prompt.includes('F-IN-DOMAIN'));
   });
 });

@@ -30,7 +30,7 @@
  *     captured log is partial.
  */
 
-import { describe, it } from 'node:test';
+import { describe, it, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -42,6 +42,21 @@ import { rustAdapter } from './lib/verify/adapters/rust.js';
 
 // A binary name that cannot exist on PATH on any host.
 const MISSING = 'definitely-not-a-real-binary-xyz';
+
+const fixtureDirs = [];
+after(() => {
+  for (const d of fixtureDirs) {
+    try { rmSync(d, { recursive: true, force: true }); } catch { /* Windows lock lag */ }
+  }
+});
+
+function nodeScriptStep(name, code, extra = {}) {
+  const dir = mkdtempSync(join(tmpdir(), 'vep-step-'));
+  fixtureDirs.push(dir);
+  const file = join(dir, 'step.mjs');
+  writeFileSync(file, code, 'utf-8');
+  return { name, cmd: 'node', args: [file], ...extra };
+}
 
 // ═══════════════════════════════════════════════════════════════════════
 // ve-p-001 — missing tool on PATH → `tool_missing`, never a misleading FAIL
@@ -78,7 +93,7 @@ describe('ve-p-001 — a missing build tool degrades to tool_missing, not fail',
     // is merely tool-missing, the honest, actionable signal is `fail` — the
     // real failure must not be masked as `tool_missing`.
     const result = runSteps('.', [
-      { name: 'check', cmd: 'node', args: ['-e', '"process.exit(2)"'] }, // real fail
+      { name: 'check', cmd: 'node', args: ['-e', 'process.exitCode=2'] }, // real fail
       { name: 'test', cmd: MISSING, args: ['run'] },                     // tool missing
     ], { continueOnError: true });
     assert.equal(result.verdict, 'fail');
@@ -121,12 +136,9 @@ describe('ve-p-005 — a step that hit its timeout is tagged timed_out', () => {
     // The child keeps the event loop alive ~3s; the 120ms budget kills it.
     // Pre-fix this looked identical to a fast exit-1 failure; post-fix the
     // hang is self-identifying so an operator reads "TIMED OUT", not "failed".
-    const r = runStep('.', {
-      name: 'test',
-      cmd: 'node',
-      args: ['-e', '"setTimeout(function(){}, 3000)"'],
+    const r = runStep('.', nodeScriptStep('test', 'setTimeout(function(){}, 3000);\n', {
       timeoutMs: 120,
-    });
+    }));
     assert.equal(r.passed, false);
     assert.equal(r.timed_out, true, 'a killed-on-timeout step must be flagged');
     assert.notEqual(r.tool_missing, true, 'a hang is not a missing tool');
@@ -136,7 +148,7 @@ describe('ve-p-005 — a step that hit its timeout is tagged timed_out', () => {
 
   it('the timeout signal aggregates to the runSteps result', () => {
     const result = runSteps('.', [
-      { name: 'test', cmd: 'node', args: ['-e', '"setTimeout(function(){}, 3000)"'], timeoutMs: 120 },
+      nodeScriptStep('test', 'setTimeout(function(){}, 3000);\n', { timeoutMs: 120 }),
     ]);
     assert.equal(result.timed_out, true);
     // A timed-out required step is still a (real) failure at the gate — safe
@@ -146,7 +158,7 @@ describe('ve-p-005 — a step that hit its timeout is tagged timed_out', () => {
   });
 
   it('a fast clean pass is NOT flagged as timed_out', () => {
-    const r = runStep('.', { name: 'ok', cmd: 'node', args: ['-e', '"process.exit(0)"'] });
+    const r = runStep('.', { name: 'ok', cmd: 'node', args: ['-e', 'process.exitCode=0'] });
     assert.equal(r.passed, true);
     assert.notEqual(r.timed_out, true);
   });
@@ -231,11 +243,7 @@ describe('ve-p-007 — a truncated step output sets truncated: true', () => {
     // Emit ~20k chars to stdout; the cap is 8000. Pre-fix the truncation was
     // only visible in-band ("... (truncated)"); post-fix the StepResult carries
     // a top-level `truncated` flag the display layer can surface.
-    const r = runStep('.', {
-      name: 'test',
-      cmd: 'node',
-      args: ['-e', '"process.stdout.write(\'x\'.repeat(20000))"'],
-    });
+    const r = runStep('.', nodeScriptStep('test', "process.stdout.write('x'.repeat(20000));\n"));
     assert.equal(r.passed, true);
     assert.equal(r.truncated, true, 'an over-cap stdout must set truncated');
     assert.ok(r.stdout.length < 20000, 'stdout must actually be bounded');
@@ -243,14 +251,14 @@ describe('ve-p-007 — a truncated step output sets truncated: true', () => {
   });
 
   it('does NOT flag truncated on small output', () => {
-    const r = runStep('.', { name: 'ok', cmd: 'node', args: ['-e', '"console.log(\'small\')"'] });
+    const r = runStep('.', nodeScriptStep('ok', "console.log('small');\n"));
     assert.equal(r.passed, true);
     assert.notEqual(r.truncated, true);
   });
 
   it('the truncation signal aggregates to the runSteps result', () => {
     const result = runSteps('.', [
-      { name: 'test', cmd: 'node', args: ['-e', '"process.stdout.write(\'x\'.repeat(20000)); console.log(\'\\n# tests 1\')"'] },
+      nodeScriptStep('test', "process.stdout.write('x'.repeat(20000)); console.log('\\n# tests 1');\n"),
     ]);
     assert.equal(result.truncated, true);
   });
@@ -265,10 +273,10 @@ describe('contract — runSteps exposes verdicts in { pass, fail, skip, no_tests
     const allowed = new Set(['pass', 'fail', 'skip', 'no_tests', 'tool_missing']);
 
     const pass = runSteps('.', [
-      { name: 'test', cmd: 'node', args: ['-e', '"console.log(\'# tests 1\')"'] },
+      nodeScriptStep('test', "console.log('# tests 1');\n"),
     ]);
     const fail = runSteps('.', [
-      { name: 'test', cmd: 'node', args: ['-e', '"process.exit(1)"'] },
+      { name: 'test', cmd: 'node', args: ['-e', 'process.exitCode=1'] },
     ]);
     const skip = runSteps('.', []); // no required steps
     const toolMissing = runSteps('.', [

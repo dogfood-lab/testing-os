@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { withoutGitLocation } from '../core/git-env.js';
 import { compareStructures } from './changes.js';
 
 /**
@@ -16,7 +17,8 @@ export const DIFF_HEADING = '## Atlas: what this change does to the map';
 const STRUCTURE = 'atlas/structure.json';
 
 function git(repo, args) {
-  return spawnSync('git', args, { cwd: repo, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  // F-639b9eb5: strip git location variables so diff reads the explicit repo.
+  return spawnSync('git', args, { cwd: repo, encoding: 'utf8', env: withoutGitLocation(process.env), maxBuffer: 64 * 1024 * 1024 });
 }
 
 /**

@@ -32,7 +32,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { openDb, closeDb } from './db/connection.js';
-import { parseVerifyFlags, parseValueFlag, parseFormatFlag, parseJuryFlag } from './cli.js';
+import { parseVerifyFlags, parseValueFlag, parseFormatFlag, parseTextJsonFormatFlag, parseJuryFlag } from './cli.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CLI_PATH = join(__dirname, 'cli.js');
@@ -315,5 +315,70 @@ describe('--jury enum validation (the tier IS the strength of the evidence)', ()
   it('does not swallow a following flag as the value', () => {
     assert.equal(parseJuryFlag(['--jury', '--cloud']), 'local',
       '--jury must not capture --cloud as its tier');
+  });
+});
+
+// ──────────────────────────────────────────────────────────────
+// F-d8f90e42 — text|json-only verbs reject --format=markdown
+// ──────────────────────────────────────────────────────────────
+
+/** @pins F-d8f90e42 */
+describe('F-d8f90e42 — text|json-only verbs reject --format=markdown with CLI_INVALID_FORMAT', () => {
+  it('parseTextJsonFormatFlag accepts text/json/absent and throws CLI_INVALID_FORMAT on markdown', () => {
+    assert.equal(parseTextJsonFormatFlag([]), 'text');
+    assert.equal(parseTextJsonFormatFlag(['--format=text']), 'text');
+    assert.equal(parseTextJsonFormatFlag(['--format', 'json']), 'json');
+    assert.throws(
+      () => parseTextJsonFormatFlag(['--format=markdown']),
+      (e) => e.code === 'CLI_INVALID_FORMAT' && /text\|json/.test(e.message),
+    );
+    assert.throws(
+      () => parseTextJsonFormatFlag(['--format', 'markdown']),
+      (e) => e.code === 'CLI_INVALID_FORMAT' && /text\|json/.test(e.message),
+    );
+  });
+
+  it('CLI seam: all 12 text|json-only verb paths fail cleanly with CLI_INVALID_FORMAT on --format=markdown', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'stageA-fmt-md-reject-'));
+    const dbPath = join(tmp, 'control-plane.db');
+    try {
+      const db = openDb(dbPath);
+      db.prepare('INSERT INTO runs (id, repo, local_path, commit_sha) VALUES (?, ?, ?, ?)')
+        .run('r1', 'org/r', tmp, 'a'.repeat(40));
+      closeDb(dbPath);
+
+      const cases = [
+        ['doctor', '--format=markdown'],
+        ['status', 'r1', '--format=markdown'],
+        ['clean', 'r1', '--format=markdown'],
+        ['clean-claims', 'r1', '--format=markdown'],
+        ['history', '1', '--format=markdown'],
+        ['verify', 'r1', '--format=markdown'],
+        ['receipt', 'r1', '--format=markdown'],
+        ['adjudicate', 'r1', '--case-file', 'x.json', '--format=markdown'],
+        ['advance', 'r1', '--check-only', '--format=markdown'],
+        ['advance', 'r1', '--history', '--format=markdown'],
+        ['findings', 'r1', '--status=fixed', '--format=markdown'],
+        ['runs', '--format=markdown'],
+        ['trends', '--query', 'recurring', '--format=markdown'],
+      ];
+
+      for (const argv of cases) {
+        const r = spawnSync(process.execPath, [CLI_PATH, ...argv], {
+          encoding: 'utf-8', cwd: __dirname, env: { ...process.env, SWARM_DB: dbPath },
+        });
+        assert.equal(r.status, 1, `\`swarm ${argv.join(' ')}\` must exit 1 on --format=markdown; got ${r.status}\nstderr: ${r.stderr}`);
+        assert.match(r.stderr, /CLI_INVALID_FORMAT/, `\`swarm ${argv.join(' ')}\` must report CLI_INVALID_FORMAT`);
+        assert.match(r.stderr, /text\|json/, `\`swarm ${argv.join(' ')}\` error must name text|json`);
+      }
+    } finally {
+      closeDb(dbPath);
+      teardown(tmp);
+    }
+  });
+
+  it('PRECISION GUARD: parseFormatFlag and verify-*/digest callers still accept markdown', () => {
+    assert.equal(parseFormatFlag(['--format=markdown']), 'markdown');
+    assert.equal(parseVerifyFlags(['r1', '--format=markdown']).format, 'markdown');
   });
 });

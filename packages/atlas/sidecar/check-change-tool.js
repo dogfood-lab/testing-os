@@ -5,7 +5,7 @@ import { doorChecksNow } from '../core/doors.js';
 import { isCodePath } from '../core/languages.js';
 import { isOwnTest, isTestFile } from '../core/landings.js';
 import { isTest, testReachOf } from '../adapter/test-reach.js';
-import { storedBytes, textAttributes } from '../core/text.js';
+import { escapesRoot, storedBytes, textAttributes } from '../core/text.js';
 import { basisOf, byBasis, group } from './answer.js';
 import { mapHashes } from './freshness.js';
 import { cannotSeeSentence, doorChecksUnjudged } from './limits.js';
@@ -136,7 +136,14 @@ export function changedAgainstMap(root, snapshot, given = null) {
   }
   const now = new Map();
   const status = git(root, ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--no-renames']);
-  if (status.ok) for (const entry of String(status.stdout).split('\0')) if (entry.length >= 4) now.set(entry.slice(3), entry.slice(0, 2));
+  if (status.ok) {
+    for (const entry of String(status.stdout).split('\0')) {
+      if (entry.length < 4) continue;
+      const path = entry.slice(3);
+      // F-62920ed2: Git for Windows descends into untracked junctions; skip paths leaving root.
+      if (!escapesRoot(root, path)) now.set(path, entry.slice(0, 2));
+    }
+  }
   const paths = given ?? [...new Set([...since.keys(), ...now.keys()])].sort();
   const out = [];
   for (const path of paths) {

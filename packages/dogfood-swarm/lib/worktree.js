@@ -41,6 +41,7 @@ import { dirname, join, relative, resolve, isAbsolute } from 'node:path';
 import { logStage } from './log-stage.js';
 import {
   provisionWorkspaceLinks,
+  provisionWorkspaceBuildOutputs,
   provisionExternalNodeModules,
   checkWorkspaceRealpathContainment,
 } from './workspace-links.js';
@@ -150,6 +151,7 @@ export function resolveWorktreePath(repoPath, opts, env = process.env) {
  * @param {string} opts.runId
  * @param {number} opts.waveNumber
  * @param {string} opts.domainName
+ * @param {string} [opts.baseRef] — git ref/SHA to fork the branch from (defaults to HEAD)
  * @param {NodeJS.ProcessEnv} [opts.env]
  * @returns {{ worktreePath: string, branch: string }}
  */
@@ -236,8 +238,11 @@ export function createWorktree(repoPath, opts) {
   // Delete stale branch if it exists.
   try { gitArgs(repoPath, ['branch', '-D', branch]); } catch { /* branch doesn't exist */ }
 
-  // Create worktree with new branch from HEAD.
-  gitArgs(repoPath, ['worktree', 'add', '-b', branch, wtDir]);
+  // Create worktree with new branch from baseRef (or HEAD when omitted).
+  const worktreeAddArgs = opts.baseRef
+    ? ['worktree', 'add', '-b', branch, wtDir, opts.baseRef]
+    : ['worktree', 'add', '-b', branch, wtDir];
+  gitArgs(repoPath, worktreeAddArgs);
 
   // Observed in run swarm-1784601601-bd4a (ai-rpg-engine): `git worktree add`
   // materializes tracked files only, and because the worktree nests INSIDE
@@ -250,6 +255,12 @@ export function createWorktree(repoPath, opts) {
   // same fail-loud isolation contract as F-693631-001 — dispatch/resume wrap
   // this into IsolationError. No-op for non-npm-workspaces repos.
   const provisioned = provisionWorkspaceLinks(wtDir);
+  // F-c156c466: Copy missing gitignored build outputs (e.g. packages/schemas/dist/)
+  // from repoPath so isolated worktree workspace imports resolve without symlinking
+  // outside worktreePath.
+  const buildOutputs = provisioned.isWorkspacesRepo
+    ? provisionWorkspaceBuildOutputs(repoPath, wtDir)
+    : { copied: [] };
   if (externalRoot) {
     provisionExternalNodeModules(wtDir, repoPath, provisioned);
   }
@@ -258,6 +269,7 @@ export function createWorktree(repoPath, opts) {
       component: 'dogfood-swarm',
       worktreePath: wtDir,
       linked: provisioned.linked.length,
+      buildOutputsCopied: buildOutputs.copied.length,
       unsupportedPatterns: provisioned.unsupportedPatterns,
       skipped: provisioned.skipped,
     });
@@ -360,6 +372,14 @@ function clearReadonlyRecursive(target) {
   }
 }
 
+const TRANSIENT_LOCK_CODES = new Set(['EBUSY', 'EPERM', 'ENOTEMPTY']);
+const SLEEP_BUF = new Int32Array(new SharedArrayBuffer(4));
+
+function sleepSync(ms) {
+  if (ms <= 0) return;
+  Atomics.wait(SLEEP_BUF, 0, 0, ms);
+}
+
 /**
  * Force-remove a directory that `git worktree remove --force` could not delete.
  *
@@ -373,26 +393,70 @@ function clearReadonlyRecursive(target) {
  * second `swarm clean` cannot even see the orphan. This is the fs-level `rm -rf`
  * the incident needed, made routine.
  *
- * rmSync({recursive,force}) is the fast path: on a modern Node it clears the
- * read-only attribute itself AND unlinks a junction as a LEAF — it does NOT
- * recurse through a reparse point into its target (verified on this rig: a
- * junction's external target survives). The read-only pre-clear + retry is the
- * portability fallback for a Node build whose internal EPERM handler does not
- * chmod: only reached if the first rm throws, and it re-raises the ORIGINAL
- * error if the retry still fails so the caller sees the true cause.
+ * F-35fe85d0: Expanded transient-lock budget (`maxRetries: 10, retryDelay: 100`)
+ * plus a bounded `Atomics.wait` retry loop on `EBUSY`/`EPERM`/`ENOTEMPTY` so
+ * transient Windows handle locks (Defender, search indexer, lingering handles)
+ * clear cleanly instead of failing after 150ms. Read-only attributes are
+ * cleared junction-safely on the first failure before retrying.
  *
  * @param {string} dir
+ * @param {object} [opts]
  * @throws re-raises the removal error when the path cannot be reclaimed.
  */
-export function forceRemoveDir(dir) {
-  try {
-    rmSync(dir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 });
-  } catch (firstErr) {
+export function forceRemoveDir(dir, opts = {}) {
+  const maxRetries = opts.maxRetries ?? 10;
+  const retryDelay = opts.retryDelay ?? 100;
+  const lockRetries = opts.lockRetries ?? 3;
+  const lockRetryDelayMs = opts.lockRetryDelayMs ?? 100;
+  const rm = opts.rmSync ?? rmSync;
+  const sleep = opts.sleep ?? sleepSync;
+
+  // Clear read-only attributes upfront (junction-safe via lstatSync) so
+  // Node's internal maxRetries backoff never burns seconds retrying EPERM
+  // on static 0o444 files before clearing them.
+  clearReadonlyRecursive(dir);
+
+  const rmOpts = { recursive: true, force: true, maxRetries, retryDelay };
+  let lastErr;
+  for (let attempt = 0; attempt <= lockRetries; attempt++) {
     try {
-      clearReadonlyRecursive(dir);
-      rmSync(dir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 });
-    } catch {
-      throw firstErr;
+      rm(dir, rmOpts);
+      return;
+    } catch (err) {
+      lastErr = err;
+      if (!TRANSIENT_LOCK_CODES.has(lastErr?.code) || attempt === lockRetries) {
+        throw lastErr;
+      }
+      sleep(lockRetryDelayMs * (attempt + 1));
+    }
+  }
+  throw lastErr;
+}
+
+/**
+ * F-35fe85d0: Prune an empty `<runShort>` directory with bounded retries on
+ * transient Windows handle locks (`EBUSY`/`EPERM`/`ENOTEMPTY`) right after its
+ * last child worktree was removed. Never removes a non-empty directory.
+ */
+function rmdirEmptyWithRetry(dir, opts = {}) {
+  const retries = opts.parentRmdirRetries ?? 5;
+  const delayMs = opts.parentRmdirDelayMs ?? 50;
+  const sleep = opts.sleep ?? sleepSync;
+  const exists = opts.existsSync ?? existsSync;
+  const readdir = opts.readdirSync ?? readdirSync;
+  const rmdir = opts.rmdirSync ?? rmdirSync;
+
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    if (!exists(dir)) return;
+    if (readdir(dir).length > 0) return;
+    try {
+      rmdir(dir);
+      return;
+    } catch (err) {
+      if (!TRANSIENT_LOCK_CODES.has(err?.code) || attempt === retries) {
+        throw err;
+      }
+      sleep(delayMs * (attempt + 1));
     }
   }
 }
@@ -420,23 +484,34 @@ export function forceRemoveDir(dir) {
  * @param {string} repoPath
  * @param {string} worktreePath
  * @param {string} [branch] — if provided, also delete the branch
- * @returns {{ removed: boolean, stranded: boolean }}
+ * @param {NodeJS.ProcessEnv} [env]
+ * @param {object} [opts]
+ * @returns {{ removed: boolean, stranded: boolean, errorCode: string | null, error: string | null }}
  */
-export function removeWorktree(repoPath, worktreePath, branch, env = process.env) {
+export function removeWorktree(repoPath, worktreePath, branch, env = process.env, opts = {}) {
+  let gitRemoveError = null;
   try {
     gitArgs(repoPath, ['worktree', 'remove', worktreePath, '--force']);
-  } catch { /* fall through to the fs-level reclaim below */ }
+  } catch (err) {
+    gitRemoveError = err;
+    /* fall through to the fs-level reclaim below */
+  }
 
   // git left the path on disk (the Windows junction strand, or a plain orphan
   // git no longer tracks). Reclaim it — but only inside the swarm-worktrees
   // jail (.swarm/worktrees or SWARM_WORKTREE_ROOT), so a mis-derived path can
   // never become an arbitrary force-remove.
   let fsReclaimAttempted = false;
+  let fsReclaimError = null;
   if (existsSync(worktreePath) && isUnderSwarmWorktrees(repoPath, worktreePath, env)) {
     fsReclaimAttempted = true;
     try {
-      forceRemoveDir(worktreePath);
-    } catch { /* the final existsSync check below records the stranded outcome */ }
+      forceRemoveDir(worktreePath, opts);
+    } catch (err) {
+      // F-35fe85d0: preserve the underlying fs error so worktree_cleanup_failed
+      // and the returned { errorCode, error } expose the true failure cause.
+      fsReclaimError = err;
+    }
     // Prune git's now-dangling worktree bookkeeping AND unblock the branch
     // delete below (a still-"checked out" branch refuses -D).
     try { gitArgs(repoPath, ['worktree', 'prune']); } catch { /* advisory */ }
@@ -454,22 +529,33 @@ export function removeWorktree(repoPath, worktreePath, branch, env = process.env
     const relParent = relative(externalRoot, parent);
     if (relParent && !relParent.startsWith('..') && !isAbsolute(relParent)) {
       try {
-        if (readdirSync(parent).length === 0) rmdirSync(parent);
+        rmdirEmptyWithRetry(parent, opts);
       } catch { /* non-empty or raced */ }
     }
   }
 
   if (existsSync(worktreePath)) {
+    const reason = fsReclaimAttempted
+      ? 'worktree path still present after `git worktree remove --force` and fs-level reclaim'
+      : 'worktree path still present after `git worktree remove --force` (outside .swarm/worktrees jail — left for manual handling)';
+    const caughtErr = fsReclaimError || (!fsReclaimAttempted ? gitRemoveError : null);
+    const errorCode = caughtErr?.code || null;
+    const errorMessage = caughtErr?.message || null;
     logStage('worktree_cleanup_failed', {
       component: 'dogfood-swarm',
       repoPath,
       worktreePath,
       branch: branch || null,
-      reason: fsReclaimAttempted
-        ? 'worktree path still present after `git worktree remove --force` and fs-level reclaim'
-        : 'worktree path still present after `git worktree remove --force` (outside .swarm/worktrees jail — left for manual handling)',
+      reason,
+      errorCode,
+      errorMessage,
     });
-    return { removed: false, stranded: true };
+    return {
+      removed: false,
+      stranded: true,
+      errorCode,
+      error: errorMessage || reason,
+    };
   }
   if (fsReclaimAttempted) {
     logStage('worktree_fs_reclaimed', {
@@ -480,7 +566,7 @@ export function removeWorktree(repoPath, worktreePath, branch, env = process.env
       note: '`git worktree remove --force` left the path on disk (Windows --isolate junction strand); reclaimed at the fs level',
     });
   }
-  return { removed: true, stranded: false };
+  return { removed: true, stranded: false, errorCode: null, error: null };
 }
 
 /**

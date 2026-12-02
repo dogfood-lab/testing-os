@@ -213,7 +213,7 @@ describe('F-f86e42eb — buildFeatureAuditPrompt neutralizes the invisible/decep
     assert.ok(!prompt.includes(TAG_A),
       `raw TAG-block codepoint in openPriorContext must not survive into the feature-audit prompt:\n${JSON.stringify(prompt)}`);
     assert.ok(prompt.includes('ordinary open feature (src/a.js)'), 'ordinary open-prior text must stay legible');
-    assert.ok(prompt.includes('Known OPEN findings across the run — CONFIRM the ones in your scope'),
+    assert.ok(prompt.includes('Known OPEN findings in your scope — CONFIRM each one'),
       'the CONFIRM-queue section must actually render for buildFeatureAuditPrompt (F-f86e42eb\'s whole point)');
     assert.ok(prompt.includes('"confirmed"'), 'the worked JSON example must mention confirmed, per F-f86e42eb');
   });

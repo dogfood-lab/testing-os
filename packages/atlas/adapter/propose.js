@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import picomatch from 'picomatch';
 import { parse as parseYaml } from 'yaml';
+import { withoutGitLocation } from '../core/git-env.js';
 import { parseToml } from '../core/toml.js';
 
 const MANIFEST_BASENAMES = new Set(['pyproject.toml', 'setup.py', 'setup.cfg', 'project.godot', 'go.mod', 'pom.xml', 'build.gradle', 'build.gradle.kts']);
@@ -24,9 +25,11 @@ function inAtlas(path) {
 }
 
 export function listTracked(repoPath) {
+  // F-639b9eb5: strip git location variables so ls-files runs against repoPath.
   const result = spawnSync('git', ['ls-files', '-z'], {
     cwd: repoPath,
     encoding: 'utf8',
+    env: withoutGitLocation(process.env),
     maxBuffer: 64 * 1024 * 1024,
   });
   if (result.status !== 0) return null;

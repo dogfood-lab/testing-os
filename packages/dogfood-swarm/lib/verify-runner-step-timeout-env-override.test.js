@@ -18,16 +18,25 @@
  *      rather than crashing or producing a zero timeout.
  */
 
-import { describe, it, afterEach } from 'node:test';
+import { describe, it, afterEach, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
 
-import { runStep } from './verify/runner.js';
+import { runStep, runSteps } from './verify/runner.js';
 
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const CLI_PATH = join(__dirname, '..', 'cli.js');
 const CWD = tmpdir();
 const ENV_VAR = 'SWARM_VERIFY_STEP_TIMEOUT_MS';
+const SAFE_DB_DIR = mkdtempSync(join(tmpdir(), 'verify-timeout-safe-db-'));
+
+after(() => {
+  try { rmSync(SAFE_DB_DIR, { recursive: true, force: true }); } catch { /* Windows lock lag */ }
+});
 
 afterEach(() => {
   delete process.env[ENV_VAR];
@@ -72,5 +81,86 @@ describe('runStep — SWARM_VERIFY_STEP_TIMEOUT_MS env override', () => {
 
     assert.ok(!result.timed_out);
     assert.equal(result.passed, true);
+  });
+});
+
+function captureStderrLines(fn) {
+  const prev = process.env.DOGFOOD_LOG_HUMAN;
+  process.env.DOGFOOD_LOG_HUMAN = '0';
+  const orig = console.error;
+  const lines = [];
+  console.error = (...a) => { lines.push(a.map(String).join(' ')); };
+  let result;
+  try { result = fn(); } finally {
+    console.error = orig;
+    if (prev === undefined) delete process.env.DOGFOOD_LOG_HUMAN;
+    else process.env.DOGFOOD_LOG_HUMAN = prev;
+  }
+  return { result, lines };
+}
+
+function ndjsonEvents(lines) {
+  const out = [];
+  for (const ln of lines) {
+    if (!ln.startsWith('{')) continue;
+    try { const obj = JSON.parse(ln); if (obj && obj.stage) out.push(obj); } catch { /* */ }
+  }
+  return out;
+}
+
+describe('F-cc3f06a0 — timeout remediation, per-batch timeout warning dedup, and USAGE.verify docs', () => {
+  /** @pins F-cc3f06a0 */
+  it('timedOut reason preserves leading prefix and advises SWARM_VERIFY_STEP_TIMEOUT_MS and step.timeoutMs', () => {
+    process.env[ENV_VAR] = '400';
+    const step = sleepingStep('test', 3000);
+    const stepRes = runStep(CWD, step);
+
+    assert.equal(stepRes.timed_out, true);
+    assert.match(stepRes.reason, /^step `test` timed out after 400ms/);
+    assert.match(stepRes.reason, /SWARM_VERIFY_STEP_TIMEOUT_MS above 400/);
+    assert.match(stepRes.reason, /before re-running `swarm verify`/);
+    assert.match(stepRes.reason, /step\.timeoutMs for programmatic callers/);
+
+    const batchRes = runSteps(CWD, [sleepingStep('test', 3000)]);
+    assert.equal(batchRes.verdict, 'fail');
+    assert.equal(batchRes.timed_out, true);
+    assert.match(batchRes.reason, /^step `test` timed out after 400ms/);
+    assert.match(batchRes.reason, /SWARM_VERIFY_STEP_TIMEOUT_MS above 400/);
+  });
+
+  it('runSteps() deduplicates malformed SWARM_VERIFY_STEP_TIMEOUT_MS warnings per invocation (not process-lifetime)', () => {
+    const trivialStep = (name) => ({ name, cmd: 'node', args: ['-e', 'process.exitCode=0'] });
+    const pipeline = [trivialStep('lint'), trivialStep('build'), trivialStep('test')];
+
+    process.env[ENV_VAR] = 'bad-timeout-batch';
+    const first = captureStderrLines(() => runSteps(CWD, pipeline));
+    const firstEvents = ndjsonEvents(first.lines).filter((e) => e.stage === 'verify_step_timeout_env_malformed');
+    assert.equal(first.result.steps.length, 3);
+    assert.equal(firstEvents.length, 1, 'must warn once across a 3-step runSteps() batch');
+    assert.equal(firstEvents[0].raw_value, 'bad-timeout-batch');
+
+    // Second separate runSteps() call with the SAME malformed value must warn again.
+    const second = captureStderrLines(() => runSteps(CWD, pipeline));
+    const secondEvents = ndjsonEvents(second.lines).filter((e) => e.stage === 'verify_step_timeout_env_malformed');
+    assert.equal(secondEvents.length, 1, 'persistent runSteps() callers must get one warning per batch, not one ever');
+
+    // Bare runStep() keeps module-lifetime dedup by default.
+    process.env[ENV_VAR] = 'bad-timeout-bare';
+    const bare1 = captureStderrLines(() => runStep(CWD, trivialStep('solo-a')));
+    const bare2 = captureStderrLines(() => runStep(CWD, trivialStep('solo-b')));
+    assert.equal(ndjsonEvents(bare1.lines).filter((e) => e.stage === 'verify_step_timeout_env_malformed').length, 1);
+    assert.equal(ndjsonEvents(bare2.lines).filter((e) => e.stage === 'verify_step_timeout_env_malformed').length, 0);
+  });
+
+  it('`swarm verify --help` documents both SWARM_VERIFY_STEP_TIMEOUT_MS and SWARM_VERIFY_MAX_BUFFER_BYTES', () => {
+    const r = spawnSync(process.execPath, [CLI_PATH, 'verify', '--help'], {
+      encoding: 'utf-8',
+      cwd: __dirname,
+      env: { ...process.env, SWARM_DB: join(SAFE_DB_DIR, 'control-plane.db') },
+    });
+    assert.equal(r.status, 0, `verify --help failed: ${r.stderr}`);
+    assert.match(r.stdout, /Usage: swarm verify /);
+    assert.match(r.stdout, /SWARM_VERIFY_STEP_TIMEOUT_MS/);
+    assert.match(r.stdout, /SWARM_VERIFY_MAX_BUFFER_BYTES/);
   });
 });

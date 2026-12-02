@@ -67,19 +67,20 @@ import { upsertFindings } from './lib/fingerprint.js';
 import { computeRunVerdict, buildRunExport } from './lib/persist/export.js';
 import { buildAuditPayload } from './lib/persist/repoknowledge-bridge.js';
 import { queryRecurringFindings } from './lib/queries/cross-run-analytics.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 const PKG_ROOT = fileURLToPath(new URL('.', import.meta.url));
 
 function git(cwd, args) {
-  return execFileSync('git', args, { cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
+  return execFileSync('git', args, { cwd, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
 }
 
 function initGitRepo(repoPath) {
   mkdirSync(repoPath, { recursive: true });
   git(repoPath, ['init', '-q', '-b', 'main']);
-  git(repoPath, ['config', 'user.email', 't@t.t']);
-  git(repoPath, ['config', 'user.name', 't']);
-  git(repoPath, ['config', 'commit.gpgsign', 'false']);
+  git(repoPath, ['config', '--local', 'user.email', 't@t.t']);
+  git(repoPath, ['config', '--local', 'user.name', 't']);
+  git(repoPath, ['config', '--local', 'commit.gpgsign', 'false']);
   writeFileSync(join(repoPath, '.gitignore'), '.swarm/\n');
   writeFileSync(join(repoPath, 'README.md'), 'seed\n');
   git(repoPath, ['add', '.']);
@@ -138,7 +139,7 @@ describe('F-8efffdd1 — revalidate --apply ingests findings from a corrected au
     setupRun(dbPath, repoPath, 'r-ingest', { findings: false });
     dispatch({ runId: 'r-ingest', phase: 'health-audit-a', dbPath, outputDir: tmp });
   });
-  afterEach(() => { closeDb(dbPath); rmSync(tmp, { recursive: true, force: true }); });
+  afterEach(() => { closeDb(dbPath); try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ } });
 
   it('repaired findings land in the findings table and the severity gate goes RED', () => {
     // domain-a writes garbage (blocks as invalid_output); domain-b is clean
@@ -215,7 +216,7 @@ describe('F-5811d6df — revalidate --apply propagates the serial-verify discipl
     setupRun(dbPath, repoPath, 'r-vskip');
     dispatch({ runId: 'r-vskip', phase: 'health-amend-a', dbPath, outputDir: tmp, skipVerify: true });
   });
-  afterEach(() => { closeDb(dbPath); rmSync(tmp, { recursive: true, force: true }); });
+  afterEach(() => { closeDb(dbPath); try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ } });
 
   it('mirrors collect: agent_runs.verification_skipped=1 and waves.serial_verify_required=1', () => {
     const outA = join(tmp, 'a.json');
@@ -260,7 +261,7 @@ describe('F-7d2f60e0 — revalidate ownership re-check cannot be gamed via files
     setupRun(dbPath, repoPath, 'r-probe');
     dispatch({ runId: 'r-probe', phase: 'health-amend-a', dbPath, outputDir: tmp, isolate: true });
   });
-  afterEach(() => { closeDb(dbPath); rmSync(tmp, { recursive: true, force: true }); });
+  afterEach(() => { closeDb(dbPath); try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ } });
 
   it('REFUSES the repair while the out-of-domain edit remains in the worktree', () => {
     const db0 = openDb(dbPath);
@@ -392,7 +393,7 @@ describe('F-b22182da — a stale receipt from a PRIOR wave cannot satisfy the cu
     ).run().lastInsertRowid);
     db.prepare("INSERT INTO agent_runs (wave_id, domain_id, status) VALUES (?, ?, 'complete')").run(w2, dom.id);
   });
-  afterEach(() => { closeDb(dbPath); rmSync(tmp, { recursive: true, force: true }); });
+  afterEach(() => { closeDb(dbPath); try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ } });
 
   it('GATE RED: shows VERIFY REQUIRED, not READY TO ADVANCE (the TRUTH-001 false claim)', () => {
     const s = status({ runId: 'r-2wave', dbPath });
@@ -544,7 +545,7 @@ describe('F-f405dbd9 / F-ec97601a — redispatch carries isolation and the skip-
       isolate: true, skipVerify: true,
     });
   });
-  afterEach(() => { closeDb(dbPath); rmSync(tmp, { recursive: true, force: true }); });
+  afterEach(() => { closeDb(dbPath); try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ } });
 
   it('a timed-out isolated agent is redispatched WITH a worktree and a skip-verify prompt', () => {
     // Far-future clock: every dispatched agent times out, forcing redispatch.
@@ -571,6 +572,75 @@ describe('F-f405dbd9 / F-ec97601a — redispatch carries isolation and the skip-
   });
 });
 
+/** @pins F-88fbc6aa */
+describe('F-88fbc6aa — resume() anchors recreated isolated worktree to wave.dispatch_sha', () => {
+  let tmp, dbPath, repoPath;
+
+  beforeEach(() => {
+    tmp = mkdtempSync(join(tmpdir(), 'w2-f88fbc6aa-'));
+    dbPath = join(tmp, 'control-plane.db');
+    repoPath = join(tmp, 'repo');
+    const sha = initGitRepo(repoPath);
+    setupRun(dbPath, repoPath, 'r-resume-base', { commitSha: sha });
+  });
+  afterEach(() => { closeDb(dbPath); try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ } });
+
+  it('does not attribute commits landed on run.local_path after dispatch to a resumed isolated agent', () => {
+    dispatch({ runId: 'r-resume-base', phase: 'health-amend-a', dbPath, outputDir: tmp, isolate: true });
+
+    const db = openDb(dbPath);
+    const wave = db.prepare("SELECT id, dispatch_sha FROM waves WHERE run_id = 'r-resume-base'").get();
+    const initialDomainA = db.prepare(`
+      SELECT ar.* FROM agent_runs ar JOIN domains d ON ar.domain_id = d.id
+      WHERE ar.wave_id = ? AND d.name = 'domain-a'
+    `).get(wave.id);
+    // Complete domain-b so only domain-a gets redispatched by resume.
+    const initialDomainB = db.prepare(`
+      SELECT ar.* FROM agent_runs ar JOIN domains d ON ar.domain_id = d.id
+      WHERE ar.wave_id = ? AND d.name = 'domain-b'
+    `).get(wave.id);
+    db.prepare("UPDATE agent_runs SET status = 'complete' WHERE id = ?").run(initialDomainB.id);
+
+    // Advance HEAD on run.local_path in domain-b's territory AFTER initial dispatch.
+    mkdirSync(join(repoPath, 'packages', 'b'), { recursive: true });
+    writeFileSync(join(repoPath, 'packages', 'b', 'intervening.js'), '// unrelated main commit\n', 'utf-8');
+    git(repoPath, ['add', '.']);
+    git(repoPath, ['commit', '-q', '-m', 'intervening commit on main']);
+    const newerHead = git(repoPath, ['rev-parse', 'HEAD']).trim();
+    assert.notEqual(newerHead, wave.dispatch_sha);
+
+    // Resume after domain-a times out.
+    const resReport = resume({
+      runId: 'r-resume-base', dbPath, outputDir: tmp,
+      nowMs: Date.now() + 24 * 60 * 60 * 1000,
+    });
+    assert.equal(resReport.redispatch.length, 1);
+    assert.equal(resReport.redispatch[0].domain, 'domain-a');
+
+    const resumedA = db.prepare('SELECT * FROM agent_runs WHERE id = ?').get(resReport.redispatch[0].newAgentRunId);
+    const resumedHead = git(resumedA.worktree_path, ['rev-parse', 'HEAD']).trim();
+    assert.equal(resumedHead, wave.dispatch_sha, 'resumed worktree must fork from wave.dispatch_sha, not newer HEAD');
+    assert.ok(!existsSync(join(resumedA.worktree_path, 'packages', 'b', 'intervening.js')));
+
+    // Resumed agent-a makes a valid in-domain edit, commits it, and reports.
+    mkdirSync(join(resumedA.worktree_path, 'packages', 'a'), { recursive: true });
+    writeFileSync(join(resumedA.worktree_path, 'packages', 'a', 'fix.js'), '// domain-a fix\n', 'utf-8');
+    git(resumedA.worktree_path, ['add', '.']);
+    git(resumedA.worktree_path, ['-c', 'user.name=t', '-c', 'user.email=t@t.t', 'commit', '-q', '-m', 'domain-a fix']);
+
+    const outA = join(tmp, 'a.json');
+    const outB = join(tmp, 'b.json');
+    writeAmendOutput(outA, 'domain-a', 'F-A-001', { files_changed: ['packages/a/fix.js'] });
+    writeAmendOutput(outB, 'domain-b', 'F-B-001', { files_changed: [] });
+    const collectRes = collect({
+      runId: 'r-resume-base', dbPath,
+      outputs: { 'domain-a': outA, 'domain-b': outB },
+    });
+    assert.equal(collectRes.waveStatusAfter, 'collected', `collect must not attribute intervening main commit as violation; got ${JSON.stringify(collectRes)}`);
+    assert.equal(collectRes.agents.find((a) => a.domain === 'domain-a').status, 'complete');
+  });
+});
+
 // ───────────────────────────────────────────────────────
 // F-aba6fa9d — missing output fails the wave
 // ───────────────────────────────────────────────────────
@@ -587,7 +657,7 @@ describe('F-aba6fa9d — a missing agent output fails the wave instead of overst
     setupRun(dbPath, repoPath, 'r-missing');
     dispatch({ runId: 'r-missing', phase: 'health-amend-a', dbPath, outputDir: tmp });
   });
-  afterEach(() => { closeDb(dbPath); rmSync(tmp, { recursive: true, force: true }); });
+  afterEach(() => { closeDb(dbPath); try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ } });
 
   it('GATE RED: wave → failed, missing agent named, accepted count honest', () => {
     const outB = join(tmp, 'b.json');
@@ -641,7 +711,7 @@ describe('F-6c5ee5dd — a zero-findings audit wave reclassifies prior findings'
       VALUES ('r-clean', 'F-P-001', 'fp-prior-1', 'HIGH', 'bug', 'packages/a/x.js', 'old defect', 'new')`).run();
     dispatch({ runId: 'r-clean', phase: 'health-audit-a', dbPath, outputDir: tmp });
   });
-  afterEach(() => { closeDb(dbPath); rmSync(tmp, { recursive: true, force: true }); });
+  afterEach(() => { closeDb(dbPath); try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ } });
 
   it('the non-rediscovered prior is reclassified with a finding_events row', () => {
     // CP4-SCOPE-WIRING (wave 4) upgraded this pin's expectation: this wave
@@ -695,7 +765,7 @@ describe('F-cf8b7a6c — dispatch refuses to strand an in-flight wave', () => {
     initGitRepo(repoPath);
     setupRun(dbPath, repoPath, 'r-flight');
   });
-  afterEach(() => { closeDb(dbPath); rmSync(tmp, { recursive: true, force: true }); });
+  afterEach(() => { closeDb(dbPath); try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ } });
 
   it('GATE RED: a second dispatch while wave 1 is dispatched throws DISPATCH_WAVE_IN_FLIGHT', () => {
     dispatch({ runId: 'r-flight', phase: 'health-audit-a', dbPath, outputDir: tmp });
@@ -828,7 +898,7 @@ describe('F-b9a8f684 — receipt and advance agree after a fail-then-pass verify
     db.prepare(`INSERT INTO verification_receipts (wave_id, repo_type, commands_run, exit_code, passed, created_at)
       VALUES (?, 'node', '["npm test"]', 0, 1, '2026-01-02 00:00:00')`).run(waveId);
   });
-  afterEach(() => { closeDb(dbPath); rmSync(tmp, { recursive: true, force: true }); });
+  afterEach(() => { closeDb(dbPath); try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ } });
 
   it('the durable receipt renders the NEWEST row (pass), matching Gate 4', () => {
     const receipt = buildReceipt({ runId: 'r-rcpt', dbPath });
@@ -1008,7 +1078,7 @@ describe('F-54cb35f4 — clean dry-run per-entry flags agree with the rollup', (
       .run('swarm-cleandry1', 'org/r', repo, 'a'.repeat(40));
     createWorktree(repo, { runId: 'swarm-cleandry1', waveNumber: 1, domainName: 'backend' });
   });
-  afterEach(() => { closeDb(dbPath); rmSync(tmp, { recursive: true, force: true }); });
+  afterEach(() => { closeDb(dbPath); try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ } });
 
   it('dry-run: stranded=false per entry AND stranded=0 in the rollup', () => {
     const report = clean({ runId: 'swarm-cleandry1', dbPath });
@@ -1077,7 +1147,7 @@ describe('F-aa32371b — approved findings routed to zero agents are surfaced', 
     db.prepare(`INSERT INTO findings (run_id, finding_id, fingerprint, severity, category, description, status)
       VALUES ('r-unrouted', 'F-NOFILE-1', 'fp-nofile-1', 'HIGH', 'process', 'repo-level defect', 'approved')`).run();
   });
-  afterEach(() => { closeDb(dbPath); rmSync(tmp, { recursive: true, force: true }); });
+  afterEach(() => { closeDb(dbPath); try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ } });
 
   it('dispatch names the orphaned finding ids in the report (dry-run and apply)', () => {
     const dry = dispatch({ runId: 'r-unrouted', phase: 'health-amend-a', dbPath, outputDir: tmp, dryRun: true });
@@ -1128,7 +1198,7 @@ describe('V2-CONTRACT-002 — computeRecommendation cannot say ADVANCE while Gat
     tmp = mkdtempSync(join(tmpdir(), 'w2-rcpt-verify-'));
     dbPath = join(tmp, 'control-plane.db');
   });
-  afterEach(() => { closeDb(dbPath); rmSync(tmp, { recursive: true, force: true }); });
+  afterEach(() => { closeDb(dbPath); try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ } });
 
   it('GATE RED: a --skip-verify wave with no receipt recommends VERIFY, not ADVANCE', () => {
     seed('r-noverify');
@@ -1165,7 +1235,7 @@ describe('V2-CONTRACT-003 / V2-INVARIAN-006 — a degraded committed-delta probe
     repoPath = join(tmp, 'repo');
     sha = initGitRepo(repoPath);
   });
-  afterEach(() => { closeDb(dbPath); rmSync(tmp, { recursive: true, force: true }); });
+  afterEach(() => { closeDb(dbPath); try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ } });
 
   function collectBoth(runId) {
     const outA = join(tmp, 'a.json');
@@ -1252,7 +1322,7 @@ describe('V2-INVARIAN-001 — an --isolate agent that git-commits its edits is s
     `).get();
     assert.ok(arA.worktree_path, 'precondition: isolate gave domain-a a worktree');
   });
-  afterEach(() => { closeDb(dbPath); rmSync(tmp, { recursive: true, force: true }); });
+  afterEach(() => { closeDb(dbPath); try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ } });
 
   function commitInWorktree(relPath) {
     const full = join(arA.worktree_path, ...relPath.split('/'));
@@ -1319,7 +1389,7 @@ describe('V2-INVARIAN-003 — a finding re-reported via revalidate --apply recur
     setupRun(dbPath, repoPath, 'r-recur', { findings: false, commitSha: sha });
     dispatch({ runId: 'r-recur', phase: 'health-audit-a', dbPath, outputDir: tmp });
   });
-  afterEach(() => { closeDb(dbPath); rmSync(tmp, { recursive: true, force: true }); });
+  afterEach(() => { closeDb(dbPath); try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ } });
 
   it('exactly one findings row, classified recurring, with the collect-minted fingerprint', () => {
     // Wave: domain-a reports X and lands; domain-b writes garbage and blocks.

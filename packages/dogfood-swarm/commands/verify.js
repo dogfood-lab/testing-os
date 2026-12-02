@@ -375,7 +375,9 @@ export function formatVerify(result) {
     // format=json convention (commands/lib/escape-reason.js's file header).
     lines.push(`Probe: score ${result.probe.score} — ${escapeReasonForDisplay(result.probe.reason)}`);
   }
-  lines.push(`Duration: ${result.duration_ms}ms`);
+  if (result.duration_ms != null) {
+    lines.push(`Duration: ${result.duration_ms}ms`);
+  }
   if (result.test_count != null) {
     lines.push(`Tests: ${result.test_count}`);
   }

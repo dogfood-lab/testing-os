@@ -17,8 +17,10 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { spawnSync, execFileSync } from 'node:child_process';
+import { mkdtempSync, symlinkSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -52,4 +54,32 @@ test('space form: --provenance stub --payload {json} still parses (no regression
 test('control: omitting --provenance DOES report the missing flag', () => {
   const out = runCli([`--payload=${PAYLOAD}`]);
   assert.match(out, MISSING_FLAG, `expected the missing-flag error:\n${out}`);
+});
+
+/** @pins F-ea3ef126 */
+test('F-ea3ef126: ingest run.js executes --help via symlink and ignores synthetic non-existent argv[1] on import', () => {
+  const binDir = mkdtempSync(join(tmpdir(), 'ingest-bin-sym-'));
+  try {
+    const linkPath = join(binDir, 'dogfood-ingest');
+    symlinkSync(RUN, linkPath, 'file');
+    const stdout = execFileSync(process.execPath, [linkPath, '--help'], {
+      encoding: 'utf-8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    assert.match(stdout, /Usage:/, 'symlinked ingest run.js must execute --help');
+  } finally {
+    rmSync(binDir, { recursive: true, force: true });
+  }
+
+  const runUrl = pathToFileURL(RUN).href;
+  const importOut = execFileSync(
+    process.execPath,
+    [
+      '--input-type=module',
+      '-e',
+      `process.argv[1] = '/nonexistent/synthetic/ingest'; const m = await import(${JSON.stringify(runUrl)}); if (typeof m.ingest !== 'function') process.exit(9);`,
+    ],
+    { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'pipe'] },
+  );
+  assert.equal(importOut, '', 'importing run.js with synthetic argv[1] must not trigger CLI execution');
 });

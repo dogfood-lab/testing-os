@@ -1,8 +1,8 @@
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 import { after, describe, it } from 'node:test';
 import { main } from './codecov-rollout.mjs';
@@ -23,7 +23,7 @@ function repository(name, change = (text) => text) {
   writeFileSync(join(root, WORKFLOW), change(readFileSync(join(root, WORKFLOW), 'utf8')));
   const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
   git('init', '-q', '-b', 'main');
-  for (const [key, value] of [['user.email', 'codecov-rollout'], ['user.name', 'codecov'], ['maintenance.auto', 'false'], ['gc.auto', '0']]) git('config', key, value);
+  for (const [key, value] of [['user.email', 'codecov-rollout'], ['user.name', 'codecov'], ['maintenance.auto', 'false'], ['gc.auto', '0']]) git('config', '--local', key, value);
   git('add', '-A');
   git('commit', '-q', '-m', 'fixture');
   return { root, git };
@@ -184,6 +184,41 @@ describe('codecov-rollout apply', () => {
     assert.deepEqual(calls, [['npx', '--yes', '@dogfood-lab/atlas@1.17.0', 'check'], ['npx', '--yes', '@dogfood-lab/atlas@1.17.0', 'map']]);
     assert.match(git('show', '--stat', '--format=', 'HEAD'), /atlas\/structure\.json/);
   });
+
+  /** @pins F-6814431d */
+  it('writes codecov-rollout-pr.md to the resolved gitdir inside a linked git worktree', async () => {
+    const { root, git } = repository('vitest-pnpm');
+    const wtRoot = join(mkdtempSync(join(tmpdir(), 'codecov-rollout-wt-')), 'wt');
+    made.push(resolve(wtRoot, '..'));
+    git('worktree', 'add', '-q', '-b', 'wt-base', wtRoot);
+    assert.equal(statSync(join(wtRoot, '.git')).isFile(), true, 'worktree .git must be a regular file');
+
+    const { code, out } = await run(['apply', wtRoot]);
+    assert.equal(code, 0, out);
+    const wtGit = (...args) => execFileSync('git', args, { cwd: wtRoot, encoding: 'utf8' }).trim();
+    assert.equal(wtGit('branch', '--show-current'), BRANCH);
+    assert.equal(wtGit('status', '--porcelain'), '');
+    const resolvedGitDir = wtGit('rev-parse', '--absolute-git-dir');
+    assert.match(readFileSync(join(resolvedGitDir, 'codecov-rollout-pr.md'), 'utf8'), /^Moves CI to Codecov recipe v2:/);
+  });
+
+  /** @pins F-9e994fe4 */
+  it('runCommand runs without triggering Node DEP0190 (--throw-deprecation)', () => {
+    const moduleUrl = pathToFileURL(fileURLToPath(new URL('./codecov-rollout.mjs', import.meta.url))).href;
+    const cmd = process.platform === 'win32' ? 'npx' : process.execPath;
+    const probe = spawnSync(
+      process.execPath,
+      [
+        '--throw-deprecation',
+        '--input-type=module',
+        '-e',
+        `import { runCommand } from ${JSON.stringify(moduleUrl)}; const r = runCommand(${JSON.stringify(cmd)}, ['--version'], ${JSON.stringify(tmpdir())}); if (r.status !== 0) { console.error(r.output); process.exit(1); } console.log(r.output.trim());`,
+      ],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+    );
+    assert.equal(probe.status, 0, `DEP0190 or command failure: ${probe.stderr}\n${probe.stdout}`);
+    assert.doesNotMatch(probe.stderr, /DEP0190/);
+  });
 });
 
 describe('codecov-rollout delivered', () => {
@@ -259,5 +294,18 @@ describe('codecov-rollout usage', () => {
       assert.equal(code, 2);
       assert.match(out, /^usage: node scripts\/codecov-rollout\.mjs <check\|plan\|apply\|delivered>/m);
     }
+  });
+
+  /** @pins F-13e3789b */
+  it('prints USAGE and exits 0 on -h and --help (top-level or with a subcommand)', async () => {
+    for (const argv of [['--help'], ['-h'], ['check', '--help'], ['plan', '-h'], ['delivered', '--help']]) {
+      const { code, out } = await run(argv);
+      assert.equal(code, 0, argv.join(' '));
+      assert.match(out, /^usage: node scripts\/codecov-rollout\.mjs <check\|plan\|apply\|delivered>/, argv.join(' '));
+      assert.doesNotMatch(out, /^codecov-rollout:/, argv.join(' '));
+    }
+    const cli = spawnSync(process.execPath, [fileURLToPath(new URL('./codecov-rollout.mjs', import.meta.url)), '--help'], { encoding: 'utf8' });
+    assert.equal(cli.status, 0);
+    assert.match(cli.stdout, /^usage: node scripts\/codecov-rollout\.mjs <check\|plan\|apply\|delivered>/);
   });
 });

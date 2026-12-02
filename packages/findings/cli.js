@@ -116,6 +116,11 @@ function parseArgs(argv) {
 
   for (let i = 1; i < args.length; i++) {
     const arg = args[i];
+    // F-a7c4c19f: handle `-h` after a subcommand instead of pushing it to positional.
+    if (arg === '-h') {
+      flags.help = true;
+      continue;
+    }
     if (!arg.startsWith('--')) {
       positional.push(arg);
       continue;
@@ -329,7 +334,9 @@ function handleArtifactReview(type, sub, positional, flags) {
 async function main() {
   const { command, positional, flags } = parseArgs(process.argv);
 
-  if (!command || command === 'help' || command === '--help') {
+  // F-a7c4c19f: honor `-h` at top-level and `flags.help` (`--help` / `-h`)
+  // after any subcommand so help invocations always print usage and exit 0.
+  if (!command || command === 'help' || command === '--help' || command === '-h' || flags.help) {
     console.log(`dogfood findings — finding contract spine + derivation engine
 
 Commands:
@@ -803,13 +810,29 @@ Structured output:
       process.exit(2);
     }
     // Parse --set flags
-    const fieldChanges = {};
+    // F-51c5667d: use Object.create(null) so `--set __proto__=val` is captured
+    // as an own property and reaches review-engine.js's reserved-key rejection
+    // rather than invoking Object.prototype.__proto__ setter and silently leaving
+    // fieldChanges empty; also accept `--set=field=value` alongside `--set field=value`.
+    const fieldChanges = Object.create(null);
+    const setSpecs = [];
     const args = process.argv.slice(2);
     for (let i = 0; i < args.length; i++) {
       if (args[i] === '--set' && i + 1 < args.length) {
-        const [field, ...rest] = args[++i].split('=');
-        fieldChanges[field] = rest.join('=');
+        setSpecs.push(args[++i]);
+      } else if (args[i].startsWith('--set=')) {
+        setSpecs.push(args[i].slice('--set='.length));
       }
+    }
+    for (const spec of setSpecs) {
+      const eqIdx = spec.indexOf('=');
+      if (eqIdx <= 0) {
+        console.error(`Invalid --set value "${spec}". Use --set field=value`);
+        process.exit(2);
+      }
+      const field = spec.slice(0, eqIdx);
+      const value = spec.slice(eqIdx + 1);
+      fieldChanges[field] = value;
     }
     if (Object.keys(fieldChanges).length === 0) {
       console.error('No field changes specified. Use --set field=value');
@@ -1169,7 +1192,8 @@ Structured output:
       process.exit(0);
     }
 
-    console.error('Usage: dogfood findings recommendations <derive|list|show|apply|accept|reject|invalidate|queue> [options]');
+    // F-6aa29917: recommendations do not carry an invalidated status (patterns only).
+    console.error('Usage: dogfood findings recommendations <derive|list|show|apply|accept|reject|queue> [options]');
     process.exit(2);
   }
 

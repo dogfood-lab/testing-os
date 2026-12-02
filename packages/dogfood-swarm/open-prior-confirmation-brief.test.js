@@ -265,3 +265,84 @@ describe('the real dispatch() pipeline routes DB-sourced priors the same way the
     assert.ok(!open.includes('F-CLOSED-DEFERRED'), 'a closed finding must not be queued for re-confirmation');
   });
 });
+
+/** @pins F-c75319f0 */
+describe('F-c75319f0 — dispatch() scopes priorContext and openPriorContext per target domain', () => {
+  const SCOPED_RUN_ID = 'test-domain-scoped-priors';
+  let tmpDir;
+  let dbPath;
+
+  beforeEach(() => {
+    tmpDir = mkdtempSync(join(tmpdir(), 'scoped-priors-'));
+    dbPath = join(tmpDir, 'control-plane.db');
+
+    const db = openDb(dbPath);
+    db.prepare(`INSERT INTO runs (id, repo, local_path, commit_sha, branch, status)
+      VALUES (?, ?, ?, ?, 'main', 'pending')`)
+      .run(SCOPED_RUN_ID, 'org/repo', tmpDir, 'a'.repeat(40));
+    saveDomainDraft(db, SCOPED_RUN_ID, [
+      { name: 'domain-a', globs: ['packages/a/**'], ownership_class: 'owned' },
+      { name: 'domain-b', globs: ['packages/b/**'], ownership_class: 'owned' },
+      { name: 'domain-c', globs: ['packages/c/**'], ownership_class: 'owned' },
+    ]);
+    freezeDomains(db, SCOPED_RUN_ID);
+
+    const insertFinding = db.prepare(`
+      INSERT INTO findings (run_id, finding_id, fingerprint, severity, category, file_path, description, status, filed_by_domain)
+      VALUES (?, ?, ?, 'MEDIUM', 'bug', ?, ?, ?, ?)
+    `);
+    insertFinding.run(SCOPED_RUN_ID, 'F-A-OPEN', 'fp-a-open', 'packages/a/x.js', 'open A finding', 'new', 'domain-a');
+    insertFinding.run(SCOPED_RUN_ID, 'F-A-CLOSED', 'fp-a-closed', 'packages/a/y.js', 'closed A finding', 'fixed', 'domain-a');
+    insertFinding.run(SCOPED_RUN_ID, 'F-B-OPEN', 'fp-b-open', 'packages/b/x.js', 'open B finding', 'approved', 'domain-b');
+    insertFinding.run(SCOPED_RUN_ID, 'F-B-CLOSED', 'fp-b-closed', 'packages/b/y.js', 'closed B finding', 'deferred', 'domain-b');
+    insertFinding.run(SCOPED_RUN_ID, 'F-FILELESS-A', 'fp-fileless-a', null, 'fileless finding filed by A', 'new', 'domain-a');
+    insertFinding.run(SCOPED_RUN_ID, 'F-FILELESS-UNSET', 'fp-fileless-unset', null, 'unattributed fileless finding', 'fixed', null);
+    closeDb(dbPath);
+  });
+
+  afterEach(() => {
+    closeDb(dbPath);
+    rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it('filters file-bearing and file-less priors per domain for both audit and feature-audit phases', () => {
+    for (const phase of ['health-audit-b', 'feature-audit']) {
+      const db = openDb(dbPath);
+      db.prepare("UPDATE waves SET status = 'collected' WHERE run_id = ?").run(SCOPED_RUN_ID);
+      closeDb(dbPath);
+
+      const result = dispatch({
+        runId: SCOPED_RUN_ID,
+        phase,
+        dbPath,
+        outputDir: tmpDir,
+      });
+      assert.equal(result.agents.length, 3);
+      const byDomain = Object.fromEntries(
+        result.agents.map(a => [a.domain, readFileSync(a.promptPath, 'utf-8')]),
+      );
+
+      // domain-a receives A's findings + A's file-less finding + unattributed file-less finding, NOT B's.
+      const aPrompt = byDomain['domain-a'];
+      assert.ok(aPrompt.includes('F-A-OPEN') && aPrompt.includes('F-A-CLOSED'));
+      assert.ok(aPrompt.includes('F-FILELESS-A'));
+      assert.ok(aPrompt.includes('F-FILELESS-UNSET'));
+      assert.ok(!aPrompt.includes('F-B-OPEN'), `${phase}: domain-a must not receive F-B-OPEN`);
+      assert.ok(!aPrompt.includes('F-B-CLOSED'), `${phase}: domain-a must not receive F-B-CLOSED`);
+
+      // domain-b receives B's findings + unattributed file-less finding, NOT A's or A's file-less finding.
+      const bPrompt = byDomain['domain-b'];
+      assert.ok(bPrompt.includes('F-B-OPEN') && bPrompt.includes('F-B-CLOSED'));
+      assert.ok(bPrompt.includes('F-FILELESS-UNSET'));
+      assert.ok(!bPrompt.includes('F-A-OPEN'), `${phase}: domain-b must not receive F-A-OPEN`);
+      assert.ok(!bPrompt.includes('F-A-CLOSED'), `${phase}: domain-b must not receive F-A-CLOSED`);
+      assert.ok(!bPrompt.includes('F-FILELESS-A'), `${phase}: domain-b must not receive F-FILELESS-A`);
+
+      // domain-c has no matching file-bearing findings and no open file-less priors -> no OPEN section.
+      const cPrompt = byDomain['domain-c'];
+      assert.ok(cPrompt.includes('F-FILELESS-UNSET'));
+      assert.ok(!cPrompt.includes('## Known OPEN findings'), `${phase}: domain-c should omit empty OPEN section`);
+      assert.ok(!cPrompt.includes('F-A-OPEN') && !cPrompt.includes('F-B-OPEN'));
+    }
+  });
+});

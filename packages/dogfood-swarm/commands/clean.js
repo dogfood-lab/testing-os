@@ -69,6 +69,7 @@ import {
   resolveExternalWorktreeRoot,
 } from '../lib/worktree.js';
 import { logStage } from '../lib/log-stage.js';
+import { escapeReasonForDisplay } from './lib/escape-reason.js';
 
 /**
  * @param {object} opts
@@ -150,12 +151,13 @@ export function clean(opts) {
   });
 
   // Also capture fs-only orphan dirs under `<SWARM_WORKTREE_ROOT>/<runShort>/*`
-  // when `git worktree list` already dropped the admin ref (Windows junction strand).
+  // or `<repo>/.swarm/worktrees/*-<runShort>` when `git worktree list` already
+  // dropped the admin ref (Windows junction strand or pruned metadata).
+  const seenPaths = new Set(mine.map((w) => resolve(w.path).replace(/\\/g, '/').toLowerCase()));
   const externalRoot = resolveExternalWorktreeRoot(env);
   if (externalRoot) {
     const runExtDir = join(externalRoot, runShort);
     if (existsSync(runExtDir)) {
-      const seenPaths = new Set(mine.map((w) => resolve(w.path).replace(/\\/g, '/').toLowerCase()));
       let entries = [];
       try { entries = readdirSync(runExtDir); } catch { entries = []; }
       for (const name of entries) {
@@ -165,12 +167,35 @@ export function clean(opts) {
         if (st.isSymbolicLink() || !st.isDirectory()) continue;
         const norm = resolve(fullPath).replace(/\\/g, '/').toLowerCase();
         if (seenPaths.has(norm)) continue;
+        seenPaths.add(norm);
         mine.push({
           path: fullPath,
           branch: `swarm/${runShort}/${name}`,
           fsOrphan: true,
         });
       }
+    }
+  }
+  const localWtRoot = join(run.local_path, '.swarm', 'worktrees');
+  if (existsSync(localWtRoot)) {
+    let entries = [];
+    try { entries = readdirSync(localWtRoot); } catch { entries = []; }
+    const suffix = `-${runShort}`;
+    for (const name of entries) {
+      if (!name.endsWith(suffix) || name.length <= suffix.length) continue;
+      const fullPath = join(localWtRoot, name);
+      let st;
+      try { st = lstatSync(fullPath); } catch { continue; }
+      if (st.isSymbolicLink() || !st.isDirectory()) continue;
+      const norm = resolve(fullPath).replace(/\\/g, '/').toLowerCase();
+      if (seenPaths.has(norm)) continue;
+      seenPaths.add(norm);
+      const wtLabel = name.slice(0, -suffix.length);
+      mine.push({
+        path: fullPath,
+        branch: `swarm/${runShort}/${wtLabel}`,
+        fsOrphan: true,
+      });
     }
   }
 
@@ -196,11 +221,16 @@ export function clean(opts) {
     // but the operator sees the blast radius before consenting.
     worktrees: mine.map(w => {
       const branch = (w.branch || '').replace(/^refs\/heads\//, '');
-      const disposition = w.fsOrphan
-        ? { dirty: false, unmerged: false }
-        : worktreeDisposition(
-            run.local_path, w.path, branch, run.branch || 'HEAD'
-          );
+      const disposition = worktreeDisposition(
+        run.local_path, w.path, branch, run.branch || 'HEAD'
+      );
+      // F-18153d00: fs-only orphans have lost git worktree bookkeeping so
+      // `git status` inside them either errors or walks up to the main repo;
+      // treat any remaining files or unreadable entries inside an orphan
+      // directory as dirty so --apply without --force preserves them.
+      if (w.fsOrphan && !disposition.dirty && orphanHasRemainingFiles(w.path)) {
+        disposition.dirty = true;
+      }
       return {
         path: w.path,
         branch,
@@ -231,6 +261,9 @@ export function clean(opts) {
       entry.removed = outcome.removed;
       entry.stranded = outcome.stranded;
       if (outcome.stranded) {
+        // F-35fe85d0: preserve underlying removal error for --format=json and formatClean().
+        entry.errorCode = outcome.errorCode ?? null;
+        entry.error = outcome.error ?? null;
         report.stranded++;
       } else {
         report.removed++;
@@ -269,6 +302,30 @@ export function clean(opts) {
 
   report.summary = formatPlanSummary(report);
   return report;
+}
+
+function orphanHasRemainingFiles(dirPath, isRoot = true, inNodeModules = false) {
+  let entries;
+  try {
+    entries = readdirSync(dirPath, { withFileTypes: true });
+  } catch {
+    return true;
+  }
+  for (const entry of entries) {
+    if (isRoot && entry.name === '.git') continue;
+    const childPath = join(dirPath, entry.name);
+    if (entry.isSymbolicLink()) {
+      if (inNodeModules) continue;
+      return true;
+    }
+    if (entry.isDirectory()) {
+      const nextNodeModules = inNodeModules || entry.name === 'node_modules';
+      if (orphanHasRemainingFiles(childPath, false, nextNodeModules)) return true;
+      continue;
+    }
+    return true;
+  }
+  return false;
 }
 
 function formatPlanSummary(report) {
@@ -328,11 +385,17 @@ export function formatClean(report) {
         riskNote = `  [!] ${risk.join(' + ')} — --apply alone will SKIP this; add --force to destroy it`;
       } else if (w.skipped_at_risk) {
         riskNote = `  [!] ${risk.join(' + ')} — skipped; re-run with --apply --force to destroy it`;
-      } else {
+      } else if (w.removed) {
         riskNote = `  [!] ${risk.join(' + ')} — destroyed (--force was set)`;
+      } else {
+        riskNote = `  [!] ${risk.join(' + ')} — removal failed (--force was set)`;
       }
     }
-    out += `  ${tag} ${w.path}  (branch ${w.branch})${riskNote}\n`;
+    // F-35fe85d0: surface entry.error inline on [STRANDED] lines for operator visibility.
+    const errorNote = tag === '[STRANDED]' && w.error
+      ? ` — ${w.errorCode && !String(w.error).startsWith(w.errorCode) ? `${w.errorCode}: ` : ''}${escapeReasonForDisplay(w.error)}`
+      : '';
+    out += `  ${tag} ${w.path}  (branch ${w.branch})${riskNote}${errorNote}\n`;
   }
   return out;
 }

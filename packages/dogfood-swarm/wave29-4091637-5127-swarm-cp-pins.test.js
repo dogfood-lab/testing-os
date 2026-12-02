@@ -58,6 +58,7 @@ import { fileURLToPath } from 'node:url';
 
 import { openDb, closeDb } from './db/connection.js';
 import { createWorktree } from './lib/worktree.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CLI_PATH = join(__dirname, 'cli.js');
@@ -76,7 +77,7 @@ function runCli(args, dbPath, { cwd } = {}) {
 }
 
 function git(cwd, args) {
-  return execFileSync('git', args, { cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
+  return execFileSync('git', args, { cwd, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
 }
 
 // Windows-tolerant teardown: a just-exited CLI child can still hold an
@@ -108,9 +109,9 @@ function stagesIn(stderr, stage) {
 function setupFixture(runId) {
   const repo = track(mkdtempSync(join(tmpdir(), 'w29-verbs-fixture-')));
   git(repo, ['init', '-q', '-b', 'main']);
-  git(repo, ['config', 'user.email', 'fixture@example.test']);
-  git(repo, ['config', 'user.name', 'Fixture']);
-  git(repo, ['config', 'commit.gpgsign', 'false']);
+  git(repo, ['config', '--local', 'user.email', 'fixture@example.test']);
+  git(repo, ['config', '--local', 'user.name', 'Fixture']);
+  git(repo, ['config', '--local', 'commit.gpgsign', 'false']);
   writeFileSync(join(repo, '.gitignore'), '.swarm/\n', 'utf-8');
   writeFileSync(join(repo, 'README.md'), '# fixture\n', 'utf-8');
   git(repo, ['add', '.']);
@@ -161,7 +162,7 @@ describe('F-c1a49594 — `swarm doctor --format=json` is wired through the CLI a
     // vanished, in contrast to every sibling gate verb's fail-loud posture.
     assert.equal(r.status, 1, `a malformed --format must exit 1; got ${r.status}`);
     assert.match(r.stderr, /CLI_INVALID_FORMAT/, 'the shared coded error surfaces on stderr');
-    assert.match(r.stderr, /text\|markdown\|json/, 'the error names the accepted enum');
+    assert.match(r.stderr, /text\|json/, 'the error names the accepted text|json enum (F-d8f90e42)');
   });
 
   it('PRECISION GUARD (holds pre- and post-fix): no --format still renders the human ASCII frame', () => {

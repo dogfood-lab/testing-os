@@ -38,6 +38,11 @@ import {
   getActualTouchedFiles,
   diffReportedVsActual,
 } from './lib/git-touched-files.js';
+import { cleanGitEnv } from './test-support/git-env.js';
+
+function git(cwd, args) {
+  return execFileSync('git', args, { cwd, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
+}
 
 /**
  * Capture every console.error line produced during fn(), then restore.
@@ -161,12 +166,12 @@ describe('Item 5 — `swarm collect` propagates verification_skipped into serial
     // every amend agent and we don't want it to silently degrade here.
     repoPath = join(tmpDir, 'repo');
     mkdirSync(repoPath, { recursive: true });
-    execFileSync('git', ['init', '-q'], { cwd: repoPath });
-    execFileSync('git', ['config', 'user.email', 't@t.t'], { cwd: repoPath });
-    execFileSync('git', ['config', 'user.name', 't'], { cwd: repoPath });
+    git(repoPath, ['init', '-q']);
+    git(repoPath, ['config', '--local', 'user.email', 't@t.t']);
+    git(repoPath, ['config', '--local', 'user.name', 't']);
     writeFileSync(join(repoPath, 'README.md'), 'seed\n');
-    execFileSync('git', ['add', '.'], { cwd: repoPath });
-    execFileSync('git', ['commit', '-q', '-m', 'seed'], { cwd: repoPath });
+    git(repoPath, ['add', '.']);
+    git(repoPath, ['commit', '-q', '-m', 'seed']);
 
     setupRun(dbPath, repoPath);
     // Dispatch the amend wave so agent_runs exist.
@@ -252,13 +257,13 @@ describe('VD-NEW-1 — files_changed is no longer the sole ownership input', () 
     repoPath = join(tmpDir, 'repo');
     mkdirSync(join(repoPath, 'packages/a/src'), { recursive: true });
     mkdirSync(join(repoPath, 'packages/b/src'), { recursive: true });
-    execFileSync('git', ['init', '-q'], { cwd: repoPath });
-    execFileSync('git', ['config', 'user.email', 't@t.t'], { cwd: repoPath });
-    execFileSync('git', ['config', 'user.name', 't'], { cwd: repoPath });
+    git(repoPath, ['init', '-q']);
+    git(repoPath, ['config', '--local', 'user.email', 't@t.t']);
+    git(repoPath, ['config', '--local', 'user.name', 't']);
     writeFileSync(join(repoPath, 'packages/a/src/foo.js'), 'seed\n');
     writeFileSync(join(repoPath, 'packages/b/src/baz.js'), 'seed\n');
-    execFileSync('git', ['add', '.'], { cwd: repoPath });
-    execFileSync('git', ['commit', '-q', '-m', 'seed'], { cwd: repoPath });
+    git(repoPath, ['add', '.']);
+    git(repoPath, ['commit', '-q', '-m', 'seed']);
 
     setupRun(dbPath, repoPath);
     dispatch({
@@ -325,13 +330,13 @@ describe('d3b-collect-A-002 — non-isolated wave does not flag phantom cross-do
     repoPath = join(tmpDir, 'repo');
     mkdirSync(join(repoPath, 'packages/a/src'), { recursive: true });
     mkdirSync(join(repoPath, 'packages/b/src'), { recursive: true });
-    execFileSync('git', ['init', '-q'], { cwd: repoPath });
-    execFileSync('git', ['config', 'user.email', 't@t.t'], { cwd: repoPath });
-    execFileSync('git', ['config', 'user.name', 't'], { cwd: repoPath });
+    git(repoPath, ['init', '-q']);
+    git(repoPath, ['config', '--local', 'user.email', 't@t.t']);
+    git(repoPath, ['config', '--local', 'user.name', 't']);
     writeFileSync(join(repoPath, 'packages/a/src/foo.js'), 'seed\n');
     writeFileSync(join(repoPath, 'packages/b/src/baz.js'), 'seed\n');
-    execFileSync('git', ['add', '.'], { cwd: repoPath });
-    execFileSync('git', ['commit', '-q', '-m', 'seed'], { cwd: repoPath });
+    git(repoPath, ['add', '.']);
+    git(repoPath, ['commit', '-q', '-m', 'seed']);
 
     setupRun(dbPath, repoPath);
     dispatch({ runId: RUN_ID, phase: 'health-amend-a', dbPath, outputDir: tmpDir });
@@ -572,13 +577,13 @@ describe('FT-d — collect persists ownership_probe_degraded into the wave recei
     repoPath = join(tmpDir, 'repo');
     mkdirSync(join(repoPath, 'packages/a/src'), { recursive: true });
     mkdirSync(join(repoPath, 'packages/b/src'), { recursive: true });
-    execFileSync('git', ['init', '-q'], { cwd: repoPath });
-    execFileSync('git', ['config', 'user.email', 't@t.t'], { cwd: repoPath });
-    execFileSync('git', ['config', 'user.name', 't'], { cwd: repoPath });
+    git(repoPath, ['init', '-q']);
+    git(repoPath, ['config', '--local', 'user.email', 't@t.t']);
+    git(repoPath, ['config', '--local', 'user.name', 't']);
     writeFileSync(join(repoPath, 'packages/a/src/foo.js'), 'seed\n');
     writeFileSync(join(repoPath, 'packages/b/src/baz.js'), 'seed\n');
-    execFileSync('git', ['add', '.'], { cwd: repoPath });
-    execFileSync('git', ['commit', '-q', '-m', 'seed'], { cwd: repoPath });
+    git(repoPath, ['add', '.']);
+    git(repoPath, ['commit', '-q', '-m', 'seed']);
 
     setupRun(dbPath, repoPath);
     dispatch({ runId: RUN_ID, phase: 'health-amend-a', dbPath, outputDir: tmpDir });
@@ -644,13 +649,13 @@ describe('FT-d — collect persists ownership_probe_degraded into the wave recei
     for (const [wt, rel] of [[wtA, 'packages/a/src/foo.js'], [wtB, 'packages/b/src/baz.js']]) {
       mkdirSync(join(wt, 'packages/a/src'), { recursive: true });
       mkdirSync(join(wt, 'packages/b/src'), { recursive: true });
-      execFileSync('git', ['init', '-q'], { cwd: wt });
-      execFileSync('git', ['config', 'user.email', 't@t.t'], { cwd: wt });
-      execFileSync('git', ['config', 'user.name', 't'], { cwd: wt });
+      git(wt, ['init', '-q']);
+      git(wt, ['config', '--local', 'user.email', 't@t.t']);
+      git(wt, ['config', '--local', 'user.name', 't']);
       writeFileSync(join(wt, 'packages/a/src/foo.js'), 'seed\n');
       writeFileSync(join(wt, 'packages/b/src/baz.js'), 'seed\n');
-      execFileSync('git', ['add', '.'], { cwd: wt });
-      execFileSync('git', ['commit', '-q', '-m', 'seed'], { cwd: wt });
+      git(wt, ['add', '.']);
+      git(wt, ['commit', '-q', '-m', 'seed']);
       // Each isolated worktree edits ONLY its own domain's file.
       writeFileSync(join(wt, rel), 'fixed in isolation\n');
     }
@@ -762,13 +767,13 @@ describe('wave2-live-001 — glob-overlap narrowing must not phantom-flag the br
     repoPath = join(tmpDir, 'repo');
     mkdirSync(join(repoPath, 'packages/a/src'), { recursive: true });
     mkdirSync(join(repoPath, 'dogfood'), { recursive: true });
-    execFileSync('git', ['init', '-q'], { cwd: repoPath });
-    execFileSync('git', ['config', 'user.email', 't@t.t'], { cwd: repoPath });
-    execFileSync('git', ['config', 'user.name', 't'], { cwd: repoPath });
+    git(repoPath, ['init', '-q']);
+    git(repoPath, ['config', '--local', 'user.email', 't@t.t']);
+    git(repoPath, ['config', '--local', 'user.name', 't']);
     writeFileSync(join(repoPath, 'packages/a/src/foo.test.js'), 'seed\n');
     writeFileSync(join(repoPath, 'dogfood/gate.test.js'), 'seed\n');
-    execFileSync('git', ['add', '.'], { cwd: repoPath });
-    execFileSync('git', ['commit', '-q', '-m', 'seed'], { cwd: repoPath });
+    git(repoPath, ['add', '.']);
+    git(repoPath, ['commit', '-q', '-m', 'seed']);
 
     const db = openDb(dbPath);
     db.prepare(`INSERT INTO runs (id, repo, local_path, commit_sha, branch, status)
@@ -828,5 +833,42 @@ describe('wave2-live-001 — glob-overlap narrowing must not phantom-flag the br
       'the owning domain editing its own test file is clean');
     assert.equal(report.violations.length, 0,
       'a clean overlapping-glob wave must produce zero ownership violations');
+  });
+});
+
+describe('cleanGitEnv — isolates temp git fixture config from inherited hook env vars', () => {
+  it('strips GIT_DIR/GIT_WORK_TREE/GIT_CONFIG_* so git config --local does not mutate parent repo', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'clean-git-env-'));
+    try {
+      const parentRepo = join(tmp, 'parent');
+      const childRepo = join(tmp, 'child');
+      mkdirSync(parentRepo, { recursive: true });
+      mkdirSync(childRepo, { recursive: true });
+
+      git(parentRepo, ['init', '-q']);
+      git(parentRepo, ['config', '--local', 'user.email', 'parent@example.test']);
+      git(parentRepo, ['config', '--local', 'user.name', 'Parent']);
+
+      const simulatedHookEnv = {
+        ...process.env,
+        GIT_DIR: join(parentRepo, '.git'),
+        GIT_WORK_TREE: parentRepo,
+        GIT_COMMON_DIR: join(parentRepo, '.git'),
+        GIT_INDEX_FILE: join(parentRepo, '.git', 'index'),
+        GIT_CONFIG_PARAMETERS: "'user.email=injected@example.test'",
+      };
+      const sanitizedEnv = cleanGitEnv(simulatedHookEnv);
+
+      execFileSync('git', ['init', '-q'], { cwd: childRepo, env: sanitizedEnv });
+      execFileSync('git', ['config', '--local', 'user.email', 'child@example.test'], { cwd: childRepo, env: sanitizedEnv });
+      execFileSync('git', ['config', '--local', 'user.name', 'Child'], { cwd: childRepo, env: sanitizedEnv });
+
+      const parentEmail = git(parentRepo, ['config', '--local', '--get', 'user.email']).trim();
+      const childEmail = git(childRepo, ['config', '--local', '--get', 'user.email']).trim();
+      assert.equal(parentEmail, 'parent@example.test');
+      assert.equal(childEmail, 'child@example.test');
+    } finally {
+      try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ }
+    }
   });
 });

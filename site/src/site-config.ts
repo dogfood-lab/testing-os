@@ -11,8 +11,8 @@ export const config: SiteConfig = {
   // truthy. The key was missing here, so `config.npmUrl` was `undefined` and
   // all three conditional npm links silently no-op'd — no npm button anywhere.
   // Point at the flagship published package (`@dogfood-lab/dogfood-swarm`, the
-  // one the hero `Install` preview advertises); six of seven `@dogfood-lab/*`
-  // packages are live on npm since v1.2.0.
+  // one the hero `Install` preview advertises); seven of eight `@dogfood-lab/*`
+  // packages are live on npm (six since v1.2.0, `atlas` since v1.13.0).
   npmUrl: 'https://www.npmjs.com/package/@dogfood-lab/dogfood-swarm',
   footerText: 'MIT Licensed — built by <a href="https://github.com/dogfood-lab" style="color:var(--color-muted);text-decoration:underline">dogfood-lab</a>',
 
