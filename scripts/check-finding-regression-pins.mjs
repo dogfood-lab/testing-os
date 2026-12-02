@@ -641,14 +641,17 @@ export function formatHuman(result, repoRoot) {
     );
   }
   // F-6bb40914: overdue WARN blocks name debt then stop — append How-to-fix
-  // (re-date / delete / @pins) so operators get an action cue; still warn-not-block.
+  // so operators get an action cue; still warn-not-block.
+  // F-ccb933ce: grandfathered entries live in the frozen, hash-pinned
+  // scripts/grandfathered-pins.json (no `reason` field; no arbitrary delete);
+  // guide operators to drain at runtime or follow the $comment drain procedure.
   if (grandfatherDueForRevalidation.length > 0) {
     lines.push('  WARN — grandfathered entries past their revalidate_by date (still exempt; not a block):');
     for (const e of grandfatherDueForRevalidation) lines.push(`    ${e.id} — was due ${e.revalidate_by} (owner: ${e.owner})`);
     lines.push('');
-    lines.push('  How to fix: re-read the entry; refresh revalidate_by with a reason if the exemption still holds,');
-    lines.push('  OR delete the entry if the mention is gone or unused,');
-    lines.push('  OR land /** @pins F-id */ and drop the allowlist row.');
+    lines.push('  How to fix: land /** @pins F-id */ on the covering test (or add a regression-pin-allowlist.json entry');
+    lines.push('  for prose cross-references) so the ID drains at runtime without touching grandfathered-pins.json,');
+    lines.push('  OR follow the lawful drain procedure in grandfathered-pins.json $comment and update EXPECTED_GRANDFATHER_MANIFEST_HASH in the same commit.');
   }
   if (allowlistApplied.length > 0) {
     lines.push(`  allowlist applied: ${allowlistApplied.length} (${allowlistApplied.join(', ')})`);

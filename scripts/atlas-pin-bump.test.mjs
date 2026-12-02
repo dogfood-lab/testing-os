@@ -495,6 +495,19 @@ describe('atlas-pin-bump exit codes and errors', () => {
     assert.match(result.stdout, /^atlas-pin-bump: PIN_BUMP_USAGE {2}plan needs at least one clone\n {2}hint: pass the path to a local clone of the repository\n/);
   });
 
+  /** @pins F-13e3789b */
+  it('prints USAGE and exits 0 on -h and --help (top-level or with a subcommand)', async () => {
+    for (const argv of [['--help'], ['-h'], ['check', '--help'], ['plan', '-h'], ['apply', '--help']]) {
+      const { code, out } = await run(argv);
+      assert.equal(code, 0, argv.join(' '));
+      assert.match(out, /^usage: node scripts\/atlas-pin-bump\.mjs <check\|plan\|apply>/, argv.join(' '));
+      assert.doesNotMatch(out, /PIN_BUMP_USAGE/, argv.join(' '));
+    }
+    const cli = spawnSync(process.execPath, [resolve(HERE, 'atlas-pin-bump.mjs'), '--help'], { encoding: 'utf8' });
+    assert.equal(cli.status, 0);
+    assert.match(cli.stdout, /^usage: node scripts\/atlas-pin-bump\.mjs <check\|plan\|apply>/);
+  });
+
   it('turns a fault on one clone into a reason for a person, with no stack, and goes on to the next', async () => {
     const broken = fleetClone();
     const done = fleetClone({ pin: TARGET, engine: 'as-made' });

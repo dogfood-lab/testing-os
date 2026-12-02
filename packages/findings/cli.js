@@ -116,6 +116,11 @@ function parseArgs(argv) {
 
   for (let i = 1; i < args.length; i++) {
     const arg = args[i];
+    // F-a7c4c19f: handle `-h` after a subcommand instead of pushing it to positional.
+    if (arg === '-h') {
+      flags.help = true;
+      continue;
+    }
     if (!arg.startsWith('--')) {
       positional.push(arg);
       continue;
@@ -329,7 +334,9 @@ function handleArtifactReview(type, sub, positional, flags) {
 async function main() {
   const { command, positional, flags } = parseArgs(process.argv);
 
-  if (!command || command === 'help' || command === '--help') {
+  // F-a7c4c19f: honor `-h` at top-level and `flags.help` (`--help` / `-h`)
+  // after any subcommand so help invocations always print usage and exit 0.
+  if (!command || command === 'help' || command === '--help' || command === '-h' || flags.help) {
     console.log(`dogfood findings — finding contract spine + derivation engine
 
 Commands:

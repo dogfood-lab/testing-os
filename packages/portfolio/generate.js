@@ -405,13 +405,38 @@ function main() {
   let emitBadges = true;
 
   for (let i = 0; i < args.length; i++) {
-    if (args[i] === '--output' && args[i + 1]) outputPath = args[++i];
+    // F-58ea181e: normalize arg parsing to match sibling CLIs (verify/cli.js,
+    // ingest/run.js) — support `--output=<path>` (rejecting empty `--output=`),
+    // and reject missing or `--`-prefixed next tokens after `--output` instead
+    // of silently consuming a flag like `--no-trends` as outputPath or falling
+    // through to `Unknown argument: --output`.
+    let arg = args[i];
+    let inlineValue = null;
+    if (arg.startsWith('--')) {
+      const eq = arg.indexOf('=');
+      if (eq !== -1) {
+        inlineValue = arg.slice(eq + 1);
+        arg = arg.slice(0, eq);
+      }
+    }
+    const nextIsValue = args[i + 1] !== undefined && args[i + 1].length > 0 && !args[i + 1].startsWith('--');
+    const hasValue = inlineValue !== null ? inlineValue.length > 0 : nextIsValue;
+    const takeValue = () => (inlineValue !== null ? inlineValue : args[++i]);
+
+    if (arg === '--output') {
+      if (!hasValue) {
+        console.error('--output requires a path');
+        console.error('Run with --help for usage.');
+        process.exit(2);
+      }
+      outputPath = takeValue();
+    }
     // F3-001 / F5-04 — opt out of the side artifacts. The `trends` key is
     // always merged into the report; these flags only gate the separate
     // indexes/trends.json + indexes/badges/ writes (both committed, served artifacts).
-    else if (args[i] === '--no-trends') emitTrends = false;
-    else if (args[i] === '--no-badges') emitBadges = false;
-    else if (args[i] === '--help' || args[i] === '-h') {
+    else if (arg === '--no-trends' && inlineValue === null) emitTrends = false;
+    else if (arg === '--no-badges' && inlineValue === null) emitBadges = false;
+    else if ((arg === '--help' || arg === '-h') && inlineValue === null) {
       console.log(
         [
           'Usage: portfolio [--output <path>] [--no-trends] [--no-badges]',
