@@ -1,9 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { withMaintenanceOff } from './lib/git-test-env.mjs';
+import { LOCATION_VARIABLES, withMaintenanceOff, withoutGitLocation } from './lib/git-test-env.mjs';
 
 /**
  * Git's background maintenance is off in every repository a test creates,
@@ -58,5 +59,52 @@ describe('the environment every test process shares', () => {
     assert.equal(host.GIT_CONFIG_COUNT, '1', 'the environment given is not changed');
     const bare = withMaintenanceOff({});
     assert.deepEqual([bare.GIT_CONFIG_COUNT, bare.GIT_CONFIG_KEY_0, bare.GIT_CONFIG_KEY_1], ['2', 'maintenance.auto', 'gc.auto']);
+  });
+
+  /** @pins F-7cc970b8 */
+  it('strips git repository-location variables case-insensitively without setting GIT_CEILING_DIRECTORIES', () => {
+    const polluted = {
+      PATH: 'bin',
+      GIT_DIR: '/parent/.git',
+      git_work_tree: '/parent',
+      GIT_COMMON_DIR: '/parent/.git',
+      GIT_INDEX_FILE: '/parent/.git/index',
+      GIT_OBJECT_DIRECTORY: '/parent/.git/objects',
+      GIT_ALTERNATE_OBJECT_DIRECTORIES: '/parent/.git/alt',
+      GIT_NAMESPACE: 'ns',
+    };
+    const cleaned = withoutGitLocation(polluted);
+    for (const key of LOCATION_VARIABLES) {
+      assert.equal(cleaned[key], undefined, `${key} should be stripped`);
+    }
+    assert.equal(cleaned.git_work_tree, undefined, 'lowercase git_work_tree should be stripped');
+    assert.equal(cleaned.PATH, 'bin');
+
+    const withMaint = withMaintenanceOff(polluted);
+    assert.equal(withMaint.GIT_DIR, undefined);
+    assert.equal(withMaint.git_work_tree, undefined);
+    assert.equal(withMaint.GIT_CEILING_DIRECTORIES, undefined);
+
+    const probe = spawnSync(
+      process.execPath,
+      [
+        '--import=./scripts/lib/git-test-env.mjs',
+        '-e',
+        'console.log(JSON.stringify({ keys: Object.keys(process.env).filter((k) => /^git_/i.test(k)) }))',
+      ],
+      {
+        cwd: ROOT,
+        env: { ...process.env, ...polluted },
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      },
+    );
+    assert.equal(probe.status, 0, probe.stderr);
+    const { keys } = JSON.parse(probe.stdout);
+    const upper = new Set(keys.map((k) => k.toUpperCase()));
+    for (const key of LOCATION_VARIABLES) {
+      assert.equal(upper.has(key), false, `preloaded process.env must not retain ${key}`);
+    }
+    assert.equal(upper.has('GIT_CEILING_DIRECTORIES'), false, 'must not set GIT_CEILING_DIRECTORIES globally');
   });
 });

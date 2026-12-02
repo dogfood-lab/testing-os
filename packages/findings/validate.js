@@ -17,26 +17,27 @@
  * keyword pin parallel to ingest.test.js:208-220) can lean on it.
  */
 
-import { readFileSync } from 'node:fs';
-import yaml from 'js-yaml';
 import { validatePayload } from '@dogfood-lab/schemas';
+import { loadYamlFile } from './lib/safe-yaml-load.js';
 
 /**
  * Parse a YAML finding file and return the data.
+ *
+ * F-662c938f: delegates to `loadYamlFile` so `MAX_YAML_BYTES` (8 MiB) and
+ * `yaml.CORE_SCHEMA` apply uniformly across all finding readers.
+ *
  * @param {string} filePath - Absolute path to a .yaml finding file.
  * @returns {{ data: object | null, error: string | null }}
  */
 export function parseFinding(filePath) {
-  try {
-    const raw = readFileSync(filePath, 'utf-8');
-    const data = yaml.load(raw);
-    if (!data || typeof data !== 'object') {
-      return { data: null, error: 'File did not parse to an object' };
-    }
-    return { data, error: null };
-  } catch (err) {
-    return { data: null, error: `YAML parse error: ${err.message}` };
+  const { data, error } = loadYamlFile(filePath);
+  if (error) {
+    return { data: null, error };
   }
+  if (!data || typeof data !== 'object') {
+    return { data: null, error: 'File did not parse to an object' };
+  }
+  return { data, error: null };
 }
 
 /**

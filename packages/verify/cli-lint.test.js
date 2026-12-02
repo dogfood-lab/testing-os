@@ -170,3 +170,42 @@ describe('main() dispatch', () => {
     assert.match(stdout(), /VERDICT: ACCEPTED/);
   });
 });
+
+/** @pins F-50c98cc5 */
+describe('F-50c98cc5: cli-lint enforces CORE_SCHEMA and MAX_YAML_BYTES', () => {
+  it('does not expand YAML 1.1 << merge keys (CORE_SCHEMA)', async () => {
+    const mergePolicy = join(tmpDir, 'merge-policy.yaml');
+    writeFileSync(mergePolicy, [
+      'policy_version: "1.0.0"',
+      'enforcement:',
+      '  mode: required',
+      '  <<: &enf_src',
+      '    reason: "merged from anchor"',
+      'surfaces:',
+      '  cli:',
+      '    required_scenarios:',
+      '      - install-and-run',
+      '',
+    ].join('\n'), 'utf-8');
+    const { io, stdout } = makeIo();
+    const code = await runLint([mergePolicy, '--json'], io);
+    assert.equal(code, 1, `CORE_SCHEMA must treat << as literal unknown field, not merge; got: ${stdout()}`);
+    const parsed = JSON.parse(stdout());
+    assert.equal(parsed.ok, false);
+    assert.ok(
+      parsed.errors.some((e) => e.location === '/enforcement' && e.code === 'additionalProperties'),
+      stdout(),
+    );
+  });
+
+  it('rejects policy YAML files exceeding 8 MiB before parsing', async () => {
+    const hugePolicy = join(tmpDir, 'huge-policy.yaml');
+    writeFileSync(hugePolicy, 'policy_version: "' + 'a'.repeat(8 * 1024 * 1024) + '"\n', 'utf-8');
+    const { io, stdout } = makeIo();
+    const code = await runLint([hugePolicy, '--json'], io);
+    assert.equal(code, 1, stdout());
+    const parsed = JSON.parse(stdout());
+    assert.equal(parsed.ok, false);
+    assert.ok(parsed.errors.some((e) => e.code === 'yaml_too_large'), stdout());
+  });
+});

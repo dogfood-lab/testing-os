@@ -255,6 +255,8 @@ export function buildBatchLintJson(files, summary) {
   };
 }
 
+const MAX_YAML_BYTES = 8 * 1024 * 1024;
+
 /**
  * Read, parse, and lint ONE file — the primitive shared by the legacy single-file path
  * and batch mode (F-49940082). Deliberately does not catch a read failure: the two
@@ -271,11 +273,43 @@ export function buildBatchLintJson(files, summary) {
  * @returns {{ ok: boolean, origin: string, errors: object[], warnings: object[], coverageNote: string }}
  */
 function lintOneFile(path, opts) {
+  // F-50c98cc5: enforce 8 MiB size cap before reading/parsing and use CORE_SCHEMA
+  // so untrusted policy/scenario files cannot trigger merge-key expansion DoS.
+  const { size } = statSync(path);
+  if (size > MAX_YAML_BYTES) {
+    const message = `${opts.scenario ? 'scenario' : 'policy'} YAML exceeds ${MAX_YAML_BYTES}-byte cap (${size} bytes)`;
+    return opts.scenario
+      ? {
+          ok: false,
+          origin: 'scenario',
+          errors: [{
+            label: 'scenario-schema:',
+            code: 'yaml_too_large',
+            location: '/',
+            message,
+          }],
+          warnings: [],
+          coverageNote: SCENARIO_COVERAGE_NOTE,
+        }
+      : {
+          ok: false,
+          origin: originForPath(path),
+          errors: [{
+            label: 'policy-schema:',
+            code: 'yaml_too_large',
+            location: '/',
+            message,
+          }],
+          warnings: [],
+          coverageNote: COVERAGE_NOTE,
+        };
+  }
+
   const raw = readFileSync(path, 'utf-8');
 
   let doc;
   try {
-    doc = yaml.load(raw);
+    doc = yaml.load(raw, { schema: yaml.CORE_SCHEMA });
   } catch (e) {
     // A YAML parse failure is a lint finding about the file (exit 1), not an operator error.
     // Mirrors the policy path exactly, only differing in the origin/label/coverageNote so the

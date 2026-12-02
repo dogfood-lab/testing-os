@@ -16,6 +16,7 @@ import {
   filterFindings,
   findDuplicates
 } from './index.js';
+import { MAX_YAML_BYTES } from './lib/safe-yaml-load.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '../..');
@@ -584,5 +585,27 @@ describe('YAML parsing', () => {
     const result = parseFinding(resolve(ROOT, 'nonexistent.yaml'));
     assert.equal(result.data, null);
     assert.ok(result.error);
+  });
+
+  /** @pins F-662c938f */
+  it('parseFinding enforces CORE_SCHEMA (no merge-key expansion) and MAX_YAML_BYTES', () => {
+    const dir = resolve(__dirname, '__test_parse_finding_guard__');
+    mkdirSync(dir, { recursive: true });
+    try {
+      const mergePath = resolve(dir, 'merge.yaml');
+      writeFileSync(mergePath, 'base: &base\n  merged_key: secret\ntitle: ok\n<<: *base\n', 'utf-8');
+      const merged = parseFinding(mergePath);
+      assert.equal(merged.error, null);
+      assert.equal(merged.data.merged_key, undefined, 'CORE_SCHEMA must not expand << merge keys');
+      assert.ok(Object.hasOwn(merged.data, '<<'), '<< must stay a literal property');
+
+      const hugePath = resolve(dir, 'huge.yaml');
+      writeFileSync(hugePath, 'big: "' + 'a'.repeat(MAX_YAML_BYTES) + '"\n', 'utf-8');
+      const huge = parseFinding(hugePath);
+      assert.equal(huge.data, null);
+      assert.match(huge.error, /too large|exceeds/i);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
