@@ -1,17 +1,28 @@
 {
-  "generatedAt": "2026-07-02T17:09:01.921Z",
+  "generatedAt": "2026-12-02T12:13:15.808Z",
   "coverage": {
-    "total_repos": 13,
+    "total_repos": 14,
     "surfaces_covered": 8,
     "surfaces_total": 8
   },
   "repos": [
     {
+      "repo": "dogfood-lab/testing-os",
+      "surface": "cli",
+      "verified": "pass",
+      "enforcement": "required",
+      "freshness_days": 0,
+      "scenario": null,
+      "scenarios": [],
+      "run_id": "00mx4ub5jd-wiBED5avKLi6yA",
+      "finished_at": "2026-12-01T15:16:40.777Z"
+    },
+    {
       "repo": "mcp-tool-shop-org/a11y-demo-site",
       "surface": "web",
       "verified": "pass",
       "enforcement": "required",
-      "freshness_days": 97,
+      "freshness_days": 250,
       "scenario": "build-and-verify-site",
       "scenarios": [
         "build-and-verify-site"
@@ -24,7 +35,7 @@
       "surface": "cli",
       "verified": "pass",
       "enforcement": "required",
-      "freshness_days": 44,
+      "freshness_days": 197,
       "scenario": "resolve-real-loadout",
       "scenarios": [
         "resolve-real-loadout"
@@ -37,7 +48,7 @@
       "surface": "mcp-server",
       "verified": "pass",
       "enforcement": "required",
-      "freshness_days": 64,
+      "freshness_days": 217,
       "scenario": "status-preflight-roundtrip",
       "scenarios": [
         "status-preflight-roundtrip"
@@ -50,7 +61,7 @@
       "surface": "cli",
       "verified": "pass",
       "enforcement": "required",
-      "freshness_days": 98,
+      "freshness_days": 251,
       "scenario": "init-and-run-pipeline",
       "scenarios": [
         "init-and-run-pipeline"
@@ -63,7 +74,7 @@
       "surface": "desktop",
       "verified": "pass",
       "enforcement": "required",
-      "freshness_days": 104,
+      "freshness_days": 257,
       "scenario": "export-roundtrip-16x16",
       "scenarios": [
         "export-roundtrip-16x16"
@@ -76,7 +87,7 @@
       "surface": "plugin",
       "verified": "pass",
       "enforcement": "required",
-      "freshness_days": 97,
+      "freshness_days": 250,
       "scenario": "build-and-test-extension",
       "scenarios": [
         "build-and-test-extension"
@@ -89,7 +100,7 @@
       "surface": "mcp-server",
       "verified": "pass",
       "enforcement": "required",
-      "freshness_days": 98,
+      "freshness_days": 251,
       "scenario": "crawl-real-repo",
       "scenarios": [
         "crawl-real-repo"
@@ -102,20 +113,20 @@
       "surface": "cli",
       "verified": "pass",
       "enforcement": "required",
-      "freshness_days": 37,
+      "freshness_days": 147,
       "scenario": "self-gate-real-repo",
       "scenarios": [
         "self-gate-real-repo"
       ],
-      "run_id": "shipcheck-26432510066-1",
-      "finished_at": "2026-05-26T04:47:25Z"
+      "run_id": "shipcheck-28899762965-1",
+      "finished_at": "2026-07-07T21:25:15Z"
     },
     {
       "repo": "mcp-tool-shop-org/site-theme",
       "surface": "npm-package",
       "verified": "pass",
       "enforcement": "required",
-      "freshness_days": 37,
+      "freshness_days": 190,
       "scenario": "scaffold-and-verify",
       "scenarios": [
         "scaffold-and-verify"
@@ -128,7 +139,7 @@
       "surface": "cli",
       "verified": "pass",
       "enforcement": "required",
-      "freshness_days": 98,
+      "freshness_days": 251,
       "scenario": "scan-real-mcp-definition",
       "scenarios": [
         "scan-real-mcp-definition"
@@ -141,7 +152,7 @@
       "surface": "api",
       "verified": "pass",
       "enforcement": "required",
-      "freshness_days": 98,
+      "freshness_days": 251,
       "scenario": "health-and-presets-roundtrip",
       "scenarios": [
         "health-and-presets-roundtrip"
@@ -154,7 +165,7 @@
       "surface": "library",
       "verified": "pass",
       "enforcement": "required",
-      "freshness_days": 98,
+      "freshness_days": 251,
       "scenario": "import-and-compile",
       "scenarios": [
         "import-and-compile"
@@ -167,7 +178,7 @@
       "surface": "cli",
       "verified": "pass",
       "enforcement": "required",
-      "freshness_days": 98,
+      "freshness_days": 251,
       "scenario": "profile-real-repo",
       "scenarios": [
         "profile-real-repo"
@@ -180,79 +191,79 @@
     {
       "repo": "mcp-tool-shop-org/a11y-demo-site",
       "surface": "web",
-      "freshness_days": 97,
+      "freshness_days": 250,
       "max_age_days": 30
     },
     {
       "repo": "mcp-tool-shop-org/ai-loadout",
       "surface": "cli",
-      "freshness_days": 44,
+      "freshness_days": 197,
       "max_age_days": 30
     },
     {
       "repo": "mcp-tool-shop-org/claude-guardian",
       "surface": "mcp-server",
-      "freshness_days": 64,
+      "freshness_days": 217,
       "max_age_days": 30
     },
     {
       "repo": "mcp-tool-shop-org/code-batch",
       "surface": "cli",
-      "freshness_days": 98,
+      "freshness_days": 251,
       "max_age_days": 30
     },
     {
       "repo": "mcp-tool-shop-org/glyphstudio",
       "surface": "desktop",
-      "freshness_days": 104,
+      "freshness_days": 257,
       "max_age_days": 30
     },
     {
       "repo": "mcp-tool-shop-org/polyglot-vscode",
       "surface": "plugin",
-      "freshness_days": 97,
+      "freshness_days": 250,
       "max_age_days": 30
     },
     {
       "repo": "mcp-tool-shop-org/repo-crawler-mcp",
       "surface": "mcp-server",
-      "freshness_days": 98,
+      "freshness_days": 251,
       "max_age_days": 30
     },
     {
       "repo": "mcp-tool-shop-org/shipcheck",
       "surface": "cli",
-      "freshness_days": 37,
+      "freshness_days": 147,
       "max_age_days": 14
     },
     {
       "repo": "mcp-tool-shop-org/site-theme",
       "surface": "npm-package",
-      "freshness_days": 37,
+      "freshness_days": 190,
       "max_age_days": 30
     },
     {
       "repo": "mcp-tool-shop-org/tool-scan",
       "surface": "cli",
-      "freshness_days": 98,
+      "freshness_days": 251,
       "max_age_days": 30
     },
     {
       "repo": "mcp-tool-shop-org/vocal-synth-engine",
       "surface": "api",
-      "freshness_days": 98,
+      "freshness_days": 251,
       "max_age_days": 30
     },
     {
       "repo": "mcp-tool-shop-org/voice-soundboard",
       "surface": "library",
-      "freshness_days": 98,
+      "freshness_days": 251,
       "max_age_days": 30
     },
     {
       "repo": "mcp-tool-shop-org/zip-meta-map",
       "surface": "cli",
-      "freshness_days": 98,
+      "freshness_days": 251,
       "max_age_days": 30
     }
   ],
@@ -270,6 +281,748 @@
   ],
   "unknown_freshness": [],
   "trends": {
+    "dogfood-lab/testing-os": {
+      "cli": {
+        "history": [
+          {
+            "run_id": "00mr4mppk6--2hX7t9BkzZGxQ",
+            "verified": "pass",
+            "finished_at": "2026-07-03T07:45:48.966Z"
+          },
+          {
+            "run_id": "00mr4mw8k8--Z7HYrZfcCwrTA",
+            "verified": "pass",
+            "finished_at": "2026-07-03T07:50:53.528Z"
+          },
+          {
+            "run_id": "00mrkabvkc-69HeNePnOHfIxw",
+            "verified": "pass",
+            "finished_at": "2026-07-14T06:43:26.988Z"
+          },
+          {
+            "run_id": "00mrlbizyf-Ld9PmZYMOfUcCw",
+            "verified": "pass",
+            "finished_at": "2026-07-15T00:04:45.063Z"
+          },
+          {
+            "run_id": "00mrlcxib1-TNyoD8z1QQUMOQ",
+            "verified": "pass",
+            "finished_at": "2026-07-15T00:44:01.644Z"
+          },
+          {
+            "run_id": "00mrlduit2-4P6bthryYHlwiQ",
+            "verified": "pass",
+            "finished_at": "2026-07-15T01:09:41.942Z"
+          },
+          {
+            "run_id": "00mropvfkx-LAY7nIT_rpW3rg",
+            "verified": "pass",
+            "finished_at": "2026-07-17T09:09:38.337Z"
+          },
+          {
+            "run_id": "00mrpbn36w-SKcIkDerOCW0VA",
+            "verified": "pass",
+            "finished_at": "2026-07-17T19:19:00.584Z"
+          },
+          {
+            "run_id": "00mrpc8d2x-EA8oaY_thRCnjQ",
+            "verified": "pass",
+            "finished_at": "2026-07-17T19:35:33.177Z"
+          },
+          {
+            "run_id": "00mrpcjgr2-Sri1ieaLPE6q9g",
+            "verified": "pass",
+            "finished_at": "2026-07-17T19:44:11.150Z"
+          },
+          {
+            "run_id": "00mrq1rr4q-PxlJsM3xst90PQ",
+            "verified": "fail",
+            "finished_at": "2026-07-18T07:30:28.250Z"
+          },
+          {
+            "run_id": "00mrq2e0de-SxmpuyJdMXvnQw",
+            "verified": "pass",
+            "finished_at": "2026-07-18T07:47:46.657Z"
+          },
+          {
+            "run_id": "00mrq9av6e-wCTLSZN_R95k8w",
+            "verified": "pass",
+            "finished_at": "2026-07-18T11:01:17.270Z"
+          },
+          {
+            "run_id": "00mrqadfth-CStiBU6mY8Yy6g",
+            "verified": "pass",
+            "finished_at": "2026-07-18T11:31:16.949Z"
+          },
+          {
+            "run_id": "00mrqb3w5g-Ux7XshAEpHNRNQ",
+            "verified": "pass",
+            "finished_at": "2026-07-18T11:51:51.172Z"
+          },
+          {
+            "run_id": "00mrvls1ml-iN7HAmHsHv-Pnw",
+            "verified": "pass",
+            "finished_at": "2026-07-22T04:49:25.053Z"
+          },
+          {
+            "run_id": "00mrw2uqfg-YxKJPJ8OznlWeg",
+            "verified": "pass",
+            "finished_at": "2026-07-22T12:47:23.980Z"
+          },
+          {
+            "run_id": "00mrw3hi72-DncDQ_pycEuifw",
+            "verified": "pass",
+            "finished_at": "2026-07-22T13:05:06.398Z"
+          },
+          {
+            "run_id": "00mt9au4ky-1aihDk7yro9Y7Q",
+            "verified": "fail",
+            "finished_at": "2026-08-25T23:31:35.218Z"
+          },
+          {
+            "run_id": "00mt9nv021-tIG1-uHkglr1EQ",
+            "verified": "pass",
+            "finished_at": "2026-08-26T05:36:11.017Z"
+          },
+          {
+            "run_id": "00mt9o5548-0hEXWe8K5J-03g",
+            "verified": "pass",
+            "finished_at": "2026-08-26T05:44:04.135Z"
+          },
+          {
+            "run_id": "00mth348or-txT71t2v37HwmA",
+            "verified": "pass",
+            "finished_at": "2026-08-31T10:17:39.579Z"
+          },
+          {
+            "run_id": "00mthrutdu-Fah0w5ZmRZ4sGg",
+            "verified": "pass",
+            "finished_at": "2026-08-31T21:50:10.242Z"
+          },
+          {
+            "run_id": "00mtj3t2el-d7Ad0NnEfgKltQ",
+            "verified": "pass",
+            "finished_at": "2026-09-01T20:12:30.189Z"
+          },
+          {
+            "run_id": "00mtpeub4c-fG1eOLtMyzKwdA",
+            "verified": "pass",
+            "finished_at": "2026-09-06T06:08:00.972Z"
+          },
+          {
+            "run_id": "00mtpgwcxb-4QcJoX9QoLY3mQ",
+            "verified": "pass",
+            "finished_at": "2026-09-06T07:05:35.855Z"
+          },
+          {
+            "run_id": "00mtqdk9qt-U0Iu1Tq_PlVQzg",
+            "verified": "pass",
+            "finished_at": "2026-09-06T22:19:59.189Z"
+          },
+          {
+            "run_id": "00mtqeh9gu-WEYyI-eVjAbvWQ",
+            "verified": "pass",
+            "finished_at": "2026-09-06T22:45:38.478Z"
+          },
+          {
+            "run_id": "00mtr4th4r-tJDITPjSvCJHZA",
+            "verified": "pass",
+            "finished_at": "2026-09-07T11:02:58.299Z"
+          },
+          {
+            "run_id": "00mucmhv4u-M3IFAJ34ZWoYTw",
+            "verified": "pass",
+            "finished_at": "2026-09-22T12:00:59.358Z"
+          },
+          {
+            "run_id": "00mucn0ne4-McCqz-Y2HoVZ0Q",
+            "verified": "pass",
+            "finished_at": "2026-09-22T12:15:35.788Z"
+          },
+          {
+            "run_id": "00mucnnmmm-Jk9gzv01e4GDzQ",
+            "verified": "pass",
+            "finished_at": "2026-09-22T12:33:27.886Z"
+          },
+          {
+            "run_id": "00muco7tty-BA59OOqNKncU6A",
+            "verified": "pass",
+            "finished_at": "2026-09-22T12:49:10.342Z"
+          },
+          {
+            "run_id": "00mucqdrh6-Yvf0sdGUczPJ0w",
+            "verified": "pass",
+            "finished_at": "2026-09-22T13:49:46.457Z"
+          },
+          {
+            "run_id": "00mucs2iw5-97erwA61VMomnw",
+            "verified": "pass",
+            "finished_at": "2026-09-22T14:37:01.348Z"
+          },
+          {
+            "run_id": "00muctg3qv-OcQ8xaW9coS57g",
+            "verified": "pass",
+            "finished_at": "2026-09-22T15:15:34.518Z"
+          },
+          {
+            "run_id": "00mucuut1v-3uLI9sUyO7KS1w",
+            "verified": "pass",
+            "finished_at": "2026-09-22T15:55:00.115Z"
+          },
+          {
+            "run_id": "00mucwuuan-QubnScMqxQl9ag",
+            "verified": "pass",
+            "finished_at": "2026-09-22T16:51:00.959Z"
+          },
+          {
+            "run_id": "00mucx6p2r-kex_BI70-4DkVw",
+            "verified": "pass",
+            "finished_at": "2026-09-22T17:00:14.067Z"
+          },
+          {
+            "run_id": "00mucz69d0-olTDVWR8UEJaRg",
+            "verified": "pass",
+            "finished_at": "2026-09-22T17:55:52.932Z"
+          },
+          {
+            "run_id": "00mud1fg3w-F8fcV75xiSmXSA",
+            "verified": "pass",
+            "finished_at": "2026-09-22T18:59:00.812Z"
+          },
+          {
+            "run_id": "00mud240in-MGe5Q9WCUCnNJw",
+            "verified": "pass",
+            "finished_at": "2026-09-22T19:18:07.007Z"
+          },
+          {
+            "run_id": "00mud40bgf-rCMBr4KMCCzLug",
+            "verified": "pass",
+            "finished_at": "2026-09-22T20:11:13.791Z"
+          },
+          {
+            "run_id": "00mudchflu-45_lcK63Uz7Srw",
+            "verified": "pass",
+            "finished_at": "2026-09-23T00:08:29.250Z"
+          },
+          {
+            "run_id": "00muddnme9-uGl6Z5wnioJDGw",
+            "verified": "pass",
+            "finished_at": "2026-09-23T00:41:17.601Z"
+          },
+          {
+            "run_id": "00mudfa5st-cDpyZdA8xNF7eA",
+            "verified": "pass",
+            "finished_at": "2026-09-23T01:26:48.797Z"
+          },
+          {
+            "run_id": "00mudgh378-SMDO14RAv3kuKA",
+            "verified": "fail",
+            "finished_at": "2026-09-23T02:00:11.636Z"
+          },
+          {
+            "run_id": "00mudgzd9t-qgXnVZlc1FPhpQ",
+            "verified": "pass",
+            "finished_at": "2026-09-23T02:14:24.497Z"
+          },
+          {
+            "run_id": "00mudhntus-hyyCqBolc1ERLQ",
+            "verified": "pass",
+            "finished_at": "2026-09-23T02:33:25.731Z"
+          },
+          {
+            "run_id": "00muduocug-yoqTHe3RD97k_g",
+            "verified": "pass",
+            "finished_at": "2026-09-23T08:37:45.352Z"
+          },
+          {
+            "run_id": "00mudvbku5-0gYTKrQrV3MQzw",
+            "verified": "pass",
+            "finished_at": "2026-09-23T08:55:48.797Z"
+          },
+          {
+            "run_id": "00mudw4p0v--uQTivQoTYEsNA",
+            "verified": "pass",
+            "finished_at": "2026-09-23T09:18:27.247Z"
+          },
+          {
+            "run_id": "00mudxgy3s-Alqx3p38JDctxQ",
+            "verified": "pass",
+            "finished_at": "2026-09-23T09:55:58.504Z"
+          },
+          {
+            "run_id": "00mudxt6ly-ULKaSwtOaHqGmw",
+            "verified": "pass",
+            "finished_at": "2026-09-23T10:05:29.398Z"
+          },
+          {
+            "run_id": "00mudymzb6-CQYTrJQGYktX9A",
+            "verified": "pass",
+            "finished_at": "2026-09-23T10:28:39.618Z"
+          },
+          {
+            "run_id": "00mudz47ro-uBRCNJnV8qIcTg",
+            "verified": "pass",
+            "finished_at": "2026-09-23T10:42:03.732Z"
+          },
+          {
+            "run_id": "00mue1k1p7-TTCppzBxvRbsRg",
+            "verified": "pass",
+            "finished_at": "2026-09-23T11:50:21.595Z"
+          },
+          {
+            "run_id": "00mue3cv8m-K8OBlbjAcNBprg",
+            "verified": "pass",
+            "finished_at": "2026-09-23T12:40:45.862Z"
+          },
+          {
+            "run_id": "00mue5m448-tf1lm2h424V6mA",
+            "verified": "pass",
+            "finished_at": "2026-09-23T13:43:56.504Z"
+          },
+          {
+            "run_id": "00mue65acj-t_gK5mi-r03PFQ",
+            "verified": "pass",
+            "finished_at": "2026-09-23T13:58:51.043Z"
+          },
+          {
+            "run_id": "00mue7969k-WtW0EFUN6IPN-g",
+            "verified": "pass",
+            "finished_at": "2026-09-23T14:29:51.991Z"
+          },
+          {
+            "run_id": "00mue82d5u-uQ90y--rrG2JEw",
+            "verified": "pass",
+            "finished_at": "2026-09-23T14:52:33.954Z"
+          },
+          {
+            "run_id": "00muearjny-lnVhEllvtByurQ",
+            "verified": "pass",
+            "finished_at": "2026-09-23T16:08:08.014Z"
+          },
+          {
+            "run_id": "00muebnjq0-u2gLuvx0Eku6vA",
+            "verified": "pass",
+            "finished_at": "2026-09-23T16:33:01.080Z"
+          },
+          {
+            "run_id": "00muec76lg-70y2nUodn3Nt8Q",
+            "verified": "pass",
+            "finished_at": "2026-09-23T16:48:17.188Z"
+          },
+          {
+            "run_id": "00muef8gzi-VjbXvRAxbq7g_A",
+            "verified": "pass",
+            "finished_at": "2026-09-23T18:13:16.158Z"
+          },
+          {
+            "run_id": "00muefra8v-4Fzp_GildYvgKQ",
+            "verified": "fail",
+            "finished_at": "2026-09-23T18:27:53.887Z"
+          },
+          {
+            "run_id": "00muegcowt-5-k_N5CcsTYIqg",
+            "verified": "pass",
+            "finished_at": "2026-09-23T18:44:32.668Z"
+          },
+          {
+            "run_id": "00muekubx6-bwfMbfFjS9HYag",
+            "verified": "pass",
+            "finished_at": "2026-09-23T20:50:14.106Z"
+          },
+          {
+            "run_id": "00muelhvan-23jL-gcMtVGubw",
+            "verified": "pass",
+            "finished_at": "2026-09-23T21:08:32.303Z"
+          },
+          {
+            "run_id": "00mueodo09-c37_Eyn7BFet4A",
+            "verified": "fail",
+            "finished_at": "2026-09-23T22:29:15.081Z"
+          },
+          {
+            "run_id": "00mueoodop-Z-DevTJjI0E0jw",
+            "verified": "pass",
+            "finished_at": "2026-09-23T22:37:34.921Z"
+          },
+          {
+            "run_id": "00muep2nnu-4NfUUpIgck1EXQ",
+            "verified": "pass",
+            "finished_at": "2026-09-23T22:48:41.034Z"
+          },
+          {
+            "run_id": "00muev4rvu-nvl64nKM3u0lHg",
+            "verified": "pass",
+            "finished_at": "2026-09-24T01:38:17.514Z"
+          },
+          {
+            "run_id": "00muevqg81-IieQHz3KKnk-Xg",
+            "verified": "pass",
+            "finished_at": "2026-09-24T01:55:08.833Z"
+          },
+          {
+            "run_id": "00muf9359r-QD1o4k9cq4MpmA",
+            "verified": "pass",
+            "finished_at": "2026-09-24T08:08:56.175Z"
+          },
+          {
+            "run_id": "00muf9oimx-28gQqxKJKS8nbg",
+            "verified": "pass",
+            "finished_at": "2026-09-24T08:25:33.273Z"
+          },
+          {
+            "run_id": "00mufh28q1-mk-3T9fNb_q9qQ",
+            "verified": "pass",
+            "finished_at": "2026-09-24T11:52:10.921Z"
+          },
+          {
+            "run_id": "00muftco56-xS2DlpQ1MDcRJA",
+            "verified": "fail",
+            "finished_at": "2026-09-24T17:36:12.858Z"
+          },
+          {
+            "run_id": "00mufu5riz-ZOEjuV8ocTMDfA",
+            "verified": "pass",
+            "finished_at": "2026-09-24T17:58:50.267Z"
+          },
+          {
+            "run_id": "00mufufkgu-TdKnK3QM4I3Ybw",
+            "verified": "pass",
+            "finished_at": "2026-09-24T18:06:27.678Z"
+          },
+          {
+            "run_id": "00mug0r5t2-Z2cUZ1z6tC5kbg",
+            "verified": "pass",
+            "finished_at": "2026-09-24T21:03:26.246Z"
+          },
+          {
+            "run_id": "00mug1mk2b-CNpW7nLbKAYd6g",
+            "verified": "pass",
+            "finished_at": "2026-09-24T21:27:51.059Z"
+          },
+          {
+            "run_id": "00mugai5m4-4i2-3wxbQ_Ch4A",
+            "verified": "pass",
+            "finished_at": "2026-09-25T01:36:22.252Z"
+          },
+          {
+            "run_id": "00mugbayl5-KhvuVv0Ssi-DDQ",
+            "verified": "pass",
+            "finished_at": "2026-09-25T01:58:46.169Z"
+          },
+          {
+            "run_id": "00mugpkre8-gC9l0nVCxwN_SQ",
+            "verified": "pass",
+            "finished_at": "2026-09-25T08:38:18.032Z"
+          },
+          {
+            "run_id": "00mugqiv55-xA9r9bpImpyRCw",
+            "verified": "pass",
+            "finished_at": "2026-09-25T09:04:49.192Z"
+          },
+          {
+            "run_id": "00muh3w2e1-GrMygqzNBA0G-A",
+            "verified": "pass",
+            "finished_at": "2026-09-25T15:19:00.120Z"
+          },
+          {
+            "run_id": "00muh4qw74-S5d_Lx0Dj_z17A",
+            "verified": "pass",
+            "finished_at": "2026-09-25T15:42:58.432Z"
+          },
+          {
+            "run_id": "00muh5syb1-9EDa0ViTdMlmDw",
+            "verified": "pass",
+            "finished_at": "2026-09-25T16:12:34.093Z"
+          },
+          {
+            "run_id": "00mui6310a-lWZ9oCp5c2ZWpg",
+            "verified": "pass",
+            "finished_at": "2026-09-26T09:08:10.330Z"
+          },
+          {
+            "run_id": "00mui9xg34---IgtidXf1-R8w",
+            "verified": "pass",
+            "finished_at": "2026-09-26T10:55:48.400Z"
+          },
+          {
+            "run_id": "00muicvwut-P9-fUwJPmTGRYA",
+            "verified": "fail",
+            "finished_at": "2026-09-26T12:18:35.669Z"
+          },
+          {
+            "run_id": "00muifyr25-Fq-cZBSGvGzZKQ",
+            "verified": "pass",
+            "finished_at": "2026-09-26T13:44:46.972Z"
+          },
+          {
+            "run_id": "00muigc80z-RYLYdRBaJRBPxg",
+            "verified": "pass",
+            "finished_at": "2026-09-26T13:55:15.491Z"
+          },
+          {
+            "run_id": "00muigoaa7-Cdg6UOP4n-dHVw",
+            "verified": "pass",
+            "finished_at": "2026-09-26T14:04:38.287Z"
+          },
+          {
+            "run_id": "00muii2p2b-3NVm84ZQiJ3o5w",
+            "verified": "pass",
+            "finished_at": "2026-09-26T14:43:50.243Z"
+          },
+          {
+            "run_id": "00muiuw9rj-r3gWYYbIOpgo-A",
+            "verified": "pass",
+            "finished_at": "2026-09-26T20:42:45.486Z"
+          },
+          {
+            "run_id": "00muivnnrf-Ych4tXnGZ3Md_g",
+            "verified": "pass",
+            "finished_at": "2026-09-26T21:04:03.339Z"
+          },
+          {
+            "run_id": "00muiya2sb-5XAWgKEHYh0QNA",
+            "verified": "pass",
+            "finished_at": "2026-09-26T22:17:28.475Z"
+          },
+          {
+            "run_id": "00muiz1evo-vJ825c8fwWTYGA",
+            "verified": "pass",
+            "finished_at": "2026-09-26T22:38:43.860Z"
+          },
+          {
+            "run_id": "00muj0d7vy-Ec7-2-XyfWTm7g",
+            "verified": "pass",
+            "finished_at": "2026-09-26T23:15:54.286Z"
+          },
+          {
+            "run_id": "00muj1tgiz-uN83zxUPW9HHzw",
+            "verified": "pass",
+            "finished_at": "2026-09-26T23:56:31.595Z"
+          },
+          {
+            "run_id": "00muj8lpnn-HYdm0gnn05MYFg",
+            "verified": "pass",
+            "finished_at": "2026-09-27T03:06:27.491Z"
+          },
+          {
+            "run_id": "00mun4m1wl-OuGeVmYQWqhL9Q",
+            "verified": "pass",
+            "finished_at": "2026-09-29T20:25:49.604Z"
+          },
+          {
+            "run_id": "00mun7iu2p-SVVKRSikw6Kvyg",
+            "verified": "pass",
+            "finished_at": "2026-09-29T21:47:18.336Z"
+          },
+          {
+            "run_id": "00mun94arh-JIDXc1Q2c9Ui7A",
+            "verified": "pass",
+            "finished_at": "2026-09-29T22:31:59.357Z"
+          },
+          {
+            "run_id": "00munab92y-b2QowPSmS91pyg",
+            "verified": "pass",
+            "finished_at": "2026-09-29T23:05:23.386Z"
+          },
+          {
+            "run_id": "00munaxw94-eL6SPlcWSbrdAw",
+            "verified": "pass",
+            "finished_at": "2026-09-29T23:22:59.847Z"
+          },
+          {
+            "run_id": "00munbd09s-jUqkK0R_xSHPMQ",
+            "verified": "pass",
+            "finished_at": "2026-09-29T23:34:44.896Z"
+          },
+          {
+            "run_id": "00munc1l5i-xHrzZxQqY3sOFQ",
+            "verified": "pass",
+            "finished_at": "2026-09-29T23:53:51.702Z"
+          },
+          {
+            "run_id": "00mundasde-hNnoU8rOU8eT0g",
+            "verified": "pass",
+            "finished_at": "2026-09-30T00:29:00.578Z"
+          },
+          {
+            "run_id": "00munew5g5-sZSjmdf6VEPIMA",
+            "verified": "pass",
+            "finished_at": "2026-09-30T01:13:36.917Z"
+          },
+          {
+            "run_id": "00muo9ultk-XGviTLGHv8n5mw",
+            "verified": "pass",
+            "finished_at": "2026-09-30T15:40:12.920Z"
+          },
+          {
+            "run_id": "00muoeuzef-5Qytr2AOLHfyTA",
+            "verified": "pass",
+            "finished_at": "2026-09-30T18:00:28.599Z"
+          },
+          {
+            "run_id": "00muofqqlv-6XtAa0TATWVx4A",
+            "verified": "pass",
+            "finished_at": "2026-09-30T18:25:10.195Z"
+          },
+          {
+            "run_id": "00muogto6v-7svP2esF1LDggg",
+            "verified": "pass",
+            "finished_at": "2026-09-30T18:55:26.647Z"
+          },
+          {
+            "run_id": "00muojy39j-wLkP_jSBRd8leg",
+            "verified": "pass",
+            "finished_at": "2026-09-30T20:22:51.655Z"
+          },
+          {
+            "run_id": "00muoq2x82-KkpV8cEUt-GZOQ",
+            "verified": "pass",
+            "finished_at": "2026-09-30T23:14:34.802Z"
+          },
+          {
+            "run_id": "00muoqx0t2-ULj-Kvqu-CWsgw",
+            "verified": "pass",
+            "finished_at": "2026-09-30T23:37:59.126Z"
+          },
+          {
+            "run_id": "00muouhbea-clpbuqFgtERwEg",
+            "verified": "pass",
+            "finished_at": "2026-10-01T01:17:44.817Z"
+          },
+          {
+            "run_id": "00muovf6ku-tU78vuAnBFh5Zg",
+            "verified": "pass",
+            "finished_at": "2026-10-01T01:44:04.877Z"
+          },
+          {
+            "run_id": "00mup66hwq-W0aBxZigZUp4WQ",
+            "verified": "pass",
+            "finished_at": "2026-10-01T06:45:15.434Z"
+          },
+          {
+            "run_id": "00mup90mla-6C8kN5bMztJXjA",
+            "verified": "pass",
+            "finished_at": "2026-10-01T08:04:40.414Z"
+          },
+          {
+            "run_id": "00mup9yosf-9LCkH6EyoA8Hmg",
+            "verified": "pass",
+            "finished_at": "2026-10-01T08:31:09.567Z"
+          },
+          {
+            "run_id": "00mv6z15o3-wLMh7Q8cEfFlqg",
+            "verified": "pass",
+            "finished_at": "2026-10-13T17:45:00.147Z"
+          },
+          {
+            "run_id": "00mv71nct2-mtqZbWro4RbI-w",
+            "verified": "pass",
+            "finished_at": "2026-10-13T18:58:15.062Z"
+          },
+          {
+            "run_id": "00mv72x5ro-ibr_ML7uLAajDQ",
+            "verified": "pass",
+            "finished_at": "2026-10-13T19:33:52.115Z"
+          },
+          {
+            "run_id": "00mv73sbnq-1RQCL7FiDU9AfQ",
+            "verified": "pass",
+            "finished_at": "2026-10-13T19:58:06.086Z"
+          },
+          {
+            "run_id": "00mv747mvi-wLhFgIp7m9-YLw",
+            "verified": "pass",
+            "finished_at": "2026-10-13T20:10:00.462Z"
+          },
+          {
+            "run_id": "00mv74qnw3-Kop79xQNi8SKrg",
+            "verified": "pass",
+            "finished_at": "2026-10-13T20:24:48.243Z"
+          },
+          {
+            "run_id": "00mv75679h-HI0uGeMA8FyPYw",
+            "verified": "pass",
+            "finished_at": "2026-10-13T20:36:53.189Z"
+          },
+          {
+            "run_id": "00mv77s2k9-6YrIIGRD542zKA",
+            "verified": "pass",
+            "finished_at": "2026-10-13T21:49:52.761Z"
+          },
+          {
+            "run_id": "00mv8wv85x-iVnuNtbXXyeiqQ",
+            "verified": "pass",
+            "finished_at": "2026-10-15T02:19:56.564Z"
+          },
+          {
+            "run_id": "00mv95b3ir-ZDsnx7zMYeBJHg",
+            "verified": "pass",
+            "finished_at": "2026-10-15T06:16:13.971Z"
+          },
+          {
+            "run_id": "00mv961qt8-dd1eitJgkZ6Z3g",
+            "verified": "pass",
+            "finished_at": "2026-10-15T06:36:57.212Z"
+          },
+          {
+            "run_id": "00mv97nv0z-hZTWu2Ng94YdsQ",
+            "verified": "pass",
+            "finished_at": "2026-10-15T07:22:08.723Z"
+          },
+          {
+            "run_id": "00mv9t26ab-Grb0WnEc1or_UA",
+            "verified": "pass",
+            "finished_at": "2026-10-15T17:21:08.434Z"
+          },
+          {
+            "run_id": "00mv9xgt09-jXzp4HOb7oCmRQ",
+            "verified": "pass",
+            "finished_at": "2026-10-15T19:24:29.529Z"
+          },
+          {
+            "run_id": "00mvad1byu-GjxJImLkbB63kQ",
+            "verified": "pass",
+            "finished_at": "2026-10-16T02:40:21.462Z"
+          },
+          {
+            "run_id": "00mx4lvlgd-sjH76fFs-XNQ6A",
+            "verified": "fail",
+            "finished_at": "2026-12-01T11:20:37.981Z"
+          },
+          {
+            "run_id": "00mx4m080a-dVG-yNOLYVFsXw",
+            "verified": "fail",
+            "finished_at": "2026-12-01T11:24:13.834Z"
+          },
+          {
+            "run_id": "00mx4or5ad-vPNWrnUmqa_kHg",
+            "verified": "fail",
+            "finished_at": "2026-12-01T12:41:09.253Z"
+          },
+          {
+            "run_id": "00mx4ub5jd-wiBED5avKLi6yA",
+            "verified": "pass",
+            "finished_at": "2026-12-01T15:16:40.777Z"
+          }
+        ],
+        "current": {
+          "run_id": "00mx4ub5jd-wiBED5avKLi6yA",
+          "verified": "pass",
+          "finished_at": "2026-12-01T15:16:40.777Z"
+        },
+        "previous": {
+          "run_id": "00mx4or5ad-vPNWrnUmqa_kHg",
+          "verified": "fail",
+          "finished_at": "2026-12-01T12:41:09.253Z"
+        },
+        "regressed": false,
+        "recovered": true,
+        "pass_rate": 0.25,
+        "pass_rate_sample": 4,
+        "pass_rate_window_days": 30,
+        "latest_path": "records/dogfood-lab/testing-os/2026/12/01/run-00mx4ub5jd-wiBED5avKLi6yA.json"
+      }
+    },
     "mcp-tool-shop-org/a11y-demo-site": {
       "web": {
         "history": [
@@ -567,24 +1320,34 @@
             "run_id": "shipcheck-26432510066-1",
             "verified": "pass",
             "finished_at": "2026-05-26T04:47:25Z"
+          },
+          {
+            "run_id": "shipcheck-28891771103-1",
+            "verified": "pass",
+            "finished_at": "2026-07-07T19:10:02Z"
+          },
+          {
+            "run_id": "shipcheck-28899762965-1",
+            "verified": "pass",
+            "finished_at": "2026-07-07T21:25:15Z"
           }
         ],
         "current": {
-          "run_id": "shipcheck-26432510066-1",
+          "run_id": "shipcheck-28899762965-1",
           "verified": "pass",
-          "finished_at": "2026-05-26T04:47:25Z"
+          "finished_at": "2026-07-07T21:25:15Z"
         },
         "previous": {
-          "run_id": "shipcheck-26432463348-1",
+          "run_id": "shipcheck-28891771103-1",
           "verified": "pass",
-          "finished_at": "2026-05-26T04:34:54Z"
+          "finished_at": "2026-07-07T19:10:02Z"
         },
         "regressed": false,
         "recovered": false,
         "pass_rate": null,
         "pass_rate_sample": 0,
         "pass_rate_window_days": 30,
-        "latest_path": "records/mcp-tool-shop-org/shipcheck/2026/05/26/run-shipcheck-26432510066-1.json"
+        "latest_path": "records/mcp-tool-shop-org/shipcheck/2026/07/07/run-shipcheck-28899762965-1.json"
       }
     },
     "mcp-tool-shop-org/site-theme": {
