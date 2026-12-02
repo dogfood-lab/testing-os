@@ -26,6 +26,7 @@ import { openDb } from './db/connection.js';
 import { freezeDomains, getDomains } from './lib/domains.js';
 import { advance, checkGates } from './lib/advance.js';
 import { status } from './commands/status.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, '..', '..');
@@ -50,7 +51,7 @@ function git(cwd, args) {
   return execFileSync('git', args, {
     cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'],
     env: {
-      ...process.env,
+      ...cleanGitEnv(),
       GIT_AUTHOR_NAME: 'Fixture', GIT_AUTHOR_EMAIL: 'fixture@example.test',
       GIT_COMMITTER_NAME: 'Fixture', GIT_COMMITTER_EMAIL: 'fixture@example.test',
     },
@@ -68,9 +69,9 @@ const scriptDir = temp('swarm-atlas-delta-steps-');
 const passScript = join(scriptDir, 'pass.mjs');
 writeFileSync(passScript, "console.log('Tests:  3 passed');\n");
 const OVERRIDES = {
-  lint: { name: 'lint', cmd: 'node', args: ['-e', '"process.exit(0)"'], optional: true },
-  typecheck: { name: 'typecheck', cmd: 'node', args: ['-e', '"process.exit(0)"'], optional: true },
-  build: { name: 'build', cmd: 'node', args: ['-e', '"process.exit(0)"'], optional: true },
+  lint: { name: 'lint', cmd: 'node', args: ['-e', 'process.exitCode=0'], optional: true },
+  typecheck: { name: 'typecheck', cmd: 'node', args: ['-e', 'process.exitCode=0'], optional: true },
+  build: { name: 'build', cmd: 'node', args: ['-e', 'process.exitCode=0'], optional: true },
   test: { name: 'test', cmd: 'node', args: [passScript] },
 };
 
@@ -82,8 +83,8 @@ function runWithWave(fixture, phase) {
   const repoPath = temp('swarm-atlas-delta-repo-');
   cpSync(fixture, repoPath, { recursive: true });
   git(repoPath, ['init', '-q', '-b', 'main']);
-  git(repoPath, ['config', 'commit.gpgsign', 'false']);
-  git(repoPath, ['config', 'core.autocrlf', 'false']);
+  git(repoPath, ['config', '--local', 'commit.gpgsign', 'false']);
+  git(repoPath, ['config', '--local', 'core.autocrlf', 'false']);
   git(repoPath, ['add', '-A']);
   git(repoPath, ['commit', '-q', '-m', 'fixture']);
   const dbPath = join(temp('swarm-atlas-delta-db-'), 'control-plane.db');

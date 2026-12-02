@@ -54,9 +54,10 @@ import { join } from 'node:path';
 import { openDb, closeDb } from './db/connection.js';
 import { createWorktree, listWorktrees } from './lib/worktree.js';
 import { rewind } from './commands/rewind.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 function git(cwd, args) {
-  return execFileSync('git', args, { cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
+  return execFileSync('git', args, { cwd, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
 }
 
 /**
@@ -70,9 +71,9 @@ function setupFixtureWithWorktrees({ createOnDisk = true } = {}) {
   const tempDir = mkdtempSync(join(tmpdir(), 'stageC-rewind-wt-'));
 
   git(tempDir, ['init', '-q', '-b', 'main']);
-  git(tempDir, ['config', 'user.email', 'fixture@example.test']);
-  git(tempDir, ['config', 'user.name', 'Fixture']);
-  git(tempDir, ['config', 'commit.gpgsign', 'false']);
+  git(tempDir, ['config', '--local', 'user.email', 'fixture@example.test']);
+  git(tempDir, ['config', '--local', 'user.name', 'Fixture']);
+  git(tempDir, ['config', '--local', 'commit.gpgsign', 'false']);
 
   // .swarm/ must be ignored so the worktree dirs do not trip the dirty-tree
   // guard; *.db sidecars too (openDb creates them).

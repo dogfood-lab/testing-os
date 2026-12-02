@@ -30,11 +30,11 @@ import { existsSync, readdirSync } from 'node:fs';
 // shared bounded reader — a seed artifact is repo-tree data an operator can
 // point anywhere, so it gets the same cap agent outputs do.
 import { readBoundedJson } from '../../lib/bounded-json-read.js';
-import { join, resolve as resolvePath } from 'node:path';
+import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { roadmapError } from './roadmap-notes.js';
+import { roadmapError, resolveContainedPath, isRealpathContained } from './roadmap-notes.js';
 
 const require = createRequire(import.meta.url);
 
@@ -161,7 +161,17 @@ export function resolveRoadmapSeed(repoPath, requested) {
     relPath = `dogfood/roadmap/${bestFile}`;
   }
 
-  const absPath = resolvePath(repoPath, relPath);
+  // F-698ec829: ensure pointer.path / resolved history path stays strictly
+  // inside repoPath (rejecting absolute paths, .. traversals, and escapes).
+  const absPath = resolveContainedPath(repoPath, relPath);
+  if (!absPath || !isRealpathContained(repoPath, absPath)) {
+    throw roadmapError(
+      'ROADMAP_SEED_PATH_ESCAPE',
+      `--seed-from-roadmap=${label}: pointer path ${JSON.stringify(relPath)} escapes repository root ${repoPath}`,
+      'use a repository-relative path inside dogfood/roadmap/ (recompile with `swarm roadmap compile <run-id>`)',
+      { repoPath, relPath }
+    );
+  }
   if (!existsSync(absPath)) {
     throw roadmapError(
       'ROADMAP_SEED_NOT_FOUND',

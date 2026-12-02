@@ -20,18 +20,19 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
 import { ensureGitignore, createWorktree } from './lib/worktree.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 function git(cwd, args) {
-  return execFileSync('git', args, { cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
+  return execFileSync('git', args, { cwd, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
 }
 
 /** A real git repo with NO .gitignore — the exact precondition the finding names. */
 function repoWithoutGitignore() {
   const repo = mkdtempSync(join(tmpdir(), 'f-afe6511b-fixture-'));
   git(repo, ['init', '-q', '-b', 'main']);
-  git(repo, ['config', 'user.email', 'fixture@example.test']);
-  git(repo, ['config', 'user.name', 'Fixture']);
-  git(repo, ['config', 'commit.gpgsign', 'false']);
+  git(repo, ['config', '--local', 'user.email', 'fixture@example.test']);
+  git(repo, ['config', '--local', 'user.name', 'Fixture']);
+  git(repo, ['config', '--local', 'commit.gpgsign', 'false']);
   writeFileSync(join(repo, 'README.md'), '# fixture\n', 'utf-8');
   git(repo, ['add', '.']);
   git(repo, ['commit', '-q', '-m', 'root']);

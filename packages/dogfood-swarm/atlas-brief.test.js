@@ -24,6 +24,7 @@ import { dispatch } from './commands/dispatch.js';
 import { resume } from './commands/resume.js';
 import { openDb } from './db/connection.js';
 import { freezeDomains, getDomains } from './lib/domains.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, '..', '..');
@@ -43,7 +44,7 @@ function git(cwd, args) {
   return execFileSync('git', args, {
     cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'],
     env: {
-      ...process.env,
+      ...cleanGitEnv(),
       GIT_AUTHOR_NAME: 'Fixture', GIT_AUTHOR_EMAIL: 'fixture@example.test',
       GIT_COMMITTER_NAME: 'Fixture', GIT_COMMITTER_EMAIL: 'fixture@example.test',
     },
@@ -60,8 +61,8 @@ function repoFrom(fixture) {
   const repoPath = temp('swarm-atlas-brief-repo-');
   cpSync(fixture, repoPath, { recursive: true });
   git(repoPath, ['init', '-q', '-b', 'main']);
-  git(repoPath, ['config', 'commit.gpgsign', 'false']);
-  git(repoPath, ['config', 'core.autocrlf', 'false']);
+  git(repoPath, ['config', '--local', 'commit.gpgsign', 'false']);
+  git(repoPath, ['config', '--local', 'core.autocrlf', 'false']);
   git(repoPath, ['add', '-A']);
   git(repoPath, ['commit', '-q', '-m', 'fixture']);
   return repoPath;

@@ -8,6 +8,7 @@
 import { execFileSync } from 'node:child_process';
 
 import { logStage } from '../log-stage.js';
+import { resolveWindowsShim, buildCmdExeCommand, resolveWindowsShell } from '../win-cmd.js';
 
 /**
  * Per-step wall-clock budget. A step that exceeds this is killed and tagged
@@ -205,28 +206,13 @@ const TOOL_NOT_FOUND_STDERR = /is not recognized as an internal or external comm
 /**
  * Run a single verification step.
  *
- * Uses `execFileSync` with the `(step.cmd, step.args[])` argv-array form to
- * mirror the v1.2.0 F-W1-BACK-003 doctrine
- * (`packages/dogfood-swarm/lib/worktree.js`,
- * `packages/dogfood-swarm/lib/domains.js`) and keep the import + call shape
- * consistent across the package.
- *
- * SECURITY — the actual guarantee (ve-006). `shell: true` is retained
- * because production adapters invoke `npm`/`npx` (Windows `.cmd` wrappers
- * that need PATHEXT resolution from a shell). With `shell: true`, Node joins
- * `file` + `args` into a single string and hands it to the shell, so the
- * argv array does NOT neutralize shell metacharacters: every arg IS subject
- * to shell interpretation. This code path is safe ONLY because every live
- * `step.args` is a hardcoded literal (verified across
- * `adapters/{node,python,rust}.js` and the commandOverrides callers); the
- * one piece of untrusted, target-repo-influenced data is `cwd` (repoPath),
- * which never reaches the command string.
- *
- * Therefore, before landing any `step.cmd`/`step.args` value derived from
- * target-repo or user input, you MUST either drop `shell: true` (and resolve
- * the npm/npx `.cmd` shim explicitly on win32) or shell-escape the value.
- * The argv-array shape is a readability/consistency convention here, not a
- * sanitizer — do not treat it as one.
+ * Uses `execFileSync` without `shell: true` (F-f5fd1689: eliminates Node 26
+ * DEP0190 warnings), mirroring the v1.2.0 F-W1-BACK-003 argv-array doctrine. Direct binaries (`node`, `cargo`, `pytest`, `godot`) run
+ * with `(step.cmd, cmdArgs)` directly; Windows `.cmd`/`.bat` shims (`npm.cmd`,
+ * `npx.cmd`) are resolved via `resolveWindowsShim()` and invoked through
+ * `cmd.exe /d /s /c` with `escapeCmdExeArg()` quoting and
+ * `windowsVerbatimArguments: true`. The only target-repo-influenced input on
+ * adapter steps is `cwd` (`repoPath`).
  *
  * @param {string} repoPath — cwd for the command (the only untrusted input;
  *   it is passed as `cwd`, never concatenated into the command string)
@@ -269,15 +255,34 @@ export function runStep(repoPath, step, opts = {}) {
   const start = Date.now();
 
   try {
-    const stdout = execFileSync(step.cmd, cmdArgs, {
-      cwd: repoPath,
-      encoding: 'utf-8',
-      stdio: ['pipe', 'pipe', 'pipe'],
-      timeout: timeoutMs,
-      maxBuffer: maxBufferBytes,
-      env: { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1' },
-      shell: true,
-    });
+    const stepEnv = { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1' };
+    // F-f5fd1689: drop `shell: true` to eliminate Node 26 DEP0190 warnings.
+    // Windows `.cmd`/`.bat` shims (e.g. npm.cmd, npx.cmd) run through
+    // `cmd.exe /d /s /c` with escaped single-string command + `windowsVerbatimArguments: true`;
+    // native executables (`node`, `cargo`, `pytest`, `godot`) run directly with `shell: false`.
+    const shimPath = resolveWindowsShim(step.cmd, repoPath, stepEnv);
+    const stdout = shimPath
+      ? execFileSync(
+          resolveWindowsShell(stepEnv),
+          ['/d', '/s', '/c', buildCmdExeCommand(shimPath, cmdArgs)],
+          {
+            cwd: repoPath,
+            encoding: 'utf-8',
+            stdio: ['pipe', 'pipe', 'pipe'],
+            timeout: timeoutMs,
+            maxBuffer: maxBufferBytes,
+            env: stepEnv,
+            windowsVerbatimArguments: true,
+          },
+        )
+      : execFileSync(step.cmd, cmdArgs, {
+          cwd: repoPath,
+          encoding: 'utf-8',
+          stdio: ['pipe', 'pipe', 'pipe'],
+          timeout: timeoutMs,
+          maxBuffer: maxBufferBytes,
+          env: stepEnv,
+        });
 
     const out = truncate(stdout, MAX_STEP_OUTPUT_CHARS);
     return {

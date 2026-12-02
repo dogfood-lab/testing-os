@@ -33,11 +33,12 @@
 
 import { describe, it, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawnSync, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 import { formatStatus } from './commands/status.js';
 import { openDb, closeDb } from './db/connection.js';
@@ -501,6 +502,46 @@ describe('swarm history <wave-id> — subprocess smoke (Phase 5B-0)', () => {
         `fresh-wave history must say "No transitions yet"; got:\n${r.stdout}`);
     } finally {
       teardownFixtureDb();
+    }
+  });
+});
+
+/** @pins F-828993c9 */
+describe('F-828993c9 — `swarm init` Next hint directs to `swarm domains <run-id> --freeze`', () => {
+  it('prints a Next: hint using the real `swarm domains <run-id> --freeze` command and never `swarm freeze`', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'init-freeze-hint-'));
+    const repo = join(tmp, 'repo');
+    const dbPath = join(tmp, 'control-plane.db');
+    const gitEnv = cleanGitEnv();
+    try {
+      execFileSync('git', ['init', '-q', '-b', 'main', repo], { env: gitEnv });
+      execFileSync('git', ['config', '--local', 'user.email', 'fixture@example.test'], { cwd: repo, env: gitEnv });
+      execFileSync('git', ['config', '--local', 'user.name', 'Fixture'], { cwd: repo, env: gitEnv });
+      execFileSync('git', ['config', '--local', 'commit.gpgsign', 'false'], { cwd: repo, env: gitEnv });
+      writeFileSync(join(repo, 'README.md'), '# test\n', 'utf-8');
+      execFileSync('git', ['add', '.'], { cwd: repo, env: gitEnv });
+      execFileSync('git', ['commit', '-q', '-m', 'init'], { cwd: repo, env: gitEnv });
+
+      const initRes = spawnSync(process.execPath, [CLI_PATH, 'init', repo, '--no-atlas'], {
+        encoding: 'utf-8',
+        cwd: __dirname,
+        env: { ...process.env, SWARM_DB: dbPath },
+      });
+      assert.equal(initRes.status, 0, `init failed: ${initRes.stderr}`);
+      const runId = /Run created: (\S+)/.exec(initRes.stdout)?.[1];
+      assert.ok(runId, `missing runId in init stdout:\n${initRes.stdout}`);
+      assert.doesNotMatch(initRes.stdout, /swarm freeze\b/, 'must not instruct nonexistent `swarm freeze` command');
+      assert.match(initRes.stdout, new RegExp(`swarm domains ${runId} --freeze`), 'must instruct `swarm domains <run-id> --freeze`');
+
+      const freezeRes = spawnSync(process.execPath, [CLI_PATH, 'domains', runId, '--freeze'], {
+        encoding: 'utf-8',
+        cwd: __dirname,
+        env: { ...process.env, SWARM_DB: dbPath },
+      });
+      assert.equal(freezeRes.status, 0, `following the printed Next hint must succeed; stderr=${freezeRes.stderr}`);
+    } finally {
+      try { closeDb(dbPath); } catch { /* */ }
+      try { rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows lock lag */ }
     }
   });
 });

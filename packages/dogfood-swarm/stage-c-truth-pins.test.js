@@ -48,6 +48,7 @@ import { revalidate } from './commands/revalidate.js';
 import { status, formatStatus, computeAssessment } from './commands/status.js';
 import { buildReceipt, exportReceipt } from './commands/receipt.js';
 import { PHASE_MAP } from './lib/advance.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 const RUN_ID = 'test-stage-c-truth-pins';
 
@@ -79,12 +80,13 @@ function setupRunWithAmendWave(dbPath, repoPath) {
 
 function initGitRepo(repoPath) {
   mkdirSync(repoPath, { recursive: true });
-  execFileSync('git', ['init', '-q'], { cwd: repoPath });
-  execFileSync('git', ['config', 'user.email', 't@t.t'], { cwd: repoPath });
-  execFileSync('git', ['config', 'user.name', 't'], { cwd: repoPath });
+  const env = cleanGitEnv();
+  execFileSync('git', ['init', '-q'], { cwd: repoPath, env });
+  execFileSync('git', ['config', '--local', 'user.email', 't@t.t'], { cwd: repoPath, env });
+  execFileSync('git', ['config', '--local', 'user.name', 't'], { cwd: repoPath, env });
   writeFileSync(join(repoPath, 'README.md'), 'seed\n');
-  execFileSync('git', ['add', '.'], { cwd: repoPath });
-  execFileSync('git', ['commit', '-q', '-m', 'seed'], { cwd: repoPath });
+  execFileSync('git', ['add', '.'], { cwd: repoPath, env });
+  execFileSync('git', ['commit', '-q', '-m', 'seed'], { cwd: repoPath, env });
 }
 
 // ───────────────────────────────────────────────────────

@@ -39,11 +39,54 @@
  * don't expire it").
  */
 
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
+import { resolve, relative, isAbsolute, sep } from 'node:path';
 
 export const MAX_OPERATOR_NOTES = 7;
 export const NOTE_KINDS = ['theme', 'open-question', 'invariant'];
+
+/**
+ * F-698ec829: ensure a target-repo-supplied relative path resolves strictly
+ * inside `rootDir` (never escaping via absolute path, `..` traversal, or
+ * drive-letter switch). Returns the resolved absolute path or null.
+ *
+ * @param {string} rootDir
+ * @param {string} candidate
+ * @returns {string | null}
+ */
+export function resolveContainedPath(rootDir, candidate) {
+  if (typeof candidate !== 'string' || candidate.trim().length === 0) return null;
+  if (isAbsolute(candidate) || /^[a-zA-Z]:/.test(candidate) || candidate.startsWith('/') || candidate.startsWith('\\')) {
+    return null;
+  }
+  const rootResolved = resolve(rootDir);
+  const targetResolved = resolve(rootResolved, candidate);
+  const rel = relative(rootResolved, targetResolved);
+  if (!rel || rel === '..' || rel.startsWith(`..${sep}`) || rel.startsWith('../') || isAbsolute(rel)) {
+    return null;
+  }
+  return targetResolved;
+}
+
+/**
+ * Verify `targetPath` also stays inside `rootDir` after symlink resolution when
+ * both exist on disk.
+ *
+ * @param {string} rootDir
+ * @param {string} targetPath
+ * @returns {boolean}
+ */
+export function isRealpathContained(rootDir, targetPath) {
+  if (!existsSync(rootDir) || !existsSync(targetPath)) return true;
+  try {
+    const realRoot = realpathSync(rootDir);
+    const realTarget = realpathSync(targetPath);
+    const rel = relative(realRoot, realTarget);
+    return rel !== '' && rel !== '..' && !rel.startsWith(`..${sep}`) && !rel.startsWith('../') && !isAbsolute(rel);
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Plain-Error-with-.code factory, matching this package's established
@@ -155,7 +198,15 @@ function validateNote(note, i, notesPath, repoRoot, existsFn) {
         { notesPath, index: i }
       );
     }
-    const enforcerPath = resolve(repoRoot, note.enforced_by);
+    const enforcerPath = resolveContainedPath(repoRoot, note.enforced_by);
+    if (!enforcerPath || (existsFn === existsSync && !isRealpathContained(repoRoot, enforcerPath))) {
+      throw roadmapError(
+        'ROADMAP_ENFORCER_OUTSIDE_REPO',
+        `roadmap: note[${i}]'s enforced_by path escapes the repository root: ${note.enforced_by}`,
+        'point enforced_by at a repo-relative file path strictly inside the repository (no absolute paths or .. traversal)',
+        { notesPath, index: i, enforcedBy: note.enforced_by }
+      );
+    }
     if (!existsFn(enforcerPath)) {
       throw roadmapError(
         'ROADMAP_ENFORCER_NOT_FOUND',

@@ -47,25 +47,26 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { init } from './commands/init.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 function git(cwd, args) {
-  return execFileSync('git', args, { cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
+  return execFileSync('git', args, { cwd, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
 }
 
 /** A minimal, clean fixture git repo — never the real testing-os repo. */
 function makeCleanFixtureRepo() {
   const repoPath = mkdtempSync(join(tmpdir(), 'f-53a7d713-repo-'));
   git(repoPath, ['init', '-q', '-b', 'main']);
-  git(repoPath, ['config', 'user.email', 'fixture@example.test']);
-  git(repoPath, ['config', 'user.name', 'Fixture']);
-  git(repoPath, ['config', 'commit.gpgsign', 'false']);
+  git(repoPath, ['config', '--local', 'user.email', 'fixture@example.test']);
+  git(repoPath, ['config', '--local', 'user.name', 'Fixture']);
+  git(repoPath, ['config', '--local', 'commit.gpgsign', 'false']);
   writeFileSync(join(repoPath, 'README.md'), '# fixture\n', 'utf-8');
   git(repoPath, ['add', '.']);
   execFileSync('git', ['commit', '-q', '-m', 'fixture: initial'], {
     cwd: repoPath,
     encoding: 'utf-8',
     env: {
-      ...process.env,
+      ...cleanGitEnv(),
       GIT_AUTHOR_NAME: 'Fixture', GIT_AUTHOR_EMAIL: 'fixture@example.test',
       GIT_COMMITTER_NAME: 'Fixture', GIT_COMMITTER_EMAIL: 'fixture@example.test',
     },

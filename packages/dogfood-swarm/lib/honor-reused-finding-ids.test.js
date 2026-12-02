@@ -49,6 +49,7 @@ import { saveDomainDraft, freezeDomains } from './domains.js';
 import { classifyFindings, honorReusedFindingIds, computeFingerprint } from './fingerprint.js';
 import { revalidate } from '../commands/revalidate.js';
 import { collect } from '../commands/collect.js';
+import { cleanGitEnv } from '../test-support/git-env.js';
 
 const DOMAINS = [
   { name: 'domain-a', globs: ['packages/a/**'] },
@@ -386,15 +387,15 @@ describe('honorReusedFindingIds — declared-id reconciliation (continued)', () 
 // ───────────────────────────────────────────────────────
 
 function gitIn(cwd, args) {
-  return execFileSync('git', args, { cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
+  return execFileSync('git', args, { cwd, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
 }
 
 function initGitRepo(p) {
   mkdirSync(p, { recursive: true });
   gitIn(p, ['init', '-q', '-b', 'main']);
-  gitIn(p, ['config', 'user.email', 't@t.t']);
-  gitIn(p, ['config', 'user.name', 't']);
-  gitIn(p, ['config', 'commit.gpgsign', 'false']);
+  gitIn(p, ['config', '--local', 'user.email', 't@t.t']);
+  gitIn(p, ['config', '--local', 'user.name', 't']);
+  gitIn(p, ['config', '--local', 'commit.gpgsign', 'false']);
   writeFileSync(join(p, 'README.md'), 'seed\n');
   gitIn(p, ['add', '.']);
   gitIn(p, ['commit', '-q', '-m', 'seed']);

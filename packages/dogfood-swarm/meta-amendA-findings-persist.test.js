@@ -54,6 +54,7 @@ import {
 } from './lib/fingerprint.js';
 import { getActualTouchedFiles } from './lib/git-touched-files.js';
 import { readBoundedJson, BoundedJsonError } from './lib/bounded-json-read.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 const RUN_ID = 'test-amendA-fp';
 
@@ -681,14 +682,15 @@ describe('fp-003: getActualTouchedFiles recovers space/non-ASCII paths verbatim'
 
   before(() => {
     repo = mkdtempSync(join(tmpdir(), 'git-touched-'));
-    const git = (...args) => execFileSync('git', args, { cwd: repo, encoding: 'utf-8' });
+    const gitEnv = cleanGitEnv();
+    const git = (...args) => execFileSync('git', args, { cwd: repo, env: gitEnv, encoding: 'utf-8' });
     git('init', '-q');
-    git('config', 'user.email', 'test@example.com');
-    git('config', 'user.name', 'Test');
+    git('config', '--local', 'user.email', 'test@example.com');
+    git('config', '--local', 'user.name', 'Test');
     // Force the worst case: default core.quotePath=true would C-quote these
     // paths under a non-`-z` porcelain call. The fix uses `-z`, which is
     // immune regardless, so we leave quotePath at its default to prove it.
-    git('config', 'core.quotePath', 'true');
+    git('config', '--local', 'core.quotePath', 'true');
   });
 
   after(() => {
@@ -716,7 +718,7 @@ describe('fp-003: getActualTouchedFiles recovers space/non-ASCII paths verbatim'
   it('recovers a RENAME destination with a non-ASCII char and consumes the source field', () => {
     // Commit a plain file, then rename it to a non-ASCII destination and stage
     // the rename so porcelain emits an `R` record (DEST then SOURCE under -z).
-    const git = (...args) => execFileSync('git', args, { cwd: repo, encoding: 'utf-8' });
+    const git = (...args) => execFileSync('git', args, { cwd: repo, env: cleanGitEnv(), encoding: 'utf-8' });
     writeFileSync(join(repo, 'plain.js'), '// content\n', 'utf-8');
     git('add', 'plain.js');
     git('commit', '-q', '-m', 'add plain.js');

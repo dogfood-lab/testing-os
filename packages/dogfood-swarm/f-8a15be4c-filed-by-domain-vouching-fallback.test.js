@@ -77,17 +77,18 @@ import { openDb, closeDb } from './db/connection.js';
 import { saveDomainDraft, freezeDomains } from './lib/domains.js';
 import { scopeConfirmedToOwningDomain, collect } from './commands/collect.js';
 import { dispatch } from './commands/dispatch.js';
+import { cleanGitEnv } from './test-support/git-env.js';
 
 function git(cwd, args) {
-  return execFileSync('git', args, { cwd, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
+  return execFileSync('git', args, { cwd, env: cleanGitEnv(), encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] });
 }
 
 function initGitRepo(repoPath) {
   mkdirSync(repoPath, { recursive: true });
   git(repoPath, ['init', '-q', '-b', 'main']);
-  git(repoPath, ['config', 'user.email', 't@t.t']);
-  git(repoPath, ['config', 'user.name', 't']);
-  git(repoPath, ['config', 'commit.gpgsign', 'false']);
+  git(repoPath, ['config', '--local', 'user.email', 't@t.t']);
+  git(repoPath, ['config', '--local', 'user.name', 't']);
+  git(repoPath, ['config', '--local', 'commit.gpgsign', 'false']);
   writeFileSync(join(repoPath, '.gitignore'), '.swarm/\n');
   writeFileSync(join(repoPath, 'README.md'), 'seed\n');
   git(repoPath, ['add', '.']);

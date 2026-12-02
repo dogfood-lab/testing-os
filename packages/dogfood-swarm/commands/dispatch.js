@@ -32,6 +32,7 @@ import { LATEST_AGENT_RUN_PER_DOMAIN } from '../lib/queries/latest-agent-runs.js
 import { AUDIT_PHASES, AMEND_PHASES, renderPhaseList } from '../lib/phases.js';
 import { escapePathForDisplay } from './lib/escape-reason.js';
 import { readRoadmapSeedLineage } from './lib/roadmap-seed.js';
+import { resolveContainedPath, isRealpathContained } from './lib/roadmap-notes.js';
 import { isAgentBearingDomain } from './lib/agent-bearing.js';
 import { buildBlastRadius, blastRadiusKey } from '../lib/atlas-brief.js';
 
@@ -216,8 +217,12 @@ function previewWorktree(repoPath, waveNumber, domainName, runId, env = process.
 function loadRoadmapDigestSource(repoLocalPath, opts = {}) {
   const { forRunId } = opts;
   const roadmapDir = join(repoLocalPath, 'dogfood', 'roadmap');
-  const targetPath = forRunId ? join(roadmapDir, `${forRunId}.json`) : join(roadmapDir, 'latest.json');
-  if (!existsSync(targetPath)) return null;
+  // F-698ec829: keep both explicit run-id lookup and pointer.path strictly
+  // contained inside roadmapDir / repoLocalPath (no absolute or .. escapes).
+  const targetPath = forRunId
+    ? resolveContainedPath(roadmapDir, `${forRunId}.json`)
+    : resolveContainedPath(roadmapDir, 'latest.json');
+  if (!targetPath || !isRealpathContained(roadmapDir, targetPath) || !existsSync(targetPath)) return null;
 
   let parsed;
   try {
@@ -233,8 +238,8 @@ function loadRoadmapDigestSource(repoLocalPath, opts = {}) {
     && !Array.isArray(parsed.attention) && !Array.isArray(parsed.drain) && !Array.isArray(parsed.notes);
   if (!looksLikePointer) return parsed;
 
-  const resolvedPath = join(repoLocalPath, parsed.path);
-  if (!existsSync(resolvedPath)) return null;
+  const resolvedPath = resolveContainedPath(repoLocalPath, parsed.path);
+  if (!resolvedPath || !isRealpathContained(repoLocalPath, resolvedPath) || !existsSync(resolvedPath)) return null;
   try {
     return readBoundedJson(resolvedPath);
   } catch {
@@ -958,6 +963,7 @@ export function dispatch(opts) {
             runId: opts.runId,
             waveNumber,
             domainName: domain.name,
+            ...(dispatchSha ? { baseRef: dispatchSha } : {}),
           });
           worktreePath = wt.worktreePath;
           worktreeBranch = wt.branch;

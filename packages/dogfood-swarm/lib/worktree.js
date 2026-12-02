@@ -150,6 +150,7 @@ export function resolveWorktreePath(repoPath, opts, env = process.env) {
  * @param {string} opts.runId
  * @param {number} opts.waveNumber
  * @param {string} opts.domainName
+ * @param {string} [opts.baseRef] — git ref/SHA to fork the branch from (defaults to HEAD)
  * @param {NodeJS.ProcessEnv} [opts.env]
  * @returns {{ worktreePath: string, branch: string }}
  */
@@ -236,8 +237,11 @@ export function createWorktree(repoPath, opts) {
   // Delete stale branch if it exists.
   try { gitArgs(repoPath, ['branch', '-D', branch]); } catch { /* branch doesn't exist */ }
 
-  // Create worktree with new branch from HEAD.
-  gitArgs(repoPath, ['worktree', 'add', '-b', branch, wtDir]);
+  // Create worktree with new branch from baseRef (or HEAD when omitted).
+  const worktreeAddArgs = opts.baseRef
+    ? ['worktree', 'add', '-b', branch, wtDir, opts.baseRef]
+    : ['worktree', 'add', '-b', branch, wtDir];
+  gitArgs(repoPath, worktreeAddArgs);
 
   // Observed in run swarm-1784601601-bd4a (ai-rpg-engine): `git worktree add`
   // materializes tracked files only, and because the worktree nests INSIDE
