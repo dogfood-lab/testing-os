@@ -232,3 +232,34 @@ describe('dogfood-init scaffolding (FT-init)', () => {
     assert.match(stdout, /--force/);
   });
 });
+
+describe('F-0edc0079: init.js emits ERROR [OUTPUT_UNWRITABLE] at exit 2 when target writes fail', () => {
+  /** @pins F-0edc0079 */
+  it('exits 2 with ERROR [OUTPUT_UNWRITABLE] + Next: when --dir points to an existing file (ENOTDIR/EEXIST)', () => {
+    withTempDir((root) => {
+      const notADir = join(root, 'not-a-dir');
+      writeFileSync(notADir, 'occupied', 'utf-8');
+      const { code, stdout, stderr } = runInit(['--dir', notADir]);
+      assert.equal(code, 2, `non-directory --dir must exit 2; stderr=${stderr}`);
+      assert.equal(stdout, '', 'stdout must stay empty on OUTPUT_UNWRITABLE');
+      assert.match(stderr, /^ERROR \[OUTPUT_UNWRITABLE\]:/m, `stderr=${stderr}`);
+      assert.ok(stderr.includes(notADir), `stderr must name failing target path; got:\n${stderr}`);
+      assert.match(stderr, /^\s+Next:/m, `stderr must include a Next: hint; got:\n${stderr}`);
+      assert.doesNotMatch(stderr, /^\s+at\s+.*node:fs/m, `must not leak an uncaught fs stack; got:\n${stderr}`);
+    });
+  });
+
+  it('exits 2 with ERROR [OUTPUT_UNWRITABLE] + Next: when a target output path is an existing directory (EISDIR)', () => {
+    withTempDir((root) => {
+      const dirCollision = join(root, 'scenario-results.example.json');
+      mkdirSync(dirCollision);
+      const { code, stdout, stderr } = runInit(['--dir', root]);
+      assert.equal(code, 2, `EISDIR on target write must exit 2; stderr=${stderr}`);
+      assert.equal(stdout, '', 'stdout must stay empty on OUTPUT_UNWRITABLE');
+      assert.match(stderr, /^ERROR \[OUTPUT_UNWRITABLE\]:/m, `stderr=${stderr}`);
+      assert.ok(stderr.includes(dirCollision), `stderr must name failing target path; got:\n${stderr}`);
+      assert.match(stderr, /^\s+Next:/m, `stderr must include a Next: hint; got:\n${stderr}`);
+      assert.doesNotMatch(stderr, /^\s+at\s+.*node:fs/m, `must not leak an uncaught fs stack; got:\n${stderr}`);
+    });
+  });
+});

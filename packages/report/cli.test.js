@@ -15,7 +15,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -345,6 +345,36 @@ describe('F-aeadf0cd: cli.js accepts bare "-" value token (e.g. --output -) whil
         assert.match(stderr, /flag "--output" expects a value/, `stderr=${stderr}`);
         assert.equal(stdout, '', 'stdout must stay empty on BAD_ARGS');
       }
+    });
+  });
+});
+
+describe('F-0edc0079: cli.js emits ERROR [OUTPUT_UNWRITABLE] at exit 2 when --output is unwritable', () => {
+  /** @pins F-0edc0079 */
+  it('exits 2 with ERROR [OUTPUT_UNWRITABLE] + Next: when --output is inside a missing directory (ENOENT)', () => {
+    withScenarioFile(VALID_SCENARIO_RESULTS, (file, root) => {
+      const missingParentOut = join(root, 'missing-dir', 'submission.json');
+      const { code, stdout, stderr } = runCli([...baseArgs(file), '--output', missingParentOut]);
+      assert.equal(code, 2, `unwritable --output must exit 2; stderr=${stderr}`);
+      assert.equal(stdout, '', 'stdout must stay empty when --output fails');
+      assert.match(stderr, /^ERROR \[OUTPUT_UNWRITABLE\]:/m, `stderr=${stderr}`);
+      assert.ok(stderr.includes(missingParentOut), `stderr must name resolved output path; got:\n${stderr}`);
+      assert.match(stderr, /^\s+Next:/m, `stderr must include a Next: hint; got:\n${stderr}`);
+      assert.doesNotMatch(stderr, /^\s+at\s+.*node:fs/m, `must not leak an uncaught fs stack; got:\n${stderr}`);
+    });
+  });
+
+  it('exits 2 with ERROR [OUTPUT_UNWRITABLE] + Next: when --output points to an existing directory (EISDIR)', () => {
+    withScenarioFile(VALID_SCENARIO_RESULTS, (file, root) => {
+      const dirOut = join(root, 'existing-dir');
+      mkdirSync(dirOut);
+      const { code, stdout, stderr } = runCli([...baseArgs(file), '--output', dirOut]);
+      assert.equal(code, 2, `directory --output must exit 2; stderr=${stderr}`);
+      assert.equal(stdout, '', 'stdout must stay empty when --output fails');
+      assert.match(stderr, /^ERROR \[OUTPUT_UNWRITABLE\]:/m, `stderr=${stderr}`);
+      assert.ok(stderr.includes(dirOut), `stderr must name resolved output path; got:\n${stderr}`);
+      assert.match(stderr, /^\s+Next:/m, `stderr must include a Next: hint; got:\n${stderr}`);
+      assert.doesNotMatch(stderr, /^\s+at\s+.*node:fs/m, `must not leak an uncaught fs stack; got:\n${stderr}`);
     });
   });
 });
