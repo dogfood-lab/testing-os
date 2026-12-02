@@ -191,11 +191,20 @@ export function initCommand(repo, argv = []) {
   // F-3025a052: three-way comparator preserves strict weak ordering on equal paths.
   const unassigned = mapped.unassigned.filter((file) => !inAtlas(file.path)).sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
   const lines = ['atlas init', `proposed ${boundaries.length} boundaries from ${source}`, ''];
-  for (const boundary of boundaries) {
+  // F-969e12f4: pad name, role, and file-count columns across boundaries and singularize 1 file.
+  const rows = boundaries.map((boundary) => {
     const live = byName.get(boundary.name);
     const entryPoints = (live?.entryPoints ?? []).filter((path) => !inAtlas(path)).sort();
     const count = (live?.files ?? []).filter((file) => !inAtlas(file.path)).length;
-    lines.push(`  ${boundary.name}  ${boundary.role}  ${count} files  entry: ${entryPoints.length === 0 ? 'none' : entryPoints.join(', ')}`);
+    const filesLabel = `${count} ${count === 1 ? 'file' : 'files'}`;
+    return { name: boundary.name, role: boundary.role, filesLabel, entryPoints };
+  });
+  const nameWidth = rows.reduce((max, row) => Math.max(max, row.name.length), 0);
+  const roleWidth = rows.reduce((max, row) => Math.max(max, row.role.length), 0);
+  const filesWidth = rows.reduce((max, row) => Math.max(max, row.filesLabel.length), 0);
+  for (const row of rows) {
+    const entry = row.entryPoints.length === 0 ? 'none' : row.entryPoints.join(', ');
+    lines.push(`  ${row.name.padEnd(nameWidth)}  ${row.role.padEnd(roleWidth)}  ${row.filesLabel.padEnd(filesWidth)}  entry: ${entry}`);
   }
   lines.push('', `unassigned  ${unassigned.length} files`);
   for (const file of unassigned) lines.push(`  ${file.path}`);
