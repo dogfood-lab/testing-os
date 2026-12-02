@@ -407,6 +407,52 @@ describe('advance()', () => {
     assert.ok(run.completed_at);
     db.close();
   });
+
+  it('promotes feature-audit → test → treatment → complete over the real advanced final wave without synthetic test/treatment waves, and blocks double-advance on dispatchable phases and complete', () => {
+    // 1. Dispatchable phase still blocks double-advance when next wave is not yet dispatched
+    setupRun(db, { runId: 'r-disp', phase: 'health-audit-a', waveStatus: 'verified' });
+    const d1 = advance(db, 'r-disp');
+    assert.ok(d1.promoted);
+    assert.equal(d1.toPhase, 'health-audit-b');
+    const d2 = advance(db, 'r-disp');
+    assert.equal(d2.promoted, false);
+    assert.equal(d2.verdict, 'BLOCK');
+    assert.ok(d2.reason.includes('Unexpected wave status: advanced'));
+
+    // 2. Real terminal run-status chain: feature-audit (verified) → test → treatment → complete
+    setupRun(db, { runId: 'r-closeout', phase: 'feature-audit', waveStatus: 'verified' });
+    const pTest = advance(db, 'r-closeout');
+    assert.equal(pTest.promoted, true);
+    assert.equal(pTest.fromPhase, 'feature-audit');
+    assert.equal(pTest.toPhase, 'test');
+
+    const pTreat = advance(db, 'r-closeout');
+    assert.equal(pTreat.promoted, true);
+    assert.equal(pTreat.fromPhase, 'test');
+    assert.equal(pTreat.toPhase, 'treatment');
+    assert.equal(db.prepare('SELECT status FROM runs WHERE id = ?').get('r-closeout').status, 'treatment');
+
+    const pDone = advance(db, 'r-closeout');
+    assert.equal(pDone.promoted, true);
+    assert.equal(pDone.fromPhase, 'treatment');
+    assert.equal(pDone.toPhase, 'complete');
+    const finalRun = db.prepare('SELECT status, completed_at FROM runs WHERE id = ?').get('r-closeout');
+    assert.equal(finalRun.status, 'complete');
+    assert.ok(finalRun.completed_at);
+
+    // 3. `complete` is terminal — advancing again blocks
+    const pAfter = advance(db, 'r-closeout');
+    assert.equal(pAfter.promoted, false);
+    assert.equal(pAfter.verdict, 'BLOCK');
+
+    const promos = getPromotions(db, 'r-closeout');
+    assert.deepEqual(promos.map(p => [p.from_phase, p.to_phase]), [
+      ['feature-audit', 'test'],
+      ['test', 'treatment'],
+      ['treatment', 'complete'],
+    ]);
+    db.close();
+  });
 });
 
 describe('Promotion records', () => {

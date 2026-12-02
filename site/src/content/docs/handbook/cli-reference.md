@@ -78,7 +78,7 @@ For a run initialized with `--seed-from-roadmap`, the first audit-phase dispatch
 
 Phases: `health-audit-a/b/c`, `health-amend-a/b/c`, `stage-d-audit`, `stage-d-amend`, `feature-audit`, `feature-execute`.
 
-**`--isolate` is the default** (F-80afe435). Omitted, each dispatched agent gets its own git worktree. `--isolate` is accepted and still isolates. `--no-isolate` is the explicit shared-worktree escape (if both flags are present, `--no-isolate` wins). Per-agent worktrees are **required for sound cross-domain ownership enforcement on a multi-domain amend wave**: only then can `swarm collect` independently attribute an edit to the agent that made it. Under `--no-isolate`, an agent that silently edits a file outside its domain *and* omits it from `files_changed` is not independently caught — the check falls back to the agent's self-report for cross-domain edits (see [swarm collect](#swarm-collect) and the Protocol's "Ownership attribution in non-isolated parallel amend waves" section). Bare `swarm dispatch <run> <phase>` now isolates; that is a breaking change for anyone who relied on a shared worktree.
+**`--isolate` is the default** (F-80afe435). Omitted, each dispatched agent gets its own git worktree (set `SWARM_WORKTREE_ROOT` to store worktrees outside the target repository tree; when `project.godot` exists at the repository root, `.swarm/.gdignore` is written automatically, and workspace `packages/*/dist` build outputs are copied into each isolated worktree). `--isolate` is accepted and still isolates. `--no-isolate` is the explicit shared-worktree escape (if both flags are present, `--no-isolate` wins). Per-agent worktrees are **required for sound cross-domain ownership enforcement on a multi-domain amend wave**: only then can `swarm collect` independently attribute an edit to the agent that made it. Under `--no-isolate`, an agent that silently edits a file outside its domain *and* omits it from `files_changed` is not independently caught — the check falls back to the agent's self-report for cross-domain edits (see [swarm collect](#swarm-collect) and the Protocol's "Ownership attribution in non-isolated parallel amend waves" section). Bare `swarm dispatch <run> <phase>` now isolates; that is a breaking change for anyone who relied on a shared worktree.
 
 ## swarm collect
 
@@ -107,15 +107,16 @@ Ownership is enforced against the **union** of each agent's self-reported `files
 
 Run cheap, **read-only** preflight checks before a real dispatch wastes your time on a misconfigured environment. Prints a structured pass/warn/fail report and exits non-zero **only** on a hard FAIL (warnings exit `0`). No `<run-id>` required — doctor probes the environment and the control-plane DB path.
 
-Seven checks, each grounded in a real dependency of the running control plane (no fictional probes). The first three **fail** the process; git-available and the three environment-health checks are **WARN** (exit still `0`). Repair for stranded worktrees stays `swarm clean` — doctor never deletes.
+Eight checks, each grounded in a real dependency of the running control plane (no fictional probes). The first three **fail** the process (including native `better-sqlite3` `NODE_MODULE_VERSION` ABI mismatches); `git-available` and the four environment-health checks are **WARN** (exit still `0`). Repair for stranded worktrees stays `swarm clean` — doctor never deletes.
 
 - **node-version** — Node ≥ 22, the package `engines.node` floor.
 - **control-plane-writable** — the directory that will hold `control-plane.db` is writable **and** hardlink-capable. The cross-process file lock claims the lock via `link(2)`; exFAT/FAT32 do not support hardlinks (the documented FS trap), so a dispatch there fails opaquely. Doctor surfaces it up front.
-- **schema-version** — the on-disk `control-plane.db` is not a **newer** schema than this build understands. A too-new DB means "upgrade the tool," not "delete the DB" — doctor reads the version read-only and reports it as a hard FAIL.
+- **schema-version** — the on-disk `control-plane.db` is not a **newer** schema than this build understands (and the native SQLite binding loads cleanly under the current Node ABI). A too-new DB means "upgrade the tool," not "delete the DB" — doctor reads the version read-only and reports it as a hard FAIL.
 - **git-available** — `git --version` on PATH. WARN, not a hard fail: the SQLite control plane runs without git, but the ownership probe and `--isolate` worktrees degrade.
 - **disk-free** — free space on the volume that holds `SWARM_DB` / `.swarm` worktrees. WARN below the documented floor.
 - **control-plane-size** — combined size of `control-plane.db` + `.db-wal` + `.db-shm`. WARN at/above the documented ceiling. Doctor does not vacuum.
-- **stranded-worktrees** — leftover `--isolate` trees under `<repo>/.swarm/worktrees` (git-listed and fs-only orphans). WARN if any remain. Hint: `swarm clean <run-id>` (dry-run by default).
+- **stranded-worktrees** — leftover `--isolate` trees under `<repo>/.swarm/worktrees` or `SWARM_WORKTREE_ROOT` (git-listed and fs-only orphans). WARN if any remain. Hint: `swarm clean <run-id>` (dry-run by default).
+- **wave-brief-bloat** — largest single wave brief under `swarms/swarm-*` against the 750 KB per-brief ceiling and total brief corpus against the 20 MiB ceiling. WARN if exceeded; read-only (never deletes).
 
 ```text
 Usage: swarm doctor [--format=text|json]
@@ -127,16 +128,16 @@ Example:
 
 ## swarm verify
 
-Run build verification on the run's repo. In a repository with an Atlas map the verification gains a required `atlas-check` step, so a stale map fails it, and on an amend wave it also runs `atlas diff --base <the wave's dispatch commit> --json` and stores the structural delta on the wave. Auto-detects the toolchain (node / python / rust) by probing for `package.json`, `pyproject.toml`, `Cargo.toml`, etc., or accepts an explicit `--adapter`. Use `--probe-only` to see which adapters would match without running anything.
+Run build verification on the run's repo. In a repository with an Atlas map the verification gains a required `atlas-check` step, so a stale map fails it, and on an amend wave it also runs `atlas diff --base <the wave's dispatch commit> --json` and stores the structural delta on the wave. Auto-detects the toolchain (`node` / `python` / `rust` / `godot`) by probing for `package.json`, `pyproject.toml`, `Cargo.toml`, `project.godot`, etc., or accepts an explicit `--adapter` (`godot` resolves `GODOT_BIN` or `godot4` / `godot` on `PATH` and runs headless `GUT`, `gdUnit4`, or `--headless --quit` load checks). Use `--probe-only` to see which adapters would match without running anything.
 
 ```text
 Usage: swarm verify <run-id>
-                    [--adapter node|python|rust]
+                    [--adapter node|python|rust|godot]
                     [--probe-only]
 
 Example:
   $ swarm verify <run-id>                    # auto-detect
-  $ swarm verify <run-id> --adapter python   # force python
+  $ swarm verify <run-id> --adapter godot    # force godot
   $ swarm verify <run-id> --probe-only       # dry probe
 ```
 
@@ -241,7 +242,7 @@ Example:
 
 ## swarm adjudicate
 
-Dispatch a neutral case-file to the cross-family jury and record the advisory verdict on the run's current wave — the wave gate `swarm advance` reads (`corroborate` clears; anything else needs Director disposition). Two tiers: `--jury=local` (default, free local seats, whole-brief reads) and `--jury=prism` (per-criterion, multi-lens, signed receipts, 4,000-char brief cap); `--cloud` opts into the paid seats and **spends Ollama-Cloud credits**. Exits 0 only on corroborate. The full contract — case-file shape, neutrality lint, tier trade-offs, compensators — lives in [`docs/case-file-contract.md`](https://github.com/dogfood-lab/testing-os/blob/main/docs/case-file-contract.md); read it before your first adjudication.
+Dispatch a neutral case-file to the cross-family local Ollama jury and record the advisory verdict on the run's current wave — an optional advisory surface (`swarm advance` passes non-blocking when no adjudication exists, while a recorded non-`corroborate` verdict requires Director disposition). Two local tiers: `--jury=local` (default, local Ollama seats, whole-brief reads) and `--jury=prism` (per-criterion, multi-lens, signed receipts, 4,000-char brief cap). `--producer-family` dynamically sets Lock-1 family exclusion (`anthropic` default; e.g. `gemini` for Antigravity waves). Cloud endpoints (`--cloud`, `*-cloud`, `:cloud`, `ollama.com`) are permanently hard-refused with `CLI_CLOUD_JURY_FORBIDDEN`. Exits 0 only on `corroborate`. The full contract — case-file shape, neutrality lint, tier trade-offs, compensators — lives in [`docs/case-file-contract.md`](https://github.com/dogfood-lab/testing-os/blob/main/docs/case-file-contract.md).
 
 `--wave <n>` binds the verdict to a specific wave instead of the run's latest — the case when an amend wave was dispatched before the audit wave's jury ran. A wave the run does not have refuses with `CLI_WAVE_NOT_FOUND` before the jury is called, and the dry-run header names the wave resolved.
 
@@ -249,7 +250,8 @@ Dispatch a neutral case-file to the cross-family jury and record the advisory ve
 Usage: swarm adjudicate <run-id>
            --case-file <path>
            [--wave <n>]
-           [--jury=local|prism] [--cloud]
+           [--jury=local|prism]
+           [--producer-family <family>]
            [--dry-run] [--format=text|json]
        swarm adjudicate <run-id>
            --undo <adjudication-id> [--apply]
@@ -258,7 +260,7 @@ Example:
   $ swarm adjudicate <run> \
       --case-file case-file.json --dry-run
   $ swarm adjudicate <run> \
-      --case-file case-file.json --jury=local --cloud
+      --case-file case-file.json --jury=local
 ```
 
 ## swarm status
@@ -493,8 +495,9 @@ The repository mapper, `@dogfood-lab/atlas`: a standalone binary with no sibling
 | `atlas explain <path>` | What a file, directory or part is in the system, and who writes and reads a place, read from the committed map; a workflow file is answered as its door | `--json`; `--ref <ref>` answers from the map at a ref the clone already holds, fetching nothing |
 | `atlas gaps [path]` | What no test reaches and what should, for the repository, a part, a directory or a file, read from the committed map: what CI runs and the runner behind each run, how tests reach each part and file, the ranked code gaps, then each suggestion with its rule and source. It writes nothing and uses no network | `--json`; `--ref <ref>` answers from the map at a ref the clone already holds |
 | `atlas diff` | The "what changed" section between the committed map at a ref and a fresh map of the tree, writing nothing | `--base <ref>` (required), `--json` |
-| `atlas mcp` | Serves the committed map to an agent over the Model Context Protocol on stdio: seven read-only tools, each answer at most 8 KB with its provenance and the basis of every fact. The [Atlas page](../atlas/#ask-from-an-agent) lists the tools | none; it answers for the client's root or the directory it starts in, and every tool but `atlas_refresh` takes `ref` |
-| `atlas-fleet` | The container's service: maps the repositories listed in `fleet.yml` on its schedule and serves the fleet list and the pages | `ATLAS_DATA` (default `/data`), `ATLAS_ASSETS` (default `/srv/atlas`) |
+| `atlas mcp` | Serves the committed map to an agent over the Model Context Protocol on stdio: seven read-only tools, each answer at most 8 KB with its provenance and the basis of every fact. The [Atlas page](../atlas/#ask-from-an-agent) lists the tools | `--repos <file>` fixes the allowed repository roots; every tool but `atlas_refresh` and `atlas_repos` takes `ref` |
+| `atlas --version` | Prints the `@dogfood-lab/atlas` package version and exits `0` | `-V` alias |
+| `atlas-fleet` | The container's service: maps the repositories listed in `fleet.yml` on its schedule and serves the fleet list and the pages | `--version` / `-V`; `ATLAS_DATA` (default `/data`), `ATLAS_ASSETS` (default `/srv/atlas`) |
 
 Every failure prints one shape: the code, one sentence, what changed, what to do, and the exit code. Exit 2 means the input was unusable and nothing was checked. `atlas mcp` neither prints nor exits on a failure: it returns the same fields in a tool error and keeps serving. The codes are listed on the [error codes](../error-codes/#atlas-codes) page.
 

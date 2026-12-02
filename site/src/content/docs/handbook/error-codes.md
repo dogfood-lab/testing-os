@@ -266,6 +266,16 @@ The operator-supplied `--threshold <value>` is not a non-negative integer. Syste
   1. Re-invoke with an integer `>= 0`: `swarm verify <run-id> --threshold 0`.
   2. A typo'd threshold exits non-zero by design — a CI gate keyed on `$?` will not mistake a malformed threshold for a passing run.
 
+### `CLI_CLOUD_JURY_FORBIDDEN`
+
+:::caution[Severity: HIGH]
+`swarm adjudicate` was invoked with `--cloud` or a cloud-routed Ollama model/endpoint (`*-cloud`, `:cloud`, `ollama.com`). Refused unconditionally before any network call or adjudication write so no invocation can ever incur cloud model spend.
+:::
+
+- **Class:** plain `Error` with `e.code = 'CLI_CLOUD_JURY_FORBIDDEN'` thrown in `packages/dogfood-swarm/cli.js` (`cmdAdjudicate`) and `packages/dogfood-swarm/lib/case-file/adjudicate.js` (`buildJurySpec`).
+- **Trigger:** passing `--cloud` / `--cloud=<val>`, a `--seats` model ending in `-cloud` or `:cloud`, or an `ollama.com` host URL.
+- **Operator action:** omit `--cloud` and use local Ollama models only (`--jury=local` or `--jury=prism`), or rely on deterministic `swarm verify` + Coordinator code review (`swarm advance` passes non-blocking when no adjudication exists).
+
 ### `FINDING_ID_COLLISION`
 
 :::caution[Severity: HIGH]
@@ -682,6 +692,7 @@ Every failure names what changed and what to do; the second line is never option
 | `ATLAS_REF_MAP_FOREIGN` | 2 | LOW | `sidecar/map.js` |
 | `ATLAS_DOOR_TOOLCHAIN` | 0 (1 with `--strict`) | LOW | `adapter/commands.js` |
 | `ATLAS_DOOR_LOCKFILE_PLATFORM` | 0 (1 with `--strict`) | LOW | `adapter/commands.js` |
+| `ATLAS_DOOR_UNPARSED` | 0 (1 with `--strict`) | LOW | `adapter/commands.js` |
 | `ATLAS_MAP_ENGINE_OLDER` | 0 (1 with `--strict`) | LOW | `adapter/commands.js` |
 | `ATLAS_MAP_UNTRACKED` | 0 | LOW | `adapter/commands.js` |
 | `ATLAS_MAP_UNASSIGNED_FOLDER` | 0 | LOW | `adapter/commands.js` |
