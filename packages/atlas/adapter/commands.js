@@ -36,6 +36,10 @@ const MAIN_HELP = [
   '  diff       Show structural changes since a base ref',
   '  mcp        Start the MCP stdio server',
   '',
+  'Options:',
+  '  -V, --version  Show the version',
+  '  -h, --help     Show this help',
+  '',
   'Run `atlas <command> --help` for command options.',
   '',
 ].join('\n');
@@ -100,6 +104,11 @@ function printHelp(text) {
 export function main(argv, cwd) {
   // F-9f069ad2: handle --help/-h at top level and in every subcommand.
   if (argv[0] === '--help' || argv[0] === '-h') return printHelp(MAIN_HELP);
+  // F-b87c3b89: handle --version/-V at top level using ENGINE from ./engine.js.
+  if (argv[0] === '--version' || argv[0] === '-V') {
+    process.stdout.write(`${ENGINE}\n`);
+    return 0;
+  }
   if (argv[0] === 'init') return initAt(cwd, argv.slice(1));
   if (argv[0] === 'map') return mapCommand(cwd, argv.slice(1));
   if (argv[0] === 'check') return checkCommand(cwd, argv.slice(1));

@@ -515,4 +515,19 @@ describe('atlas-fleet bin', () => {
     assert.equal(noArgs.status, 2);
     assert.match(noArgs.stdout, /^atlas-fleet: no fleet file at /);
   });
+
+  /** @pins F-b87c3b89 */
+  it('prints ENGINE and exits 0 on --version/-V and documents them in --help', () => {
+    const dataDir = scratch('atlas-fleet-version-');
+    const env = { ...process.env, ATLAS_DATA: dataDir, ATLAS_ASSETS: ASSETS };
+    for (const flag of ['--version', '-V']) {
+      const res = spawnSync(process.execPath, [FLEET_BIN, flag], { encoding: 'utf8', env });
+      assert.equal(res.status, 0, `${flag}: ${res.stdout}${res.stderr}`);
+      assert.equal(res.stderr, '', flag);
+      assert.equal(res.stdout, `${ENGINE}\n`, flag);
+    }
+    const help = spawnSync(process.execPath, [FLEET_BIN, '--help'], { encoding: 'utf8', env });
+    assert.equal(help.status, 0, help.stdout + help.stderr);
+    assert.match(help.stdout, /-V,\s*--version/);
+  });
 });
