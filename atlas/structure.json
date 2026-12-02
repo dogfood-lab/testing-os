@@ -17672,17 +17672,12 @@
               "line": 74
             },
             {
-              "in": "resolvePinnedAtlasCli",
-              "kind": "catch",
-              "line": 127
-            },
-            {
               "in": "readAtlasLineage",
               "kind": "catch",
-              "line": 186
+              "line": 169
             }
           ],
-          "hash": "903e4fa15fa1069ee8e30390a8e84d60ed255b1c2e1ea51f61cd3a2ce7cd95e2",
+          "hash": "5668161141634d1ed7d0e668b62de7578153d0e0d31a6184bbf0e2fbd77c5f68",
           "importsFiles": [
             "packages/dogfood-swarm/lib/bounded-json-read.js"
           ],
@@ -17722,38 +17717,7 @@
             {
               "calls": [
                 {
-                  "line": 122,
-                  "name": "readBoundedJson",
-                  "target": {
-                    "file": "packages/dogfood-swarm/lib/bounded-json-read.js"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "resolvePinnedAtlasCli"
-            },
-            {
-              "calls": [
-                {
-                  "line": 122,
-                  "name": "readBoundedJson",
-                  "target": {
-                    "file": "packages/dogfood-swarm/lib/bounded-json-read.js"
-                  },
-                  "via": "resolvePinnedAtlasCli"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "runAtlas"
-            },
-            {
-              "calls": [
-                {
-                  "line": 184,
+                  "line": 167,
                   "name": "prepare",
                   "target": null
                 }
@@ -17766,7 +17730,7 @@
             {
               "calls": [
                 {
-                  "line": 190,
+                  "line": 173,
                   "name": "prepare",
                   "target": null
                 }
@@ -23175,7 +23139,7 @@
       ],
       "importConfidence": "full",
       "name": "dogfood-swarm",
-      "origin": "mixed",
+      "origin": "authored",
       "outsidePlaces": [
         {
           "reads": 200,
@@ -53571,7 +53535,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "641bb593651ccac448f293b31432be81fe120534327fa7c4146adb5fc8544249",
+          "hash": "8769c53fd8caaf4c3ae233ffcd5d3d708da759cc6f02e1d18431d161b287eeed",
           "path": "scripts/doc-drift-patterns.json"
         },
         {
@@ -54380,89 +54344,69 @@
             {
               "in": "syncReadme",
               "kind": "throw",
-              "line": 101
+              "line": 90
             },
             {
               "in": "syncReadme",
               "kind": "throw",
-              "line": 119
+              "line": 108
             },
             {
               "in": "syncReadme",
               "kind": "throw",
-              "line": 122
+              "line": 111
             },
             {
               "in": "syncReadme",
               "kind": "throw",
-              "line": 131
+              "line": 120
             },
             {
               "in": "syncLockfile",
               "kind": "catch",
-              "line": 145
+              "line": 134
             },
             {
               "in": "syncLockfile",
               "kind": "throw",
-              "line": 147
+              "line": 136
             },
             {
               "in": "syncLockfile",
               "kind": "throw",
-              "line": 162
+              "line": 151
             },
             {
               "in": "syncDockerfile",
               "kind": "catch",
-              "line": 186
+              "line": 175
             },
             {
               "in": "syncDockerfile",
               "kind": "throw",
-              "line": 188
+              "line": 177
             },
             {
               "in": "syncDockerfile",
               "kind": "throw",
-              "line": 192
+              "line": 181
             },
             {
               "in": "syncDockerfile",
               "kind": "throw",
-              "line": 196
-            },
-            {
-              "in": "syncSwarmAtlasPin",
-              "kind": "catch",
-              "line": 211
-            },
-            {
-              "in": "syncSwarmAtlasPin",
-              "kind": "throw",
-              "line": 213
-            },
-            {
-              "in": "syncSwarmAtlasPin",
-              "kind": "throw",
-              "line": 217
-            },
-            {
-              "in": "syncSwarmAtlasPin",
-              "kind": "throw",
-              "line": 221
+              "line": 185
             },
             {
               "kind": "catch",
-              "line": 273
+              "line": 236
             }
           ],
-          "hash": "cdbcf7cf2a4d916df3dd2480e32bcdb67eaf6998c85e4ca1a8502a6ed6dd626c",
+          "hash": "b5ea8762b1536c89f82455187e9cfca797fc7a8e1c9add420557e78a726639f3",
           "path": "scripts/sync-version.mjs",
           "sequences": []
         },
         {
-          "hash": "a2b3d71438dd95552c5bc7372918c390d238ce61202be9653293e749d63e3ce3",
+          "hash": "e583438d67e7c17b322eda05d8649808d88cd7527f825a28bc6f25bbc20c9040",
           "importOrder": [
             "scripts/sync-version.mjs",
             "scripts/check-lockfile-drift.test.mjs"
@@ -54470,9 +54414,6 @@
           "importsFiles": [
             "scripts/check-lockfile-drift.test.mjs",
             "scripts/sync-version.mjs"
-          ],
-          "names": [
-            "packages/dogfood-swarm/lib/atlas.js"
           ],
           "path": "scripts/sync-version.test.mjs",
           "spawns": [
@@ -55015,7 +54956,7 @@
           "path": "swarms/NEXT-CYCLE-KICKOFF.md"
         },
         {
-          "hash": "33089618f6f0e478dbb8f01449c541e75a0055cefdef6af54d0b7e62f0647b2d",
+          "hash": "7d22e4ee92b03e6118c7fb8cd008f1fe479532e744339de97881de5417424a26",
           "path": "swarms/PROTOCOL.md"
         },
         {
@@ -57117,7 +57058,6 @@
         "indexes/integrity/anchors",
         "indexes/integrity/chain.jsonl",
         "package-lock.json",
-        "packages/dogfood-swarm/lib/atlas.js",
         "policies/repos",
         "records",
         "records/_rejected"
@@ -57825,67 +57765,6 @@
           "call": "readFileSync",
           "confidence": "ast",
           "target": "package-lock.json"
-        },
-        {
-          "by": "packages/dogfood-swarm/cli.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/commands/init.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/commands/verify.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/atlas-brief.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/atlas-delta.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/atlas-domains.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/domains.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "scripts/protocol-atlas.test.mjs",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "scripts/sync-version.mjs",
-          "call": "literal",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "scripts/sync-version.mjs",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
         },
         {
           "by": "packages/findings/synthesis/apply-recommendation.js",
@@ -59897,7 +59776,6 @@
         "indexes/integrity/chain.jsonl",
         "indexes/trends.json",
         "package-lock.json",
-        "packages/dogfood-swarm/lib/atlas.js",
         "policies/repos",
         "records",
         "records/_rejected",
@@ -60550,67 +60428,6 @@
           "call": "readFileSync",
           "confidence": "ast",
           "target": "package-lock.json"
-        },
-        {
-          "by": "packages/dogfood-swarm/cli.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/commands/init.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/commands/verify.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/atlas-brief.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/atlas-delta.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/atlas-domains.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/domains.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "scripts/protocol-atlas.test.mjs",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "scripts/sync-version.mjs",
-          "call": "literal",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "scripts/sync-version.mjs",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
         },
         {
           "by": "packages/findings/synthesis/apply-recommendation.js",
@@ -61421,7 +61238,6 @@
         "indexes/integrity/anchors",
         "indexes/integrity/chain.jsonl",
         "package-lock.json",
-        "packages/dogfood-swarm/lib/atlas.js",
         "policies/repos",
         "records",
         "records/_rejected"
@@ -62135,67 +61951,6 @@
           "call": "readFileSync",
           "confidence": "ast",
           "target": "package-lock.json"
-        },
-        {
-          "by": "packages/dogfood-swarm/cli.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/commands/init.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/commands/verify.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/atlas-brief.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/atlas-delta.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/atlas-domains.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/domains.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "scripts/protocol-atlas.test.mjs",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "scripts/sync-version.mjs",
-          "call": "literal",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "scripts/sync-version.mjs",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
         },
         {
           "by": "packages/findings/synthesis/apply-recommendation.js",
@@ -64067,8 +63822,7 @@
       "landings": [
         "README.md",
         "docker/Dockerfile",
-        "package-lock.json",
-        "packages/dogfood-swarm/lib/atlas.js"
+        "package-lock.json"
       ],
       "mentions": [],
       "name": "self-dogfood",
@@ -64440,67 +64194,6 @@
           "call": "readFileSync",
           "confidence": "ast",
           "target": "package-lock.json"
-        },
-        {
-          "by": "packages/dogfood-swarm/cli.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/commands/init.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/commands/verify.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/atlas-brief.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/atlas-delta.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/atlas-domains.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/domains.js",
-          "call": "import",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "scripts/protocol-atlas.test.mjs",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "scripts/sync-version.mjs",
-          "call": "literal",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
-        },
-        {
-          "by": "scripts/sync-version.mjs",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "target": "packages/dogfood-swarm/lib/atlas.js"
         }
       ],
       "runs": [
@@ -65874,7 +65567,7 @@
   ],
   "engine": "1.26.2",
   "generatedFrom": {
-    "commit": "b518af43110c3e57992e5c526c52dbfd9ed6c7f0",
+    "commit": "6c689d8ac092c46b61228bc5d8cafc636a57f4b3",
     "tracked": 4399
   },
   "landings": [
@@ -73666,11 +73359,6 @@
           "fromTests": true
         },
         {
-          "by": "packages/dogfood-swarm/lib/atlas.js",
-          "call": "existsSync",
-          "confidence": "ast"
-        },
-        {
           "by": "scripts/atlas-pin-bump.test.mjs",
           "call": "literal",
           "confidence": "ast",
@@ -73853,21 +73541,6 @@
           "call": "readFileSync",
           "confidence": "ast",
           "fromTests": true
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/atlas.js",
-          "call": "existsSync",
-          "confidence": "ast"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/bounded-json-read.js",
-          "call": "openSync",
-          "confidence": "ast"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/bounded-json-read.js",
-          "call": "statSync",
-          "confidence": "ast"
         },
         {
           "by": "scripts/docker-image.test.mjs",
@@ -74919,65 +74592,19 @@
     {
       "readers": [
         {
-          "by": "packages/dogfood-swarm/cli.js",
-          "call": "import",
-          "confidence": "ast"
-        },
-        {
-          "by": "packages/dogfood-swarm/commands/init.js",
-          "call": "import",
-          "confidence": "ast"
-        },
-        {
-          "by": "packages/dogfood-swarm/commands/verify.js",
-          "call": "import",
-          "confidence": "ast"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/atlas-brief.js",
-          "call": "import",
-          "confidence": "ast"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/atlas-delta.js",
-          "call": "import",
-          "confidence": "ast"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/atlas-domains.js",
-          "call": "import",
-          "confidence": "ast"
-        },
-        {
-          "by": "packages/dogfood-swarm/lib/domains.js",
-          "call": "import",
-          "confidence": "ast"
+          "by": "scripts/doc-drift-patterns.json",
+          "call": "literal",
+          "confidence": "text"
         },
         {
           "by": "scripts/protocol-atlas.test.mjs",
           "call": "readFileSync",
           "confidence": "ast",
           "fromTests": true
-        },
-        {
-          "by": "scripts/sync-version.mjs",
-          "call": "literal",
-          "confidence": "ast"
-        },
-        {
-          "by": "scripts/sync-version.mjs",
-          "call": "readFileSync",
-          "confidence": "ast"
         }
       ],
       "target": "packages/dogfood-swarm/lib/atlas.js",
-      "writers": [
-        {
-          "by": "scripts/sync-version.mjs",
-          "confidence": "ast",
-          "stamps": true
-        }
-      ]
+      "writers": []
     },
     {
       "readers": [

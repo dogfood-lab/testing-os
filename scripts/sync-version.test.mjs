@@ -268,25 +268,3 @@ test('stamps the Dockerfile ARG default, and --check reds when it drifts', () =>
     rmSync(dir, { recursive: true, force: true });
   }
 });
-
-test('stamps packages/dogfood-swarm/lib/atlas.js ATLAS_VERSION, and --check reds when it drifts', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'sync-version-swarm-atlas-'));
-  try {
-    writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'x', version: '2.3.4' }));
-    writeFileSync(join(dir, 'README.md'), '<!-- version:start -->v2.3.4<!-- version:end -->\n');
-    assert.equal(syncVersion({ repoRoot: dir, check: true }).swarmAtlas, 'absent');
-    const libDir = join(dir, 'packages', 'dogfood-swarm', 'lib');
-    mkdirSync(libDir, { recursive: true });
-    const atlasJs = join(libDir, 'atlas.js');
-    writeFileSync(atlasJs, "export const ATLAS_VERSION = '1.15.0';\n");
-    assert.throws(
-      () => syncVersion({ repoRoot: dir, check: true }),
-      (err) => err instanceof DriftError && /ATLAS_VERSION='2\.3\.4' but found '1\.15\.0'/.test(err.message),
-    );
-    assert.equal(syncVersion({ repoRoot: dir }).swarmAtlas, 'updated');
-    assert.equal(readFileSync(atlasJs, 'utf8'), "export const ATLAS_VERSION = '2.3.4';\n");
-    assert.equal(syncVersion({ repoRoot: dir, check: true }).swarmAtlas, 'in-sync');
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});

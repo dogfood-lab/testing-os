@@ -19,12 +19,12 @@
  */
 
 import { existsSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { readBoundedJson } from './bounded-json-read.js';
 
-/** The published Atlas the swarm runs. Kept in lockstep by scripts/sync-version.mjs. */
+/** The published Atlas the swarm runs. Bump with the lockstep release. */
 export const ATLAS_VERSION = '1.26.2';
 export const ATLAS_PACKAGE = `@dogfood-lab/atlas@${ATLAS_VERSION}`;
 
@@ -110,28 +110,11 @@ let resolvedCli = null;
  */
 export function resolvePinnedAtlasCli() {
   if (resolvedCli) return { cli: resolvedCli, problem: null };
-
-  // Co-located monorepo fast-path: when running from a testing-os checkout or
-  // worktree whose sibling `packages/atlas` matches `ATLAS_VERSION`, use its
-  // `cli.js` directly (offline-safe and pre-publish lockstep-safe).
-  const siblingDir = resolve(import.meta.dirname, '..', '..', 'atlas');
-  const siblingPkg = join(siblingDir, 'package.json');
-  const siblingCli = join(siblingDir, 'cli.js');
-  if (existsSync(siblingPkg) && existsSync(siblingCli)) {
-    try {
-      const pkg = readBoundedJson(siblingPkg);
-      if (pkg?.name === '@dogfood-lab/atlas' && pkg?.version === ATLAS_VERSION) {
-        resolvedCli = siblingCli;
-        return { cli: resolvedCli, problem: null };
-      }
-    } catch { /* fall through to npx resolution */ }
-  }
-
   const script = "const {existsSync}=require('fs');const {join,delimiter}=require('path');" +
     "for(const d of (process.env.PATH||'').split(delimiter)){const c=join(d,'..','@dogfood-lab','atlas');" +
     "const f=join(c,'package.json');if(existsSync(f)&&require(f).version===process.argv[1])" +
     "{process.stdout.write(join(c,'cli.js'));break}}";
-  const args = ['--yes', '--prefer-offline', `--package=${ATLAS_PACKAGE}`, '--', 'node', '-e', script, ATLAS_VERSION];
+  const args = ['--yes', `--package=${ATLAS_PACKAGE}`, '--', 'node', '-e', script, ATLAS_VERSION];
   // npx is a .cmd shim on Windows, which Node spawns only through a shell. The
   // arguments here are constants; the quoting keeps cmd.exe from reading the
   // script's parentheses and pipes.
