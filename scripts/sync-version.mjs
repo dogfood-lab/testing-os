@@ -78,8 +78,19 @@ export function syncVersion({ repoRoot, check = false }) {
   const readmeStatus = syncReadme({ readmePath, version, check });
   const lockfileStatus = syncLockfile({ lockPath, version, check });
   const dockerfileStatus = syncDockerfile({ dockerfilePath: resolve(repoRoot, 'docker', 'Dockerfile'), version, check });
+  const swarmAtlasStatus = syncSwarmAtlasPin({
+    atlasPinPath: resolve(repoRoot, 'packages', 'dogfood-swarm', 'lib', 'atlas.js'),
+    version,
+    check,
+  });
 
-  return { version, readme: readmeStatus, lockfile: lockfileStatus, dockerfile: dockerfileStatus };
+  return {
+    version,
+    readme: readmeStatus,
+    lockfile: lockfileStatus,
+    dockerfile: dockerfileStatus,
+    swarmAtlas: swarmAtlasStatus,
+  };
 }
 
 function syncReadme({ readmePath, version, check }) {
@@ -191,6 +202,31 @@ function syncDockerfile({ dockerfilePath, version, check }) {
   return 'updated';
 }
 
+const SWARM_ATLAS_PIN_REGEX = /^export const ATLAS_VERSION = '([^']*)';$/m;
+
+function syncSwarmAtlasPin({ atlasPinPath, version, check }) {
+  let text;
+  try {
+    text = readFileSync(atlasPinPath, 'utf8');
+  } catch (err) {
+    if (err.code === 'ENOENT') return 'absent';
+    throw err;
+  }
+  const match = SWARM_ATLAS_PIN_REGEX.exec(text);
+  if (!match) {
+    throw new Error("[sync-version] packages/dogfood-swarm/lib/atlas.js has no `export const ATLAS_VERSION = '<version>';` line to keep current.");
+  }
+  if (match[1] === version) return 'in-sync';
+  if (check) {
+    throw new DriftError(
+      `[sync-version] packages/dogfood-swarm/lib/atlas.js is stale. Expected ATLAS_VERSION='${version}' but found '${match[1] || '<empty>'}'.\n` +
+        `Run: node scripts/sync-version.mjs`
+    );
+  }
+  writeFileSync(atlasPinPath, text.replace(SWARM_ATLAS_PIN_REGEX, `export const ATLAS_VERSION = '${version}';`));
+  return 'updated';
+}
+
 /** Sentinel so the CLI can exit 1 on drift but other errors exit 2. */
 export class DriftError extends Error {
   constructor(message) {
@@ -218,13 +254,14 @@ if (isMain) {
     const result = syncVersion({ repoRoot, check });
     if (check) {
       console.log(
-        `[sync-version] OK at v${result.version} (README: ${result.readme}, lockfile: ${result.lockfile}, Dockerfile: ${result.dockerfile}).`
+        `[sync-version] OK at v${result.version} (README: ${result.readme}, lockfile: ${result.lockfile}, Dockerfile: ${result.dockerfile}, swarmAtlas: ${result.swarmAtlas}).`
       );
     } else {
       const changed = [
         result.readme === 'updated' ? 'README.md' : null,
         result.lockfile === 'updated' ? 'package-lock.json' : null,
         result.dockerfile === 'updated' ? 'docker/Dockerfile' : null,
+        result.swarmAtlas === 'updated' ? 'packages/dogfood-swarm/lib/atlas.js' : null,
       ].filter(Boolean);
       if (changed.length === 0) {
         console.log(`[sync-version] Already in sync at v${result.version}.`);

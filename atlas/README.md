@@ -1,20 +1,19 @@
 # testing-os: how it works
 
-Mapped at 2026-12-02 from commit 24af7ac by Atlas 1.26.2.
+Mapped at 2026-12-02 from commit b518af4 by Atlas 1.26.2.
 
 ## What this is
 
 23 parts, mostly JavaScript (1664 files), Python (253), TypeScript (227), Rust (100), GDScript (35), shell (20), HTML (16), C# (10), Astro (9), CSS (5) and PowerShell (2). Work enters through 14 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 12 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.
 
-## What changed since 2026-10-15 (eb67a6b)
+## What changed since 2026-12-02 (24af7ac)
 
-- CI runs 5 more files than before.
-- Release runs 5 more files than before.
-- README.md is now also read by packages/atlas/adapter/test-pytest-convention.test.js, packages/atlas/core/script-tests.test.js and packages/dogfood-swarm/clean-worktree-lifecycle.test.js.
-- fixtures/atlas/ is now also read by packages/atlas/adapter/test-pytest-convention.test.js.
-- fixtures/atlas/door-unparsed/ is now read by packages/atlas/adapter/check-actions.test.js.
-- And 7 more new writers and readers of places.
-- 53 files added and 232 changed content, across 18 parts.
+- packages/dogfood-swarm/lib/atlas.js is now written by scripts/sync-version.mjs.
+- packages/atlas/cli.js is now also read by packages/dogfood-swarm/lib/atlas.js.
+- packages/atlas/package.json is now also read by packages/dogfood-swarm/lib/atlas.js and packages/dogfood-swarm/lib/bounded-json-read.js.
+- And 1 more new writer or reader of a place.
+- dogfood-swarm was authored and is now mixed.
+- 4 files changed content, across 2 parts.
 
 ## What comes in
 
@@ -42,7 +41,7 @@ Mapped at 2026-12-02 from commit 24af7ac by Atlas 1.26.2.
    4. **`writeRecord`** runs, in order: `isUnsafeSegment`, `readChainHead`, `submissionDigest`, `validateRecord` and `appendChainEntry`.
    5. Inside packages/portfolio/generate.js, `main` does, in order: `computeTrends`, `atomicWriteFileSync` (findings), `generateBadges` and `atomicWriteFileSync`.
 2. That reaches dogfood-swarm (1 file), findings (2 files) and verify (10 files).
-3. It writes to README.md, docker/Dockerfile, indexes/, package-lock.json, policies/repos/, records/ and reports/dogfood-portfolio.json.
+3. It writes to README.md, docker/Dockerfile, indexes/, package-lock.json, packages/dogfood-swarm/lib/atlas.js, policies/repos/, records/ and reports/dogfood-portfolio.json.
 4. It commits indexes/ and records/, then pushes.
 
 ## Who reads the results
@@ -51,17 +50,18 @@ Mapped at 2026-12-02 from commit 24af7ac by Atlas 1.26.2.
 - **docker/Dockerfile** is read by scripts/docker-image.test.mjs (from tests).
 - **indexes/** is read by scripts/atlas-render.mjs and site/public/dashboard/index.html (found by text), and by 6 tests.
 - **package-lock.json** is read by 6 tests.
+- **packages/dogfood-swarm/lib/atlas.js** is read by dogfood-swarm (7 files), and by 1 test.
 - **policies/repos/** is read by packages/ingest/load-context.js, packages/portfolio/generate.js and packages/verify/cli.js, and by 8 tests.
 - **records/** is read by packages/findings/README.md (found by text), packages/findings/derive/load-records.js, packages/ingest/rebuild-indexes.js and packages/portfolio/lib/compute-trends.js, and by 12 tests.
 - **reports/dogfood-portfolio.json** is read by 2 tests.
 
 ## The other doors
 
-**Release** runs docker/entrypoint.sh, packages/atlas/cli.js, scripts/build.mjs and 809 more, checks packages/schemas/src/, packs site/public/atlas/hero.webp, site/public/atlas/index.html and site/public/atlas/render.js into an image, writes to README.md, docker/Dockerfile, dogfood/roadmap/, indexes/, package-lock.json, policies/repos/ and records/, and to swarms/control-plane.db, which is not tracked, runs git, publishes workspace packages to npm and a container image, and creates a GitHub release.
+**Release** runs docker/entrypoint.sh, packages/atlas/cli.js, scripts/build.mjs and 809 more, checks packages/schemas/src/, packs site/public/atlas/hero.webp, site/public/atlas/index.html and site/public/atlas/render.js into an image, writes to README.md, docker/Dockerfile, dogfood/roadmap/, indexes/, package-lock.json, packages/dogfood-swarm/lib/atlas.js, policies/repos/ and records/, and to swarms/control-plane.db, which is not tracked, runs git, publishes workspace packages to npm and a container image, and creates a GitHub release.
 
-**CI** runs packages/atlas/cli.js, scripts/build.mjs, scripts/check-doc-drift.mjs and 808 more, checks packages/schemas/src/, writes to README.md, docker/Dockerfile, dogfood/roadmap/, indexes/, package-lock.json, policies/repos/ and records/, and to swarms/control-plane.db, which is not tracked, runs git, and uploads coverage to Codecov.
+**CI** runs packages/atlas/cli.js, scripts/build.mjs, scripts/check-doc-drift.mjs and 808 more, checks packages/schemas/src/, writes to README.md, docker/Dockerfile, dogfood/roadmap/, indexes/, package-lock.json, packages/dogfood-swarm/lib/atlas.js, policies/repos/ and records/, and to swarms/control-plane.db, which is not tracked, runs git, and uploads coverage to Codecov.
 
-**self-dogfood** runs packages/report/cli.js, scripts/build.mjs and scripts/sync-version.mjs, checks packages/schemas/src/, writes to README.md, docker/Dockerfile and package-lock.json, and sends a dispatch to dogfood-lab/testing-os.
+**self-dogfood** runs packages/report/cli.js, scripts/build.mjs and scripts/sync-version.mjs, checks packages/schemas/src/, writes to README.md, docker/Dockerfile, package-lock.json and packages/dogfood-swarm/lib/atlas.js, and sends a dispatch to dogfood-lab/testing-os.
 
 **Deploy site to GitHub Pages** runs scripts/check-accent-color.test.mjs, scripts/check-atlas-front-door.test.mjs, site/astro.config.mjs and 6 more, and deploys the site.
 
@@ -126,6 +126,7 @@ These are candidates from names and call order, not a judgement.
 - **dogfood/roadmap/** is written by packages/dogfood-swarm/lib/roadmap/compiler.js.
 - **indexes/** is written by ingest (4 files) and packages/portfolio/generate.js.
 - **package-lock.json** has a block written by scripts/sync-version.mjs.
+- **packages/dogfood-swarm/lib/atlas.js** has a block written by scripts/sync-version.mjs.
 - **policies/repos/** is written by packages/findings/lib/rename-with-retry.js and packages/findings/synthesis/apply-recommendation.js.
 - **records/** is written by packages/ingest/persist.js.
 - **reports/** is written by packages/portfolio/generate.js.
