@@ -74,9 +74,12 @@ export function escapeCmdExeArg(arg) {
         if (inQuote) { out += '"'; inQuote = false; }
         out += '\\'.repeat(bs * 2 + 1) + '^"';
       } else {
+        // F-64928826: double trailing backslashes before closing the quote so
+        // CommandLineToArgvW parses `\\"` as a literal `\` + closing quote
+        // instead of an escaped literal `"` that swallows subsequent args.
         if (bs > 0) {
           if (!inQuote) { out += '"'; inQuote = true; }
-          out += '\\'.repeat(bs);
+          out += '\\'.repeat(bs * 2);
         }
         if (inQuote) { out += '"'; inQuote = false; }
         out += '^' + ch;

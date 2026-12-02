@@ -164,7 +164,9 @@ function parseArgs(argv) {
     const value = argv[i + 1];
     // A value flag at the end of argv, or immediately followed by another flag,
     // has no value — that is an operator typo, not an empty-string intent.
-    if (value === undefined || value.startsWith('-')) {
+    // F-aeadf0cd: allow a bare '-' value token (e.g. `--output -` for stdout as
+    // documented in USAGE) while still rejecting flag-like tokens (`--foo`, `-h`).
+    if (value === undefined || (value !== '-' && value.startsWith('-'))) {
       const err = new Error(`flag "${arg}" expects a value`);
       err.code = 'BAD_ARGS';
       err.hint = `Pass a value: ${arg} <value>. Run --help for usage.`;

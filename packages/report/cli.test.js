@@ -314,3 +314,37 @@ describe('F-e20e885d: cli.js, init.js, and build-submission.js execute when invo
     }
   });
 });
+
+/** @pins F-aeadf0cd */
+describe('F-aeadf0cd: cli.js accepts bare "-" value token (e.g. --output -) while still rejecting flag-like values', () => {
+  it('accepts --output - as stdout and prints pure JSON with exit 0', () => {
+    withScenarioFile(VALID_SCENARIO_RESULTS, (file) => {
+      const { code, stdout, stderr } = runCli([...baseArgs(file), '--output', '-']);
+      assert.equal(code, 0, `expected exit 0 for --output -; stderr=${stderr}`);
+      assert.equal(stderr, '', `expected empty stderr for --output -; stderr=${stderr}`);
+      const submission = JSON.parse(stdout);
+      assert.equal(submission.repo, 'mcp-tool-shop-org/demo');
+    });
+  });
+
+  it('accepts bare "-" for other value flags such as --notes -', () => {
+    withScenarioFile(VALID_SCENARIO_RESULTS, (file) => {
+      const { code, stdout, stderr } = runCli([...baseArgs(file), '--notes', '-']);
+      assert.equal(code, 0, `expected exit 0 for --notes -; stderr=${stderr}`);
+      const submission = JSON.parse(stdout);
+      assert.equal(submission.notes, '-');
+    });
+  });
+
+  it('still rejects flag-like tokens (--no-precheck, -h) as missing values for value flags', () => {
+    withScenarioFile(VALID_SCENARIO_RESULTS, (file) => {
+      for (const flagLike of ['--no-precheck', '-h']) {
+        const { code, stdout, stderr } = runCli([...baseArgs(file), '--output', flagLike]);
+        assert.equal(code, 2, `expected exit 2 for --output ${flagLike}; stderr=${stderr}`);
+        assert.match(stderr, /^ERROR \[BAD_ARGS\]:/m, `stderr=${stderr}`);
+        assert.match(stderr, /flag "--output" expects a value/, `stderr=${stderr}`);
+        assert.equal(stdout, '', 'stdout must stay empty on BAD_ARGS');
+      }
+    });
+  });
+});

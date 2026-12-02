@@ -32,6 +32,7 @@ import { formatVerify } from './commands/verify.js';
 
 // ── Runner ──
 import { runStep } from './lib/verify/runner.js';
+import { escapeCmdExeArg, buildCmdExeCommand } from './lib/win-cmd.js';
 
 // ── Control plane integration ──
 import { openMemoryDb } from './db/connection.js';
@@ -617,5 +618,47 @@ describe('Rust adapter — commands', () => {
     const names = steps.map(s => s.name);
     assert.ok(names.includes('check'));
     assert.ok(names.includes('test'));
+  });
+});
+
+/** @pins F-64928826 */
+describe('F-64928826 — escapeCmdExeArg doubles backslashes before closing quote prior to % or !', () => {
+  it('doubles backslashes before closing quote when % or ! follows one or more backslashes', () => {
+    assert.equal(escapeCmdExeArg('a\\%b'), '"a\\\\"^%"b"');
+    assert.equal(escapeCmdExeArg('\\%b'), '"\\\\"^%"b"');
+    assert.equal(escapeCmdExeArg('a\\!b'), '"a\\\\"^!"b"');
+    assert.equal(escapeCmdExeArg('a\\\\%b'), '"a\\\\\\\\"^%"b"');
+    assert.equal(escapeCmdExeArg('a\\%'), '"a\\\\"^%');
+  });
+
+  it('preserves backslash+% and backslash+! args across cmd.exe /d /s /c shim round-trip without swallowing subsequent args', () => {
+    if (process.platform !== 'win32') return;
+    const probeDir = mkdtempSync(join(tmpdir(), 'win-cmd-bs-pct-'));
+    const capturePath = join(probeDir, 'argv.json');
+    const receiverScript = join(probeDir, 'recv.cjs');
+    const shimPath = join(probeDir, 'shim.cmd');
+    writeFileSync(
+      receiverScript,
+      `require('fs').writeFileSync(${JSON.stringify(capturePath)}, JSON.stringify(process.argv.slice(2)));\n`,
+      'utf-8',
+    );
+    writeFileSync(
+      shimPath,
+      `@echo off\r\n"${process.execPath}" "${receiverScript}" %*\r\n`,
+      'utf-8',
+    );
+    const inputArgs = ['a\\%b', 'SECOND', '\\%!x', 'a\\!b', 'THIRD'];
+    try {
+      const cmdStr = buildCmdExeCommand(shimPath, inputArgs);
+      const r = spawnSync('cmd.exe', ['/d', '/s', '/c', cmdStr], {
+        windowsVerbatimArguments: true,
+        encoding: 'utf-8',
+      });
+      assert.equal(r.status, 0, `cmd.exe exited ${r.status}; stderr=${r.stderr}`);
+      const captured = JSON.parse(readFileSync(capturePath, 'utf-8'));
+      assert.deepEqual(captured, inputArgs);
+    } finally {
+      rmSync(probeDir, { recursive: true, force: true });
+    }
   });
 });
