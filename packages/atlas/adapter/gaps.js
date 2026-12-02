@@ -20,12 +20,25 @@ import { testReachOf } from './test-reach.js';
 // A repository as its page names it: owner/name.
 const OWNER_NAME = /^[^/\s]+\/[^/\s]+$/;
 
+const GAPS_HELP = [
+  'Usage: atlas gaps [path-or-part] [--json] [--ref <ref>]',
+  '',
+  'Report test reach and code gaps from the committed map.',
+  '',
+  'Options:',
+  '  --json       Print answer as JSON',
+  '  --ref <ref>  Read the map committed at <ref>',
+  '  -h, --help   Show this help',
+  '',
+].join('\n');
+
 function parseArgs(argv) {
   let json = false;
   let target = null;
   let ref = null;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
+    if (arg === '--help' || arg === '-h') return { help: true };
     if (arg === '--json') json = true;
     else if (arg === '--ref') {
       ref = argv[i + 1];
@@ -268,6 +281,10 @@ function mapLineOf(statistics, structure, source) {
  */
 export function gapsCommand(repo, prefix, argv, { repository = null, exported = false } = {}) {
   const args = parseArgs(argv);
+  if (args.help) {
+    process.stdout.write(GAPS_HELP);
+    return 0;
+  }
   if (args.error) {
     process.stdout.write(`${args.error}\nexit 2\n`);
     return 2;

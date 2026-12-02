@@ -202,7 +202,46 @@ describe('atlas init', () => {
       ['packages/lib', 'vendor/lib'],
     );
   });
+
+  /** @pins F-60d74bc7 */
+  it('prints help on --help/-h and rejects unknown flags or positionals on stderr without mutating files', () => {
+    const root = scratch();
+    cpSync(FLAT, root, { recursive: true });
+    writeFileSync(join(root, '.prettierignore'), 'dist/\n');
+    writeJson(join(root, 'package.json'), { name: 'flat', devDependencies: { prettier: '^3.0.0' } });
+    commitTree(root);
+
+    const beforeIgnore = readFileSync(join(root, '.prettierignore'), 'utf8');
+    for (const flag of ['--help', '-h']) {
+      const help = atlas(root, ['init', flag]);
+      assert.equal(help.status, 0, help.stdout + help.stderr);
+      assert.match(help.stdout, /Usage: atlas init \[--force\]/);
+      assert.match(help.stdout, /--force/);
+      assert.equal(help.stderr, '');
+      assert.equal(existsBoundaries(root), false);
+      assert.equal(readFileSync(join(root, '.prettierignore'), 'utf8'), beforeIgnore);
+    }
+
+    for (const bad of [['--dry-run'], ['--froce'], ['extra'], ['--force', '--bogus']]) {
+      const res = atlas(root, ['init', ...bad]);
+      assert.equal(res.status, 2, bad.join(' '));
+      assert.equal(res.stdout, '', bad.join(' '));
+      const arg = bad.at(-1);
+      assert.equal(res.stderr, `atlas: unknown argument ${arg}; init takes --force\nexit 2\n`);
+      assert.equal(existsBoundaries(root), false);
+      assert.equal(readFileSync(join(root, '.prettierignore'), 'utf8'), beforeIgnore);
+    }
+  });
 });
+
+function existsBoundaries(root) {
+  try {
+    readFileSync(join(root, 'atlas', 'boundaries.yaml'));
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 function existsStructure(root) {
   try {

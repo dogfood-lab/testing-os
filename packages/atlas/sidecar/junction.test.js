@@ -1,10 +1,11 @@
-import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { after, describe, it } from 'node:test';
 import { checkoutFingerprint } from './refresh.js';
-import { checkoutState } from './freshness.js';
+import { changedFiles, checkoutState } from './freshness.js';
 import { git as sidecarGit } from './git.js';
 import { commitAll, git } from './test-client.js';
 
@@ -81,6 +82,34 @@ describe('freshness.js never follows a junction outside root', () => {
     writeFileSync(join(root, 'plain.txt'), 'plain\n');
     const plain = checkoutState(root, commit);
     assert.equal(plain.uncommitted.has('plain.txt'), true);
+  });
+
+  /** @pins F-90613bd2 */
+  it('never reads through a junction in changedFiles hashAt when a file has a committed change', () => {
+    const root = tmp('atlas-junction-hashat-');
+    git(root, ['init', '-q']);
+    mkdirSync(join(root, 'sub'));
+    const mapBytes = 'original-map-bytes\n';
+    writeFileSync(join(root, 'sub', 'data.txt'), mapBytes);
+    commitAll(root, 'map-commit');
+    const mapCommit = git(root, ['rev-parse', 'HEAD']);
+    const mapHash = createHash('sha256').update(mapBytes).digest('hex');
+
+    writeFileSync(join(root, 'sub', 'data.txt'), 'committed-change\n');
+    commitAll(root, 'after-map');
+
+    const outside = tmp('atlas-junction-outside-hashat-');
+    writeFileSync(join(outside, 'data.txt'), mapBytes);
+    rmSync(join(root, 'sub'), { recursive: true, force: true });
+    dirLink(outside, join(root, 'sub'));
+
+    const state = checkoutState(root, mapCommit);
+    assert.equal(state.committed.has('sub/data.txt'), true);
+    assert.equal(state.uncommitted.has('sub/data.txt'), false);
+    const snapshot = { structure: { boundaries: [{ name: 'sub', files: [{ path: 'sub/data.txt', hash: mapHash }] }] } };
+    assert.deepEqual(changedFiles(root, snapshot, state, ['sub/data.txt']), [
+      { path: 'sub/data.txt', committed: true, uncommitted: false },
+    ]);
   });
 });
 
