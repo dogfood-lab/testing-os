@@ -57,9 +57,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (node24 runtime)
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Check out the release tag
         run: |
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] && ! [[ "${PUBLISH_TAG}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Invalid tag '${PUBLISH_TAG}' — expected vX.Y.Z (e.g. v1.26.2)."
+            exit 1
+          fi
           echo "Publishing tag: $PUBLISH_TAG"
           git fetch --tags --force
           git checkout "$PUBLISH_TAG"
@@ -202,8 +207,9 @@ jobs:
           # the next "## [" header at the start of a line.
           TAG_VERSION="${PUBLISH_TAG#v}"
           awk -v ver="${TAG_VERSION}" '
-            $0 ~ "^## \\[" ver "\\]" { capture=1; print; next }
-            capture && /^## \[/ { exit }
+            BEGIN { prefix = "## [" ver "]" }
+            index($0, prefix) == 1 && (length($0) == length(prefix) || substr($0, length(prefix) + 1, 1) ~ /[ \t\r—-]/) { capture=1; print; next }
+            capture && index($0, "## [") == 1 { exit }
             capture { print }
           ' CHANGELOG.md > /tmp/release-notes.md
           # Fail closed if the section was absent (header typo or a forgotten
