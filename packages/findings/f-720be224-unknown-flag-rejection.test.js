@@ -236,4 +236,17 @@ describe('F-a7c4c19f: findings CLI honors -h and --help at top-level and after s
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  /** @pins F-6aa29917 */
+  it('recommendations usage line omits unsupported invalidate verb', () => {
+    const root = emptySandbox('f-6aa29917-rec-usage-');
+    try {
+      const res = runCli(root, ['recommendations']);
+      assert.equal(res.code, 2, `expected exit 2; stderr=${res.stderr}`);
+      assert.match(res.stderr, /Usage: dogfood findings recommendations <derive\|list\|show\|apply\|accept\|reject\|queue>/);
+      assert.doesNotMatch(res.stderr, /invalidate/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 });

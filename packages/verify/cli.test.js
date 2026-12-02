@@ -359,6 +359,16 @@ describe('F-ea3ef126: verify CLI executes when invoked via symlinked .bin alias'
     }
   });
 
+  /** @pins F-92607b0e */
+  it('documents the dogfood-verify binary name and lint subcommand in --help', async () => {
+    const { io, stdout } = makeIo();
+    const code = await run(['--help'], io);
+    assert.equal(code, 0);
+    assert.match(stdout(), /^dogfood-verify —/);
+    assert.match(stdout(), /dogfood-verify lint <policy-file\|dir>/);
+    assert.match(stdout(), /dogfood-verify lint --help/);
+  });
+
   it('evaluates isMain to false without throwing when imported with synthetic non-existent process.argv[1]', () => {
     const cliUrl = pathToFileURL(resolve(__dirname, 'cli.js')).href;
     const stdout = execFileSync(

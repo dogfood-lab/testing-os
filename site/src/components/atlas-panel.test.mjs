@@ -77,3 +77,12 @@ test('the four atlas state strings are verbatim', () => {
     assert.ok(src.includes(sentence), sentence);
   }
 });
+
+test('atlas panel rows carry accessible repo-scoped page labels, mobile horizontal scroll, and >=3:1 light UI tokens', () => {
+  assert.match(src, /aria-label="Atlas page for ' \+ esc\(r\.repo\) \+ '" href="' \+ esc\(atlasHref\(r\.repo\)\) \+ '">page<\/a>/);
+  assert.match(src, /data-sort="open"[^>]*aria-label="open divergence"/);
+  assert.match(src, /#atlasPanel \.tablewrap \{ overflow-x: auto; \}/);
+  assert.match(src, /no Atlas repositories match filter/);
+  assert.match(src, /html\[data-theme="light"\]\s*\{[\s\S]*?--ok-ui:\s*#047857/);
+  assert.match(src, /--border-in:\s*#[0-9a-fA-F]{6}/);
+});

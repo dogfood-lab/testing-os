@@ -97,6 +97,23 @@ test('Verify-output CLI screenshot SVG exists and has accessible title + desc', 
   const svg = readFileSync(verifyShotPath, 'utf-8');
   assert.match(svg, /<title[^>]*>[^<]+<\/title>/, 'verify-output.svg missing <title>.');
   assert.match(svg, /<desc[^>]*>[^<]+<\/desc>/, 'verify-output.svg missing <desc> — screen readers need the narration of what a healthy output looks like.');
+  assert.doesNotMatch(svg, /rx:\s*8\s+8\s+0\s+0/, 'SVG rx accepts a single value only; use a rounded-top <path> for .term-bar.');
+  assert.match(svg, /@dogfood-lab\/atlas/, 'verify-output.svg must list all 8 workspaces including @dogfood-lab/atlas.');
+  assert.match(svg, /atlas check/, 'verify-output.svg must reflect the atlas check step in npm run verify.');
+});
+
+test('Architecture diagram SVG edge labels carry dark halo stroke and distinct reject marker', () => {
+  const svg = readFileSync(archDiagramPath, 'utf-8');
+  assert.match(svg, /\.edge-label\s*\{[^}]*stroke:\s*#18181b[^}]*paint-order:\s*stroke/, 'external arrow labels need a dark halo stroke so light mode stays AA legible');
+  assert.match(svg, /id="arrow-reject"/, 'reject arrow needs its own red marker rather than green #arrow');
+  assert.match(svg, /class="arrow-line-reject"\s+marker-end="url\(#arrow-reject\)"/);
+  assert.match(svg, /<rect x="600" y="310" width="240" height="136" class="accent-bg"/, 'Generated indexes card must enclose the y=436 outcomes line');
+});
+
+test('state-machines.md verifier ASCII diagram says 8 steps to match #verifier-pipeline-8-steps', () => {
+  const md = readFileSync(join(handbookDir, 'state-machines.md'), 'utf-8');
+  assert.match(md, /Verifier \(8 step\)/);
+  assert.match(md, /all 8 pass/);
 });
 
 // ─────────────────────────────────────────────────────────────────────────────

@@ -5,7 +5,10 @@
 
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399" />
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-reject" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444" />
     </marker>
     <!-- Stage D amend: backplate is transparent so the diagram does not
          render as a full-width dark slab on the light-theme handbook page.
@@ -19,17 +22,17 @@
          #fafafa / #d4d4d8 on the dark-card fills are unchanged). -->
     <style>
       .stage-bg { fill: #18181b; stroke: #27272a; stroke-width: 1.5; rx: 12; }
-      .accent-bg { fill: #064e3b; stroke: #34d399; stroke-width: 1.5; rx: 12; }
-      .reject-bg { fill: #3f1d1d; stroke: #f87171; stroke-width: 1.5; rx: 12; }
+      .accent-bg { fill: #064e3b; stroke: #059669; stroke-width: 1.5; rx: 12; }
+      .reject-bg { fill: #3f1d1d; stroke: #ef4444; stroke-width: 1.5; rx: 12; }
       .stage-title { fill: #fafafa; font-family: 'Inter', system-ui, sans-serif; font-size: 14px; font-weight: 600; }
       .stage-label { fill: #d4d4d8; font-family: 'Inter', system-ui, sans-serif; font-size: 11px; }
-      /* F-ecad7cc0: step-label on accent #064e3b was 3.79:1; mint on emerald ≥ AA. */
+      /* Mint on emerald #064e3b inside cards >= AA; haloed edge-label stays AA on both light (#ffffff) and dark (#09090b) page backgrounds. */
       .step-label { fill: #ecfdf5; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; }
-      .arrow-line { stroke: #34d399; stroke-width: 2; fill: none; }
-      .arrow-line-reject { stroke: #f87171; stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
-      /* F-ecad7cc0: zinc-500 on #09090b was 4.12:1. Halo so labels stay AA on
-         both Starlight light (white) and dark (#09090b) — img SVG cannot see
-         the site .dark class. */
+      .edge-label { fill: #ecfdf5; stroke: #18181b; stroke-width: 3px; paint-order: stroke; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; }
+      .edge-label-reject { fill: #fecaca; stroke: #18181b; stroke-width: 3px; paint-order: stroke; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; }
+      .arrow-line { stroke: #059669; stroke-width: 2; fill: none; }
+      .arrow-line-reject { stroke: #ef4444; stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
+      /* Halo so section labels stay AA on both Starlight light (white) and dark (#09090b) — img SVG cannot see the site .dark class. */
       .section-label { fill: #fafafa; stroke: #18181b; stroke-width: 3px; paint-order: stroke; font-family: 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
     </style>
   </defs>
@@ -49,7 +52,7 @@
 
   <!-- Arrow: source -> dispatch -->
   <path d="M 180 95 L 222 95" class="arrow-line" marker-end="url(#arrow)" />
-  <text x="201" y="85" text-anchor="middle" class="step-label">dispatch</text>
+  <text x="201" y="85" text-anchor="middle" class="edge-label">dispatch</text>
 
   <!-- Section: Transport -->
   <text x="220" y="30" class="section-label">Transport</text>
@@ -78,11 +81,11 @@
 
   <!-- Arrow: verifier -> accepted persist -->
   <path d="M 660 105 L 702 105" class="arrow-line" marker-end="url(#arrow)" />
-  <text x="681" y="95" text-anchor="middle" class="step-label">accepted</text>
+  <text x="681" y="95" text-anchor="middle" class="edge-label">accepted</text>
 
   <!-- Arrow: verifier -> rejected persist (downward branch, dashed/red) -->
-  <path d="M 660 175 L 702 175" class="arrow-line-reject" marker-end="url(#arrow)" />
-  <text x="681" y="195" text-anchor="middle" class="step-label" fill="#f87171">rejected</text>
+  <path d="M 660 175 L 702 175" class="arrow-line-reject" marker-end="url(#arrow-reject)" />
+  <text x="681" y="195" text-anchor="middle" class="edge-label-reject">rejected</text>
 
   <!-- Section: Persistence -->
   <text x="700" y="30" class="section-label">Persistence (atomic)</text>
@@ -98,11 +101,11 @@
 
   <!-- Arrow: accepted -> index rebuild (down) -->
   <path d="M 780 150 L 780 270" class="arrow-line" marker-end="url(#arrow)" />
-  <text x="800" y="220" class="step-label">rebuild</text>
+  <text x="800" y="220" class="edge-label">rebuild</text>
 
   <!-- Section: Indexes -->
   <text x="600" y="295" class="section-label">Index rebuild (rebuild-indexes.js)</text>
-  <rect x="600" y="310" width="240" height="120" class="accent-bg" />
+  <rect x="600" y="310" width="240" height="136" class="accent-bg" />
   <text x="720" y="338" text-anchor="middle" class="stage-title">Generated indexes</text>
   <text x="615" y="362" class="step-label">latest-by-repo.json</text>
   <text x="615" y="380" class="step-label">failing.json</text>
@@ -112,7 +115,7 @@
 
   <!-- Arrow: indexes -> consumers (left/down) -->
   <path d="M 600 370 L 540 370 L 540 460" class="arrow-line" marker-end="url(#arrow)" />
-  <text x="555" y="385" class="step-label">CDN</text>
+  <text x="555" y="385" class="edge-label">CDN</text>
 
   <!-- Section: Consumers -->
   <text x="20" y="475" class="section-label">Consumers (read-only)</text>
