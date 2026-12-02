@@ -162,7 +162,7 @@ describe('F-c1a49594 — `swarm doctor --format=json` is wired through the CLI a
     // vanished, in contrast to every sibling gate verb's fail-loud posture.
     assert.equal(r.status, 1, `a malformed --format must exit 1; got ${r.status}`);
     assert.match(r.stderr, /CLI_INVALID_FORMAT/, 'the shared coded error surfaces on stderr');
-    assert.match(r.stderr, /text\|markdown\|json/, 'the error names the accepted enum');
+    assert.match(r.stderr, /text\|json/, 'the error names the accepted text|json enum (F-d8f90e42)');
   });
 
   it('PRECISION GUARD (holds pre- and post-fix): no --format still renders the human ASCII frame', () => {

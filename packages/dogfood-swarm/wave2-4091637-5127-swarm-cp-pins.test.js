@@ -509,14 +509,14 @@ describe('F-fa047531 — adjudicate --undo compensator (undoAdjudication)', () =
 
 /** @pins F-a7eb2d09 */
 describe('F-a7eb2d09 — cmdAdjudicate parses --format before runAdjudicate, not after', () => {
-  it('source order: parseFormatFlag(args) appears BEFORE the runAdjudicate( call, not after', () => {
+  it('source order: parseTextJsonFormatFlag(args) appears BEFORE the runAdjudicate( call, not after', () => {
     const cmdAdjudicateBody = CLI_SRC.slice(
       CLI_SRC.indexOf('async function cmdAdjudicate'),
       CLI_SRC.indexOf('\nfunction cmdAdvance'),
     );
-    const formatIdx = cmdAdjudicateBody.indexOf('const format = parseFormatFlag(args);');
+    const formatIdx = cmdAdjudicateBody.indexOf('const format = parseTextJsonFormatFlag(args);');
     const runAdjudicateCallIdx = cmdAdjudicateBody.indexOf('await runAdjudicate(');
-    assert.ok(formatIdx >= 0, 'parseFormatFlag(args) call not found — pin is stale');
+    assert.ok(formatIdx >= 0, 'parseTextJsonFormatFlag(args) call not found — pin is stale');
     assert.ok(runAdjudicateCallIdx >= 0, 'runAdjudicate( call not found — pin is stale');
     assert.ok(formatIdx < runAdjudicateCallIdx,
       'pre-fix: --format was validated AFTER runAdjudicate had already dispatched the (slow, possibly billed) jury and persisted a row');

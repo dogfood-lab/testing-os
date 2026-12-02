@@ -46,6 +46,8 @@ import { dispatch } from './commands/dispatch.js';
 import { collect } from './commands/collect.js';
 import { revalidate } from './commands/revalidate.js';
 import { status, formatStatus, computeAssessment } from './commands/status.js';
+import { formatAdjudication } from './commands/adjudicate.js';
+import { formatResume } from './commands/resume.js';
 import { buildReceipt, exportReceipt } from './commands/receipt.js';
 import { PHASE_MAP } from './lib/advance.js';
 import { cleanGitEnv } from './test-support/git-env.js';
@@ -569,5 +571,107 @@ describe('computeAssessment gates on FINDING_GATED_PHASES, not just health-audit
     const wave = { phase: 'feature-audit', status: 'collected', wave_number: 1, serial_verify_required: 0 };
     const a = computeAssessment(wave, completeAgents, openHigh, [], []);
     assert.equal(a.state, 'READY TO ADVANCE');
+  });
+});
+
+// ───────────────────────────────────────────────────────
+// F-7a42a3d5 — STATUS_ICONS maps aborted_for_rewind -> 'RWND'
+// ───────────────────────────────────────────────────────
+
+/** @pins F-7a42a3d5 */
+describe('F-7a42a3d5 — formatStatus renders [RWND] for aborted_for_rewind agents', () => {
+  it('renders [RWND] instead of [aborted_for_rewind] and keeps 4-char bracket alignment', () => {
+    const out = formatStatus({
+      run: {
+        id: 'r-rwnd', repo: 'org/r', status: 'health-audit-a',
+        branch: 'main', commitSha: 'abcdef01', savePointTag: null, timeoutPolicy: '1800s',
+      },
+      domains: [],
+      waves: { total: 1, current: { id: 1, number: 1, phase: 'health-audit-a', status: 'aborted_for_rewind' } },
+      agents: [
+        { domain: 'core', status: 'complete', started: null, completed: null, error: null, stale: false },
+        { domain: 'verbs', status: 'aborted_for_rewind', started: null, completed: null, error: null, stale: false },
+      ],
+      agentSummary: { total: 2, complete: 1, inFlight: 0, blocked: 0, stalePastTimeout: 0 },
+      findings: {
+        total: 0, bySeverity: { CRITICAL: 0, HIGH: 0, MEDIUM: 0, LOW: 0 },
+        byStatus: {}, open: { CRITICAL: 0, HIGH: 0, MEDIUM: 0, LOW: 0 },
+        thisWave: { new: 0, recurring: 0, fixed: 0 },
+      },
+      violations: 0,
+      lastVerification: null,
+      waveReceipt: null,
+      assessment: { state: 'ABORTED', blockers: [], nextAction: 'Re-dispatch' },
+    });
+    assert.match(out, /^  \[OK  \] core$/m);
+    assert.match(out, /^  \[RWND\] verbs$/m);
+    assert.doesNotMatch(out, /^  \[aborted_for_rewind\] verbs$/m);
+  });
+});
+
+// ───────────────────────────────────────────────────────
+// F-adb804ed — concrete runId interpolation & accurate VERIFY REQUIRED gate text
+// ───────────────────────────────────────────────────────
+
+/** @pins F-adb804ed */
+describe('F-adb804ed — Next:/Recovery: hints interpolate actual runId and VERIFY REQUIRED clarifies hard block', () => {
+  const realRun = 'swarm-real-run-42';
+
+  it('formatAdjudication interpolates runId or wave.run_id and falls back to <run-id> only when absent', () => {
+    const baseResult = {
+      overall: 'corroborate',
+      authority: 'advisory',
+      seats: ['mistral'],
+      criteria: [{ id: 'AC-1', verdict: 'pass', counts: { pass: 1, fail: 0, insufficient_context: 0 } }],
+      out_of_brief: [],
+    };
+    const fromRunId = formatAdjudication({ adjudicationId: 1, receiptPath: null, runId: realRun, result: baseResult });
+    assert.match(fromRunId, new RegExp(`Next: swarm advance ${realRun}\\b`));
+
+    const fromWave = formatAdjudication({ adjudicationId: 2, receiptPath: null, wave: { run_id: realRun }, result: { ...baseResult, overall: 'contested' } });
+    assert.match(fromWave, new RegExp(`swarm advance ${realRun} --override --reason`));
+
+    const fallback = formatAdjudication({ adjudicationId: 3, receiptPath: null, result: baseResult });
+    assert.match(fallback, /Next: swarm advance <run-id>(?:\s|$)/);
+  });
+
+  it('formatResume interpolates r.runId into blocked Recovery line and falls back to <run-id> only when absent', () => {
+    const blockedBase = {
+      waveNumber: 2, waveId: 9, phase: 'health-amend-a', timeoutPolicy: 'default',
+      action: 'blocked', reason: '1 blocked', complete: [], still_running: [], timed_out: [], redispatch: [], prompts: [],
+      manual_fix: [{ domain: 'backend', status: 'invalid_output', error: 'bad json' }],
+    };
+    const withRun = formatResume({ ...blockedBase, runId: realRun });
+    assert.match(withRun, new RegExp(`swarm revalidate ${realRun} --reason`));
+
+    const withoutRun = formatResume({ ...blockedBase, runId: undefined });
+    assert.match(withoutRun, /swarm revalidate <run-id> --reason/);
+  });
+
+  it('computeAssessment interpolates ctx.runId across NO WAVE, VERIFY REQUIRED, and AMEND NEEDED (and clarifies swarm verify hard block)', () => {
+    const completeAgents = [{ status: 'complete', domain_name: 'd' }];
+    const openCritHigh = { CRITICAL: 1, HIGH: 2, MEDIUM: 0, LOW: 0 };
+
+    const noWave = computeAssessment(null, [], openCritHigh, [], [], { runId: realRun });
+    assert.equal(noWave.nextAction, `Run \`swarm dispatch ${realRun} <phase>\``);
+    assert.equal(computeAssessment(null, [], openCritHigh, [], []).nextAction, 'Run `swarm dispatch <run-id> <phase>`');
+
+    const verifyWave = { phase: 'health-amend-a', status: 'collected', wave_number: 2, serial_verify_required: 1 };
+    const verifyReq = computeAssessment(verifyWave, completeAgents, { CRITICAL: 0, HIGH: 0, MEDIUM: 0, LOW: 0 }, [], [], { runId: realRun, lastVerificationPassed: false });
+    assert.equal(verifyReq.state, 'VERIFY REQUIRED');
+    assert.match(verifyReq.nextAction, /npm run verify/);
+    assert.match(verifyReq.nextAction, /serial/i);
+    assert.match(verifyReq.nextAction, new RegExp(`swarm verify ${realRun}\\b`));
+    assert.match(verifyReq.nextAction, new RegExp(`unblock \`swarm advance ${realRun}\``));
+    assert.doesNotMatch(verifyReq.nextAction, /Advancing without it skips/);
+
+    const amendWave = { phase: 'health-audit-a', status: 'collected', wave_number: 1, serial_verify_required: 0 };
+    const amendWithRun = computeAssessment(amendWave, completeAgents, openCritHigh, [], [], { runId: realRun });
+    assert.match(amendWithRun.nextAction, new RegExp(`swarm approve ${realRun}\\b`));
+    assert.match(amendWithRun.nextAction, new RegExp(`swarm dispatch ${realRun} health-amend-a\\b`));
+
+    const amendFallback = computeAssessment(amendWave, completeAgents, openCritHigh, [], []);
+    assert.match(amendFallback.nextAction, /swarm approve <run-id>/);
+    assert.match(amendFallback.nextAction, /swarm dispatch <run-id> health-amend-a/);
   });
 });

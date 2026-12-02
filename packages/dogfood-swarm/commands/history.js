@@ -37,6 +37,7 @@
 import { openDb } from '../db/connection.js';
 import { getWaveTransitionHistory } from '../lib/wave-state-machine.js';
 import { escapeReasonForDisplay } from './lib/escape-reason.js';
+import { displayWidth, sliceToDisplayWidth, backUpIncompleteEscape } from '../lib/display-width.js';
 
 /**
  * @param {object} opts
@@ -133,22 +134,20 @@ export function formatHistory(report) {
 
 export function pad(s, w) {
   const str = String(s ?? '');
-  // F-4e4b88f7: a status name >= the column width used to return unpadded AND
-  // untruncated, silently breaking the fixed-column contract for that one row
-  // (every column after it desyncs from the header and every sibling row).
-  // truncate() already guarantees an exactly-w-length result when str.length > w
-  // (either the w<=3 slice branch or the `slice(0, w-3) + '...'` branch), so
-  // this stays symmetric with the REASON column's existing shrink behavior for
-  // ANY status name, not just the ones known when FROM_W/TO_W were chosen.
-  if (str.length > w) return truncate(str, w);
-  if (str.length === w) return str;
-  return str + ' '.repeat(w - str.length);
+  // F-4e4b88f7 / F-62a94719: measure in terminal display columns, truncate if
+  // wider than w (backing up past incomplete escapes before '...'), then pad up
+  // to w columns so wide/combining Unicode cells stay aligned.
+  const fitted = displayWidth(str) > w ? truncate(str, w) : str;
+  const dw = displayWidth(fitted);
+  return dw >= w ? fitted : fitted + ' '.repeat(w - dw);
 }
 
 export function truncate(s, w) {
-  if (s.length <= w) return s;
-  if (w <= 3) return s.slice(0, w);
-  return s.slice(0, w - 3) + '...';
+  const str = String(s ?? '');
+  if (displayWidth(str) <= w) return str;
+  if (w <= 0) return '';
+  if (w <= 3) return backUpIncompleteEscape(sliceToDisplayWidth(str, w));
+  return backUpIncompleteEscape(sliceToDisplayWidth(str, w - 3)) + '...';
 }
 
 /**

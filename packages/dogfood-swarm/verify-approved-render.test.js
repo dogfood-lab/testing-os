@@ -109,3 +109,134 @@ describe('verify-fixed render — offending semantic unchanged (regression guard
     assert.match(thresholdLine, /offending[^:]*:\s*2\b/, `offending count must be 2, got: ${thresholdLine}`);
   });
 });
+
+// ──────────────────────────────────────────────────────────────
+// F-1c7e76b1 — shared verify-* delta renderers parameterize copy by model.verb
+// ──────────────────────────────────────────────────────────────
+
+/** @pins F-1c7e76b1 */
+describe('F-1c7e76b1 — renderVerifyFixedMarkdown/Text & headline parameterize by model.verb', () => {
+  function emptyModel(verb) {
+    return {
+      schema: `${verb}-delta/v1`,
+      verb,
+      runId: 'r-verb',
+      waveNumber: 3,
+      checkedAt: '2026-06-29T00:00:00.000Z',
+      summary: { total: 0, verified: 0, regressed: 0, claimedButStillPresent: 0, unverifiable: 0 },
+      threshold: 0,
+      thresholdExceeded: false,
+      exitCode: 0,
+      findings: [],
+    };
+  }
+
+  function singleFindingModel(verb, { classification = 'claimed-but-still-present', exitCode = 1, summaryOverride } = {}) {
+    const summary = summaryOverride ?? {
+      total: 1,
+      verified: classification === 'verified' ? 1 : 0,
+      regressed: classification === 'regressed' ? 1 : 0,
+      claimedButStillPresent: classification === 'claimed-but-still-present' ? 1 : 0,
+      unverifiable: classification === 'unverifiable' ? 1 : 0,
+    };
+    return {
+      schema: `${verb}-delta/v1`,
+      verb,
+      runId: 'r-verb',
+      waveNumber: 4,
+      checkedAt: '2026-06-29T00:00:00.000Z',
+      summary,
+      threshold: 0,
+      thresholdExceeded: exitCode === 1,
+      exitCode,
+      findings: [{
+        finding_id: 'F-11111111',
+        fingerprint: 'fp-1',
+        classification,
+        file: 'src/a.js',
+        line: 10,
+        symbol: 'targetFn',
+        severity: 'HIGH',
+        description: 'bug',
+        evidence: 'checked src/a.js:10',
+      }],
+    };
+  }
+
+  it('verify-recurring uses Verify-Recurring Delta title, recurring summary/empty text, and recurring headlines', () => {
+    const emptyMd = renderVerifyFixedMarkdown(emptyModel('verify-recurring'));
+    assert.match(emptyMd, /^# Verify-Recurring Delta — r-verb wave 3/m);
+    assert.match(emptyMd, /\*\*No recurring findings to verify\*\*/);
+    assert.match(emptyMd, /\*\*Summary:\*\* 0 recurring findings/);
+    assert.match(emptyMd, /_No recurring findings to verify\._/);
+    assert.doesNotMatch(emptyMd, /Verify-Fixed Delta|fixed findings|status=`fixed`/);
+
+    const emptyTxt = renderVerifyFixedText(emptyModel('verify-recurring'));
+    assert.match(emptyTxt, /^Verify-Recurring Delta — r-verb wave 3/m);
+    assert.match(emptyTxt, /VERDICT: No recurring findings to verify/);
+    assert.match(emptyTxt, /No recurring findings to verify\./);
+
+    const failTxt = renderVerifyFixedText(singleFindingModel('verify-recurring'));
+    assert.match(failTxt, /1 recurring fix claim\(s\) failed verification/);
+
+    const okTxt = renderVerifyFixedText(singleFindingModel('verify-recurring', { classification: 'verified', exitCode: 0 }));
+    assert.match(okTxt, /All 1 recurring fix claim\(s\) verified/);
+
+    const brokenTxt = renderVerifyFixedText(singleFindingModel('verify-recurring', { classification: 'unverifiable', exitCode: 2 }));
+    assert.match(brokenTxt, /every recurring finding is unverifiable; human review required/);
+  });
+
+  it('verify-unverified uses Verify-Unverified Delta title, status=unverified empty text, and unverified finding(s) headlines', () => {
+    const emptyMd = renderVerifyFixedMarkdown(emptyModel('verify-unverified'));
+    assert.match(emptyMd, /^# Verify-Unverified Delta — r-verb wave 3/m);
+    assert.match(emptyMd, /\*\*No unverified findings to verify\*\*/);
+    assert.match(emptyMd, /\*\*Summary:\*\* 0 unverified findings/);
+    assert.match(emptyMd, /_No findings with status=`unverified` to verify\._/);
+
+    const emptyTxt = renderVerifyFixedText(emptyModel('verify-unverified'));
+    assert.match(emptyTxt, /^Verify-Unverified Delta — r-verb wave 3/m);
+    assert.match(emptyTxt, /VERDICT: No unverified findings to verify/);
+    assert.match(emptyTxt, /No findings with status=unverified to verify\./);
+
+    const failTxt = renderVerifyFixedText(singleFindingModel('verify-unverified'));
+    assert.match(failTxt, /1 unverified finding\(s\) failed verification/);
+
+    const okTxt = renderVerifyFixedText(singleFindingModel('verify-unverified', { classification: 'verified', exitCode: 0 }));
+    assert.match(okTxt, /All 1 unverified finding\(s\) verified/);
+
+    const brokenTxt = renderVerifyFixedText(singleFindingModel('verify-unverified', { classification: 'unverifiable', exitCode: 2 }));
+    assert.match(brokenTxt, /every unverified finding is unverifiable; human review required/);
+  });
+
+  it('verify-approved uses Verify-Approved Delta title, approved empty text, and keeps non-empty drift headline unchanged', () => {
+    const emptyMd = renderVerifyFixedMarkdown(emptyModel('verify-approved'));
+    assert.match(emptyMd, /^# Verify-Approved Delta — r-verb wave 3/m);
+    assert.match(emptyMd, /\*\*No approved findings to verify\*\*/);
+    assert.match(emptyMd, /\*\*Summary:\*\* 0 approved findings/);
+    assert.match(emptyMd, /_No findings with status=`approved` to verify\._/);
+
+    const emptyTxt = renderVerifyFixedText(emptyModel('verify-approved'));
+    assert.match(emptyTxt, /^Verify-Approved Delta — r-verb wave 3/m);
+    assert.match(emptyTxt, /VERDICT: No approved findings to verify/);
+    assert.match(emptyTxt, /No findings with status=approved to verify\./);
+
+    const driftTxt = renderVerifyFixedText(approvedDriftModel());
+    assert.match(driftTxt, /^Verify-Approved Delta — r1 wave 9/m);
+    assert.match(driftTxt, /VERDICT: 1 approval anchor\(s\) drifted \(threshold 0\)/);
+  });
+
+  it('PRECISION GUARD: verify-fixed and legacy v1 (absent verb) preserve all existing verify-fixed strings', () => {
+    const legacyEmpty = emptyModel('verify-fixed');
+    delete legacyEmpty.verb;
+    const md = renderVerifyFixedMarkdown(legacyEmpty);
+    assert.match(md, /^# Verify-Fixed Delta — r-verb wave 3/m);
+    assert.match(md, /\*\*No fixed findings to verify\*\*/);
+    assert.match(md, /\*\*Summary:\*\* 0 fixed findings/);
+    assert.match(md, /_No findings with status=`fixed` to verify\._/);
+
+    const txt = renderVerifyFixedText(legacyEmpty);
+    assert.match(txt, /^Verify-Fixed Delta — r-verb wave 3/m);
+    assert.match(txt, /VERDICT: No fixed findings to verify/);
+    assert.match(txt, /No findings with status=fixed to verify\./);
+  });
+});
