@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { after, describe, it } from 'node:test';
+import { ENGINE } from './engine.js';
 import { ERRORS } from './errors.js';
 
 /**
@@ -86,5 +87,19 @@ describe('a command outside any git repository', () => {
         for (const pattern of patterns) assert.match(res.stdout, pattern, `${cmd} ${flag}`);
       }
     }
+  });
+
+  /** @pins F-b87c3b89 */
+  it('prints ENGINE and exits 0 on --version and -V and documents them in --help', () => {
+    const dir = looseDirectory();
+    for (const flag of ['--version', '-V']) {
+      const res = run(dir, [flag]);
+      assert.equal(res.status, 0, `${flag}: ${res.stdout}${res.stderr}`);
+      assert.equal(res.stderr, '', flag);
+      assert.equal(res.stdout, `${ENGINE}\n`, flag);
+    }
+    const help = run(dir, ['--help']);
+    assert.equal(help.status, 0, help.stdout + help.stderr);
+    assert.match(help.stdout, /-V,\s*--version/);
   });
 });
