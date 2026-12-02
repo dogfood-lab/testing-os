@@ -1192,7 +1192,8 @@ Structured output:
       process.exit(0);
     }
 
-    console.error('Usage: dogfood findings recommendations <derive|list|show|apply|accept|reject|invalidate|queue> [options]');
+    // F-6aa29917: recommendations do not carry an invalidated status (patterns only).
+    console.error('Usage: dogfood findings recommendations <derive|list|show|apply|accept|reject|queue> [options]');
     process.exit(2);
   }
 

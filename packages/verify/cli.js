@@ -82,13 +82,20 @@ class OperatorError extends Error {
 const PREVIEW_GAP_NOTE =
   'Not checked in preview: required_steps (needs scenario definitions — enforced only by real ingest).';
 
-const USAGE = `verify — local dry-run / explain for dogfood submissions
+// F-92607b0e: document the shipped binary name (dogfood-verify) and the lint subcommand.
+const USAGE = `dogfood-verify — local dry-run / explain for dogfood submissions and policy lint
 
 Usage:
-  verify --file <path> [--explain | --json] [--provenance=stub|github]
-  verify --payload '<json>' [--explain | --json] [--provenance=stub|github]
+  dogfood-verify --file <path> [--explain | --json] [--provenance=stub|github]
+  dogfood-verify --payload '<json>' [--explain | --json] [--provenance=stub|github]
+  dogfood-verify lint <policy-file|dir> [--scenario] [--json]
 
-Input (exactly one required):
+Subcommands:
+  lint                 Validate policy or scenario YAML files against canonical
+                       schemas and structural contracts (run \`dogfood-verify lint --help\`
+                       for full lint options).
+
+Input (exactly one required for submission preview):
   --file <path>        Read the submission JSON from a file.
   --payload <json>     Pass the submission JSON inline.
 
