@@ -1488,3 +1488,23 @@ test('CLI: exits 1 (not 0, not 2) on a real orphan', async (t) => {
   );
   assert.equal(result.status, 1);
 });
+
+/** @pins F-376b4577 */
+test('F-376b4577: all 7 scripts-owned grandfathered IDs are drained from grandfatheredIds on the live repo scan', async () => {
+  const result = await runRegressionPinGate({ repoRoot });
+  const drainedIds = [
+    'F-178611-015',
+    'F-1c99c064',
+    'F-de02ea22',
+    'F-CI-001',
+    'F-B-001',
+    'F-WAVE29-001',
+    'F-f0339e12',
+  ];
+  for (const id of drainedIds) {
+    assert.ok(
+      !result.grandfatheredIds.includes(id),
+      `${id} must be drained from live result.grandfatheredIds`,
+    );
+  }
+});

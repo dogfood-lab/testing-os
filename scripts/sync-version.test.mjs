@@ -100,6 +100,7 @@ test('drifted lockfile packages."" version is rewritten', (t) => {
   assert.equal(lock.packages[''].version, '1.1.1');
 });
 
+/** @pins F-178611-015 */
 test('F-178611-015 regression: README in-sync but lockfile at 1.0.0 → drift detected', (t) => {
   // Exactly the v1.1.1 ship state that triggered the finding.
   const dir = makeRepo(t, '1.1.1', { lockTopVersion: '1.0.0', lockRootVersion: '1.0.0' });

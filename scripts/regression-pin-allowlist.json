@@ -216,6 +216,24 @@
       "file": "packages/findings/review/transitions.js",
       "owner": "coordinator",
       "revalidate_by": "2027-03-01"
+    },
+    "F-B-001": {
+      "reason": "Synthetic example finding ID in scripts/pin-declarations.mjs:338 docstring (illustrating PREFIXED F-id grammar alongside F-CI-SELF-DOGFOOD-001 and F-BACKEND-003) and packages/dogfood-swarm/*.test.js fixture rows. Same accepted synthetic-example class as F-100000-072 and F-XXXXXX-001 — not a fix pin.",
+      "file": "scripts/pin-declarations.mjs",
+      "owner": "scripts",
+      "revalidate_by": "2027-06-01"
+    },
+    "F-WAVE29-001": {
+      "reason": "Architectural umbrella reference in packages/dogfood-swarm/db/schema.js:163,443 and docs/swarm-evidence-2026-04-27.md:55 (Class #14b vantage-point limits of verify-fixed v1), productized via packages/dogfood-swarm/lib/verify-classifier-v2.js and packages/dogfood-swarm/commands/verify-fixed.js and covered by packages/dogfood-swarm/verify-fixed.test.js.",
+      "file": "packages/dogfood-swarm/db/schema.js",
+      "owner": "scripts",
+      "revalidate_by": "2027-06-01"
+    },
+    "F-f0339e12": {
+      "reason": "Historical wave-8 structural-filter reference in scripts/suggest-pins.mjs:60 and test narrative comments (scripts/check-doc-drift.test.mjs:694,788, scripts/check-finding-regression-pins.test.mjs:1128). Superseded by the AST @pins gate in scripts/check-finding-regression-pins.mjs; no separate runtime behavior remains to pin under this retired id.",
+      "file": "scripts/suggest-pins.mjs",
+      "owner": "scripts",
+      "revalidate_by": "2027-06-01"
     }
   }
 }
