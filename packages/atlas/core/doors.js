@@ -111,8 +111,10 @@ function actionAsWorkflow(doc, file) {
       const env = isMapping(step.env) ? step.env : {};
       let run = through(step.run);
       for (const [variable, value] of Object.entries(env)) {
+        // F-f54b9d81: ignore env keys that are not valid shell variable names so metacharacters cannot break RegExp.
+        if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(variable)) continue;
         if (typeof run !== 'string' || typeof value !== 'string' || !/^\s*\$\{\{\s*github\.action_path\s*\}\}\s*$/.test(value)) continue;
-        run = run.replace(new RegExp(`\\$\\{${variable}\\}|\\$${variable}\\b`, 'g'), here);
+        run = run.replace(new RegExp(`\\$\\{${variable}\\}|\\$${variable}\\b`, 'g'), () => here);
       }
       return { ...step, ...(run !== undefined ? { run } : {}), ...(step['working-directory'] !== undefined ? { 'working-directory': through(step['working-directory']) } : {}) };
     });

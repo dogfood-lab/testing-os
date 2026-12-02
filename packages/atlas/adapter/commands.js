@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
+import { withoutGitLocation } from '../core/git-env.js';
 import { mapRepository } from '../core/index.js';
 import { buildArtifact, serializeArtifact } from './artifact.js';
 import { ignoredNotice, readBoundaryFile } from './boundary-file.js';
@@ -459,14 +460,19 @@ function notARepository(cwd, command) {
   return 2;
 }
 
+// F-639b9eb5: strip git location variables so every CLI git query targets its explicit cwd.
+function git(cwd, args, options = {}) {
+  return spawnSync('git', args, { cwd, encoding: 'utf8', env: withoutGitLocation(process.env), ...options });
+}
+
 /**
  * Whether the repository has no commit yet: HEAD names a branch that does
  * not exist. A map is stamped with HEAD and read at HEAD, so there is none to
  * make or read. init is the one command that runs before a first commit.
  */
 function unborn(repo) {
-  if (spawnSync('git', ['rev-parse', '--verify', '--quiet', 'HEAD^{commit}'], { cwd: repo, encoding: 'utf8' }).status === 0) return false;
-  return spawnSync('git', ['symbolic-ref', '--quiet', 'HEAD'], { cwd: repo, encoding: 'utf8' }).status === 0;
+  if (git(repo, ['rev-parse', '--verify', '--quiet', 'HEAD^{commit}']).status === 0) return false;
+  return git(repo, ['symbolic-ref', '--quiet', 'HEAD']).status === 0;
 }
 
 // explain and gaps given --ref read that ref's map, which a clone that has
@@ -555,7 +561,7 @@ function parseDiffArgs(argv) {
 
 /** The org/repo a GitHub origin names, or null for any other origin or none. */
 export function repositoryName(repo) {
-  const result = spawnSync('git', ['remote', 'get-url', 'origin'], { cwd: repo, encoding: 'utf8' });
+  const result = git(repo, ['remote', 'get-url', 'origin']);
   if (result.status !== 0) return null;
   const match = /github\.com[:/]([^/\s]+)\/([^/\s]+?)(?:\.git)?\s*$/i.exec(result.stdout.trim());
   if (!match) return null;
@@ -569,10 +575,10 @@ export function repositoryName(repo) {
  * default is not main is not sent to a branch it does not have.
  */
 function defaultBranch(repo) {
-  const remote = spawnSync('git', ['symbolic-ref', '--quiet', 'refs/remotes/origin/HEAD'], { cwd: repo, encoding: 'utf8' });
+  const remote = git(repo, ['symbolic-ref', '--quiet', 'refs/remotes/origin/HEAD']);
   const named = remote.status === 0 ? /^refs\/remotes\/origin\/(.+)$/.exec(remote.stdout.trim()) : null;
   if (named) return named[1];
-  const current = spawnSync('git', ['symbolic-ref', '--quiet', '--short', 'HEAD'], { cwd: repo, encoding: 'utf8' });
+  const current = git(repo, ['symbolic-ref', '--quiet', '--short', 'HEAD']);
   const branch = current.status === 0 ? current.stdout.trim() : '';
   return branch || 'main';
 }
@@ -622,7 +628,7 @@ const UNTRACKED_NAMED = 5;
  * track it yet.
  */
 function untrackedWarning(repo) {
-  const result = spawnSync('git', ['ls-files', '--others', '--exclude-standard', '-z'], { cwd: repo, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const result = git(repo, ['ls-files', '--others', '--exclude-standard', '-z'], { maxBuffer: 64 * 1024 * 1024 });
   if (result.status !== 0) return '';
   const paths = result.stdout.split('\0').filter((path) => path !== '' && path !== 'atlas' && !path.startsWith('atlas/')).sort(cmpPaths);
   if (paths.length === 0) return '';
@@ -640,15 +646,11 @@ function cmpPaths(a, b) {
 }
 
 function committedAtHead(repo, path) {
-  return spawnSync('git', ['cat-file', '-e', `HEAD:${path}`], { cwd: repo, encoding: 'utf8' }).status === 0;
+  return git(repo, ['cat-file', '-e', `HEAD:${path}`]).status === 0;
 }
 
 function committedJson(repo, path) {
-  const result = spawnSync('git', ['show', '--no-textconv', `HEAD:${path}`], {
-    cwd: repo,
-    encoding: 'utf8',
-    maxBuffer: 64 * 1024 * 1024,
-  });
+  const result = git(repo, ['show', '--no-textconv', `HEAD:${path}`], { maxBuffer: 64 * 1024 * 1024 });
   if (result.status !== 0) return null;
   try {
     return JSON.parse(result.stdout);
@@ -660,18 +662,18 @@ function committedJson(repo, path) {
 }
 
 function repoRoot(cwd) {
-  const result = spawnSync('git', ['rev-parse', '--show-toplevel'], { cwd, encoding: 'utf8' });
+  const result = git(cwd, ['rev-parse', '--show-toplevel']);
   if (result.status !== 0) return null;
   return result.stdout.trim();
 }
 
 function showPrefix(cwd) {
-  const result = spawnSync('git', ['rev-parse', '--show-prefix'], { cwd, encoding: 'utf8' });
+  const result = git(cwd, ['rev-parse', '--show-prefix']);
   return result.status === 0 ? result.stdout.trim() : '';
 }
 
 function head(repo) {
-  const result = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8' });
+  const result = git(repo, ['rev-parse', 'HEAD']);
   if (result.status !== 0) return null;
   return result.stdout.trim();
 }

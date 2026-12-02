@@ -8,6 +8,7 @@ import { after, before, describe, it } from 'node:test';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { makeThisRepository } from '../core/fixture-repo.js';
+import { reachAnswer } from './reach-tool.js';
 import { assertInventsNothing, committedMap, explainJson } from './test-oracle.js';
 
 /**
@@ -207,5 +208,36 @@ describe('atlas_changes', () => {
     } finally {
       await client.close();
     }
+  });
+
+  /** @pins F-3025a052 */
+  it('tie-breaks changesWith pairs on b when strength, shared, and a are equal', () => {
+    const fileMap = new Map([
+      ['lib/a.js', { path: 'lib/a.js', importsFiles: [] }],
+      ['lib/b.js', { path: 'lib/b.js', importsFiles: [] }],
+      ['lib/c.js', { path: 'lib/c.js', importsFiles: [] }],
+    ]);
+    const snapshot = {
+      ctx: {
+        fileOf: fileMap,
+        boundaryOf: new Map([['lib/a.js', 'lib'], ['lib/b.js', 'lib'], ['lib/c.js', 'lib']]),
+        doors: [],
+        place: (p) => p,
+        shown: (p) => p,
+      },
+      structure: { boundaries: [], doors: [], edges: [], landings: [] },
+      statistics: {
+        pairs: [
+          { a: 'lib/a.js', b: 'lib/c.js', shared: 5, either: 5, strength: 1 },
+          { a: 'lib/a.js', b: 'lib/b.js', shared: 5, either: 5, strength: 1 },
+        ],
+        parameters: {},
+        confidence: {},
+      },
+    };
+    const res = reachAnswer(snapshot, ['lib/a.js']);
+    assert.equal(res.ok, true);
+    const changesWith = res.answer.facts.find((entry) => entry.fact === 'changesWith');
+    assert.deepEqual(changesWith.items.map((item) => item.with), ['lib/b.js', 'lib/c.js']);
   });
 });

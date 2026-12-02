@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
@@ -184,5 +184,24 @@ describe('a change to a file a test names in a string', () => {
     assert.deepEqual(reach.items.map((item) => [item.path, item.kind, item.test]), [['tools/tool_a.py', 'names', 'tests/test_tools.py']]);
     assert.deepEqual(items(structuredContent.answer, 'noTestReaches'), []);
     assert.doesNotMatch(content[0].text, /no test imports or runs tools\/tool_a\.py/);
+  });
+
+  /** @pins F-62920ed2 */
+  it('never reads or reports files inside a junction or symlink escaping the repository root', async () => {
+    const root = fresh();
+    const outside = mkdtempSync(join(dirname(root), 'atlas-outside-'));
+    scratch.push(outside);
+    writeFileSync(join(outside, 'secret.js'), 'export function leaked() { throw new Error("secret-leak"); }\n');
+    symlinkSync(outside, join(root, 'link'), process.platform === 'win32' ? 'junction' : 'dir');
+
+    const { structuredContent, content } = await check(root);
+    assert.equal(structuredContent.answer.changed.some((entry) => entry.path.startsWith('link')), false);
+    assert.doesNotMatch(content[0].text, /secret\.js/);
+
+    const server = startServer({ cwd: root });
+    const explicit = await server.request('tools/call', { name: 'atlas_check_change', arguments: { files: ['link/secret.js'] }, _meta: modernMeta() });
+    await server.close();
+    assert.equal(explicit.result.isError, true);
+    assert.equal(explicit.result.structuredContent.error.code, 'ATLAS_EXPLAIN_UNKNOWN_PATH');
   });
 });

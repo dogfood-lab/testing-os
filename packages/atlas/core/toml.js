@@ -43,12 +43,21 @@ function isTable(value) {
   return value != null && typeof value === 'object' && !Array.isArray(value);
 }
 
+// F-3efa7300: block prototype-polluting keys and ignore inherited properties on tables.
+const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+function safeKey(key) {
+  if (UNSAFE_KEYS.has(key)) throw new Error('unsafe key');
+  return key;
+}
+
 // A key already holding a value of another shape is left as it is: the
 // document says two things of it, and the first stands.
 function openTable(root, keys) {
   let node = root;
   for (const key of keys) {
-    let next = node[key];
+    safeKey(key);
+    let next = Object.hasOwn(node, key) ? node[key] : undefined;
     if (Array.isArray(next) && next.length > 0 && isTable(next[next.length - 1])) next = next[next.length - 1];
     if (!isTable(next)) {
       if (next !== undefined) throw new Error('table redefines a value');
@@ -62,9 +71,10 @@ function openTable(root, keys) {
 
 function appendTable(root, keys) {
   const parent = openTable(root, keys.slice(0, -1));
-  const last = keys[keys.length - 1];
-  if (parent[last] === undefined) parent[last] = [];
-  if (!Array.isArray(parent[last])) throw new Error('array of tables redefines a value');
+  const last = safeKey(keys[keys.length - 1]);
+  const existing = Object.hasOwn(parent, last) ? parent[last] : undefined;
+  if (existing === undefined) parent[last] = [];
+  else if (!Array.isArray(existing)) throw new Error('array of tables redefines a value');
   const entry = {};
   parent[last].push(entry);
   return entry;
@@ -72,8 +82,8 @@ function appendTable(root, keys) {
 
 function assign(table, keys, value) {
   const parent = openTable(table, keys.slice(0, -1));
-  const last = keys[keys.length - 1];
-  if (parent[last] !== undefined) return;
+  const last = safeKey(keys[keys.length - 1]);
+  if (Object.hasOwn(parent, last)) return;
   parent[last] = value;
 }
 

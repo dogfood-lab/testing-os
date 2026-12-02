@@ -39,4 +39,21 @@ describe('the TOML reader Cargo manifests are read with', () => {
   it('keeps what a document declared before the line it cannot read', () => {
     assert.deepEqual(parseToml('[package]\nname = "kept"\nthis is not toml\nversion = "1"\n'), { package: { name: 'kept' } });
   });
+
+  /** @pins F-3efa7300 */
+  it('blocks __proto__, constructor, and prototype keys without polluting Object.prototype', () => {
+    for (const payload of [
+      '[__proto__]\npolluted = "yes"\n',
+      '[[__proto__]]\npolluted = "yes"\n',
+      '[constructor.prototype]\npolluted = "yes"\n',
+      '[package]\n__proto__.polluted = "yes"\n',
+      '[package]\nmeta = { __proto__ = { polluted = "yes" } }\n',
+    ]) {
+      parseToml(payload);
+      assert.equal(({}).polluted, undefined, payload);
+      assert.equal(Object.hasOwn(Object.prototype, 'polluted'), false, payload);
+    }
+    const safe = parseToml('[toString]\nname = "still-parsed"\n');
+    assert.deepEqual(safe.toString, { name: 'still-parsed' });
+  });
 });

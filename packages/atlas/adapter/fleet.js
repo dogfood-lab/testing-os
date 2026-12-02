@@ -10,12 +10,13 @@
  * cloned from and never written.
  */
 import { spawn } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
-import { basename, extname, isAbsolute, join, resolve, sep } from 'node:path';
+import { basename, extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
+import { withoutGitLocation } from '../core/git-env.js';
 import { ENGINE } from './engine.js';
 import { KILL_GRACE_MS, killTree } from './kill-tree.js';
 import { writeArtifactSync } from './write.js';
@@ -91,7 +92,8 @@ export function commandReason(label, result) {
 
 export function unauthenticatedGitEnv() {
   return {
-    ...process.env,
+    // F-639b9eb5: strip git location variables so fleet clones target their explicit cwd/dest.
+    ...withoutGitLocation(process.env),
     GIT_TERMINAL_PROMPT: '0',
     GIT_CONFIG_COUNT: '1',
     GIT_CONFIG_KEY_0: 'credential.helper',
@@ -529,7 +531,8 @@ function serviceGitEnv() {
   // what a private fleet clones with. Nothing may stop for a prompt, and git
   // takes no optional lock in a checkout the operator mounted: a mounted
   // checkout is read and cloned from, never written, index refresh included.
-  return { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_OPTIONAL_LOCKS: '0' };
+  // F-639b9eb5: strip git location variables so fleet git calls do not hit a host repo.
+  return { ...withoutGitLocation(process.env), GIT_TERMINAL_PROMPT: '0', GIT_OPTIONAL_LOCKS: '0' };
 }
 
 const CRON_FIELDS = [
@@ -816,6 +819,37 @@ export function servedShell(html) {
  * read-only, no auth; nothing else under /data is reachable, so fleet.yml and
  * its clone URLs never are.
  */
+// F-23e2e3be: resolve realpath containment under rootDir, verify regular file, and catch read errors.
+function readContainedFile(rootDir, filePath) {
+  let realRoot;
+  let realFile;
+  try {
+    realRoot = realpathSync(rootDir);
+    realFile = realpathSync(filePath);
+  } catch (error) {
+    if (error?.code === 'ENOENT' || error?.code === 'ENOTDIR') return { status: 404 };
+    return { status: 500 };
+  }
+  const rel = relative(realRoot, realFile);
+  if (rel === '' || rel === '..' || rel.startsWith(`..${sep}`) || isAbsolute(rel)) {
+    return { status: 404 };
+  }
+  let stats;
+  try {
+    stats = statSync(realFile);
+  } catch (error) {
+    if (error?.code === 'ENOENT' || error?.code === 'ENOTDIR') return { status: 404 };
+    return { status: 500 };
+  }
+  if (!stats.isFile()) return { status: 404 };
+  try {
+    return { status: 200, body: readFileSync(realFile) };
+  } catch (error) {
+    if (error?.code === 'ENOENT' || error?.code === 'ENOTDIR') return { status: 404 };
+    return { status: 500 };
+  }
+}
+
 export function createFleetServer({ dataDir, assetsDir }) {
   const shell = servedShell(readFileSync(join(assetsDir, 'index.html'), 'utf8'));
   const atlasDir = resolve(atlasDirOf(dataDir));
@@ -846,7 +880,12 @@ export function createFleetServer({ dataDir, assetsDir }) {
     }
     const asset = pathname.slice(1);
     if (ASSETS.has(asset)) {
-      send(200, readFileSync(join(assetsDir, asset)), CONTENT_TYPES[extname(asset)]);
+      const result = readContainedFile(assetsDir, join(assetsDir, asset));
+      if (result.status !== 200) {
+        send(result.status, result.status === 404 ? 'not found\n' : 'internal error\n');
+        return;
+      }
+      send(200, result.body, CONTENT_TYPES[extname(asset)]);
       return;
     }
     const prefix = pathname === '/llms.txt' ? '/' : DATA_PREFIXES.find((candidate) => pathname.startsWith(candidate));
@@ -856,11 +895,16 @@ export function createFleetServer({ dataDir, assetsDir }) {
       return;
     }
     const file = resolve(atlasDir, ...rel.split('/'));
-    if (!file.startsWith(atlasDir + sep) || !existsSync(file)) {
+    if (!file.startsWith(atlasDir + sep)) {
       send(404, 'not found\n');
       return;
     }
-    send(200, readFileSync(file), CONTENT_TYPES[extname(file)]);
+    const result = readContainedFile(atlasDir, file);
+    if (result.status !== 200) {
+      send(result.status, result.status === 404 ? 'not found\n' : 'internal error\n');
+      return;
+    }
+    send(200, result.body, CONTENT_TYPES[extname(file)]);
   });
 }
 

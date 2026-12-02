@@ -1,4 +1,29 @@
 import { spawnSync } from 'node:child_process';
+import { realpathSync } from 'node:fs';
+import { isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { withoutGitLocation } from './git-env.js';
+
+// F-62920ed2: reject lexical traversal and symlinks/junctions whose resolved path leaves root.
+export function escapesRoot(root, path) {
+  let base;
+  try {
+    base = realpathSync.native(root);
+  } catch {
+    base = resolve(root);
+  }
+  const relLexical = relative(base, resolve(base, path));
+  if (relLexical !== '' && (relLexical === '..' || relLexical.startsWith(`..${sep}`) || isAbsolute(relLexical))) {
+    return true;
+  }
+  let real;
+  try {
+    real = realpathSync.native(join(root, path));
+  } catch {
+    return false;
+  }
+  const rel = relative(base, real);
+  return rel !== '' && (rel === '..' || rel.startsWith(`..${sep}`) || isAbsolute(rel));
+}
 
 /**
  * A tracked file's content as git stores it, whatever the checkout's line
@@ -33,7 +58,8 @@ export function textAttributes(repoPath, paths) {
     input: paths.join('\0'),
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
-    env: { ...process.env, GIT_ATTR_NOSYSTEM: '1' },
+    // F-639b9eb5: strip git location variables so check-attr reads repoPath.
+    env: { ...withoutGitLocation(process.env), GIT_ATTR_NOSYSTEM: '1' },
   });
   if (result.status !== 0) return out;
   const fields = result.stdout.split('\0');

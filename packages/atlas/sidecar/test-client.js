@@ -3,6 +3,7 @@ import { appendFileSync, cpSync, mkdirSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { withoutGitLocation } from '../core/git-env.js';
 
 /**
  * A raw stdio client for the sidecar's tests: it writes JSON-RPC lines to
@@ -97,7 +98,7 @@ export function startServer({ cwd, args = [], env = {}, onRequest = () => null }
 
 /** git in a test repository; throws with git's words when it fails. */
 export function git(cwd, args) {
-  const result = spawnSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const result = spawnSync('git', args, { cwd, encoding: 'utf8', env: withoutGitLocation(process.env), maxBuffer: 64 * 1024 * 1024 });
   if (result.status !== 0) throw new Error(`git ${args.join(' ')}\n${result.stderr || String(result.error ?? '')}`);
   return result.stdout.trim();
 }

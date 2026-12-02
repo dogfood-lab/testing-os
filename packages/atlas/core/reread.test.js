@@ -1,8 +1,9 @@
-import { rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
+import { repositoryView } from './commands.js';
 import { DOORS, makeRepo } from './fixture-repo.js';
 import * as engine from './index.js';
 import { mapRepository, rereadFiles } from './index.js';
@@ -126,5 +127,27 @@ describe('a scoped re-read', () => {
     assert.equal(counts.sequences, before.sequences, 'and its order of calls was not read');
     mapRepository({ repoPath: root, boundaries: BOUNDARIES });
     assert.ok(counts.sequences > before.sequences, 'a whole map reads it');
+  });
+
+  /** @pins F-62920ed2 */
+  it('refuses junctions and symlinks escaping repoPath in rereadFiles, describeFile, and repositoryView.text', () => {
+    const repo = makeRepo(DOORS);
+    const outside = mkdtempSync(join(dirname(repo), 'atlas-reread-outside-'));
+    try {
+      writeFileSync(join(outside, 'secret.js'), 'export const leaked = 1;\nthrow new Error("leaked");\n');
+      symlinkSync(outside, join(repo, 'escape'), process.platform === 'win32' ? 'junction' : 'dir');
+      assert.deepEqual(rereadFiles({ repoPath: repo, boundaries: BOUNDARIES, paths: ['escape/secret.js', '../outside.js'] }), []);
+      const view = repositoryView({ repoPath: repo, tracked: new Set(['escape/secret.js']) });
+      assert.equal(view.text('escape/secret.js'), null);
+      assert.equal(view.text('../outside.js'), null);
+
+      cpSync(join(repo, 'lib'), outside, { recursive: true });
+      rmSync(join(repo, 'lib'), { recursive: true, force: true });
+      symlinkSync(outside, join(repo, 'lib'), process.platform === 'win32' ? 'junction' : 'dir');
+      assert.throws(() => mapRepository({ repoPath: repo, boundaries: BOUNDARIES }), /escaping repository root/);
+    } finally {
+      rmSync(repo, { recursive: true, force: true });
+      rmSync(outside, { recursive: true, force: true });
+    }
   });
 });
