@@ -24,8 +24,10 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: dogfood-${{ github.ref }}
-  cancel-in-progress: true
+  # Key on the triggering run so rapid follow-up pushes do not cancel prior
+  # CI verdicts; workflow_dispatch falls back to its own run_id.
+  group: dogfood-${{ github.event.workflow_run.id || github.run_id }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -33,6 +35,15 @@ permissions:
 jobs:
   dogfood:
     runs-on: ubuntu-latest
+    # Reject fork-originated runs, PR-triggered runs, non-main branches, and
+    # inconclusive conclusions (cancelled/skipped); allow manual workflow_dispatch.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.head_repository.full_name == github.repository &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       (github.event.workflow_run.conclusion == 'success' ||
+        github.event.workflow_run.conclusion == 'failure'))
     steps:
       # Fail LOUD if the token is missing — this is the #1 silent-failure mode.
       - name: Preflight — DOGFOOD_TOKEN must be set
@@ -44,9 +55,11 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
         with:
           node-version: 22
 
@@ -77,10 +90,30 @@ jobs:
       # dogfood-report`): the published @dogfood-lab/report ships multiple bins,
       # so a bare `npx @dogfood-lab/report` cannot pick one and fails with exit 127.
       - name: Build submission
+        env:
+          CI_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          CI_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          CI_RUN_URL: ${{ github.event.workflow_run.html_url }}
+          CI_RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
+          if [ "${CI_CONCLUSION:-success}" = "success" ]; then
+            VERDICT=pass
+          else
+            VERDICT=fail
+          fi
+          # Under a workflow_run event $GITHUB_SHA is the default-branch head,
+          # not the tested commit — pin --commit to workflow_run.head_sha, and
+          # point --run-url / --provider-run-id at the triggering CI run. All
+          # three fall back to this run's own env on workflow_dispatch.
+          COMMIT="${CI_HEAD_SHA:-$GITHUB_SHA}"
+          RUN_URL="${CI_RUN_URL:-https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID}"
+          PROVIDER_RUN_ID="${CI_RUN_ID:-$GITHUB_RUN_ID}"
           npx --yes --package @dogfood-lab/report dogfood-report \
             --scenario-file scenario-results.json \
-            --verdict pass \
+            --commit "$COMMIT" \
+            --run-url "$RUN_URL" \
+            --provider-run-id "$PROVIDER_RUN_ID" \
+            --verdict "$VERDICT" \
             --precheck \
             --output submission.json
 

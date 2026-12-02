@@ -11,7 +11,7 @@ We aim to triage within 5 business days and ship a fix within 14 days for HIGH/C
 ## Scope
 
 In scope:
-- Source code in `packages/*` in this repository. Six of seven `@dogfood-lab/*` packages are **published on npm** since v1.2.0 (2026-05-14): `schemas`, `verify`, `report`, `ingest`, `findings`, `dogfood-swarm`. The seventh, `@dogfood-lab/portfolio`, remains intentionally workspace-internal (`private: true`). Headline install: `npm install -g @dogfood-lab/dogfood-swarm`. Consumption is via published npm packages, via JSON evidence indexes at `indexes/` served over `raw.githubusercontent.com`, and via workspace symlinks for local development.
+- Source code in `packages/*` in this repository. Seven of eight `@dogfood-lab/*` packages are **published on npm** (six since v1.2.0 on 2026-05-14: `schemas`, `verify`, `report`, `ingest`, `findings`, `dogfood-swarm`; `atlas` since v1.13.0). The eighth, `@dogfood-lab/portfolio`, remains intentionally workspace-internal (`private: true`). Headline install: `npm install -g @dogfood-lab/dogfood-swarm`. Consumption is via published npm packages, via JSON evidence indexes at `indexes/` served over `raw.githubusercontent.com`, and via workspace symlinks for local development.
 - The swarm control-plane SQLite schema and write paths
 - Schema validators in `@dogfood-lab/schemas` (consumed as source via workspace symlinks)
 - The HTTP read API exposed via `indexes/` and `policies/` (when consumers fetch them via `raw.githubusercontent.com`)

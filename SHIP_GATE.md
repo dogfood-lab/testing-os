@@ -23,7 +23,7 @@
 
 ## B. Error Handling
 
-- [ ] `[all]` SKIP: structured-error-shape enforcement is not yet formalized across all 7 packages. Tracked as a follow-up — the `verify` package returns structured `verification.rejection_reasons`, and `ingest/run.js` exits with codes per spec, but the contract isn't documented as a workspace-wide invariant. Promote in a future minor.
+- [ ] `[all]` SKIP: structured-error-shape enforcement is not yet formalized across all 8 packages. Tracked as a follow-up — the `verify` package returns structured `verification.rejection_reasons`, and `ingest/run.js` exits with codes per spec, but the contract isn't documented as a workspace-wide invariant. Promote in a future minor.
 - [x] `[cli]` Exit codes: 0 ok · 1 user error · 2 runtime error · 3 partial success — `packages/ingest/run.js` uses 0/1/2; `dogfood-swarm` CLI propagates non-zero on failures (2026-04-25)
 - [x] `[cli]` No raw stack traces without `--debug` — `packages/ingest/run.js` catches and prints `ERROR: <msg>` (2026-04-25)
 - [ ] `[mcp]` SKIP: not an MCP server.
