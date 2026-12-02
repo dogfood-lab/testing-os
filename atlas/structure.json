@@ -1114,7 +1114,7 @@
           ]
         },
         {
-          "hash": "8be2d5f4af07026826663a45adc872c775d69b8b3f9bcc9c16b26f761e2a59eb",
+          "hash": "99361604434c7371865b458cdd4778a01038d2827f295ecaa93a55a053043401",
           "importOrder": [
             "packages/atlas/core/checkout-state.js",
             "packages/atlas/adapter/fleet.js"
@@ -1129,6 +1129,7 @@
           ],
           "path": "packages/atlas/adapter/fleet.test.js",
           "spawns": [
+            "packages/atlas/bin/atlas-fleet.js",
             "packages/atlas/cli.js"
           ],
           "testFramework": "node --test"
@@ -1368,7 +1369,7 @@
               "line": 60
             }
           ],
-          "hash": "2b0377a34de3ce6d5f7f0b470a04dac550728457c753d9de5d782ae0f38f9d15",
+          "hash": "e400170be8594698b2b937e071977dfcd9bd89f2fd2e0a4c61793d5d2184afe2",
           "importNames": [
             {
               "form": "import",
@@ -1408,7 +1409,7 @@
           "path": "packages/atlas/adapter/init.js"
         },
         {
-          "hash": "aa87af29222e26962b85d0f6986c68d3b441a78d0087c750a398eefadff3d22b",
+          "hash": "d1ccfaa8c0fbc76800d4fa63ba03b5dc0f3c3b4256ebb56c8b49efb2ad893c12",
           "importsFiles": [
             "packages/atlas/adapter/boundary-file.js",
             "packages/atlas/adapter/propose.js"
@@ -3886,10 +3887,10 @@
           "failurePaths": [
             {
               "kind": "catch",
-              "line": 18
+              "line": 43
             }
           ],
-          "hash": "109f36805ef1a0eab71d92b33a1f3dd0f602117ff7c0cf0cd88ebf1d6b655866",
+          "hash": "054e4e3c7a43e307606e081f436fc2b0ecbda9f99cd9e237483ae353a7cd28f8",
           "importsFiles": [
             "packages/atlas/adapter/fleet.js"
           ],
@@ -7796,7 +7797,7 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 311,
+          "reads": 312,
           "where": [
             "caller"
           ],
@@ -7881,7 +7882,7 @@
           "writes": 5
         }
       ],
-      "outsideReads": 364,
+      "outsideReads": 365,
       "outsideWrites": 13,
       "role": "code",
       "testRunners": [
@@ -8804,6 +8805,7 @@
             "parseJuryFlag",
             "parseProducerFamilyFlag",
             "parseSeatsFlag",
+            "parseTextJsonFormatFlag",
             "parseValueFlag",
             "parseVerifyFlags",
             "queryFindingsByStatus",
@@ -8815,205 +8817,205 @@
             {
               "in": "parseGlobsArgOrThrow",
               "kind": "throw",
-              "line": 111
+              "line": 112
             },
             {
               "in": "parseGlobsArgOrThrow",
               "kind": "catch",
-              "line": 122
-            },
-            {
-              "in": "parseGlobsArgOrThrow",
-              "kind": "throw",
               "line": 123
             },
             {
               "in": "parseGlobsArgOrThrow",
               "kind": "throw",
-              "line": 133
+              "line": 124
             },
             {
               "in": "parseGlobsArgOrThrow",
               "kind": "throw",
-              "line": 142
+              "line": 134
             },
             {
               "in": "parseGlobsArgOrThrow",
               "kind": "throw",
-              "line": 152
+              "line": 143
+            },
+            {
+              "in": "parseGlobsArgOrThrow",
+              "kind": "throw",
+              "line": 153
             },
             {
               "in": "parseJuryFlag",
               "kind": "throw",
-              "line": 253
+              "line": 254
             },
             {
               "in": "parseProducerFamilyFlag",
               "kind": "throw",
-              "line": 277
+              "line": 278
             },
             {
               "in": "parseProducerFamilyFlag",
               "kind": "throw",
-              "line": 287
+              "line": 288
             },
             {
               "in": "parseSeatsFlag",
               "kind": "throw",
-              "line": 304
+              "line": 305
             },
             {
               "in": "parseSeatsFlag",
               "kind": "throw",
-              "line": 314
+              "line": 315
             },
             {
               "in": "parseSeatsFlag",
               "kind": "throw",
-              "line": 324
+              "line": 325
             },
             {
               "in": "parseSeatsFlag",
               "kind": "throw",
-              "line": 333
+              "line": 334
             },
             {
               "in": "parseSeatsFlag",
               "kind": "throw",
-              "line": 337
+              "line": 338
             },
             {
               "in": "parseFormatFlag",
               "kind": "throw",
-              "line": 359
+              "line": 360
+            },
+            {
+              "in": "parseTextJsonFormatFlag",
+              "kind": "throw",
+              "line": 392
             },
             {
               "in": "cmdDomains",
               "kind": "catch",
-              "line": 619
+              "line": 652
             },
             {
               "in": "cmdCollect",
               "kind": "catch",
-              "line": 907
+              "line": 940
             },
             {
               "in": "cmdRedrive",
               "kind": "catch",
-              "line": 1392
+              "line": 1422
             },
             {
               "in": "cmdRedrive",
               "kind": "throw",
-              "line": 1397
+              "line": 1427
             },
             {
               "in": "cmdHistory",
               "kind": "catch",
-              "line": 1525
+              "line": 1555
             },
             {
               "in": "cmdHistory",
               "kind": "throw",
-              "line": 1530
+              "line": 1560
             },
             {
               "in": "cmdHistory",
               "kind": "catch",
-              "line": 1542
+              "line": 1572
             },
             {
               "in": "cmdHistory",
               "kind": "throw",
-              "line": 1547
+              "line": 1577
             },
             {
               "in": "parseVerifyFlags",
               "kind": "throw",
-              "line": 1707
+              "line": 1734
             },
             {
               "in": "cmdAdjudicate",
               "kind": "throw",
-              "line": 1947
+              "line": 1974
             },
             {
               "in": "cmdAdjudicate",
               "kind": "catch",
-              "line": 2008
+              "line": 2035
             },
             {
               "in": "cmdAdjudicate",
               "kind": "throw",
-              "line": 2014
+              "line": 2041
             },
             {
               "in": "cmdAdjudicate",
               "kind": "catch",
-              "line": 2047
+              "line": 2074
             },
             {
               "in": "cmdAdjudicate",
               "kind": "throw",
-              "line": 2071
-            },
-            {
-              "in": "parseClosureFormatFlag",
-              "kind": "throw",
-              "line": 2665
+              "line": 2098
             },
             {
               "in": "cmdClose",
               "kind": "throw",
-              "line": 3041
+              "line": 3048
             },
             {
               "in": "annotateCanonicalFindingIds",
               "kind": "catch",
-              "line": 3250
+              "line": 3257
             },
             {
               "in": "parseFindingStatusFlag",
               "kind": "throw",
-              "line": 3352
+              "line": 3359
             },
             {
               "in": "parseFindingStatusFlag",
               "kind": "throw",
-              "line": 3361
+              "line": 3368
             },
             {
               "in": "cmdFindings",
               "kind": "throw",
-              "line": 3568
+              "line": 3556
             },
             {
               "in": "cmdFindings",
               "kind": "catch",
-              "line": 3577
+              "line": 3565
             },
             {
               "in": "cmdFindings",
               "kind": "throw",
-              "line": 3584
+              "line": 3572
             },
             {
               "in": "cmdFindings",
               "kind": "throw",
-              "line": 3595
+              "line": 3583
             },
             {
               "in": "isDirectExecution",
               "kind": "catch",
-              "line": 4301
+              "line": 4287
             },
             {
               "in": "main",
               "kind": "catch",
-              "line": 4747
+              "line": 4755
             }
           ],
-          "hash": "dc020f0d30ea8d8975f091ec637003845b7cc03229525f71cb674aecce8520da",
+          "hash": "ed306559c29a941d7bdfbf1c9afbfc1ad4c9b69a1ae844aa88eefa7567dae1c0",
           "importsFiles": [
             "packages/dogfood-swarm/commands/adjudicate.js",
             "packages/dogfood-swarm/commands/clean-claims.js",
@@ -9048,6 +9050,7 @@
             "packages/dogfood-swarm/lib/case-file/handoff.js",
             "packages/dogfood-swarm/lib/case-file/ollama-jury.js",
             "packages/dogfood-swarm/lib/case-file/prism-jury.js",
+            "packages/dogfood-swarm/lib/display-width.js",
             "packages/dogfood-swarm/lib/domain-row.js",
             "packages/dogfood-swarm/lib/domains.js",
             "packages/dogfood-swarm/lib/error-render.js",
@@ -9064,7 +9067,7 @@
             {
               "calls": [
                 {
-                  "line": 336,
+                  "line": 337,
                   "name": "isCloudJurySeat",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/case-file/adjudicate.js"
@@ -9079,14 +9082,14 @@
             {
               "calls": [
                 {
-                  "line": 511,
+                  "line": 544,
                   "name": "init",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/init.js"
                   }
                 },
                 {
-                  "line": 576,
+                  "line": 609,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
@@ -9094,7 +9097,7 @@
                   "via": "printAtlasDraft"
                 },
                 {
-                  "line": 576,
+                  "line": 609,
                   "name": "formatDomainRow",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/domain-row.js"
@@ -9102,7 +9105,7 @@
                   "via": "printAtlasDraft"
                 },
                 {
-                  "line": 579,
+                  "line": 612,
                   "name": "escapePathForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -9110,21 +9113,21 @@
                   "via": "printAtlasDraft"
                 },
                 {
-                  "line": 542,
+                  "line": 575,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
                   }
                 },
                 {
-                  "line": 542,
+                  "line": 575,
                   "name": "formatDomainRow",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/domain-row.js"
                   }
                 },
                 {
-                  "line": 546,
+                  "line": 579,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
@@ -9139,21 +9142,21 @@
             {
               "calls": [
                 {
-                  "line": 576,
+                  "line": 609,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
                   }
                 },
                 {
-                  "line": 576,
+                  "line": 609,
                   "name": "formatDomainRow",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/domain-row.js"
                   }
                 },
                 {
-                  "line": 579,
+                  "line": 612,
                   "name": "escapePathForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -9168,7 +9171,7 @@
             {
               "calls": [
                 {
-                  "line": 591,
+                  "line": 624,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
@@ -9176,7 +9179,7 @@
                 },
                 {
                   "branch": "args.includes('--freeze')",
-                  "line": 595,
+                  "line": 628,
                   "name": "freezeDomains",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/domains.js"
@@ -9184,7 +9187,7 @@
                 },
                 {
                   "branch": "args.includes('--freeze')",
-                  "line": 596,
+                  "line": 629,
                   "name": "getDomains",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/domains.js"
@@ -9192,7 +9195,7 @@
                 },
                 {
                   "branch": "args.includes('--freeze')",
-                  "line": 599,
+                  "line": 632,
                   "name": "formatDomainRow",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/domain-row.js"
@@ -9200,7 +9203,7 @@
                 },
                 {
                   "branch": "args.includes('--freeze')",
-                  "line": 601,
+                  "line": 634,
                   "name": "readAtlasLineage",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/atlas.js"
@@ -9208,7 +9211,7 @@
                 },
                 {
                   "branch": "args.includes('--from-atlas')",
-                  "line": 615,
+                  "line": 648,
                   "name": "draftDomainsFromAtlas",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/atlas-domains.js"
@@ -9216,7 +9219,7 @@
                 },
                 {
                   "branch": "args.includes('--from-atlas')",
-                  "line": 624,
+                  "line": 657,
                   "name": "atlasDraftReason",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/atlas-domains.js"
@@ -9224,7 +9227,7 @@
                 },
                 {
                   "branch": "args.includes('--from-atlas')",
-                  "line": 623,
+                  "line": 656,
                   "name": "replaceDomainDraft",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/domains.js"
@@ -9232,7 +9235,7 @@
                 },
                 {
                   "branch": "args.includes('--from-atlas')",
-                  "line": 628,
+                  "line": 661,
                   "name": "getDomains",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/domains.js"
@@ -9240,7 +9243,7 @@
                 },
                 {
                   "branch": "args.includes('--from-atlas')",
-                  "line": 576,
+                  "line": 609,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
@@ -9249,7 +9252,7 @@
                 },
                 {
                   "branch": "args.includes('--from-atlas')",
-                  "line": 576,
+                  "line": 609,
                   "name": "formatDomainRow",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/domain-row.js"
@@ -9258,7 +9261,7 @@
                 },
                 {
                   "branch": "args.includes('--from-atlas')",
-                  "line": 579,
+                  "line": 612,
                   "name": "escapePathForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -9267,7 +9270,7 @@
                 },
                 {
                   "branch": "args.includes('--unfreeze')",
-                  "line": 658,
+                  "line": 691,
                   "name": "unfreezeDomains",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/domains.js"
@@ -9275,7 +9278,7 @@
                 },
                 {
                   "branch": "args.includes('--unfreeze')",
-                  "line": 662,
+                  "line": 695,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -9283,7 +9286,7 @@
                 },
                 {
                   "branch": "editIdx >= 0",
-                  "line": 686,
+                  "line": 719,
                   "name": "editDomain",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/domains.js"
@@ -9291,7 +9294,7 @@
                 },
                 {
                   "branch": "addIdx >= 0",
-                  "line": 708,
+                  "line": 741,
                   "name": "addDomain",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/domains.js"
@@ -9299,7 +9302,7 @@
                 },
                 {
                   "branch": "removeIdx >= 0",
-                  "line": 718,
+                  "line": 751,
                   "name": "removeDomain",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/domains.js"
@@ -9307,7 +9310,7 @@
                 },
                 {
                   "branch": "args.includes('--history')",
-                  "line": 725,
+                  "line": 758,
                   "name": "getDomainEvents",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/domains.js"
@@ -9315,28 +9318,28 @@
                 },
                 {
                   "branch": "args.includes('--history')",
-                  "line": 738,
+                  "line": 771,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
                   }
                 },
                 {
-                  "line": 745,
+                  "line": 778,
                   "name": "getDomains",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/domains.js"
                   }
                 },
                 {
-                  "line": 746,
+                  "line": 779,
                   "name": "aredomainsFrozen",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/domains.js"
                   }
                 },
                 {
-                  "line": 750,
+                  "line": 783,
                   "name": "formatDomainRow",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/domain-row.js"
@@ -9351,21 +9354,21 @@
             {
               "calls": [
                 {
-                  "line": 770,
+                  "line": 803,
                   "name": "renderPhaseList",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/phases.js"
                   }
                 },
                 {
-                  "line": 803,
+                  "line": 836,
                   "name": "dispatch",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/dispatch.js"
                   }
                 },
                 {
-                  "line": 840,
+                  "line": 873,
                   "name": "escapePathForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -9373,14 +9376,14 @@
                 },
                 {
                   "branch": "result.dryRun",
-                  "line": 857,
+                  "line": 890,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
                   }
                 },
                 {
-                  "line": 868,
+                  "line": 901,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
@@ -9395,21 +9398,21 @@
             {
               "calls": [
                 {
-                  "line": 902,
+                  "line": 935,
                   "name": "resolveAllDomainOutputs",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/collect.js"
                   }
                 },
                 {
-                  "line": 934,
+                  "line": 967,
                   "name": "collect",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/collect.js"
                   }
                 },
                 {
-                  "line": 972,
+                  "line": 1005,
                   "name": "escapePathForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -9424,14 +9427,14 @@
             {
               "calls": [
                 {
-                  "line": 1085,
+                  "line": 1118,
                   "name": "runDoctor",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/doctor.js"
                   }
                 },
                 {
-                  "line": 1089,
+                  "line": 1122,
                   "name": "formatDoctor",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/doctor.js"
@@ -9446,14 +9449,14 @@
             {
               "calls": [
                 {
-                  "line": 1141,
+                  "line": 1174,
                   "name": "revalidate",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/revalidate.js"
                   }
                 },
                 {
-                  "line": 1149,
+                  "line": 1182,
                   "name": "formatRevalidate",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/revalidate.js"
@@ -9468,14 +9471,14 @@
             {
               "calls": [
                 {
-                  "line": 1192,
+                  "line": 1222,
                   "name": "status",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/status.js"
                   }
                 },
                 {
-                  "line": 1197,
+                  "line": 1227,
                   "name": "formatStatus",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/status.js"
@@ -9490,14 +9493,14 @@
             {
               "calls": [
                 {
-                  "line": 1229,
+                  "line": 1259,
                   "name": "resume",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/resume.js"
                   }
                 },
                 {
-                  "line": 1236,
+                  "line": 1266,
                   "name": "formatResume",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/resume.js"
@@ -9512,14 +9515,14 @@
             {
               "calls": [
                 {
-                  "line": 1336,
+                  "line": 1366,
                   "name": "rewind",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/rewind.js"
                   }
                 },
                 {
-                  "line": 1346,
+                  "line": 1376,
                   "name": "formatRewind",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/rewind.js"
@@ -9534,14 +9537,14 @@
             {
               "calls": [
                 {
-                  "line": 1386,
+                  "line": 1416,
                   "name": "redrive",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/redrive.js"
                   }
                 },
                 {
-                  "line": 1400,
+                  "line": 1430,
                   "name": "formatRedrive",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/redrive.js"
@@ -9556,14 +9559,14 @@
             {
               "calls": [
                 {
-                  "line": 1428,
+                  "line": 1458,
                   "name": "clean",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/clean.js"
                   }
                 },
                 {
-                  "line": 1435,
+                  "line": 1465,
                   "name": "formatClean",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/clean.js"
@@ -9578,14 +9581,14 @@
             {
               "calls": [
                 {
-                  "line": 1471,
+                  "line": 1501,
                   "name": "cleanClaims",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/clean-claims.js"
                   }
                 },
                 {
-                  "line": 1478,
+                  "line": 1508,
                   "name": "formatCleanClaims",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/clean-claims.js"
@@ -9601,7 +9604,7 @@
               "calls": [
                 {
                   "branch": "/^F-/i.test(idArg)",
-                  "line": 1519,
+                  "line": 1549,
                   "name": "findingHistory",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/history.js"
@@ -9609,21 +9612,21 @@
                 },
                 {
                   "branch": "/^F-/i.test(idArg)",
-                  "line": 1524,
+                  "line": 1554,
                   "name": "formatFindingHistory",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/history.js"
                   }
                 },
                 {
-                  "line": 1536,
+                  "line": 1566,
                   "name": "history",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/history.js"
                   }
                 },
                 {
-                  "line": 1541,
+                  "line": 1571,
                   "name": "formatHistory",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/history.js"
@@ -9639,7 +9642,7 @@
               "calls": [
                 {
                   "branch": "args.includes('--probe-only')",
-                  "line": 1567,
+                  "line": 1594,
                   "name": "probeRepo",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/verify.js"
@@ -9647,21 +9650,21 @@
                 },
                 {
                   "branch": "args.includes('--probe-only')",
-                  "line": 1577,
+                  "line": 1604,
                   "name": "formatProbe",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/verify.js"
                   }
                 },
                 {
-                  "line": 1588,
+                  "line": 1615,
                   "name": "verify",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/verify.js"
                   }
                 },
                 {
-                  "line": 1607,
+                  "line": 1634,
                   "name": "formatVerify",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/verify.js"
@@ -9676,7 +9679,7 @@
             {
               "calls": [
                 {
-                  "line": 1732,
+                  "line": 1759,
                   "name": "verifyFixed",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/verify-fixed.js"
@@ -9691,7 +9694,7 @@
             {
               "calls": [
                 {
-                  "line": 1774,
+                  "line": 1801,
                   "name": "verifyRecurring",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/verify-recurring.js"
@@ -9706,7 +9709,7 @@
             {
               "calls": [
                 {
-                  "line": 1799,
+                  "line": 1826,
                   "name": "verifyUnverified",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/verify-unverified.js"
@@ -9721,7 +9724,7 @@
             {
               "calls": [
                 {
-                  "line": 1824,
+                  "line": 1851,
                   "name": "verifyApproved",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/verify-approved.js"
@@ -9736,35 +9739,35 @@
             {
               "calls": [
                 {
-                  "line": 1863,
+                  "line": 1890,
                   "name": "buildReceipt",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/receipt.js"
                   }
                 },
                 {
-                  "line": 1870,
+                  "line": 1897,
                   "name": "exportReceipt",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/receipt.js"
                   }
                 },
                 {
-                  "line": 1873,
+                  "line": 1900,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
                   }
                 },
                 {
-                  "line": 1874,
+                  "line": 1901,
                   "name": "storeReceipt",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/receipt.js"
                   }
                 },
                 {
-                  "line": 1893,
+                  "line": 1920,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -9780,7 +9783,7 @@
               "calls": [
                 {
                   "branch": "undoRaw !== undefined",
-                  "line": 1934,
+                  "line": 1961,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
@@ -9788,7 +9791,7 @@
                 },
                 {
                   "branch": "undoRaw !== undefined",
-                  "line": 1938,
+                  "line": 1965,
                   "name": "undoAdjudication",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/adjudicate.js"
@@ -9796,14 +9799,14 @@
                 },
                 {
                   "branch": "undoRaw !== undefined",
-                  "line": 1939,
+                  "line": 1966,
                   "name": "formatAdjudicationUndo",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/adjudicate.js"
                   }
                 },
                 {
-                  "line": 336,
+                  "line": 337,
                   "name": "isCloudJurySeat",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/case-file/adjudicate.js"
@@ -9811,14 +9814,14 @@
                   "via": "parseSeatsFlag"
                 },
                 {
-                  "line": 1985,
+                  "line": 2012,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
                   }
                 },
                 {
-                  "line": 1986,
+                  "line": 2013,
                   "name": "readBoundedJson",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/bounded-json-read.js"
@@ -9826,7 +9829,7 @@
                 },
                 {
                   "branch": "dryRun",
-                  "line": 1999,
+                  "line": 2026,
                   "name": "previewAdjudicate",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/adjudicate.js"
@@ -9834,35 +9837,35 @@
                 },
                 {
                   "branch": "dryRun",
-                  "line": 2019,
+                  "line": 2046,
                   "name": "formatAdjudicationPreview",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/adjudicate.js"
                   }
                 },
                 {
-                  "line": 2029,
+                  "line": 2056,
                   "name": "makePrismJury",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/case-file/prism-jury.js"
                   }
                 },
                 {
-                  "line": 2030,
+                  "line": 2057,
                   "name": "makeOllamaJury",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/case-file/ollama-jury.js"
                   }
                 },
                 {
-                  "line": 2038,
+                  "line": 2065,
                   "name": "runAdjudicate",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/adjudicate.js"
                   }
                 },
                 {
-                  "line": 2081,
+                  "line": 2108,
                   "name": "formatAdjudication",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/adjudicate.js"
@@ -9877,7 +9880,7 @@
             {
               "calls": [
                 {
-                  "line": 2143,
+                  "line": 2170,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -9892,7 +9895,7 @@
             {
               "calls": [
                 {
-                  "line": 2174,
+                  "line": 2201,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
@@ -9900,7 +9903,7 @@
                 },
                 {
                   "branch": "args.includes('--check-only')",
-                  "line": 2184,
+                  "line": 2211,
                   "name": "checkGates",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/advance.js"
@@ -9908,7 +9911,7 @@
                 },
                 {
                   "branch": "args.includes('--history')",
-                  "line": 2207,
+                  "line": 2234,
                   "name": "getPromotions",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/advance.js"
@@ -9916,7 +9919,7 @@
                 },
                 {
                   "branch": "args.includes('--history')",
-                  "line": 2143,
+                  "line": 2170,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -9925,21 +9928,21 @@
                 },
                 {
                   "branch": "args.includes('--history')",
-                  "line": 2223,
+                  "line": 2250,
                   "name": "pluralizeWord",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
                   }
                 },
                 {
-                  "line": 2243,
+                  "line": 2270,
                   "name": "advance",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/advance.js"
                   }
                 },
                 {
-                  "line": 2275,
+                  "line": 2302,
                   "name": "isDispatchablePhase",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/phases.js"
@@ -9954,20 +9957,20 @@
             {
               "calls": [
                 {
-                  "line": 2323,
+                  "line": 2350,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
                   }
                 },
                 {
-                  "line": 2481,
+                  "line": 2508,
                   "name": "prepare",
                   "target": null,
                   "via": "refuseIfNoIdsExist"
                 },
                 {
-                  "line": 2409,
+                  "line": 2436,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
@@ -9982,21 +9985,21 @@
             {
               "calls": [
                 {
-                  "line": 2423,
+                  "line": 2450,
                   "name": "persist",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/persist.js"
                   }
                 },
                 {
-                  "line": 2431,
+                  "line": 2458,
                   "name": "formatPersist",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/persist.js"
                   }
                 },
                 {
-                  "line": 2451,
+                  "line": 2478,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -10011,7 +10014,7 @@
             {
               "calls": [
                 {
-                  "line": 2481,
+                  "line": 2508,
                   "name": "prepare",
                   "target": null
                 }
@@ -10024,20 +10027,20 @@
             {
               "calls": [
                 {
-                  "line": 2558,
+                  "line": 2585,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
                   }
                 },
                 {
-                  "line": 2481,
+                  "line": 2508,
                   "name": "prepare",
                   "target": null,
                   "via": "refuseIfNoIdsExist"
                 },
                 {
-                  "line": 2594,
+                  "line": 2621,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
@@ -10052,7 +10055,7 @@
             {
               "calls": [
                 {
-                  "line": 2558,
+                  "line": 2585,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
@@ -10060,13 +10063,13 @@
                   "via": "disposeFindings"
                 },
                 {
-                  "line": 2481,
+                  "line": 2508,
                   "name": "prepare",
                   "target": null,
                   "via": "refuseIfNoIdsExist"
                 },
                 {
-                  "line": 2594,
+                  "line": 2621,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
@@ -10082,7 +10085,7 @@
             {
               "calls": [
                 {
-                  "line": 2558,
+                  "line": 2585,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
@@ -10090,13 +10093,13 @@
                   "via": "disposeFindings"
                 },
                 {
-                  "line": 2481,
+                  "line": 2508,
                   "name": "prepare",
                   "target": null,
                   "via": "refuseIfNoIdsExist"
                 },
                 {
-                  "line": 2594,
+                  "line": 2621,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
@@ -10112,14 +10115,14 @@
             {
               "calls": [
                 {
-                  "line": 2726,
+                  "line": 2733,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
                   }
                 },
                 {
-                  "line": 2765,
+                  "line": 2772,
                   "name": "buildNotes",
                   "target": null
                 }
@@ -10132,28 +10135,28 @@
             {
               "calls": [
                 {
-                  "line": 2830,
+                  "line": 2837,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
                   }
                 },
                 {
-                  "line": 2838,
+                  "line": 2845,
                   "name": "escapePathForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
                   }
                 },
                 {
-                  "line": 2847,
+                  "line": 2854,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
                   }
                 },
                 {
-                  "line": 2853,
+                  "line": 2860,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
@@ -10168,7 +10171,7 @@
             {
               "calls": [
                 {
-                  "line": 2726,
+                  "line": 2733,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
@@ -10176,14 +10179,14 @@
                   "via": "transitionFindings"
                 },
                 {
-                  "line": 2765,
+                  "line": 2772,
                   "name": "buildNotes",
                   "target": null,
                   "via": "transitionFindings"
                 },
                 {
                   "branch": "report.eligible.length === 0 && report.ineligible.length ==…",
-                  "line": 2922,
+                  "line": 2929,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
@@ -10191,27 +10194,27 @@
                 },
                 {
                   "branch": "report.eligible.length === 0 && report.ineligible.length ==…",
-                  "line": 2481,
+                  "line": 2508,
                   "name": "prepare",
                   "target": null,
                   "via": "refuseIfNoIdsExist"
                 },
                 {
-                  "line": 2935,
+                  "line": 2942,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
                   }
                 },
                 {
-                  "line": 2936,
+                  "line": 2943,
                   "name": "join",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/finding-status.js"
                   }
                 },
                 {
-                  "line": 2830,
+                  "line": 2837,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -10219,7 +10222,7 @@
                   "via": "formatTransitionReport"
                 },
                 {
-                  "line": 2838,
+                  "line": 2845,
                   "name": "escapePathForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -10227,7 +10230,7 @@
                   "via": "formatTransitionReport"
                 },
                 {
-                  "line": 2847,
+                  "line": 2854,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -10235,7 +10238,7 @@
                   "via": "formatTransitionReport"
                 },
                 {
-                  "line": 2853,
+                  "line": 2860,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
@@ -10251,7 +10254,7 @@
             {
               "calls": [
                 {
-                  "line": 2726,
+                  "line": 2733,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
@@ -10259,14 +10262,14 @@
                   "via": "transitionFindings"
                 },
                 {
-                  "line": 2765,
+                  "line": 2772,
                   "name": "buildNotes",
                   "target": null,
                   "via": "transitionFindings"
                 },
                 {
                   "branch": "report.eligible.length === 0 && report.ineligible.length ==…",
-                  "line": 3073,
+                  "line": 3080,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
@@ -10274,13 +10277,13 @@
                 },
                 {
                   "branch": "report.eligible.length === 0 && report.ineligible.length ==…",
-                  "line": 2481,
+                  "line": 2508,
                   "name": "prepare",
                   "target": null,
                   "via": "refuseIfNoIdsExist"
                 },
                 {
-                  "line": 2830,
+                  "line": 2837,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -10288,7 +10291,7 @@
                   "via": "formatTransitionReport"
                 },
                 {
-                  "line": 2838,
+                  "line": 2845,
                   "name": "escapePathForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -10296,7 +10299,7 @@
                   "via": "formatTransitionReport"
                 },
                 {
-                  "line": 2847,
+                  "line": 2854,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -10304,7 +10307,7 @@
                   "via": "formatTransitionReport"
                 },
                 {
-                  "line": 2853,
+                  "line": 2860,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
@@ -10320,7 +10323,7 @@
             {
               "calls": [
                 {
-                  "line": 2726,
+                  "line": 2733,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
@@ -10328,14 +10331,14 @@
                   "via": "transitionFindings"
                 },
                 {
-                  "line": 2765,
+                  "line": 2772,
                   "name": "buildNotes",
                   "target": null,
                   "via": "transitionFindings"
                 },
                 {
                   "branch": "report.eligible.length === 0 && report.ineligible.length ==…",
-                  "line": 3176,
+                  "line": 3183,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
@@ -10343,13 +10346,13 @@
                 },
                 {
                   "branch": "report.eligible.length === 0 && report.ineligible.length ==…",
-                  "line": 2481,
+                  "line": 2508,
                   "name": "prepare",
                   "target": null,
                   "via": "refuseIfNoIdsExist"
                 },
                 {
-                  "line": 2830,
+                  "line": 2837,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -10357,7 +10360,7 @@
                   "via": "formatTransitionReport"
                 },
                 {
-                  "line": 2838,
+                  "line": 2845,
                   "name": "escapePathForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -10365,7 +10368,7 @@
                   "via": "formatTransitionReport"
                 },
                 {
-                  "line": 2847,
+                  "line": 2854,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -10373,7 +10376,7 @@
                   "via": "formatTransitionReport"
                 },
                 {
-                  "line": 2853,
+                  "line": 2860,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
@@ -10389,7 +10392,7 @@
             {
               "calls": [
                 {
-                  "line": 3249,
+                  "line": 3256,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
@@ -10404,7 +10407,7 @@
             {
               "calls": [
                 {
-                  "line": 3320,
+                  "line": 3327,
                   "name": "join",
                   "target": {
                     "file": "packages/dogfood-swarm/db/schema.js"
@@ -10420,7 +10423,7 @@
               "calls": [
                 {
                   "branch": "tokens.length === 0",
-                  "line": 3320,
+                  "line": 3327,
                   "name": "join",
                   "target": {
                     "file": "packages/dogfood-swarm/db/schema.js"
@@ -10428,14 +10431,14 @@
                   "via": "statusFilterError"
                 },
                 {
-                  "line": 3357,
+                  "line": 3364,
                   "name": "find",
                   "target": {
                     "file": "packages/dogfood-swarm/db/schema.js"
                   }
                 },
                 {
-                  "line": 3363,
+                  "line": 3370,
                   "name": "filter",
                   "target": {
                     "file": "packages/dogfood-swarm/db/schema.js"
@@ -10450,7 +10453,7 @@
             {
               "calls": [
                 {
-                  "line": 3383,
+                  "line": 3390,
                   "name": "prepare",
                   "target": null
                 }
@@ -10463,49 +10466,70 @@
             {
               "calls": [
                 {
-                  "line": 3456,
-                  "name": "pad",
+                  "line": 3431,
+                  "name": "displayWidth",
                   "target": {
-                    "file": "packages/dogfood-swarm/commands/history.js"
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
                   }
                 },
                 {
-                  "line": 3461,
-                  "name": "escapeReasonForDisplay",
-                  "target": {
-                    "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
-                  }
-                },
-                {
-                  "line": 3461,
-                  "name": "pad",
-                  "target": {
-                    "file": "packages/dogfood-swarm/commands/history.js"
-                  }
-                },
-                {
-                  "line": 3463,
+                  "line": 3460,
                   "name": "escapePathForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
                   }
                 },
                 {
-                  "line": 3463,
+                  "line": 3464,
+                  "name": "maxWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/findings-render.js"
+                  }
+                },
+                {
+                  "line": 3467,
                   "name": "pad",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/history.js"
                   }
                 },
                 {
-                  "line": 3464,
+                  "line": 3471,
+                  "name": "dash",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/findings-render.js"
+                  }
+                },
+                {
+                  "line": 3476,
+                  "name": "pad",
+                  "target": {
+                    "file": "packages/dogfood-swarm/commands/history.js"
+                  }
+                },
+                {
+                  "line": 3476,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
                   }
                 },
                 {
-                  "line": 3464,
+                  "line": 3476,
+                  "name": "pad",
+                  "target": {
+                    "file": "packages/dogfood-swarm/commands/history.js"
+                  }
+                },
+                {
+                  "line": 3479,
+                  "name": "escapeReasonForDisplay",
+                  "target": {
+                    "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
+                  }
+                },
+                {
+                  "line": 3479,
                   "name": "truncate",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/history.js"
@@ -10521,7 +10545,7 @@
               "calls": [
                 {
                   "branch": "tokens.length === 0",
-                  "line": 3320,
+                  "line": 3327,
                   "name": "join",
                   "target": {
                     "file": "packages/dogfood-swarm/db/schema.js"
@@ -10529,7 +10553,7 @@
                   "via": "statusFilterError"
                 },
                 {
-                  "line": 3357,
+                  "line": 3364,
                   "name": "find",
                   "target": {
                     "file": "packages/dogfood-swarm/db/schema.js"
@@ -10537,7 +10561,7 @@
                   "via": "parseFindingStatusFlag"
                 },
                 {
-                  "line": 3363,
+                  "line": 3370,
                   "name": "filter",
                   "target": {
                     "file": "packages/dogfood-swarm/db/schema.js"
@@ -10546,7 +10570,7 @@
                 },
                 {
                   "branch": "statusFilter !== undefined",
-                  "line": 3525,
+                  "line": 3507,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
@@ -10554,41 +10578,23 @@
                 },
                 {
                   "branch": "statusFilter !== undefined",
-                  "line": 3383,
+                  "line": 3390,
                   "name": "prepare",
                   "target": null,
                   "via": "queryFindingsByStatus"
                 },
                 {
                   "branch": "statusFilter !== undefined",
-                  "line": 3456,
-                  "name": "pad",
+                  "line": 3431,
+                  "name": "displayWidth",
                   "target": {
-                    "file": "packages/dogfood-swarm/commands/history.js"
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
                   },
                   "via": "renderFindingsByStatusText"
                 },
                 {
                   "branch": "statusFilter !== undefined",
-                  "line": 3461,
-                  "name": "escapeReasonForDisplay",
-                  "target": {
-                    "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
-                  },
-                  "via": "renderFindingsByStatusText"
-                },
-                {
-                  "branch": "statusFilter !== undefined",
-                  "line": 3461,
-                  "name": "pad",
-                  "target": {
-                    "file": "packages/dogfood-swarm/commands/history.js"
-                  },
-                  "via": "renderFindingsByStatusText"
-                },
-                {
-                  "branch": "statusFilter !== undefined",
-                  "line": 3463,
+                  "line": 3460,
                   "name": "escapePathForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -10597,7 +10603,16 @@
                 },
                 {
                   "branch": "statusFilter !== undefined",
-                  "line": 3463,
+                  "line": 3464,
+                  "name": "maxWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/findings-render.js"
+                  },
+                  "via": "renderFindingsByStatusText"
+                },
+                {
+                  "branch": "statusFilter !== undefined",
+                  "line": 3467,
                   "name": "pad",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/history.js"
@@ -10606,7 +10621,25 @@
                 },
                 {
                   "branch": "statusFilter !== undefined",
-                  "line": 3464,
+                  "line": 3471,
+                  "name": "dash",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/findings-render.js"
+                  },
+                  "via": "renderFindingsByStatusText"
+                },
+                {
+                  "branch": "statusFilter !== undefined",
+                  "line": 3476,
+                  "name": "pad",
+                  "target": {
+                    "file": "packages/dogfood-swarm/commands/history.js"
+                  },
+                  "via": "renderFindingsByStatusText"
+                },
+                {
+                  "branch": "statusFilter !== undefined",
+                  "line": 3476,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -10615,7 +10648,25 @@
                 },
                 {
                   "branch": "statusFilter !== undefined",
-                  "line": 3464,
+                  "line": 3476,
+                  "name": "pad",
+                  "target": {
+                    "file": "packages/dogfood-swarm/commands/history.js"
+                  },
+                  "via": "renderFindingsByStatusText"
+                },
+                {
+                  "branch": "statusFilter !== undefined",
+                  "line": 3479,
+                  "name": "escapeReasonForDisplay",
+                  "target": {
+                    "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
+                  },
+                  "via": "renderFindingsByStatusText"
+                },
+                {
+                  "branch": "statusFilter !== undefined",
+                  "line": 3479,
                   "name": "truncate",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/history.js"
@@ -10623,28 +10674,28 @@
                   "via": "renderFindingsByStatusText"
                 },
                 {
-                  "line": 3576,
+                  "line": 3564,
                   "name": "findLatestWave",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/findings-digest.js"
                   }
                 },
                 {
-                  "line": 3598,
+                  "line": 3586,
                   "name": "loadDomainOutputs",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/findings-digest.js"
                   }
                 },
                 {
-                  "line": 3599,
+                  "line": 3587,
                   "name": "buildDigestModel",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/findings-digest.js"
                   }
                 },
                 {
-                  "line": 3249,
+                  "line": 3256,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
@@ -10652,7 +10703,7 @@
                   "via": "annotateCanonicalFindingIds"
                 },
                 {
-                  "line": 3601,
+                  "line": 3589,
                   "name": "renderDigest",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/findings-render.js"
@@ -10667,7 +10718,7 @@
             {
               "calls": [
                 {
-                  "line": 3629,
+                  "line": 3617,
                   "name": "prepare",
                   "target": null
                 }
@@ -10680,7 +10731,7 @@
             {
               "calls": [
                 {
-                  "line": 3644,
+                  "line": 3632,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
@@ -10688,13 +10739,13 @@
                 },
                 {
                   "branch": "format === 'json'",
-                  "line": 3629,
+                  "line": 3617,
                   "name": "prepare",
                   "target": null,
                   "via": "buildRunsJSON"
                 },
                 {
-                  "line": 3669,
+                  "line": 3653,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
@@ -10709,35 +10760,35 @@
             {
               "calls": [
                 {
-                  "line": 3715,
+                  "line": 3699,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
                   }
                 },
                 {
-                  "line": 3719,
+                  "line": 3703,
                   "name": "queryRecurringFindings",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/queries/cross-run-analytics.js"
                   }
                 },
                 {
-                  "line": 3722,
+                  "line": 3706,
                   "name": "queryPerRepoRunHistory",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/queries/cross-run-analytics.js"
                   }
                 },
                 {
-                  "line": 3735,
+                  "line": 3719,
                   "name": "queryFindingRecurrenceRate",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/queries/cross-run-analytics.js"
                   }
                 },
                 {
-                  "line": 3760,
+                  "line": 3744,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
@@ -10745,7 +10796,7 @@
                   "via": "formatTrends"
                 },
                 {
-                  "line": 3767,
+                  "line": 3751,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -10753,7 +10804,7 @@
                   "via": "formatTrends"
                 },
                 {
-                  "line": 3780,
+                  "line": 3764,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
@@ -10769,21 +10820,21 @@
             {
               "calls": [
                 {
-                  "line": 3760,
+                  "line": 3744,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
                   }
                 },
                 {
-                  "line": 3767,
+                  "line": 3751,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
                   }
                 },
                 {
-                  "line": 3780,
+                  "line": 3764,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
@@ -10799,7 +10850,7 @@
               "calls": [
                 {
                   "branch": "undoRaw !== undefined",
-                  "line": 3877,
+                  "line": 3861,
                   "name": "undoRoadmapCompile",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/roadmap.js"
@@ -10807,7 +10858,7 @@
                 },
                 {
                   "branch": "undoRaw !== undefined",
-                  "line": 3882,
+                  "line": 3866,
                   "name": "formatRoadmapUndo",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/roadmap.js"
@@ -10815,7 +10866,7 @@
                 },
                 {
                   "branch": "sub === 'compile'",
-                  "line": 3886,
+                  "line": 3870,
                   "name": "compileRoadmap",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/roadmap.js"
@@ -10823,21 +10874,21 @@
                 },
                 {
                   "branch": "sub === 'compile'",
-                  "line": 3891,
+                  "line": 3875,
                   "name": "formatRoadmapCompile",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/roadmap.js"
                   }
                 },
                 {
-                  "line": 3906,
+                  "line": 3890,
                   "name": "showRoadmap",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/roadmap.js"
                   }
                 },
                 {
-                  "line": 3911,
+                  "line": 3895,
                   "name": "formatRoadmapShow",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/roadmap.js"
@@ -10852,7 +10903,7 @@
             {
               "calls": [
                 {
-                  "line": 4718,
+                  "line": 4726,
                   "name": "renderPhaseColumns",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/phases.js"
@@ -10893,7 +10944,7 @@
                       "via": "deriveHintForCode"
                     }
                   ],
-                  "line": 4745,
+                  "line": 4753,
                   "name": "renderTopLevelError",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/error-render.js"
@@ -10959,7 +11010,7 @@
               "line": 255
             }
           ],
-          "hash": "da412e99be305509c23732326f37308e8745154a228c03eaa6989223a861055b",
+          "hash": "7cd000dde2087c7175671a46a9e0aa0d665557ca64b9ac2ae6cc94a3b9ff8e4d",
           "importNames": [
             {
               "form": "import",
@@ -11202,7 +11253,7 @@
             {
               "calls": [
                 {
-                  "line": 347,
+                  "line": 350,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -12830,28 +12881,29 @@
             {
               "in": "history",
               "kind": "throw",
-              "line": 52
+              "line": 53
             },
             {
               "in": "history",
               "kind": "throw",
-              "line": 62
+              "line": 63
             },
             {
               "in": "findingHistory",
               "kind": "throw",
-              "line": 244
+              "line": 243
             },
             {
               "in": "findingHistory",
               "kind": "throw",
-              "line": 253
+              "line": 252
             }
           ],
-          "hash": "ad0fd3be27320ed8f7ae775716de58e25d7dd67313a779ca230260a4e6eba796",
+          "hash": "de94cfaba5ba314d04e31637f1f9431de9a35aff84d1a5d0f74fd54d6d9597c0",
           "importsFiles": [
             "packages/dogfood-swarm/commands/lib/escape-reason.js",
             "packages/dogfood-swarm/db/connection.js",
+            "packages/dogfood-swarm/lib/display-width.js",
             "packages/dogfood-swarm/lib/wave-state-machine.js"
           ],
           "path": "packages/dogfood-swarm/commands/history.js",
@@ -12859,14 +12911,14 @@
             {
               "calls": [
                 {
-                  "line": 48,
+                  "line": 49,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
                   }
                 },
                 {
-                  "line": 65,
+                  "line": 66,
                   "name": "getWaveTransitionHistory",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/wave-state-machine.js"
@@ -12881,7 +12933,57 @@
             {
               "calls": [
                 {
-                  "line": 118,
+                  "line": 140,
+                  "name": "displayWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "pad"
+                },
+                {
+                  "branch": "w <= 3",
+                  "line": 149,
+                  "name": "sliceToDisplayWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "truncate"
+                },
+                {
+                  "branch": "w <= 3",
+                  "line": 149,
+                  "name": "backUpIncompleteEscape",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "truncate"
+                },
+                {
+                  "line": 150,
+                  "name": "sliceToDisplayWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "truncate"
+                },
+                {
+                  "line": 150,
+                  "name": "backUpIncompleteEscape",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "truncate"
+                },
+                {
+                  "line": 141,
+                  "name": "displayWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "pad"
+                },
+                {
+                  "line": 119,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -12896,7 +12998,108 @@
             {
               "calls": [
                 {
-                  "line": 226,
+                  "line": 140,
+                  "name": "displayWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  }
+                },
+                {
+                  "branch": "w <= 3",
+                  "line": 149,
+                  "name": "sliceToDisplayWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "truncate"
+                },
+                {
+                  "branch": "w <= 3",
+                  "line": 149,
+                  "name": "backUpIncompleteEscape",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "truncate"
+                },
+                {
+                  "line": 150,
+                  "name": "sliceToDisplayWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "truncate"
+                },
+                {
+                  "line": 150,
+                  "name": "backUpIncompleteEscape",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "truncate"
+                },
+                {
+                  "line": 141,
+                  "name": "displayWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "pad"
+            },
+            {
+              "calls": [
+                {
+                  "line": 147,
+                  "name": "displayWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  }
+                },
+                {
+                  "branch": "w <= 3",
+                  "line": 149,
+                  "name": "sliceToDisplayWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  }
+                },
+                {
+                  "branch": "w <= 3",
+                  "line": 149,
+                  "name": "backUpIncompleteEscape",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  }
+                },
+                {
+                  "line": 150,
+                  "name": "sliceToDisplayWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  }
+                },
+                {
+                  "line": 150,
+                  "name": "backUpIncompleteEscape",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "truncate"
+            },
+            {
+              "calls": [
+                {
+                  "line": 225,
                   "name": "openDb",
                   "target": {
                     "file": "packages/dogfood-swarm/db/connection.js"
@@ -12911,7 +13114,64 @@
             {
               "calls": [
                 {
-                  "line": 313,
+                  "line": 312,
+                  "name": "escapeReasonForDisplay",
+                  "target": {
+                    "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
+                  }
+                },
+                {
+                  "line": 140,
+                  "name": "displayWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "pad"
+                },
+                {
+                  "branch": "w <= 3",
+                  "line": 149,
+                  "name": "sliceToDisplayWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "truncate"
+                },
+                {
+                  "branch": "w <= 3",
+                  "line": 149,
+                  "name": "backUpIncompleteEscape",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "truncate"
+                },
+                {
+                  "line": 150,
+                  "name": "sliceToDisplayWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "truncate"
+                },
+                {
+                  "line": 150,
+                  "name": "backUpIncompleteEscape",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "truncate"
+                },
+                {
+                  "line": 141,
+                  "name": "displayWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "pad"
+                },
+                {
+                  "line": 352,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
@@ -14012,7 +14272,7 @@
               "line": 405
             }
           ],
-          "hash": "b9b33abc8d8a9d7f5267ca10bab829df71bb17995c61a539aca890970b108004",
+          "hash": "25f672f942f08029f4f2f3b8cacdbcfb16a76c9f99225b80975e8edf93f7e9f2",
           "importNames": [
             {
               "form": "import",
@@ -15290,7 +15550,7 @@
               "line": 36
             }
           ],
-          "hash": "8280a69712804aeeb252c7ba18c08624b2f875ff0f656303d8d911d21092ebef",
+          "hash": "5daeda5639c1292e15e2794a91cb86c2d97450d8d6604a3ab49919e6387c88c6",
           "importsFiles": [
             "packages/dogfood-swarm/commands/lib/escape-reason.js",
             "packages/dogfood-swarm/commands/lib/fixes-skipped.js",
@@ -15389,7 +15649,7 @@
                   }
                 },
                 {
-                  "line": 602,
+                  "line": 608,
                   "name": "formatFixesSkippedSummary",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/fixes-skipped.js"
@@ -15398,7 +15658,7 @@
                 },
                 {
                   "branch": "wave.status === 'collected' || wave.status === 'verified'",
-                  "line": 731,
+                  "line": 742,
                   "name": "has",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/advance.js"
@@ -15407,7 +15667,7 @@
                 },
                 {
                   "branch": "ctx.atlasAndon?.length > 0",
-                  "line": 755,
+                  "line": 766,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
@@ -15481,7 +15741,7 @@
             {
               "calls": [
                 {
-                  "line": 602,
+                  "line": 608,
                   "name": "formatFixesSkippedSummary",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/fixes-skipped.js"
@@ -15489,7 +15749,7 @@
                 },
                 {
                   "branch": "wave.status === 'collected' || wave.status === 'verified'",
-                  "line": 731,
+                  "line": 742,
                   "name": "has",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/advance.js"
@@ -15497,7 +15757,7 @@
                 },
                 {
                   "branch": "ctx.atlasAndon?.length > 0",
-                  "line": 755,
+                  "line": 766,
                   "name": "pluralize",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/pluralize.js"
@@ -17093,17 +17353,19 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "dcf208a1c233b12424c575a7539d86aae780fac011e3b8c79968caf8c3eb5bd6",
+          "hash": "f036ed195c5a2992c9eedf025295bc9c711762ee97ee2363c08226fa593cd7c0",
           "importOrder": [
             "packages/dogfood-swarm/db/connection.js",
             "packages/dogfood-swarm/db/schema.js",
             "packages/dogfood-swarm/cli.js",
+            "packages/dogfood-swarm/lib/display-width.js",
             "packages/dogfood-swarm/test-support/strip-comments.js"
           ],
           "importsFiles": [
             "packages/dogfood-swarm/cli.js",
             "packages/dogfood-swarm/db/connection.js",
             "packages/dogfood-swarm/db/schema.js",
+            "packages/dogfood-swarm/lib/display-width.js",
             "packages/dogfood-swarm/test-support/strip-comments.js"
           ],
           "path": "packages/dogfood-swarm/f-a7c10cee-findings-status-filter.test.js",
@@ -18533,10 +18795,11 @@
         },
         {
           "exports": [
+            "backUpIncompleteEscape",
             "displayWidth",
             "sliceToDisplayWidth"
           ],
-          "hash": "1bf08ed8db9034f25ec6f1520d40a076993634d37cff81776d20a296cf2f3bdb",
+          "hash": "6753ecc55ecffd5dd84bb43c79482f4ea1f12b0d5ef1d7bbd4dbdbe3210711c3",
           "path": "packages/dogfood-swarm/lib/display-width.js"
         },
         {
@@ -19645,6 +19908,8 @@
           "entry": "renderDigest",
           "entryRule": 4,
           "exports": [
+            "dash",
+            "maxWidth",
             "renderDigest",
             "renderJson",
             "renderMarkdown",
@@ -19655,7 +19920,7 @@
             "renderVerifyFixedText",
             "shouldEmitFormat"
           ],
-          "hash": "c1fbd7e9fc2bd23ee939b8b2d42affa1bfec69fcb4507f8e588db84011640bc9",
+          "hash": "0e8a7300d647518099db63b3904a82629196eeea443b4b0ad7497458a7776948",
           "importsFiles": [
             "packages/dogfood-swarm/commands/lib/escape-reason.js",
             "packages/dogfood-swarm/lib/display-width.js"
@@ -19666,7 +19931,7 @@
               "calls": [
                 {
                   "branch": "fmt === 'text'",
-                  "line": 488,
+                  "line": 457,
                   "name": "displayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -19675,7 +19940,7 @@
                 },
                 {
                   "branch": "fmt === 'text'",
-                  "line": 488,
+                  "line": 457,
                   "name": "repeat",
                   "target": null,
                   "via": "underline"
@@ -19700,7 +19965,7 @@
                 },
                 {
                   "branch": "fmt === 'text'",
-                  "line": 431,
+                  "line": 400,
                   "name": "displayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -19709,7 +19974,7 @@
                 },
                 {
                   "branch": "fmt === 'text'",
-                  "line": 439,
+                  "line": 408,
                   "name": "sliceToDisplayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -19718,7 +19983,16 @@
                 },
                 {
                   "branch": "fmt === 'text'",
-                  "line": 475,
+                  "line": 408,
+                  "name": "backUpIncompleteEscape",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "truncate"
+                },
+                {
+                  "branch": "fmt === 'text'",
+                  "line": 444,
                   "name": "displayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -19750,7 +20024,7 @@
                   "via": "formatLoc"
                 },
                 {
-                  "line": 431,
+                  "line": 400,
                   "name": "displayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -19758,8 +20032,16 @@
                   "via": "truncate"
                 },
                 {
-                  "line": 439,
+                  "line": 408,
                   "name": "sliceToDisplayWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "truncate"
+                },
+                {
+                  "line": 408,
+                  "name": "backUpIncompleteEscape",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
                   },
@@ -19774,7 +20056,7 @@
             {
               "calls": [
                 {
-                  "line": 488,
+                  "line": 457,
                   "name": "displayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -19782,7 +20064,7 @@
                   "via": "underline"
                 },
                 {
-                  "line": 488,
+                  "line": 457,
                   "name": "repeat",
                   "target": null,
                   "via": "underline"
@@ -19804,7 +20086,7 @@
                   "via": "formatLoc"
                 },
                 {
-                  "line": 431,
+                  "line": 400,
                   "name": "displayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -19812,7 +20094,7 @@
                   "via": "truncate"
                 },
                 {
-                  "line": 439,
+                  "line": 408,
                   "name": "sliceToDisplayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -19820,7 +20102,15 @@
                   "via": "truncate"
                 },
                 {
-                  "line": 475,
+                  "line": 408,
+                  "name": "backUpIncompleteEscape",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "truncate"
+                },
+                {
+                  "line": 444,
                   "name": "displayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -19873,22 +20163,29 @@
             {
               "calls": [
                 {
-                  "line": 422,
+                  "line": 391,
                   "name": "escapeReasonForDisplay",
                   "target": {
                     "file": "packages/dogfood-swarm/commands/lib/escape-reason.js"
                   }
                 },
                 {
-                  "line": 431,
+                  "line": 400,
                   "name": "displayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
                   }
                 },
                 {
-                  "line": 439,
+                  "line": 408,
                   "name": "sliceToDisplayWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  }
+                },
+                {
+                  "line": 408,
+                  "name": "backUpIncompleteEscape",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
                   }
@@ -19902,7 +20199,7 @@
             {
               "calls": [
                 {
-                  "line": 451,
+                  "line": 420,
                   "name": "displayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -19917,14 +20214,14 @@
             {
               "calls": [
                 {
-                  "line": 475,
+                  "line": 444,
                   "name": "displayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
                   }
                 }
               ],
-              "exported": false,
+              "exported": true,
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "maxWidth"
@@ -19932,14 +20229,14 @@
             {
               "calls": [
                 {
-                  "line": 488,
+                  "line": 457,
                   "name": "displayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
                   }
                 },
                 {
-                  "line": 488,
+                  "line": 457,
                   "name": "repeat",
                   "target": null
                 }
@@ -19953,7 +20250,7 @@
               "calls": [
                 {
                   "branch": "fmt === 'text'",
-                  "line": 488,
+                  "line": 457,
                   "name": "displayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -19962,7 +20259,7 @@
                 },
                 {
                   "branch": "fmt === 'text'",
-                  "line": 488,
+                  "line": 457,
                   "name": "repeat",
                   "target": null,
                   "via": "underline"
@@ -19987,7 +20284,7 @@
                 },
                 {
                   "branch": "fmt === 'text'",
-                  "line": 431,
+                  "line": 400,
                   "name": "displayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -19996,7 +20293,7 @@
                 },
                 {
                   "branch": "fmt === 'text'",
-                  "line": 439,
+                  "line": 408,
                   "name": "sliceToDisplayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -20005,7 +20302,16 @@
                 },
                 {
                   "branch": "fmt === 'text'",
-                  "line": 475,
+                  "line": 408,
+                  "name": "backUpIncompleteEscape",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "truncate"
+                },
+                {
+                  "branch": "fmt === 'text'",
+                  "line": 444,
                   "name": "displayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -20037,7 +20343,7 @@
                   "via": "formatLoc"
                 },
                 {
-                  "line": 431,
+                  "line": 400,
                   "name": "displayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -20045,8 +20351,16 @@
                   "via": "truncate"
                 },
                 {
-                  "line": 439,
+                  "line": 408,
                   "name": "sliceToDisplayWidth",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "truncate"
+                },
+                {
+                  "line": 408,
+                  "name": "backUpIncompleteEscape",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
                   },
@@ -20061,7 +20375,7 @@
             {
               "calls": [
                 {
-                  "line": 488,
+                  "line": 457,
                   "name": "displayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -20069,7 +20383,7 @@
                   "via": "underline"
                 },
                 {
-                  "line": 488,
+                  "line": 457,
                   "name": "repeat",
                   "target": null,
                   "via": "underline"
@@ -20091,7 +20405,7 @@
                   "via": "formatLoc"
                 },
                 {
-                  "line": 431,
+                  "line": 400,
                   "name": "displayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -20099,7 +20413,7 @@
                   "via": "truncate"
                 },
                 {
-                  "line": 439,
+                  "line": 408,
                   "name": "sliceToDisplayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -20107,7 +20421,15 @@
                   "via": "truncate"
                 },
                 {
-                  "line": 475,
+                  "line": 408,
+                  "name": "backUpIncompleteEscape",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/display-width.js"
+                  },
+                  "via": "truncate"
+                },
+                {
+                  "line": 444,
                   "name": "displayWidth",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/display-width.js"
@@ -22382,7 +22704,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "27af5c50963a8ff1a9c608607513aeb0fa554efec56d64420d26d9e649e70d61",
+          "hash": "ed77787f29b0cc7cf52762560e1b7e6dabce16681ddf7dfc50a27f87f5f479df",
           "importOrder": [
             "packages/dogfood-swarm/db/connection.js",
             "packages/dogfood-swarm/lib/domains.js",
@@ -22390,14 +22712,18 @@
             "packages/dogfood-swarm/commands/collect.js",
             "packages/dogfood-swarm/commands/revalidate.js",
             "packages/dogfood-swarm/commands/status.js",
+            "packages/dogfood-swarm/commands/adjudicate.js",
+            "packages/dogfood-swarm/commands/resume.js",
             "packages/dogfood-swarm/commands/receipt.js",
             "packages/dogfood-swarm/lib/advance.js",
             "packages/dogfood-swarm/test-support/git-env.js"
           ],
           "importsFiles": [
+            "packages/dogfood-swarm/commands/adjudicate.js",
             "packages/dogfood-swarm/commands/collect.js",
             "packages/dogfood-swarm/commands/dispatch.js",
             "packages/dogfood-swarm/commands/receipt.js",
+            "packages/dogfood-swarm/commands/resume.js",
             "packages/dogfood-swarm/commands/revalidate.js",
             "packages/dogfood-swarm/commands/status.js",
             "packages/dogfood-swarm/db/connection.js",
@@ -22409,7 +22735,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "2bbe7852b5f8d4341feec8ac3696e42457aab7ee9ac155a640d7dd6ab9572140",
+          "hash": "33614ee3fadb8a8cbdccd797f1c517ab5e3f7163404cc975bf06ddc28307e4d2",
           "importOrder": [
             "packages/dogfood-swarm/db/connection.js",
             "packages/dogfood-swarm/cli.js"
@@ -22740,7 +23066,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "d4eb149853c9e303356edeab1e32a4d8082981ea59876eebabf299586e3e19be",
+          "hash": "0c504a857e426709ea52ee14347901f46707dad19151d1b5060077822c657aa2",
           "importsFiles": [
             "packages/dogfood-swarm/lib/findings-render.js"
           ],
@@ -23118,7 +23444,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "7d6c48377990aeb6478277a2a1410908c4494e70fa73b8cc8f2521a07e790a67",
+          "hash": "18989bfe79cfe8f3bc98ca6bef713159f36ef77430c6c65f36776d901382de8e",
           "importOrder": [
             "packages/dogfood-swarm/db/connection.js",
             "packages/dogfood-swarm/lib/domains.js",
@@ -23254,7 +23580,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "d26bd2952f4d66cd20015644441ea170df1b73a2ff6df7cda4c6e2a1985cfb72",
+          "hash": "b211b4a67f4589af778f5e6a733ff4f5b5b71fcbf9e6822260d9700d32e4d0e2",
           "importsFiles": [
             "packages/dogfood-swarm/db/connection.js",
             "packages/dogfood-swarm/lib/worktree.js",
@@ -23267,7 +23593,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "56a86f408e517b268af4f0895733838a3ca36d10a16a4461f7a30e468f30e456",
+          "hash": "228afadbeaee8eae5d086866d723d330e08c956704b8e11eded8acea8836a4cd",
           "importOrder": [
             "packages/dogfood-swarm/db/connection.js",
             "packages/dogfood-swarm/cli.js",
@@ -23290,14 +23616,15 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "e48ed9f3c06b5d41f5a203bcd3c5163fb0bc46e367b0857c215863b0e4fbd276",
+          "hash": "9b09658c66966d5083f637c2c0f4d3fd8962e9ac5bd2ed3935265cf0b77d0244",
           "importOrder": [
             "packages/dogfood-swarm/commands/lib/pluralize.js",
             "packages/dogfood-swarm/db/connection.js",
             "packages/dogfood-swarm/commands/collect.js",
             "packages/dogfood-swarm/commands/receipt.js",
             "packages/dogfood-swarm/commands/status.js",
-            "packages/dogfood-swarm/commands/history.js"
+            "packages/dogfood-swarm/commands/history.js",
+            "packages/dogfood-swarm/lib/display-width.js"
           ],
           "importsFiles": [
             "packages/dogfood-swarm/commands/collect.js",
@@ -23305,7 +23632,8 @@
             "packages/dogfood-swarm/commands/lib/pluralize.js",
             "packages/dogfood-swarm/commands/receipt.js",
             "packages/dogfood-swarm/commands/status.js",
-            "packages/dogfood-swarm/db/connection.js"
+            "packages/dogfood-swarm/db/connection.js",
+            "packages/dogfood-swarm/lib/display-width.js"
           ],
           "names": [
             "packages/dogfood-swarm/commands/rewind.js"
@@ -23842,7 +24170,7 @@
               "line": 162
             }
           ],
-          "hash": "a3076fc8f78b44e941ff6c0d52e2dd78c9b97616415d9f1e1657d915b2b8d399",
+          "hash": "e6cae0dcf7e441839774a6e0a3e228d22b1bc923ede65d3d87442e1e5083f308",
           "importsFiles": [
             "packages/findings/advise/index.js",
             "packages/findings/derive/index.js",
@@ -24633,7 +24961,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "f0f1ef65dd809aa17229c18e8cf13ff39e9f291f6029fefa7641a8b8c621dfc0",
+          "hash": "f461e861e6c388a15dc35aa1a011c4d6d4eb17d5ead1cf6a6b1550fee122b89d",
           "importNames": [
             {
               "form": "import",
@@ -53763,7 +54091,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "1755e88aa682cf59bc2ef5aa314b915564d6ab4151cf7c9d055367a17e0a7403",
+          "hash": "ddd9a1c33accb4e45bc908876d41d7744fe1fc24d90e939f20c356607c6766df",
           "path": "scripts/check-handbook-imagery.test.mjs",
           "testFramework": "node --test"
         },
@@ -55075,7 +55403,7 @@
           "path": "site/public/atlas/hero.webp"
         },
         {
-          "hash": "bd0ab6afb3063462bbcf8762d373da1705a191f2ad508229096a2f972dbef630",
+          "hash": "e2aadeda819e54f403c99897a58fab958c2316ea3889b2b4d4cdf635d7e467d8",
           "path": "site/public/atlas/index.html"
         },
         {
@@ -55108,11 +55436,11 @@
           "path": "site/public/atlas/render.js"
         },
         {
-          "hash": "0425016bca9e13b08bc48bab9d1f1d8632b10d102e7a88585426eb5a3c321c4c",
+          "hash": "4e701ef5a32cb26c8b857724244f2c94549cbde7ed6c03d63412cd6e32c3520e",
           "path": "site/public/dashboard/index.html"
         },
         {
-          "hash": "91ef41b30a86c7769a3a5aa4df36adf8fc05a29bbf1270defd53076c9ebda091",
+          "hash": "53a04e1cb91675cd60a95973514b20ac958aeca8df0b8aaa6916dd8a3562952e",
           "path": "site/public/diagrams/architecture.svg"
         },
         {
@@ -55124,7 +55452,7 @@
           "path": "site/public/logo.png"
         },
         {
-          "hash": "3de9e70d90b19e9909082b29b7065979e1102987a73d94f08c9e7875cadd021f",
+          "hash": "c1d3372bd078b8f1b4264203aa69598f1335b2210ed691b61d19f3870dee5b44",
           "path": "site/public/screenshots/verify-output.svg"
         },
         {
@@ -55169,7 +55497,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "a60e13c51cb38d54af95c67410cf5ae905fd3c5341a90ff63aacd2dedb61b693",
+          "hash": "11152ad64016483e997334af704e1f3e23a8965c15417d5626a7dfd54875f445",
           "path": "site/src/components/atlas-panel.test.mjs",
           "testFramework": "node --test"
         },
@@ -55219,7 +55547,7 @@
           "path": "site/src/content/docs/handbook/atlas.md"
         },
         {
-          "hash": "7d11ccfd84dc41672431b2466c00638a280bb2b834bdd1acb6f6a6a8c040b51b",
+          "hash": "ca3ec3301f7027b4eb86a3ff84b9b27733b5b7c0fa229f1dca26dbf4ab5bb409",
           "path": "site/src/content/docs/handbook/beginners.md"
         },
         {
@@ -55263,7 +55591,7 @@
           "path": "site/src/content/docs/handbook/recovery.md"
         },
         {
-          "hash": "aee87659ba657334cbc6f6e888bc910546a2b29dd688fc71c29b97c5678559db",
+          "hash": "f5d4042188ca6d03e2cc84549e1fb1368ae2b249129ff7882401cd16915e23dc",
           "path": "site/src/content/docs/handbook/state-machines.md"
         },
         {
@@ -55705,37 +56033,27 @@
             {
               "in": "parseArgs",
               "kind": "throw",
-              "line": 159
+              "line": 166
             },
             {
               "in": "parseArgs",
               "kind": "throw",
-              "line": 160
+              "line": 167
             },
             {
               "in": "parseArgs",
               "kind": "throw",
-              "line": 164
+              "line": 171
             },
             {
               "in": "parseArgs",
               "kind": "throw",
-              "line": 165
+              "line": 172
             },
             {
               "in": "parseArgs",
               "kind": "throw",
-              "line": 169
-            },
-            {
-              "in": "parseArgs",
-              "kind": "throw",
-              "line": 173
-            },
-            {
-              "in": "parseArgs",
-              "kind": "throw",
-              "line": 177
+              "line": 176
             },
             {
               "in": "parseArgs",
@@ -55745,89 +56063,99 @@
             {
               "in": "parseArgs",
               "kind": "throw",
-              "line": 186
+              "line": 184
             },
             {
               "in": "parseArgs",
               "kind": "throw",
-              "line": 195
+              "line": 187
             },
             {
               "in": "parseArgs",
               "kind": "throw",
-              "line": 198
+              "line": 193
+            },
+            {
+              "in": "parseArgs",
+              "kind": "throw",
+              "line": 202
+            },
+            {
+              "in": "parseArgs",
+              "kind": "throw",
+              "line": 205
             },
             {
               "in": "loadSubmission",
               "kind": "catch",
-              "line": 228
+              "line": 235
             },
             {
               "in": "loadSubmission",
               "kind": "throw",
-              "line": 229
+              "line": 236
             },
             {
               "in": "loadSubmission",
               "kind": "catch",
-              "line": 237
+              "line": 244
             },
             {
               "in": "loadSubmission",
               "kind": "throw",
-              "line": 238
+              "line": 245
             },
             {
               "in": "loadPolicyYaml",
               "kind": "throw",
-              "line": 282
+              "line": 289
             },
             {
               "in": "loadPolicies",
               "kind": "catch",
-              "line": 292
+              "line": 299
             },
             {
               "in": "loadPolicies",
               "kind": "throw",
-              "line": 293
+              "line": 300
             },
             {
               "in": "loadPolicies",
               "kind": "throw",
-              "line": 304
+              "line": 311
             },
             {
               "in": "loadPolicies",
               "kind": "catch",
-              "line": 335
+              "line": 342
             },
             {
               "in": "resolveProvenance",
               "kind": "throw",
-              "line": 372
+              "line": 379
             },
             {
               "in": "resolveProvenance",
               "kind": "throw",
-              "line": 380
+              "line": 387
             },
             {
               "in": "run",
               "kind": "catch",
-              "line": 507
+              "line": 514
             },
             {
               "in": "run",
               "kind": "catch",
-              "line": 524
+              "line": 531
             },
             {
               "kind": "catch",
-              "line": 569
+              "line": 576
             }
           ],
-          "hash": "e4d8cb53eb17c98fbf01c459d78a8f286550041636faade836ce20c33c623ad1",
+          "hash": "23093786d3b3f0a6e583646f7e4cc8d11acbba99155fa95196d10e360a767f02",
           "importNames": [
             {
               "form": "import",
@@ -55875,7 +56203,7 @@
             {
               "calls": [
                 {
-                  "line": 302,
+                  "line": 309,
                   "name": "validatePayload",
                   "target": {
                     "file": "packages/schemas/src/index.ts"
@@ -55891,7 +56219,7 @@
               "calls": [
                 {
                   "branch": "provenanceMode === 'github'",
-                  "line": 370,
+                  "line": 377,
                   "name": "provenanceForProvider",
                   "target": {
                     "file": "packages/verify/validators/provenance.js"
@@ -55906,7 +56234,7 @@
             {
               "calls": [
                 {
-                  "line": 440,
+                  "line": 447,
                   "name": "parseRejectionReason",
                   "target": {
                     "file": "packages/verify/index.js"
@@ -55921,7 +56249,7 @@
             {
               "calls": [
                 {
-                  "line": 483,
+                  "line": 490,
                   "name": "parseRejectionReason",
                   "target": {
                     "file": "packages/verify/index.js"
@@ -55936,7 +56264,7 @@
             {
               "calls": [
                 {
-                  "line": 302,
+                  "line": 309,
                   "name": "validatePayload",
                   "target": {
                     "file": "packages/schemas/src/index.ts"
@@ -55945,7 +56273,7 @@
                 },
                 {
                   "branch": "provenanceMode === 'github'",
-                  "line": 370,
+                  "line": 377,
                   "name": "provenanceForProvider",
                   "target": {
                     "file": "packages/verify/validators/provenance.js"
@@ -55953,14 +56281,14 @@
                   "via": "resolveProvenance"
                 },
                 {
-                  "line": 523,
+                  "line": 530,
                   "name": "verify",
                   "target": {
                     "file": "packages/verify/index.js"
                   }
                 },
                 {
-                  "line": 483,
+                  "line": 490,
                   "name": "parseRejectionReason",
                   "target": {
                     "file": "packages/verify/index.js"
@@ -55997,14 +56325,14 @@
                       "via": "lintOneFile"
                     }
                   ],
-                  "line": 556,
+                  "line": 563,
                   "name": "runLint",
                   "target": {
                     "file": "packages/verify/cli-lint.js"
                   }
                 },
                 {
-                  "line": 302,
+                  "line": 309,
                   "name": "validatePayload",
                   "target": {
                     "file": "packages/schemas/src/index.ts"
@@ -56013,7 +56341,7 @@
                 },
                 {
                   "branch": "provenanceMode === 'github'",
-                  "line": 370,
+                  "line": 377,
                   "name": "provenanceForProvider",
                   "target": {
                     "file": "packages/verify/validators/provenance.js"
@@ -56077,7 +56405,7 @@
                       }
                     }
                   ],
-                  "line": 523,
+                  "line": 530,
                   "name": "verify",
                   "target": {
                     "file": "packages/verify/index.js"
@@ -56085,7 +56413,7 @@
                   "via": "run"
                 },
                 {
-                  "line": 483,
+                  "line": 490,
                   "name": "parseRejectionReason",
                   "target": {
                     "file": "packages/verify/index.js"
@@ -56101,7 +56429,7 @@
           ]
         },
         {
-          "hash": "dbf0bd4565d71b371fde325dd3078f377f8213faf23ffba531c0b48670f31a82",
+          "hash": "e0651230e471adb413c3418d57698cc9cf97266b11ee1103e2f96a8c3038e369",
           "importsFiles": [
             "packages/verify/cli.js"
           ],
@@ -66295,7 +66623,7 @@
   ],
   "engine": "1.26.2",
   "generatedFrom": {
-    "commit": "9920ab99f5616b9830e482bb1bf04bd66345eedf",
+    "commit": "7df8a93f5551c12bb8803f4295f11d36b67b06f2",
     "tracked": 4402
   },
   "landings": [
