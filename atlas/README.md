@@ -1,16 +1,17 @@
 # testing-os: how it works
 
-Mapped at 2026-12-02 from commit 6c689d8 by Atlas 1.26.2.
+Mapped at 2026-12-02 from commit a785328 by Atlas 1.26.2.
 
 ## What this is
 
-23 parts, mostly JavaScript (1664 files), Python (253), TypeScript (227), Rust (100), GDScript (35), shell (20), HTML (16), C# (10), Astro (9), CSS (5) and PowerShell (2). Work enters through 14 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 12 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.
+23 parts, mostly JavaScript (1667 files), Python (253), TypeScript (227), Rust (100), GDScript (35), shell (20), HTML (16), C# (10), Astro (9), CSS (5) and PowerShell (2). Work enters through 14 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 12 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.
 
-## What changed since 2026-12-02 (b518af4)
+## What changed since 2026-12-02 (6c689d8)
 
-- packages/dogfood-swarm/lib/atlas.js is now also read by scripts/doc-drift-patterns.json.
-- dogfood-swarm was mixed and is now authored.
-- 5 files changed content, across 3 parts.
+- packages/report/build-submission.js is now also read by packages/report/cli.test.js.
+- packages/report/init.js is now also read by packages/report/cli.test.js.
+- policies/repos/ is now also read by packages/findings/lib/safe-yaml-load.js.
+- 3 files added and 118 changed content, across 11 parts.
 
 ## What comes in
 
@@ -47,7 +48,7 @@ Mapped at 2026-12-02 from commit 6c689d8 by Atlas 1.26.2.
 - **docker/Dockerfile** is read by scripts/docker-image.test.mjs (from tests).
 - **indexes/** is read by scripts/atlas-render.mjs and site/public/dashboard/index.html (found by text), and by 6 tests.
 - **package-lock.json** is read by 6 tests.
-- **policies/repos/** is read by packages/ingest/load-context.js, packages/portfolio/generate.js and packages/verify/cli.js, and by 8 tests.
+- **policies/repos/** is read by packages/findings/lib/safe-yaml-load.js, packages/ingest/load-context.js, packages/portfolio/generate.js and packages/verify/cli.js, and by 8 tests.
 - **records/** is read by packages/findings/README.md (found by text), packages/findings/derive/load-records.js, packages/ingest/rebuild-indexes.js and packages/portfolio/lib/compute-trends.js, and by 12 tests.
 - **reports/dogfood-portfolio.json** is read by 2 tests.
 
@@ -87,8 +88,8 @@ Mapped at 2026-12-02 from commit 6c689d8 by Atlas 1.26.2.
 - **verify** is imported by 2 parts (findings, ingest), and by 1 more only from tests; it sits on the path of 6 doors.
 - **dogfood-swarm** is imported by 2 parts (ingest, scripts), and by 1 more only from tests; it sits on the path of 4 doors.
 - **report** is imported by 1 part (dogfood-swarm) and sits on the path of 7 doors.
-- **indexes/** is written by ingest and read by ingest, portfolio, scripts and site, and by 5 tests; a hand edit reaches every reader.
 - **policies/repos/** is written by findings and read by findings, ingest, portfolio and verify, and by 8 tests; a hand edit reaches every reader.
+- **indexes/** is written by ingest and read by ingest, portfolio, scripts and site, and by 5 tests; a hand edit reaches every reader.
 
 ## What tends to change together
 
@@ -97,7 +98,7 @@ Mapped at 2026-12-02 from commit 6c689d8 by Atlas 1.26.2.
 
 2 files changed together with their own tests, as expected.
 
-Window: 180 days; a pair counts from 10 shared commits, since 39 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do.
+Window: 180 days; a pair counts from 10 shared commits, since 40 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do.
 
 ## What no test touches
 
@@ -142,14 +143,14 @@ Read those in order to follow one dogfood submission end to end.
 - 179 imports could not be resolved: `dogfood/scenarios/validate-scenarios.test.mjs` imports `js-yaml`, which is not declared; `fixtures/atlas/build-config/scripts/use.mjs` imports `../dist/index.js`, which a build generates; `fixtures/atlas/build-output/app/use.js` imports `@ws/bundle`, which is not declared; and 176 more.
 - 3 import sites name a path outside this repository, so what they load is not followed.
 - 13 files in fixtures use syntax the parser cannot read (fixtures/atlas/grammar-shapes/src/broken.ts, fixtures/atlas/grammars-rust-gdscript/scripts/broken.gd, fixtures/atlas/grammars-rust-gdscript/src/broken.rs and 10 more), so what they import is not known: a bare `&` in JSX text (1) and other syntax (12).
-- 11 writes and 37 reads use paths built at run time and are not named here.
+- 11 writes and 42 reads use paths built at run time and are not named here.
 - 6 writes go to places this repository does not track, so they are not listed as generated.
-- 82 writes and 676 reads go to a path their caller passes, not to this repository.
+- 82 writes and 674 reads go to a path their caller passes, not to this repository.
 - 61 reads go to the directory the command is run in, not to this repository.
 - 10 writes and 7 reads go to a temporary directory, not to this repository.
 - 2 writes and 8 reads go to the directory the command is run in (.github/, dogfood/, policy.example.yaml and 2 more places) or a path their caller passes, not to this repository.
 - 2 writes and 3 reads go to a temporary directory or a path their caller passes, not to this repository.
-- 29 commands are built at run time and not followed, 20 of them in tests.
+- 35 commands are built at run time and not followed, 24 of them in tests.
 - 1 file belongs to no part: packages/.gitkeep.
 - Readers marked (found by text) come from scanning unparsed files.
 - Release runs or checks 798 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 798.
