@@ -4,6 +4,30 @@ All notable changes to `testing-os` are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.27.0] - 2026-12-02
+
+### Added
+- **Native `Carbon` / `Hydrogen` / `Neon` subagent swarm protocol & mandatory Phase 10 closeout law (`swarms/PROTOCOL.md`, `#204`, `#205`):**
+  - Codifies the three-tier native subagent model (`Carbon` Studio Orchestrator + Swarm Coordinator, `Hydrogen` high-fan-out audit & mechanical amend lanes, `Neon` deep architectural & `feature-execute` lanes), retiring mandatory Clerk + Multi-LLM Jury wave ceremony while establishing deterministic `swarm verify` + real-entrypoint proof + Coordinator diff review as the sole wave verification gate.
+  - Bakes in the standing studio closeout law (**"Every swarm ends with a full treatment and release."**) across `swarms/PROTOCOL.md` (`Overview`, `Phase 9`, `Phase 10`, and `Coordinator Checklist`) and enables real-run `test` → `treatment` → `complete` promotions in `packages/dogfood-swarm/lib/advance.js` over an already-`advanced` final wave.
+- **Godot 4 headless verification adapter (`--adapter godot`, `#204`, `#205`):** `packages/dogfood-swarm/lib/verify/adapters/godot.js` auto-detects `project.godot`, resolves `GODOT_BIN` or `godot4` / `godot` on `PATH` without shell interpolation, runs `GUT` (`addons/gut/gut_cmdln.gd`) or `gdUnit4` (`addons/gdUnit4/bin/GdUnitCmdTool.gd`) when present, and falls back to `--headless --quit` load/parse smoke checks while stripping Godot's startup banner lines before scoring errors.
+- **External worktree root (`SWARM_WORKTREE_ROOT`) & `--isolate` workspace build-artifact provisioning (`#204`, `#205`):**
+  - `packages/dogfood-swarm/lib/worktree.js` honors `SWARM_WORKTREE_ROOT` so `--isolate` agent worktrees live outside the target repository tree when configured, and writes `.swarm/.gdignore` automatically whenever `project.godot` exists at the repository root.
+  - `createWorktree` copies workspace `packages/*/dist` build outputs into freshly created `--isolate` worktrees (`F-c156c466`) so parallel agent runs can import compiled TypeScript workspace packages immediately without per-worktree `tsc` steps.
+- **CLI version flags & 17-category `repo-knowledge` bridge (`#205`):**
+  - `atlas --version` / `-V` and `atlas-fleet --version` / `-V` (`F-b87c3b89`) print the package semver and exit `0`.
+  - `packages/dogfood-swarm/lib/persist/repoknowledge-bridge.js` maps all 17 canonical `AUDIT_CATEGORIES` cleanly without collapsing newer audit categories into `other` (`F-13e16b44`).
+
+### Changed
+- **Domain-scoped `priorContext` brief filtering (`F-c75319f0`, `#205`):** `packages/dogfood-swarm/commands/dispatch.js` scopes historical `priorContext` per domain during `audit` and `feature-audit` dispatches, eliminating cross-domain prompt bloat across parallel waves.
+- **Zero-grandfathered regression-pin milestone (`F-376b4577`, `#205`) & `unassigned: 0` in Atlas (`F-9ecaf020`, `#205`):** Drained the remaining grandfathered IDs so **`256/256` grandfathered pins in `scripts/grandfathered-pins.json` are now backed by live AST-verified `@pins` (`0` unpinned debt remaining, `502` total AST-verified `@pins`)**, and removed `packages/.gitkeep` so `atlas check` reports `unassigned: 0`.
+- **Stage D handbook & landing-page visual polish (`#205`):** Improved WCAG AA light/dark contrast tokens, responsive mobile table overflow, `@media print` handbook styling, and terminal/diagram SVG rendering across `site/`.
+
+### Fixed
+- **Permanent Ollama Cloud hard-refusal (`CLI_CLOUD_JURY_FORBIDDEN`, `#204`, `#205`):** `packages/dogfood-swarm/cli.js` and `packages/dogfood-swarm/lib/case-file/adjudicate.js` hard-refuse `--cloud`, `:cloud`, `*-cloud`, and `ollama.com` endpoints at parse and spec-build time so no invocation can ever incur cloud model spend.
+- **`swarm doctor` native SQLite ABI gate & test-preload environment hygiene (`#204`, `#205`):** `swarm doctor` reports `fail` (not `warn` or an uncaught crash) when `better-sqlite3` has a `NODE_MODULE_VERSION` ABI mismatch, and `scripts/lib/git-test-env.mjs` strips ambient `git --local-env-vars` (`GIT_DIR`, `GIT_WORK_TREE`, etc.) alongside `SWARM_DB` and `SWARM_WORKTREE_ROOT` so nested worktree or hook invocations never contaminate test suites (`5,972` workspace + `981` script tests passing).
+- **Windows worktree & test-directory teardown resilience (`F-35fe85d0`, `#205`):** Hardened `forceRemoveDir`, `Atomics.wait` lock retries, and `rmdirEmptyWithRetry` with actionable `[STRANDED]` error details so transient Windows handle locks during parallel wave collection clean up deterministically.
+
 ## [1.26.2] - 2026-12-01
 
 - chore(release): re-affirm `SHIP_GATE.md`, `SCORECARD.md`, `CLAUDE.md`, and `README.md` version stamps for `v1.26.2` lockstep npm/GHCR publish (carrying all `v1.26.1` fixes `#190`–`#203`)

@@ -19,31 +19,31 @@
 
 **AI時代におけるテスト用のオペレーティングシステム**
 
-*AIによるソフトウェア支援のためのプロトコル、証拠ストア、および学習ループ。*
+*AIによる支援を受けたソフトウェアのためのプロトコル、証拠ストア、および学習ループ。*
 
 <!-- version:start -->
-**v1.26.0** — 現在のリリース。変更点は[CHANGELOG.md](CHANGELOG.md)を参照してください。
+**v1.27.0** — 最新のリリース。変更点は[CHANGELOG.md](CHANGELOG.md)を参照。
 <!-- version:end -->
 
 📖 **[ハンドブックを読む →](https://dogfood-lab.github.io/testing-os/handbook/)**
 
-</div
+</div>
 
 ---
 
 ## これは何ですか
 
-`testing-os`は、AIネイティブなワークフローで、リポジトリの実際のテスト証拠を記録、検証し、そこから学習します。リポジトリを指定すると、すべてのテスト実行は、信頼できるProvenance（来歴）が確認されたレコードになります。これは、自己申告による合格ではありません。
+`testing-os`は、AIネイティブなワークフローで、リポジトリの実際のテスト証拠を記録、検証し、そこから学習します。リポジトリを指し示すと、すべてのテスト実行は、信頼できるProvenance（来歴）が確認されたレコードになります。これは、自己申告による合格ではありません。
 
 得られるもの：
 
-- **Provenance（来歴）が確認されたレコード。**すべての提出物は、受け入れられる前に、実際のCI実行にバインドされます（キーレスで、プロバイダー自身のIDを使用）。その結果、改ざんが可能な、追加のみが許可された証拠ストアではなく、誠実なチェックとなります。
-- **制御可能なポリシー契約。**YAMLで「検証済み」と見なすものを宣言します。これは、境界が定められた、評価のない述語DSL（`field`/`op`/`value` + `all`/`any`/`not`/`implies`）であり、リポジトリ全体で強制することができます。ポリシーは、`dogfood-verify lint`を使用して、リリース前にLint（静的解析）を実行します。
-- **並列エージェントスウォームプロトコル。**コードベースに対してマルチエージェント監査を実行し、次に生の調査結果を再利用可能なパターンとドクトリンに変換します。
+- **Provenance（来歴）が確認されたレコード。**すべての提出物は、受け入れられる前に、実際のCI実行にバインドされます（プロバイダー自身のIDによる、キーレス）。その結果、改ざんが検知可能な、追記専用の証拠ストアとなり、単なる「合格」のチェックマークではありません。
+- **制御可能なポリシー契約。**YAMLで「検証済み」と見なすものを宣言します。これは、境界が定められた、評価を含まない述語DSL（`field`/`op`/`value` + `all`/`any`/`not`/`implies`）であり、リポジトリ全体でそれを強制します。ポリシーをリリースする前に、`dogfood-verify lint`でポリシーをLint（静的解析）します。
+- **並列エージェントスウォームプロトコル。**コードベースに対してマルチエージェント監査を実行し、次に生の調査結果を再利用可能なパターンと教義に変換します。
 - **ライブステータスサーフェス。**リポジトリごとのレコード、インデックス、およびステータスバッジはすべて、1つの証拠ストアから提供されます。
-- **リポジトリの動作方法を示すページ。**Atlasは、リポジトリのワークフローとマニフェスト、実行するツール、インポート、書き込み、および履歴を読み取り、`atlas/README.md`を書き込みます。つまり、何が入ってくるか、何が実行されるか、どこに保存されるか、誰がそれを読み取るか、何が何に影響を与えるか、前回から何が変更されたか、どこから始めるかを示します。そこに書かれている文章は、人が書いたものではありません。`atlas check`は、マップがコードと一致しなくなった場合にCIを失敗させます。`atlas explain`は、ファイル、ディレクトリ、またはシステム内の部分が何であるかを説明します。`atlas mcp`は、エージェントがセッション中に同じ質問をマップに尋ねることを可能にします。そして、すべてのプルリクエストには、構造的なデルタがコメントとして追加されます。`atlas check`は、通知として、ジョブがツールが受け入れないNodeバージョンをピンしている場合、またはジョブのプラットフォームにネイティブバインディングが含まれていないロックファイルから`npm ci`を実行する場合にも通知します。また、そのアップストリームのクローンには、より新しいマップがどのrefにあるかが通知されます。
+- **リポジトリの動作を説明するページ。**Atlasは、リポジトリのワークフローとマニフェスト、実行するツール、インポート、書き込み、および履歴を読み取り、`atlas/README.md`を書き込みます。つまり、何が入力され、何が実行され、どこに保存され、誰が読み取り、何が何に影響を与え、前回から何が変更され、どこから開始するかです。そこに書かれた文は、誰かが書いたものではありません。`atlas check`は、マップがコードと一致しなくなった場合にCIを失敗させます。`atlas explain`は、ファイル、ディレクトリ、またはパーツがシステム内で何であるかを回答します。`atlas mcp`は、エージェントがセッション中に同じ質問をマップに尋ねることを可能にし、すべてのプルリクエストには、構造的なデルタがコメントとして追加されます。`atlas check`は、ジョブがツールが受け入れないNodeバージョンをピン留めした場合、またはジョブのプラットフォームにネイティブバインディングが含まれていないロックファイルから`npm ci`を実行した場合に、通知として伝えます。また、そのアップストリームの背後にあるクローンには、新しいマップが含まれているrefが通知されます。
 
-これは、[Dogfood Lab](https://github.com/dogfood-lab)組織の主要なモノリポジトリであり、8つの`@dogfood-lab/*`パッケージが、1つの`swarm`CLIと1つの`atlas`CLIで連携しています。
+これは、[Dogfood Lab](https://github.com/dogfood-lab)組織の主要なモノリポジトリであり、1つの`swarm` CLIと1つの`atlas` CLIの背後には、8つの`@dogfood-lab/*`パッケージがあります。
 
 ## クイックスタート
 
@@ -52,11 +52,11 @@ npm install -g @dogfood-lab/dogfood-swarm
 swarm --help
 ```
 
-独自のレポジトリのテスト証拠をここに記録したいですか？**[`examples/`スターターキット](examples/)**を使用すると、5分で開始できます（`dogfood-report`は提出物をビルドします。`dogfood-init`はワークフローを構築します）。オペレーターガイド、CLIリファレンス、スキーマリファレンス、および統合レシピは、**[ハンドブック](https://dogfood-lab.github.io/testing-os/handbook/)**にあります。バージョンごとの詳細は、[CHANGELOG.md](CHANGELOG.md)にあります。
+独自のリポジトリのテスト証拠をここに記録したいですか？**[`examples/`スターターキット](examples/)**を使用すると、5分で開始できます（`dogfood-report`は提出物をビルドし、`dogfood-init`はワークフローを構築します）。オペレーターガイド、CLIリファレンス、スキーマリファレンス、および統合レシピは、**[ハンドブック](https://dogfood-lab.github.io/testing-os/handbook/)**にあります。バージョンごとの詳細は、[CHANGELOG.md](CHANGELOG.md)にあります。
 
 ## プライベート環境で実行する
 
-パブリックサイトは、Atlasを採用したすべてのパブリックリポジトリをレンダリングします。マシンから出さないようにする必要があるリポジトリの場合、同じエンジンは、永続的なメモリを持つコンテナとして提供されます。
+パブリックサイトは、Atlasを採用したすべてのパブリックリポジトリをレンダリングします。マシンから出さない必要があるリポジトリの場合、同じエンジンは、永続的なメモリを持つコンテナとして提供されます。
 
 ```bash
 mkdir -p atlas-data repos
@@ -64,38 +64,38 @@ cp docker/fleet.example.yml atlas-data/fleet.yml   # list your repositories, by 
 docker compose -f docker/compose.example.yml up -d
 ```
 
-`./atlas-data` is the memory: `fleet.yml`, every render, each repository's history and the state. The service maps once at start when the memory is empty, then on the schedule in `fleet.yml`, and serves the fleet list at `http://127.0.0.1:8080/`, each page at `/?repo=owner/name`, and an index for agents at `/llms.txt`. Nothing leaves the container except git fetches of the repositories you listed; deleting `./atlas-data` is the only way to forget. The same image runs the CLI on one repository: `docker run --rm -v "$PWD:/repo" ghcr.io/dogfood-lab/atlas map`. Run commands and the file shapes are in [`docker/README.md`](docker/README.md).
+`./atlas-data`はメモリです。具体的には、`fleet.yml`、レンダリングのたびに、各リポジトリの履歴と状態が保存されます。 このサービスは、起動時にメモリが空の状態であるときに一度マップを作成し、その後、`fleet.yml`でスケジュールに従って、艦隊リストを`http://127.0.0.1:8080/`、各ページを`/?repo=owner/name`、エージェントのインデックスを`/llms.txt`で提供します。 指定したリポジトリに対する Git のフェッチ操作以外は、コンテナから何も出力されません。したがって、`./atlas-data` を削除することだけが、それらを完全に削除する方法です。 同じイメージを使用して、あるリポジトリ上でCLIを実行します：`docker run --rm -v "$PWD:/repo" ghcr.io/dogfood-lab/atlas map`。 コマンドを実行すると、ファイルの構造が[`docker/README.md`](docker/README.md)に表示されます。
 
 ## 脅威モデル
 
-testing-osは、`mcp-tool-shop-org/*`と`dogfood-lab/*`の下にある信頼できるGitHubリポジトリから、`repository_dispatch`を介して送信されたdogfood提出物を処理します。検証者は、CIのProvenance（来歴）を必要とします。主張された実行IDは、プロバイダーのAPIを介して確認され、形状が不正、参照が欠落している、またはポリシーの主張が無効な提出物は拒否されます。
+testing-osは、`mcp-tool-shop-org/*`と`dogfood-lab/*`の下にある信頼できるGitHubリポジトリから、`repository_dispatch`を介して送信されたdogfood提出物を処理します。検証者は、CIのProvenance（来歴）を必要とします。主張された実行IDは、プロバイダーのAPIを介して確認され、形状が正しくない、参照が欠落している、またはポリシーの主張が無効な提出物は拒否されます。
 
-**Provenance（来歴）が認証です。**`github`の提出物について、検証者は、主張されたGitHub Actions実行が実際に存在すること（GitHub API）を確認し、提出物の`repo`と`commit_sha`をその確認された実行にバインドします。これは、ライブでキーレスのチェックであり、GitHub自身のOIDC IDに根ざしているため、レコードは、実際には発生しなかった実行またはコミットを証明することはできません。**GitLab CI**は、オプションでサポートされています（`source.provider: gitlab`）。GitLabの提出物は、検証者が非GitHubホストを呼び出す唯一のケースであり（`gitlab.com/api`）、それも`gitlab`の提出物に対してのみです。
+**Provenance（来歴）は、認証です。**`github`提出物について、検証者は、主張されたGitHubActionsの実行が実際に存在すること（GitHubAPI）を確認し、提出物の`repo`と`commit_sha`をその確認された実行にバインドします。これは、ライブでキーレスのチェックであり、GitHub自身のOIDC IDに根ざしているため、レコードは、実際には発生しなかった実行またはコミットを証明することはできません。**GitLabCI**は、オプションで有効にできます（`source.provider: gitlab`）。GitLab提出物は、検証者が非GitHubホストを呼び出す唯一のケースであり、それは`gitlab.com/api`に対してのみであり、また`gitlab`提出物に対してのみです。
 
-**Record integrity is tamper-EVIDENT, not tamper-proof.** Every persisted record carries an `integrity` block (`submission_digest` + `prev_digest`) forming an append-only hash chain that `node packages/ingest/run.js --verify-chain` validates fully offline — detecting out-of-band tampering, disk corruption, and partial restores. Stub provenance, which confirms any claim without an API call, exists for local development only: it is refused in CI, and it writes a record only under an explicitly named `INGEST_REPO_ROOT`, so a stub record cannot enter this repository's own chain. The chain does **not** defend against the ingest credential itself, which can rewrite both a record and the chain; closing that needs an anchor outside the writer's control. An **optional, off-by-default XRPL anchor** (`node packages/ingest/run.js --anchor-*`) witnesses the chain head to the public XRP Ledger, making any truncation or rewrite below an anchored point detectable — the second disclosed non-GitHub call, and only when an operator enables it.
+**レコードの整合性は、改ざんが検知可能であり、改ざんが不可能ではありません。**永続化されたすべてのレコードには、`integrity`ブロック（`submission_digest` + `prev_digest`）が含まれており、これは追記専用のハッシュチェーンを形成し、`node packages/ingest/run.js --verify-chain`はオフラインで完全に検証します。これにより、外部からの改ざん、ディスクの破損、および部分的な復元が検出されます。ローカル開発でのみ、API呼び出しなしで任意の主張を検証する、スタブProvenanceが存在します。これはCIでは拒否され、明示的に名前が付けられた`INGEST_REPO_ROOT`の下でのみレコードを書き込むため、スタブレコードはこのリポジトリ自体のチェーンに入ることができません。チェーンは、レコードとチェーンの両方を書き換えることができるインジェスト資格情報自体に対しては防御しません。それを閉じるには、書き込み者の制御外にあるアンカーが必要です。**オプションで、デフォルトでは無効になっているXRPLアンカー**（`node packages/ingest/run.js --anchor-*`）は、チェーンのヘッダーをパブリックXRP Ledgerに記録し、アンカーポイントより下の任意の切り捨てまたは書き換えを検出できるようにします。これは、開示された2番目の非GitHub呼び出しであり、オペレーターがそれを有効にした場合にのみ行われます。
 
-**テスト環境がアクセスする内容：** 各`repository_dispatch`ペイロード内の送信JSON、およびこのリポジトリ内の`policies/`、`fixtures/`、`records/`、`indexes/`、および`dogfood/roadmap/`（最後のものは、オペレーターによって呼び出された`swarm roadmap compile`によってのみ書き込まれ、自動化されたインジェストパスによって書き込まれることはありません）、プロビナンス検証のための`api.github.com`へのアウトバウンド呼び出し、および`github`の送信のみに対して、送信リポジトリのコミットされた時点での`dogfood/scenarios/<scenario_id>.yaml`の読み取り専用フェッチ（シナリオ定義は、必須ステップの強制に使用され、使用前にサイズ制限とスキーマ検証が行われ、ファイルが存在しない場合は、そのチェックは実行されず、目に見える警告が表示されます）。
+**テスト対象となるもの：** 各ペイロードに含まれる送信JSON、このリポジトリ内の`repository_dispatch`、`policies/`、`fixtures/`、`records/`、`indexes/`、および`dogfood/roadmap/`（最後のものは、オペレーターが呼び出した`swarm roadmap compile`によってのみ書き込まれ、自動化された取り込みパスによって書き込まれることはありません）。また、信頼性検証のために`api.github.com`に送信されるリクエスト、および（`github`の送信の場合のみ）送信リポジトリの、検証済みのコミットにおける`dogfood/scenarios/<scenario_id>.yaml`の読み取り専用での取得（これは、必須ステップの強制に使用されるシナリオ定義であり、使用前にサイズ制限とスキーマ検証が行われ、ファイルが存在しない場合は、そのチェックが実行されず、警告が表示されます）。
 
-**テスト環境がアクセスしない内容：** 宣言された`dogfood/scenarios/`定義ファイルを超えた、消費者のソースコード、消費者のリポジトリ内のディスパッチエンベロープを超えたシークレット、またはこのリポジトリのワーキングツリー外のすべてのもの。
+**testing-os が対象としないもの:** 宣言された `dogfood/scenarios/` 定義ファイルを超えた、消費者のソースコード、送信エンベロープを超えた、消費者のリポジトリ内の機密情報、またはこのリポジトリのワーキングツリー外のあらゆるもの。
 
-**検出状態の遷移は、証拠となるものであり、付録専用です。** スウォーム制御プレーンのクローズ動詞（`swarm reopen`、`swarm close`）には、明示的な理由、証拠、およびオペレーターによるクローズの場合は、宣言された検証モードが必要です。すべての遷移は、実行された権限を記録する不変の`finding_events`行を書き込みます。自動化されたパスで、陳腐化に基づいて検出をクローズしたり、予測によって再開したりすることはできず、どの動詞もイベント履歴を書き換えることはできません。誤って使用された認証情報は、遷移を追加できますが、各追加自体が記録されます。
+**検出状態の遷移は証拠となるものであり、追加のみが可能です。** スウォーム制御プレーンのクローズ動詞（`swarm reopen`、`swarm close`）には、明示的な理由、証拠、および（オペレーターのクローズの場合）宣言された検証モードが必要です。すべての遷移は、実行主体を記録する不変の `finding_events` 行を書き込みます。自動化されたパスで、検出が古くなった場合にクローズしたり、予測によって再開したりすることはできません。また、どの動詞もイベント履歴を書き換えることはできません。誤って使用された認証情報は遷移を追加できますが、各追加はそれ自体が記録されます。
 
-**ネットワークの範囲。** デフォルトでは、唯一の送信先は`api.github.com`（読み取り専用：プロビナンスの確認 + 上記のシナリオ定義のフェッチ）です。例外は2つあり、どちらもオプトインであり、上記で開示されています。GitLabプロバイダーによる送信（`gitlab.com/api`）、およびオペレーターによって有効になったXRPLアンカーの実行です。**テレメトリや分析は行いません。このコードベースは、外部に情報を送信しません。上記の2つのオプトインパスがない場合、GitHubを超えてネットワークの範囲を公開することはありません。** 受信ワークフローは、このリポジトリのみにスコープされた`contents: write`で実行されます。
+**ネットワークの露出範囲。** デフォルトでは、唯一の送信先は `api.github.com` です（読み取り専用：プロビナンスの確認 + 上記のシナリオ定義の取得）。例外は2つあり、どちらもオプトインであり、上記で説明されています。それは、GitLab プロバイダーからの送信（`gitlab.com/api`）、およびオペレーターによって有効化された XRPL アンカーの実行です。**テレメトリや分析は行いません。このコードベースは、外部に情報を送信しません。上記の2つのオプトインパスがない場合、GitHub を超えるネットワークの露出範囲はありません。** 受信ワークフローは、このリポジトリのみにスコープされた `contents: write` で実行されます。
 
 ## パッケージ
 
 | パッケージ | ソース | 目的 |
 |---------|--------|---------|
-| `@dogfood-lab/schemas` | TypeScript | 8つのJSONスキーマ（記録、検出、パターン、推奨事項、教義、ポリシー、シナリオ、送信）。 |
-| `@dogfood-lab/verify` | JS | 中央の送信バリデーター。送信は、保存される前にここを通過します。 |
+| `@dogfood-lab/schemas` | TypeScript | 8つのJSONスキーマ（レコード、検出、パターン、推奨事項、ドクトリン、ポリシー、シナリオ、送信）。 |
+| `@dogfood-lab/verify` | JS | 中央の送信バリデーター。送信は、永続化される前にここを通過します。 |
 | `@dogfood-lab/findings` | JS | 検出コントラクト + 派生/レビュー/合成/アドバイスのパイプライン。 |
-| `@dogfood-lab/ingest` | JS | パイプラインのグルー：ディスパッチ → 検証 → 永続化 → インデックス作成。 |
+| `@dogfood-lab/ingest` | JS | パイプラインの連携：送信 → 検証 → 永続化 → インデックス作成。 |
 | `@dogfood-lab/report` | JS | ソースリポジトリの送信ビルダー。 |
 | `@dogfood-lab/portfolio` | JS | クロスリポジトリのポートフォリオジェネレーター。 |
-| `@dogfood-lab/dogfood-swarm` | JS | 10段階の並列エージェントプロトコル + SQLite制御プレーン + `swarm`バイナリ。 |
-| `@dogfood-lab/atlas` | JS | リポジトリを読み取り、その動作方法を記述したページを書き込みます（`atlas/README.md`）。`atlas check`は、CIでマップをゲートし、`atlas mcp`はそれからエージェントに応答します。兄弟依存関係はありません。任意のレポジトリで実行できます。 |
+| `@dogfood-lab/dogfood-swarm` | JS | 10段階の並列エージェントプロトコル + SQLite 制御プレーン + `swarm` バイナリ。 |
+| `@dogfood-lab/atlas` | JS | リポジトリを読み取り、その動作方法を記述したページを書き込みます（`atlas/README.md`）。`atlas check` は、CIでマップをゲートし、`atlas mcp` はそれからエージェントに応答します。相互依存関係はありません。任意のレポジトリで実行できます。 |
 
-**独立性を維持しながら、公開APIを通じて統合する** 兄弟のテストツール：[`shipcheck`](https://github.com/mcp-tool-shop-org/shipcheck)、[`repo-knowledge`](https://github.com/mcp-tool-shop-org/repo-knowledge)、[`ai-eyes-mcp`](https://github.com/mcp-tool-shop-org/ai-eyes-mcp)、[`taste-engine`](https://github.com/mcp-tool-shop-org/taste-engine)、[`style-dataset-lab`](https://github.com/mcp-tool-shop-org/style-dataset-lab)。
+公開されたAPIを介して統合されるが、独立性を維持する、関連するテストツール：[`shipcheck`](https://github.com/mcp-tool-shop-org/shipcheck)、[`repo-knowledge`](https://github.com/mcp-tool-shop-org/repo-knowledge)、[`ai-eyes-mcp`](https://github.com/mcp-tool-shop-org/ai-eyes-mcp)、[`taste-engine`](https://github.com/mcp-tool-shop-org/taste-engine)、[`style-dataset-lab`](https://github.com/mcp-tool-shop-org/style-dataset-lab)。
 
 ## レイアウト
 
@@ -126,13 +126,13 @@ npm test            # vitest for schemas, node --test for the rest
 npm run verify      # version-sync + doc-drift + regression-pin gates + build + tests (canonical pre-commit check — NOT the same as build && test)
 ```
 
-Node ≥ 22が必要です。CIマトリックスは、`ubuntu-latest`でNode 22 + 24を実行し、ローカルでNode 25で検証します。
+Node ≥ 22 が必要です。CIマトリックスは、Node 22 + 24 を `ubuntu-latest` で実行し、ローカルでは Node 25 で検証します。
 
-**サポートされているファイルシステム：** APFS、HFS+、ext4（CIベースライン）、NTFS — POSIX `link(2)`を実装しているもの。**サポートされていません：** exFAT、FAT32。[`packages/findings/lib/file-lock.js`](packages/findings/lib/file-lock.js)のファイルロックCASは、アトミックな公開にハードリンクセマンティクスを必要とします。exFATでは、`linkSync`は`ENOTSUP`をスローします（静かにではなく、大きな警告を表示します）。一般的な落とし穴：クロスプラットフォームの外部SSDは、多くの場合、exFATでフォーマットされています。リポジトリをローカルのAPFS/HFS+にクローンしてください。完全なSession G検証マトリックスについては、[`docs/m5-validation-2026-04-29.md`](docs/m5-validation-2026-04-29.md)を参照してください。
+**サポートされているファイルシステム:** APFS、HFS+、ext4（CIのベースライン）、NTFS — POSIX `link(2)` を実装しているもの。**サポート対象外:** exFAT、FAT32。[`packages/findings/lib/file-lock.js`](packages/findings/lib/file-lock.js) のファイルロックCASは、アトミックな公開のためにハードリンクセマンティクスを必要とします。exFAT では、`linkSync` が `ENOTSUP` をスローします（静かにではなく、大音量で）。一般的な落とし穴：クロスプラットフォームの外部SSDは、多くの場合 exFAT でフォーマットされています。代わりに、リポジトリをローカルのAPFS/HFS+にクローンしてください。[`docs/m5-validation-2026-04-29.md`](docs/m5-validation-2026-04-29.md) を参照して、完全なSession G検証マトリックスを確認してください。
 
 ## バージョン管理
 
-All `@dogfood-lab/*` packages bump together — one number across the monorepo. Seven packages publish to npm under `@dogfood-lab` at v1.26.0 in lockstep (`schemas`, `verify`, `report`, `ingest`, `findings`, `dogfood-swarm`, `atlas`); the eighth, `@dogfood-lab/portfolio`, stays internal. The version line near the top of this README is auto-stamped from `package.json` via [`scripts/sync-version.mjs`](scripts/sync-version.mjs) on every `npm run build`.
+すべての `@dogfood-lab/*` パッケージは、まとめてバージョンアップされます。つまり、モノリポジトリ全体で1つの番号が変更されます。7つのパッケージは、v1.27.0 でロックステップで `@dogfood-lab` に公開されます（`schemas`、`verify`、`report`、`ingest`、`findings`、`dogfood-swarm`、`atlas`）。8番目のパッケージである `@dogfood-lab/portfolio` は、内部で使用されます。このREADMEの最上部近くにあるバージョン行は、すべての `npm run build` で [`scripts/sync-version.mjs`](scripts/sync-version.mjs) を介して `package.json` から自動的にタイムスタンプされます。
 
 ## ライセンス
 
@@ -142,8 +142,8 @@ All `@dogfood-lab/*` packages bump together — one number across the monorepo. 
 
 <div align="center">
 
-**[ハンドブック](https://dogfood-lab.github.io/testing-os/handbook/)** · **[すべてのリポジトリ](https://github.com/orgs/dogfood-lab/repositories)** · **[プロファイル](https://github.com/dogfood-lab)**
+**[ハンドブック](https://dogfood-lab.github.io/testing-os/handbook/)** · **[すべてのリポジトリ](https://github.com/orgs/dogfood-lab/repositories)** · **[プロフィール](https://github.com/dogfood-lab)**
 
-*まず食べて、次に送信する。*
+*まず食べる。次にリリースする。*
 
-</div
+</div>

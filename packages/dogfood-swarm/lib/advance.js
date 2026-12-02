@@ -84,8 +84,18 @@ export function checkGates(db, runId) {
   `).get(runId);
   if (!wave) return { verdict: 'BLOCK', gates: [], reason: 'No waves found' };
 
-  const phaseInfo = PHASE_MAP[wave.phase];
-  if (!phaseInfo) return { verdict: 'BLOCK', gates: [], reason: `Unknown phase: ${wave.phase}` };
+  // `test` and `treatment` are non-dispatchable run statuses (lib/phases.js
+  // RUN_STATUSES): promoting `feature-audit → test` marks the final wave
+  // `advanced` and sets `runs.status = 'test'`, with no new wave ever
+  // dispatched for Phase 9 (`test`) or Phase 10 (`treatment`). Key on
+  // `run.status` ONLY when the run sits at `test` or `treatment` over an
+  // already-`advanced` wave so dispatchable phases still hard-block double
+  // advance (`Unexpected wave status: advanced`) and `complete` stays terminal.
+  const isRunStatusPhase =
+    (run.status === 'test' || run.status === 'treatment') && wave.status === 'advanced';
+  const effectivePhase = isRunStatusPhase ? run.status : wave.phase;
+  const phaseInfo = PHASE_MAP[effectivePhase];
+  if (!phaseInfo) return { verdict: 'BLOCK', gates: [], reason: `Unknown phase: ${effectivePhase}` };
 
   // Read the LATEST agent_run per (wave_id, domain_id). After `swarm resume`
   // runs, the wave gains a new agent_run row per redispatched domain (resume.js
@@ -113,7 +123,10 @@ export function checkGates(db, runId) {
   // audit trail were the same defect: verdicts computed from a truncated
   // gate set. Each gate now carries its own `overridable` flag so advance()
   // can mask ONLY individually-overridable failures.
-  const waveGate = { ...checkWaveStatus(wave), overridable: false };
+  const waveGate = {
+    ...checkWaveStatus(wave, { allowAdvancedRunStatus: isRunStatusPhase, runStatus: run.status }),
+    overridable: false,
+  };
   const agentGate = { ...checkAgentCompletion(agents), overridable: false };
   const violationGate = { ...checkViolations(db, runId), overridable: true };
   const verifyGateRaw = checkVerification(db, wave);
@@ -121,7 +134,7 @@ export function checkGates(db, runId) {
   // NON-overridable verification failure; a plain failed receipt stays
   // overridable (matches the pre-fix BLOCK/overridable:true branch).
   const verifyGate = { ...verifyGateRaw, overridable: verifyGateRaw.verdict !== 'VERIFY' };
-  const findingGate = { ...checkFindingSeverity(db, runId, wave.phase), overridable: true };
+  const findingGate = { ...checkFindingSeverity(db, runId, effectivePhase), overridable: true };
   // v9: the cross-family jury gate. ADVISORY — evidence, not law — so it is
   // overridable: an absent adjudication does not block (like verification), and a
   // present NON-corroborate verdict blocks only until Director disposition
@@ -147,7 +160,7 @@ export function checkGates(db, runId) {
   if (!verifyGate.passed && verifyGate.verdict === 'VERIFY') {
     return { verdict: 'VERIFY', nextPhase: null, gates, overridable: false, reason: verifyGate.reason };
   }
-  if (!findingGate.passed && FINDING_GATED_PHASES.has(wave.phase)) {
+  if (!findingGate.passed && FINDING_GATED_PHASES.has(effectivePhase)) {
     // Findings need amending — go to amend phase
     return {
       verdict: 'AMEND',
@@ -241,13 +254,18 @@ export function recordPromotion(db, runId, waveId, fromPhase, toPhase, opts) {
     // outcome; the wave_state_events row below records the wave-status
     // transition itself with the promotion id in the reason for forensic
     // linkage. Legal source states are 'collected' (verify skipped or not yet
-    // run) and 'verified' (verify passed).
-    transitionWave(
-      db,
-      waveId,
-      'advanced',
-      `advance: promotion #${promotionId} ${fromPhase} → ${toPhase}`
-    );
+    // run) and 'verified' (verify passed). When promoting across run-only
+    // statuses (`test → treatment`, `treatment → complete`) the final wave was
+    // already transitioned to terminal `advanced` at `feature-audit → test`.
+    const waveRow = db.prepare('SELECT status FROM waves WHERE id = ?').get(waveId);
+    if (!waveRow || waveRow.status !== 'advanced') {
+      transitionWave(
+        db,
+        waveId,
+        'advanced',
+        `advance: promotion #${promotionId} ${fromPhase} → ${toPhase}`
+      );
+    }
 
     // Update run status
     if (toPhase === 'complete') {
@@ -327,15 +345,19 @@ export function advance(db, runId, opts = {}) {
   const gateResult = checkGates(db, runId);
 
   if (gateResult.verdict === 'ADVANCE') {
+    const run = db.prepare('SELECT status FROM runs WHERE id = ?').get(runId);
     const wave = db.prepare('SELECT * FROM waves WHERE run_id = ? ORDER BY wave_number DESC LIMIT 1').get(runId);
-    const promotionId = recordPromotion(db, runId, wave.id, wave.phase, gateResult.nextPhase, {
+    const fromPhase = (run && (run.status === 'test' || run.status === 'treatment') && wave.status === 'advanced')
+      ? run.status
+      : wave.phase;
+    const promotionId = recordPromotion(db, runId, wave.id, fromPhase, gateResult.nextPhase, {
       authorizedBy: opts.authorizedBy,
       gates: gateResult.gates,
     });
     return {
       promoted: true,
       verdict: 'ADVANCE',
-      fromPhase: wave.phase,
+      fromPhase,
       toPhase: gateResult.nextPhase,
       promotionId,
       gates: gateResult.gates,
@@ -365,7 +387,11 @@ export function advance(db, runId, opts = {}) {
     const failedGates = gateResult.gates.filter(g => !g.passed);
     const nonOverridable = failedGates.filter(g => !g.overridable);
     if (failedGates.length > 0 && nonOverridable.length === 0) {
+      const run = db.prepare('SELECT status FROM runs WHERE id = ?').get(runId);
       const wave = db.prepare('SELECT * FROM waves WHERE run_id = ? ORDER BY wave_number DESC LIMIT 1').get(runId);
+      const fromPhase = (run && (run.status === 'test' || run.status === 'treatment') && wave.status === 'advanced')
+        ? run.status
+        : wave.phase;
       // F-f33081a2: `toPhase` used to be `PHASE_MAP[wave.phase]?.next`
       // UNCONDITIONALLY — so an override issued while an AMEND verdict was
       // live (open HIGH/CRITICAL findings) rerouted PAST the amend phase
@@ -402,7 +428,7 @@ export function advance(db, runId, opts = {}) {
       const isAmendReroute = gateResult.verdict === 'AMEND' && !findingGateIsOnlyFailure && !!gateResult.nextPhase;
       const toPhase = isAmendReroute
         ? gateResult.nextPhase
-        : (PHASE_MAP[wave.phase]?.next || wave.phase);
+        : (PHASE_MAP[fromPhase]?.next || fromPhase);
       // In the amend-reroute case, `finding_severity` is deliberately EXCLUDED
       // from the set of gates this override actually consents to: the wave is
       // landing on the amend phase precisely BECAUSE it is still failing, not
@@ -420,7 +446,7 @@ export function advance(db, runId, opts = {}) {
         if (g.passed) return g;
         return gatesBeingOverridden.includes(g) ? { ...g, overridden: true } : g;
       });
-      const promotionId = recordPromotion(db, runId, wave.id, wave.phase, toPhase, {
+      const promotionId = recordPromotion(db, runId, wave.id, fromPhase, toPhase, {
         authorizedBy: opts.authorizedBy,
         gates: gatesChecked,
         overrides: gatesBeingOverridden.map(g => ({ gate: g.name, reason: opts.overrideReason })),
@@ -428,7 +454,7 @@ export function advance(db, runId, opts = {}) {
       return {
         promoted: true,
         verdict: 'ADVANCE (override)',
-        fromPhase: wave.phase,
+        fromPhase,
         toPhase,
         promotionId,
         gates: gatesChecked,
@@ -477,9 +503,12 @@ export function getPromotions(db, runId) {
 
 // ── Gate check functions ──
 
-function checkWaveStatus(wave) {
+function checkWaveStatus(wave, opts = {}) {
   if (wave.status === 'collected' || wave.status === 'verified') {
     return { name: 'wave_status', passed: true, reason: `Wave is ${wave.status}` };
+  }
+  if (wave.status === 'advanced' && opts.allowAdvancedRunStatus) {
+    return { name: 'wave_status', passed: true, reason: `Wave is advanced (run status: ${opts.runStatus})` };
   }
   if (wave.status === 'dispatched') {
     return { name: 'wave_status', passed: false, verdict: 'BLOCK', reason: 'Wave still dispatched — run `swarm collect` first' };

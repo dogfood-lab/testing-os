@@ -2,7 +2,9 @@
 
 ## Overview
 
-The Dogfood Swarm Protocol orchestrates a **model-tiered** fleet of native Antigravity subagents (`Carbon`, `Hydrogen`, and `Neon`) through a 10-phase play (Stage A Bug + Stage B Proactive + Stage C Humanization + Stage D Visual Polish, then Feature Pass phases 5-8, Final test phase 9, and Full Treatment phase 10) that first establishes a clean bill of health, then builds features to production readiness, and finally polishes for ship.
+The Dogfood Swarm Protocol orchestrates a **model-tiered** fleet of native Antigravity subagents (`Carbon`, `Hydrogen`, and `Neon`) through a 10-phase play (Stage A Bug + Stage B Proactive + Stage C Humanization + Stage D Visual Polish, then Feature Pass phases 5-8, Final test phase 9, and Full Treatment + Release phase 10) that first establishes a clean bill of health, then builds features to production readiness, and finally ships a complete, polished release.
+
+> **Standing Studio Law — "Every swarm ends with a full treatment and release."** Every dogfood swarm campaign runs all the way through **Phase 10 Full Treatment + Release** (`test` → `treatment` → `complete`). Never leave a finished swarm parked on `test`: once Phase 9 passes and the campaign PR lands (or on `release/<version>`), the Coordinator promotes `test` → `treatment`, executes all 7 Full-Treatment phases (including local RTX 5090 `polyglot-mcp` 7-language README translations with `ollama serve` started strictly locally and stopped immediately afterward), opens the `release/<version>` PR for Studio Orchestrator review/merge + `publisher check` (`READY 0 blocks`) + tag/release cut, and promotes `treatment` → `complete` once post-deploy verification passes.
 
 **Studio Delegation & Single-Swarm Law (Carbon Control Plane):**
 - **Antigravity (`Carbon`) is the Studio Orchestrator** and delegates active campaigns to a dedicated **Swarm Coordinator (`Carbon`)** (`1` active dogfood swarm at a time on the local rig — never run concurrent swarms competing for disk I/O or GPU resources).
@@ -13,7 +15,7 @@ The Dogfood Swarm Protocol orchestrates a **model-tiered** fleet of native Antig
 - **`swarm verify` (deterministic adapter suite: `node`, `python`, `rust`, or `godot` + real-entrypoint CLI/UI proof) + Coordinator code review** is the **sole wave verification gate**.
 - Parallel subagent waves always run with `--skip-verify`; the Coordinator runs **one** authoritative serial `swarm verify` on the merged tree after `swarm collect`.
 - **Zero Local Text/Code LLMs in Swarms:** Do **not** use local Ollama text/code LLMs for auditing, amending, clerking, or `swarm adjudicate` juries during dogfood swarms. The mandatory Clerk + Multi-LLM Jury wave ceremony is retired (`lib/advance.js` treats absent adjudication as non-blocking, and `--cloud` / `*-cloud` / `:cloud` / `ollama.com` remain hard-refused in `lib/case-file/adjudicate.js` + `cli.js` so nothing can ever bill Ollama Cloud).
-- **Creative & Translation GPU Lanes:** The local RTX 5090 **is** authorized and encouraged for creative and translation workloads — art generation (local ComfyUI + studio LoRAs), sound/audio synthesis, and Phase 10 README translations (`translategemma:27b-16k` via `polyglot-mcp` on Director release request). In addition, **Nano Banana Pro** and the full **Google AI Studio** suite are available via the Studio Orchestrator's browser pane for Stage D / Phase 10 logos, crests, icons, and hero visuals (escalate via `reports/` anytime a swarm needs AI Studio assets).
+- **Creative & Translation GPU Lanes:** The local RTX 5090 **is** authorized and encouraged for creative and translation workloads — art generation (local ComfyUI + studio LoRAs), sound/audio synthesis, and Phase 10 7-language README translations (`translategemma:27b-16k` via `polyglot-mcp` with local `ollama serve` started and cleanly stopped afterward so 5090 VRAM returns to idle). In addition, **Nano Banana Pro** and the full **Google AI Studio** suite are available via the Studio Orchestrator's browser pane for Stage D / Phase 10 logos, crests, icons, and hero visuals (escalate via `reports/` anytime a swarm needs AI Studio assets).
 
 All artifacts live under `swarms/<run-id>/` (relative to repo root), where `<run-id>` is minted by `swarm init` as `swarm-<unix-timestamp>-<4-hex>`. Each wave writes agent prompts to `swarms/<run-id>/wave-N/<domain>.md`, and each agent drops its result at `swarms/<run-id>/wave-N/<domain>/output.json` — the layout `swarm collect --all` auto-discovers. The control plane itself is `swarms/control-plane.db`, and it — not any file on disk — is the source of truth for run state.
 
@@ -356,19 +358,17 @@ Return to Phase 5 for a fresh feature audit.
 
 `test` is a **run status**, not a dispatchable phase. It is not in `AUDIT_PHASES` / `AMEND_PHASES`. `swarm dispatch <run-id> test` is `DISPATCH_INVALID_PHASE`. `swarm advance` after a verified confirming `feature-audit` is the only lawful promotion (`PHASE_MAP`: `feature-audit` → `test`).
 
-The CLI's "Next: swarm dispatch … test" after that promotion is a **lie**. Ignore it. File it later; do not obey it.
-
 Coordinator Phase 9 (no agent wave):
 
 ```bash
-swarm advance <run-id>
+swarm advance <run-id>   # promotes feature-audit -> test
 npm run verify
 swarm doctor
 ```
 
-On this repo, `npm run verify` is the comprehensive pass (sync-version, doc-drift, Class #14 pins, build, `atlas check`, script tests, workspace tests). Unpiped. Keep the log. In another repository with an Atlas map, run `npx --yes @dogfood-lab/atlas@1.26.2 check` as part of the pass unless its own verify already does; a repository without a boundary file has nothing to check. `swarm doctor` is part of the pass (stranded-worktrees WARN is not a delete; reclaim with `swarm clean`).
+On this repo, `npm run verify` is the comprehensive pass (sync-version, doc-drift, Class #14 pins, build, `atlas check`, script tests, workspace tests). Unpiped. Keep the log. In another repository with an Atlas map, run `npx --yes @dogfood-lab/atlas@1.27.0 check` as part of the pass unless its own verify already does; a repository without a boundary file has nothing to check. `swarm doctor` is part of the pass (stranded-worktrees WARN is not a delete; reclaim with `swarm clean`).
 
-Do **not** advance again. Next promotion is `treatment` → `complete`. Leave the run sitting on `test` until Phase 10 is called. Do not `complete`. `--check-only` showing BLOCK (wave status: advanced) is the waypoint, not a next dispatch.
+Once Phase 9 passes and the campaign PR merges (or on `release/<version>`), promote the run into Phase 10 (`swarm advance <run-id>` records `test` → `treatment`) and execute Full Treatment + Release immediately. Do **not** skip straight to `complete`, and never leave a campaign permanently parked on `test`.
 
 If verify fails, file and fix as coordinator or a targeted amend — do not invent a `test` wave.
 
@@ -376,47 +376,49 @@ If verify fails, file and fix as coordinator or a targeted amend — do not inve
 
 ## Full Treatment (Phase 10)
 
-The swarm is not complete until the repo receives the Full Treatment. This phase ensures the repo is not just working but *whole* — branded, documented, searchable, and catalogued.
+> **Standing Studio Law:** **"Every swarm ends with a full treatment and release."** Every dogfood swarm campaign runs all the way through **Phase 10 Full Treatment + Release** (`test` → `treatment` → `complete`). The swarm is not complete until the repo receives all 7 Full-Treatment phases, passes leak/publisher gates, ships its release, and passes post-deploy verification.
 
 ### Prerequisites
 
-- Phase 9 tests must be green.
+- Phase 9 tests must be green, and `swarm advance <run-id>` has promoted `test` → `treatment` (plus `swarm persist` / `swarm roadmap compile` where applicable).
 - Read `memory/full-treatment.md` AND `memory/handbook-playbook.md` from the canonical memory path before starting.
 - Shipcheck must pass: `npx @mcptoolshop/shipcheck audit` — if it fails, fix before proceeding.
 
 ### Execution
 
-Follow the 7 phases from `full-treatment.md` in order:
+Follow all 7 Full-Treatment phases from `full-treatment.md` in order on `release/<version>`:
 
-1. **Phase 0 — Shipcheck gate**: `npx @mcptoolshop/shipcheck init` + audit. Version bump if releasing (`0.x` stays `0.x` until genuinely `1.0`; never auto-promote `0.x` to `1.0.0`).
-2. **Phase 1 — README + translations**: Logo, badges, footer (logos/crests/hero visuals may use local RTX 5090 ComfyUI + studio LoRAs or escalate via `reports/` for Nano Banana Pro / Google AI Studio on the Orchestrator browser pane). Opt-in 7-language README translations run locally on the RTX 5090 via `translategemma:27b-16k` (`node E:/AI/polyglot-mcp/scripts/translate-all.mjs`) when requested for a major public release — never generated by cloud/subagent prose.
-3. **Phase 2 — Landing page**: `npx @mcptoolshop/site-theme init`, scaffold site-config, verify base path.
-4. **Phase 3 — Handbook**: `npx @mcptoolshop/site-theme handbook --accent <color>`, expand README into 3-7 real doc pages, build + verify.
-5. **Phase 4 — Repo metadata + coverage**: GitHub description/homepage/topics, coverage badge if applicable.
-6. **Phase 5 — Repo Knowledge DB**: `node dist/cli.js scan`, add thesis/architecture/relationships.
-7. **Phase 6 — Commit + deploy**: Stage explicitly (never `git add .`), push, verify landing page + handbook render.
+1. **Phase 0 — Shipcheck gate & lockstep stamps**: `npx @mcptoolshop/shipcheck init` + `npx @mcptoolshop/shipcheck audit` (`100%` pass, `0` unchecked), lockstep version & honesty stamps (`CHANGELOG.md`, `README.md`, `SHIP_GATE.md`, `SCORECARD.md`, `CLAUDE.md`, `SECURITY.md` — `0.x` stays `0.x` until genuinely `1.0`), and Phase 0 `identity-scan.py` (`RESULT CLEAN`).
+2. **Phase 1 — README + local 5090 7-language translations**: Finalize English `README.md` (logo, badges, footer — brand crests/hero visuals may use local RTX 5090 ComfyUI + studio LoRAs or escalate via `reports/` for Nano Banana Pro / Google AI Studio on the Orchestrator browser pane), stage `README.md` first, start local headless `ollama serve` (`OLLAMA_MODELS=E:\AI-Models\Ollama`, zero `:cloud`), run `node E:/AI/polyglot-mcp/scripts/translate-all.mjs` (`translategemma:27b-16k`, `7/7` `POLYGLOT_COMPLETE`, `0` lost spans, non-degenerate `README.ja.md`), **immediately stop `ollama serve`** so 5090 VRAM returns to idle, and verify `README.{es,fr,hi,it,ja,pt-BR,zh}.md` have newer `LastWriteTime` than `README.md`.
+3. **Phase 2 — Landing page**: `npx @mcptoolshop/site-theme init`, verify `site/src/site-config.ts` and base path.
+4. **Phase 3 — Handbook + Pagefind**: `npx @mcptoolshop/site-theme handbook --accent <color>`, maintain 3–7 real doc pages from current CLI/API truth, and run `npm --prefix site test` + `npm --prefix site run build` (`0` errors across Astro + Starlight + Pagefind).
+5. **Phase 4 — Repo metadata + coverage**: Verify/update GitHub `description`, `homepage`, and `topics` (`gh repo view` / `gh repo edit`), plus coverage badge if applicable.
+6. **Phase 5 — Repo Knowledge DB**: Run `repo-knowledge` `scan`, `classify` (`--status active --version v<X.Y.Z>`), `sync-dogfood`, and `release_summary` / thesis / architecture / relationship notes; verify via `show <slug>`.
+7. **Phase 6 — Atlas refresh, verify, leak scans, & release PR**: Re-run `atlas map` + `atlas check` where `atlas/boundaries.yaml` exists, run full `npm run verify` (`exit 0`, without touching `README.md` after `README.*.md`), export `git archive --format=tar HEAD` and run both `identity-scan.py` (`RESULT CLEAN`) and `homepath-check.py` (`HOMEPATH CLEAN`), stage explicitly (never `git add .`) with sole `mcp-tool-shop` noreply git author, push `release/<version>`, and open the release PR for Studio Orchestrator review/merge + `publisher check` (`READY 0 blocks`) + tag/release cut.
 
 **Atlas adoption (its own pull request, merged before Phase 6).**
 
 The treatment leaves the repository mapped, so the next swarm on it drafts its domains from the parts, briefs its lanes with their blast radius, and records each amend wave's structural delta. The engine reads JavaScript, TypeScript, TSX and Python; a repository in another language completes the treatment without a boundary file, and the completion record says so. Atlas is never a prerequisite for the treatment, only its result where the engine can read the code. A repository that already has `atlas/` re-maps and checks, and skips 1.
 
-1. **Map it.** `npx --yes @dogfood-lab/atlas@1.26.2 init` proposes `atlas/boundaries.yaml`; correct the names and globs where the proposal is wrong (the one line a person may add is `summary`). Then `npx --yes @dogfood-lab/atlas@1.26.2 map` and `npx --yes @dogfood-lab/atlas@1.26.2 check`, and commit `atlas/`.
-2. **The CI step.** `npx --yes @dogfood-lab/atlas@1.26.2 check` in the existing test job, right after its Node setup (a job with no Node gets `actions/setup-node` pinned to the SHA the repository already uses, on one matrix cell only), and `atlas/**` added to the push paths filter and to any pull-request paths filter. No new workflow file; the check costs seconds on most repositories, and under a minute on the largest the fleet has (12,875 files, from Atlas 1.26.0; it took eight minutes before), so it is a step, not a job.
+1. **Map it.** `npx --yes @dogfood-lab/atlas@1.27.0 init` proposes `atlas/boundaries.yaml`; correct the names and globs where the proposal is wrong (the one line a person may add is `summary`). Then `npx --yes @dogfood-lab/atlas@1.27.0 map` and `npx --yes @dogfood-lab/atlas@1.27.0 check`, and commit `atlas/`.
+2. **The CI step.** `npx --yes @dogfood-lab/atlas@1.27.0 check` in the existing test job, right after its Node setup (a job with no Node gets `actions/setup-node` pinned to the SHA the repository already uses, on one matrix cell only), and `atlas/**` added to the push paths filter and to any pull-request paths filter. No new workflow file; the check costs seconds on most repositories, and under a minute on the largest the fleet has (12,875 files, from Atlas 1.26.0; it took eight minutes before), so it is a step, not a job.
 3. **The pull request, in the fleet shape.** One paragraph saying what Atlas is (a generated map, regenerated with `atlas map`, never written by a person) and what the CI step does; the page's "What this is" and "What comes in" sections as `atlas map` wrote them; one line that the weekly render puts the page on the testing-os site once the pull request merges; then the **Odd:** paragraph.
 4. **Odd:** read the page as a newcomer would, and name every sentence that misleads: a part called generated that people edit, an entry point the page misses, a door counted wrong, a role that does not fit. Those findings go to testing-os as a slice brief for the engine, fixed at the class there with a fixture that fails against the old engine. They are never edited into the page by hand, and the code is never bent to suit the map.
 
 ### Completion
 
-After Phase 7 (post-deploy verification) passes:
-- Advance the run to `complete`: `swarm advance <run-id>` from the treatment phase records the final promotion.
-- Record final metrics: test count, findings fixed, features shipped, treatment phases completed (`swarm verify` receipt + `swarm status`).
+After the release PR merges, `publisher check` reports `READY 0 blocks`, the release tag/workflow + Pages deploy succeed, and post-deploy verification passes:
+- Advance the run to `complete`: `swarm advance <run-id>` promotes `treatment` → `complete` (`completed_at` stamped + run worktrees swept).
+- Record final metrics: release tag, test count, findings fixed, features shipped, and all 7 treatment phases completed (`swarm verify` receipt + `swarm status`).
 
 ### Do NOT
 
+- Leave a finished swarm parked on `test` — every swarm ends with Phase 10 Full Treatment + Release (`test` → `treatment` → `complete`).
 - Skip any treatment phase — they are sequential and interdependent.
-- Generate translations via cloud/subagent prose — Phase 10 translations run strictly on local RTX 5090 `translategemma:27b-16k` (`polyglot-mcp`, zero API cost).
-- Skip the repo-knowledge DB entry — it's part of the swarm now.
-- Mark the swarm complete before the landing page + handbook are live.
+- Generate translations via cloud/subagent prose or leave `ollama serve` running afterward — Phase 10 translations run strictly on local RTX 5090 `translategemma:27b-16k` (`polyglot-mcp`, zero API cost), and `ollama serve` is stopped immediately after `POLYGLOT_COMPLETE`.
+- Edit `README.md` after `README.*.md` are generated without re-running `translate-all.mjs` (`publisher check` enforces `TRANSLATIONS_STALE` on mtimes).
+- Skip the repo-knowledge DB entry or tarball `identity-scan.py` + `homepath-check.py` gates.
+- Merge to `main`, push tags, or run `npm publish` from the Coordinator without Orchestrator/Director approval, or mark the swarm `complete` before the release + landing page + handbook are live.
 
 ---
 
@@ -437,7 +439,7 @@ Skip the directive when dispatching a single-agent wave or when agents are not r
 
 An amend lane is sent to fix findings. When its fix also rearranges the system (a part that now imports another, a cycle, a second writer to a place), the tests can pass and the confirming audit can still miss it, because each lane audits its own domain and the change lives between two. A repository that has adopted Atlas records its structure, so the serial verify compares it. **Atlas is never a prerequisite:** in a repository without `atlas/boundaries.yaml` none of this runs, and `swarm verify` is what it always was.
 
-1. **After the amend wave's collect and the merge of its worktrees, regenerate the map**: `npx --yes @dogfood-lab/atlas@1.26.2 map`. The page belongs to the `atlas-map` coordinator domain; no lane edits it.
+1. **After the amend wave's collect and the merge of its worktrees, regenerate the map**: `npx --yes @dogfood-lab/atlas@1.27.0 map`. The page belongs to the `atlas-map` coordinator domain; no lane edits it.
 2. **`swarm verify <run-id>` runs `atlas check` as a required step.** A map that no longer matches the tree fails the verify, whatever the tests said. The verify is LAW; a stale map is a failing floor.
 3. **On an amend wave, the same verify records the structural delta**: `atlas diff --base <the commit the wave was dispatched at> --json`, kept on the wave and printed with the verify. The base is the wave's dispatch commit, not the run's save point, so each wave is compared with the tree it started from and an earlier wave's disposed change does not fire again.
 4. **A delta that adds an import between parts, closes or extends a cycle, or gives a place a new writer is an andon.** `swarm advance` blocks on the `atlas_delta` gate (the seventh gate, overridable) until the wave is reviewed. Whether an approved finding asked for the change is the Director's call, not the verb's: if one did, `swarm advance <run-id> --override --reason "<finding id> asked for <the change>"` records that in the promotion; if none did, the change goes back as a finding. Every other delta (content, readers, file counts, "nothing structural changed") is information, and passes.
@@ -630,7 +632,7 @@ The draft rule, as `swarm init` and `swarm domains <run-id> --from-atlas` apply 
 3. **Parts merge until there are five domains** (`--domains <n>` up to ten, Key Principle #2). The smallest goes first and joins the domain that imports it most: production importers, then importers only from tests, then the domain it imports, then one with the same role, then the smallest. A domain is named after its largest part, and its description lists its parts.
 4. **Every domain's globs are the union of its parts' globs**, so exclusivity is inherited from the boundary file, not argued again. A file the committed map lists as unassigned joins the domain owning the most files in its nearest directory, as a literal path, and the draft names it. `atlas/` itself becomes the `coordinator` domain `atlas-map`: the page is regenerated with `atlas map` by the coordinator after the serial verify, never edited by a lane.
 5. **The draft is checked against `git ls-files`**, not against the map: every tracked file is in exactly one domain, or the draft refuses and names the files. A file that is new since the map needs a part first: add it to the boundary file, run `atlas map`, commit `atlas/`.
-6. **The freeze is the receipt.** `swarm domains <run-id> --freeze` (and `dispatch --auto-freeze`) re-runs the coverage check, since a hand edit after the draft can break it, then runs `atlas check` with the pinned `@dogfood-lab/atlas@1.26.2`, fetched by npx into its cache and run from there, so a repository whose own workspace holds Atlas still gets the pinned version. A failed check refuses the freeze. A passing one records, in every domain's `frozen` event and in the run's `atlas_map:<run-id>` record, the map commit the draft came from, the HEAD it was checked at, and whether the draft was edited by hand before the freeze.
+6. **The freeze is the receipt.** `swarm domains <run-id> --freeze` (and `dispatch --auto-freeze`) re-runs the coverage check, since a hand edit after the draft can break it, then runs `atlas check` with the pinned `@dogfood-lab/atlas@1.27.0`, fetched by npx into its cache and run from there, so a repository whose own workspace holds Atlas still gets the pinned version. A failed check refuses the freeze. A passing one records, in every domain's `frozen` event and in the run's `atlas_map:<run-id>` record, the map commit the draft came from, the HEAD it was checked at, and whether the draft was edited by hand before the freeze.
 
 The coordinator still reviews the draft before freezing it, as with the table: the rule decides where a part goes, not whether the result suits the run. `--edit`, `--add` and `--remove` work on an Atlas draft as on any other, and the freeze says when they were used.
 
@@ -770,23 +772,21 @@ FEATURE PASS
 24. [ ] Repeat until production-ready
 25. [ ] Checkpoint with user every 3 iterations
 
-FINAL
-26. [ ] Run comprehensive test pass
-27. [ ] Record final test count and pass rate
+FINAL (Phase 9)
+26. [ ] Promote feature-audit -> test (swarm advance <run-id>), run comprehensive verify + swarm doctor
+27. [ ] Record final test count and pass rate; promote test -> treatment (swarm advance <run-id>) once campaign PR lands
 
-FULL TREATMENT (Phase 10)
+FULL TREATMENT + RELEASE (Phase 10 — Mandatory Closeout: "Every swarm ends with a full treatment and release.")
 28. [ ] Read full-treatment.md + handbook-playbook.md
-29. [ ] Shipcheck: npx @mcptoolshop/shipcheck audit (must exit 0)
-30. [ ] Version bump if releasing (`0.x` stays `0.x` until genuinely `1.0`; patch/minor bump within current major)
-31. [ ] Logo to brand repo, README finalized (5090 ComfyUI or escalate to Orchestrator AI Studio / Nano Banana Pro)
-32. [ ] Opt-in 7-language README translations on local 5090 (`translategemma:27b-16k` via `polyglot-mcp` when requested for public release)
-33. [ ] Scaffold landing page (site-theme init)
-34. [ ] Scaffold + write handbook (3-7 pages from README)
-35. [ ] Build + verify site: npm run build in site/
-36. [ ] GitHub metadata: description, homepage, topics
-37. [ ] Repo-knowledge DB: scan, thesis, architecture, relationships
-38. [ ] Atlas (JS/TS/TSX/Python): atlas init → correct boundaries → atlas map → atlas check, the CI step + atlas/** paths, PR in the fleet shape with the Odd: read (its findings → a testing-os slice brief). Other languages: without a boundary file, noted in the record
-39. [ ] Commit + deploy (explicit staging, never git add .)
-40. [ ] Post-deploy verify: landing page, handbook, pagefind, CI green
-41. [ ] Advance the run to complete (swarm advance <run-id> — final promotion)
+29. [ ] Phase 0 — Shipcheck: npx @mcptoolshop/shipcheck audit (100% pass, 0 unchecked), lockstep version & honesty stamps (`0.x` stays `0.x` until genuinely `1.0`), and identity-scan.py (`RESULT CLEAN`)
+30. [ ] Phase 1a — Logo/crest to brand repo & English README finalized (5090 ComfyUI or escalate to Orchestrator AI Studio / Nano Banana Pro); stage README.md first
+31. [ ] Phase 1b — 7-language README translations on local 5090 (`translategemma:27b-16k` via `polyglot-mcp` with local `ollama serve` started and stopped immediately afterward; verify README.*.md mtimes > README.md)
+32. [ ] Phase 2 — Landing page (`site-theme init` / `site-config.ts` verified)
+33. [ ] Phase 3 — Starlight handbook + Pagefind (`site` test + `npm --prefix site run build` 0 errors)
+34. [ ] Phase 4 — GitHub metadata: description, homepage, topics (+ coverage badge if applicable)
+35. [ ] Phase 5 — Repo-knowledge DB: scan, classify (`--status active --version vX.Y.Z`), sync-dogfood, release_summary/thesis/architecture/relationships (`show <slug>`)
+36. [ ] Atlas (JS/TS/TSX/Python): atlas init → correct boundaries → atlas map → atlas check, the CI step + atlas/** paths, PR in the fleet shape with the Odd: read (its findings → a testing-os slice brief). Other languages: without a boundary file, noted in the record
+37. [ ] Phase 6 — Full verify (`npm run verify`), tarball `identity-scan.py` (`RESULT CLEAN`) + `homepath-check.py` (`HOMEPATH CLEAN`), explicit staging (never `git add .`), and `release/<version>` PR for Orchestrator review/merge + `publisher check` (`READY 0 blocks`) + tag/release cut
+38. [ ] Post-deploy verify: release workflow, landing page, handbook, Pagefind, published artifact scan `CLEAN`
+39. [ ] Advance the run to complete (swarm advance <run-id> — promotes treatment -> complete)
 ```

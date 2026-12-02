@@ -120,32 +120,48 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 4,
       "assigned": 0,
-      "changed": 23,
+      "changed": 37,
       "moved": 0,
-      "parts": 3,
-      "removed": 1,
+      "parts": 16,
+      "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "landing",
-        "sentence": "scripts/suggest-pins.mjs is now also read by scripts/regression-pin-allowlist.json.",
+        "sentence": "dogfood/roadmap/swarm-1796212026-e27c.json is now read by scripts/doc-drift-patterns.json.",
         "subjects": [
-          "scripts/suggest-pins.mjs",
-          "scripts/regression-pin-allowlist.json"
+          "dogfood/roadmap/swarm-1796212026-e27c.json",
+          "scripts/doc-drift-patterns.json"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "indexes/badges/dogfood-lab--testing-os--cli.json is now read by .polyglot-pins.json.",
+        "subjects": [
+          "indexes/badges/dogfood-lab--testing-os--cli.json",
+          ".polyglot-pins.json"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/ is now also read by swarms/PROTOCOL.md.",
+        "subjects": [
+          "site/",
+          "swarms/PROTOCOL.md"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "1 file removed and 23 changed content, across 3 parts.",
+        "sentence": "4 files added and 37 changed content, across 16 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "7df8a93f5551c12bb8803f4295f11d36b67b06f2",
-      "generatedAt": "2026-12-02T16:15:37.431Z"
+      "commit": "a1801a00f19ecc90987a88f3a266a440d6c8f4d4",
+      "generatedAt": "2026-12-02T17:30:33.713Z"
     },
     "unchanged": false
   },
@@ -186,7 +202,7 @@
     "Window: 180 days; a pair counts from 10 shared commits, since 45 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do."
   ],
   "changesTogetherWithTests": 2,
-  "commit": "a1801a00f19ecc90987a88f3a266a440d6c8f4d4",
+  "commit": "f7a3c54b23450176e9fd0648d007897fee72f7d2",
   "defaultBranch": "main",
   "derived": "23 parts, mostly JavaScript (1667 files), Python (253), TypeScript (227), Rust (100), GDScript (35), shell (20), HTML (16), C# (10), Astro (9), CSS (5) and PowerShell (2). Work enters through 14 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 12 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.",
   "doors": [
@@ -1380,7 +1396,7 @@
       "to": "schemas"
     }
   ],
-  "engine": "1.26.2",
+  "engine": "1.27.0",
   "generated": [
     {
       "block": true,
@@ -1436,7 +1452,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-02T17:30:33.713Z",
+  "generatedAt": "2026-12-02T19:07:56.458Z",
   "limits": [
     "4 import sites name declared dependencies that share their names with local modules (datasets, docx and xrpl); they are read as the dependencies, which are not in this repository.",
     "179 imports could not be resolved: `dogfood/scenarios/validate-scenarios.test.mjs` imports `js-yaml`, which is not declared; `fixtures/atlas/build-config/scripts/use.mjs` imports `../dist/index.js`, which a build generates; `fixtures/atlas/build-output/app/use.js` imports `@ws/bundle`, which is not declared; and 176 more.",
@@ -1444,7 +1460,7 @@
     "13 files in fixtures use syntax the parser cannot read (fixtures/atlas/grammar-shapes/src/broken.ts, fixtures/atlas/grammars-rust-gdscript/scripts/broken.gd, fixtures/atlas/grammars-rust-gdscript/src/broken.rs and 10 more), so what they import is not known: a bare `&` in JSX text (1) and other syntax (12).",
     "11 writes and 42 reads use paths built at run time and are not named here.",
     "6 writes go to places this repository does not track, so they are not listed as generated.",
-    "82 writes and 677 reads go to a path their caller passes, not to this repository.",
+    "82 writes and 680 reads go to a path their caller passes, not to this repository.",
     "1 write and 62 reads go to the directory the command is run in, not to this repository.",
     "10 writes and 7 reads go to a temporary directory, not to this repository.",
     "2 writes and 8 reads go to the directory the command is run in (.github/, dogfood/, policy.example.yaml and 2 more places) or a path their caller passes, not to this repository.",
@@ -1498,6 +1514,7 @@
     },
     {
       "readers": [
+        ".polyglot-pins.json (found by text)",
         "scripts/atlas-render.mjs",
         "site/public/dashboard/index.html (found by text)"
       ],

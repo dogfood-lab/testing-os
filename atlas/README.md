@@ -1,15 +1,17 @@
 # testing-os: how it works
 
-Mapped at 2026-12-02 from commit a1801a0 by Atlas 1.26.2.
+Mapped at 2026-12-02 from commit f7a3c54 by Atlas 1.27.0.
 
 ## What this is
 
 23 parts, mostly JavaScript (1667 files), Python (253), TypeScript (227), Rust (100), GDScript (35), shell (20), HTML (16), C# (10), Astro (9), CSS (5) and PowerShell (2). Work enters through 14 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 12 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.
 
-## What changed since 2026-12-02 (7df8a93)
+## What changed since 2026-12-02 (a1801a0)
 
-- scripts/suggest-pins.mjs is now also read by scripts/regression-pin-allowlist.json.
-- 1 file removed and 23 changed content, across 3 parts.
+- dogfood/roadmap/swarm-1796212026-e27c.json is now read by scripts/doc-drift-patterns.json.
+- indexes/badges/dogfood-lab--testing-os--cli.json is now read by .polyglot-pins.json.
+- site/ is now also read by swarms/PROTOCOL.md.
+- 4 files added and 37 changed content, across 16 parts.
 
 ## What comes in
 
@@ -44,7 +46,7 @@ Mapped at 2026-12-02 from commit a1801a0 by Atlas 1.26.2.
 
 - **README.md** is read by packages/atlas/core/fixture-repo.js and scripts/doc-drift-patterns.json (found by text), and by 32 tests.
 - **docker/Dockerfile** is read by scripts/docker-image.test.mjs (from tests).
-- **indexes/** is read by scripts/atlas-render.mjs and site/public/dashboard/index.html (found by text), and by 6 tests.
+- **indexes/** is read by .polyglot-pins.json (found by text), scripts/atlas-render.mjs and site/public/dashboard/index.html (found by text), and by 6 tests.
 - **package-lock.json** is read by 6 tests.
 - **policies/repos/** is read by packages/findings/lib/safe-yaml-load.js, packages/ingest/load-context.js, packages/portfolio/generate.js and packages/verify/cli.js, and by 8 tests.
 - **records/** is read by packages/findings/README.md (found by text), packages/findings/derive/load-records.js, packages/ingest/rebuild-indexes.js and packages/portfolio/lib/compute-trends.js, and by 12 tests.
@@ -143,7 +145,7 @@ Read those in order to follow one dogfood submission end to end.
 - 13 files in fixtures use syntax the parser cannot read (fixtures/atlas/grammar-shapes/src/broken.ts, fixtures/atlas/grammars-rust-gdscript/scripts/broken.gd, fixtures/atlas/grammars-rust-gdscript/src/broken.rs and 10 more), so what they import is not known: a bare `&` in JSX text (1) and other syntax (12).
 - 11 writes and 42 reads use paths built at run time and are not named here.
 - 6 writes go to places this repository does not track, so they are not listed as generated.
-- 82 writes and 677 reads go to a path their caller passes, not to this repository.
+- 82 writes and 680 reads go to a path their caller passes, not to this repository.
 - 1 write and 62 reads go to the directory the command is run in, not to this repository.
 - 10 writes and 7 reads go to a temporary directory, not to this repository.
 - 2 writes and 8 reads go to the directory the command is run in (.github/, dogfood/, policy.example.yaml and 2 more places) or a path their caller passes, not to this repository.
