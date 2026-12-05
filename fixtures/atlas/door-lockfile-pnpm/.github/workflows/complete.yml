@@ -1,0 +1,13 @@
+name: Complete
+on:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - name: Install
+        working-directory: complete
+        run: pnpm install --frozen-lockfile

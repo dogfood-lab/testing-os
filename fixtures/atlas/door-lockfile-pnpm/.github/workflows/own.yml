@@ -1,0 +1,13 @@
+name: Own runner v9
+on:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: [self-hosted, linux]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - name: Install
+        working-directory: v9
+        run: pnpm install --frozen-lockfile
