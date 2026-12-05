@@ -4,6 +4,16 @@ All notable changes to `testing-os` are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.28.0] - 2026-12-05
+
+### Added
+- **Multi-repository `atlas_reach` workspace consumers (`slice AP`, `#179`):** With more than one root, `atlas_reach` names the other mapped repositories in the workspace that declare a package containing the queried files, along with declared range, resolved version, basis (`attested`, `repository`, `manual`), and skew (`match`, `ahead`, `behind`, `unknown`) resolved via local release tags (`packages/atlas/sidecar/tags.js`, `consumers.js`) with strict ref validation (`mayBeGivenToGit`, `refs/tags/<name>`, `git check-ref-format`, `--end-of-options`) and read-only `git config --get/--get-all` enforcement.
+- **`pnpm-lock.yaml` v6 and v9 support in Atlas door checks (`D1`/`D2`):** Extended `packages/atlas/core/lockfile.js` and `core/door-checks.js` so `D2` lockfile platform checks evaluate `pnpm install --frozen-lockfile` across `pnpm-lock.yaml` v6 and v9 with manager-aware remediation text while preserving strict fail-closed unresolved semantics for plain `pnpm install` (78 real-fixture tests, zero npm-door regression).
+
+### Fixed
+- **Exclusive-owner finding routing in `dogfood-swarm` (`#155`):** `packages/dogfood-swarm/lib/findings-filter.js`, `commands/dispatch.js`, and `commands/resume.js` route each approved finding exclusively to the domain that owns its target file via `resolveExclusiveOwner`, preventing cross-domain duplicate work during parallel amend waves.
+- **`atlas diff --base` ref option-injection hardening (`#179`):** `packages/atlas/adapter/diff.js` refuses `-`-prefixed refs before spawning `git` and passes `--end-of-options` to `git rev-parse`.
+
 ## [1.27.0] - 2026-12-02
 
 ### Added
