@@ -120,56 +120,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 0,
       "assigned": 0,
-      "changed": 37,
+      "changed": 15,
       "moved": 0,
-      "parts": 16,
+      "parts": 11,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "landing",
-        "sentence": "dogfood/roadmap/swarm-1796212026-e27c.json is now read by scripts/doc-drift-patterns.json.",
-        "subjects": [
-          "dogfood/roadmap/swarm-1796212026-e27c.json",
-          "scripts/doc-drift-patterns.json"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "indexes/badges/dogfood-lab--testing-os--cli.json is now read by .polyglot-pins.json.",
-        "subjects": [
-          "indexes/badges/dogfood-lab--testing-os--cli.json",
-          ".polyglot-pins.json"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "site/ is now also read by swarms/PROTOCOL.md.",
-        "subjects": [
-          "site/",
-          "swarms/PROTOCOL.md"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "4 files added and 37 changed content, across 16 parts.",
+        "sentence": "Nothing structural changed since 2026-12-05; 15 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "a1801a00f19ecc90987a88f3a266a440d6c8f4d4",
-      "generatedAt": "2026-12-02T17:30:33.713Z"
+      "commit": "d882d007f5493f7bf83bfed3b527394497881509",
+      "generatedAt": "2026-12-05T17:36:28.903Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
       "a": "packages/atlas/sidecar/answer.js",
       "b": "packages/atlas/sidecar/tools.js",
-      "either": 16,
+      "either": 17,
       "partLabels": [
         "atlas",
         "atlas"
@@ -179,7 +155,7 @@
         "atlas"
       ],
       "relation": "inside",
-      "shared": 10
+      "shared": 11
     },
     {
       "a": "site/public/atlas/render.js",
@@ -199,12 +175,12 @@
   ],
   "changesTogetherNote": [
     "2 files changed together with their own tests, as expected.",
-    "Window: 180 days; a pair counts from 10 shared commits, since 45 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do."
+    "Window: 180 days; a pair counts from 10 shared commits, since 46 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do."
   ],
   "changesTogetherWithTests": 2,
-  "commit": "f7a3c54b23450176e9fd0648d007897fee72f7d2",
+  "commit": "4a8c1b01e0742b189b64e63cbb65ac807a597c83",
   "defaultBranch": "main",
-  "derived": "23 parts, mostly JavaScript (1667 files), Python (253), TypeScript (227), Rust (100), GDScript (35), shell (20), HTML (16), C# (10), Astro (9), CSS (5) and PowerShell (2). Work enters through 14 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 12 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.",
+  "derived": "23 parts, mostly JavaScript (1674 files), Python (253), TypeScript (227), Rust (100), GDScript (35), shell (20), HTML (16), C# (10), Astro (9), CSS (5) and PowerShell (2). Work enters through 14 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 12 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.",
   "doors": [
     {
       "checks": [
@@ -238,7 +214,7 @@
         {
           "boundary": "atlas",
           "depth": 0,
-          "files": 386
+          "files": 392
         },
         {
           "boundary": "docker",
@@ -253,7 +229,7 @@
         {
           "boundary": "dogfood-swarm",
           "depth": 0,
-          "files": 357
+          "files": 358
         },
         {
           "boundary": "findings",
@@ -333,6 +309,7 @@
         "packages/atlas/core/closure-roots.test.js",
         "packages/atlas/sidecar/check-change.test.js",
         "packages/atlas/sidecar/conformance.test.js",
+        "packages/atlas/sidecar/consumers.test.js",
         "packages/atlas/sidecar/data.test.js",
         "packages/atlas/sidecar/envelope.test.js",
         "packages/atlas/sidecar/exported.test.js",
@@ -343,7 +320,6 @@
         "packages/atlas/sidecar/map.test.js",
         "packages/atlas/sidecar/no-map.test.js",
         "packages/atlas/sidecar/read-only.test.js",
-        "packages/atlas/sidecar/ref.test.js",
         "packages/dogfood-swarm/a3-roadmap-envelope-conformance.test.js",
         "packages/dogfood-swarm/adjudicate-explicit-wave.test.js",
         "packages/dogfood-swarm/advance.test.js",
@@ -494,8 +470,8 @@
         "scripts/check-finding-regression-pins.test.mjs",
         "site/src/components/"
       ],
-      "runsCount": 794,
-      "runsMore": 809,
+      "runsCount": 799,
+      "runsMore": 814,
       "sends": [
         "publishes workspace packages to npm and a container image",
         "creates a GitHub release"
@@ -534,7 +510,7 @@
         {
           "boundary": "atlas",
           "depth": 0,
-          "files": 386
+          "files": 392
         },
         {
           "boundary": "dogfood",
@@ -544,7 +520,7 @@
         {
           "boundary": "dogfood-swarm",
           "depth": 0,
-          "files": 357
+          "files": 358
         },
         {
           "boundary": "findings",
@@ -624,6 +600,7 @@
         "packages/atlas/core/closure-roots.test.js",
         "packages/atlas/sidecar/check-change.test.js",
         "packages/atlas/sidecar/conformance.test.js",
+        "packages/atlas/sidecar/consumers.test.js",
         "packages/atlas/sidecar/data.test.js",
         "packages/atlas/sidecar/envelope.test.js",
         "packages/atlas/sidecar/exported.test.js",
@@ -634,7 +611,6 @@
         "packages/atlas/sidecar/map.test.js",
         "packages/atlas/sidecar/no-map.test.js",
         "packages/atlas/sidecar/read-only.test.js",
-        "packages/atlas/sidecar/ref.test.js",
         "packages/dogfood-swarm/a3-roadmap-envelope-conformance.test.js",
         "packages/dogfood-swarm/adjudicate-explicit-wave.test.js",
         "packages/dogfood-swarm/advance.test.js",
@@ -788,8 +764,8 @@
         "scripts/check-handbook-imagery.test.mjs",
         "site/src/components/"
       ],
-      "runsCount": 793,
-      "runsMore": 808,
+      "runsCount": 798,
+      "runsMore": 813,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -1241,7 +1217,7 @@
         {
           "boundary": "atlas",
           "depth": 0,
-          "files": 84
+          "files": 86
         }
       ],
       "runs": [
@@ -1396,7 +1372,7 @@
       "to": "schemas"
     }
   ],
-  "engine": "1.27.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "block": true,
@@ -1452,7 +1428,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-02T19:07:56.458Z",
+  "generatedAt": "2026-12-05T17:50:02.005Z",
   "limits": [
     "4 import sites name declared dependencies that share their names with local modules (datasets, docx and xrpl); they are read as the dependencies, which are not in this repository.",
     "179 imports could not be resolved: `dogfood/scenarios/validate-scenarios.test.mjs` imports `js-yaml`, which is not declared; `fixtures/atlas/build-config/scripts/use.mjs` imports `../dist/index.js`, which a build generates; `fixtures/atlas/build-output/app/use.js` imports `@ws/bundle`, which is not declared; and 176 more.",
@@ -1460,15 +1436,15 @@
     "13 files in fixtures use syntax the parser cannot read (fixtures/atlas/grammar-shapes/src/broken.ts, fixtures/atlas/grammars-rust-gdscript/scripts/broken.gd, fixtures/atlas/grammars-rust-gdscript/src/broken.rs and 10 more), so what they import is not known: a bare `&` in JSX text (1) and other syntax (12).",
     "11 writes and 42 reads use paths built at run time and are not named here.",
     "6 writes go to places this repository does not track, so they are not listed as generated.",
-    "82 writes and 680 reads go to a path their caller passes, not to this repository.",
-    "1 write and 62 reads go to the directory the command is run in, not to this repository.",
+    "82 writes and 687 reads go to a path their caller passes, not to this repository.",
+    "1 write and 64 reads go to the directory the command is run in, not to this repository.",
     "10 writes and 7 reads go to a temporary directory, not to this repository.",
     "2 writes and 8 reads go to the directory the command is run in (.github/, dogfood/, policy.example.yaml and 2 more places) or a path their caller passes, not to this repository.",
     "2 writes and 3 reads go to a temporary directory or a path their caller passes, not to this repository.",
     "41 commands are built at run time and not followed, 30 of them in tests.",
     "Readers marked (found by text) come from scanning unparsed files.",
-    "Release runs or checks 798 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 798.",
-    "CI runs or checks 794 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 794."
+    "Release runs or checks 803 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 803.",
+    "CI runs or checks 799 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 799."
   ],
   "mainDoor": ".github/workflows/ingest.yml",
   "partLabels": {
@@ -1524,7 +1500,7 @@
     {
       "readers": [],
       "target": "package-lock.json",
-      "tests": 6
+      "tests": 8
     },
     {
       "readers": [
@@ -1764,10 +1740,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 1048,
+  "testFiles": 1053,
   "testedBy": {
-    "atlas": 318,
-    "dogfood-swarm": 309,
+    "atlas": 322,
+    "dogfood-swarm": 310,
     "findings": 145,
     "ingest": 86,
     "portfolio": 23,

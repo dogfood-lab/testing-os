@@ -4,6 +4,16 @@ All notable changes to `testing-os` are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.28.0] - 2026-12-05
+
+### Added
+- **Multi-repository `atlas_reach` workspace consumers (`slice AP`, `#179`):** With more than one root, `atlas_reach` names the other mapped repositories in the workspace that declare a package containing the queried files, along with declared range, resolved version, basis (`attested`, `repository`, `manual`), and skew (`match`, `ahead`, `behind`, `unknown`) resolved via local release tags (`packages/atlas/sidecar/tags.js`, `consumers.js`) with strict ref validation (`mayBeGivenToGit`, `refs/tags/<name>`, `git check-ref-format`, `--end-of-options`) and read-only `git config --get/--get-all` enforcement.
+- **`pnpm-lock.yaml` v6 and v9 support in Atlas door checks (`D1`/`D2`):** Extended `packages/atlas/core/lockfile.js` and `core/door-checks.js` so `D2` lockfile platform checks evaluate `pnpm install --frozen-lockfile` across `pnpm-lock.yaml` v6 and v9 with manager-aware remediation text while preserving strict fail-closed unresolved semantics for plain `pnpm install` (78 real-fixture tests, zero npm-door regression).
+
+### Fixed
+- **Exclusive-owner finding routing in `dogfood-swarm` (`#155`):** `packages/dogfood-swarm/lib/findings-filter.js`, `commands/dispatch.js`, and `commands/resume.js` route each approved finding exclusively to the domain that owns its target file via `resolveExclusiveOwner`, preventing cross-domain duplicate work during parallel amend waves.
+- **`atlas diff --base` ref option-injection hardening (`#179`):** `packages/atlas/adapter/diff.js` refuses `-`-prefixed refs before spawning `git` and passes `--end-of-options` to `git rev-parse`.
+
 ## [1.27.0] - 2026-12-02
 
 ### Added
@@ -69,6 +79,13 @@ A red `atlas check` now says how to fix itself, and says it where people look (`
 
   Each annotation names its file from the repository root, and a finding about a whole file sits on line 1: a live failing run showed GitHub placing an annotation on a pull request's diff only so, and not for workspace-relative paths from a checkout into a subdirectory, or for annotations with no line. Repository strings are escaped, so a file name holding a newline and `::` starts no command of its own. Outside Actions the output is byte-identical.
 
+- **`atlas_reach` names the consumers in the workspace** (`docs/atlas-buildup.spec.md`, slice AP, ruled by R&D on 2026-10-15). With more than one root, a question about a file in a package its repository publishes also lists the other repositories whose maps declare that package, built at question time from slice AO's facts and stored in no map.
+  - Each link gives the consumer's manifest, the declared range, the resolved version, both maps' commits, how the link was made (`repository`, `manual` or `unverified` with its reason; a provenance attestation needs the registry and is never claimed) and the skew of the producer's map against the version the consumer resolved.
+  - Skew is read from the producer's local tags only, in the forms `v<version>`, `<version>`, `<name>@<version>` and `<name>-v<version>`, and the answer names what it tried; a shallow clone, or one with unfetched tags, gives `unknown`, never `match`.
+  - A new `producers` key in `atlas/boundaries.yaml` names a producer by hand (`- package: "@scope/name"`, `repository: <a repository Atlas answers for>`); one naming a repository Atlas has no map for is listed as an orphan.
+  - A file in a package of an ecosystem Atlas does not extract (PyPI and uv, Cargo, NuGet), or a root with no map, makes the answer say the consumers are unverified and what could not be read; it never says there are none.
+  - **A new marker, `packageFacts`, in structure.json** says the package facts were computed, written for every map, a repository with no `package.json` included. The fleet's maps predate the facts until the pin wave moves it, and a map without the marker is not read (the answer names it and its engine, and it is never counted as searched or as declaring nothing); the same goes for a producer's map and for the map at a tagged commit (R&D's review of #179). The marker is an exclusion in the oracle, like the keys AO added.
+  - A value read from another repository (a lockfile's version, a manifest's name) is refused before git starts if it begins with `-`; the tag is named in full as `refs/tags/<name>`, checked with `git check-ref-format`, and passed after `--end-of-options`. The same fix is made in `atlas diff`'s base-ref read (`adapter/diff.js`), which lacked it. The read-only git helper gains `check-ref-format` and `config --get`.
 - **`atlas mcp` answers for several repositories, fixed when it starts** (`docs/atlas-buildup.spec.md`, slice AN, the first of the multi-repository slices R&D approved on 2026-10-13).
   - Every tool but the new `atlas_repos` takes `repo`: a repository's absolute path, or its folder name.
   - `atlas_repos` lists the roots, with each one's map commit and engine, and how many commits its HEAD holds that the map was not made from.

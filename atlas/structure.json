@@ -95,7 +95,7 @@
           "path": "packages/atlas/LICENSE"
         },
         {
-          "hash": "b790053b9bbcb32aea9b3f5a5ba715103fe243fb636a0c421bd53ccd55510c5f",
+          "hash": "f4b9a8a8520340a9f894ee99dd27527e40a0a54120f6c1d8340c6c1ef9e31867",
           "path": "packages/atlas/README.md"
         },
         {
@@ -127,7 +127,7 @@
             "stepPrograms",
             "unresolvedEntry"
           ],
-          "hash": "898703dd38c65f805303d614e5a8d82f5021a16737aad755730f4fdabd4e719a",
+          "hash": "3a05f1f9256766eba33ae50656bb5606075416f22dd844a05dd58fe65e0324df",
           "importOrder": [
             "packages/atlas/core/commands.js",
             "packages/atlas/core/languages.js",
@@ -153,21 +153,22 @@
         {
           "exports": [
             "ignoredNotice",
+            "parseBoundaryText",
             "readBoundaryFile"
           ],
           "failurePaths": [
             {
               "in": "readBoundaryFile",
               "kind": "catch",
-              "line": 21
+              "line": 23
             },
             {
-              "in": "readBoundaryFile",
+              "in": "parseBoundaryText",
               "kind": "catch",
-              "line": 28
+              "line": 40
             }
           ],
-          "hash": "2329a184c790345711294d3a8f0621c68b0298cb7fb5e3952fdb55c03077e14a",
+          "hash": "86ed01167342d2666ad02d27b37cf55ade9e5f51521209bbda6fa1e8ecbd98a3",
           "importNames": [
             {
               "form": "import",
@@ -183,7 +184,8 @@
             }
           ],
           "importsFiles": [
-            "packages/atlas/core/git-env.js"
+            "packages/atlas/core/git-env.js",
+            "packages/atlas/core/package-facts.js"
           ],
           "packages": [
             {
@@ -194,7 +196,7 @@
           "path": "packages/atlas/adapter/boundary-file.js"
         },
         {
-          "hash": "ac2081c889aa6daa42011e47c5c0f8bca7417ea51301af7d810157c9547900b5",
+          "hash": "0ee47fdea111efa40aea5a229ddf962d83900802a0d2bdfa35c332996d04bf8a",
           "importsFiles": [
             "packages/atlas/adapter/boundary-file.js"
           ],
@@ -445,10 +447,10 @@
             {
               "in": "readBaseMap",
               "kind": "catch",
-              "line": 39
+              "line": 41
             }
           ],
-          "hash": "70e865c0f69b08f81f06585239e430097f6130d43133b854a62d95c815dcc54f",
+          "hash": "3172b378568d665e21d0d9effcf86c9430f58513d09f54f982c8324ed14ec26b",
           "importOrder": [
             "packages/atlas/core/git-env.js",
             "packages/atlas/adapter/changes.js"
@@ -460,7 +462,7 @@
           "path": "packages/atlas/adapter/diff.js"
         },
         {
-          "hash": "6a06b1eda7d28cd3837386f417dca1455d32ce66fbe260d4af772b4a07ad24f0",
+          "hash": "e6fecfcd91f9171f809b49f53644682560e83855a451a2a2967ffbe3feebacad",
           "importOrder": [
             "packages/atlas/core/git-env.js",
             "packages/atlas/adapter/diff.js"
@@ -1494,7 +1496,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "c457616486680004439449fdef24ccc143d42dafa17eb6ebdf830f89c800ca56",
+          "hash": "f280bd52cfa2df181a798d327e69b9583e10b63abcdcdf2a6d8aa943586ed78d",
           "importsFiles": [
             "packages/atlas/core/package-facts.js",
             "packages/atlas/sidecar/test-client.js"
@@ -4427,7 +4429,7 @@
             "installSites",
             "workingDirs"
           ],
-          "hash": "67eb57fc8c63eae18b57d58028bae99599907c930ca2af02b39a34bfb7c0ce09",
+          "hash": "ebf811a283500b7fd736be5ea43b8887ab6e0a434ef68c9edb22461442f58057",
           "importNames": [
             {
               "form": "import",
@@ -4453,6 +4455,16 @@
             }
           ],
           "path": "packages/atlas/core/door-checks.js"
+        },
+        {
+          "hash": "aeec513f274edf0976a93c560252c0c34cc13982ff08d84a7e17d3bdf226e1ee",
+          "importsFiles": [
+            "packages/atlas/core/door-checks.js",
+            "packages/atlas/core/fixture-repo.js",
+            "packages/atlas/core/index.js"
+          ],
+          "path": "packages/atlas/core/door-lockfile-pnpm.test.js",
+          "testFramework": "node --test"
         },
         {
           "hash": "4661e833c1bc988016d0a84a3b7fa36e9300e8f6c9c38a45b61e380eb75f631c",
@@ -5091,47 +5103,42 @@
             {
               "in": "bytesOf",
               "kind": "catch",
-              "line": 366
+              "line": 368
             },
             {
               "in": "collectIgnored",
               "kind": "catch",
-              "line": 530
+              "line": 532
             },
             {
               "in": "trackedJson",
               "kind": "catch",
-              "line": 643
+              "line": 645
             },
             {
               "in": "repositoryManifests",
               "kind": "catch",
-              "line": 662
+              "line": 664
             },
             {
               "in": "validateBoundary",
               "kind": "throw",
-              "line": 777
+              "line": 779
             },
             {
               "in": "validateBoundary",
               "kind": "throw",
-              "line": 781
+              "line": 783
             },
             {
               "in": "listTracked",
               "kind": "throw",
-              "line": 806
+              "line": 808
             },
             {
               "in": "listTracked",
               "kind": "throw",
-              "line": 825
-            },
-            {
-              "in": "parseStageLine",
-              "kind": "throw",
-              "line": 833
+              "line": 827
             },
             {
               "in": "parseStageLine",
@@ -5139,22 +5146,27 @@
               "line": 835
             },
             {
+              "in": "parseStageLine",
+              "kind": "throw",
+              "line": 837
+            },
+            {
               "in": "describeFile",
               "kind": "throw",
-              "line": 865
+              "line": 867
             },
             {
               "in": "parseFile",
               "kind": "catch",
-              "line": 969
+              "line": 971
             },
             {
               "in": "manifestOf",
               "kind": "catch",
-              "line": 1216
+              "line": 1218
             }
           ],
-          "hash": "19a0c870f5598b3416a0bc611af419663c6fe3206b0d9b92dacd7b784c77c783",
+          "hash": "86616826536029c0086a758d423135fe8a5e3bd06a174d3a3ec5a180a8e8e59e",
           "importNames": [
             {
               "form": "import",
@@ -5408,22 +5420,56 @@
           "testFramework": "node --test"
         },
         {
+          "hash": "1b2816f0d7146db5fc3e89e4c03f24ebeb7abcfdc7935a2384c0c01d4c8938c8",
+          "importsFiles": [
+            "packages/atlas/core/lockfile.js"
+          ],
+          "path": "packages/atlas/core/lockfile-pnpm.test.js",
+          "testFramework": "node --test"
+        },
+        {
           "exports": [
             "lockFor",
             "lockPackages",
             "optionalBindings",
             "packageByBin",
             "packageByName",
-            "readLock"
+            "readLock",
+            "readPnpmLock"
           ],
           "failurePaths": [
             {
               "in": "readLock",
               "kind": "catch",
-              "line": 31
+              "line": 43
+            },
+            {
+              "in": "readPnpmLock",
+              "kind": "catch",
+              "line": 77
             }
           ],
-          "hash": "38118eefd472ca5a346de72a703e572c01f3b120cae49fae1e5d544b3dd0a06f",
+          "hash": "0b7c407f3f7b7ccda9e1f655bf856916c467f5227430fe584605c225952dbe5b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "parse"
+                }
+              ],
+              "purl": "pkg:npm/yaml",
+              "specifier": "yaml",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/atlas/package.json",
+              "purl": "pkg:npm/yaml"
+            }
+          ],
           "path": "packages/atlas/core/lockfile.js"
         },
         {
@@ -6698,7 +6744,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "1f7621b6714f995def25a8c4f9eee8d0075e662bc0a78b980400516a749e5e34",
+          "hash": "40c0a26c7af990b2f74acf2bc4a39039a956ec1e2e3d3670ec4afb72bfeb04f4",
           "path": "packages/atlas/package.json"
         },
         {
@@ -6721,7 +6767,7 @@
               "line": 43
             }
           ],
-          "hash": "fadfe55984540727987a017a408bd375e2021351dfa43ae55eff8f9e04400a93",
+          "hash": "711544186a1b2ecd7f71d8ed0789d4190e489c365e7a229059c2d6119f04f275",
           "importsFiles": [
             "packages/atlas/adapter/engine.js",
             "packages/atlas/adapter/errors.js",
@@ -6848,6 +6894,47 @@
           "spawns": [
             "packages/atlas/cli.js"
           ],
+          "testFramework": "node --test"
+        },
+        {
+          "exports": [
+            "consumersFor",
+            "hasPackageFacts"
+          ],
+          "failurePaths": [
+            {
+              "in": "manualProducers",
+              "kind": "catch",
+              "line": 119
+            }
+          ],
+          "hash": "67c0eac9202a408309e20f519e3f0ab6f9a73502d774db0b86aa7bf565c181c8",
+          "importOrder": [
+            "packages/atlas/adapter/boundary-file.js",
+            "packages/atlas/core/package-facts.js",
+            "packages/atlas/sidecar/data.js",
+            "packages/atlas/sidecar/answer.js",
+            "packages/atlas/sidecar/git.js",
+            "packages/atlas/sidecar/map.js",
+            "packages/atlas/sidecar/tags.js"
+          ],
+          "importsFiles": [
+            "packages/atlas/adapter/boundary-file.js",
+            "packages/atlas/core/package-facts.js",
+            "packages/atlas/sidecar/answer.js",
+            "packages/atlas/sidecar/data.js",
+            "packages/atlas/sidecar/git.js",
+            "packages/atlas/sidecar/map.js",
+            "packages/atlas/sidecar/tags.js"
+          ],
+          "path": "packages/atlas/sidecar/consumers.js"
+        },
+        {
+          "hash": "56f2d4ef437ad30e1e98e80d611ac0e3f84d397001cfab69bb721d8b0813bba3",
+          "importsFiles": [
+            "packages/atlas/sidecar/test-client.js"
+          ],
+          "path": "packages/atlas/sidecar/consumers.test.js",
           "testFramework": "node --test"
         },
         {
@@ -6996,15 +7083,15 @@
             {
               "in": "git",
               "kind": "throw",
-              "line": 39
+              "line": 44
             },
             {
               "in": "topLevel",
               "kind": "catch",
-              "line": 58
+              "line": 63
             }
           ],
-          "hash": "28ce46ab55f0dd9b0004abc6db0b5070ab8233ac9756f684532baddfe017a4c6",
+          "hash": "4ffc001f3c411f81e7f0d2ed42267222f32be800f620a0c9cdbe74b408efa830",
           "importsFiles": [
             "packages/atlas/core/git-env.js"
           ],
@@ -7051,7 +7138,10 @@
             "doorChecksUnjudged",
             "walkStopsAt"
           ],
-          "hash": "98d7e1f9839cc39f284882ab9f919c3f5d535dd3465ba265a2f90948e200e06b",
+          "hash": "35a00ccdbf0a9b966bfd1d9bbb6efc375380e51cf9b3be93b0f46bc45cebef8b",
+          "importsFiles": [
+            "packages/atlas/sidecar/data.js"
+          ],
           "path": "packages/atlas/sidecar/limits.js"
         },
         {
@@ -7154,10 +7244,11 @@
           "exports": [
             "reachAnswer"
           ],
-          "hash": "471a307ac965ff47d434b11be6a6328710d1bcfc5d185b359d2e9bb4126999f9",
+          "hash": "450a323091d726000160979619c441c6ad3af14e7a761cb0ca7e4158b8131a9b",
           "importsFiles": [
             "packages/atlas/core/landings.js",
             "packages/atlas/sidecar/answer.js",
+            "packages/atlas/sidecar/consumers.js",
             "packages/atlas/sidecar/limits.js"
           ],
           "path": "packages/atlas/sidecar/reach-tool.js"
@@ -7517,7 +7608,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "f6a3389658b23d3ab69ae3a7473e14cabb57e606156fd7925411349624261ca0",
+          "hash": "9a36d97a6cb47b9f55ff6b711d6817eaa4a8d42497ebdaddfe3c12f32690b754",
           "importNames": [
             {
               "form": "import",
@@ -7561,6 +7652,29 @@
             }
           ],
           "path": "packages/atlas/sidecar/static.test.js",
+          "testFramework": "node --test"
+        },
+        {
+          "exports": [
+            "mayBeGivenToGit",
+            "publishedAt",
+            "tagsFor"
+          ],
+          "hash": "d08b4028e05fb30b6d425df8f3ce7826294d17be7c4d1134307fe065edefa38a",
+          "importsFiles": [
+            "packages/atlas/core/package-facts.js",
+            "packages/atlas/sidecar/git.js"
+          ],
+          "path": "packages/atlas/sidecar/tags.js"
+        },
+        {
+          "hash": "5fe4049152dbf0cc0e1bc4b1892997308807c55021aa36b371108a99682ef10f",
+          "importsFiles": [
+            "packages/atlas/sidecar/git.js",
+            "packages/atlas/sidecar/tags.js",
+            "packages/atlas/sidecar/test-client.js"
+          ],
+          "path": "packages/atlas/sidecar/tags.test.js",
           "testFramework": "node --test"
         },
         {
@@ -7678,7 +7792,7 @@
           "exports": [
             "createTools"
           ],
-          "hash": "9ba5ca3a49d4e230f6354e47a19d50ce2401d0aece54f7cf669266b21aed4db5",
+          "hash": "148cb9f10a556c37f639a114df4c82450b5e8ce60430b84acf1e9869268c455a",
           "importOrder": [
             "packages/atlas/sidecar/answer.js",
             "packages/atlas/sidecar/changes-tool.js",
@@ -7799,7 +7913,7 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 312,
+          "reads": 319,
           "where": [
             "caller"
           ],
@@ -7849,7 +7963,7 @@
           "writes": 1
         },
         {
-          "reads": 11,
+          "reads": 13,
           "where": [
             "cwd:atlas/"
           ],
@@ -7884,13 +7998,13 @@
           "writes": 5
         }
       ],
-      "outsideReads": 365,
+      "outsideReads": 374,
       "outsideWrites": 13,
       "role": "code",
       "testRunners": [
         "node --test"
       ],
-      "testedBy": 318,
+      "testedBy": 322,
       "unresolvedNamed": [
         {
           "path": "packages/atlas/adapter/divergence-envelope.test.js",
@@ -7914,7 +8028,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "3775ef257ec655f2dbdd772c3a14222278d029835e5526103d6b0b0c08ab73e5",
+          "hash": "8061ddb8520c29a1bad5e294c58055f1f97c0e66772813a02ec3604731bd637c",
           "path": "docker/Dockerfile"
         },
         {
@@ -7966,7 +8080,7 @@
           "path": "docs/atlas-aq2-report.md"
         },
         {
-          "hash": "6913aa6f1d51b0548fcbbbb2df8e9d71f56ee0ae1fb2fce45d5f78d3918cebb4",
+          "hash": "1966b55b23d99bd7ea2c9d2728c3fbfca292efaf701c78bf9b6e8b0eb1601459",
           "path": "docs/atlas-buildup.spec.md"
         },
         {
@@ -12187,7 +12301,7 @@
               "line": 1036
             }
           ],
-          "hash": "72a76b93673e2ec0c815ea6d82d6e9be2feafbcdb1e59f081b313cba0509f0b3",
+          "hash": "d34c148b2010f39771dcf7f27c98822966950affef29329063d3f2c02ceab0c2",
           "importNames": [
             {
               "form": "import",
@@ -14320,7 +14434,7 @@
               "line": 405
             }
           ],
-          "hash": "25f672f942f08029f4f2f3b8cacdbcfb16a76c9f99225b80975e8edf93f7e9f2",
+          "hash": "c35b112098a2a3b0040e885d5554391ae663d555f10fcdda99762f0e22c14c3d",
           "importNames": [
             {
               "form": "import",
@@ -14500,6 +14614,13 @@
                 },
                 {
                   "line": 501,
+                  "name": "getDomains",
+                  "target": {
+                    "file": "packages/dogfood-swarm/lib/domains.js"
+                  }
+                },
+                {
+                  "line": 501,
                   "name": "findingsForDomain",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/findings-filter.js"
@@ -14524,13 +14645,6 @@
                   "name": "mintCorrelationId",
                   "target": {
                     "file": "packages/dogfood-swarm/lib/correlation-id.js"
-                  }
-                },
-                {
-                  "line": 522,
-                  "name": "logStage",
-                  "target": {
-                    "file": "packages/dogfood-swarm/lib/log-stage.js"
                   }
                 }
               ],
@@ -18282,7 +18396,7 @@
               "line": 176
             }
           ],
-          "hash": "676eb50e616d777cc872c70713d5b0807d853c43edc29f8f90739e58981dc654",
+          "hash": "68f8427fbbe4bf0cde5842480e886a8640fc5b1f5219e59675013b6559354846",
           "importsFiles": [
             "packages/dogfood-swarm/lib/bounded-json-read.js",
             "packages/dogfood-swarm/lib/win-cmd.js"
@@ -19916,6 +20030,15 @@
           ]
         },
         {
+          "hash": "921c103315fde449ea271a04e5e6de898a0fb0cc0f4a3467028d014092941ad0",
+          "importsFiles": [
+            "packages/dogfood-swarm/db/connection.js",
+            "packages/dogfood-swarm/lib/findings-filter.js"
+          ],
+          "path": "packages/dogfood-swarm/lib/findings-filter-exclusive-owner.test.js",
+          "testFramework": "node --test"
+        },
+        {
           "hash": "b4c9d5ac3288ffa2a84ef39d5b14d68a16d0d9cc4d989819e31c0c66e122ae96",
           "importsFiles": [
             "packages/dogfood-swarm/db/connection.js",
@@ -19929,7 +20052,7 @@
             "findingsForDomain",
             "matchesAnyGlob"
           ],
-          "hash": "76d1932183fa489d27c9aeb13b0504044f8baf371c66e81bdd9266836b743735",
+          "hash": "b14ffa2fb4874820ad8c2c4976249ea7db99fa7ab0861d698b106426b694bc09",
           "importNames": [
             {
               "form": "import",
@@ -19943,6 +20066,9 @@
               "specifier": "minimatch",
               "typeOnly": false
             }
+          ],
+          "importsFiles": [
+            "packages/dogfood-swarm/lib/domains.js"
           ],
           "packages": [
             {
@@ -22387,7 +22513,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "c2287db49304b71a163d4699137f1a0201e4b7673196bbfa2148f8c088c872f9",
+          "hash": "9d7ec847033fdd0cb5e8cd6c5b3e567d7be74718b6aeeb21da38d1ae594a951d",
           "path": "packages/dogfood-swarm/package.json"
         },
         {
@@ -24055,7 +24181,7 @@
         "node --test",
         "vitest"
       ],
-      "testedBy": 309,
+      "testedBy": 310,
       "unresolvedNamed": [
         {
           "path": "packages/dogfood-swarm/clean-claims.test.js",
@@ -25496,7 +25622,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "eb6f12a441f219c55460a4e0ebe15dbaf1b49e990ee63a9496570dc49b8b1674",
+          "hash": "4f3585c44203938d7086949a25916b020f5be40ff1a72738dc9a5b96f5162aea",
           "path": "packages/findings/package.json"
         },
         {
@@ -29092,6 +29218,74 @@
           "constantOnly": true,
           "hash": "b40dedde60828bf61d1fadbfc3bb7ea2e0421e9511d22f1b5fb44ae5ba07dbb3",
           "path": "fixtures/atlas/docs-gate/src/index.js"
+        },
+        {
+          "hash": "3c0237512ea5b20d7c0dd4fc3297f8fcbbe3b4db6930f1a306eeebaac64490c7",
+          "path": "fixtures/atlas/door-lockfile-pnpm/.github/workflows/bad.yml"
+        },
+        {
+          "hash": "bc243b7809200ed0b524261f35cf959d0f96344951d514891275b06d019a75df",
+          "path": "fixtures/atlas/door-lockfile-pnpm/.github/workflows/complete.yml"
+        },
+        {
+          "hash": "2b32db9c3141fe8f062463538baf281f45ab997be3648e8e7aa061deae2a246c",
+          "path": "fixtures/atlas/door-lockfile-pnpm/.github/workflows/install-v9.yml"
+        },
+        {
+          "hash": "dc11a0200fd71d0877d9efe16e9e8c0588550d973d9ac24cbe5bf2d62331beea",
+          "path": "fixtures/atlas/door-lockfile-pnpm/.github/workflows/matrix.yml"
+        },
+        {
+          "hash": "5e46dc40cf055341e1abfb675d86f3396d9f505c868d4110e7d41025d5f68cce",
+          "path": "fixtures/atlas/door-lockfile-pnpm/.github/workflows/own.yml"
+        },
+        {
+          "hash": "962a6e77a43de96db9b69561fee8482bca5999c1939e81593729e74e326b5dce",
+          "path": "fixtures/atlas/door-lockfile-pnpm/.github/workflows/pages-v6.yml"
+        },
+        {
+          "hash": "cfc3ba97b40fc075b3917800a6cd2bb0241daee4eddc95f77b25e5b13714dc16",
+          "path": "fixtures/atlas/door-lockfile-pnpm/.github/workflows/pages-v9.yml"
+        },
+        {
+          "hash": "03098c3e9be8e1404e5ac2cdd4211576c06ca782bea60a9f3c8002c82df10c96",
+          "path": "fixtures/atlas/door-lockfile-pnpm/.github/workflows/windows-v9.yml"
+        },
+        {
+          "hash": "b988af5f0ba8a1631131a22428bce6b8bdc260cc87c6546f77c342159de441d2",
+          "path": "fixtures/atlas/door-lockfile-pnpm/README.md"
+        },
+        {
+          "hash": "1a10531facce3c7e1e420adf86e5af8d65c9072dd19896ad3fd8216eae678d78",
+          "path": "fixtures/atlas/door-lockfile-pnpm/bad/package.json"
+        },
+        {
+          "hash": "b1ed8fae8ced97176b889596493a18aaad53e67172b5e02c7e095243b5223a39",
+          "path": "fixtures/atlas/door-lockfile-pnpm/bad/pnpm-lock.yaml"
+        },
+        {
+          "hash": "ae9dff4aa38c8b512abf9018f07c56fd282a87095d0618ab2ec9154fccec33c0",
+          "path": "fixtures/atlas/door-lockfile-pnpm/complete/package.json"
+        },
+        {
+          "hash": "1be034d5627c89ac8e7071d04e1d6ef47715c86c9fd01c81cb0e2c0d1e97b292",
+          "path": "fixtures/atlas/door-lockfile-pnpm/complete/pnpm-lock.yaml"
+        },
+        {
+          "hash": "c39cda7a5e54fc81631f3d9b3868032c0b2d1b93bc93665c6d7943ec7ed2bd23",
+          "path": "fixtures/atlas/door-lockfile-pnpm/v6/package.json"
+        },
+        {
+          "hash": "a16acd95078444e8b5b09ae50ec138fde64cf9f2bc87995aeaf867d25ff76d3a",
+          "path": "fixtures/atlas/door-lockfile-pnpm/v6/pnpm-lock.yaml"
+        },
+        {
+          "hash": "e4dfd9c56e4b1565d146ec5a28f01ab73e8402a3a3dd253cae06b78880cd1ad9",
+          "path": "fixtures/atlas/door-lockfile-pnpm/v9/package.json"
+        },
+        {
+          "hash": "961e51c5183e75e31c2b4c97529881b852da95f236b5f768e48e9dfcbdc00091",
+          "path": "fixtures/atlas/door-lockfile-pnpm/v9/pnpm-lock.yaml"
         },
         {
           "hash": "eca7f8b80a1c6f01c4effd7c469a831885cfd16838dbc45ea0c946471c9b9b39",
@@ -46450,11 +46644,11 @@
           "path": "indexes/failing.json"
         },
         {
-          "hash": "409f035670fb8a32efc6937ff36668dd4ca3d6b82474ef0c27beca6febfa1f83",
+          "hash": "cac90de5dffab4450e7bcf4b27e4ab44356b16f8372ed0930637448032b8c7a8",
           "path": "indexes/integrity/chain.jsonl"
         },
         {
-          "hash": "2eecfb916cec7bd798c3c972253d669ad8f707512493e63de27b65ca4bfa8252",
+          "hash": "4dc6088672730d23048057b4e627ba76e2eff02c3ecbb1e90f08337adf2f8869",
           "path": "indexes/latest-by-repo.json"
         },
         {
@@ -46462,7 +46656,7 @@
           "path": "indexes/stale.json"
         },
         {
-          "hash": "444126d0e54dbe438ff5288582b32911156d27cfb000f23077958f80eb59ba42",
+          "hash": "83f2bba6d0870f0873820ab535bb048bfad95a52c6cc2a425a2e31e4fe0577a0",
           "path": "indexes/trends.json"
         }
       ],
@@ -47766,7 +47960,7 @@
           ]
         },
         {
-          "hash": "fbe4c320be814446cd4c317cdafd98095eae0e2cb0495c4a8380b8dca4377c48",
+          "hash": "61b26f9fd82176e3e0bf8cfaf83ef8230da34d7d424920c3e546d62dd5510c7b",
           "path": "packages/ingest/package.json"
         },
         {
@@ -49774,7 +49968,7 @@
           "path": "packages/portfolio/lib/tracked-files.js"
         },
         {
-          "hash": "b6f940f33f6898f7e2dce17bb9115cd5814b21e4058bf14b7972e5ee95f909a7",
+          "hash": "738e9bd7629e21e2afbe9b9dc3026dc1d7f17ff1b67164b6914fb8d92d2c7f7f",
           "path": "packages/portfolio/package.json"
         },
         {
@@ -50480,6 +50674,14 @@
         {
           "hash": "b33c733f81a44b212d0959626bcb843159e27377e24bc3dfada18707d177d6b8",
           "path": "records/dogfood-lab/testing-os/2026/12/02/run-00mx62mnq3-5avvjWcmEO19Tw.json"
+        },
+        {
+          "hash": "e449616489e9b7da5880d8ea3c509a33bf7b6f79021ae78cae9acdc92ab41d77",
+          "path": "records/dogfood-lab/testing-os/2026/12/02/run-00mx6hrot2-A8-wYN4BYW-J7A.json"
+        },
+        {
+          "hash": "ee04010654a49f1e7606bee16c9d01fb9989f74f8d12a82ae4438a5f269bcdd6",
+          "path": "records/dogfood-lab/testing-os/2026/12/02/run-00mx6jzbag-Mi2FgVDvVZImYw.json"
         },
         {
           "hash": "d80bd628d70f1275786c79da48bfb6da79ef0eb303eceed6fe87960e8c7a308c",
@@ -51377,7 +51579,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "bc640a7ab33caa628a53962ee1f2e82a08ec47f1609287adc0417ff530ff272d",
+          "hash": "e2af6d198f97d28b0a2b971255118127090e1e419e6380d768ae25b312a4d595",
           "path": "packages/report/package.json"
         },
         {
@@ -51705,7 +51907,7 @@
           "path": ".polyglot-pins.json"
         },
         {
-          "hash": "b1c6959d91931ab714b9532deecdcd74ecf2a59480ed1d9998d99ee2b64cb6c5",
+          "hash": "afa621f253df9eda117fdc9538a0c0658098e61da488ee575f21ba2d66a3ab9f",
           "path": "CHANGELOG.md"
         },
         {
@@ -51745,7 +51947,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "b04dda1aa7145bad1818d607ecc996d5bd7bec47e51424e8d31bd10ffdd98a4d",
+          "hash": "cb6d3d9996d2fca3d99a157df1c439fd91885dd8ce6217f4e0b6188b6dda27ee",
           "path": "README.md"
         },
         {
@@ -51773,11 +51975,11 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "17cc97320fe339fe556111961f6b060ef3695cb561b1292c1a1e9061e938423f",
+          "hash": "98d309b134b0cd60bfaaa22cecd6c8714394aad84d80c168bd64bdcdf20b7738",
           "path": "package-lock.json"
         },
         {
-          "hash": "76aae9b03ea7a766fc86731dfe1bab09ce128a0299f6849bb6f05eb0a9f0eee2",
+          "hash": "e7b0b935a70ba5158bd44e2032897157ff9e4c910a86138fd6ddac506024135d",
           "path": "package.json"
         },
         {
@@ -51818,7 +52020,7 @@
           "path": "packages/schemas/README.md"
         },
         {
-          "hash": "59b21a96266b56ce425f2c85142a346c76b964c3ae5bb2890ea315ba965e25b8",
+          "hash": "97c69cf55424d3b59f5c8a91fef46ddfd9f9a87508ebc67fb006b389fdcea930",
           "path": "packages/schemas/package.json"
         },
         {
@@ -53585,7 +53787,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "7084328f5f82d4751ff0174514e61e6a39e86ef6db5a9723e895ad40da51f8b4",
+          "hash": "89834d3a8bbd197a57f048e0ccde5590a5736556020d5f07b199dcf69cf46021",
           "importNames": [
             {
               "form": "dynamic",
@@ -55640,7 +55842,7 @@
           "path": "site/src/content/docs/handbook/architecture.md"
         },
         {
-          "hash": "ab7bd4629f46edab37e48cf5173a0037704341f56793bb2b1e5bcf650ede7ee0",
+          "hash": "3619f41313f1ec428711f0bf774d6bebf62cc82a720e99a44be7205bffc2f60d",
           "path": "site/src/content/docs/handbook/atlas.md"
         },
         {
@@ -55890,7 +56092,7 @@
           "path": "swarms/NEXT-CYCLE-KICKOFF.md"
         },
         {
-          "hash": "1c39915dcb9ad9567fc30480160401c9918e0e7fc240b4e56b1321f846405122",
+          "hash": "c635067c0398b6d50d83b082b07d34774d802ae1b00e151228b84e72d1f045d5",
           "path": "swarms/PROTOCOL.md"
         },
         {
@@ -57013,7 +57215,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "b177225ba47273202831744eb5aebad0cd79f6c45dead1c47d7fdaaa827060cd",
+          "hash": "643d8cb2c177a0eff556d8581550240b9be879a682052abb6a2e6b138837ed7e",
           "path": "packages/verify/package.json"
         },
         {
@@ -58032,7 +58234,7 @@
         {
           "boundary": "atlas",
           "depth": 0,
-          "files": 386
+          "files": 392
         },
         {
           "boundary": "dogfood",
@@ -58042,7 +58244,7 @@
         {
           "boundary": "dogfood-swarm",
           "depth": 0,
-          "files": 357
+          "files": 358
         },
         {
           "boundary": "findings",
@@ -58727,6 +58929,13 @@
           "target": "package-lock.json"
         },
         {
+          "by": "packages/atlas/core/lockfile-pnpm.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "package-lock.json"
+        },
+        {
           "by": "packages/atlas/core/lockfile.js",
           "call": "get",
           "confidence": "weak",
@@ -58741,6 +58950,13 @@
         },
         {
           "by": "packages/atlas/core/package-facts.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "package-lock.json"
+        },
+        {
+          "by": "packages/atlas/sidecar/consumers.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true,
@@ -59319,6 +59535,12 @@
         {
           "job": "build-and-test",
           "matched": true,
+          "path": "packages/atlas/sidecar/consumers.test.js",
+          "runKind": "executes"
+        },
+        {
+          "job": "build-and-test",
+          "matched": true,
           "path": "packages/atlas/sidecar/data.test.js",
           "runKind": "executes"
         },
@@ -59374,12 +59596,6 @@
           "job": "build-and-test",
           "matched": true,
           "path": "packages/atlas/sidecar/read-only.test.js",
-          "runKind": "executes"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "packages/atlas/sidecar/ref.test.js",
           "runKind": "executes"
         },
         {
@@ -60456,7 +60672,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 794,
+      "runsCount": 799,
       "runsCut": true,
       "secrets": [],
       "sends": {
@@ -60485,7 +60701,7 @@
         {
           "coverage": true,
           "dir": "packages/atlas",
-          "files": 296,
+          "files": 300,
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
@@ -60498,7 +60714,7 @@
         {
           "coverage": true,
           "dir": "packages/dogfood-swarm",
-          "files": 264,
+          "files": 265,
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
@@ -61445,6 +61661,13 @@
           "target": "package-lock.json"
         },
         {
+          "by": "packages/atlas/core/lockfile-pnpm.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "package-lock.json"
+        },
+        {
           "by": "packages/atlas/core/lockfile.js",
           "call": "get",
           "confidence": "weak",
@@ -61459,6 +61682,13 @@
         },
         {
           "by": "packages/atlas/core/package-facts.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "package-lock.json"
+        },
+        {
+          "by": "packages/atlas/sidecar/consumers.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true,
@@ -62350,7 +62580,7 @@
         {
           "boundary": "atlas",
           "depth": 0,
-          "files": 386
+          "files": 392
         },
         {
           "boundary": "docker",
@@ -62365,7 +62595,7 @@
         {
           "boundary": "dogfood-swarm",
           "depth": 0,
-          "files": 357
+          "files": 358
         },
         {
           "boundary": "findings",
@@ -63050,6 +63280,13 @@
           "target": "package-lock.json"
         },
         {
+          "by": "packages/atlas/core/lockfile-pnpm.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "package-lock.json"
+        },
+        {
           "by": "packages/atlas/core/lockfile.js",
           "call": "get",
           "confidence": "weak",
@@ -63064,6 +63301,13 @@
         },
         {
           "by": "packages/atlas/core/package-facts.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "package-lock.json"
+        },
+        {
+          "by": "packages/atlas/sidecar/consumers.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true,
@@ -63648,6 +63892,12 @@
         {
           "job": "publish",
           "matched": true,
+          "path": "packages/atlas/sidecar/consumers.test.js",
+          "runKind": "executes"
+        },
+        {
+          "job": "publish",
+          "matched": true,
           "path": "packages/atlas/sidecar/data.test.js",
           "runKind": "executes"
         },
@@ -63703,12 +63953,6 @@
           "job": "publish",
           "matched": true,
           "path": "packages/atlas/sidecar/read-only.test.js",
-          "runKind": "executes"
-        },
-        {
-          "job": "publish",
-          "matched": true,
-          "path": "packages/atlas/sidecar/ref.test.js",
           "runKind": "executes"
         },
         {
@@ -64772,7 +65016,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 798,
+      "runsCount": 803,
       "runsCut": true,
       "secrets": [
         "GITHUB_TOKEN"
@@ -64810,7 +65054,7 @@
         },
         {
           "dir": "packages/atlas",
-          "files": 296,
+          "files": 300,
           "job": "publish",
           "runner": "node --test",
           "step": "Verify (full pre-publish gate)",
@@ -64822,7 +65066,7 @@
         },
         {
           "dir": "packages/dogfood-swarm",
-          "files": 264,
+          "files": 265,
           "job": "publish",
           "runner": "node --test",
           "step": "Verify (full pre-publish gate)",
@@ -65332,6 +65576,13 @@
           "target": "package-lock.json"
         },
         {
+          "by": "packages/atlas/core/lockfile-pnpm.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "package-lock.json"
+        },
+        {
           "by": "packages/atlas/core/lockfile.js",
           "call": "get",
           "confidence": "weak",
@@ -65346,6 +65597,13 @@
         },
         {
           "by": "packages/atlas/core/package-facts.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "package-lock.json"
+        },
+        {
+          "by": "packages/atlas/sidecar/consumers.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true,
@@ -65463,7 +65721,7 @@
         {
           "boundary": "atlas",
           "depth": 0,
-          "files": 84
+          "files": 86
         }
       ],
       "readers": [],
@@ -66774,10 +67032,10 @@
       "to": "schemas"
     }
   ],
-  "engine": "1.27.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "f7a3c54b23450176e9fd0648d007897fee72f7d2",
-    "tracked": 4405
+    "commit": "4a8c1b01e0742b189b64e63cbb65ac807a597c83",
+    "tracked": 4431
   },
   "landings": [
     {
@@ -67476,6 +67734,12 @@
         },
         {
           "by": "packages/atlas/core/spawn-helpers.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "packages/atlas/sidecar/consumers.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
@@ -68439,6 +68703,12 @@
     },
     {
       "readers": [
+        {
+          "by": "scripts/check-doc-drift-roadmap.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
         {
           "by": "scripts/doc-drift-patterns.json",
           "call": "literal",
@@ -69441,6 +69711,18 @@
     {
       "readers": [
         {
+          "by": "packages/atlas/core/door-lockfile-pnpm.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "fixtures/atlas/door-lockfile-pnpm",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "packages/atlas/adapter/page-door-only-tests.test.js",
           "call": "literal",
           "confidence": "ast",
@@ -69542,6 +69824,12 @@
       "readers": [
         {
           "by": "packages/atlas/adapter/check-cost.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "packages/atlas/adapter/package-facts-map.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
@@ -74074,6 +74362,12 @@
           "fromTests": true
         },
         {
+          "by": "packages/atlas/core/lockfile-pnpm.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "packages/atlas/core/lockfile.js",
           "call": "get",
           "confidence": "weak"
@@ -74086,6 +74380,12 @@
         },
         {
           "by": "packages/atlas/core/package-facts.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "packages/atlas/sidecar/consumers.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
@@ -74294,6 +74594,12 @@
           "fromTests": true
         },
         {
+          "by": "packages/atlas/sidecar/consumers.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "packages/dogfood-swarm/control-plane.test.js",
           "call": "literal",
           "confidence": "ast",
@@ -74308,6 +74614,12 @@
           "by": "packages/dogfood-swarm/lib/bounded-json-read.js",
           "call": "statSync",
           "confidence": "weak"
+        },
+        {
+          "by": "packages/dogfood-swarm/lib/findings-filter-exclusive-owner.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         },
         {
           "by": "packages/dogfood-swarm/lib/workspace-links.js",
@@ -79725,6 +80037,12 @@
     {
       "readers": [
         {
+          "by": "packages/atlas/core/lockfile-pnpm.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "packages/atlas/core/lockfile.test.js",
           "call": "literal",
           "confidence": "ast",
@@ -80842,6 +81160,34 @@
     {
       "name": "data-roles",
       "path": "fixtures/atlas/data-roles/package.json",
+      "private": true,
+      "role": "other",
+      "roleFrom": "no workspace lists it and no install step Atlas reads runs in its directory"
+    },
+    {
+      "name": "site-bad",
+      "path": "fixtures/atlas/door-lockfile-pnpm/bad/package.json",
+      "private": true,
+      "role": "other",
+      "roleFrom": "no workspace lists it and no install step Atlas reads runs in its directory"
+    },
+    {
+      "name": "site-complete",
+      "path": "fixtures/atlas/door-lockfile-pnpm/complete/package.json",
+      "private": true,
+      "role": "other",
+      "roleFrom": "no workspace lists it and no install step Atlas reads runs in its directory"
+    },
+    {
+      "name": "site-v6",
+      "path": "fixtures/atlas/door-lockfile-pnpm/v6/package.json",
+      "private": true,
+      "role": "other",
+      "roleFrom": "no workspace lists it and no install step Atlas reads runs in its directory"
+    },
+    {
+      "name": "site-v9",
+      "path": "fixtures/atlas/door-lockfile-pnpm/v9/package.json",
       "private": true,
       "role": "other",
       "roleFrom": "no workspace lists it and no install step Atlas reads runs in its directory"
@@ -82525,35 +82871,35 @@
       "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.27.0"
+      "version": "1.28.0"
     },
     {
       "name": "@dogfood-lab/atlas",
       "path": "packages/atlas/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "1.27.0"
+      "version": "1.28.0"
     },
     {
       "name": "@dogfood-lab/dogfood-swarm",
       "path": "packages/dogfood-swarm/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "1.27.0"
+      "version": "1.28.0"
     },
     {
       "name": "@dogfood-lab/findings",
       "path": "packages/findings/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "1.27.0"
+      "version": "1.28.0"
     },
     {
       "name": "@dogfood-lab/ingest",
       "path": "packages/ingest/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "1.27.0"
+      "version": "1.28.0"
     },
     {
       "name": "@dogfood-lab/portfolio",
@@ -82561,28 +82907,28 @@
       "private": true,
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "1.27.0"
+      "version": "1.28.0"
     },
     {
       "name": "@dogfood-lab/report",
       "path": "packages/report/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "1.27.0"
+      "version": "1.28.0"
     },
     {
       "name": "@dogfood-lab/schemas",
       "path": "packages/schemas/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "1.27.0"
+      "version": "1.28.0"
     },
     {
       "name": "@dogfood-lab/verify",
       "path": "packages/verify/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "1.27.0"
+      "version": "1.28.0"
     },
     {
       "name": "site",
@@ -83916,6 +84262,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [
@@ -83926,7 +84273,7 @@
       "name": "@dogfood-lab/atlas",
       "purl": "pkg:npm/%40dogfood-lab/atlas",
       "repository": "https://github.com/dogfood-lab/testing-os",
-      "version": "1.27.0"
+      "version": "1.28.0"
     },
     {
       "doors": [
@@ -83937,7 +84284,7 @@
       "name": "@dogfood-lab/dogfood-swarm",
       "purl": "pkg:npm/%40dogfood-lab/dogfood-swarm",
       "repository": "https://github.com/dogfood-lab/testing-os",
-      "version": "1.27.0"
+      "version": "1.28.0"
     },
     {
       "doors": [
@@ -83948,7 +84295,7 @@
       "name": "@dogfood-lab/findings",
       "purl": "pkg:npm/%40dogfood-lab/findings",
       "repository": "https://github.com/dogfood-lab/testing-os",
-      "version": "1.27.0"
+      "version": "1.28.0"
     },
     {
       "doors": [
@@ -83959,7 +84306,7 @@
       "name": "@dogfood-lab/ingest",
       "purl": "pkg:npm/%40dogfood-lab/ingest",
       "repository": "https://github.com/dogfood-lab/testing-os",
-      "version": "1.27.0"
+      "version": "1.28.0"
     },
     {
       "doors": [
@@ -83970,7 +84317,7 @@
       "name": "@dogfood-lab/report",
       "purl": "pkg:npm/%40dogfood-lab/report",
       "repository": "https://github.com/dogfood-lab/testing-os",
-      "version": "1.27.0"
+      "version": "1.28.0"
     },
     {
       "doors": [
@@ -83981,7 +84328,7 @@
       "name": "@dogfood-lab/schemas",
       "purl": "pkg:npm/%40dogfood-lab/schemas",
       "repository": "https://github.com/dogfood-lab/testing-os",
-      "version": "1.27.0"
+      "version": "1.28.0"
     },
     {
       "doors": [
@@ -83992,7 +84339,7 @@
       "name": "@dogfood-lab/verify",
       "purl": "pkg:npm/%40dogfood-lab/verify",
       "repository": "https://github.com/dogfood-lab/testing-os",
-      "version": "1.27.0"
+      "version": "1.28.0"
     }
   ],
   "submodules": [],
@@ -84002,7 +84349,7 @@
       "target": "README.md"
     }
   ],
-  "testFiles": 1048,
+  "testFiles": 1053,
   "unassigned": [],
   "workspaces": [
     "packages/atlas",

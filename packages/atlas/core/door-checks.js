@@ -47,6 +47,11 @@ const NPM_INSTALLS = new Set(['ci', 'clean-install', 'ic', 'install-clean', 'isn
 // written on Windows deployed green, so D2 judges only these.
 const NPM_CI = new Set(['ci', 'clean-install', 'ic', 'install-clean', 'isntall-clean']);
 const NPM_INSTALL_UNJUDGED = 'npm install may add a missing binding at install time; only npm ci installs the lock as written';
+// pnpm's install that installs the lock as written is the frozen one, which
+// is what CI runs: it fails rather than change the lock, so it installs what
+// the lock holds and no more, the way npm ci does. A plain pnpm install may
+// add a missing binding, so D2 leaves it unresolved, as it does npm install.
+const PNPM_INSTALL_UNJUDGED = 'pnpm install may add a missing binding at install time; only pnpm install --frozen-lockfile installs the lock as written';
 // The npm flags that take a value, so the value is not taken for a package.
 const NPM_VALUE_FLAGS = new Set(['--prefix', '-w', '--workspace', '--omit', '--include', '--registry', '--cache', '--loglevel', '--userconfig', '--install-strategy', '--before', '--tag']);
 
@@ -78,13 +83,13 @@ export function checkDoor({ file, jobs, steps, repo }) {
  */
 function lockfilePlatform({ file, job, step, repo, findings, unresolved, installed }) {
   for (const run of step.invocations) {
-    if (run.program !== 'npm' || !installsHere(run)) continue;
-    const dir = installDir(run);
-    const found = dir == null ? null : lockFor(repo, dir);
+    const install = installFrom(run);
+    if (install == null) continue;
+    const found = install.dir == null ? null : lockFor(repo, install.dir);
     if (!found || installed.has(found.path)) continue;
     installed.add(found.path);
-    if (!NPM_CI.has(positionals(run.args)[0])) {
-      unresolved.push({ rule: 'D2', job: job.name, step: step.step, lock: found.path, why: NPM_INSTALL_UNJUDGED });
+    if (!install.asWritten) {
+      unresolved.push({ rule: 'D2', job: job.name, step: step.step, lock: found.path, why: install.notAsWritten });
       continue;
     }
     if (!found.lock.ok) {
@@ -112,7 +117,7 @@ function lockfilePlatform({ file, job, step, repo, findings, unresolved, install
       rule: 'D2',
       job: job.name,
       step: step.step,
-      tool: `npm ${positionals(run.args)[0]}`,
+      tool: install.tool,
       lock: found.path,
       platforms: [...new Set(failing.map(({ leg }) => systemName(leg.platform)))].sort(),
       runsOn: [...new Set(failing.flatMap(({ leg }) => leg.labels))],
@@ -121,6 +126,28 @@ function lockfilePlatform({ file, job, step, repo, findings, unresolved, install
       lines: lines([[step.file ?? file, step.line], ...ordered.slice(0, 3).map((parent) => [found.path, parent.line])]),
     });
   }
+}
+
+// What a run installs a directory's own dependencies with, for D2: the
+// directory, whether the form installs the lock as written (and if not, why
+// not), and the command to name. npm ci and npm install share installsHere and
+// --prefix; only npm ci is as written. pnpm install with no package named, and
+// --dir or -C followed, is the pnpm form; only --frozen-lockfile is as
+// written, the CI install that fails rather than change the lock. Any other
+// run, or a manager D2 does not judge, is null.
+function installFrom(run) {
+  if (run.program === 'npm') {
+    if (!installsHere(run)) return null;
+    const word = positionals(run.args)[0];
+    return { dir: installDir(run), asWritten: NPM_CI.has(word), tool: `npm ${word}`, notAsWritten: NPM_INSTALL_UNJUDGED };
+  }
+  if (run.program === 'pnpm') {
+    const words = wordsOf(run.args, PNPM_VALUE_FLAGS);
+    if (!['install', 'i'].includes(words[0]) || words.length !== 1) return null;
+    const frozen = run.args.some((arg) => arg === '--frozen-lockfile' || arg === '--frozen-lockfile=true');
+    return { dir: movedTo(run, ['--dir', '-C']), asWritten: frozen, tool: 'pnpm install --frozen-lockfile', notAsWritten: PNPM_INSTALL_UNJUDGED };
+  }
+  return null;
 }
 
 // An entry that lists optional bindings, as D2 judges it: the children it
@@ -560,7 +587,10 @@ export function findingRemedy(finding) {
     return `pin a Node version ${finding.package} accepts (${finding.requires}), or use a release of ${finding.package} that accepts ${list(finding.pins)}${source ? `; the start check is in ${source}` : ''}`;
   }
   if (finding.rule === 'D1-python') return `pin a Python version ${finding.manifest} accepts (${finding.requires}), or widen requires-python`;
-  if (finding.rule === 'D2') return `rewrite ${finding.lock} with npm 11.3.0 or later, the release that carries the fix for npm/cli issue 4828 (https://github.com/npm/cli/issues/4828)`;
+  if (finding.rule === 'D2') {
+    if (finding.lock.endsWith('.yaml')) return `rewrite ${finding.lock} so it lists ${list(finding.platforms)}: resolve it with the target platforms in reach, or set supportedArchitectures in a pnpm config so every platform's binding is kept`;
+    return `rewrite ${finding.lock} with npm 11.3.0 or later, the release that carries the fix for npm/cli issue 4828 (https://github.com/npm/cli/issues/4828)`;
+  }
   return '';
 }
 

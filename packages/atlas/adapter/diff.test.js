@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 import { withoutGitLocation } from '../core/git-env.js';
-import { diffAgainstBase, diffMarkdown } from './diff.js';
+import { diffAgainstBase, diffMarkdown, readBaseMap } from './diff.js';
 
 const CLI = fileURLToPath(new URL('../cli.js', import.meta.url));
 const HOST = resolve(dirname(fileURLToPath(import.meta.url)), '../../../fixtures/atlas/host');
@@ -250,5 +250,17 @@ describe('atlas diff on a capped door', () => {
     const inited = spawnSync(process.execPath, [CLI, 'init'], { cwd: fresh, encoding: 'utf8', env: pollutedEnv });
     assert.equal(inited.status, 0, inited.stdout + inited.stderr);
     assert.match(readFileSync(join(fresh, 'atlas', 'boundaries.yaml'), 'utf8'), /name: src/);
+  });
+});
+
+// docs/atlas-buildup.spec.md, slice AP: a ref taken from data is never read
+// as an option, and reaches git after --end-of-options.
+describe('readBaseMap with a ref that is data', () => {
+  it('refuses a value that begins with - before git is started', () => {
+    for (const ref of ['--upload-pack=touch x', '-h', '--help']) {
+      const read = readBaseMap(tmpdir(), ref);
+      assert.equal(read.ok, false, ref);
+      assert.match(read.details[0], /is not a revision/, ref);
+    }
   });
 });
