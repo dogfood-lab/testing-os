@@ -6,10 +6,10 @@
  * are the ones testing-os, attestia, comfy-headless and websketch-ir run.
  */
 
-export const UPLOAD = 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a';
-export const UPLOAD_TAG = 'v7.0.1';
-export const DOWNLOAD = 'actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c';
-export const DOWNLOAD_TAG = 'v8.0.1';
+export const UPLOAD = 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9';
+export const UPLOAD_TAG = 'v7.0.2';
+export const DOWNLOAD = 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333';
+export const DOWNLOAD_TAG = 'v8.0.2';
 export const CODECOV = 'codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5';
 export const CODECOV_TAG = 'v7.1.1';
 // The Codecov CLI the action runs, fixed rather than whichever is newest.

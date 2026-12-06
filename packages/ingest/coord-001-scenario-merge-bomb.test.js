@@ -1,26 +1,24 @@
 /**
  * coord-001-scenario-merge-bomb.test.js
  *
- * COORD-001 — js-yaml 4.1.1 (the workspace floor; package.json pins
- * `"js-yaml": "^4.1.0"`) carries GHSA-h67p-54hq-rp68: chained `<<` merge
- * keys cost O(depth) per level, because `mergeMappings()`
- * (js-yaml lib/loader.js:304-321) re-copies `Object.keys(source)` for the
- * FULL accumulated mapping at every level of the chain — so an n-level
- * chain costs O(n^2) total to parse. The attack is small BY CONSTRUCTION
- * (each level only adds a couple of YAML lines), so the existing
- * GITHUB_SCENARIO_MAX_BYTES cap (1 MiB, a wire-size limit) does not defend
- * it at all: measured on the reference rig, a chain sized right at that
- * 1 MiB cap costs ~61s of CPU, and scaling is ~quadratic (68 KB -> 127ms,
- * 145 KB -> 656ms). Bumping js-yaml to v5 (which drops merge-key support
- * outright) is blocked — Dependabot #50 is held open because v5 breaks
- * two scripts/ gates — so `load-context.js`'s `parseUntrustedScenarioYaml`
- * defends by parsing with `{ schema: yaml.CORE_SCHEMA }` instead, which
- * omits the `merge` type DEFAULT_SCHEMA registers. See that function's
- * doc comment for the full mechanism.
+ * COORD-001 — YAML-1.1 `<<` merge keys carry GHSA-h67p-54hq-rp68: chained
+ * merges cost O(depth) per level, because `mergeMappings()` re-copies
+ * `Object.keys(source)` for the FULL accumulated mapping at every level of
+ * the chain — so an n-level chain costs O(n^2) total to parse. The attack
+ * is small BY CONSTRUCTION (each level only adds a couple of YAML lines), so
+ * the existing GITHUB_SCENARIO_MAX_BYTES cap (1 MiB, a wire-size limit) does
+ * not defend it at all: measured on the reference rig, a chain sized right at
+ * that 1 MiB cap costs ~61s of CPU, and scaling is ~quadratic (68 KB ->
+ * 127ms, 145 KB -> 656ms). `load-context.js`'s `parseUntrustedScenarioYaml`
+ * defends by parsing with `{ schema: yaml.CORE_SCHEMA }`, which omits the
+ * `merge` type. (On js-yaml 5 CORE_SCHEMA is also the loader default and
+ * merge resolution moved behind the opt-in YAML11_SCHEMA / `mergeTag`;
+ * naming CORE_SCHEMA keeps the guard explicit and version-independent.) See
+ * that function's doc comment for the full mechanism.
  *
  * This file does NOT trust the option name. Every claim below is proven
  * behaviourally:
- *   1. A precondition check proves plain `yaml.load()` (DEFAULT_SCHEMA)
+ *   1. A precondition check proves a merge-enabled schema (YAML11_SCHEMA)
  *      really does resolve `<<` as a merge on our probe documents — so a
  *      later "still rejected" result is evidence of the guard, not an
  *      unrelated authoring mistake in the fixture.
@@ -47,7 +45,7 @@
 
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 import {
   githubScenarioFetcher,
@@ -141,14 +139,22 @@ const VALID_SCENARIO_YAML = [
 ].join('\n');
 
 describe('COORD-001 — scenario YAML merge-key DoS (GHSA-h67p-54hq-rp68)', () => {
-  it('PRECONDITION: DEFAULT_SCHEMA really does merge `<<` on both probes (or the tests below are vacuous)', () => {
-    const simple = yaml.load(SIMPLE_MERGE_PROBE);
+  it('PRECONDITION: the merge-enabled YAML-1.1 schema really does merge `<<` on both probes (or the tests below are vacuous)', () => {
+    // js-yaml 5 made the merge-free CORE_SCHEMA the loader default and moved
+    // YAML-1.1 merge-key (`<<`) resolution behind the opt-in YAML11_SCHEMA
+    // (equivalently CORE_SCHEMA.withTags(mergeTag)). On js-yaml 4 this probe
+    // used the plain `yaml.load()` default; it now names YAML11_SCHEMA
+    // explicitly so it still demonstrates the hazard the CORE_SCHEMA guard
+    // defends against. The point is unchanged: prove a permissive schema
+    // WOULD merge, so the "still rejected" results below are evidence of the
+    // guard, not a vacuous fixture.
+    const simple = yaml.load(SIMPLE_MERGE_PROBE, { schema: yaml.YAML11_SCHEMA });
     assert.equal(simple.legit_key, 'legit_value',
-      'precondition failed: DEFAULT_SCHEMA must merge legit_key in for the simple probe to be meaningful');
+      'precondition failed: the merge-enabled schema must merge legit_key in for the simple probe to be meaningful');
 
-    const flip = yaml.load(schemaFlipProbe());
+    const flip = yaml.load(schemaFlipProbe(), { schema: yaml.YAML11_SCHEMA });
     assert.equal(flip.execution_mode, 'bot',
-      'precondition failed: DEFAULT_SCHEMA must merge execution_mode in for the schema-flip probe to be meaningful');
+      'precondition failed: the merge-enabled schema must merge execution_mode in for the schema-flip probe to be meaningful');
   });
 
   it('parseUntrustedScenarioYaml does not resolve `<<` as a merge key', () => {

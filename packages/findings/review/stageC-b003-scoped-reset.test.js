@@ -18,7 +18,7 @@ import assert from 'node:assert/strict';
 import { resolve, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { mkdirSync, writeFileSync, rmSync, existsSync, mkdtempSync } from 'node:fs';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 import { reviewArtifact } from './review-artifacts.js';
 import { resetSeenArtifactWrites, writePattern, PatternIdCollisionError } from '../synthesis/write-artifacts.js';

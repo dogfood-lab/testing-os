@@ -175,7 +175,7 @@ describe('release.yml container job', () => {
     for (const ref of uses) assert.match(ref, /^[\w.-]+\/[\w.-]+@[0-9a-f]{40}$/, ref);
     const text = read('.github/workflows/release.yml');
     assert.match(text, /docker\/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4\.4\.1/);
-    assert.match(text, /docker\/login-action@dbcb813823bdd20940b903addbd779551569679f # v4\.6\.0/);
+    assert.match(text, /docker\/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4\.8\.0/);
     assert.match(text, /docker\/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7\.4\.0/);
     const login = job.steps.find((step) => String(step.uses).startsWith('docker/login-action@'));
     assert.deepEqual(login.with, { registry: 'ghcr.io', username: '${{ github.actor }}', password: '${{ secrets.GITHUB_TOKEN }}' });

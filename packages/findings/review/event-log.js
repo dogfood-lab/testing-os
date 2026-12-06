@@ -18,7 +18,7 @@
 import { mkdirSync, existsSync, openSync, writeSync, closeSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { randomBytes } from 'node:crypto';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 import { loadYamlDir } from '../lib/safe-yaml-load.js';
 

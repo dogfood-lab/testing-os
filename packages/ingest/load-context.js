@@ -12,7 +12,7 @@
 
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 import { validatePayload } from '@dogfood-lab/schemas';
 import { logStage as sharedLogStage } from '@dogfood-lab/dogfood-swarm/lib/log-stage.js';
@@ -256,28 +256,26 @@ function defaultSleep(ms) {
 /**
  * COORD-001: parse a scenario body fetched from a consumer's source repo —
  * the one `yaml.load` call site in this file that sees content a hostile or
- * compromised submitter controls end to end. js-yaml 4.1.1 (the workspace
- * floor; see package.json `"js-yaml": "^4.1.0"`) carries
- * GHSA-h67p-54hq-rp68: chained `<<` merge keys cost O(depth) per level,
- * because `mergeMappings()` (js-yaml lib/loader.js:304-321) re-copies
- * `Object.keys(source)` for the FULL accumulated mapping at every level —
- * so an n-level merge chain costs O(n^2) total. The attack is small BY
- * CONSTRUCTION (each level adds only a couple of YAML lines), so
- * GITHUB_SCENARIO_MAX_BYTES (a 1 MiB cap on the wire size) does not defend
- * it: measured on the reference rig, a chain sized right at that 1 MiB cap
- * costs ~61s of CPU, and scaling is ~quadratic (68 KB -> 127ms, 145 KB ->
- * 656ms). Bumping js-yaml to v5 (which drops merge-key support outright)
- * is blocked — Dependabot #50 is held open because v5 breaks two scripts/
- * gates — so the mitigation lives here instead of in the dependency.
+ * compromised submitter controls end to end. YAML-1.1 `<<` merge keys carry
+ * GHSA-h67p-54hq-rp68: chained merges cost O(depth) per level, because
+ * `mergeMappings()` re-copies `Object.keys(source)` for the FULL accumulated
+ * mapping at every level — so an n-level merge chain costs O(n^2) total. The
+ * attack is small BY CONSTRUCTION (each level adds only a couple of YAML
+ * lines), so GITHUB_SCENARIO_MAX_BYTES (a 1 MiB cap on the wire size) does
+ * not defend it: measured on the reference rig, a chain sized right at that
+ * 1 MiB cap costs ~61s of CPU, and scaling is ~quadratic (68 KB -> 127ms,
+ * 145 KB -> 656ms). The mitigation lives here, at the parse call, rather
+ * than relying on the dependency's defaults.
  *
- * CORE_SCHEMA is DEFAULT_SCHEMA minus exactly the YAML-1.1 extras
- * (`timestamp`, `merge`, `binary`, `omap`, `pairs`, `set` — see js-yaml
- * lib/schema/default.js). Without the registered `merge` type, the
- * loader's `keyTag === 'tag:yaml.org,2002:merge'` branch in
- * storeMappingPair() never matches a `<<` key, so `mergeMappings()` is
- * never invoked and the O(depth) copy loop simply cannot run — `<<`
- * resolves as an ordinary (and, against scenario.schema.json, rejected —
- * `additionalProperties: false`) string key instead. This is verified
+ * CORE_SCHEMA excludes the YAML-1.1 extras (`timestamp`, `merge`, `binary`,
+ * `omap`, `pairs`, `set`). Without the registered `merge` type, the loader's
+ * merge-tag branch never matches a `<<` key, so `mergeMappings()` is never
+ * invoked and the O(depth) copy loop simply cannot run — `<<` resolves as an
+ * ordinary (and, against scenario.schema.json, rejected —
+ * `additionalProperties: false`) string key instead. On js-yaml 5 CORE_SCHEMA
+ * is also the loader default and merge resolution moved behind an opt-in tag
+ * (`CORE_SCHEMA.withTags(mergeTag)` / `YAML11_SCHEMA`); naming CORE_SCHEMA
+ * here keeps the guard explicit and version-independent. This is verified
  * behaviourally, not assumed from the option name, in
  * coord-001-scenario-merge-bomb.test.js: a probe document proves the
  * merge-key never fires, and a second probe proves the real fetch path

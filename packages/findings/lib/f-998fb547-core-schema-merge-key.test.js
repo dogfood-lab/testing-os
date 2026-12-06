@@ -2,7 +2,9 @@
  * F-998fb547 — safe-yaml-load must parse with CORE_SCHEMA so YAML merge keys
  * (`<<`) cannot drive the O(depth) mergeMappings DoS (GHSA-h67p-54hq-rp68 /
  * COORD-001). Size cap alone is not enough: a merge-chain is small by
- * construction. Do NOT bump js-yaml to v5 (Dependabot #50 held).
+ * construction. On js-yaml 5 CORE_SCHEMA is the loader default and merge
+ * resolution moved behind the opt-in YAML11_SCHEMA; the precondition below
+ * names that schema so the CORE_SCHEMA seal is still proven non-vacuous.
  */
 
 import { describe, it, before, after } from 'node:test';
@@ -10,7 +12,7 @@ import assert from 'node:assert/strict';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 import { loadYamlFile, MAX_YAML_BYTES } from './safe-yaml-load.js';
 
@@ -47,10 +49,14 @@ describe('F-998fb547: safe-yaml-load CORE_SCHEMA merge-key seal', () => {
     if (existsSync(TEST_ROOT)) rmSync(TEST_ROOT, { recursive: true });
   });
 
-  it('PRECONDITION: DEFAULT_SCHEMA still merges `<<` on this js-yaml', () => {
-    const simple = yaml.load(SIMPLE_MERGE_PROBE);
+  it('PRECONDITION: the merge-enabled YAML-1.1 schema still merges `<<` on this js-yaml', () => {
+    // js-yaml 5 made the merge-free CORE_SCHEMA the loader default and moved
+    // merge-key (`<<`) resolution behind the opt-in YAML11_SCHEMA. Name it
+    // explicitly here so the probe still proves a permissive schema WOULD
+    // merge — otherwise the CORE_SCHEMA pin asserted below is vacuous.
+    const simple = yaml.load(SIMPLE_MERGE_PROBE, { schema: yaml.YAML11_SCHEMA });
     assert.equal(simple.legit_key, 'legit_value',
-      'precondition failed: DEFAULT_SCHEMA must still merge — otherwise the CORE_SCHEMA pin is vacuous');
+      'precondition failed: the merge-enabled schema must still merge — otherwise the CORE_SCHEMA pin is vacuous');
   });
 
   it('loadYamlFile does not resolve `<<` as a merge key', () => {

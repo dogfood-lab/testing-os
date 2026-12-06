@@ -44,7 +44,7 @@
 import { readFileSync, existsSync, statSync, realpathSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 import { validatePayload } from '@dogfood-lab/schemas';
 import { verify, parseRejectionReason } from './index.js';
@@ -288,7 +288,21 @@ function loadPolicyYaml(filePath, kind) {
   if (size > MAX_YAML_BYTES) {
     throw new Error(`${kind} policy YAML exceeds ${MAX_YAML_BYTES}-byte cap (${size} bytes)`);
   }
-  return yaml.load(readFileSync(filePath, 'utf-8'), { schema: yaml.CORE_SCHEMA });
+  try {
+    return yaml.load(readFileSync(filePath, 'utf-8'), { schema: yaml.CORE_SCHEMA });
+  } catch (e) {
+    // js-yaml 5 throws on an empty/whitespace/comment-only document ("expected
+    // a document, but the input is empty") where js-yaml 4 returned undefined.
+    // Normalize that one case back to undefined so an empty policy flows into
+    // the schema gate (→ a clean "schema-invalid" OperatorError, F-99aa42bc)
+    // instead of the "unreadable" parse-failure path. A genuinely malformed
+    // document (any other reason) still throws, preserving the unreadable/torn
+    // contracts (size cap above, cli.test.js global/repo "unreadable" pins).
+    if (e instanceof yaml.YAMLException && e.reason === 'expected a document, but the input is empty') {
+      return undefined;
+    }
+    throw e;
+  }
 }
 
 function loadPolicies(submission, repoRoot) {

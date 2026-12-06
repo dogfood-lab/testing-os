@@ -16,7 +16,7 @@ import { readFileSync, readdirSync, mkdirSync, existsSync, realpathSync } from '
 import { join, resolve } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 import { computeTrends } from './lib/compute-trends.js';
 import { generateBadges } from './lib/generate-badges.js';

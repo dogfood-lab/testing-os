@@ -35,7 +35,7 @@
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 import { lintPolicy, COVERAGE_NOTE } from './validators/lint-policy.js';
 import { lintScenario, SCENARIO_COVERAGE_NOTE } from './validators/lint-scenario.js';
