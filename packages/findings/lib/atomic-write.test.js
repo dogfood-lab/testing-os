@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 import { atomicWriteFileSync } from './atomic-write.js';
 import { writeFinding, resetSeenWrites } from '../derive/write-findings.js';

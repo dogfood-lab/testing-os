@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mkdirSync, writeFileSync, rmSync, readFileSync, existsSync, cpSync } from 'node:fs';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 import { isLawfulTransition, validateTransition, REASON_REQUIRED } from './transitions.js';
 import { createEvent, appendEvent, getEventsForFinding, getAllEvents, getLogPath } from './event-log.js';

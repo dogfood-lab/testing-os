@@ -20,7 +20,7 @@ import { strict as assert } from 'node:assert';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 import { lintPolicy } from '@dogfood-lab/verify/validators/lint-policy.js';
 import { originForPath } from '@dogfood-lab/verify/cli-lint.js';

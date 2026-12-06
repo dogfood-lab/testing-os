@@ -1,7 +1,9 @@
 /**
  * F-998fb547 — portfolio policy load sites must parse with CORE_SCHEMA so a
  * hostile/accidental merge-chain policy YAML cannot stall generate via
- * DEFAULT_SCHEMA merge resolution (COORD-001 / GHSA-h67p-54hq-rp68).
+ * YAML-1.1 `<<` merge resolution (COORD-001 / GHSA-h67p-54hq-rp68). On
+ * js-yaml 5 CORE_SCHEMA is the loader default and merge moved behind the
+ * opt-in YAML11_SCHEMA; the precondition below names that schema explicitly.
  */
 
 import { describe, it, before, after } from 'node:test';
@@ -9,7 +11,7 @@ import assert from 'node:assert/strict';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 import { parsePolicy, loadPolicies } from './generate.js';
 
@@ -46,8 +48,12 @@ describe('F-998fb547: portfolio policy CORE_SCHEMA merge-key seal', () => {
     if (existsSync(TEST_ROOT)) rmSync(TEST_ROOT, { recursive: true });
   });
 
-  it('PRECONDITION: DEFAULT_SCHEMA still merges `<<` on this js-yaml', () => {
-    const simple = yaml.load(SIMPLE_MERGE_PROBE);
+  it('PRECONDITION: the merge-enabled YAML-1.1 schema still merges `<<` on this js-yaml', () => {
+    // js-yaml 5 made the merge-free CORE_SCHEMA the loader default and moved
+    // merge-key (`<<`) resolution behind the opt-in YAML11_SCHEMA. Name it
+    // explicitly so this probe still proves a permissive schema WOULD merge —
+    // otherwise the CORE_SCHEMA seal exercised below would be vacuous.
+    const simple = yaml.load(SIMPLE_MERGE_PROBE, { schema: yaml.YAML11_SCHEMA });
     assert.equal(simple.legit_key, 'legit_value');
   });
 
@@ -55,8 +61,8 @@ describe('F-998fb547: portfolio policy CORE_SCHEMA merge-key seal', () => {
     const policy = parsePolicy(SIMPLE_MERGE_PROBE);
     // parsePolicy only projects enforcement/surfaces — prove the underlying
     // load did not merge by checking a re-parse through the same options would
-    // leave `<<` literal. Behavioural pin: if DEFAULT_SCHEMA returned, a
-    // merge-only-required field could leak; here we assert the public seam
+    // leave `<<` literal. Behavioural pin: if a merge-enabled schema were used,
+    // a merge-only-required field could leak; here we assert the public seam
     // still returns a structured empty-surfaces policy without hanging.
     assert.ok(policy && typeof policy === 'object');
     assert.ok(policy.enforcement);

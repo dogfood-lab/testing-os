@@ -18,7 +18,7 @@ import assert from 'node:assert/strict';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mkdirSync, writeFileSync, rmSync, existsSync, readFileSync } from 'node:fs';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 import { reviewArtifact, findArtifactById, getArtifactReviewQueue } from './review-artifacts.js';
 import { resetSeenArtifactWrites } from '../synthesis/write-artifacts.js';

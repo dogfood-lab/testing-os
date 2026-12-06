@@ -25,7 +25,7 @@
 
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 import { atomicWriteFileSync } from '../lib/atomic-write.js';
 import { loadYamlDir } from '../lib/safe-yaml-load.js';

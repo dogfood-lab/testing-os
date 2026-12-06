@@ -22,7 +22,7 @@ import assert from 'node:assert/strict';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mkdirSync, writeFileSync, rmSync, existsSync, readFileSync } from 'node:fs';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 import { applyRecommendation } from './apply-recommendation.js';
 import { MAX_YAML_BYTES } from '../lib/safe-yaml-load.js';

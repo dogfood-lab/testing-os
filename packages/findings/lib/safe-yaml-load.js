@@ -39,7 +39,7 @@
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, extname } from 'node:path';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 /**
  * Generous defensive size cap for a single YAML/JSON document (FIND-PROAC-003).
@@ -84,12 +84,14 @@ export function loadYamlFile(filePath) {
     return { data: null, error: `Read error: ${err.message}` };
   }
   try {
-    // F-998fb547: CORE_SCHEMA omits YAML-1.1 merge keys (`<<`). DEFAULT_SCHEMA
-    // resolves them via mergeMappings()'s O(depth) copy — a hostile merge-chain
-    // in findings/patterns/doctrine trees can stall derive/review/synthesis
-    // despite MAX_YAML_BYTES, because the cost is in merge resolution, not size.
-    // Mirrors packages/ingest/load-context.js parseUntrustedScenarioYaml
-    // (COORD-001); js-yaml stays on v4 (v5 held — Dependabot #50).
+    // F-998fb547: CORE_SCHEMA omits YAML-1.1 merge keys (`<<`). A merge-enabled
+    // schema resolves them via mergeMappings()'s O(depth) copy — a hostile
+    // merge-chain in findings/patterns/doctrine trees can stall
+    // derive/review/synthesis despite MAX_YAML_BYTES, because the cost is in
+    // merge resolution, not size. Mirrors packages/ingest/load-context.js
+    // parseUntrustedScenarioYaml (COORD-001). On js-yaml 5 CORE_SCHEMA is the
+    // loader default and merge moved behind an opt-in tag; the explicit schema
+    // keeps this guard version-independent.
     const data = yaml.load(raw, { schema: yaml.CORE_SCHEMA });
     return { data, error: null };
   } catch (err) {

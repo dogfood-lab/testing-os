@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from 'node:fs';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 import { deriveFromRecord, deriveFromRecords, getRuleInventory, RULES } from './derive-findings.js';
 import { getRuleById } from './rules.js';
