@@ -1,21 +1,24 @@
 # session-record: how it works
 
-Mapped at 2026-11-16 from commit 5b7b0ef by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 8dbe38d by Atlas 1.28.0.
 
 ## What this is
 
 A private Python package that stores a session as addresses a later turn can open. (written by a person)
 
-4 parts, mostly Python (11 files). Work enters through 2 doors; the busiest is CI, which reaches 2 parts. People run session-record.
+4 parts, mostly Python (12 files). Work enters through 3 doors; the busiest is CI, which reaches 2 parts. People run session-record.
 
-## What changed since 2026-11-11 (acaa581)
+## What changed since 2026-12-05 (5b7b0ef)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- CI's push trigger now also names `**/*.md` and `LICENSE`.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`47 19 * * 1`), Monday at 19:47 UTC; or by hand. It runs no file this map can see.
+- 2 files added and 3 changed content, across 4 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main; or by hand. Runs tests/.
-2. **session-record** (a command people run). Runs src/session_record/__main__.py.
+1. **CI.** On a pull request to main; on a push to main except when only **/*.md or LICENSE change; or by hand. Runs tests/.
+2. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`47 19 * * 1`), Monday at 19:47 UTC; or by hand. Runs no file this map can see.
+3. **session-record** (a command people run). Runs src/session_record/__main__.py.
 
 ## What happens through CI
 
@@ -28,6 +31,8 @@ Nothing structural changed since 2026-11-11; no file changed.
 CI writes nothing this map can see.
 
 ## The other doors
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **session-record** (a command people run) runs src/session_record/__main__.py.
 

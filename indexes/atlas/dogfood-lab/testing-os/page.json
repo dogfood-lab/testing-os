@@ -92,20 +92,6 @@
     {
       "kind": "place",
       "readers": [
-        "ingest",
-        "portfolio",
-        "scripts",
-        "site"
-      ],
-      "target": "indexes/",
-      "tests": 5,
-      "writers": [
-        "ingest"
-      ]
-    },
-    {
-      "kind": "place",
-      "readers": [
         "findings",
         "ingest",
         "portfolio",
@@ -116,28 +102,42 @@
       "writers": [
         "findings"
       ]
+    },
+    {
+      "kind": "place",
+      "readers": [
+        "ingest",
+        "portfolio",
+        "scripts",
+        "site"
+      ],
+      "target": "indexes/",
+      "tests": 5,
+      "writers": [
+        "ingest"
+      ]
     }
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 2,
       "assigned": 0,
-      "changed": 11,
+      "changed": 83,
       "moved": 0,
-      "parts": 4,
+      "parts": 13,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-10-15; 1 file added and 11 changed content.",
+        "sentence": "Nothing structural changed since 2026-12-05; 2 files added and 83 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "eb67a6b583b1f4b4b1f2e6d380d41eaa3cc2e42e",
-      "generatedAt": "2026-10-15T20:38:08.177Z"
+      "commit": "4a8c1b01e0742b189b64e63cbb65ac807a597c83",
+      "generatedAt": "2026-12-05T17:50:02.005Z"
     },
     "unchanged": true
   },
@@ -175,12 +175,12 @@
   ],
   "changesTogetherNote": [
     "2 files changed together with their own tests, as expected.",
-    "Window: 180 days; a pair counts from 10 shared commits, since 42 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do."
+    "Window: 180 days; a pair counts from 10 shared commits, since 45 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do."
   ],
   "changesTogetherWithTests": 2,
-  "commit": "5d746cf9a10f4e68d6bdf00b4a6ddf280f4669b2",
+  "commit": "24af08322d88393a92f5d51fa4a74e2af9f505e5",
   "defaultBranch": "main",
-  "derived": "23 parts, mostly JavaScript (1649 files), Python (243), TypeScript (227), Rust (100), GDScript (35), shell (18), HTML (16), Astro (9), C# (9), CSS (5) and PowerShell (2). Work enters through 14 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 12 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.",
+  "derived": "23 parts, mostly JavaScript (1674 files), Python (253), TypeScript (227), Rust (100), GDScript (35), shell (20), HTML (16), C# (10), Astro (9), CSS (5) and PowerShell (2). Work enters through 14 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 12 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.",
   "doors": [
     {
       "checks": [
@@ -197,7 +197,8 @@
         "indexes/",
         "package-lock.json",
         "policies/repos/",
-        "records/"
+        "records/",
+        "reports/dogfood-portfolio.json"
       ],
       "name": "Release",
       "packs": [
@@ -213,7 +214,7 @@
         {
           "boundary": "atlas",
           "depth": 0,
-          "files": 381
+          "files": 392
         },
         {
           "boundary": "docker",
@@ -228,7 +229,7 @@
         {
           "boundary": "dogfood-swarm",
           "depth": 0,
-          "files": 353
+          "files": 358
         },
         {
           "boundary": "findings",
@@ -308,17 +309,17 @@
         "packages/atlas/core/closure-roots.test.js",
         "packages/atlas/sidecar/check-change.test.js",
         "packages/atlas/sidecar/conformance.test.js",
+        "packages/atlas/sidecar/consumers.test.js",
         "packages/atlas/sidecar/data.test.js",
         "packages/atlas/sidecar/envelope.test.js",
         "packages/atlas/sidecar/exported.test.js",
         "packages/atlas/sidecar/freshness.test.js",
         "packages/atlas/sidecar/injection.test.js",
         "packages/atlas/sidecar/inner-cursor.test.js",
+        "packages/atlas/sidecar/junction.test.js",
+        "packages/atlas/sidecar/map.test.js",
         "packages/atlas/sidecar/no-map.test.js",
         "packages/atlas/sidecar/read-only.test.js",
-        "packages/atlas/sidecar/ref.test.js",
-        "packages/atlas/sidecar/refresh.test.js",
-        "packages/atlas/sidecar/repos.test.js",
         "packages/dogfood-swarm/a3-roadmap-envelope-conformance.test.js",
         "packages/dogfood-swarm/adjudicate-explicit-wave.test.js",
         "packages/dogfood-swarm/advance.test.js",
@@ -469,8 +470,8 @@
         "scripts/check-finding-regression-pins.test.mjs",
         "site/src/components/"
       ],
-      "runsCount": 789,
-      "runsMore": 804,
+      "runsCount": 799,
+      "runsMore": 814,
       "sends": [
         "publishes workspace packages to npm and a container image",
         "creates a GitHub release"
@@ -497,7 +498,8 @@
         "indexes/",
         "package-lock.json",
         "policies/repos/",
-        "records/"
+        "records/",
+        "reports/dogfood-portfolio.json"
       ],
       "name": "CI",
       "programs": [
@@ -508,7 +510,7 @@
         {
           "boundary": "atlas",
           "depth": 0,
-          "files": 381
+          "files": 392
         },
         {
           "boundary": "dogfood",
@@ -518,7 +520,7 @@
         {
           "boundary": "dogfood-swarm",
           "depth": 0,
-          "files": 353
+          "files": 358
         },
         {
           "boundary": "findings",
@@ -598,17 +600,17 @@
         "packages/atlas/core/closure-roots.test.js",
         "packages/atlas/sidecar/check-change.test.js",
         "packages/atlas/sidecar/conformance.test.js",
+        "packages/atlas/sidecar/consumers.test.js",
         "packages/atlas/sidecar/data.test.js",
         "packages/atlas/sidecar/envelope.test.js",
         "packages/atlas/sidecar/exported.test.js",
         "packages/atlas/sidecar/freshness.test.js",
         "packages/atlas/sidecar/injection.test.js",
         "packages/atlas/sidecar/inner-cursor.test.js",
+        "packages/atlas/sidecar/junction.test.js",
+        "packages/atlas/sidecar/map.test.js",
         "packages/atlas/sidecar/no-map.test.js",
         "packages/atlas/sidecar/read-only.test.js",
-        "packages/atlas/sidecar/ref.test.js",
-        "packages/atlas/sidecar/refresh.test.js",
-        "packages/atlas/sidecar/repos.test.js",
         "packages/dogfood-swarm/a3-roadmap-envelope-conformance.test.js",
         "packages/dogfood-swarm/adjudicate-explicit-wave.test.js",
         "packages/dogfood-swarm/advance.test.js",
@@ -762,8 +764,8 @@
         "scripts/check-handbook-imagery.test.mjs",
         "site/src/components/"
       ],
-      "runsCount": 788,
-      "runsMore": 803,
+      "runsCount": 798,
+      "runsMore": 813,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -953,7 +955,7 @@
         {
           "boundary": "atlas",
           "depth": 1,
-          "files": 4
+          "files": 5
         }
       ],
       "runs": [
@@ -990,7 +992,7 @@
         {
           "boundary": "dogfood-swarm",
           "depth": 0,
-          "files": 87
+          "files": 89
         },
         {
           "boundary": "findings",
@@ -1215,7 +1217,7 @@
         {
           "boundary": "atlas",
           "depth": 0,
-          "files": 83
+          "files": 86
         }
       ],
       "runs": [
@@ -1241,7 +1243,7 @@
         {
           "boundary": "atlas",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "runs": [
@@ -1370,7 +1372,7 @@
       "to": "schemas"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "block": true,
@@ -1426,24 +1428,23 @@
       ]
     }
   ],
-  "generatedAt": "2026-10-19T12:27:59.621Z",
+  "generatedAt": "2026-12-07T18:43:29.362Z",
   "limits": [
     "4 import sites name declared dependencies that share their names with local modules (datasets, docx and xrpl); they are read as the dependencies, which are not in this repository.",
     "179 imports could not be resolved: `dogfood/scenarios/validate-scenarios.test.mjs` imports `js-yaml`, which is not declared; `fixtures/atlas/build-config/scripts/use.mjs` imports `../dist/index.js`, which a build generates; `fixtures/atlas/build-output/app/use.js` imports `@ws/bundle`, which is not declared; and 176 more.",
     "3 import sites name a path outside this repository, so what they load is not followed.",
     "13 files in fixtures use syntax the parser cannot read (fixtures/atlas/grammar-shapes/src/broken.ts, fixtures/atlas/grammars-rust-gdscript/scripts/broken.gd, fixtures/atlas/grammars-rust-gdscript/src/broken.rs and 10 more), so what they import is not known: a bare `&` in JSX text (1) and other syntax (12).",
-    "11 writes and 37 reads use paths built at run time and are not named here.",
+    "11 writes and 42 reads use paths built at run time and are not named here.",
     "6 writes go to places this repository does not track, so they are not listed as generated.",
-    "78 writes and 659 reads go to a path their caller passes, not to this repository.",
-    "61 reads go to the directory the command is run in, not to this repository.",
+    "82 writes and 687 reads go to a path their caller passes, not to this repository.",
+    "1 write and 64 reads go to the directory the command is run in, not to this repository.",
     "10 writes and 7 reads go to a temporary directory, not to this repository.",
     "2 writes and 8 reads go to the directory the command is run in (.github/, dogfood/, policy.example.yaml and 2 more places) or a path their caller passes, not to this repository.",
     "2 writes and 3 reads go to a temporary directory or a path their caller passes, not to this repository.",
-    "29 commands are built at run time and not followed, 20 of them in tests.",
-    "1 file belongs to no part: packages/.gitkeep.",
+    "41 commands are built at run time and not followed, 30 of them in tests.",
     "Readers marked (found by text) come from scanning unparsed files.",
-    "Release runs or checks 793 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 793.",
-    "CI runs or checks 789 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 789."
+    "Release runs or checks 803 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 803.",
+    "CI runs or checks 799 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 799."
   ],
   "mainDoor": ".github/workflows/ingest.yml",
   "partLabels": {
@@ -1479,7 +1480,7 @@
         "scripts/doc-drift-patterns.json (found by text)"
       ],
       "target": "README.md",
-      "tests": 29
+      "tests": 32
     },
     {
       "readers": [
@@ -1489,6 +1490,7 @@
     },
     {
       "readers": [
+        ".polyglot-pins.json (found by text)",
         "scripts/atlas-render.mjs",
         "site/public/dashboard/index.html (found by text)"
       ],
@@ -1498,10 +1500,11 @@
     {
       "readers": [],
       "target": "package-lock.json",
-      "tests": 6
+      "tests": 8
     },
     {
       "readers": [
+        "packages/findings/lib/safe-yaml-load.js",
         "packages/ingest/load-context.js",
         "packages/portfolio/generate.js",
         "packages/verify/cli.js"
@@ -1737,10 +1740,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 1031,
+  "testFiles": 1053,
   "testedBy": {
-    "atlas": 314,
-    "dogfood-swarm": 308,
+    "atlas": 322,
+    "dogfood-swarm": 310,
     "findings": 145,
     "ingest": 86,
     "portfolio": 23,

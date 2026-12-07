@@ -48,7 +48,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "296c5ae80f72f72477222598c4b5ca93e3e78de6a9aadec1a354944edd043dfa",
+          "hash": "dd7942f5a015bc729d6d7561739065c762705eee6c299a18eec0f9fddcb11e6b",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -58,6 +58,10 @@
         {
           "hash": "6cb364507e8f3fca508ea881287a4ea0f2dc76dcc9ed32c7d7e035c1bf70a5af",
           "path": ".github/workflows/publish.yml"
+        },
+        {
+          "hash": "ce167b20ebd3e20f5661075e0dced9fc9eea663258b93138ee5d443f23a9024b",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -83,7 +87,7 @@
           "path": ".gitignore"
         },
         {
-          "hash": "50f6c208298ac798b13a04d1aefc467135eaf7abd686b53e2053d54eb86e38b5",
+          "hash": "5cdb0f44730ed998be6422509dcce4e6073346a63b33a1bed871a4c95dcd6afa",
           "path": "CHANGELOG.md"
         },
         {
@@ -143,11 +147,11 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "9ecd596016a66d59fd163f4a961b3cb27d2f994eccef1f693c0070a7faef6896",
+          "hash": "6627718c4c12c1d5be429efc6d8c1c7a2c4933f8d372595d00898e50957f1521",
           "path": "package-lock.json"
         },
         {
-          "hash": "137e5a2a62d0a9ce43a9599effd34f446aba847b942cc1c8198c514c6f3b5874",
+          "hash": "8757f8331e1f8dc1e854a8ff442793f9c4d284c9794bfe659f4be41ac4b88fa1",
           "path": "package.json"
         },
         {
@@ -223,7 +227,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "8cfce189cbaa5623db23a470c2a2714a9611196c0091bc80ea9e9f6b9779a5b6",
+          "hash": "1f0c56d3ca4748fb7229ac5a4d55120bd70c51bdc0eca9a26c15479d49de788c",
           "importNames": [
             {
               "form": "import",
@@ -279,11 +283,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "5685ab4e056bdbeeb9da7389effd252cf8fe284b858744671356ab95003e13f9",
+          "hash": "53de8078484161af88e46de211e3cfd2dec9f864f07945b2d0d16f6fc21747c3",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "e3948f3adea612a50f80b0084dc874569b512d5150b14de8d1323a5fff09cd6d",
+          "hash": "fafbe45916666a8bef5b0287ba8e6f0301b133835764d432eee2cdf6efef3bc0",
           "path": "site/package.json"
         },
         {
@@ -521,47 +525,48 @@
             {
               "in": "apply",
               "kind": "catch",
-              "line": 47
+              "line": 48
             },
             {
               "in": "createIssue",
               "kind": "throw",
-              "line": 129
+              "line": 132
             },
             {
               "in": "createIssue",
               "kind": "throw",
-              "line": 138
+              "line": 141
             },
             {
               "in": "createWorkflowPR",
               "kind": "throw",
-              "line": 207
+              "line": 210
             },
             {
               "in": "createWorkflowPR",
               "kind": "throw",
-              "line": 214
+              "line": 217
             },
             {
               "in": "createWorkflowPR",
               "kind": "throw",
-              "line": 236
+              "line": 239
             },
             {
               "in": "createWorkflowPR",
               "kind": "throw",
-              "line": 263
+              "line": 266
             },
             {
               "in": "createWorkflowPR",
               "kind": "throw",
-              "line": 290
+              "line": 293
             }
           ],
-          "hash": "c217ff6c5de586cc836469c285d3ab88b5ce9772dc2b091f361c60344cc8d374",
+          "hash": "b1d591386e67033bfc059ce3a249e80bf5f396a0a54c3f89847228d24aa0ff14",
           "importsFiles": [
             "src/auth.ts",
+            "src/config.ts",
             "src/errors.ts",
             "src/fetch.ts",
             "src/types.ts"
@@ -571,12 +576,28 @@
             {
               "calls": [
                 {
-                  "line": 91,
+                  "line": 92,
                   "name": "getGitHubToken",
                   "target": {
                     "file": "src/auth.ts"
                   },
                   "via": "createIssue"
+                },
+                {
+                  "line": 96,
+                  "name": "validateRepoName",
+                  "target": {
+                    "file": "src/config.ts"
+                  },
+                  "via": "createIssue"
+                },
+                {
+                  "line": 202,
+                  "name": "getGitHubToken",
+                  "target": {
+                    "file": "src/auth.ts"
+                  },
+                  "via": "createWorkflowPR"
                 }
               ],
               "exported": true,
@@ -587,12 +608,28 @@
             {
               "calls": [
                 {
-                  "line": 91,
+                  "line": 92,
                   "name": "getGitHubToken",
                   "target": {
                     "file": "src/auth.ts"
                   },
                   "via": "createIssue"
+                },
+                {
+                  "line": 96,
+                  "name": "validateRepoName",
+                  "target": {
+                    "file": "src/config.ts"
+                  },
+                  "via": "createIssue"
+                },
+                {
+                  "line": 202,
+                  "name": "getGitHubToken",
+                  "target": {
+                    "file": "src/auth.ts"
+                  },
+                  "via": "createWorkflowPR"
                 }
               ],
               "exported": false,
@@ -603,10 +640,17 @@
             {
               "calls": [
                 {
-                  "line": 91,
+                  "line": 92,
                   "name": "getGitHubToken",
                   "target": {
                     "file": "src/auth.ts"
+                  }
+                },
+                {
+                  "line": 96,
+                  "name": "validateRepoName",
+                  "target": {
+                    "file": "src/config.ts"
                   }
                 }
               ],
@@ -618,7 +662,7 @@
             {
               "calls": [
                 {
-                  "line": 199,
+                  "line": 202,
                   "name": "getGitHubToken",
                   "target": {
                     "file": "src/auth.ts"
@@ -1178,6 +1222,15 @@
                   "via": "runPlan"
                 },
                 {
+                  "inner": [
+                    {
+                      "line": 139,
+                      "name": "validatePruneRepo",
+                      "target": {
+                        "file": "src/config.ts"
+                      }
+                    }
+                  ],
                   "line": 195,
                   "name": "plan",
                   "target": {
@@ -1277,6 +1330,15 @@
                   "via": "runApply"
                 },
                 {
+                  "inner": [
+                    {
+                      "line": 139,
+                      "name": "validatePruneRepo",
+                      "target": {
+                        "file": "src/config.ts"
+                      }
+                    }
+                  ],
                   "line": 248,
                   "name": "plan",
                   "target": {
@@ -1287,12 +1349,28 @@
                 {
                   "inner": [
                     {
-                      "line": 91,
+                      "line": 92,
                       "name": "getGitHubToken",
                       "target": {
                         "file": "src/auth.ts"
                       },
                       "via": "createIssue"
+                    },
+                    {
+                      "line": 96,
+                      "name": "validateRepoName",
+                      "target": {
+                        "file": "src/config.ts"
+                      },
+                      "via": "createIssue"
+                    },
+                    {
+                      "line": 202,
+                      "name": "getGitHubToken",
+                      "target": {
+                        "file": "src/auth.ts"
+                      },
+                      "via": "createWorkflowPR"
                     }
                   ],
                   "line": 259,
@@ -1354,21 +1432,33 @@
           "exports": [
             "defaultConfig",
             "loadConfig",
-            "starterConfig"
+            "starterConfig",
+            "validatePruneRepo",
+            "validateRepoName"
           ],
           "failurePaths": [
             {
+              "in": "validateRepoName",
+              "kind": "throw",
+              "line": 27
+            },
+            {
               "in": "loadConfig",
               "kind": "catch",
-              "line": 42
+              "line": 81
             },
             {
               "in": "loadConfig",
               "kind": "throw",
-              "line": 43
+              "line": 82
+            },
+            {
+              "in": "loadConfig",
+              "kind": "throw",
+              "line": 83
             }
           ],
-          "hash": "1739b83100b8e420bc5fb869887c990281b98d77cbcbc2421e3351b84867602e",
+          "hash": "a6db9452ef94f3f167be1e801ea53f3b47b7b8446f56e04be3a4bc644ac57de6",
           "importOrder": [
             "src/types.ts",
             "src/errors.ts"
@@ -1528,17 +1618,29 @@
           "exports": [
             "plan"
           ],
-          "hash": "5ed365c2c5234a117d08f1dfa035a6a249b472792c76c41c1f5234c2f11b6bea",
-          "importOrder": [
-            "src/types.ts",
-            "src/config.ts"
-          ],
+          "hash": "893f276f2f3c18279204df4bfe50e232d6f2566dafc0383330fed25ed9f58a06",
           "importsFiles": [
             "src/config.ts",
             "src/types.ts"
           ],
           "path": "src/plan.ts",
-          "sequences": []
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 139,
+                  "name": "validatePruneRepo",
+                  "target": {
+                    "file": "src/config.ts"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "plan"
+            }
+          ]
         },
         {
           "exports": [
@@ -1690,7 +1792,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "d794b133036b8ef422d917a3cd9fa8b7dadc8279548a7779ad1caa09bb9eb6a7",
+          "hash": "7c6af33606e2cc5b210c9ce0f285f32aad7c8b97d933566fbe6bc97da51d3501",
           "importNames": [
             {
               "form": "import",
@@ -1923,7 +2025,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "7830c4bf17e3c4c75cbe7a7b429a71a28c2e340e73718bc582b31309f2fcccb8",
+          "hash": "c3ceac6772dd930da43ea7cb1203dcb71e25a4a7fd3ea1ea3fac78a2d78ecad0",
           "importNames": [
             {
               "form": "import",
@@ -1951,7 +2053,8 @@
             }
           ],
           "importsFiles": [
-            "src/config.ts"
+            "src/config.ts",
+            "src/errors.ts"
           ],
           "packages": [
             {
@@ -2156,7 +2259,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "bfce43f14659d21a6cfcfd03262497b06732957561d8309a85ee81e5c5b49f0a",
+          "hash": "be78943374cfd32ce216d594d918b4d17dfd50c5c7410d183a93cb66c42a7962",
           "importNames": [
             {
               "form": "import",
@@ -2934,6 +3037,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "41 18 * * 5",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "entry": "src/index.ts",
       "file": "package.json",
       "kind": "package",
@@ -3028,10 +3200,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "7d6f82266098887719e97c7a0f7e5c4782536444",
-    "tracked": 83
+    "commit": "d29a7c649f79a2e95e77a1331b6cbe9ffa72a0a1",
+    "tracked": 84
   },
   "landings": [
     {
@@ -3174,7 +3346,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.2.0"
+      "version": "1.2.1"
     },
     {
       "name": "site",
@@ -3243,8 +3415,8 @@
       "manifest": "site/package.json",
       "name": "@astrojs/starlight",
       "purl": "pkg:npm/%40astrojs/starlight",
-      "range": "^0.37.6",
-      "version": "0.37.6",
+      "range": "^0.43.2",
+      "version": "0.43.2",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -3264,7 +3436,7 @@
       "name": "@tailwindcss/vite",
       "purl": "pkg:npm/%40tailwindcss/vite",
       "range": "^4.2.0",
-      "version": "4.2.1",
+      "version": "4.3.5",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -3273,8 +3445,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^5.17.0",
-      "version": "5.18.0",
+      "range": "^7.4.14",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -3284,10 +3456,11 @@
       "name": "tailwindcss",
       "purl": "pkg:npm/tailwindcss",
       "range": "^4.2.0",
-      "version": "4.2.1",
+      "version": "4.3.5",
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [
@@ -3298,7 +3471,7 @@
       "name": "@mcptoolshop/registry-sync",
       "purl": "pkg:npm/%40mcptoolshop/registry-sync",
       "repository": "https://github.com/mcp-tool-shop-org/registry-sync",
-      "version": "1.2.0"
+      "version": "1.2.1"
     }
   ],
   "submodules": [],

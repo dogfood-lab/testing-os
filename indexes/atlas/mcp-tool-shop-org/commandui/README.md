@@ -1,22 +1,24 @@
 # commandui: how it works
 
-Mapped at 2026-11-23 from commit 1eb0e02 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit be282ca by Atlas 1.28.0.
 
 ## What this is
 
-16 parts, mostly TypeScript (141 files), Rust (58), CSS (3), Astro (2), JavaScript (2), PowerShell (2) and HTML (1). Work enters through 5 doors; the busiest is CI, which reaches 10 parts. It deploys a site to GitHub Pages. People install the commandui-desktop desktop app. commandui-console is a command built from apps/console (nothing ships it).
+16 parts, mostly TypeScript (141 files), Rust (58), CSS (3), Astro (2), JavaScript (2), PowerShell (2) and HTML (1). Work enters through 6 doors; the busiest is CI, which reaches 10 parts. It deploys a site to GitHub Pages. People install the commandui-desktop desktop app. commandui-console is a command built from apps/console (nothing ships it).
 
-## What changed since 2026-11-12 (76e63a6)
+## What changed since 2026-12-05 (9ec0aa6)
 
-Nothing structural changed since 2026-11-12; 1 file changed content.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 9 * * 3`), Wednesday at 09:37 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
 1. **CI.** On a pull request; on a push to main touching 19 paths; or by hand. Runs packaging/check-release-version.mjs, apps/console/src/app.rs, apps/console/src/event_sink.rs and 149 more; checks packages/api-contract/src/, packages/domain/src/, packages/state/src/ and 1 more.
 2. **Release Desktop.** When a release is published; or by hand. Runs packaging/pack-msix.ps1, apps/desktop/src-tauri/build.rs, apps/desktop/src/ and 1 more; builds apps/desktop/src-tauri/src/main.rs; checks apps/desktop/src-tauri/src/lib.rs. On a release event, it also runs packaging/check-release-version.mjs.
 3. **Deploy site to GitHub Pages.** On a pull request touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **commandui-desktop** (the desktop app people install). Runs apps/desktop/src-tauri/src/main.rs.
-5. **commandui-console** (a command built from apps/console, which nothing ships). Runs apps/console/src/main.rs.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 9 * * 3`), Wednesday at 09:37 UTC; or by hand. Runs no file this map can see.
+5. **commandui-desktop** (the desktop app people install). Runs apps/desktop/src-tauri/src/main.rs.
+6. **commandui-console** (a command built from apps/console, which nothing ships). Runs apps/console/src/main.rs.
 
 ## What happens through CI
 
@@ -33,6 +35,8 @@ Nothing structural changed since 2026-11-12; 1 file changed content.
 **Release Desktop** runs packaging/pack-msix.ps1, apps/desktop/src-tauri/build.rs, apps/desktop/src/ and 1 more, checks apps/desktop/src-tauri/src/lib.rs, runs packaging/check-release-version.mjs on a release event, reaches api-contract, domain, runtime-core, runtime-persistence, runtime-planner and state, writes to apps/desktop/src-tauri/gen/schemas/, and builds apps/desktop/src-tauri/src/main.rs into MSI and NSIS installers and an MSIX package, and uploads them to the release, on a release event.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main or by hand.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **commandui-desktop** (the desktop app people install) runs apps/desktop/src-tauri/src/main.rs and reaches runtime-core, runtime-persistence and runtime-planner.
 

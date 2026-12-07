@@ -13,12 +13,16 @@
           "path": ".github/audit-allowlist.json"
         },
         {
-          "hash": "5445689929cb3624a5991aa43162c6565048434d991a9fa1a650c1648f2a7605",
+          "hash": "258bd850c21633f8961f07b1affa1a3722d590ff0283b3bf93c1302641ee0c85",
           "path": ".github/workflows/ci.yml"
         },
         {
           "hash": "2c1a225b2abadc8f00b601576b5a00f54cf3f49eb7509ead7fd1061d332fe2a8",
           "path": ".github/workflows/pages.yml"
+        },
+        {
+          "hash": "98263ca6326f71f9104955aa8308c964899dbce60402a1ceb64f0170a654ae6b",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -32,7 +36,7 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 14,
+      "dynamicReads": 16,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 6,
@@ -43,13 +47,14 @@
       "files": [
         {
           "constantOnly": true,
-          "hash": "9d9a97817df8104655427cb8d6dc936e959c7cacc584261d399ef1d4d3753e18",
+          "hash": "58ca063c3b320e9aa989511a3252e337a5e7618c7f44115111d156b11fc136b4",
           "path": "colab_runner/__init__.py"
         },
         {
           "exports": [
             "kit_env",
             "launch_command",
+            "load_lane_fields",
             "main",
             "queue_command",
             "refuse_unbounded",
@@ -62,114 +67,134 @@
             {
               "in": "kit_env",
               "kind": "raise",
-              "line": 138
+              "line": 148
             },
             {
               "in": "kit_env",
               "kind": "raise",
-              "line": 141
+              "line": 151
+            },
+            {
+              "in": "load_lane_fields",
+              "kind": "except",
+              "line": 165
+            },
+            {
+              "in": "load_lane_fields",
+              "kind": "raise",
+              "line": 166
+            },
+            {
+              "in": "load_lane_fields",
+              "kind": "except",
+              "line": 170
+            },
+            {
+              "in": "load_lane_fields",
+              "kind": "raise",
+              "line": 171
             },
             {
               "in": "run_command",
               "kind": "raise",
-              "line": 207
+              "line": 234
             },
             {
               "in": "run_command",
               "kind": "raise",
-              "line": 209
+              "line": 236
             },
             {
               "in": "run_command",
               "kind": "except",
-              "line": 223
+              "line": 253
             },
             {
               "in": "run_command",
               "kind": "except",
-              "line": 225
+              "line": 255
             },
             {
               "in": "launch_command",
               "kind": "raise",
-              "line": 282
-            },
-            {
-              "in": "launch_command",
-              "kind": "raise",
-              "line": 284
-            },
-            {
-              "in": "launch_command",
-              "kind": "except",
-              "line": 314
-            },
-            {
-              "in": "launch_command",
-              "kind": "except",
               "line": 316
             },
             {
               "in": "launch_command",
-              "kind": "except",
-              "line": 325
+              "kind": "raise",
+              "line": 318
             },
             {
               "in": "launch_command",
               "kind": "except",
-              "line": 332
+              "line": 349
+            },
+            {
+              "in": "launch_command",
+              "kind": "except",
+              "line": 351
+            },
+            {
+              "in": "launch_command",
+              "kind": "except",
+              "line": 360
+            },
+            {
+              "in": "launch_command",
+              "kind": "except",
+              "line": 367
             },
             {
               "in": "status_command",
-              "kind": "except",
-              "line": 369
-            },
-            {
-              "in": "stop_command",
-              "kind": "raise",
-              "line": 399
-            },
-            {
-              "in": "stop_command",
-              "kind": "except",
-              "line": 400
-            },
-            {
-              "in": "stop_command",
-              "kind": "raise",
-              "line": 401
-            },
-            {
-              "in": "stop_command",
               "kind": "except",
               "line": 404
             },
             {
               "in": "stop_command",
-              "kind": "except",
-              "line": 412
+              "kind": "raise",
+              "line": 434
             },
             {
               "in": "stop_command",
               "kind": "except",
-              "line": 414
+              "line": 435
             },
             {
-              "in": "queue_command",
+              "in": "stop_command",
+              "kind": "raise",
+              "line": 436
+            },
+            {
+              "in": "stop_command",
+              "kind": "except",
+              "line": 439
+            },
+            {
+              "in": "stop_command",
+              "kind": "except",
+              "line": 447
+            },
+            {
+              "in": "stop_command",
               "kind": "except",
               "line": 449
             },
             {
               "in": "queue_command",
               "kind": "except",
-              "line": 451
+              "line": 515
+            },
+            {
+              "in": "queue_command",
+              "kind": "except",
+              "line": 517
             },
             {
               "kind": "raise",
-              "line": 487
+              "line": 555
             }
           ],
-          "hash": "4b8881a8146780cab84dec98532da2d2036b48a3b42ab3612cbea9ae4cc31bac",
+          "hash": "39b561ea1367297c04dc5817259a11b407428b3398d79c5cbfc5393e6fd4dd80",
           "importsFiles": [
             "colab_runner/__init__.py",
             "colab_runner/cards.py",
@@ -244,7 +269,7 @@
               "line": 328
             }
           ],
-          "hash": "9201d263aa3592be0bba00249568cd276ede1f6de181203b235c8d3150202427",
+          "hash": "a87a4c3d102e5051de04e8ac71a1a1c22992f206e86be19382554aac6d3ee14f",
           "importsFiles": [
             "colab_runner/errors.py",
             "colab_runner/runner.py"
@@ -263,6 +288,7 @@
             "kill_group",
             "parse_sessions_output",
             "scrub",
+            "scrub_extra_tokens",
             "scrub_home_paths",
             "scrub_local",
             "scrub_tokens",
@@ -308,140 +334,140 @@
             {
               "in": "default_quarantine_dir",
               "kind": "raise",
-              "line": 239
+              "line": 273
             },
             {
               "in": "is_binary_bytes",
               "kind": "except",
-              "line": 259
+              "line": 293
             },
             {
               "in": "kill_group",
               "kind": "except",
-              "line": 326
+              "line": 361
             },
             {
               "in": "kill_group",
               "kind": "except",
-              "line": 330
+              "line": 365
             },
             {
               "in": "_drain",
               "kind": "except",
-              "line": 340
+              "line": 375
             },
             {
               "in": "_drain",
-              "kind": "except",
-              "line": 344
-            },
-            {
-              "in": "_drain",
-              "kind": "except",
-              "line": 348
-            },
-            {
-              "in": "_read",
               "kind": "except",
               "line": 379
             },
             {
+              "in": "_drain",
+              "kind": "except",
+              "line": 383
+            },
+            {
+              "in": "_read",
+              "kind": "except",
+              "line": 414
+            },
+            {
               "in": "_kill",
               "kind": "except",
-              "line": 415
+              "line": 450
             },
             {
               "in": "run",
               "kind": "except",
-              "line": 454
+              "line": 489
             },
             {
               "in": "run",
-              "kind": "except",
-              "line": 458
-            },
-            {
-              "in": "run",
-              "kind": "except",
-              "line": 461
-            },
-            {
-              "in": "run",
-              "kind": "raise",
-              "line": 464
-            },
-            {
-              "in": "start_cell",
               "kind": "except",
               "line": 493
             },
             {
+              "in": "run",
+              "kind": "except",
+              "line": 496
+            },
+            {
+              "in": "run",
+              "kind": "raise",
+              "line": 499
+            },
+            {
+              "in": "start_cell",
+              "kind": "except",
+              "line": 528
+            },
+            {
               "in": "_unlink_quiet",
               "kind": "except",
-              "line": 590
+              "line": 625
             },
             {
               "in": "_unlink_link",
               "kind": "except",
-              "line": 598
+              "line": 633
             },
             {
               "in": "_unlink_link",
               "kind": "except",
-              "line": 601
+              "line": 636
             },
             {
               "in": "_reparse_tag",
               "kind": "except",
-              "line": 614
+              "line": 649
             },
             {
               "in": "_quarantine_dest",
               "kind": "raise",
-              "line": 707
+              "line": 742
             },
             {
               "in": "scrub_local",
               "kind": "except",
-              "line": 740
+              "line": 775
             },
             {
               "in": "scrub_local",
               "kind": "except",
-              "line": 749
+              "line": 784
             },
             {
               "in": "scrub_local",
               "kind": "except",
-              "line": 761
+              "line": 796
             },
             {
               "in": "scrub_local",
               "kind": "raise",
-              "line": 778
+              "line": 813
             },
             {
               "in": "scrub_local",
               "kind": "raise",
-              "line": 780
+              "line": 815
             },
             {
               "in": "scrub_local",
               "kind": "raise",
-              "line": 782
+              "line": 817
             },
             {
               "in": "cli_from_env",
               "kind": "except",
-              "line": 792
+              "line": 827
             },
             {
               "in": "cli_from_env",
               "kind": "raise",
-              "line": 793
+              "line": 828
             }
           ],
-          "hash": "7ae8ed20e675fd4d5644ad66aee8b3b5ddc1acf3e37897112f9e30503eab7597",
+          "hash": "cd584891daf509090c3b6fc7b1ac045f80bca4003ee4c61286f6fc241071ce14",
           "importsFiles": [
             "colab_runner/errors.py",
             "colab_runner/window_lib/__init__.py",
@@ -455,7 +481,7 @@
             "error_record",
             "lookup"
           ],
-          "hash": "08368a3076d3402eb59bd850550812e88edf02f0e8068dfa843658f4c5126bc2",
+          "hash": "53edc4b010c5458f8440d7fdfd86292ccd11fbdf598c1d2b28d930146ac27701",
           "path": "colab_runner/errors.py"
         },
         {
@@ -502,17 +528,7 @@
             {
               "in": "_check_empty_out_dir",
               "kind": "raise",
-              "line": 397
-            },
-            {
-              "in": "_check_empty_out_dir",
-              "kind": "raise",
               "line": 399
-            },
-            {
-              "in": "_check_empty_out_dir",
-              "kind": "except",
-              "line": 400
             },
             {
               "in": "_check_empty_out_dir",
@@ -520,9 +536,14 @@
               "line": 401
             },
             {
-              "in": "_pid_alive",
+              "in": "_check_empty_out_dir",
               "kind": "except",
-              "line": 447
+              "line": 402
+            },
+            {
+              "in": "_check_empty_out_dir",
+              "kind": "raise",
+              "line": 403
             },
             {
               "in": "_pid_alive",
@@ -532,12 +553,12 @@
             {
               "in": "_pid_alive",
               "kind": "except",
-              "line": 454
+              "line": 451
             },
             {
-              "in": "_read_owner_bytes",
+              "in": "_pid_alive",
               "kind": "except",
-              "line": 478
+              "line": 456
             },
             {
               "in": "_read_owner_bytes",
@@ -545,129 +566,129 @@
               "line": 480
             },
             {
-              "in": "_check_lock_dir_stale",
+              "in": "_read_owner_bytes",
               "kind": "except",
-              "line": 493
+              "line": 482
             },
             {
               "in": "_check_lock_dir_stale",
               "kind": "except",
-              "line": 500
+              "line": 495
+            },
+            {
+              "in": "_check_lock_dir_stale",
+              "kind": "except",
+              "line": 502
             },
             {
               "in": "_claim_reclaim_guard",
               "kind": "except",
-              "line": 528
+              "line": 530
             },
             {
               "in": "_try_acquire_reclaim_guard",
               "kind": "except",
-              "line": 545
+              "line": 547
             },
             {
               "in": "_try_acquire_reclaim_guard",
               "kind": "except",
-              "line": 552
+              "line": 554
             },
             {
               "in": "_try_acquire_reclaim_guard",
               "kind": "except",
-              "line": 559
+              "line": 561
             },
             {
               "in": "_acquire_dir_lock",
               "kind": "except",
-              "line": 584
+              "line": 586
             },
             {
               "in": "_acquire_dir_lock",
               "kind": "except",
-              "line": 598
+              "line": 600
             },
             {
               "in": "_acquire_dir_lock",
               "kind": "raise",
-              "line": 604
+              "line": 606
             },
             {
               "in": "_open_lock",
               "kind": "except",
-              "line": 634
-            },
-            {
-              "in": "_open_lock",
-              "kind": "raise",
               "line": 636
+            },
+            {
+              "in": "_open_lock",
+              "kind": "raise",
+              "line": 638
             },
             {
               "in": "_handler",
               "kind": "raise",
-              "line": 674
+              "line": 676
             },
             {
               "in": "_open_phase_signals",
               "kind": "except",
-              "line": 681
-            },
-            {
-              "in": "_open_phase_signals",
-              "kind": "raise",
               "line": 683
             },
             {
               "in": "_open_phase_signals",
               "kind": "raise",
-              "line": 688
+              "line": 685
+            },
+            {
+              "in": "_open_phase_signals",
+              "kind": "raise",
+              "line": 690
             },
             {
               "in": "_translate_remote",
               "kind": "raise",
-              "line": 710
+              "line": 712
             },
             {
               "in": "_translate_remote",
               "kind": "raise",
-              "line": 715
+              "line": 717
             },
             {
               "in": "_translate_remote",
               "kind": "raise",
-              "line": 719
+              "line": 721
             },
             {
               "in": "_extract_dir_tar",
               "kind": "except",
-              "line": 971
+              "line": 973
             },
             {
               "in": "_extract_dir_tar",
               "kind": "except",
-              "line": 975
+              "line": 977
             },
             {
               "in": "_extract_dir_tar",
               "kind": "except",
-              "line": 987
+              "line": 989
             },
             {
               "in": "_extract_dir_tar",
               "kind": "except",
-              "line": 991
+              "line": 993
             },
             {
               "in": "_download_declared_outputs",
               "kind": "except",
-              "line": 1140
+              "line": 1142
             },
             {
               "in": "_download_declared_outputs",
               "kind": "except",
-              "line": 1146
-            },
-            {
-              "in": "_pool_check",
-              "kind": "raise",
-              "line": 1202
+              "line": 1148
             },
             {
               "in": "_pool_check",
@@ -677,120 +698,130 @@
             {
               "in": "_pool_check",
               "kind": "raise",
-              "line": 1211
+              "line": 1206
+            },
+            {
+              "in": "_pool_check",
+              "kind": "raise",
+              "line": 1213
             },
             {
               "in": "_read_sessions_strict",
               "kind": "raise",
-              "line": 1222
+              "line": 1224
             },
             {
               "in": "_read_sessions_strict",
               "kind": "raise",
-              "line": 1228
+              "line": 1230
             },
             {
               "in": "_read_pre_open_usage",
               "kind": "except",
-              "line": 1245
+              "line": 1247
             },
             {
               "in": "verify_pending_stop",
               "kind": "except",
-              "line": 1274
+              "line": 1276
             },
             {
               "in": "_finalize_close",
               "kind": "except",
-              "line": 1298
+              "line": 1300
             },
             {
               "in": "_read_end_balance",
               "kind": "except",
-              "line": 1306
+              "line": 1308
             },
             {
               "in": "_read_end_balance",
               "kind": "except",
-              "line": 1312
+              "line": 1314
             },
             {
               "in": "reconcile_stopped_outcome",
               "kind": "except",
-              "line": 1335
+              "line": 1337
             },
             {
               "in": "reconcile_stopped_outcome",
               "kind": "except",
-              "line": 1360
+              "line": 1362
             },
             {
               "in": "reconcile_stopped_outcome",
               "kind": "except",
-              "line": 1369
+              "line": 1371
             },
             {
               "in": "reconcile_stopped_outcome",
               "kind": "except",
-              "line": 1432
+              "line": 1434
             },
             {
               "in": "launch_window",
               "kind": "raise",
-              "line": 1533
+              "line": 1540
             },
             {
               "in": "_stop_unknown_tpu",
               "kind": "except",
-              "line": 1691
+              "line": 1702
+            },
+            {
+              "in": "launch_window",
+              "kind": "raise",
+              "line": 1772
             },
             {
               "in": "launch_window",
               "kind": "except",
-              "line": 1907
+              "line": 1932
             },
             {
               "in": "launch_window",
               "kind": "except",
-              "line": 1917
+              "line": 1942
             },
             {
               "in": "launch_window",
               "kind": "raise",
-              "line": 1933
+              "line": 1958
             },
             {
               "in": "launch_window",
               "kind": "raise",
-              "line": 1934
+              "line": 1959
             },
             {
               "in": "launch_window",
               "kind": "except",
-              "line": 2039
+              "line": 2066
             },
             {
               "in": "launch_window",
               "kind": "raise",
-              "line": 2107
+              "line": 2134
             },
             {
               "in": "launch_window",
               "kind": "raise",
-              "line": 2109
+              "line": 2136
             },
             {
               "in": "_load_opt_json",
               "kind": "except",
-              "line": 2119
+              "line": 2146
             },
             {
               "in": "status_window",
               "kind": "raise",
-              "line": 2127
+              "line": 2154
             }
           ],
-          "hash": "bb751c5941c1071bea3098add8056c998cc3471dc0990c7d663e52289d95fb8b",
+          "hash": "7d90cdd4d46d88bd487e32021de53fa828468d17c60646245be415e55a041be8",
           "importsFiles": [
             "colab_runner/cards.py",
             "colab_runner/colab_cli.py",
@@ -1136,7 +1167,7 @@
               "line": 746
             }
           ],
-          "hash": "7f55c54a0d0b63d27e9bf6a9a8fe5d41414c601e35bf6ac6f1cd8ef8a67cfdaf",
+          "hash": "619711ac180cca37b6279138fb7d169ac84ecac4e7a5cfa2b34faecee9c4f6a0",
           "importsFiles": [
             "colab_runner/cards.py",
             "colab_runner/colab_cli.py",
@@ -1156,117 +1187,173 @@
             {
               "in": "from_file",
               "kind": "raise",
-              "line": 87
+              "line": 108
             },
             {
               "in": "from_file",
               "kind": "except",
-              "line": 91
-            },
-            {
-              "in": "from_file",
-              "kind": "raise",
-              "line": 92
-            },
-            {
-              "in": "from_file",
-              "kind": "raise",
-              "line": 94
-            },
-            {
-              "in": "from_file",
-              "kind": "raise",
-              "line": 96
-            },
-            {
-              "in": "from_file",
-              "kind": "raise",
-              "line": 104
-            },
-            {
-              "in": "from_file",
-              "kind": "raise",
               "line": 112
             },
             {
               "in": "from_file",
               "kind": "raise",
-              "line": 123
+              "line": 113
             },
             {
               "in": "from_file",
               "kind": "raise",
-              "line": 130
+              "line": 115
             },
             {
               "in": "from_file",
               "kind": "raise",
-              "line": 141
+              "line": 117
             },
             {
               "in": "from_file",
               "kind": "raise",
-              "line": 146
+              "line": 128
             },
             {
               "in": "from_file",
               "kind": "raise",
-              "line": 152
+              "line": 140
             },
             {
               "in": "from_file",
               "kind": "raise",
-              "line": 155
+              "line": 170
             },
             {
               "in": "from_file",
               "kind": "raise",
-              "line": 166
+              "line": 177
             },
             {
               "in": "from_file",
               "kind": "raise",
-              "line": 175
+              "line": 189
             },
             {
               "in": "from_file",
               "kind": "raise",
-              "line": 180
+              "line": 194
+            },
+            {
+              "in": "from_file",
+              "kind": "raise",
+              "line": 200
+            },
+            {
+              "in": "from_file",
+              "kind": "raise",
+              "line": 203
+            },
+            {
+              "in": "from_file",
+              "kind": "raise",
+              "line": 214
+            },
+            {
+              "in": "from_file",
+              "kind": "raise",
+              "line": 224
+            },
+            {
+              "in": "from_file",
+              "kind": "raise",
+              "line": 229
+            },
+            {
+              "in": "from_file",
+              "kind": "raise",
+              "line": 233
+            },
+            {
+              "in": "from_file",
+              "kind": "raise",
+              "line": 295
+            },
+            {
+              "in": "_validate_target_cap_budget",
+              "kind": "except",
+              "line": 335
+            },
+            {
+              "in": "_validate_target_cap_budget",
+              "kind": "raise",
+              "line": 337
+            },
+            {
+              "in": "_validate_target_cap_budget",
+              "kind": "raise",
+              "line": 342
+            },
+            {
+              "in": "_parse_job_fallbacks",
+              "kind": "raise",
+              "line": 358
+            },
+            {
+              "in": "_parse_job_fallbacks",
+              "kind": "raise",
+              "line": 362
+            },
+            {
+              "in": "_parse_job_fallbacks",
+              "kind": "raise",
+              "line": 372
+            },
+            {
+              "in": "_parse_job_fallbacks",
+              "kind": "raise",
+              "line": 376
+            },
+            {
+              "in": "_parse_job_fallbacks",
+              "kind": "raise",
+              "line": 407
+            },
+            {
+              "in": "_parse_job_fallbacks",
+              "kind": "raise",
+              "line": 414
             },
             {
               "in": "run_queue",
               "kind": "except",
-              "line": 305
+              "line": 702
             },
             {
               "in": "run_queue",
               "kind": "raise",
-              "line": 307
+              "line": 704
             },
             {
               "in": "run_queue",
               "kind": "except",
-              "line": 316
+              "line": 714
             },
             {
               "in": "run_queue",
               "kind": "except",
-              "line": 322
+              "line": 720
             },
             {
               "in": "run_queue",
               "kind": "except",
-              "line": 357
+              "line": 783
             }
           ],
-          "hash": "9ce4c2e270a6f0b646563e89edb086bb96fa42d8dbcc55f70f01329678fd5638",
+          "hash": "7d6ef0612c574f9a5a14c18877e002e9f032f3b82a36448f57b059f6cb282f93",
           "importOrder": [
             "colab_runner/cards.py",
             "colab_runner/colab_cli.py",
             "colab_runner/errors.py",
             "colab_runner/manifest.py",
             "colab_runner/runner.py",
-            "colab_runner/launcher.py"
+            "colab_runner/launcher.py",
+            "colab_runner/spend.py"
           ],
           "importsFiles": [
             "colab_runner/cards.py",
@@ -1274,7 +1361,8 @@
             "colab_runner/errors.py",
             "colab_runner/launcher.py",
             "colab_runner/manifest.py",
-            "colab_runner/runner.py"
+            "colab_runner/runner.py",
+            "colab_runner/spend.py"
           ],
           "path": "colab_runner/queue.py"
         },
@@ -1292,127 +1380,97 @@
             {
               "in": "parse_poll",
               "kind": "except",
-              "line": 127
+              "line": 131
             },
             {
               "in": "_guard_call",
               "kind": "except",
-              "line": 137
+              "line": 141
             },
             {
               "in": "_guard_call",
               "kind": "raise",
-              "line": 138
+              "line": 142
             },
             {
               "in": "_guard_call",
               "kind": "except",
-              "line": 139
+              "line": 143
             },
             {
               "in": "_guard_call",
               "kind": "raise",
-              "line": 140
+              "line": 144
             },
             {
               "in": "require_number",
               "kind": "raise",
-              "line": 163
+              "line": 167
             },
             {
               "in": "_parse_resident_max_s",
               "kind": "except",
-              "line": 174
+              "line": 178
             },
             {
               "in": "_parse_resident_max_s",
               "kind": "raise",
-              "line": 175
+              "line": 179
             },
             {
               "in": "download",
               "kind": "except",
-              "line": 490
+              "line": 499
             },
             {
               "in": "download",
               "kind": "raise",
-              "line": 493
+              "line": 502
             },
             {
               "in": "download",
               "kind": "except",
-              "line": 500
+              "line": 509
             },
             {
               "in": "download",
               "kind": "raise",
-              "line": 503
+              "line": 512
             },
             {
               "in": "_fetch_record",
               "kind": "except",
-              "line": 516
+              "line": 525
             },
             {
               "in": "_collect_resident_log",
               "kind": "except",
-              "line": 550
+              "line": 559
             },
             {
               "in": "_collect_resident_log",
               "kind": "raise",
-              "line": 552
+              "line": 561
+            },
+            {
+              "in": "_spawn_detach_watcher",
+              "kind": "except",
+              "line": 585
             },
             {
               "in": "run",
               "kind": "except",
-              "line": 624
+              "line": 664
             },
             {
               "in": "run",
               "kind": "except",
-              "line": 626
+              "line": 666
             },
             {
               "in": "run",
               "kind": "raise",
-              "line": 647
-            },
-            {
-              "in": "_check_run",
-              "kind": "raise",
-              "line": 659
-            },
-            {
-              "in": "_check_run",
-              "kind": "raise",
-              "line": 672
-            },
-            {
-              "in": "_check_run",
-              "kind": "raise",
-              "line": 683
-            },
-            {
-              "in": "_check_run",
-              "kind": "raise",
-              "line": 686
-            },
-            {
-              "in": "_check_run",
-              "kind": "raise",
-              "line": 692
-            },
-            {
-              "in": "_check_run",
-              "kind": "raise",
-              "line": 694
-            },
-            {
-              "in": "_check_run",
-              "kind": "except",
-              "line": 696
+              "line": 687
             },
             {
               "in": "_check_run",
@@ -1420,70 +1478,118 @@
               "line": 697
             },
             {
+              "in": "_check_run",
+              "kind": "raise",
+              "line": 705
+            },
+            {
+              "in": "_check_run",
+              "kind": "raise",
+              "line": 718
+            },
+            {
+              "in": "_check_run",
+              "kind": "raise",
+              "line": 729
+            },
+            {
+              "in": "_check_run",
+              "kind": "raise",
+              "line": 732
+            },
+            {
+              "in": "_check_run",
+              "kind": "raise",
+              "line": 738
+            },
+            {
+              "in": "_check_run",
+              "kind": "raise",
+              "line": 740
+            },
+            {
+              "in": "_check_run",
+              "kind": "except",
+              "line": 742
+            },
+            {
+              "in": "_check_run",
+              "kind": "raise",
+              "line": 743
+            },
+            {
               "in": "_loop",
               "kind": "except",
-              "line": 774
+              "line": 820
             },
             {
               "in": "_loop",
               "kind": "raise",
-              "line": 775
+              "line": 821
             },
             {
               "in": "_loop",
               "kind": "except",
-              "line": 776
+              "line": 822
             },
             {
               "in": "_loop",
               "kind": "except",
-              "line": 840
+              "line": 886
             },
             {
               "in": "_step",
               "kind": "except",
-              "line": 888
+              "line": 934
             },
             {
               "in": "_step",
               "kind": "except",
-              "line": 895
+              "line": 941
             },
             {
               "in": "_collect",
               "kind": "except",
-              "line": 948
+              "line": 994
             },
             {
               "in": "_salvage",
               "kind": "except",
-              "line": 975
+              "line": 1021
             },
             {
               "in": "_on_signal",
               "kind": "raise",
-              "line": 988
+              "line": 1034
             },
             {
               "in": "_on_signal",
               "kind": "raise",
-              "line": 992
+              "line": 1038
             },
             {
               "in": "stop_session",
               "kind": "except",
-              "line": 1033
+              "line": 1079
             },
             {
               "in": "_signal_name",
               "kind": "except",
-              "line": 1051
+              "line": 1097
             }
           ],
-          "hash": "fb8c8c4bbe4d3ed0d6cc49b64b93cffe4f8d0debdc950ee91641daecd124559c",
+          "hash": "ba5f7c0e7f4900e4c56835004b962cf98d47ddc8013445b9db96cbc35be09182",
+          "importOrder": [
+            "colab_runner/colab_cli.py",
+            "colab_runner/errors.py",
+            "colab_runner/window_lib/__init__.py",
+            "colab_runner/window_lib/launch_guards.py",
+            "colab_runner/watcher.py"
+          ],
           "importsFiles": [
             "colab_runner/colab_cli.py",
             "colab_runner/errors.py",
+            "colab_runner/watcher.py",
             "colab_runner/window_lib/__init__.py",
             "colab_runner/window_lib/launch_guards.py"
           ],
@@ -1613,6 +1719,57 @@
           "path": "colab_runner/vm/start.py"
         },
         {
+          "exports": [
+            "main",
+            "pid_alive",
+            "spawn_detached_watcher",
+            "watch_and_stop"
+          ],
+          "failurePaths": [
+            {
+              "in": "pid_alive",
+              "kind": "except",
+              "line": 46
+            },
+            {
+              "in": "pid_alive",
+              "kind": "except",
+              "line": 56
+            },
+            {
+              "in": "pid_alive",
+              "kind": "except",
+              "line": 58
+            },
+            {
+              "in": "pid_alive",
+              "kind": "except",
+              "line": 60
+            },
+            {
+              "in": "_stop_with_retries",
+              "kind": "except",
+              "line": 95
+            },
+            {
+              "kind": "raise",
+              "line": 185
+            }
+          ],
+          "hash": "cabd654c9210d4e3f1893ae4a29c870d8fd0f3191ae34662420a056fdd09d2d1",
+          "importOrder": [
+            "colab_runner/colab_cli.py",
+            "colab_runner/__main__.py",
+            "colab_runner/runner.py"
+          ],
+          "importsFiles": [
+            "colab_runner/__main__.py",
+            "colab_runner/colab_cli.py",
+            "colab_runner/runner.py"
+          ],
+          "path": "colab_runner/watcher.py"
+        },
+        {
           "hash": "db3801712a12ce48c256234e5bc6702b79e5e32fac208c74135d7c4a6a4e8e53",
           "path": "colab_runner/window_lib/PROVENANCE.md"
         },
@@ -1674,11 +1831,11 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 17,
+          "reads": 18,
           "where": [
             "caller"
           ],
-          "writes": 16
+          "writes": 17
         },
         {
           "reads": 0,
@@ -1689,13 +1846,13 @@
           "writes": 1
         }
       ],
-      "outsideReads": 17,
-      "outsideWrites": 17,
+      "outsideReads": 18,
+      "outsideWrites": 18,
       "role": "code",
       "testRunners": [
         "unittest"
       ],
-      "testedBy": 19,
+      "testedBy": 21,
       "unresolvedSites": 0
     },
     {
@@ -1719,7 +1876,7 @@
           "path": ".polyglot-pins.json"
         },
         {
-          "hash": "36db70bb4954a3b8588b6a11279cae0ad110daf88c1e6402eff097937b16139a",
+          "hash": "620404ee8634bdd1d61900fd52785639f6232b07b510eb65564a71c271a6868d",
           "path": "CHANGELOG.md"
         },
         {
@@ -1747,7 +1904,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "28a158d0a18e2c49bcfaada153a8677418d271946a025bbde70790932a14f4e3",
+          "hash": "11a4032e204de988479d1dc869c20efad2b766839a4a4a8adddde40684adc6a5",
           "path": "README.md"
         },
         {
@@ -1775,7 +1932,7 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "4f70c627d66a0422b8706b4d7409df4cbdf748eef24f9c4deeab980bfc3188b1",
+          "hash": "b66e20cb904e49d7fd8e92469bfd23e9af6209702f42409cdcf000713635cc23",
           "path": "pyproject.toml"
         },
         {
@@ -1865,6 +2022,7 @@
             "tests/fakes.py"
           ],
           "path": "tests/test_bounds.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -1890,6 +2048,7 @@
             "colab_runner/runner.py"
           ],
           "path": "tests/test_cards_and_manifest.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -1919,6 +2078,7 @@
             "tests/test_tokens.py"
           ],
           "path": "tests/test_continuous.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -1928,7 +2088,7 @@
             "source_codes",
             "trip_codes"
           ],
-          "hash": "824fa6d4bc4ff9fd8e39d5fc0f438cafac8e8c0d44e2c5a1e971e7866983b9e3",
+          "hash": "3fda891f296240cba00222794318b909491fe748e020b15faf0e92325101b087",
           "importOrder": [
             "colab_runner/__main__.py",
             "colab_runner/errors.py",
@@ -1951,6 +2111,7 @@
             "colab_runner/spend.py"
           ],
           "path": "tests/test_errors.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -1965,6 +2126,7 @@
             "tests/fakes.py"
           ],
           "path": "tests/test_exits.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -1993,6 +2155,7 @@
             "tests/test_tokens.py"
           ],
           "path": "tests/test_followups.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -2029,6 +2192,7 @@
             "colab_runner/vm/lib.py"
           ],
           "path": "tests/test_launcher.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -2046,6 +2210,7 @@
             "tests/fakes.py"
           ],
           "path": "tests/test_library.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -2057,6 +2222,24 @@
             "tests/fakes.py"
           ],
           "path": "tests/test_logs.py",
+          "pytestStyle": true,
+          "testFramework": "unittest"
+        },
+        {
+          "hash": "9c593158dbfeefd965f6b13fee7a77d71f2a0f62e7cf9b43ac3a6a453ae630a2",
+          "importsFiles": [
+            "colab_runner/__main__.py",
+            "colab_runner/cards.py",
+            "colab_runner/colab_cli.py",
+            "colab_runner/errors.py",
+            "colab_runner/launcher.py",
+            "colab_runner/manifest.py",
+            "colab_runner/queue.py",
+            "tests/fakes.py",
+            "tests/test_launcher.py"
+          ],
+          "path": "tests/test_multi_pool_and_tpu.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -2088,6 +2271,7 @@
             "tests/test_tokens.py"
           ],
           "path": "tests/test_post010.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -2116,6 +2300,7 @@
             "tests/test_tokens.py"
           ],
           "path": "tests/test_pr4_fix1.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -2133,10 +2318,11 @@
             "tests/fakes.py"
           ],
           "path": "tests/test_resident.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
-          "hash": "9a17fb68bb8b753ded482ebf15c8970ba13387167ae2817f5232d5a15091ec9e",
+          "hash": "482eb270541b633a9347890400af2627008c6c939883aabf58bf6d72b5dc9458",
           "importOrder": [
             "colab_runner/runner.py",
             "colab_runner/spend.py",
@@ -2144,18 +2330,23 @@
             "colab_runner/__main__.py",
             "colab_runner/window_lib/__init__.py",
             "colab_runner/window_lib/launch_guards.py",
-            "colab_runner/colab_cli.py"
+            "colab_runner/colab_cli.py",
+            "tests/test_tokens.py",
+            "colab_runner/errors.py"
           ],
           "importsFiles": [
             "colab_runner/__main__.py",
             "colab_runner/colab_cli.py",
+            "colab_runner/errors.py",
             "colab_runner/runner.py",
             "colab_runner/spend.py",
             "colab_runner/window_lib/__init__.py",
             "colab_runner/window_lib/launch_guards.py",
-            "tests/fakes.py"
+            "tests/fakes.py",
+            "tests/test_tokens.py"
           ],
           "path": "tests/test_runner.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -2165,16 +2356,20 @@
             "colab_runner/__main__.py"
           ],
           "path": "tests/test_scaffold.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
           "exports": [
+            "extra_leak_lines",
+            "extra_secret_parts",
+            "fake_extra_tokens",
             "fake_tokens",
             "leak_lines",
             "png",
             "values"
           ],
-          "hash": "c556e924f10ea780a8b67f6c5d2a89b96ca353a0aa46fe3d9188cdd4b9bbc9b7",
+          "hash": "49308634342590536e698a7916333a4226fc82341078d84095bf491354fc46d5",
           "importOrder": [
             "colab_runner/colab_cli.py",
             "colab_runner/runner.py",
@@ -2196,6 +2391,7 @@
             "tests/fakes.py"
           ],
           "path": "tests/test_tokens.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -2204,6 +2400,7 @@
             "tests/fakes.py"
           ],
           "path": "tests/test_torn_phase.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -2220,6 +2417,27 @@
             "tests/fakes.py"
           ],
           "path": "tests/test_vm_cells.py",
+          "pytestStyle": true,
+          "testFramework": "unittest"
+        },
+        {
+          "hash": "7e7399a9f41b2f1862c9569b031076dc842a084293e5c121a11963399dd95240",
+          "importOrder": [
+            "colab_runner/__init__.py",
+            "colab_runner/watcher.py",
+            "tests/fakes.py",
+            "colab_runner/__main__.py",
+            "colab_runner/runner.py"
+          ],
+          "importsFiles": [
+            "colab_runner/__init__.py",
+            "colab_runner/__main__.py",
+            "colab_runner/runner.py",
+            "colab_runner/watcher.py",
+            "tests/fakes.py"
+          ],
+          "path": "tests/test_watcher.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -2237,28 +2455,33 @@
             "colab_runner/window_lib/launch_guards.py"
           ],
           "path": "tests/test_window_lib.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
-          "hash": "f4881887b02a1825695ef32537123d0362b37a9e437f386fe4d652d8a14a4609",
+          "hash": "2aa9822eda565e696435df5ef8586d24210c6095310e6a5a9a70a2f41c159ec4",
           "importOrder": [
             "colab_runner/__main__.py",
             "tests/test_tokens.py",
             "colab_runner/cards.py",
             "colab_runner/launcher.py",
-            "colab_runner/manifest.py"
+            "colab_runner/manifest.py",
+            "examples/repo_repro_audit/run_repro_audit.py"
           ],
           "importsFiles": [
             "colab_runner/__main__.py",
             "colab_runner/cards.py",
             "colab_runner/launcher.py",
             "colab_runner/manifest.py",
+            "examples/repo_repro_audit/run_repro_audit.py",
             "tests/test_tokens.py"
           ],
           "names": [
-            "examples/merchant_league_seats/run_seats.py"
+            "examples/merchant_league_seats/run_seats.py",
+            "examples/repo_repro_audit/slice_repo.py"
           ],
           "path": "tests/test_worked_example.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         }
       ],
@@ -2400,7 +2623,7 @@
         {
           "boundary": "colab_runner",
           "depth": 0,
-          "files": 17
+          "files": 18
         },
         {
           "boundary": "root",
@@ -2410,7 +2633,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 22
+          "files": 24
         }
       ],
       "readers": [],
@@ -2497,7 +2720,7 @@
         },
         {
           "coverage": true,
-          "files": 22,
+          "files": 24,
           "job": "ci",
           "runner": "unittest",
           "step": "Coverage (floor 90)"
@@ -2707,6 +2930,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "37 14 * * 5",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "entry": "colab_runner/__init__.py",
       "file": "pyproject.toml",
       "kind": "package",
@@ -2756,10 +3048,10 @@
       "to": "colab_runner"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "b77f3fb7dde9a56d091ae6da55ab630e79f36bb6",
-    "tracked": 88
+    "commit": "0f7280e8596eb8088321637110dab6231665f954",
+    "tracked": 111
   },
   "landings": [
     {
@@ -2975,6 +3267,44 @@
     {
       "readers": [
         {
+          "by": "examples/l4_perturbation_hardening/README.md",
+          "call": "--spec",
+          "confidence": "text"
+        },
+        {
+          "by": "examples/multi_pool_queue.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "examples/l4_perturbation_hardening/colab-window.toml",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "examples/l4_perturbation_hardening/colab-window.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "examples/l4_perturbation_hardening/run_perturbation_eval.py",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "examples/l4_perturbation_hardening/colab-window.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "examples/l4_perturbation_hardening/seed_items.jsonl",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "examples/merchant_league_seats/README.md",
           "call": "--spec",
           "confidence": "text"
@@ -3035,6 +3365,154 @@
     {
       "readers": [
         {
+          "by": "examples/multi_pool_queue.toml",
+          "call": "configuration",
+          "confidence": "config"
+        },
+        {
+          "by": "examples/quiet_setup_per_unit/README.md",
+          "call": "--spec",
+          "confidence": "text"
+        }
+      ],
+      "target": "examples/quiet_setup_per_unit/colab-window.toml",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "examples/quiet_setup_per_unit/colab-window.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "examples/quiet_setup_per_unit/quiet_setup.sh",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "examples/quiet_setup_per_unit/colab-window.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "examples/quiet_setup_per_unit/run_units.py",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "examples/repo_repro_audit/README.md",
+          "call": "--spec",
+          "confidence": "text"
+        }
+      ],
+      "target": "examples/repo_repro_audit/colab-window.toml",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "examples/repo_repro_audit/colab-window.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "examples/repo_repro_audit/run_repro_audit.py",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "examples/repo_repro_audit/colab-window.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "examples/repo_repro_audit/sample_target",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "examples/repo_repro_audit/colab-window.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "examples/repo_repro_audit/slice_repo.py",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "examples/multi_pool_queue.toml",
+          "call": "configuration",
+          "confidence": "config"
+        },
+        {
+          "by": "examples/tpu_v6e_batched_eval/README.md",
+          "call": "--spec",
+          "confidence": "text"
+        }
+      ],
+      "target": "examples/tpu_v6e_batched_eval/colab-window.toml",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "examples/tpu_v6e_batched_eval/colab-window.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "examples/tpu_v6e_batched_eval/prompts.jsonl",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "examples/tpu_v6e_batched_eval/colab-window.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "examples/tpu_v6e_batched_eval/run_tpu_eval.py",
+      "writers": []
+    },
+    {
+      "readers": [],
+      "target": "progress",
+      "tracked": false,
+      "writers": [
+        {
+          "by": "examples/repo_repro_audit/run_repro_audit.py",
+          "confidence": "ast",
+          "unless": [
+            "main"
+          ]
+        }
+      ]
+    },
+    {
+      "readers": [],
+      "target": "repros",
+      "tracked": false,
+      "writers": [
+        {
+          "by": "examples/repo_repro_audit/run_repro_audit.py",
+          "confidence": "ast",
+          "unless": [
+            "main"
+          ]
+        }
+      ]
+    },
+    {
+      "readers": [
+        {
           "by": "scripts/check-audit-allowlist.test.mjs",
           "call": "literal",
           "confidence": "ast",
@@ -3091,6 +3569,12 @@
       "readers": [
         {
           "by": "tests/test_vm_cells.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "tests/test_watcher.py",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
@@ -3163,14 +3647,55 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 23,
+  "testFiles": 26,
+  "testsNotRun": [
+    "examples/repo_repro_audit/sample_target/test_baseline.py"
+  ],
   "unassigned": [
     {
-      "hash": "2ff5c84ed2a01d724bc3ea550652b1f0e06bc1c0e6177e24883549aff23a7c76",
+      "hash": "1aff398f5ea6fdf22916ca5118cb51ff0f3aaeed83d78afb371319865315ae1f",
       "path": "docs/reference.md"
+    },
+    {
+      "hash": "f1306e24563a2160324e0f67cecc280685511b5da697c3ecbeb2477d23e91734",
+      "path": "examples/l4_perturbation_hardening/README.md"
+    },
+    {
+      "hash": "c497e08768fc70f92fa68ec6c066131b5ce37843974d5e12445e8182cbab8a92",
+      "path": "examples/l4_perturbation_hardening/colab-window.toml"
+    },
+    {
+      "exports": [
+        "build_variants",
+        "main",
+        "score_variant"
+      ],
+      "failurePaths": [
+        {
+          "in": "_compute_answer",
+          "kind": "raise",
+          "line": 34
+        },
+        {
+          "in": "main",
+          "kind": "raise",
+          "line": 166
+        },
+        {
+          "kind": "raise",
+          "line": 230
+        }
+      ],
+      "hash": "35e897aac715f230931d10d3b7f6db9fbe5a848aefc2956e583a5bb1a42f5fba",
+      "path": "examples/l4_perturbation_hardening/run_perturbation_eval.py"
+    },
+    {
+      "hash": "e7d9234a0152d44468872b07609adf77e5aeaf1e13413ebe0b80b4d6d58881f5",
+      "path": "examples/l4_perturbation_hardening/seed_items.jsonl"
     },
     {
       "hash": "a041d0e0730c5547f07e6bffd9365cae110b2f47d4687ea073ac4241c3d96ced",
@@ -3236,6 +3761,227 @@
     {
       "hash": "6b4b44a4b80859c89d4249503b8d1bfb53f2ce74d2a8203bbb1f3e9f0df98bc0",
       "path": "examples/merchant_league_seats/wrapper.md"
+    },
+    {
+      "hash": "9da50b62b4654ac8636aa5777eba0ffe15342af2816b049ffa876684de03c106",
+      "path": "examples/multi_pool_queue.toml"
+    },
+    {
+      "hash": "ebfce2ee45b81c622e62f276d9881fa9f7b333a5cce987d63e9907d6e0efbd7a",
+      "path": "examples/quiet_setup_per_unit/README.md"
+    },
+    {
+      "hash": "92fa66756a4d0aa4d781ea983d9ac2c56f62ec67371a76fa51d04e457d64d079",
+      "path": "examples/quiet_setup_per_unit/colab-window.toml"
+    },
+    {
+      "hash": "442796dbaea125e7fc8019be18a1408402cb5624a3fcc60ac2e9929bf8a729d0",
+      "path": "examples/quiet_setup_per_unit/quiet_setup.sh"
+    },
+    {
+      "exports": [
+        "main",
+        "run"
+      ],
+      "failurePaths": [
+        {
+          "in": "_env_float",
+          "kind": "except",
+          "line": 30
+        },
+        {
+          "in": "_env_int",
+          "kind": "except",
+          "line": 38
+        },
+        {
+          "kind": "raise",
+          "line": 89
+        }
+      ],
+      "hash": "6e1a837fe312c4efafe4d58fbbdfe0808f4916c6b19a6734a19f7e5fd0c1f2d7",
+      "path": "examples/quiet_setup_per_unit/run_units.py"
+    },
+    {
+      "hash": "c359d34ac24babe15948c249b639f176479a18a779326ae1f7573fbf0892a0ba",
+      "path": "examples/repo_repro_audit/README.md"
+    },
+    {
+      "hash": "1bd9a1bfa0016cfa82bcf748738c92af4b6bbf40dfc9c063b7316315b06a6594",
+      "path": "examples/repo_repro_audit/colab-window.toml"
+    },
+    {
+      "exports": [
+        "anti_cheese_check",
+        "build_prompt",
+        "classify_failure",
+        "deterministic_local_cpu_candidates",
+        "extract_code_block",
+        "generate_slice_candidates_gpu",
+        "load_gpu_model",
+        "load_or_build_slices",
+        "main",
+        "run_baseline_check",
+        "scrubbed_subprocess_env",
+        "verify_candidate",
+        "write_summary_md"
+      ],
+      "failurePaths": [
+        {
+          "in": "_prepare_target_tree",
+          "kind": "raise",
+          "line": 142
+        },
+        {
+          "in": "run_baseline_check",
+          "kind": "except",
+          "line": 161
+        },
+        {
+          "in": "verify_candidate",
+          "kind": "except",
+          "line": 213
+        },
+        {
+          "in": "verify_candidate",
+          "kind": "except",
+          "line": 217
+        },
+        {
+          "in": "load_gpu_model",
+          "kind": "except",
+          "line": 295
+        },
+        {
+          "in": "load_gpu_model",
+          "kind": "raise",
+          "line": 297
+        },
+        {
+          "kind": "raise",
+          "line": 602
+        }
+      ],
+      "hash": "819be2c76a0137b5587502d04a3696008bed8ad1b5f7ca53428bc1d611f31f88",
+      "importsFiles": [
+        "examples/repo_repro_audit/slice_repo.py"
+      ],
+      "path": "examples/repo_repro_audit/run_repro_audit.py"
+    },
+    {
+      "exports": [
+        "clamp_rate",
+        "split_evenly"
+      ],
+      "failurePaths": [
+        {
+          "in": "clamp_rate",
+          "kind": "raise",
+          "line": 14
+        },
+        {
+          "in": "split_evenly",
+          "kind": "raise",
+          "line": 21
+        },
+        {
+          "in": "split_evenly",
+          "kind": "raise",
+          "line": 23
+        }
+      ],
+      "hash": "196a63f370ccd31c15d37f3c99853452bd00d66898237b71acc8bb06af8fb2f3",
+      "path": "examples/repo_repro_audit/sample_target/ledger.py"
+    },
+    {
+      "hash": "3d94845a8d087db7a2e34745b4a16893a91b7feceaae08bef87396cb305b97d5",
+      "importsFiles": [
+        "examples/repo_repro_audit/sample_target/ledger.py"
+      ],
+      "path": "examples/repo_repro_audit/sample_target/test_baseline.py",
+      "pytestStyle": true,
+      "testFramework": "unittest"
+    },
+    {
+      "exports": [
+        "extract_signatures",
+        "extract_symbols",
+        "is_test_path",
+        "main",
+        "slice_repository"
+      ],
+      "failurePaths": [
+        {
+          "in": "_load_atlas_untested",
+          "kind": "except",
+          "line": 74
+        },
+        {
+          "in": "extract_symbols",
+          "kind": "except",
+          "line": 97
+        },
+        {
+          "in": "extract_signatures",
+          "kind": "except",
+          "line": 163
+        },
+        {
+          "in": "_find_sibling_test_excerpt",
+          "kind": "except",
+          "line": 197
+        },
+        {
+          "in": "slice_repository",
+          "kind": "except",
+          "line": 249
+        },
+        {
+          "kind": "raise",
+          "line": 329
+        }
+      ],
+      "hash": "295a8b9e9692df9bad9c9522657e569bc4e1d14aff9657a83456bcb35b192e0e",
+      "path": "examples/repo_repro_audit/slice_repo.py"
+    },
+    {
+      "hash": "1b942c999926cb5dc626ab4ac3a3468375e1eae137bded65b0e6da77b79eab47",
+      "path": "examples/tpu_v6e_batched_eval/README.md"
+    },
+    {
+      "hash": "ce38381e984ced665ddd83e2849898eb0f8cfd42bf5c06f36b216a8a8920bd48",
+      "path": "examples/tpu_v6e_batched_eval/colab-window.toml"
+    },
+    {
+      "hash": "022b6fddce9fc572dbe68e08130d0e40613e2b4593bca590dc1ca750a46012e4",
+      "path": "examples/tpu_v6e_batched_eval/prompts.jsonl"
+    },
+    {
+      "exports": [
+        "assign_bucket",
+        "estimate_tokens",
+        "main",
+        "probe_tpu_duty_cycle",
+        "resolve_cache_dirs"
+      ],
+      "failurePaths": [
+        {
+          "in": "probe_tpu_duty_cycle",
+          "kind": "except",
+          "line": 80
+        },
+        {
+          "in": "_score_bucket_items",
+          "kind": "except",
+          "line": 124
+        },
+        {
+          "kind": "raise",
+          "line": 226
+        }
+      ],
+      "hash": "d61527a248bc3c74e01e0db458d99bc60d17b6fd1fa4a98faeb8a12c97971534",
+      "path": "examples/tpu_v6e_batched_eval/run_tpu_eval.py"
     },
     {
       "entry": "failClosed",
@@ -3391,7 +4137,7 @@
       "path": "site/src/content/docs/handbook/index.md"
     },
     {
-      "hash": "cefe2c5322d6e83246a4facd95a162010724f35487268b21d5192170537a5a28",
+      "hash": "b10a2304d67e3695f7d132f7ae2053719cb58e826d20df18a6a8091932fed88e",
       "path": "site/src/content/docs/handbook/lanes.md"
     },
     {

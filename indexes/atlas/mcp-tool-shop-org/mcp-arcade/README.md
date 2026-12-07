@@ -1,21 +1,23 @@
 # mcp-arcade: how it works
 
-Mapped at 2026-11-16 from commit 6880fab by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 8e214e0 by Atlas 1.28.0.
 
 ## What this is
 
-6 parts, mostly Python (40 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 4 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to PyPI. It deploys a site to GitHub Pages. People run mcp-arcade.
+6 parts, mostly Python (40 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to PyPI. It deploys a site to GitHub Pages. People run mcp-arcade.
 
-## What changed since 2026-11-11 (3d3891f)
+## What changed since 2026-12-05 (9b8a918)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 14 * * 0`), Sunday at 14:37 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 4 changed content, across 2 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request to main touching 9 paths; on a push to main touching 9 paths; or by hand. Runs src/mcp_arcade/cli.py and tests/; checks src/.
 2. **Release.** When a release is published; or by hand. Runs tests/; checks src/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **mcp-arcade** (a command people run). Runs src/mcp_arcade/cli.py.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 14 * * 0`), Sunday at 14:37 UTC; or by hand. Runs no file this map can see.
+5. **mcp-arcade** (a command people run). Runs src/mcp_arcade/cli.py.
 
 ## What happens through CI
 
@@ -31,6 +33,8 @@ CI writes nothing this map can see.
 **Release** runs tests/, checks src/, publishes to PyPI, and uploads dist/* to the release on a release event.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **mcp-arcade** (a command people run) runs src/mcp_arcade/cli.py.
 

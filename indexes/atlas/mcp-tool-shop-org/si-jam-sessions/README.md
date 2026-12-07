@@ -1,15 +1,16 @@
 # si-jam-sessions: how it works
 
-Mapped at 2026-11-16 from commit 94d0a96 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit e13f8eb by Atlas 1.28.0.
 
 ## What this is
 
-15 parts, mostly Rust (62 files), TypeScript (4), Python (3), shell (3), Astro (2), CSS (2) and JavaScript (1). Work enters through 8 doors; CI and Container each reach 8 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run host. engine-js and write-golden are commands built from crates/golden (nothing ships them).
+15 parts, mostly Rust (62 files), TypeScript (4), Python (3), shell (3), Astro (2), CSS (2) and JavaScript (1). Work enters through 9 doors; CI and Container each reach 8 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run host. engine-js and write-golden are commands built from crates/golden (nothing ships them).
 
-## What changed since 2026-11-12 (4cb32a6)
+## What changed since 2026-12-05 (f1d902c)
 
-- .github/engines/javascriptcore-326367.txt is now read by .github/workflows/ci.yml.
-- 1 file added, across 1 part.
+- Release now also starts by hand.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 15 * * 6`), Saturday at 15:23 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 1 changed content, across 1 part.
 
 ## What comes in
 
@@ -17,10 +18,11 @@ Mapped at 2026-11-16 from commit 94d0a96 by Atlas 1.26.0.
 2. **Container.** On a pull request touching 9 paths; when a tag matching `v*` is pushed; or by hand. Runs crates/host/src/main.rs and docker/entrypoint.sh; packs Cargo.lock, Cargo.toml, crates/ and 2 more into an image.
 3. **Host (Windows).** On a pull request touching 5 paths; on a push to main touching 5 paths; or by hand. Runs crates/host/src/alloc_free.rs, crates/host/src/anchor.rs, crates/host/src/callback.rs and 16 more.
 4. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-5. **Release.** When a tag matching `v*` is pushed. Runs no file this map can see.
-6. **host** (a command people run). Runs crates/host/src/main.rs.
-7. **engine-js** (a command built from crates/golden, which nothing ships). Runs crates/golden/src/bin/engine-js.rs.
-8. **write-golden** (a command built from crates/golden, which nothing ships). Runs crates/golden/src/bin/write-golden.rs.
+5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 15 * * 6`), Saturday at 15:23 UTC; or by hand. Runs no file this map can see.
+6. **Release.** When a tag matching `v*` is pushed; or by hand. Runs no file this map can see.
+7. **host** (a command people run). Runs crates/host/src/main.rs.
+8. **engine-js** (a command built from crates/golden, which nothing ships). Runs crates/golden/src/bin/engine-js.rs.
+9. **write-golden** (a command built from crates/golden, which nothing ships). Runs crates/golden/src/bin/write-golden.rs.
 
 ## What happens through CI
 
@@ -107,6 +109,8 @@ CI writes nothing this map can see.
 **Host (Windows)** runs crates/host/src/alloc_free.rs, crates/host/src/anchor.rs, crates/host/src/callback.rs and 16 more, and reaches golden-harness, ingest, law, provenance and score-model.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **Release** runs no file this map can see, publishes to npm, and creates a GitHub release.
 

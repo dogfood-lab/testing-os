@@ -13,7 +13,7 @@
           "path": ".github/freshness-report.md"
         },
         {
-          "hash": "7b17b48cd86b5a5bd53a931c6aa0ea8db557cad3051f4a658d1ff6df66a745f6",
+          "hash": "0a3fab66ae416821f7b06506eb9fd199416ec10f82a25746cfc55bb9e1e32859",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -29,8 +29,12 @@
           "path": ".github/workflows/publish.yml"
         },
         {
-          "hash": "4eb741dd2f7f690cd9ea4e7b74b720996f85da54de3adb91fbc4e2a58d929c9c",
+          "hash": "ec13f45170494ece9b6cd28695db55d9dabfdcb00b72bc01e00dff50fcbd4505",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "5cb9a4d2b82469e2441ecae01ff2b3fbed15e5017bfe4e13e3ccb87f572cb8e7",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -113,7 +117,7 @@
           "path": "BUILD.md"
         },
         {
-          "hash": "13715b718eb2cb9a97150f47a8f395ed42db788d96a4dcf7a35df468b5193407",
+          "hash": "f0c68ea750dbaf8ec08a85762c5e59cf816258dd4135876d35cdbfeb0eabd2b2",
           "path": "CHANGELOG.md"
         },
         {
@@ -145,7 +149,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "ff11d321ae2846371cb96242303167ee4da97c79a6f581290e77146959e2bf8b",
+          "hash": "f6105f6187cffaab9f0067dd60ca8f00ed068a8fe8fbc93872adb6c388fedfd1",
           "path": "README.md"
         },
         {
@@ -177,11 +181,11 @@
           "path": "docker-entrypoint.sh"
         },
         {
-          "hash": "256a227a38a1339fc00346be1e830763a8def32e6bcb6f9e680d7fae028b2454",
+          "hash": "1561e31ca41d4e31b56757fe82bb9e68ffe1028fca675fc56a5e3d1693439f84",
           "path": "package.json"
         },
         {
-          "hash": "6eb2b20a7d845abbd5e80b2d52479d8d5c59483a1bdf786eba975e3afa4e5e2d",
+          "hash": "ead266c46e09f059cffc60c353c570895fef9fc81f938edf3c68550f3677be9f",
           "path": "pyproject.toml"
         }
       ],
@@ -382,7 +386,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "0607a19c4f60b635244a906c7ad2424359b50e20c4a83bc140f202abce4a941e",
+          "hash": "2de9d46a24d0be6fe14fdaf6aa6a4e707f34d0b59b9a527605f7a8a000b6b6be",
           "path": "site/package-lock.json"
         },
         {
@@ -443,7 +447,7 @@
           "path": "site/src/content/docs/handbook/lessons.md"
         },
         {
-          "hash": "954d33aa2f9d266131ed2858881da8b21b63ec53e4c194b62f4335b18f6815ba",
+          "hash": "6cbafc5ab692c13ff2522ab2e19c63373b431b4994772e385d8d015f94578b25",
           "path": "site/src/content/docs/handbook/proof-pack.md"
         },
         {
@@ -712,7 +716,8 @@
             "xrpl_camp/certificate.py",
             "xrpl_camp/models.py"
           ],
-          "path": "tests/test_certificate.py"
+          "path": "tests/test_certificate.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -730,6 +735,7 @@
             "xrpl_camp/__main__.py"
           ],
           "path": "tests/test_check_bundle.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -752,7 +758,8 @@
             "xrpl_camp/models.py",
             "xrpl_camp/proof_pack.py"
           ],
-          "path": "tests/test_cli.py"
+          "path": "tests/test_cli.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -803,6 +810,7 @@
             "xrpl_camp/transport.py"
           ],
           "path": "tests/test_cli_behaviour.py",
+          "pytestStyle": true,
           "spawns": [
             "xrpl_camp/__main__.py"
           ],
@@ -829,6 +837,7 @@
             "xrpl_camp/wallet.py"
           ],
           "path": "tests/test_dry_run.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -845,7 +854,8 @@
           "importsFiles": [
             "xrpl_camp/errors.py"
           ],
-          "path": "tests/test_errors.py"
+          "path": "tests/test_errors.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -878,6 +888,7 @@
             "xrpl_camp/transport.py"
           ],
           "path": "tests/test_failure_gate.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -923,7 +934,8 @@
             "xrpl_camp/lessons.py",
             "xrpl_camp/models.py"
           ],
-          "path": "tests/test_features.py"
+          "path": "tests/test_features.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -968,6 +980,7 @@
             "xrpl_camp/transport.py"
           ],
           "path": "tests/test_history_signal.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1026,6 +1039,7 @@
             "xrpl_camp/wallet.py"
           ],
           "path": "tests/test_lessons.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1057,6 +1071,7 @@
             "xrpl_camp/wallet.py"
           ],
           "path": "tests/test_live_testnet.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1078,7 +1093,8 @@
           "importsFiles": [
             "xrpl_camp/models.py"
           ],
-          "path": "tests/test_models.py"
+          "path": "tests/test_models.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -1114,7 +1130,8 @@
             "xrpl_camp/models.py",
             "xrpl_camp/proof_pack.py"
           ],
-          "path": "tests/test_proof_pack.py"
+          "path": "tests/test_proof_pack.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -1137,6 +1154,7 @@
             "xrpl_camp/transport.py"
           ],
           "path": "tests/test_reset_ledger_restart.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1158,6 +1176,7 @@
             "xrpl_camp/proof_pack.py"
           ],
           "path": "tests/test_seed_guard.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1191,6 +1210,7 @@
             "xrpl_camp/wallet.py"
           ],
           "path": "tests/test_state_hygiene.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1229,7 +1249,8 @@
             "xrpl_camp/transport.py",
             "xrpl_camp/wallet.py"
           ],
-          "path": "tests/test_transport.py"
+          "path": "tests/test_transport.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -1276,6 +1297,7 @@
             "xrpl_camp/transport.py"
           ],
           "path": "tests/test_transport_contract.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1344,6 +1366,7 @@
             "xrpl_camp/wallet.py"
           ],
           "path": "tests/test_v142_audit_fixes.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1399,6 +1422,7 @@
             "xrpl_camp/wallet.py"
           ],
           "path": "tests/test_v142_live_check_fixes.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1453,6 +1477,7 @@
             "xrpl_camp/wallet.py"
           ],
           "path": "tests/test_v150_features.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1493,6 +1518,71 @@
             "xrpl_camp/wallet.py"
           ],
           "path": "tests/test_v152_fixes.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_nft_unresolved_hint_never_mixes_mint_and_burn_wording",
+            "test_reserve_burn_unresolved_with_txid_hints_burn_not_mint_or_payment",
+            "test_reserve_burn_unresolved_without_txid_hints_burn_and_explorer",
+            "test_reserve_mint_locked_but_burn_stale_sets_not_yet_visible_and_explains_burn",
+            "test_reserve_mint_unresolved_with_txid_hints_nft_not_payment_human_and_json",
+            "test_reserve_mint_unresolved_without_txid_hints_nft_and_explorer_human_and_json",
+            "test_reserve_simulate_json_also_matches_cli_invocation",
+            "test_reserve_simulate_json_has_reserve_measured_key_parity_with_live_json"
+          ],
+          "hash": "abd2e5f156a685b0d8dddee25e41d7fb8e2340c67ddca38bec8a773510657191",
+          "importOrder": [
+            "tests/helpers.py",
+            "xrpl_camp/__init__.py",
+            "xrpl_camp/lessons.py",
+            "xrpl_camp/transport.py",
+            "xrpl_camp/wallet.py",
+            "xrpl_camp/cli.py"
+          ],
+          "importsFiles": [
+            "tests/helpers.py",
+            "xrpl_camp/__init__.py",
+            "xrpl_camp/cli.py",
+            "xrpl_camp/lessons.py",
+            "xrpl_camp/transport.py",
+            "xrpl_camp/wallet.py"
+          ],
+          "path": "tests/test_v153_fixes.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "folder",
+            "test_a_tampered_single_file_is_never_verified_even_with_online",
+            "test_confirmed_single_file_is_both_valid_and_verified",
+            "test_dry_run_single_file_online_json_is_never_verified",
+            "test_folder_dry_run_online_json_is_never_verified",
+            "test_folder_offline_json_omits_verified_for_every_pack",
+            "test_folder_online_json_carries_verified_per_pack_mixed_statuses",
+            "test_folder_online_json_tampered_pack_is_never_verified",
+            "test_single_file_offline_json_omits_verified",
+            "test_single_file_offline_json_omits_verified_even_for_a_tampered_pack",
+            "test_single_file_online_json_reports_verified_per_status",
+            "test_unconfirmed_single_file_is_never_verified_but_exit_code_is_unchanged"
+          ],
+          "hash": "2c23c7271750dd6859f8eb62edc56d584a01f56f838b8478a33ab808f762cf8a",
+          "importOrder": [
+            "xrpl_camp/__init__.py",
+            "xrpl_camp/cli.py",
+            "xrpl_camp/proof_pack.py",
+            "xrpl_camp/models.py"
+          ],
+          "importsFiles": [
+            "xrpl_camp/__init__.py",
+            "xrpl_camp/cli.py",
+            "xrpl_camp/models.py",
+            "xrpl_camp/proof_pack.py"
+          ],
+          "path": "tests/test_verified_flag.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1516,6 +1606,7 @@
             "bin/xrpl-camp.js"
           ],
           "path": "tests/test_version.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1533,7 +1624,8 @@
           "importsFiles": [
             "xrpl_camp/wallet.py"
           ],
-          "path": "tests/test_wallet.py"
+          "path": "tests/test_wallet.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -1559,6 +1651,7 @@
             "xrpl_camp/transport.py"
           ],
           "path": "tests/test_xrpl_models.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -1600,7 +1693,7 @@
               "line": 53
             }
           ],
-          "hash": "709c578f8507f635ec8b493e580c087af41a8181296329646c4e4a9aa696b2bc",
+          "hash": "abbb99dbe672c3025a29b96c2589b8583ae15bef5e5c7ce5ef3015337642c6ad",
           "path": "xrpl_camp/__init__.py",
           "sequences": []
         },
@@ -1925,37 +2018,17 @@
             {
               "in": "proof_verify",
               "kind": "raise",
-              "line": 1024
+              "line": 1031
             },
             {
               "in": "proof_verify",
               "kind": "raise",
-              "line": 1029
+              "line": 1036
             },
             {
               "in": "proof_verify",
               "kind": "raise",
-              "line": 1030
-            },
-            {
-              "in": "_verify_online",
-              "kind": "raise",
-              "line": 1187
-            },
-            {
-              "in": "_verify_online",
-              "kind": "except",
-              "line": 1202
-            },
-            {
-              "in": "_verify_online",
-              "kind": "raise",
-              "line": 1203
-            },
-            {
-              "in": "_verify_online",
-              "kind": "except",
-              "line": 1209
+              "line": 1037
             },
             {
               "in": "_verify_online",
@@ -1964,73 +2037,78 @@
             },
             {
               "in": "_verify_online",
+              "kind": "except",
+              "line": 1225
+            },
+            {
+              "in": "_verify_online",
               "kind": "raise",
-              "line": 1228
+              "line": 1226
+            },
+            {
+              "in": "_verify_online",
+              "kind": "except",
+              "line": 1232
+            },
+            {
+              "in": "_verify_online",
+              "kind": "raise",
+              "line": 1233
+            },
+            {
+              "in": "_verify_online",
+              "kind": "raise",
+              "line": 1251
             },
             {
               "in": "_verify_folder",
               "kind": "except",
-              "line": 1440
+              "line": 1468
             },
             {
               "in": "reset",
               "kind": "except",
-              "line": 1597
+              "line": 1632
             },
             {
               "in": "reset",
               "kind": "raise",
-              "line": 1598
+              "line": 1633
             },
             {
               "in": "reset",
               "kind": "except",
-              "line": 1618
+              "line": 1653
             },
             {
               "in": "reset",
-              "kind": "except",
-              "line": 1627
-            },
-            {
-              "in": "reset",
-              "kind": "except",
-              "line": 1631
-            },
-            {
-              "in": "reset",
-              "kind": "raise",
-              "line": 1637
-            },
-            {
-              "in": "_dependency_version",
               "kind": "except",
               "line": 1662
             },
             {
+              "in": "reset",
+              "kind": "except",
+              "line": 1666
+            },
+            {
+              "in": "reset",
+              "kind": "raise",
+              "line": 1672
+            },
+            {
+              "in": "_dependency_version",
+              "kind": "except",
+              "line": 1697
+            },
+            {
               "in": "_tcp_probe",
               "kind": "except",
-              "line": 1707
+              "line": 1742
             },
             {
               "in": "_collect_network_checks",
               "kind": "except",
-              "line": 1744
-            },
-            {
-              "in": "_collect_checks",
-              "kind": "except",
-              "line": 1791
-            },
-            {
-              "in": "_collect_checks",
-              "kind": "except",
-              "line": 1800
-            },
-            {
-              "in": "_collect_checks",
-              "kind": "except",
-              "line": 1814
+              "line": 1779
             },
             {
               "in": "_collect_checks",
@@ -2038,72 +2116,87 @@
               "line": 1826
             },
             {
+              "in": "_collect_checks",
+              "kind": "except",
+              "line": 1835
+            },
+            {
+              "in": "_collect_checks",
+              "kind": "except",
+              "line": 1849
+            },
+            {
+              "in": "_collect_checks",
+              "kind": "except",
+              "line": 1861
+            },
+            {
               "in": "_diagnostics",
               "kind": "except",
-              "line": 1871
+              "line": 1906
             },
             {
               "in": "self_check",
               "kind": "raise",
-              "line": 1892
+              "line": 1927
             },
             {
               "in": "self_check",
               "kind": "raise",
-              "line": 1911
+              "line": 1946
             },
             {
               "in": "support_bundle",
               "kind": "except",
-              "line": 2008
+              "line": 2043
             },
             {
               "in": "support_bundle",
               "kind": "except",
-              "line": 2014
+              "line": 2049
             },
             {
               "in": "support_bundle",
               "kind": "except",
-              "line": 2026
+              "line": 2061
             },
             {
               "in": "support_bundle",
               "kind": "raise",
-              "line": 2027
+              "line": 2062
             },
             {
               "in": "run",
               "kind": "except",
-              "line": 2060
+              "line": 2095
             },
             {
               "in": "run",
               "kind": "raise",
-              "line": 2064
+              "line": 2099
             },
             {
               "in": "run",
               "kind": "except",
-              "line": 2065
+              "line": 2100
             },
             {
               "in": "run",
               "kind": "raise",
-              "line": 2067
+              "line": 2102
             },
             {
               "in": "run",
               "kind": "except",
-              "line": 2068
+              "line": 2103
             },
             {
               "in": "run",
               "kind": "raise",
-              "line": 2076
+              "line": 2111
             }
           ],
-          "hash": "50e77a15f67341996fa72769918610b47d8d722b47f3a14df4bc190e284c0bae",
+          "hash": "bdc0aa684ecf2d8857b635f752c815a13da296cd51db900afec70d232323c9c0",
           "importsFiles": [
             "xrpl_camp/__init__.py",
             "xrpl_camp/certificate.py",
@@ -3355,7 +3448,7 @@
                 },
                 {
                   "branch": "record and not online",
-                  "line": 1042,
+                  "line": 1049,
                   "name": "as_posix",
                   "target": null,
                   "via": "_posix_path"
@@ -3435,14 +3528,14 @@
                 },
                 {
                   "branch": "file.is_dir()",
-                  "line": 1395,
+                  "line": 1423,
                   "name": "glob",
                   "target": null,
                   "via": "_packs_in"
                 },
                 {
                   "branch": "file.is_dir()",
-                  "line": 1425,
+                  "line": 1453,
                   "name": "CampError",
                   "target": {
                     "file": "xrpl_camp/errors.py"
@@ -3451,7 +3544,7 @@
                 },
                 {
                   "branch": "file.is_dir()",
-                  "line": 1429,
+                  "line": 1457,
                   "name": "EXIT_USER",
                   "passed": true,
                   "target": {
@@ -3461,7 +3554,7 @@
                 },
                 {
                   "branch": "file.is_dir()",
-                  "line": 1434,
+                  "line": 1462,
                   "name": "resolve_verification_endpoint",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -3470,7 +3563,7 @@
                 },
                 {
                   "branch": "file.is_dir()",
-                  "line": 1449,
+                  "line": 1477,
                   "name": "verify_proof_pack",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -3479,7 +3572,7 @@
                 },
                 {
                   "branch": "file.is_dir()",
-                  "line": 1353,
+                  "line": 1381,
                   "name": "network_label_for_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -3488,7 +3581,7 @@
                 },
                 {
                   "branch": "file.is_dir()",
-                  "line": 1356,
+                  "line": 1384,
                   "name": "online_lookup_plan",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -3497,7 +3590,7 @@
                 },
                 {
                   "branch": "file.is_dir()",
-                  "line": 1359,
+                  "line": 1387,
                   "name": "classify_lesson_online",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -3506,7 +3599,7 @@
                 },
                 {
                   "branch": "file.is_dir()",
-                  "line": 1361,
+                  "line": 1389,
                   "name": "try_network",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -3515,7 +3608,7 @@
                 },
                 {
                   "branch": "file.is_dir()",
-                  "line": 1368,
+                  "line": 1396,
                   "name": "lookup_tx",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -3524,7 +3617,7 @@
                 },
                 {
                   "branch": "file.is_dir()",
-                  "line": 1373,
+                  "line": 1401,
                   "name": "lookup_error",
                   "passed": true,
                   "target": {
@@ -3534,7 +3627,7 @@
                 },
                 {
                   "branch": "file.is_dir()",
-                  "line": 1382,
+                  "line": 1410,
                   "name": "parse_time",
                   "target": {
                     "file": "xrpl_camp/resets.py"
@@ -3551,7 +3644,7 @@
             {
               "calls": [
                 {
-                  "line": 1042,
+                  "line": 1049,
                   "name": "as_posix",
                   "target": null
                 }
@@ -3564,7 +3657,7 @@
             {
               "calls": [
                 {
-                  "line": 1073,
+                  "line": 1096,
                   "name": "_verification_receipts",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -3580,7 +3673,7 @@
               "calls": [
                 {
                   "branch": "json_output",
-                  "line": 1042,
+                  "line": 1049,
                   "name": "as_posix",
                   "target": null,
                   "via": "_posix_path"
@@ -3610,7 +3703,7 @@
             {
               "calls": [
                 {
-                  "line": 1073,
+                  "line": 1096,
                   "name": "_verification_receipts",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -3618,7 +3711,7 @@
                   "via": "_online_message"
                 },
                 {
-                  "line": 1133,
+                  "line": 1156,
                   "name": "EXIT_OK",
                   "passed": true,
                   "target": {
@@ -3634,21 +3727,21 @@
             {
               "calls": [
                 {
-                  "line": 1170,
+                  "line": 1193,
                   "name": "resolve_verification_endpoint",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
                   }
                 },
                 {
-                  "line": 1171,
+                  "line": 1194,
                   "name": "endpoint_claim",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
                   }
                 },
                 {
-                  "line": 1353,
+                  "line": 1381,
                   "name": "network_label_for_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -3656,7 +3749,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1356,
+                  "line": 1384,
                   "name": "online_lookup_plan",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -3664,7 +3757,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1359,
+                  "line": 1387,
                   "name": "classify_lesson_online",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -3672,7 +3765,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1361,
+                  "line": 1389,
                   "name": "try_network",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -3680,7 +3773,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1368,
+                  "line": 1396,
                   "name": "lookup_tx",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -3688,7 +3781,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1373,
+                  "line": 1401,
                   "name": "lookup_error",
                   "passed": true,
                   "target": {
@@ -3697,7 +3790,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1382,
+                  "line": 1410,
                   "name": "parse_time",
                   "target": {
                     "file": "xrpl_camp/resets.py"
@@ -3705,7 +3798,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1381,
+                  "line": 1409,
                   "name": "announced_reset_after",
                   "target": {
                     "file": "xrpl_camp/resets.py"
@@ -3713,7 +3806,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1376,
+                  "line": 1404,
                   "name": "classify_lesson_online",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -3721,7 +3814,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1386,
+                  "line": 1414,
                   "name": "summarize_online",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -3729,14 +3822,14 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1173,
+                  "line": 1196,
                   "name": "online_exit_code",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
                   }
                 },
                 {
-                  "line": 1073,
+                  "line": 1096,
                   "name": "_verification_receipts",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -3744,21 +3837,21 @@
                   "via": "_online_message"
                 },
                 {
-                  "line": 1183,
+                  "line": 1206,
                   "name": "build_verification_receipt",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
                   }
                 },
                 {
-                  "line": 1184,
+                  "line": 1207,
                   "name": "record_verification",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
                   }
                 },
                 {
-                  "line": 1185,
+                  "line": 1208,
                   "name": "verify_proof_pack",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -3766,7 +3859,7 @@
                 },
                 {
                   "branch": "not mem_valid",
-                  "line": 1188,
+                  "line": 1211,
                   "name": "CampError",
                   "target": {
                     "file": "xrpl_camp/errors.py"
@@ -3774,7 +3867,7 @@
                 },
                 {
                   "branch": "not mem_valid",
-                  "line": 1193,
+                  "line": 1216,
                   "name": "EXIT_RUNTIME",
                   "passed": true,
                   "target": {
@@ -3783,7 +3876,7 @@
                 },
                 {
                   "branch": "not mem_valid",
-                  "line": 1042,
+                  "line": 1049,
                   "name": "as_posix",
                   "target": null,
                   "via": "_posix_path"
@@ -3807,14 +3900,14 @@
                   "via": "_fail"
                 },
                 {
-                  "line": 1200,
+                  "line": 1223,
                   "name": "write_proof_pack_atomic",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
                   }
                 },
                 {
-                  "line": 1201,
+                  "line": 1224,
                   "name": "read_text",
                   "target": null
                 }
@@ -3828,7 +3921,7 @@
             {
               "calls": [
                 {
-                  "line": 1353,
+                  "line": 1381,
                   "name": "network_label_for_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -3836,7 +3929,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1356,
+                  "line": 1384,
                   "name": "online_lookup_plan",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -3844,7 +3937,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1359,
+                  "line": 1387,
                   "name": "classify_lesson_online",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -3852,7 +3945,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1361,
+                  "line": 1389,
                   "name": "try_network",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -3860,7 +3953,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1368,
+                  "line": 1396,
                   "name": "lookup_tx",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -3868,7 +3961,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1373,
+                  "line": 1401,
                   "name": "lookup_error",
                   "passed": true,
                   "target": {
@@ -3877,7 +3970,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1382,
+                  "line": 1410,
                   "name": "parse_time",
                   "target": {
                     "file": "xrpl_camp/resets.py"
@@ -3885,7 +3978,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1381,
+                  "line": 1409,
                   "name": "announced_reset_after",
                   "target": {
                     "file": "xrpl_camp/resets.py"
@@ -3893,7 +3986,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1376,
+                  "line": 1404,
                   "name": "classify_lesson_online",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -3901,7 +3994,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1386,
+                  "line": 1414,
                   "name": "summarize_online",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -3917,42 +4010,42 @@
             {
               "calls": [
                 {
-                  "line": 1353,
+                  "line": 1381,
                   "name": "network_label_for_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
                   }
                 },
                 {
-                  "line": 1356,
+                  "line": 1384,
                   "name": "online_lookup_plan",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
                   }
                 },
                 {
-                  "line": 1359,
+                  "line": 1387,
                   "name": "classify_lesson_online",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
                   }
                 },
                 {
-                  "line": 1361,
+                  "line": 1389,
                   "name": "try_network",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
                   }
                 },
                 {
-                  "line": 1368,
+                  "line": 1396,
                   "name": "lookup_tx",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
                   }
                 },
                 {
-                  "line": 1373,
+                  "line": 1401,
                   "name": "lookup_error",
                   "passed": true,
                   "target": {
@@ -3960,28 +4053,28 @@
                   }
                 },
                 {
-                  "line": 1382,
+                  "line": 1410,
                   "name": "parse_time",
                   "target": {
                     "file": "xrpl_camp/resets.py"
                   }
                 },
                 {
-                  "line": 1381,
+                  "line": 1409,
                   "name": "announced_reset_after",
                   "target": {
                     "file": "xrpl_camp/resets.py"
                   }
                 },
                 {
-                  "line": 1376,
+                  "line": 1404,
                   "name": "classify_lesson_online",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
                   }
                 },
                 {
-                  "line": 1386,
+                  "line": 1414,
                   "name": "summarize_online",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -3996,7 +4089,7 @@
             {
               "calls": [
                 {
-                  "line": 1395,
+                  "line": 1423,
                   "name": "glob",
                   "target": null
                 }
@@ -4009,14 +4102,14 @@
             {
               "calls": [
                 {
-                  "line": 1395,
+                  "line": 1423,
                   "name": "glob",
                   "target": null,
                   "via": "_packs_in"
                 },
                 {
                   "branch": "not packs",
-                  "line": 1425,
+                  "line": 1453,
                   "name": "CampError",
                   "target": {
                     "file": "xrpl_camp/errors.py"
@@ -4024,7 +4117,7 @@
                 },
                 {
                   "branch": "not packs",
-                  "line": 1429,
+                  "line": 1457,
                   "name": "EXIT_USER",
                   "passed": true,
                   "target": {
@@ -4066,21 +4159,21 @@
                   "via": "_simulating"
                 },
                 {
-                  "line": 1434,
+                  "line": 1462,
                   "name": "resolve_verification_endpoint",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
                   }
                 },
                 {
-                  "line": 1449,
+                  "line": 1477,
                   "name": "verify_proof_pack",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
                   }
                 },
                 {
-                  "line": 1353,
+                  "line": 1381,
                   "name": "network_label_for_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -4088,7 +4181,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1356,
+                  "line": 1384,
                   "name": "online_lookup_plan",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -4096,7 +4189,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1359,
+                  "line": 1387,
                   "name": "classify_lesson_online",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -4104,7 +4197,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1361,
+                  "line": 1389,
                   "name": "try_network",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -4112,7 +4205,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1368,
+                  "line": 1396,
                   "name": "lookup_tx",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -4120,7 +4213,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1373,
+                  "line": 1401,
                   "name": "lookup_error",
                   "passed": true,
                   "target": {
@@ -4129,7 +4222,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1382,
+                  "line": 1410,
                   "name": "parse_time",
                   "target": {
                     "file": "xrpl_camp/resets.py"
@@ -4137,7 +4230,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1381,
+                  "line": 1409,
                   "name": "announced_reset_after",
                   "target": {
                     "file": "xrpl_camp/resets.py"
@@ -4145,7 +4238,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1376,
+                  "line": 1404,
                   "name": "classify_lesson_online",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -4153,7 +4246,7 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1386,
+                  "line": 1414,
                   "name": "summarize_online",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -4161,13 +4254,13 @@
                   "via": "_online_check_inner"
                 },
                 {
-                  "line": 1042,
+                  "line": 1049,
                   "name": "as_posix",
                   "target": null,
                   "via": "_posix_path"
                 },
                 {
-                  "line": 1458,
+                  "line": 1486,
                   "name": "batch_summary",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -4175,7 +4268,7 @@
                 },
                 {
                   "branch": "json_output",
-                  "line": 1073,
+                  "line": 1096,
                   "name": "_verification_receipts",
                   "target": {
                     "file": "xrpl_camp/proof_pack.py"
@@ -4207,21 +4300,21 @@
                   "via": "_simulating"
                 },
                 {
-                  "line": 1590,
+                  "line": 1625,
                   "name": "exists",
                   "target": {
                     "file": "xrpl_camp/models.py"
                   }
                 },
                 {
-                  "line": 1596,
+                  "line": 1631,
                   "name": "iterdir",
                   "target": {
                     "file": "xrpl_camp/models.py"
                   }
                 },
                 {
-                  "line": 1598,
+                  "line": 1633,
                   "name": "STATE_DIR",
                   "passed": true,
                   "target": {
@@ -4229,7 +4322,7 @@
                   }
                 },
                 {
-                  "line": 1598,
+                  "line": 1633,
                   "name": "delete_error",
                   "target": {
                     "file": "xrpl_camp/errors.py"
@@ -4252,7 +4345,7 @@
                   "via": "_fail"
                 },
                 {
-                  "line": 1626,
+                  "line": 1661,
                   "name": "STATE_DIR",
                   "passed": true,
                   "target": {
@@ -4260,14 +4353,14 @@
                   }
                 },
                 {
-                  "line": 1630,
+                  "line": 1665,
                   "name": "iterdir",
                   "target": {
                     "file": "xrpl_camp/models.py"
                   }
                 },
                 {
-                  "line": 1637,
+                  "line": 1672,
                   "name": "STATE_DIR",
                   "passed": true,
                   "target": {
@@ -4275,7 +4368,7 @@
                   }
                 },
                 {
-                  "line": 1637,
+                  "line": 1672,
                   "name": "delete_error",
                   "target": {
                     "file": "xrpl_camp/errors.py"
@@ -4290,28 +4383,28 @@
             {
               "calls": [
                 {
-                  "line": 1723,
+                  "line": 1758,
                   "name": "get_rpc_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
                   }
                 },
                 {
-                  "line": 1729,
+                  "line": 1764,
                   "name": "network_label_for_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
                   }
                 },
                 {
-                  "line": 1743,
+                  "line": 1778,
                   "name": "get_network_id",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
                   }
                 },
                 {
-                  "line": 1757,
+                  "line": 1792,
                   "name": "get_faucet_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -4326,28 +4419,28 @@
             {
               "calls": [
                 {
-                  "line": 1806,
+                  "line": 1841,
                   "name": "get_state_dir",
                   "target": {
                     "file": "xrpl_camp/models.py"
                   }
                 },
                 {
-                  "line": 1807,
+                  "line": 1842,
                   "name": "state_is_directory_local",
                   "target": {
                     "file": "xrpl_camp/models.py"
                   }
                 },
                 {
-                  "line": 1808,
+                  "line": 1843,
                   "name": "exists",
                   "target": {
                     "file": "xrpl_camp/models.py"
                   }
                 },
                 {
-                  "line": 1810,
+                  "line": 1845,
                   "name": "iterdir",
                   "target": {
                     "file": "xrpl_camp/models.py"
@@ -4362,7 +4455,7 @@
             {
               "calls": [
                 {
-                  "line": 1806,
+                  "line": 1841,
                   "name": "get_state_dir",
                   "target": {
                     "file": "xrpl_camp/models.py"
@@ -4370,7 +4463,7 @@
                   "via": "_collect_checks"
                 },
                 {
-                  "line": 1807,
+                  "line": 1842,
                   "name": "state_is_directory_local",
                   "target": {
                     "file": "xrpl_camp/models.py"
@@ -4378,7 +4471,7 @@
                   "via": "_collect_checks"
                 },
                 {
-                  "line": 1808,
+                  "line": 1843,
                   "name": "exists",
                   "target": {
                     "file": "xrpl_camp/models.py"
@@ -4386,7 +4479,7 @@
                   "via": "_collect_checks"
                 },
                 {
-                  "line": 1810,
+                  "line": 1845,
                   "name": "iterdir",
                   "target": {
                     "file": "xrpl_camp/models.py"
@@ -4394,7 +4487,7 @@
                   "via": "_collect_checks"
                 },
                 {
-                  "line": 1723,
+                  "line": 1758,
                   "name": "get_rpc_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -4402,7 +4495,7 @@
                   "via": "_collect_network_checks"
                 },
                 {
-                  "line": 1729,
+                  "line": 1764,
                   "name": "network_label_for_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -4410,7 +4503,7 @@
                   "via": "_collect_network_checks"
                 },
                 {
-                  "line": 1743,
+                  "line": 1778,
                   "name": "get_network_id",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -4418,7 +4511,7 @@
                   "via": "_collect_network_checks"
                 },
                 {
-                  "line": 1757,
+                  "line": 1792,
                   "name": "get_faucet_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -4434,7 +4527,7 @@
             {
               "calls": [
                 {
-                  "line": 1806,
+                  "line": 1841,
                   "name": "get_state_dir",
                   "target": {
                     "file": "xrpl_camp/models.py"
@@ -4442,7 +4535,7 @@
                   "via": "_collect_checks"
                 },
                 {
-                  "line": 1807,
+                  "line": 1842,
                   "name": "state_is_directory_local",
                   "target": {
                     "file": "xrpl_camp/models.py"
@@ -4450,7 +4543,7 @@
                   "via": "_collect_checks"
                 },
                 {
-                  "line": 1808,
+                  "line": 1843,
                   "name": "exists",
                   "target": {
                     "file": "xrpl_camp/models.py"
@@ -4458,7 +4551,7 @@
                   "via": "_collect_checks"
                 },
                 {
-                  "line": 1810,
+                  "line": 1845,
                   "name": "iterdir",
                   "target": {
                     "file": "xrpl_camp/models.py"
@@ -4466,7 +4559,7 @@
                   "via": "_collect_checks"
                 },
                 {
-                  "line": 1723,
+                  "line": 1758,
                   "name": "get_rpc_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -4474,7 +4567,7 @@
                   "via": "_collect_network_checks"
                 },
                 {
-                  "line": 1729,
+                  "line": 1764,
                   "name": "network_label_for_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -4482,7 +4575,7 @@
                   "via": "_collect_network_checks"
                 },
                 {
-                  "line": 1743,
+                  "line": 1778,
                   "name": "get_network_id",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -4490,7 +4583,7 @@
                   "via": "_collect_network_checks"
                 },
                 {
-                  "line": 1757,
+                  "line": 1792,
                   "name": "get_faucet_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -4499,7 +4592,7 @@
                 },
                 {
                   "branch": "failed",
-                  "line": 1892,
+                  "line": 1927,
                   "name": "CampError",
                   "target": {
                     "file": "xrpl_camp/errors.py"
@@ -4507,7 +4600,7 @@
                 },
                 {
                   "branch": "failed",
-                  "line": 1896,
+                  "line": 1931,
                   "name": "EXIT_USER",
                   "passed": true,
                   "target": {
@@ -4534,7 +4627,7 @@
                 },
                 {
                   "branch": "os.environ.get(\"XRPL_CAMP_RPC_URL\", \"\").strip()",
-                  "line": 1911,
+                  "line": 1946,
                   "name": "CampError",
                   "target": {
                     "file": "xrpl_camp/errors.py"
@@ -4542,7 +4635,7 @@
                 },
                 {
                   "branch": "os.environ.get(\"XRPL_CAMP_RPC_URL\", \"\").strip()",
-                  "line": 1915,
+                  "line": 1950,
                   "name": "EXIT_USER",
                   "passed": true,
                   "target": {
@@ -4558,7 +4651,7 @@
             {
               "calls": [
                 {
-                  "line": 1806,
+                  "line": 1841,
                   "name": "get_state_dir",
                   "target": {
                     "file": "xrpl_camp/models.py"
@@ -4566,7 +4659,7 @@
                   "via": "_collect_checks"
                 },
                 {
-                  "line": 1807,
+                  "line": 1842,
                   "name": "state_is_directory_local",
                   "target": {
                     "file": "xrpl_camp/models.py"
@@ -4574,7 +4667,7 @@
                   "via": "_collect_checks"
                 },
                 {
-                  "line": 1808,
+                  "line": 1843,
                   "name": "exists",
                   "target": {
                     "file": "xrpl_camp/models.py"
@@ -4582,7 +4675,7 @@
                   "via": "_collect_checks"
                 },
                 {
-                  "line": 1810,
+                  "line": 1845,
                   "name": "iterdir",
                   "target": {
                     "file": "xrpl_camp/models.py"
@@ -4590,7 +4683,7 @@
                   "via": "_collect_checks"
                 },
                 {
-                  "line": 1723,
+                  "line": 1758,
                   "name": "get_rpc_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -4598,7 +4691,7 @@
                   "via": "_collect_network_checks"
                 },
                 {
-                  "line": 1729,
+                  "line": 1764,
                   "name": "network_label_for_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -4606,7 +4699,7 @@
                   "via": "_collect_network_checks"
                 },
                 {
-                  "line": 1743,
+                  "line": 1778,
                   "name": "get_network_id",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -4614,7 +4707,7 @@
                   "via": "_collect_network_checks"
                 },
                 {
-                  "line": 1757,
+                  "line": 1792,
                   "name": "get_faucet_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
@@ -4622,14 +4715,14 @@
                   "via": "_collect_network_checks"
                 },
                 {
-                  "line": 1953,
+                  "line": 1988,
                   "name": "read_error_history",
                   "target": {
                     "file": "xrpl_camp/errors.py"
                   }
                 },
                 {
-                  "line": 1982,
+                  "line": 2017,
                   "name": "STATE_DIR",
                   "passed": true,
                   "target": {
@@ -4637,42 +4730,42 @@
                   }
                 },
                 {
-                  "line": 1983,
+                  "line": 2018,
                   "name": "exists",
                   "target": {
                     "file": "xrpl_camp/models.py"
                   }
                 },
                 {
-                  "line": 1984,
+                  "line": 2019,
                   "name": "get_rpc_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
                   }
                 },
                 {
-                  "line": 1985,
+                  "line": 2020,
                   "name": "network_label_for_url",
                   "target": {
                     "file": "xrpl_camp/__init__.py"
                   }
                 },
                 {
-                  "line": 1998,
+                  "line": 2033,
                   "name": "exists",
                   "target": {
                     "file": "xrpl_camp/models.py"
                   }
                 },
                 {
-                  "line": 2013,
+                  "line": 2048,
                   "name": "iterdir",
                   "target": {
                     "file": "xrpl_camp/models.py"
                   }
                 },
                 {
-                  "line": 2027,
+                  "line": 2062,
                   "name": "write_error",
                   "target": {
                     "file": "xrpl_camp/errors.py"
@@ -4703,14 +4796,14 @@
             {
               "calls": [
                 {
-                  "line": 2062,
+                  "line": 2097,
                   "name": "record_error",
                   "target": {
                     "file": "xrpl_camp/errors.py"
                   }
                 },
                 {
-                  "line": 2063,
+                  "line": 2098,
                   "name": "format_error",
                   "target": {
                     "file": "xrpl_camp/errors.py"
@@ -5032,45 +5125,45 @@
             {
               "in": "_run_reserve_inner",
               "kind": "except",
-              "line": 2829
+              "line": 2840
             },
             {
               "in": "_run_reserve_inner",
               "kind": "except",
-              "line": 2834
+              "line": 2845
             },
             {
               "in": "_run_reserve_inner",
               "kind": "except",
-              "line": 2849
+              "line": 2860
             },
             {
               "in": "_run_reserve_inner",
               "kind": "except",
-              "line": 2864
+              "line": 2875
             },
             {
               "in": "_run_reserve_inner",
               "kind": "except",
-              "line": 2869
+              "line": 2880
             },
             {
               "in": "_run_reserve_inner",
               "kind": "except",
-              "line": 2896
+              "line": 2913
             },
             {
               "in": "_run_reserve_inner",
               "kind": "except",
-              "line": 2933
+              "line": 2950
             },
             {
               "in": "_guided_flow",
               "kind": "except",
-              "line": 3075
+              "line": 3108
             }
           ],
-          "hash": "a977858d03954491ca5895ab6e637d60b351d906c47407962f90a0c33e784120",
+          "hash": "58e04a0fce22f634c005257dc8e600b14b4e39c577a481ae6a6b90ac568a5a77",
           "importsFiles": [
             "xrpl_camp/__init__.py",
             "xrpl_camp/certificate.py",
@@ -8782,14 +8875,14 @@
             {
               "calls": [
                 {
-                  "line": 3027,
+                  "line": 3060,
                   "name": "is_verbose",
                   "target": {
                     "file": "xrpl_camp/errors.py"
                   }
                 },
                 {
-                  "line": 3028,
+                  "line": 3061,
                   "name": "strip",
                   "target": {
                     "file": "xrpl_camp/errors.py"
@@ -8804,7 +8897,7 @@
             {
               "calls": [
                 {
-                  "line": 3072,
+                  "line": 3105,
                   "name": "get_execution_mode",
                   "target": {
                     "file": "xrpl_camp/models.py"
@@ -8812,7 +8905,7 @@
                   "via": "_guided_flow"
                 },
                 {
-                  "line": 3072,
+                  "line": 3105,
                   "name": "set_execution_mode",
                   "target": {
                     "file": "xrpl_camp/models.py"
@@ -8820,7 +8913,7 @@
                   "via": "_guided_flow"
                 },
                 {
-                  "line": 3074,
+                  "line": 3107,
                   "name": "get_or_create",
                   "target": {
                     "file": "xrpl_camp/models.py"
@@ -8828,7 +8921,7 @@
                   "via": "_guided_flow"
                 },
                 {
-                  "line": 3076,
+                  "line": 3109,
                   "name": "CampFailure",
                   "passed": true,
                   "target": {
@@ -8837,7 +8930,7 @@
                   "via": "_guided_flow"
                 },
                 {
-                  "line": 3076,
+                  "line": 3109,
                   "name": "state_corrupt_error",
                   "target": {
                     "file": "xrpl_camp/errors.py"
@@ -8906,7 +8999,7 @@
                 },
                 {
                   "branch": "not result",
-                  "line": 3027,
+                  "line": 3060,
                   "name": "is_verbose",
                   "target": {
                     "file": "xrpl_camp/errors.py"
@@ -8915,7 +9008,7 @@
                 },
                 {
                   "branch": "not result",
-                  "line": 3028,
+                  "line": 3061,
                   "name": "strip",
                   "target": {
                     "file": "xrpl_camp/errors.py"
@@ -9004,28 +9097,28 @@
             {
               "calls": [
                 {
-                  "line": 3072,
+                  "line": 3105,
                   "name": "get_execution_mode",
                   "target": {
                     "file": "xrpl_camp/models.py"
                   }
                 },
                 {
-                  "line": 3072,
+                  "line": 3105,
                   "name": "set_execution_mode",
                   "target": {
                     "file": "xrpl_camp/models.py"
                   }
                 },
                 {
-                  "line": 3074,
+                  "line": 3107,
                   "name": "get_or_create",
                   "target": {
                     "file": "xrpl_camp/models.py"
                   }
                 },
                 {
-                  "line": 3076,
+                  "line": 3109,
                   "name": "CampFailure",
                   "passed": true,
                   "target": {
@@ -9033,7 +9126,7 @@
                   }
                 },
                 {
-                  "line": 3076,
+                  "line": 3109,
                   "name": "state_corrupt_error",
                   "target": {
                     "file": "xrpl_camp/errors.py"
@@ -9101,7 +9194,7 @@
                 },
                 {
                   "branch": "not result",
-                  "line": 3027,
+                  "line": 3060,
                   "name": "is_verbose",
                   "target": {
                     "file": "xrpl_camp/errors.py"
@@ -9110,7 +9203,7 @@
                 },
                 {
                   "branch": "not result",
-                  "line": 3028,
+                  "line": 3061,
                   "name": "strip",
                   "target": {
                     "file": "xrpl_camp/errors.py"
@@ -10295,90 +10388,90 @@
             {
               "in": "_submit_signed",
               "kind": "except",
-              "line": 2540
+              "line": 2561
             },
             {
               "in": "_submit_signed",
               "kind": "except",
-              "line": 2546
+              "line": 2567
             },
             {
               "in": "_submit_signed",
               "kind": "raise",
-              "line": 2557
+              "line": 2580
             },
             {
               "in": "_submit_signed",
               "kind": "raise",
-              "line": 2564
+              "line": 2589
             },
             {
               "in": "_submit_signed",
               "kind": "raise",
-              "line": 2577
+              "line": 2603
             },
             {
               "in": "_resolve_submitted_tx",
               "kind": "raise",
-              "line": 2600
+              "line": 2630
             },
             {
               "in": "_resolve_submitted_tx",
               "kind": "except",
-              "line": 2612
-            },
-            {
-              "in": "_resolve_submitted_tx",
-              "kind": "raise",
-              "line": 2613
-            },
-            {
-              "in": "_resolve_submitted_tx",
-              "kind": "raise",
-              "line": 2632
-            },
-            {
-              "in": "_resolve_submitted_tx",
-              "kind": "raise",
               "line": 2642
             },
             {
+              "in": "_resolve_submitted_tx",
+              "kind": "raise",
+              "line": 2643
+            },
+            {
+              "in": "_resolve_submitted_tx",
+              "kind": "raise",
+              "line": 2662
+            },
+            {
+              "in": "_resolve_submitted_tx",
+              "kind": "raise",
+              "line": 2672
+            },
+            {
               "in": "account_nfts",
               "kind": "raise",
-              "line": 2719
+              "line": 2749
             },
             {
               "in": "account_nfts",
               "kind": "except",
-              "line": 2729
+              "line": 2759
             },
             {
               "in": "account_nfts",
               "kind": "raise",
-              "line": 2730
+              "line": 2760
             },
             {
               "in": "account_nfts",
               "kind": "raise",
-              "line": 2736
+              "line": 2766
             },
             {
               "in": "account_nfts",
-              "kind": "raise",
-              "line": 2740
-            },
-            {
-              "in": "mint_nft",
               "kind": "raise",
               "line": 2770
             },
             {
-              "in": "burn_nft",
+              "in": "mint_nft",
               "kind": "raise",
               "line": 2800
+            },
+            {
+              "in": "burn_nft",
+              "kind": "raise",
+              "line": 2831
             }
           ],
-          "hash": "a57ca386b7d7c868e03bf4687dad167968781da84fec9ed45dbd7cb1eb397d4f",
+          "hash": "aa4a0e77775599593caa2ad75f7e39e7c2347cf6953cc7453c036cdf5fec8f33",
           "importsFiles": [
             "xrpl_camp/errors.py"
           ],
@@ -10478,7 +10571,7 @@
       "outsideReads": 10,
       "outsideWrites": 5,
       "role": "code",
-      "testedBy": 25,
+      "testedBy": 27,
       "unresolvedNamed": [
         {
           "path": "xrpl_camp/cli.py",
@@ -10714,7 +10807,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 28
+          "files": 30
         },
         {
           "boundary": "xrpl_camp",
@@ -11604,12 +11697,13 @@
           "programs": [
             "npm"
           ],
-          "step": "6"
+          "step": "Install the launcher's dependencies"
         },
         {
           "dir": "",
           "job": "npm-publish",
           "programs": [
+            "echo",
             "npm"
           ],
           "step": "Publish to npm (OIDC trusted publishing, no token)"
@@ -11620,7 +11714,6 @@
           "programs": [
             "echo",
             "npm",
-            "seq",
             "sleep"
           ],
           "step": "Verify npm actually serves this version"
@@ -11730,6 +11823,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "23 9 * * 2",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "file": "package.json",
       "kind": "command",
       "landings": [],
@@ -11825,10 +11987,10 @@
       "to": "xrpl_camp"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "a9160e500072abd5a8fd2b8673008d0262dcaf11",
-    "tracked": 1140
+    "commit": "8a3125b54e081a79918e63e3369fb85b2869f3e8",
+    "tracked": 1143
   },
   "landings": [
     {
@@ -12049,7 +12211,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.6.0"
+      "version": "1.6.1"
     },
     {
       "name": "site",
@@ -12109,7 +12271,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.3",
-      "version": "7.3.3",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -12123,6 +12285,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [
@@ -12133,12 +12296,12 @@
       "name": "@mcptoolshop/xrpl-camp",
       "purl": "pkg:npm/%40mcptoolshop/xrpl-camp",
       "repository": "https://github.com/mcp-tool-shop-org/xrpl-camp",
-      "version": "1.6.0"
+      "version": "1.6.1"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 36,
+  "testFiles": 38,
   "testsNotRun": [
     "tests/test_certificate.py",
     "tests/test_check_bundle.py",
@@ -12162,6 +12325,8 @@
     "tests/test_v142_live_check_fixes.py",
     "tests/test_v150_features.py",
     "tests/test_v152_fixes.py",
+    "tests/test_v153_fixes.py",
+    "tests/test_verified_flag.py",
     "tests/test_version.py",
     "tests/test_wallet.py",
     "tests/test_xrpl_models.py"

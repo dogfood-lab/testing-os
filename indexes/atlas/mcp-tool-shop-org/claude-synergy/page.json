@@ -61,35 +61,61 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 613,
+      "added": 94,
       "assigned": 0,
-      "changed": 43,
+      "changed": 15,
       "moved": 0,
       "parts": 5,
-      "removed": 18,
+      "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.",
+        "subjects": [
+          ".github/workflows/pages.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`47 1 * * 3`), Wednesday at 01:47 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Daily sync's schedule trigger now also names `0 12 * * 1` and no longer names `0 12 * * *`.",
+        "subjects": [
+          ".github/workflows/sync.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 1 more change to a door.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-26; 613 files added, 18 removed and 43 changed content.",
+        "sentence": "94 files added and 15 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "a3a42b76a033614df3c51f15ec0ffde2b7c8ce9e",
-      "generatedAt": "2026-11-26T14:58:45.022Z"
+      "commit": "92abd93609ae900bb3e2504802c5a477955322b8",
+      "generatedAt": "2026-12-05T18:15:49.455Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "eb33ec31a3d38c549fe707f7a63d91eb95f84b29",
+  "commit": "2d00d3bee0aef4a635000943531450e901907e9b",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly Markdown (3064 files); code in TypeScript (96), JavaScript (10), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 7 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
+  "derived": "10 parts, mostly Markdown (3157 files); code in TypeScript (96), JavaScript (10), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
   "doors": [
     {
       "checks": [
@@ -132,7 +158,7 @@
       "stages": [],
       "triggers": [
         "on a pull request to main",
-        "on a push to main",
+        "on a push to main except when only **.md, LICENSE or docs/** change",
         "or by hand"
       ]
     },
@@ -221,7 +247,7 @@
       "runsCount": 2,
       "runsMore": 0,
       "sends": [
-        "opens a pull request"
+        "opens an issue"
       ],
       "stages": [
         "LATEST.txt",
@@ -232,7 +258,7 @@
         "products/"
       ],
       "triggers": [
-        "on a schedule (`0 12 * * *`)",
+        "on a schedule (`0 12 * * 1`), Monday at 12:00 UTC",
         "or by hand"
       ],
       "unwrittenStages": [
@@ -264,11 +290,35 @@
       "runsCount": 2,
       "runsMore": 0,
       "sends": [
-        "deploys the site"
+        "deploys the site on a push to main or by hand"
       ],
       "stages": [],
       "triggers": [
+        "on a pull request to main touching 2 paths",
         "on a push to main touching 2 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`47 1 * * 3`), Wednesday at 01:47 UTC",
         "or by hand"
       ]
     },
@@ -374,7 +424,7 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "place": "LATEST.txt",
@@ -431,7 +481,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-30T18:41:28.986Z",
+  "generatedAt": "2026-12-07T18:48:53.112Z",
   "limits": [
     "1 file uses syntax the parser cannot read (test/unit/db.binding.test.ts), so what it imports is not known.",
     "1 write and 5 reads use paths built at run time and are not named here.",

@@ -44,7 +44,7 @@
           "path": ".github/actions/a11y-ci/action.yml"
         },
         {
-          "hash": "26e1ca599c5793fc4d9840bd162b6ef5e07af0897458c80bdaba8eb649a59070",
+          "hash": "64b401201da1ae3edd0bb7aa0577d4d5c01b63977d07fd65578b00ee2ce7c737",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -54,6 +54,10 @@
         {
           "hash": "f7602f7273785c91062caffb7906984f216759eb4d835834dce3340cb47aa74f",
           "path": ".github/workflows/publish.yml"
+        },
+        {
+          "hash": "132c80c1f812ad0a4dd9beb9d9bddb483322fd911732f77c9ef94e018cdc460b",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -1817,6 +1821,7 @@
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/tests/test_cognitive_load.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1854,6 +1859,7 @@
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/tests/test_dyslexia.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1862,6 +1868,7 @@
             "src/a11y-assist/a11y_assist/from_cli_error.py"
           ],
           "path": "src/a11y-assist/tests/test_explain.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1876,6 +1883,7 @@
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/tests/test_golden.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1917,6 +1925,7 @@
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/tests/test_guard.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1951,6 +1960,7 @@
             "src/a11y-assist/a11y_assist/cli.py"
           ],
           "path": "src/a11y-assist/tests/test_guard_integration.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1963,6 +1973,7 @@
             "src/a11y-assist/a11y_assist/ingest.py"
           ],
           "path": "src/a11y-assist/tests/test_ingest.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1974,6 +1985,7 @@
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/tests/test_methods_metadata.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2013,6 +2025,7 @@
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/tests/test_plain_language.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2020,7 +2033,8 @@
           "importsFiles": [
             "src/a11y-assist/a11y_assist/render.py"
           ],
-          "path": "src/a11y-assist/tests/test_render.py"
+          "path": "src/a11y-assist/tests/test_render.py",
+          "pytestStyle": true
         },
         {
           "hash": "6c6ebf209426bfe198ac5f98401a6ca4d663b5cace7987db38318e0ac6894b55",
@@ -2039,6 +2053,7 @@
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/tests/test_screen_reader.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2047,6 +2062,7 @@
             "src/a11y-assist/a11y_assist/storage.py"
           ],
           "path": "src/a11y-assist/tests/test_storage_last.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2055,6 +2071,7 @@
             "src/a11y-assist/a11y_assist/parse_raw.py"
           ],
           "path": "src/a11y-assist/tests/test_triage.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -2842,6 +2859,7 @@
             "src/a11y-ci/a11y_ci/allowlist.py"
           ],
           "path": "src/a11y-ci/tests/test_allowlist_v2.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2852,6 +2870,7 @@
             "src/a11y-ci/a11y_ci/scorecard.py"
           ],
           "path": "src/a11y-ci/tests/test_gate.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2864,7 +2883,8 @@
           "importsFiles": [
             "src/a11y-ci/a11y_ci/cli.py"
           ],
-          "path": "src/a11y-ci/tests/test_mcp_cli.py"
+          "path": "src/a11y-ci/tests/test_mcp_cli.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -2885,6 +2905,7 @@
             "src/a11y-ci/a11y_ci/scorecard.py"
           ],
           "path": "src/a11y-ci/tests/test_mcp_payload.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2900,6 +2921,7 @@
             "src/a11y-ci/a11y_ci/pr_comment.py"
           ],
           "path": "src/a11y-ci/tests/test_polish.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2915,6 +2937,7 @@
             "src/a11y-ci/a11y_ci/pr_comment.py"
           ],
           "path": "src/a11y-ci/tests/test_pr_comment.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2935,6 +2958,7 @@
             "src/a11y-ci/a11y_ci/report.py"
           ],
           "path": "src/a11y-ci/tests/test_rule_help.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2949,6 +2973,7 @@
             "src/a11y-ci/a11y_ci/scorecard.py"
           ],
           "path": "src/a11y-ci/tests/test_schema_validation.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2964,6 +2989,7 @@
             "src/a11y-ci/a11y_ci/scorecard.py"
           ],
           "path": "src/a11y-ci/tests/test_scorecard_canonical.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2976,7 +3002,8 @@
           "importsFiles": [
             "src/a11y-ci/a11y_ci/cli.py"
           ],
-          "path": "src/a11y-ci/tests/test_smoke_cli.py"
+          "path": "src/a11y-ci/tests/test_smoke_cli.py",
+          "pytestStyle": true
         }
       ],
       "globs": [
@@ -4046,6 +4073,7 @@
             "src/a11y-lint/a11y_lint/cli.py"
           ],
           "path": "src/a11y-lint/tests/test_cli.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4054,6 +4082,7 @@
             "src/a11y-lint/a11y_lint/errors.py"
           ],
           "path": "src/a11y-lint/tests/test_errors.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4067,6 +4096,7 @@
             "src/a11y-lint/a11y_lint/render.py"
           ],
           "path": "src/a11y-lint/tests/test_render.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4082,6 +4112,7 @@
             "src/a11y-lint/a11y_lint/scorecard.py"
           ],
           "path": "src/a11y-lint/tests/test_report_md.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4095,6 +4126,7 @@
             "src/a11y-lint/a11y_lint/scan_cli_text.py"
           ],
           "path": "src/a11y-lint/tests/test_scan_cli_text.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4108,6 +4140,7 @@
             "src/a11y-lint/a11y_lint/scorecard.py"
           ],
           "path": "src/a11y-lint/tests/test_scorecard.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4121,6 +4154,7 @@
             "src/a11y-lint/a11y_lint/validate.py"
           ],
           "path": "src/a11y-lint/tests/test_validate.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -4334,24 +4368,28 @@
         {
           "entry": "main",
           "entryRule": 1,
+          "exports": [
+            "handleRequest",
+            "handleToolCall"
+          ],
           "failurePaths": [
             {
               "in": "handleRequest",
               "kind": "catch",
-              "line": 78
+              "line": 79
             },
             {
               "in": "handleToolCall",
               "kind": "catch",
-              "line": 183
+              "line": 184
             },
             {
               "in": "main",
               "kind": "catch",
-              "line": 225
+              "line": 226
             }
           ],
-          "hash": "cf755334f84b80332622eb6acd5842b8cdd61749f8744d42eeeaf9884b0a4002",
+          "hash": "b318488774056c2e8db1d01aa5d04446ec3ae467c864f4dcd51e82c089ee4f21",
           "importsFiles": [
             "src/a11y-mcp-tools/src/envelope.js",
             "src/a11y-mcp-tools/src/tools/index.js"
@@ -4368,7 +4406,7 @@
                   }
                 },
                 {
-                  "line": 97,
+                  "line": 98,
                   "name": "normalizeRequest",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4376,7 +4414,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 98,
+                  "line": 99,
                   "name": "generateRequestId",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4384,7 +4422,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 107,
+                  "line": 108,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
@@ -4392,7 +4430,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 113,
+                  "line": 114,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4400,7 +4438,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 117,
+                  "line": 118,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4408,7 +4446,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 144,
+                  "line": 145,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
@@ -4416,7 +4454,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 146,
+                  "line": 147,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4424,7 +4462,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 150,
+                  "line": 151,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4432,7 +4470,7 @@
                   "via": "handleToolCall"
                 }
               ],
-              "exported": false,
+              "exported": true,
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "handleRequest"
@@ -4440,63 +4478,63 @@
             {
               "calls": [
                 {
-                  "line": 97,
+                  "line": 98,
                   "name": "normalizeRequest",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 98,
+                  "line": 99,
                   "name": "generateRequestId",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 107,
+                  "line": 108,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
                   }
                 },
                 {
-                  "line": 113,
+                  "line": 114,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 117,
+                  "line": 118,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 144,
+                  "line": 145,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
                   }
                 },
                 {
-                  "line": 146,
+                  "line": 147,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 150,
+                  "line": 151,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 }
               ],
-              "exported": false,
+              "exported": true,
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "handleToolCall"
@@ -4512,7 +4550,7 @@
                   "via": "handleRequest"
                 },
                 {
-                  "line": 97,
+                  "line": 98,
                   "name": "normalizeRequest",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4520,7 +4558,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 98,
+                  "line": 99,
                   "name": "generateRequestId",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4528,7 +4566,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 107,
+                  "line": 108,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
@@ -4536,7 +4574,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 113,
+                  "line": 114,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4544,7 +4582,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 117,
+                  "line": 118,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4552,7 +4590,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 144,
+                  "line": 145,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
@@ -4560,7 +4598,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 146,
+                  "line": 147,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4568,7 +4606,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 150,
+                  "line": 151,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4729,7 +4767,7 @@
               "line": 211
             }
           ],
-          "hash": "6cf587523a1e3004f7df3483d7f39a6d9796ba9ef58fd6caa01154cb9fa7ee9f",
+          "hash": "26575f75e703018b5b2e9e0206ea7709c2d3d67a8c1dd814fbed7017135d71b2",
           "importsFiles": [
             "src/a11y-mcp-tools/src/schemas/index.js"
           ],
@@ -4746,29 +4784,41 @@
             {
               "in": "execute",
               "kind": "catch",
-              "line": 34
+              "line": 37
             },
             {
               "in": "captureEvidence",
               "kind": "throw",
-              "line": 71
+              "line": 74
             },
             {
               "in": "captureFile",
               "kind": "throw",
-              "line": 119
+              "line": 122
             },
             {
               "in": "captureCliLog",
               "kind": "throw",
-              "line": 182
+              "line": 185
             }
           ],
-          "hash": "4daaa1fd3bc45eb8215e4de5c6ff1b0bfedaafa4bb3ed829b79a00737ad3e2e9",
+          "hash": "c3340d49c8308485bbbcf30c72f250a92a8da05dd22abf4089872bf620894672",
           "importNames": [
             {
               "form": "require",
-              "line": 15,
+              "line": 207,
+              "names": [
+                {
+                  "name": "Parser"
+                }
+              ],
+              "purl": "pkg:npm/htmlparser2",
+              "specifier": "htmlparser2",
+              "typeOnly": false
+            },
+            {
+              "form": "require",
+              "line": 274,
               "names": [
                 {
                   "name": "Parser"
@@ -4899,6 +4949,14 @@
           ],
           "path": "src/a11y-mcp-tools/test/schema.test.js",
           "testFramework": "node --test"
+        },
+        {
+          "hash": "a3b4a15f5d18458af169c3fdc95d24f4bbc4b5bc6ca659ce51a2ec9a767edd83",
+          "importsFiles": [
+            "src/a11y-mcp-tools/bin/server.js"
+          ],
+          "path": "src/a11y-mcp-tools/test/server.test.js",
+          "testFramework": "node --test"
         }
       ],
       "globs": [
@@ -4922,7 +4980,7 @@
       "testRunners": [
         "node --test"
       ],
-      "testedBy": 2,
+      "testedBy": 3,
       "unresolvedSites": 0
     },
     {
@@ -5405,7 +5463,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "286534a8afd63bac652a87a87e87de696096056c9c5e542de00597b1e0511dbf",
+          "hash": "7646d35e8519be09c07adad9ce0a3b3b03e8a12815e3846ede993e4624a71fe1",
           "path": "README.md"
         },
         {
@@ -5433,7 +5491,7 @@
           "path": "logo.png"
         },
         {
-          "hash": "4902caae7597b800a7ce9ca8d0a6156d2941b65419908da7731a32a84ddad48f",
+          "hash": "2df9c60f8f9a0766ac23c6c5f7bf82a4b1b68492a564de8e05278b5c3523db9b",
           "path": "package.json"
         }
       ],
@@ -6341,7 +6399,7 @@
         {
           "boundary": "a11y-mcp-tools",
           "depth": 0,
-          "files": 10
+          "files": 14
         },
         {
           "boundary": "scripts",
@@ -6449,9 +6507,15 @@
           "matched": true,
           "path": "src/a11y-mcp-tools/test/schema.test.js",
           "runKind": "executes"
+        },
+        {
+          "job": "nodejs",
+          "matched": true,
+          "path": "src/a11y-mcp-tools/test/server.test.js",
+          "runKind": "executes"
         }
       ],
-      "runsCount": 11,
+      "runsCount": 12,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -6501,7 +6565,7 @@
         },
         {
           "dir": "src/a11y-mcp-tools",
-          "files": 4,
+          "files": 5,
           "job": "nodejs",
           "runner": "node --test",
           "step": "Run tests",
@@ -6840,6 +6904,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "37 8 * * 5",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "file": "src/a11y-assist/pyproject.toml",
       "kind": "command",
       "landings": [],
@@ -7132,10 +7265,10 @@
     }
   ],
   "edges": [],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "25d074470f125829b545a3e30d3c19ace303abc3",
-    "tracked": 331
+    "commit": "1520aa04308a5d5991b5f5ea8e464f7086d4edbe",
+    "tracked": 333
   },
   "landings": [
     {
@@ -8331,9 +8464,10 @@
       "versionFrom": "src/a11y-mcp-tools/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 62,
+  "testFiles": 63,
   "unassigned": []
 }

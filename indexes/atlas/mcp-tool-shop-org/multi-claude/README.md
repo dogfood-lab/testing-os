@@ -1,20 +1,22 @@
 # multi-claude: how it works
 
-Mapped at 2026-11-16 from commit 756b1d2 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 88b5a72 by Atlas 1.28.0.
 
 ## What this is
 
-11 parts, mostly TypeScript (328 files), CSS (3), JavaScript (3), Astro (1) and HTML (1). Work enters through 3 doors; the busiest is CI, which reaches 3 parts. It deploys a site to GitHub Pages. People run multi-claude.
+11 parts, mostly TypeScript (328 files), CSS (3), JavaScript (3), Astro (1) and HTML (1). Work enters through 4 doors; the busiest is CI, which reaches 3 parts. It deploys a site to GitHub Pages. People run multi-claude.
 
-## What changed since 2026-11-11 (4c5b11e)
+## What changed since 2026-12-05 (4a92b8d)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 22 * * 5`), Friday at 22:41 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
 1. **CI.** On a pull request; on a push touching 13 paths; or by hand. Runs test/claim.test.ts, test/commands/, test/console/ and 53 more; builds bin/ and src/.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-3. **multi-claude** (a command people run). Runs bin/multi-claude.ts.
+3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 22 * * 5`), Friday at 22:41 UTC; or by hand. Runs no file this map can see.
+4. **multi-claude** (a command people run). Runs bin/multi-claude.ts.
 
 ## What happens through CI
 
@@ -28,6 +30,8 @@ CI writes nothing this map can see.
 ## The other doors
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **multi-claude** (a command people run) runs bin/multi-claude.ts, reaches src, writes to .multi-claude/workers/, which is not tracked, and runs git.
 

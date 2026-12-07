@@ -240,12 +240,16 @@
       "externals": 0,
       "files": [
         {
-          "hash": "7a66fb6abd538977edeae220a042587ef8c3dcb3dd86851b96037fec3a9e5e48",
+          "hash": "014c3c0df2f8f53eb7b59b7dd5d3eb8f745be8424099ac1b77dcac6ff5c34f45",
           "path": ".github/workflows/ci.yml"
         },
         {
           "hash": "93dc62c74dfddae3a1dc3291b236a3e266cc0f9963100f2967357b3f3833b310",
           "path": ".github/workflows/pages.yml"
+        },
+        {
+          "hash": "1468a5969aee6b4c3fb5a53847375674b8562e0733ac7dc0aa8346737a51df99",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -439,7 +443,7 @@
           "path": "apps/control-plane-monitor/index.html"
         },
         {
-          "hash": "0d0890b1df4a58f5da7f3105fab37effe763ead948335a595393040e7674bcdf",
+          "hash": "b470dc083c15f3795ca31f4fce33553f0e7aeb4d73b118b365d8fc6effad3f8a",
           "path": "apps/control-plane-monitor/package-lock.json"
         },
         {
@@ -1512,7 +1516,7 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "fdbc77c279cf8b564414aa71cb803622876d2e3faf7043b2f69f45e6ee8ea85e",
+          "hash": "60c5b8740ef4e662501bff47b61199e01266b05dc109c2092f655f47f3816b38",
           "path": "package-lock.json"
         },
         {
@@ -1624,7 +1628,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "0607a19c4f60b635244a906c7ad2424359b50e20c4a83bc140f202abce4a941e",
+          "hash": "c7c4430187f65ae5492eb9b95e4662ad80a1ec0e0a07c487461e14e709a3d466",
           "path": "site/package-lock.json"
         },
         {
@@ -12747,6 +12751,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "41 22 * * 5",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "file": "package.json",
       "kind": "command",
       "landings": [],
@@ -12820,10 +12893,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "756b1d2fd5c79a6a64cc461f143e3c02d6645b55",
-    "tracked": 476
+    "commit": "88b5a72cd05e5b5f8cfc994c9afb0e652460250e",
+    "tracked": 477
   },
   "landings": [
     {
@@ -13113,7 +13186,7 @@
       "name": "react-router-dom",
       "purl": "pkg:npm/react-router-dom",
       "range": "^7.0.0",
-      "version": "7.13.1",
+      "version": "7.18.7",
       "versionFrom": "apps/control-plane-monitor/package-lock.json"
     },
     {
@@ -13163,7 +13236,7 @@
       "name": "postcss",
       "purl": "pkg:npm/postcss",
       "range": "^8.5.0",
-      "version": "8.5.8",
+      "version": "8.5.34",
       "versionFrom": "apps/control-plane-monitor/package-lock.json"
     },
     {
@@ -13193,7 +13266,7 @@
       "name": "vite",
       "purl": "pkg:npm/vite",
       "range": "^6.0.0",
-      "version": "6.4.1",
+      "version": "6.4.6",
       "versionFrom": "apps/control-plane-monitor/package-lock.json"
     },
     {
@@ -13273,7 +13346,7 @@
       "name": "@vitest/coverage-v8",
       "purl": "pkg:npm/%40vitest/coverage-v8",
       "range": "^4.1.0",
-      "version": "4.1.0",
+      "version": "4.1.12",
       "versionFrom": "package-lock.json"
     },
     {
@@ -13313,7 +13386,7 @@
       "name": "vitest",
       "purl": "pkg:npm/vitest",
       "range": "^4.1.0",
-      "version": "4.1.0",
+      "version": "4.1.12",
       "versionFrom": "package-lock.json"
     },
     {
@@ -13353,7 +13426,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.3",
-      "version": "7.3.3",
+      "version": "7.4.13",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -13367,6 +13440,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],

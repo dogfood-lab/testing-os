@@ -98,35 +98,49 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 0,
+      "changed": 5,
       "moved": 0,
-      "parts": 0,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "Release now also starts by hand.",
+        "subjects": [
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`47 6 * * 2`), Tuesday at 06:47 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; no file changed.",
+        "sentence": "1 file added and 5 changed content, across 3 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "90d8b208dbd6849976784fb0352133ca14777653",
-      "generatedAt": "2026-11-11T22:13:17.031Z"
+      "commit": "c4ea0fa2827a9a4ee836230f00535466d5b39006",
+      "generatedAt": "2026-12-05T18:47:38.750Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "0d8a92f7cd9d604eeb64af19fa424486f5c34624",
+  "commit": "36301198ce513085be214a590e0e5c20e785d907",
   "defaultBranch": "main",
-  "derived": "14 parts, mostly TypeScript (119 files), JavaScript (5), CSS (2) and Astro (1). Work enters through 5 doors; CI, Publish to GHCR and Release each reach 9 parts, and CI is followed because a pull request goes through it. It publishes @mcptoolshop/cognate to npm and a container image. It deploys a site to GitHub Pages. People import @mcptoolshop/cognate.",
+  "derived": "14 parts, mostly TypeScript (119 files), JavaScript (5), CSS (2) and Astro (1). Work enters through 6 doors; CI, Publish to GHCR and Release each reach 9 parts, and CI is followed because a pull request goes through it. It publishes @mcptoolshop/cognate to npm and a container image. It deploys a site to GitHub Pages. People import @mcptoolshop/cognate.",
   "doors": [
     {
       "builds": [
@@ -448,12 +462,14 @@
       "runsCount": 20,
       "runsMore": 40,
       "sends": [
-        "publishes @mcptoolshop/cognate to npm and a container image",
-        "creates a GitHub release"
+        "publishes @mcptoolshop/cognate to npm",
+        "creates a GitHub release",
+        "publishes a container image on a tag push"
       ],
       "stages": [],
       "triggers": [
-        "when a tag matching `v*` is pushed"
+        "when a tag matching `v*` is pushed",
+        "or by hand"
       ],
       "untracked": "packages/cognate/dist/, which is not tracked"
     },
@@ -485,6 +501,29 @@
       "stages": [],
       "triggers": [
         "on a push to main touching 2 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`47 6 * * 2`), Tuesday at 06:47 UTC",
         "or by hand"
       ]
     },
@@ -593,9 +632,9 @@
       "to": "types"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-11-16T15:13:24.538Z",
+  "generatedAt": "2026-12-07T18:49:01.570Z",
   "limits": [
     "8 imports could not be resolved: `scripts/bundle-types-fixture/consumer.ts` imports `@mcptoolshop/cognate`, which a build generates; `scripts/bundle-types-fixture/consumer.ts` imports `@mcptoolshop/cognate/policy`, which a build generates; `scripts/bundle-types-fixture/consumer.ts` imports `@mcptoolshop/cognate/types`, which a build generates; and 5 more.",
     "3 reads use paths built at run time and are not named here.",

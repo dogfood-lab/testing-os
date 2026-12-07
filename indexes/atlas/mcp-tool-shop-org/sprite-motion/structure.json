@@ -1,0 +1,500 @@
+{
+  "boundaries": [
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "010dd12e5530ddffdbd8c129a75af236dc1fa0ab97991078414b8ac90b0ecb9d",
+          "path": ".github/workflows/atlas.yml"
+        },
+        {
+          "hash": "89b41087be41a7c518ba786659003f1b6bf6e8f3047f03666fe0f5a186f33d7a",
+          "path": ".github/workflows/scorecard.yml"
+        }
+      ],
+      "globs": [
+        ".github/**"
+      ],
+      "importConfidence": "full",
+      "name": ".github",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "7b1f475d381b438fd9a9746962ed1eff9f0607768376ca121612a5f0e539b4cd",
+          "path": "app/sprite-motion-3d.html"
+        },
+        {
+          "hash": "acf64f9719fdfb55e1536ef7cbb49a399926402bbc57951b5be3a798618f104a",
+          "path": "app/sprite-motion.html"
+        },
+        {
+          "hash": "2a2ed7a1df71c43a9deff4b28c2dae60fedd32c5a2663d8f638c776d68354c6c",
+          "path": "app/sprite-motion.slim.html"
+        }
+      ],
+      "globs": [
+        "app/**"
+      ],
+      "importConfidence": "full",
+      "name": "app",
+      "origin": "authored",
+      "role": "code",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "0ffecb0a19313bca3760d2e442a37050790eff3cb5fc3f2dfe18d632e8de0a0b",
+          "path": "docs/claude-design-prompt-3d-pose.md"
+        },
+        {
+          "hash": "e8d244cd1cfd6ebf3997f53645a4629c8340be4c6e98d757a136722d2d8143ac",
+          "path": "docs/claude-design-prompt-3d-roles.md"
+        },
+        {
+          "hash": "54aa2418abf1b8c5327aff9bf188d091531d6b740a915ea88933d4fb7e66fa18",
+          "path": "docs/claude-design-prompt-3d.md"
+        },
+        {
+          "hash": "e66fe237d02669a8244324d9f7f8690e9a377f773c57fb75e124b9b2dc51e69c",
+          "path": "docs/claude-design-prompt-v2.md"
+        },
+        {
+          "hash": "9de0ffc3c70758cf9e0dafaaf276de4dca012e7d2ad44c2114f19ae8e389079e",
+          "path": "docs/claude-design-prompt-v3.md"
+        },
+        {
+          "hash": "ac113a2780b6c5294863ef6f52f548dc7f4cca326f8719ccbe85c899c0f2f5dd",
+          "path": "docs/claude-design-prompt.md"
+        },
+        {
+          "hash": "bc350dc64a4d95dd96c19ed1d6be2791a968701dffb0afce65c27b9c9498d0eb",
+          "path": "docs/posing-system-design.md"
+        },
+        {
+          "hash": "d5796d6b161749ab0499ac78f0fd16ecaada3e16bb0f9f97f581b082a2a57501",
+          "path": "docs/rigid-armor-deform.md"
+        }
+      ],
+      "globs": [
+        "docs/**"
+      ],
+      "importConfidence": "full",
+      "name": "docs",
+      "origin": "authored",
+      "role": "docs",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "exports": [
+            "apply_pose",
+            "apply_role_pose",
+            "arg",
+            "co",
+            "deform_fix",
+            "place",
+            "place_on_hand",
+            "place_v4",
+            "rig_character"
+          ],
+          "failurePaths": [
+            {
+              "in": "_import_weapon",
+              "kind": "except",
+              "line": 61
+            },
+            {
+              "in": "deform_fix",
+              "kind": "except",
+              "line": 312
+            },
+            {
+              "in": "rig_character",
+              "kind": "except",
+              "line": 342
+            },
+            {
+              "in": "rig_character",
+              "kind": "except",
+              "line": 346
+            }
+          ],
+          "hash": "61c3a71682fd803f5d53697e1c71dfbd3f4b0e81f4995ae603fa19186424e14d",
+          "path": "pipeline/apply_placement.py"
+        },
+        {
+          "exports": [
+            "asset_name",
+            "find",
+            "stem"
+          ],
+          "hash": "23916734680b33a00ad80255770860ac710af36c89b0bcf5da31070613fb1d1c",
+          "path": "pipeline/build_manifest.py"
+        },
+        {
+          "exports": [
+            "r"
+          ],
+          "hash": "7b3132bb6543ace8b8d7cd5e2bd57782c6f0c51207a7e64e6c54bf9077df7e80",
+          "path": "pipeline/export_skeleton.py"
+        },
+        {
+          "hash": "72cfae25ab847c5b96c0f92cbc2c5f5b1bc6d8b657cdecfb0c9029f1baa5f5ed",
+          "path": "pipeline/manifest.example.json"
+        },
+        {
+          "hash": "f9b36365424cd386e85bbf2f80bbb0ec5055402f06ccd14154f5c737b8c105a0",
+          "path": "pipeline/placement.example.json"
+        },
+        {
+          "hash": "75bf8c15cde6e7baf1af8ab611039fcd99fc6d65c438adc9fa196eeac69ccad1",
+          "path": "pipeline/placement.v4.example.json"
+        },
+        {
+          "hash": "2bc674aa329cbe2d7402617b4bec5c5c573ed7c57133e09889ff72681a6eed01",
+          "path": "pipeline/placements.example.json"
+        },
+        {
+          "hash": "9a7016a74b11fa80ad69d1c1309f55a6ea96b6d2eda9232d7510b7eb17f8a63f",
+          "path": "pipeline/pose.example.json"
+        },
+        {
+          "hash": "7b8a6c6590a7836631733a35dd7d80fb346c94b1abf4cabcd640784d58169b64",
+          "path": "pipeline/roleMap.blackguard.example.json"
+        },
+        {
+          "hash": "7fe222b2c82b75cf445b8b2360211c8d5365f5da40e68059fd4f9f559a67e5d1",
+          "path": "pipeline/roleProfile.json"
+        }
+      ],
+      "globs": [
+        "pipeline/**"
+      ],
+      "importConfidence": "full",
+      "name": "pipeline",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 5,
+          "where": [
+            "caller"
+          ],
+          "writes": 2
+        },
+        {
+          "reads": 0,
+          "where": [
+            "caller",
+            "cwd:manifest.json"
+          ],
+          "writes": 1
+        }
+      ],
+      "outsideReads": 5,
+      "outsideWrites": 3,
+      "role": "code",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "2458363788e3991048772381d4fc9063a146217e384faba55875275090ba93b0",
+          "path": "public/samples/blackguard.front.png"
+        },
+        {
+          "hash": "80aaea18b8f86cbe4df42c4a7d5061ca9c5a6c722a02bd3dbf9daf63beeac09c",
+          "path": "public/samples/blackguard.skeleton.json"
+        },
+        {
+          "hash": "76c8070222d9817d19d12c917cdbfb5b16ae912b55251310f64e3e3a6d5f687c",
+          "path": "public/samples/halberd.png"
+        }
+      ],
+      "globs": [
+        "public/**"
+      ],
+      "importConfidence": "full",
+      "name": "public",
+      "origin": "authored",
+      "role": "data",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "72b95efa3a22ace8570832e88b3f70584071f005e2cf56291381f7e6263414da",
+          "path": ".gitignore"
+        },
+        {
+          "hash": "a8227a4045cb7c0dd5e8f63014f4fc927d73546440b039ef431965487bf18490",
+          "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
+          "path": "LICENSE"
+        },
+        {
+          "hash": "27aa736f2d19d6606676b81b512f09fad90a34dcaa29fad28733445dd3b3dbb8",
+          "path": "README.md"
+        },
+        {
+          "hash": "95b96b4170c68696e7b5c86eebf30f7d0d7ea4cd52e43ab57c3edbea61ee2cab",
+          "path": "SECURITY.md"
+        }
+      ],
+      "globs": [
+        "*"
+      ],
+      "importConfidence": "full",
+      "name": "root",
+      "origin": "authored",
+      "role": "docs",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    }
+  ],
+  "doors": [
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "atlas",
+          "programs": [
+            "npx"
+          ],
+          "step": "Atlas check"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/atlas.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "atlas",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "Atlas",
+      "permissions": [
+        "contents:read"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request",
+          "paths-ignore": [
+            "**/*.md"
+          ]
+        },
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push",
+          "paths-ignore": [
+            "**/*.md"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/setup-node"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "23 10 * * 1",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    }
+  ],
+  "edges": [],
+  "engine": "1.28.0",
+  "generatedFrom": {
+    "commit": "440c6dae6c8095bb9c53a714b1226ba48f241305",
+    "tracked": 31
+  },
+  "landings": [
+    {
+      "readers": [
+        {
+          "by": "README.md",
+          "call": "--python",
+          "confidence": "text"
+        },
+        {
+          "by": "docs/rigid-armor-deform.md",
+          "call": "--python",
+          "confidence": "text"
+        }
+      ],
+      "target": "pipeline/apply_placement.py",
+      "writers": []
+    }
+  ],
+  "overlaps": [],
+  "packageFacts": 1,
+  "submodules": [],
+  "symlinks": [],
+  "testFiles": 0,
+  "unassigned": []
+}

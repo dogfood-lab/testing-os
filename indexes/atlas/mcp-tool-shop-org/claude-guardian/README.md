@@ -1,22 +1,25 @@
 # claude-guardian: how it works
 
-Mapped at 2026-11-16 from commit 89f424a by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 163d57c by Atlas 1.28.0.
 
 ## What this is
 
-7 parts, mostly Markdown (75 files); code in TypeScript (41), CSS (2), Astro (1) and JavaScript (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-guardian.
+7 parts, mostly Markdown (75 files); code in TypeScript (43), CSS (2), Astro (1) and JavaScript (1). Work enters through 6 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-guardian.
 
-## What changed since 2026-11-11 (01b3022)
+## What changed since 2026-12-05 (bd328c8)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 15 * * 4`), Thursday at 15:37 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 12 changed content, across 4 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request; on a push to main touching 11 paths; or by hand. Runs tests/; builds src/.
 2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs tests/; builds src/.
-3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
+3. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **Dogfood.** On a push to main touching 3 paths; or by hand. On main, it runs src/cli.ts; builds src/.
-5. **claude-guardian** (a command people run). Runs src/cli.ts.
+5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 15 * * 4`), Thursday at 15:37 UTC; or by hand. Runs no file this map can see.
+6. **claude-guardian** (a command people run). Runs src/cli.ts.
 
 ## What happens through CI
 
@@ -31,9 +34,11 @@ CI writes nothing this map can see.
 
 **Release** runs tests/, builds src/, publishes to npm, and creates a GitHub release.
 
-**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main or by hand.
 
 **Dogfood** runs src/cli.ts on main and sends a dispatch to dogfood-lab/testing-os on main.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **claude-guardian** (a command people run) runs src/cli.ts.
 

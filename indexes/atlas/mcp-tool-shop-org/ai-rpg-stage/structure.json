@@ -13,16 +13,20 @@
           "path": ".github/upstream-pins.env"
         },
         {
-          "hash": "b22f00ae92649fd12d4cc23484c1fe6b1267a0ec31e628a7d5e63b3c42e272e0",
+          "hash": "39f36420969087c9081d2a4703de8b3a4bb6c4dd5c80639dd63cfca494b984d2",
           "path": ".github/workflows/bump-upstream-pins.yml"
         },
         {
-          "hash": "688b331e2c3256870318bd2b0bd05904ce465020826cf43fa0e6b1fdc0b0c7f5",
+          "hash": "f635cde556ad9368cd73d8fd6849f85853eee5f061ec6018aa2e46a452a0e6d4",
           "path": ".github/workflows/ci.yml"
         },
         {
           "hash": "21c840c62f9c321d1004f348e1a5804cd6bfd85a640ddb1f5458239f37da84f0",
           "path": ".github/workflows/pages.yml"
+        },
+        {
+          "hash": "76786d888270ccb9380a34b4cde7a265b87c01156bc0e243a4bcba7654364eae",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -6182,6 +6186,75 @@
       "usesWorkflowToken": false
     },
     {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "29 11 * * 3",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
       "app": "game",
       "checksCount": 0,
       "commands": [],
@@ -6278,10 +6351,10 @@
       "to": "stage"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "65932c4d3e8de3b7f15e26b3a9d7250254651c39",
-    "tracked": 697
+    "commit": "909f0e2c24bef1be77bf737227a2a1ec3caae8be",
+    "tracked": 698
   },
   "landings": [
     {
@@ -9807,6 +9880,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],

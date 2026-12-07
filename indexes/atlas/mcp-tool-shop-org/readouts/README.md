@@ -1,19 +1,21 @@
 # readouts: how it works
 
-Mapped at 2026-11-16 from commit b16093d by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit aed6dda by Atlas 1.28.0.
 
 ## What this is
 
-20 parts, mostly Python (169 files), HTML (57), Rust (6), JavaScript (3), CSS (2), PowerShell (2), TypeScript (2) and Astro (1). Work enters through 2 doors; verify and Deploy site to GitHub Pages each reach 2 parts, and verify is followed because a pull request goes through it. It deploys a site to GitHub Pages.
+20 parts, mostly Python (169 files), HTML (57), Rust (6), JavaScript (3), CSS (2), PowerShell (2), TypeScript (2) and Astro (1). Work enters through 3 doors; verify and Deploy site to GitHub Pages each reach 2 parts, and verify is followed because a pull request goes through it. It deploys a site to GitHub Pages.
 
-## What changed since 2026-11-14 (5916275)
+## What changed since 2026-12-05 (b16093d)
 
-Nothing structural changed since 2026-11-14; 2 files changed content.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`7 3 * * 5`), Friday at 03:07 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
 1. **verify.** On a pull request touching 6 paths; on a push to main touching 6 paths; or by hand. Runs verify.py.
 2. **Deploy site to GitHub Pages.** On a push to main touching 3 paths; or by hand. Runs site/astro.config.mjs and site/src/.
+3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`7 3 * * 5`), Friday at 03:07 UTC; or by hand. Runs no file this map can see.
 
 ## What happens through verify
 
@@ -27,6 +29,8 @@ verify writes nothing this map can see.
 ## The other doors
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, reaches the repository root, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 ## What breaks what
 

@@ -240,11 +240,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "0d22f53a3fe7e371424f3e945dc244aa45d8a7d1a51f33ddb82bd99cfddf0c67",
+          "hash": "6ce54695a528413ace051c07a2e932bed0344ecf6508c67a2e8220bce29b3753",
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "2af710a37723f50e113738e726ea8dba9aa3cbbf40cc90115fac0766d3aa3b90",
+          "hash": "9f53c5fe82ae9071547d89dbe8065e21380237049cdd375ea8bc58b4c3246257",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -254,6 +254,10 @@
         {
           "hash": "cc9fa0592c16e9095a570b815720f07b3d4893e8a450cdc6238ed22631c4f255",
           "path": ".github/workflows/publish.yml"
+        },
+        {
+          "hash": "456a4c7ad4cca65f29fa627928830ba1f7bd3602b4f8ba9a45c74323397c94fe",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -341,7 +345,7 @@
           "path": ".polyglot-pins.json"
         },
         {
-          "hash": "a023c432a9a04c943e8423f73dc24d44b6399090671079297ebe64d1e7784895",
+          "hash": "e390c19cd37de6273b88e16428021b15cab055aca955de6c7d6a5f817456cf3f",
           "path": "CHANGELOG.md"
         },
         {
@@ -369,7 +373,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "77b913034fc4a102cddeadb592f9d48ceffe6154420bcf27507552475492efac",
+          "hash": "cb61a15a99824689116550f3778ede5d4521d2f07652f37846489821b8455e19",
           "path": "README.md"
         },
         {
@@ -401,11 +405,11 @@
           "path": "logo.png"
         },
         {
-          "hash": "eb0ca63f860259f1489b4fdbe55af713d977659449247501dfb43debd2599535",
+          "hash": "0f361f676c1952c07574f32357a5ba24fa248a82695847ab4f2bedf1e1dda8c5",
           "path": "package-lock.json"
         },
         {
-          "hash": "b44be412af7a8716d3bf562fa411f941a039d910a258e9ab0444971003423312",
+          "hash": "3e81b14fd9b843e63263d43e160b8e61aed98f905dc8f79570335f8506c610bd",
           "path": "package.json"
         },
         {
@@ -449,10 +453,10 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 13,
+      "dynamicReads": 15,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 5,
+      "dynamicWrites": 6,
       "entryPoints": [],
       "externals": 0,
       "files": [
@@ -568,7 +572,7 @@
           "path": "scripts/colab/launch_guards.py"
         },
         {
-          "hash": "43e8b58ec0e806ca251e95440f3a352b43f997449a2cc849fa161d200e112bc1",
+          "hash": "ee2b8183e9df9bff1acd1934583638130fe24158b089b949ee05bea68b49cf26",
           "path": "scripts/colab/launch_translate.sh"
         },
         {
@@ -619,10 +623,10 @@
           "failurePaths": [
             {
               "kind": "catch",
-              "line": 99
+              "line": 112
             }
           ],
-          "hash": "474d9cb9a7977ea63788793f108c2270138fab00dd401a73a5a3d1ca9c7a34af",
+          "hash": "85981cb0b5a5b22fc1336c9d8c69b8b6ec81dfb77f31af396ef80210be8fa011",
           "importsFiles": [
             "src/survival.ts",
             "src/translateAll.ts"
@@ -696,7 +700,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 2,
+      "testedBy": 3,
       "testedThroughSpawn": true,
       "unresolvedSites": 0
     },
@@ -765,7 +769,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "0607a19c4f60b635244a906c7ad2424359b50e20c4a83bc140f202abce4a941e",
+          "hash": "2de9d46a24d0be6fe14fdaf6aa6a4e707f34d0b59b9a527605f7a8a000b6b6be",
           "path": "site/package-lock.json"
         },
         {
@@ -988,8 +992,8 @@
     },
     {
       "dynamicReads": 2,
-      "dynamicSpawns": 32,
-      "dynamicSpawnsInTests": 30,
+      "dynamicSpawns": 37,
+      "dynamicSpawnsInTests": 35,
       "dynamicWrites": 0,
       "entryPoints": [
         "src/index.ts"
@@ -997,7 +1001,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "c74ca20f1a3680d9bea43fff9c8515a0cb37d8c9d99e78784d9ec64ba6d37a3c",
+          "hash": "c62ddacb56b3836da511130fe51d0a33cec8887c2da7762a5bcdc62cd67e8e97",
           "importNames": [
             {
               "form": "import",
@@ -1022,18 +1026,6 @@
               "purl": "pkg:npm/vitest",
               "specifier": "vitest",
               "typeOnly": false
-            },
-            {
-              "form": "import",
-              "line": 17,
-              "names": [
-                {
-                  "name": "default"
-                }
-              ],
-              "purl": "pkg:npm/typescript",
-              "specifier": "typescript",
-              "typeOnly": false
             }
           ],
           "importsFiles": [
@@ -1042,14 +1034,13 @@
           "packages": [
             {
               "manifest": "package.json",
-              "purl": "pkg:npm/typescript"
-            },
-            {
-              "manifest": "package.json",
               "purl": "pkg:npm/vitest"
             }
           ],
           "path": "src/cache.concurrency.test.ts",
+          "spawns": [
+            "src/cache.ts"
+          ],
           "testFramework": "vitest"
         },
         {
@@ -1176,7 +1167,7 @@
           "path": "src/cache.ts"
         },
         {
-          "hash": "d4fbe67816b9c956b28a96658e0727babe23b1d839130f9913145b924361945d",
+          "hash": "65a0d21669eebda5086142b593f72cda7b6ec7056a4a37207a375277363f81e8",
           "importNames": [
             {
               "form": "import",
@@ -1284,7 +1275,7 @@
           ]
         },
         {
-          "hash": "c986162c1fa13ef252393b44f781c37e8185f67d65e66c6666ab0cc8cb973f02",
+          "hash": "96b5ce097a030a8126f0acea81da5551c858e1ede6774d7374b762193a8584cc",
           "importNames": [
             {
               "form": "import",
@@ -1478,7 +1469,7 @@
           "path": "src/glossary.ts"
         },
         {
-          "hash": "c23e53b4b551d964d414521fe0bcd86587bf2f16331c24d731bbecc36681a1e5",
+          "hash": "3e4c62f7c0d532cf465afab1ee0dd465a44927e4066d6012132633458a716cfe",
           "importNames": [
             {
               "form": "import",
@@ -1503,6 +1494,43 @@
               "purl": "pkg:npm/vitest",
               "specifier": "vitest",
               "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 51,
+              "names": [
+                {
+                  "name": "Client"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/client/index.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 52,
+              "names": [
+                {
+                  "name": "InMemoryTransport"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/inMemory.js",
+              "typeOnly": false
+            },
+            {
+              "form": "type-import",
+              "line": 221,
+              "names": [
+                {
+                  "name": "*",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/server/mcp.js",
+              "typeOnly": true
             }
           ],
           "importOrder": [
@@ -1524,6 +1552,10 @@
           "packages": [
             {
               "manifest": "package.json",
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+            },
+            {
+              "manifest": "package.json",
               "purl": "pkg:npm/vitest"
             }
           ],
@@ -1536,22 +1568,22 @@
           "failurePaths": [
             {
               "kind": "catch",
-              "line": 146
+              "line": 154
             },
             {
               "kind": "catch",
-              "line": 229
+              "line": 253
             },
             {
               "kind": "catch",
-              "line": 321
+              "line": 353
             },
             {
               "kind": "catch",
-              "line": 424
+              "line": 465
             }
           ],
-          "hash": "ddcb9dd40bb4356b143d1d4759da14174dcb8ba3d145bcfdaf2d597fa8545e6a",
+          "hash": "5c47516da1f95ec795d0baabadc17d2d620174a675271847437a9bb39631765e",
           "importNames": [
             {
               "form": "import",
@@ -2078,7 +2110,7 @@
               "line": 74
             }
           ],
-          "hash": "f3914935f4de1cef4525e39575e62472ff0af7c939b86d86d57904a6a3638946",
+          "hash": "22f46ec874e05a121ca8a3fd2f83cd586645d96821230190a716b8e0ca7f2067",
           "importNames": [
             {
               "form": "import",
@@ -2285,11 +2317,12 @@
                 {
                   "inner": [
                     {
-                      "line": 522,
+                      "line": 553,
                       "name": "safeDecodeSlug",
                       "target": {
                         "file": "src/survival.ts"
-                      }
+                      },
+                      "via": "anchorSlugsInOrder"
                     }
                   ],
                   "line": 102,
@@ -2333,7 +2366,7 @@
                 {
                   "inner": [
                     {
-                      "line": 1076,
+                      "line": 1143,
                       "name": "CODE_SPAN_PATTERN",
                       "passed": true,
                       "target": {
@@ -2470,7 +2503,7 @@
           ]
         },
         {
-          "hash": "4c89a116351c40b4eb150f1fe4da43abc53af95ff3f29081ac562f823530c184",
+          "hash": "ca58d89eebfca948e610d02742e64dfe288bef6c040fc493171409a599b876e7",
           "importNames": [
             {
               "form": "import",
@@ -2687,7 +2720,7 @@
           "sequences": []
         },
         {
-          "hash": "f62fc4dc58649de05d80ef589b03e7a471732b70700412a30566e271ddf3959f",
+          "hash": "064824fec5954dabaf393483c1818667512e575ac23b5f268cd4ccc6d87b7425",
           "importNames": [
             {
               "form": "import",
@@ -2890,7 +2923,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "fb748aca42fd7be8f5dd0f1001036191c98be28e7cdd845ecf84a9de7c137725",
+          "hash": "52030329623f932c4c63f48c1cdb62ab1efbe49193c83ae65d89f82c64e9eded",
           "importNames": [
             {
               "form": "import",
@@ -2970,30 +3003,30 @@
             {
               "in": "safeDecodeSlug",
               "kind": "catch",
-              "line": 596
+              "line": 663
             },
             {
               "in": "enforceLostSpanPolicy",
               "kind": "throw",
-              "line": 963
+              "line": 1030
             },
             {
               "in": "parseLostSpanPolicy",
               "kind": "throw",
-              "line": 970
+              "line": 1037
             },
             {
               "in": "enforceUntranslatedPolicy",
               "kind": "throw",
-              "line": 1241
+              "line": 1308
             },
             {
               "in": "parseUntranslatedPolicy",
               "kind": "throw",
-              "line": 1248
+              "line": 1315
             }
           ],
-          "hash": "118af537dd69168f9afe201fb029cdd5cfc59c60dc4e5bf1f42eaa12f10bebc8",
+          "hash": "a48a380223aead467d27a324d1278b9d2f396e38499ba5a0b2239fe3c06ba482",
           "importNames": [
             {
               "form": "import",
@@ -3031,7 +3064,7 @@
                   }
                 },
                 {
-                  "line": 141,
+                  "line": 208,
                   "name": "CODE_SPAN_PATTERN",
                   "passed": true,
                   "target": {
@@ -3066,7 +3099,7 @@
             {
               "calls": [
                 {
-                  "line": 141,
+                  "line": 208,
                   "name": "CODE_SPAN_PATTERN",
                   "passed": true,
                   "target": {
@@ -3082,7 +3115,7 @@
             {
               "calls": [
                 {
-                  "line": 141,
+                  "line": 208,
                   "name": "CODE_SPAN_PATTERN",
                   "passed": true,
                   "target": {
@@ -3099,7 +3132,7 @@
             {
               "calls": [
                 {
-                  "line": 141,
+                  "line": 208,
                   "name": "CODE_SPAN_PATTERN",
                   "passed": true,
                   "target": {
@@ -3116,14 +3149,14 @@
             {
               "calls": [
                 {
-                  "line": 430,
+                  "line": 497,
                   "name": "urlsEnabled",
                   "target": {
                     "file": "src/protectedTerms.ts"
                   }
                 },
                 {
-                  "line": 430,
+                  "line": 497,
                   "name": "DEFAULT_PROTECTED_TERMS",
                   "passed": true,
                   "target": {
@@ -3131,14 +3164,14 @@
                   }
                 },
                 {
-                  "line": 431,
+                  "line": 498,
                   "name": "linkTargetsEnabled",
                   "target": {
                     "file": "src/protectedTerms.ts"
                   }
                 },
                 {
-                  "line": 431,
+                  "line": 498,
                   "name": "DEFAULT_PROTECTED_TERMS",
                   "passed": true,
                   "target": {
@@ -3146,7 +3179,7 @@
                   }
                 },
                 {
-                  "line": 141,
+                  "line": 208,
                   "name": "CODE_SPAN_PATTERN",
                   "passed": true,
                   "target": {
@@ -3163,7 +3196,7 @@
             {
               "calls": [
                 {
-                  "line": 510,
+                  "line": 577,
                   "name": "CODE_SPAN_PATTERN",
                   "passed": true,
                   "target": {
@@ -3204,7 +3237,7 @@
                   "via": "expectedSpans"
                 },
                 {
-                  "line": 141,
+                  "line": 208,
                   "name": "CODE_SPAN_PATTERN",
                   "passed": true,
                   "target": {
@@ -3213,7 +3246,7 @@
                   "via": "maskInlineCodeForScan"
                 },
                 {
-                  "line": 430,
+                  "line": 497,
                   "name": "urlsEnabled",
                   "target": {
                     "file": "src/protectedTerms.ts"
@@ -3221,7 +3254,7 @@
                   "via": "checkLinks"
                 },
                 {
-                  "line": 430,
+                  "line": 497,
                   "name": "DEFAULT_PROTECTED_TERMS",
                   "passed": true,
                   "target": {
@@ -3230,7 +3263,7 @@
                   "via": "checkLinks"
                 },
                 {
-                  "line": 431,
+                  "line": 498,
                   "name": "linkTargetsEnabled",
                   "target": {
                     "file": "src/protectedTerms.ts"
@@ -3238,7 +3271,7 @@
                   "via": "checkLinks"
                 },
                 {
-                  "line": 431,
+                  "line": 498,
                   "name": "DEFAULT_PROTECTED_TERMS",
                   "passed": true,
                   "target": {
@@ -3247,7 +3280,7 @@
                   "via": "checkLinks"
                 },
                 {
-                  "line": 510,
+                  "line": 577,
                   "name": "CODE_SPAN_PATTERN",
                   "passed": true,
                   "target": {
@@ -3264,7 +3297,7 @@
             {
               "calls": [
                 {
-                  "line": 712,
+                  "line": 779,
                   "name": "CODE_SPAN_PATTERN",
                   "passed": true,
                   "target": {
@@ -3280,7 +3313,7 @@
             {
               "calls": [
                 {
-                  "line": 712,
+                  "line": 779,
                   "name": "CODE_SPAN_PATTERN",
                   "passed": true,
                   "target": {
@@ -3297,7 +3330,7 @@
             {
               "calls": [
                 {
-                  "line": 896,
+                  "line": 963,
                   "name": "CODE_SPAN_PATTERN",
                   "passed": true,
                   "target": {
@@ -3313,7 +3346,7 @@
             {
               "calls": [
                 {
-                  "line": 896,
+                  "line": 963,
                   "name": "CODE_SPAN_PATTERN",
                   "passed": true,
                   "target": {
@@ -3330,7 +3363,7 @@
             {
               "calls": [
                 {
-                  "line": 1076,
+                  "line": 1143,
                   "name": "CODE_SPAN_PATTERN",
                   "passed": true,
                   "target": {
@@ -3346,7 +3379,7 @@
             {
               "calls": [
                 {
-                  "line": 1076,
+                  "line": 1143,
                   "name": "CODE_SPAN_PATTERN",
                   "passed": true,
                   "target": {
@@ -3363,7 +3396,7 @@
             {
               "calls": [
                 {
-                  "line": 1076,
+                  "line": 1143,
                   "name": "CODE_SPAN_PATTERN",
                   "passed": true,
                   "target": {
@@ -3380,7 +3413,7 @@
             {
               "calls": [
                 {
-                  "line": 1076,
+                  "line": 1143,
                   "name": "CODE_SPAN_PATTERN",
                   "passed": true,
                   "target": {
@@ -3397,7 +3430,7 @@
             {
               "calls": [
                 {
-                  "line": 1202,
+                  "line": 1269,
                   "name": "formatSpanDiff",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -3849,7 +3882,7 @@
           ]
         },
         {
-          "hash": "6758c105254ef5dcec08cc760824978bb1746624c3894acf03bb2d6085e32ead",
+          "hash": "557c376eb4a0c70e192914b49afb7f515efaf4d3894a665c91897a0e216ac262",
           "importNames": [
             {
               "form": "import",
@@ -3893,6 +3926,10 @@
             }
           ],
           "path": "src/translateAll.test.ts",
+          "spawns": [
+            "scripts/translate-all.mjs",
+            "scripts/translate-readme.mjs"
+          ],
           "testFramework": "vitest"
         },
         {
@@ -3900,14 +3937,21 @@
           "entryRule": 3,
           "exports": [
             "buildNavBar",
+            "buildSourceShaMarker",
             "checkSourceNavBar",
+            "computeSourceContentHash",
             "doesReceiptMatchDisk",
+            "expectedReceiptBasenames",
+            "extractSourceShaMarker",
             "extractTopNavBarBlock",
             "injectNavBar",
             "parseMarkdownStructure",
             "parseWriteReceipt",
+            "resolveKeptLinkedLanguages",
             "resolveNavBarLangCodes",
+            "stripLeadingNavBarLines",
             "translateAll",
+            "upsertSourceShaMarker",
             "verifyTranslatedFile",
             "verifyTranslatedMarkdown"
           ],
@@ -3915,15 +3959,15 @@
             {
               "in": "doesReceiptMatchDisk",
               "kind": "catch",
-              "line": 300
+              "line": 301
             },
             {
               "in": "translateAll",
               "kind": "catch",
-              "line": 644
+              "line": 797
             }
           ],
-          "hash": "fe0ccd9c4dac08f82b1827328766e8660d41b14df655e05d2862cb728a4bac94",
+          "hash": "eb2ba86468cf5b937115e777a4e01b4ccd1095e18c0766147902bbacd2982a5e",
           "importsFiles": [
             "src/pins.ts",
             "src/protectedTerms.ts",
@@ -3936,7 +3980,7 @@
             {
               "calls": [
                 {
-                  "line": 614,
+                  "line": 767,
                   "name": "acquire",
                   "receiver": "Semaphore",
                   "target": {
@@ -3946,70 +3990,70 @@
                 {
                   "inner": [
                     {
-                      "line": 1164,
+                      "line": 1262,
                       "name": "resolveLanguage",
                       "target": {
                         "file": "src/languages.ts"
                       }
                     },
                     {
-                      "line": 1194,
+                      "line": 1292,
                       "name": "loadProtectedTerms",
                       "target": {
                         "file": "src/protectedTerms.ts"
                       }
                     },
                     {
-                      "line": 1195,
+                      "line": 1293,
                       "name": "loadPins",
                       "target": {
                         "file": "src/pins.ts"
                       }
                     },
                     {
-                      "line": 1195,
+                      "line": 1293,
                       "name": "createPins",
                       "target": {
                         "file": "src/pins.ts"
                       }
                     },
                     {
-                      "line": 1200,
+                      "line": 1298,
                       "name": "loadCache",
                       "target": {
                         "file": "src/cache.ts"
                       }
                     },
                     {
-                      "line": 1204,
+                      "line": 1302,
                       "name": "clearCache",
                       "target": {
                         "file": "src/cache.ts"
                       }
                     },
                     {
-                      "line": 1205,
+                      "line": 1303,
                       "name": "saveCache",
                       "target": {
                         "file": "src/cache.ts"
                       }
                     },
                     {
-                      "line": 1207,
+                      "line": 1305,
                       "name": "pruneCache",
                       "target": {
                         "file": "src/cache.ts"
                       }
                     },
                     {
-                      "line": 1210,
+                      "line": 1308,
                       "name": "createCache",
                       "target": {
                         "file": "src/cache.ts"
                       }
                     },
                     {
-                      "line": 1258,
+                      "line": 1356,
                       "name": "getPin",
                       "target": {
                         "file": "src/pins.ts"
@@ -4017,7 +4061,7 @@
                       "via": "enqueue"
                     },
                     {
-                      "line": 1264,
+                      "line": 1362,
                       "name": "maskCodeSpans",
                       "target": {
                         "file": "src/codeSpans.ts"
@@ -4025,7 +4069,7 @@
                       "via": "enqueue"
                     },
                     {
-                      "line": 1264,
+                      "line": 1362,
                       "name": "DEFAULT_PROTECTED_TERMS",
                       "passed": true,
                       "target": {
@@ -4035,14 +4079,14 @@
                     }
                   ],
                   "innerTruncated": true,
-                  "line": 626,
+                  "line": 779,
                   "name": "translateMarkdown",
                   "target": {
                     "file": "src/translateMarkdown.ts"
                   }
                 },
                 {
-                  "line": 642,
+                  "line": 795,
                   "name": "onProgress",
                   "target": null
                 }
@@ -4148,7 +4192,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "8a77f2357c99bb27abbd2c97f27fd6386c4b5deea1a6fa556721908203349593",
+          "hash": "366acc03ed00b5241755730af3e5735a3cba65a3bf80f735826f9e488a67cea5",
           "importNames": [
             {
               "form": "import",
@@ -4450,7 +4494,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "785a1dab9fbd17aab4f8a93df2e47b0bd0f10ac075ef57662e6b8caebe54eee5",
+          "hash": "e4fe2a847588dd2cac91c9fed7a97f90f0cf63f237331c4bf576ef00d09e2e4a",
           "importNames": [
             {
               "form": "import",
@@ -4501,6 +4545,7 @@
             "rewriteAnchors",
             "segmentMarkdown",
             "splitSpanBounded",
+            "splitTableCells",
             "translateMarkdown",
             "unusableReason"
           ],
@@ -4508,20 +4553,20 @@
             {
               "in": "translateMarkdown",
               "kind": "throw",
-              "line": 1166
+              "line": 1264
             },
             {
               "in": "translateMarkdown",
               "kind": "throw",
-              "line": 1176
+              "line": 1274
             },
             {
               "in": "translateMarkdown",
               "kind": "catch",
-              "line": 1737
+              "line": 1835
             }
           ],
-          "hash": "33088021e4bb7c6e535037d8ee5d95d5f657cbca35cff1a3d388a57bf5a6f5ef",
+          "hash": "982dab9229cade2b9817683096ba9705c798d8e5d163bab05c1870028f239db7",
           "importNames": [
             {
               "form": "import",
@@ -4559,21 +4604,21 @@
             {
               "calls": [
                 {
-                  "line": 460,
+                  "line": 502,
                   "name": "stripHeadingMarkup",
                   "target": {
                     "file": "src/survival.ts"
                   }
                 },
                 {
-                  "line": 460,
+                  "line": 502,
                   "name": "safeDecodeSlug",
                   "target": {
                     "file": "src/survival.ts"
                   }
                 },
                 {
-                  "line": 462,
+                  "line": 504,
                   "name": "stripHeadingMarkup",
                   "target": {
                     "file": "src/survival.ts"
@@ -4588,11 +4633,27 @@
             {
               "calls": [
                 {
-                  "line": 522,
+                  "line": 553,
                   "name": "safeDecodeSlug",
                   "target": {
                     "file": "src/survival.ts"
                   }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "anchorSlugsInOrder"
+            },
+            {
+              "calls": [
+                {
+                  "line": 553,
+                  "name": "safeDecodeSlug",
+                  "target": {
+                    "file": "src/survival.ts"
+                  },
+                  "via": "anchorSlugsInOrder"
                 }
               ],
               "exported": true,
@@ -4603,28 +4664,28 @@
             {
               "calls": [
                 {
-                  "line": 551,
+                  "line": 649,
                   "name": "extractRefDefinitions",
                   "target": {
                     "file": "src/survival.ts"
                   }
                 },
                 {
-                  "line": 558,
+                  "line": 656,
                   "name": "checkSegment",
                   "target": {
                     "file": "src/survival.ts"
                   }
                 },
                 {
-                  "line": 569,
+                  "line": 667,
                   "name": "expectedSpans",
                   "target": {
                     "file": "src/survival.ts"
                   }
                 },
                 {
-                  "line": 569,
+                  "line": 667,
                   "name": "DEFAULT_PROTECTED_TERMS",
                   "passed": true,
                   "target": {
@@ -4632,35 +4693,35 @@
                   }
                 },
                 {
-                  "line": 580,
+                  "line": 678,
                   "name": "checkLinks",
                   "target": {
                     "file": "src/survival.ts"
                   }
                 },
                 {
-                  "line": 586,
+                  "line": 684,
                   "name": "checkPlaceholders",
                   "target": {
                     "file": "src/survival.ts"
                   }
                 },
                 {
-                  "line": 592,
+                  "line": 690,
                   "name": "checkCodeStructure",
                   "target": {
                     "file": "src/survival.ts"
                   }
                 },
                 {
-                  "line": 593,
+                  "line": 691,
                   "name": "anchorsEnabled",
                   "target": {
                     "file": "src/protectedTerms.ts"
                   }
                 },
                 {
-                  "line": 593,
+                  "line": 691,
                   "name": "DEFAULT_PROTECTED_TERMS",
                   "passed": true,
                   "target": {
@@ -4668,14 +4729,14 @@
                   }
                 },
                 {
-                  "line": 594,
+                  "line": 692,
                   "name": "extractLinks",
                   "target": {
                     "file": "src/survival.ts"
                   }
                 },
                 {
-                  "line": 607,
+                  "line": 705,
                   "name": "checkAnchors",
                   "target": {
                     "file": "src/survival.ts"
@@ -4690,7 +4751,7 @@
             {
               "calls": [
                 {
-                  "line": 651,
+                  "line": 749,
                   "name": "PLACEHOLDER_PATTERN",
                   "passed": true,
                   "target": {
@@ -4706,7 +4767,7 @@
             {
               "calls": [
                 {
-                  "line": 759,
+                  "line": 857,
                   "name": "PLACEHOLDER_PATTERN",
                   "passed": true,
                   "target": {
@@ -4722,7 +4783,7 @@
             {
               "calls": [
                 {
-                  "line": 996,
+                  "line": 1094,
                   "name": "PLACEHOLDER_PATTERN",
                   "passed": true,
                   "target": {
@@ -4730,7 +4791,7 @@
                   }
                 },
                 {
-                  "line": 1000,
+                  "line": 1098,
                   "name": "translateBatch",
                   "target": {
                     "file": "src/translate.ts"
@@ -4738,7 +4799,7 @@
                 },
                 {
                   "branch": "spans.length === 0",
-                  "line": 1134,
+                  "line": 1232,
                   "name": "extractCodeSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -4747,7 +4808,7 @@
                 },
                 {
                   "branch": "spans.length === 0",
-                  "line": 1135,
+                  "line": 1233,
                   "name": "strayBacktickCount",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -4756,7 +4817,7 @@
                 },
                 {
                   "branch": "spans.length === 0",
-                  "line": 1135,
+                  "line": 1233,
                   "name": "codeSpansMatch",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -4765,7 +4826,7 @@
                 },
                 {
                   "branch": "spans.length === 0",
-                  "line": 1138,
+                  "line": 1236,
                   "name": "survivingProse",
                   "target": {
                     "file": "src/survival.ts"
@@ -4773,7 +4834,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1140,
+                  "line": 1238,
                   "name": "restoreCodeSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -4781,7 +4842,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1143,
+                  "line": 1241,
                   "name": "extractCodeSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -4789,7 +4850,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1144,
+                  "line": 1242,
                   "name": "strayBacktickCount",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -4797,7 +4858,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1144,
+                  "line": 1242,
                   "name": "codeSpansMatch",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -4805,7 +4866,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1147,
+                  "line": 1245,
                   "name": "survivingProse",
                   "target": {
                     "file": "src/survival.ts"
@@ -4814,7 +4875,7 @@
                 },
                 {
                   "branch": "reason !== undefined",
-                  "line": 1009,
+                  "line": 1107,
                   "name": "diffCandidateSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -4822,14 +4883,14 @@
                 },
                 {
                   "branch": "reason !== undefined",
-                  "line": 1010,
+                  "line": 1108,
                   "name": "segmentLabel",
                   "target": {
                     "file": "src/survival.ts"
                   }
                 },
                 {
-                  "line": 1015,
+                  "line": 1113,
                   "name": "PLACEHOLDER_PATTERN",
                   "passed": true,
                   "target": {
@@ -4845,7 +4906,7 @@
             {
               "calls": [
                 {
-                  "line": 651,
+                  "line": 749,
                   "name": "PLACEHOLDER_PATTERN",
                   "passed": true,
                   "target": {
@@ -4855,7 +4916,7 @@
                 },
                 {
                   "branch": "spans.length === 0",
-                  "line": 1134,
+                  "line": 1232,
                   "name": "extractCodeSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -4864,7 +4925,7 @@
                 },
                 {
                   "branch": "spans.length === 0",
-                  "line": 1135,
+                  "line": 1233,
                   "name": "strayBacktickCount",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -4873,7 +4934,7 @@
                 },
                 {
                   "branch": "spans.length === 0",
-                  "line": 1135,
+                  "line": 1233,
                   "name": "codeSpansMatch",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -4882,7 +4943,7 @@
                 },
                 {
                   "branch": "spans.length === 0",
-                  "line": 1138,
+                  "line": 1236,
                   "name": "survivingProse",
                   "target": {
                     "file": "src/survival.ts"
@@ -4890,7 +4951,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1140,
+                  "line": 1238,
                   "name": "restoreCodeSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -4898,7 +4959,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1143,
+                  "line": 1241,
                   "name": "extractCodeSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -4906,7 +4967,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1144,
+                  "line": 1242,
                   "name": "strayBacktickCount",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -4914,7 +4975,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1144,
+                  "line": 1242,
                   "name": "codeSpansMatch",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -4922,7 +4983,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1147,
+                  "line": 1245,
                   "name": "survivingProse",
                   "target": {
                     "file": "src/survival.ts"
@@ -4930,14 +4991,14 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1035,
+                  "line": 1133,
                   "name": "diffCandidateSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
                   }
                 },
                 {
-                  "line": 1036,
+                  "line": 1134,
                   "name": "segmentLabel",
                   "target": {
                     "file": "src/survival.ts"
@@ -4952,7 +5013,7 @@
             {
               "calls": [
                 {
-                  "line": 759,
+                  "line": 857,
                   "name": "PLACEHOLDER_PATTERN",
                   "passed": true,
                   "target": {
@@ -4961,7 +5022,7 @@
                   "via": "splitSpanBounded"
                 },
                 {
-                  "line": 1000,
+                  "line": 1098,
                   "name": "translateBatch",
                   "target": {
                     "file": "src/translate.ts"
@@ -4970,7 +5031,7 @@
                 },
                 {
                   "branch": "spans.length === 0",
-                  "line": 1134,
+                  "line": 1232,
                   "name": "extractCodeSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -4979,7 +5040,7 @@
                 },
                 {
                   "branch": "spans.length === 0",
-                  "line": 1135,
+                  "line": 1233,
                   "name": "strayBacktickCount",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -4988,7 +5049,7 @@
                 },
                 {
                   "branch": "spans.length === 0",
-                  "line": 1135,
+                  "line": 1233,
                   "name": "codeSpansMatch",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -4997,7 +5058,7 @@
                 },
                 {
                   "branch": "spans.length === 0",
-                  "line": 1138,
+                  "line": 1236,
                   "name": "survivingProse",
                   "target": {
                     "file": "src/survival.ts"
@@ -5005,7 +5066,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1140,
+                  "line": 1238,
                   "name": "restoreCodeSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -5013,7 +5074,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1143,
+                  "line": 1241,
                   "name": "extractCodeSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -5021,7 +5082,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1144,
+                  "line": 1242,
                   "name": "strayBacktickCount",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -5029,7 +5090,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1144,
+                  "line": 1242,
                   "name": "codeSpansMatch",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -5037,7 +5098,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1147,
+                  "line": 1245,
                   "name": "survivingProse",
                   "target": {
                     "file": "src/survival.ts"
@@ -5046,7 +5107,7 @@
                 },
                 {
                   "branch": "reason !== undefined",
-                  "line": 1009,
+                  "line": 1107,
                   "name": "diffCandidateSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -5055,7 +5116,7 @@
                 },
                 {
                   "branch": "reason !== undefined",
-                  "line": 1010,
+                  "line": 1108,
                   "name": "segmentLabel",
                   "target": {
                     "file": "src/survival.ts"
@@ -5063,7 +5124,7 @@
                   "via": "translatePiece"
                 },
                 {
-                  "line": 1015,
+                  "line": 1113,
                   "name": "PLACEHOLDER_PATTERN",
                   "passed": true,
                   "target": {
@@ -5072,7 +5133,7 @@
                   "via": "translatePiece"
                 },
                 {
-                  "line": 1035,
+                  "line": 1133,
                   "name": "diffCandidateSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -5080,7 +5141,7 @@
                   "via": "isPieceUsableInGlobal"
                 },
                 {
-                  "line": 1036,
+                  "line": 1134,
                   "name": "segmentLabel",
                   "target": {
                     "file": "src/survival.ts"
@@ -5096,42 +5157,42 @@
             {
               "calls": [
                 {
-                  "line": 1099,
+                  "line": 1197,
                   "name": "resolveLanguage",
                   "target": {
                     "file": "src/languages.ts"
                   }
                 },
                 {
-                  "line": 1102,
+                  "line": 1200,
                   "name": "resolveNumCtx",
                   "target": {
                     "file": "src/numCtx.ts"
                   }
                 },
                 {
-                  "line": 1103,
+                  "line": 1201,
                   "name": "estimateTokens",
                   "target": {
                     "file": "src/numCtx.ts"
                   }
                 },
                 {
-                  "line": 1105,
+                  "line": 1203,
                   "name": "buildSingleItemPrompt",
                   "target": {
                     "file": "src/numCtx.ts"
                   }
                 },
                 {
-                  "line": 1105,
+                  "line": 1203,
                   "name": "estimateTokens",
                   "target": {
                     "file": "src/numCtx.ts"
                   }
                 },
                 {
-                  "line": 1106,
+                  "line": 1204,
                   "name": "MIN_NUM_PREDICT",
                   "passed": true,
                   "target": {
@@ -5148,7 +5209,7 @@
               "calls": [
                 {
                   "branch": "spans.length === 0",
-                  "line": 1134,
+                  "line": 1232,
                   "name": "extractCodeSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -5156,7 +5217,7 @@
                 },
                 {
                   "branch": "spans.length === 0",
-                  "line": 1135,
+                  "line": 1233,
                   "name": "strayBacktickCount",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -5164,7 +5225,7 @@
                 },
                 {
                   "branch": "spans.length === 0",
-                  "line": 1135,
+                  "line": 1233,
                   "name": "codeSpansMatch",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -5172,42 +5233,42 @@
                 },
                 {
                   "branch": "spans.length === 0",
-                  "line": 1138,
+                  "line": 1236,
                   "name": "survivingProse",
                   "target": {
                     "file": "src/survival.ts"
                   }
                 },
                 {
-                  "line": 1140,
+                  "line": 1238,
                   "name": "restoreCodeSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
                   }
                 },
                 {
-                  "line": 1143,
+                  "line": 1241,
                   "name": "extractCodeSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
                   }
                 },
                 {
-                  "line": 1144,
+                  "line": 1242,
                   "name": "strayBacktickCount",
                   "target": {
                     "file": "src/codeSpans.ts"
                   }
                 },
                 {
-                  "line": 1144,
+                  "line": 1242,
                   "name": "codeSpansMatch",
                   "target": {
                     "file": "src/codeSpans.ts"
                   }
                 },
                 {
-                  "line": 1147,
+                  "line": 1245,
                   "name": "survivingProse",
                   "target": {
                     "file": "src/survival.ts"
@@ -5222,63 +5283,63 @@
             {
               "calls": [
                 {
-                  "line": 1164,
+                  "line": 1262,
                   "name": "resolveLanguage",
                   "target": {
                     "file": "src/languages.ts"
                   }
                 },
                 {
-                  "line": 1194,
+                  "line": 1292,
                   "name": "loadProtectedTerms",
                   "target": {
                     "file": "src/protectedTerms.ts"
                   }
                 },
                 {
-                  "line": 1195,
+                  "line": 1293,
                   "name": "loadPins",
                   "target": {
                     "file": "src/pins.ts"
                   }
                 },
                 {
-                  "line": 1195,
+                  "line": 1293,
                   "name": "createPins",
                   "target": {
                     "file": "src/pins.ts"
                   }
                 },
                 {
-                  "line": 1200,
+                  "line": 1298,
                   "name": "loadCache",
                   "target": {
                     "file": "src/cache.ts"
                   }
                 },
                 {
-                  "line": 1204,
+                  "line": 1302,
                   "name": "clearCache",
                   "target": {
                     "file": "src/cache.ts"
                   }
                 },
                 {
-                  "line": 1205,
+                  "line": 1303,
                   "name": "saveCache",
                   "target": {
                     "file": "src/cache.ts"
                   }
                 },
                 {
-                  "line": 1207,
+                  "line": 1305,
                   "name": "pruneCache",
                   "target": {
                     "file": "src/cache.ts"
                   }
                 },
                 {
-                  "line": 1210,
+                  "line": 1308,
                   "name": "createCache",
                   "target": {
                     "file": "src/cache.ts"
@@ -5295,7 +5356,7 @@
                       "via": "pinKey"
                     }
                   ],
-                  "line": 1258,
+                  "line": 1356,
                   "name": "getPin",
                   "target": {
                     "file": "src/pins.ts"
@@ -5319,7 +5380,7 @@
                       }
                     }
                   ],
-                  "line": 1264,
+                  "line": 1362,
                   "name": "maskCodeSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -5327,7 +5388,7 @@
                   "via": "enqueue"
                 },
                 {
-                  "line": 1264,
+                  "line": 1362,
                   "name": "DEFAULT_PROTECTED_TERMS",
                   "passed": true,
                   "target": {
@@ -5336,7 +5397,7 @@
                   "via": "enqueue"
                 },
                 {
-                  "line": 1265,
+                  "line": 1363,
                   "name": "cacheKey",
                   "target": {
                     "file": "src/cache.ts"
@@ -5345,7 +5406,7 @@
                 },
                 {
                   "branch": "!/\\p{L}/u.test(masked)",
-                  "line": 1270,
+                  "line": 1368,
                   "name": "restoreCodeSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -5353,7 +5414,7 @@
                   "via": "enqueue"
                 },
                 {
-                  "line": 1276,
+                  "line": 1374,
                   "name": "getCached",
                   "target": {
                     "file": "src/cache.ts"
@@ -5362,7 +5423,7 @@
                 },
                 {
                   "branch": "spans.length === 0",
-                  "line": 1134,
+                  "line": 1232,
                   "name": "extractCodeSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -5371,7 +5432,7 @@
                 },
                 {
                   "branch": "spans.length === 0",
-                  "line": 1135,
+                  "line": 1233,
                   "name": "strayBacktickCount",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -5380,7 +5441,7 @@
                 },
                 {
                   "branch": "spans.length === 0",
-                  "line": 1135,
+                  "line": 1233,
                   "name": "codeSpansMatch",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -5391,7 +5452,7 @@
                   "branch": "spans.length === 0",
                   "inner": [
                     {
-                      "line": 1076,
+                      "line": 1143,
                       "name": "CODE_SPAN_PATTERN",
                       "passed": true,
                       "target": {
@@ -5400,7 +5461,7 @@
                       "via": "proseText"
                     }
                   ],
-                  "line": 1138,
+                  "line": 1236,
                   "name": "survivingProse",
                   "target": {
                     "file": "src/survival.ts"
@@ -5408,7 +5469,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1140,
+                  "line": 1238,
                   "name": "restoreCodeSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -5416,7 +5477,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1143,
+                  "line": 1241,
                   "name": "extractCodeSpans",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -5424,7 +5485,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1144,
+                  "line": 1242,
                   "name": "strayBacktickCount",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -5432,7 +5493,7 @@
                   "via": "unusableReason"
                 },
                 {
-                  "line": 1144,
+                  "line": 1242,
                   "name": "codeSpansMatch",
                   "target": {
                     "file": "src/codeSpans.ts"
@@ -5442,7 +5503,7 @@
                 {
                   "inner": [
                     {
-                      "line": 1076,
+                      "line": 1143,
                       "name": "CODE_SPAN_PATTERN",
                       "passed": true,
                       "target": {
@@ -5451,7 +5512,7 @@
                       "via": "proseText"
                     }
                   ],
-                  "line": 1147,
+                  "line": 1245,
                   "name": "survivingProse",
                   "target": {
                     "file": "src/survival.ts"
@@ -5745,7 +5806,7 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 15,
+          "reads": 17,
           "where": [
             "caller"
           ],
@@ -5759,7 +5820,7 @@
           "writes": 0
         }
       ],
-      "outsideReads": 16,
+      "outsideReads": 18,
       "outsideWrites": 6,
       "role": "code",
       "testRunners": [
@@ -6842,6 +6903,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "13 9 * * 1",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "entry": "src/index.ts",
       "file": "package.json",
       "kind": "package",
@@ -6991,10 +7121,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "908634f79dc564db1df9e74020ccfc7a84a8c21b",
-    "tracked": 179
+    "commit": "91d472cc8b7576c2bab82ada76bc09bc13146c1e",
+    "tracked": 180
   },
   "landings": [
     {
@@ -7204,6 +7334,12 @@
           "confidence": "ast"
         },
         {
+          "by": "src/translateAll.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "src/translateReadme.test.ts",
           "call": "literal",
           "confidence": "ast",
@@ -7232,6 +7368,12 @@
         },
         {
           "by": "src/colabLane.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "src/translateAll.test.ts",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
@@ -7385,6 +7527,12 @@
     {
       "readers": [
         {
+          "by": "src/translateAll.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "src/translateAll.untranslated.test.ts",
           "call": "literal",
           "confidence": "ast",
@@ -7437,18 +7585,6 @@
         }
       ],
       "target": "site/src/content/docs/handbook",
-      "writers": []
-    },
-    {
-      "readers": [
-        {
-          "by": "src/cache.concurrency.test.ts",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true
-        }
-      ],
-      "target": "src/cache.ts",
       "writers": []
     },
     {
@@ -7535,7 +7671,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.12.0"
+      "version": "1.12.2"
     },
     {
       "name": "site",
@@ -7554,8 +7690,8 @@
       "manifest": "package.json",
       "name": "@modelcontextprotocol/sdk",
       "purl": "pkg:npm/%40modelcontextprotocol/sdk",
-      "range": "^1.12.1",
-      "version": "1.32.1",
+      "range": "1.32.2",
+      "version": "1.32.2",
       "versionFrom": "package-lock.json"
     },
     {
@@ -7585,7 +7721,7 @@
       "name": "@types/node",
       "purl": "pkg:npm/%40types/node",
       "range": "^26.6.3",
-      "version": "26.6.3",
+      "version": "26.6.11",
       "versionFrom": "package-lock.json"
     },
     {
@@ -7605,7 +7741,7 @@
       "name": "rimraf",
       "purl": "pkg:npm/rimraf",
       "range": "^6.1.3",
-      "version": "6.1.3",
+      "version": "6.1.4",
       "versionFrom": "package-lock.json"
     },
     {
@@ -7614,8 +7750,8 @@
       "manifest": "package.json",
       "name": "typescript",
       "purl": "pkg:npm/typescript",
-      "range": "^6.0.2",
-      "version": "6.0.2",
+      "range": "^7.0.2",
+      "version": "7.0.2",
       "versionFrom": "package-lock.json"
     },
     {
@@ -7665,7 +7801,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.3",
-      "version": "7.3.3",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -7679,6 +7815,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [
@@ -7689,7 +7826,7 @@
       "name": "@mcptoolshop/polyglot-mcp",
       "purl": "pkg:npm/%40mcptoolshop/polyglot-mcp",
       "repository": "https://github.com/mcp-tool-shop-org/polyglot-mcp",
-      "version": "1.12.0"
+      "version": "1.12.2"
     }
   ],
   "submodules": [],

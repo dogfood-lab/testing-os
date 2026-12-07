@@ -244,16 +244,20 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "4c83467c3311824ccc9c37a88f776be200ec6e3acb921209705c372625c03f2b",
+          "hash": "9e8efb73aa4ca6e0797b579434e648c9008b58f72d427ba324d9a9399471af59",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "bcdab5875f725f46836afe1f5928ea551d12695ca9f24dd3392596d4325968e6",
+          "hash": "250e9069db42fd18aba33fbdc25e984bb224ae7bac8a0df3bd7f2928e58021ec",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "2e43c02948e4f13084d2899848245d3a7e1b2c83e956a831ece9ea6a5b639e7b",
+          "hash": "98b11cba1f869609a15ba72d156533017740bc5d45913fa63c086e0a41b94158",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "a69baba1e6e9c894c7f74a25e86199b2f20fee9fd4065079e8dd0f82d86161c8",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -486,15 +490,15 @@
           "path": "logo.png"
         },
         {
-          "hash": "9ff109e95d81f5c153322c15c2c012565d0a94f05ad66d17ec0ce0757db4ce48",
+          "hash": "a634e090f5a137238fb8a8506a0f321f5ac2204df270cd9f98fdcef7dec8830b",
           "path": "package-lock.json"
         },
         {
-          "hash": "718ed3a74e8e178ca23e4fae289e76e918854287dd7610f506d98f7b19bba92b",
+          "hash": "16a0abb903a930d51ea0da13dcea2e7a55587a8ca5f49de01669371b0fb8d46d",
           "path": "package.json"
         },
         {
-          "hash": "a39185febd47d8f19e932b9fb0ff72ddacc29d5501abae4f890e632dc1523807",
+          "hash": "3e6e586fdd565b3a3a7c9858f21cec3054f6135e5c5bfc6461550c890fe2e1b7",
           "path": "tsconfig.json"
         },
         {
@@ -808,11 +812,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "da841a188516bf096b6642ab0e31d1e9227efc633f365973d3158d47f3564a04",
+          "hash": "36c2896d4c865271a51ef33e0c43741eaf8e752eeb2e404521770d2f5b8a710c",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "d053d80e16ea35c2df6118b9a421e85b7db1aaad8df25a65ab48b971da53df9d",
+          "hash": "6ded938c56f06dfe5f9bd54533ddbd18518a2019d298a970764050b54b778e9c",
           "path": "site/package.json"
         },
         {
@@ -2761,6 +2765,26 @@
       ],
       "elsewhere": [],
       "file": ".github/workflows/pages.yml",
+      "gated": [
+        {
+          "jobs": [
+            "build",
+            "deploy"
+          ],
+          "pushes": false,
+          "sends": [
+            "deploysPages"
+          ],
+          "stages": [],
+          "when": {
+            "branches": [
+              "main"
+            ],
+            "byHand": true,
+            "event": "push"
+          }
+        }
+      ],
       "jobs": [
         {
           "basis": "declared",
@@ -2848,7 +2872,7 @@
       "runsCount": 2,
       "secrets": [],
       "sends": {
-        "deploysPages": true,
+        "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
         "opensIssuesOnFailure": false,
@@ -2859,6 +2883,16 @@
       },
       "stages": [],
       "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request",
+          "paths": [
+            ".github/workflows/pages.yml",
+            "site/**"
+          ]
+        },
         {
           "branches": [
             "main"
@@ -3092,6 +3126,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "29 10 * * 1",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "entry": "src/index.ts",
       "file": "package.json",
       "kind": "package",
@@ -3187,10 +3290,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "12484eb558d555847f301e968dc32f2e5b2ed6ea",
-    "tracked": 155
+    "commit": "f6c87344c5f99270af49a55f9d99a42eac1960c4",
+    "tracked": 156
   },
   "landings": [
     {
@@ -3636,8 +3739,8 @@
       "manifest": "package.json",
       "name": "@types/node",
       "purl": "pkg:npm/%40types/node",
-      "range": "^26.6.5",
-      "version": "26.6.6",
+      "range": "^26.6.11",
+      "version": "26.6.11",
       "versionFrom": "package-lock.json"
     },
     {
@@ -3646,8 +3749,8 @@
       "manifest": "package.json",
       "name": "@vitest/ui",
       "purl": "pkg:npm/%40vitest/ui",
-      "range": "^4.1.11",
-      "version": "4.1.12",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "package-lock.json"
     },
     {
@@ -3666,8 +3769,8 @@
       "manifest": "package.json",
       "name": "typescript",
       "purl": "pkg:npm/typescript",
-      "range": "^5.6.3",
-      "version": "5.9.3",
+      "range": "^7.0.2",
+      "version": "7.0.2",
       "versionFrom": "package-lock.json"
     },
     {
@@ -3676,8 +3779,8 @@
       "manifest": "package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
-      "range": "^4.1.11",
-      "version": "4.1.12",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "package-lock.json"
     },
     {
@@ -3686,8 +3789,8 @@
       "manifest": "site/package.json",
       "name": "@astrojs/starlight",
       "purl": "pkg:npm/%40astrojs/starlight",
-      "range": "^0.42.1",
-      "version": "0.42.6",
+      "range": "^0.43.2",
+      "version": "0.43.2",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -3706,8 +3809,8 @@
       "manifest": "site/package.json",
       "name": "@tailwindcss/vite",
       "purl": "pkg:npm/%40tailwindcss/vite",
-      "range": "^4.2.0",
-      "version": "4.3.3",
+      "range": "^4.3.5",
+      "version": "4.3.5",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -3726,11 +3829,12 @@
       "manifest": "site/package.json",
       "name": "tailwindcss",
       "purl": "pkg:npm/tailwindcss",
-      "range": "^4.2.0",
-      "version": "4.3.3",
+      "range": "^4.3.5",
+      "version": "4.3.5",
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [

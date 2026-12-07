@@ -1,20 +1,22 @@
 # knowledge-core: how it works
 
-Mapped at 2026-11-16 from commit f66c28a by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 2d6416f by Atlas 1.28.0.
 
 ## What this is
 
-6 parts, mostly TypeScript (17 files), CSS (2), Astro (1) and JavaScript (1). Work enters through 3 doors; the busiest is CI, which reaches 2 parts. It deploys a site to GitHub Pages.
+6 parts, mostly TypeScript (17 files), CSS (2), Astro (1) and JavaScript (1). Work enters through 4 doors; the busiest is CI, which reaches 2 parts. It deploys a site to GitHub Pages.
 
-## What changed since 2026-11-11 (d03c40c)
+## What changed since 2026-12-05 (82bd2a9)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 12 * * 2`), Tuesday at 12:41 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
 1. **CI.** On a pull request; on a push touching 10 paths; or by hand. Runs test/; checks src/.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-3. **@roleos/knowledge-core** (the package's entry, not published from here). Loads src/index.ts.
+3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 12 * * 2`), Tuesday at 12:41 UTC; or by hand. Runs no file this map can see.
+4. **@roleos/knowledge-core** (the package's entry, not published from here). Loads src/index.ts.
 
 ## What happens through CI
 
@@ -28,6 +30,8 @@ CI writes nothing this map can see.
 ## The other doors
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **@roleos/knowledge-core** (the package's entry, not published from here) loads src/index.ts.
 

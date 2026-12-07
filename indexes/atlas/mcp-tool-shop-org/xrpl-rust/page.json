@@ -1,0 +1,1102 @@
+{
+  "authored": [
+    ".cargo-husky/",
+    ".cargo/",
+    ".ci-config/",
+    ".devcontainer",
+    ".github/",
+    "assets/",
+    "proptest-regressions/",
+    "root"
+  ],
+  "breaks": [
+    {
+      "doors": 6,
+      "importedBy": [
+        "mpt-crypto"
+      ],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "mpt-crypto-sys",
+      "partLabel": "mpt-crypto-sys"
+    },
+    {
+      "doors": 5,
+      "importedBy": [
+        "benches"
+      ],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "src",
+      "partLabel": "src"
+    },
+    {
+      "doors": 5,
+      "importedBy": [
+        "src"
+      ],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "mpt-crypto",
+      "partLabel": "mpt-crypto"
+    },
+    {
+      "doors": 5,
+      "importedBy": [
+        "src"
+      ],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "xrpl-rust-macros",
+      "partLabel": "xrpl-rust-macros"
+    },
+    {
+      "doors": 8,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "std",
+      "partLabel": "std"
+    },
+    {
+      "doors": 3,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "tests",
+      "partLabel": "tests"
+    },
+    {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "rp2040",
+      "partLabel": "rp2040"
+    }
+  ],
+  "changes": {
+    "fileCounts": {
+      "added": 0,
+      "assigned": 0,
+      "changed": 1,
+      "moved": 0,
+      "parts": 1,
+      "removed": 0,
+      "unassigned": 0
+    },
+    "items": [
+      {
+        "kind": "door",
+        "sentence": "Quality Check's schedule trigger now also names `0 0 * * 1` and no longer names `0 0 * * *`.",
+        "subjects": [
+          ".github/workflows/quality_test.yml"
+        ]
+      },
+      {
+        "kind": "counts",
+        "sentence": "1 file changed content, across 1 part.",
+        "subjects": []
+      }
+    ],
+    "since": {
+      "commit": "d0624cd9868e385fb9ecf5879cde296f8f52cc52",
+      "generatedAt": "2026-12-05T20:42:50.461Z"
+    },
+    "unchanged": false
+  },
+  "changesTogether": [
+    {
+      "a": "src/models/ledger/objects/mod.rs",
+      "b": "src/models/requests/account_objects.rs",
+      "either": 6,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 6
+    },
+    {
+      "a": "src/models/transactions/mod.rs",
+      "b": "tests/transactions/mod.rs",
+      "either": 9,
+      "partLabels": [
+        "src",
+        "tests"
+      ],
+      "parts": [
+        "src",
+        "tests"
+      ],
+      "relation": "b-imports-a",
+      "shared": 8
+    },
+    {
+      "a": "src/models/ledger/objects/mod.rs",
+      "b": "src/models/transactions/mod.rs",
+      "either": 8,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 6
+    },
+    {
+      "a": "src/models/requests/account_objects.rs",
+      "b": "src/models/transactions/mod.rs",
+      "either": 8,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 6
+    },
+    {
+      "a": "src/models/transactions/mod.rs",
+      "b": "tests/common/mod.rs",
+      "either": 8,
+      "partLabels": [
+        "src",
+        "tests"
+      ],
+      "parts": [
+        "src",
+        "tests"
+      ],
+      "relation": "b-imports-a",
+      "shared": 6
+    }
+  ],
+  "changesTogetherNote": [
+    "Confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.",
+    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
+  ],
+  "changesTogetherWithTests": 0,
+  "commit": "f21e3debb96bc34b7d964d0523015fe43cd2274b",
+  "defaultBranch": "main",
+  "derived": "17 parts, mostly Rust (443 files), C (4) and shell (2). Work enters through 17 doors; the busiest is Build & Lint, which reaches 6 parts. It publishes to crates.io. People run xrpl. async_json_rpc, async_websocket, generate_wallet, json_rpc, playground, sign_and_submit, sign_transaction, wallet_from_seed and websocket are commands built from .devcontainer/playground, examples/rp2040 and examples/std (nothing ships them).",
+  "doors": [
+    {
+      "checks": [
+        "benches/benchmarks.rs",
+        "internal/mpt-crypto-sys/src/lib.rs",
+        "internal/mpt-crypto-sys/tests/smoke.rs",
+        "internal/mpt-crypto/src/lib.rs",
+        "internal/mpt-crypto/tests/integration.rs",
+        "src/bin/xrpl.rs",
+        "src/lib.rs",
+        "tests/cli_integration.rs",
+        "tests/funding.rs",
+        "tests/integration_test.rs",
+        "tests/test_utils.rs",
+        "tests/utils.rs"
+      ],
+      "checksCount": 12,
+      "checksMore": 9,
+      "file": ".github/workflows/build_and_lint.yml",
+      "id": ".github/workflows/build_and_lint.yml",
+      "landings": [],
+      "name": "Build & Lint",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "benches",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "mpt-crypto",
+          "depth": 0,
+          "files": 11
+        },
+        {
+          "boundary": "mpt-crypto-sys",
+          "depth": 0,
+          "files": 2
+        },
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 306
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 105
+        },
+        {
+          "boundary": "xrpl-rust-macros",
+          "depth": 3,
+          "files": 1
+        }
+      ],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [
+        "on a pull request to dev or main except when only **/*.md, .gitignore or LICENSE change",
+        "on a push to main except when only **/*.md, .gitignore or LICENSE change",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/integration_test.yml",
+      "id": ".github/workflows/integration_test.yml",
+      "landings": [],
+      "name": "Integration Test",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 105
+        },
+        {
+          "boundary": "src",
+          "depth": 1,
+          "files": 305
+        },
+        {
+          "boundary": "mpt-crypto",
+          "depth": 3,
+          "files": 10
+        },
+        {
+          "boundary": "xrpl-rust-macros",
+          "depth": 3,
+          "files": 1
+        },
+        {
+          "boundary": "mpt-crypto-sys",
+          "depth": 5,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "tests/cli_integration.rs",
+        "tests/funding.rs",
+        "tests/integration_test.rs",
+        "tests/test_utils.rs",
+        "tests/utils.rs"
+      ],
+      "runsCount": 5,
+      "runsMore": 2,
+      "sends": [
+        "uploads coverage to Codecov"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a pull request to dev or main except when only **/*.md, .gitignore or LICENSE change",
+        "on a push to main except when only **/*.md, .gitignore or LICENSE change",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/unit_test.yml",
+      "id": ".github/workflows/unit_test.yml",
+      "landings": [],
+      "name": "Unit Test",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "mpt-crypto",
+          "depth": 0,
+          "files": 11
+        },
+        {
+          "boundary": "mpt-crypto-sys",
+          "depth": 0,
+          "files": 3
+        },
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 305
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 106
+        },
+        {
+          "boundary": "xrpl-rust-macros",
+          "depth": 1,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "internal/mpt-crypto-sys/build.rs",
+        "internal/mpt-crypto-sys/tests/",
+        "internal/mpt-crypto/src/homomorphic.rs",
+        "internal/mpt-crypto/src/keypair.rs",
+        "internal/mpt-crypto/tests/",
+        "src/asynch/clients/exceptions.rs",
+        "src/asynch/clients/json_rpc/exceptions.rs",
+        "src/asynch/clients/websocket/exceptions.rs",
+        "src/asynch/transaction/",
+        "src/asynch/wallet/mod.rs",
+        "src/confidential.rs",
+        "src/core/addresscodec/mod.rs",
+        "src/core/addresscodec/utils.rs",
+        "src/core/binarycodec/binary_wrappers.rs",
+        "src/core/binarycodec/definitions/types.rs",
+        "src/core/binarycodec/mod.rs",
+        "src/core/binarycodec/test/",
+        "src/core/binarycodec/types/account_id.rs",
+        "src/core/binarycodec/types/amount.rs",
+        "src/core/binarycodec/types/blob.rs",
+        "src/core/binarycodec/types/currency.rs",
+        "src/core/binarycodec/types/hash.rs",
+        "src/core/binarycodec/types/paths.rs",
+        "src/core/binarycodec/types/vector256.rs",
+        "src/core/binarycodec/utils.rs",
+        "src/core/keypairs/algorithms.rs",
+        "src/core/keypairs/mod.rs",
+        "src/core/keypairs/utils.rs",
+        "src/models/amount/mod.rs",
+        "src/models/amount/mpt_amount.rs",
+        "src/models/amount/xrp_amount.rs",
+        "src/models/currency/",
+        "src/models/flag_collection.rs",
+        "src/models/ledger/objects/account_root.rs",
+        "src/models/ledger/objects/amendments.rs",
+        "src/models/ledger/objects/amm.rs",
+        "src/models/ledger/objects/bridge.rs",
+        "src/models/ledger/objects/check.rs",
+        "src/models/ledger/objects/credential.rs",
+        "src/models/ledger/objects/deposit_preauth.rs",
+        "src/models/ledger/objects/did.rs",
+        "src/models/ledger/objects/directory_node.rs",
+        "src/models/ledger/objects/escrow.rs",
+        "src/models/ledger/objects/fee_settings.rs",
+        "src/models/ledger/objects/ledger_hashes.rs",
+        "src/models/ledger/objects/loan.rs",
+        "src/models/ledger/objects/loan_broker.rs",
+        "src/models/ledger/objects/mod.rs",
+        "src/models/ledger/objects/mptoken.rs",
+        "src/models/ledger/objects/mptoken_issuance.rs",
+        "src/models/ledger/objects/negative_unl.rs",
+        "src/models/ledger/objects/nftoken_offer.rs",
+        "src/models/ledger/objects/nftoken_page.rs",
+        "src/models/ledger/objects/offer.rs",
+        "src/models/ledger/objects/oracle.rs",
+        "src/models/ledger/objects/pay_channel.rs",
+        "src/models/ledger/objects/permissioned_domain.rs",
+        "src/models/requests/account_channels.rs",
+        "src/models/requests/account_currencies.rs",
+        "src/models/requests/account_lines.rs",
+        "src/models/requests/account_nfts.rs",
+        "src/models/requests/account_objects.rs",
+        "src/models/requests/account_offers.rs",
+        "src/models/requests/account_tx.rs",
+        "src/models/requests/amm_info.rs",
+        "src/models/requests/book_offers.rs",
+        "src/models/requests/channel_authorize.rs",
+        "src/models/requests/channel_verify.rs",
+        "src/models/requests/deposit_authorize.rs",
+        "src/models/requests/gateway_balances.rs",
+        "src/models/requests/generic_request.rs",
+        "src/models/requests/get_aggregate_price.rs",
+        "src/models/requests/ledger_closed.rs",
+        "src/models/requests/ledger_current.rs",
+        "src/models/requests/ledger_data.rs",
+        "src/models/requests/ledger_entry.rs",
+        "src/models/requests/manifest.rs",
+        "src/models/requests/nft_buy_offers.rs",
+        "src/models/requests/nft_history.rs",
+        "src/models/requests/nft_info.rs",
+        "src/models/requests/nft_sell_offers.rs",
+        "src/models/results/account_channels.rs",
+        "src/models/results/account_currencies.rs",
+        "src/models/results/account_info.rs",
+        "src/models/results/account_lines.rs",
+        "src/models/results/account_nfts.rs",
+        "src/models/results/account_objects.rs",
+        "src/models/results/account_offers.rs",
+        "src/models/results/account_tx.rs",
+        "src/models/results/amm_info.rs",
+        "src/models/results/book_offers.rs",
+        "src/models/results/channel_authorize.rs",
+        "src/models/results/channel_verify.rs",
+        "src/models/results/deposit_authorize.rs",
+        "src/models/results/fee.rs",
+        "src/models/results/gateway_balances.rs",
+        "src/models/results/get_aggregate_price.rs",
+        "src/models/results/ledger.rs",
+        "src/models/results/ledger_closed.rs",
+        "src/models/results/ledger_current.rs",
+        "src/models/results/ledger_data.rs",
+        "src/models/results/ledger_entry.rs",
+        "src/models/results/manifest.rs",
+        "src/models/results/metadata.rs",
+        "src/models/results/mod.rs",
+        "src/models/transactions/account_delete.rs",
+        "src/models/transactions/account_set.rs",
+        "src/models/transactions/amm_bid.rs",
+        "src/models/transactions/amm_create.rs",
+        "src/models/transactions/amm_delete.rs",
+        "src/models/transactions/amm_deposit.rs",
+        "src/models/transactions/amm_vote.rs",
+        "src/models/transactions/amm_withdraw.rs",
+        "src/models/transactions/check_cancel.rs",
+        "src/models/transactions/check_cash.rs",
+        "src/models/transactions/check_create.rs",
+        "src/models/transactions/clawback.rs",
+        "src/models/transactions/confidential_mpt_clawback.rs",
+        "src/models/transactions/confidential_mpt_constants.rs",
+        "src/models/transactions/confidential_mpt_convert.rs",
+        "src/models/transactions/confidential_mpt_convert_back.rs",
+        "src/models/transactions/confidential_mpt_merge_inbox.rs",
+        "src/models/transactions/confidential_mpt_send.rs",
+        "src/models/transactions/credential_accept.rs",
+        "src/models/transactions/credential_create.rs",
+        "src/models/transactions/credential_delete.rs",
+        "src/models/transactions/deposit_preauth.rs",
+        "src/models/transactions/did_delete.rs",
+        "src/models/transactions/pseudo_transactions/enable_amendment.rs",
+        "src/models/transactions/pseudo_transactions/set_fee.rs",
+        "src/models/transactions/pseudo_transactions/unl_modify.rs",
+        "src/signing/mod.rs",
+        "src/transaction/mod.rs",
+        "src/transaction/multisign.rs",
+        "src/utils/get_nftoken_id.rs",
+        "src/utils/get_xchain_claim_id.rs",
+        "src/utils/mod.rs",
+        "src/utils/mptoken_metadata.rs",
+        "src/utils/parse_nftoken_id.rs",
+        "src/utils/str_conversion.rs",
+        "src/utils/testing.rs",
+        "src/utils/time_conversion.rs",
+        "src/utils/txn_parser/get_balance_changes.rs",
+        "src/utils/txn_parser/get_final_balances.rs",
+        "src/utils/txn_parser/utils/mod.rs",
+        "src/utils/txn_parser/utils/nodes.rs",
+        "src/utils/txn_parser/utils/parser.rs",
+        "src/utils/xrpl_conversion.rs",
+        "src/wallet/mod.rs",
+        "tests/cli_integration.rs",
+        "tests/funding.rs",
+        "tests/integration_test.rs",
+        "tests/requests/account_channels.rs",
+        "tests/requests/account_currencies.rs",
+        "tests/requests/account_info.rs",
+        "tests/requests/account_lines.rs",
+        "tests/requests/account_objects.rs",
+        "tests/requests/account_offers.rs",
+        "tests/requests/account_tx.rs",
+        "tests/requests/amm_info.rs",
+        "tests/requests/book_offers.rs",
+        "tests/requests/channel_verify.rs",
+        "tests/requests/deposit_authorized.rs",
+        "tests/requests/fee.rs",
+        "tests/requests/gateway_balances.rs",
+        "tests/requests/generic_request.rs",
+        "tests/requests/get_aggregate_price.rs",
+        "tests/requests/ledger.rs",
+        "tests/requests/ledger_closed.rs",
+        "tests/requests/ledger_current.rs",
+        "tests/requests/ledger_data.rs",
+        "tests/requests/ledger_entry.rs",
+        "tests/requests/no_ripple_check.rs",
+        "tests/requests/ping.rs",
+        "tests/requests/random.rs",
+        "tests/test_utils.rs",
+        "tests/transactions/account_delete.rs",
+        "tests/transactions/account_set.rs",
+        "tests/transactions/amm_bid.rs",
+        "tests/transactions/amm_create.rs",
+        "tests/transactions/amm_delete.rs",
+        "tests/transactions/amm_deposit.rs",
+        "tests/transactions/amm_vote.rs",
+        "tests/transactions/amm_withdraw.rs",
+        "tests/transactions/check_cancel.rs",
+        "tests/transactions/check_cash.rs",
+        "tests/transactions/check_create.rs",
+        "tests/transactions/clawback.rs",
+        "tests/transactions/confidential_mpt.rs",
+        "tests/transactions/credential.rs",
+        "tests/transactions/deposit_preauth.rs",
+        "tests/transactions/did_delete.rs",
+        "tests/transactions/did_set.rs",
+        "tests/transactions/escrow_cancel.rs",
+        "tests/transactions/escrow_create.rs",
+        "tests/transactions/escrow_finish.rs",
+        "tests/transactions/lending_protocol.rs",
+        "tests/transactions/lending_protocol_v1_1.rs",
+        "tests/transactions/mptoken_authorize.rs",
+        "tests/utils.rs"
+      ],
+      "runsCount": 330,
+      "runsMore": 335,
+      "sends": [
+        "uploads coverage to Codecov"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a pull request to dev or main except when only **/*.md, .gitignore or LICENSE change",
+        "on a push to main except when only **/*.md, .gitignore or LICENSE change",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [
+        "src/bin/xrpl.rs",
+        "src/lib.rs"
+      ],
+      "checksCount": 2,
+      "checksMore": 0,
+      "file": ".github/workflows/quality_test.yml",
+      "id": ".github/workflows/quality_test.yml",
+      "landings": [],
+      "name": "Quality Check",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 306
+        },
+        {
+          "boundary": "mpt-crypto",
+          "depth": 1,
+          "files": 10
+        },
+        {
+          "boundary": "mpt-crypto-sys",
+          "depth": 3,
+          "files": 1
+        },
+        {
+          "boundary": "xrpl-rust-macros",
+          "depth": 3,
+          "files": 1
+        }
+      ],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [
+        "on a pull request to dev or main except when only **/*.md, .gitignore or LICENSE change",
+        "on a push to main except when only **/*.md, .gitignore or LICENSE change",
+        "on a schedule (`0 0 * * 1`), Monday at 00:00 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/publish.yml",
+      "id": ".github/workflows/publish.yml",
+      "landings": [],
+      "name": "Publish crates.io",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "mpt-crypto-sys",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "internal/mpt-crypto-sys/build.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [
+        "publishes to crates.io",
+        "publishes to crates.io when run by hand with publish_xrpl_rust true"
+      ],
+      "stages": [],
+      "triggers": [
+        "by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "Cargo.toml",
+      "id": "Cargo.toml#xrpl",
+      "kind": "command",
+      "landings": [],
+      "name": "xrpl",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 306
+        },
+        {
+          "boundary": "xrpl-rust-macros",
+          "depth": 3,
+          "files": 1
+        },
+        {
+          "boundary": "mpt-crypto",
+          "depth": 4,
+          "files": 10
+        },
+        {
+          "boundary": "mpt-crypto-sys",
+          "depth": 6,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "src/bin/xrpl.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": []
+    },
+    {
+      "builtFrom": "examples/rp2040",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "examples/rp2040/Cargo.toml",
+      "id": "examples/rp2040/Cargo.toml#async_json_rpc",
+      "kind": "command",
+      "landings": [],
+      "name": "async_json_rpc",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "rp2040",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "examples/rp2040/src/bin/asynch/json_rpc.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "examples/std",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "examples/std/Cargo.toml",
+      "id": "examples/std/Cargo.toml#async_json_rpc",
+      "kind": "command",
+      "landings": [],
+      "name": "async_json_rpc",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "std",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "examples/std/src/bin/asynch/clients/json_rpc.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "examples/rp2040",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "examples/rp2040/Cargo.toml",
+      "id": "examples/rp2040/Cargo.toml#async_websocket",
+      "kind": "command",
+      "landings": [],
+      "name": "async_websocket",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "rp2040",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "examples/rp2040/src/bin/asynch/websocket.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "examples/std",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "examples/std/Cargo.toml",
+      "id": "examples/std/Cargo.toml#async_websocket",
+      "kind": "command",
+      "landings": [],
+      "name": "async_websocket",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "std",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "examples/std/src/bin/asynch/clients/websocket.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "examples/std",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "examples/std/Cargo.toml",
+      "id": "examples/std/Cargo.toml#generate_wallet",
+      "kind": "command",
+      "landings": [],
+      "name": "generate_wallet",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "std",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "examples/std/src/bin/wallet/generate_wallet.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "examples/std",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "examples/std/Cargo.toml",
+      "id": "examples/std/Cargo.toml#json_rpc",
+      "kind": "command",
+      "landings": [],
+      "name": "json_rpc",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "std",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "examples/std/src/bin/clients/json_rpc.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": ".devcontainer/playground",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".devcontainer/playground/Cargo.toml",
+      "id": ".devcontainer/playground/Cargo.toml#playground",
+      "kind": "command",
+      "landings": [],
+      "name": "playground",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "playground",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        ".devcontainer/playground/src/main.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "examples/std",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "examples/std/Cargo.toml",
+      "id": "examples/std/Cargo.toml#sign_and_submit",
+      "kind": "command",
+      "landings": [],
+      "name": "sign_and_submit",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "std",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "examples/std/src/bin/asynch/transaction/sign_and_submit.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "examples/std",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "examples/std/Cargo.toml",
+      "id": "examples/std/Cargo.toml#sign_transaction",
+      "kind": "command",
+      "landings": [],
+      "name": "sign_transaction",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "std",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "examples/std/src/bin/transaction/sign_transaction.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "examples/std",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "examples/std/Cargo.toml",
+      "id": "examples/std/Cargo.toml#wallet_from_seed",
+      "kind": "command",
+      "landings": [],
+      "name": "wallet_from_seed",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "std",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "examples/std/src/bin/wallet/wallet_from_seed.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "examples/std",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "examples/std/Cargo.toml",
+      "id": "examples/std/Cargo.toml#websocket",
+      "kind": "command",
+      "landings": [],
+      "name": "websocket",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "std",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "examples/std/src/bin/clients/websocket.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    }
+  ],
+  "duplicates": [],
+  "duplicatesLead": null,
+  "duplicatesNote": [],
+  "edges": [
+    {
+      "from": "mpt-crypto",
+      "fromTests": false,
+      "to": "mpt-crypto-sys"
+    },
+    {
+      "from": "src",
+      "fromTests": false,
+      "to": "mpt-crypto"
+    },
+    {
+      "from": "src",
+      "fromTests": false,
+      "to": "xrpl-rust-macros"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "to": "src"
+    }
+  ],
+  "engine": "1.28.0",
+  "generated": [],
+  "generatedAt": "2026-12-07T19:04:56.275Z",
+  "limits": [
+    "97 imports could not be resolved: `examples/std/src/bin/asynch/clients/json_rpc.rs` imports `xrpl::asynch::clients::AsyncJsonRpcClient`; `examples/std/src/bin/asynch/clients/json_rpc.rs` imports `xrpl::asynch::clients::XRPLAsyncClient`; `examples/std/src/bin/asynch/clients/json_rpc.rs` imports `xrpl::models::requests::account_info::AccountInfo`; and 94 more.",
+    "2 writes and 3 reads go to a path their caller passes, not to this repository.",
+    "There are a Dockerfile at .devcontainer/Dockerfile, a .devcontainer/docker-compose.yml and a docker-compose.yml that no workflow runs; what deploys from them does so from outside this repository, and is not on this page.",
+    "Unit Test runs 330 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 330.",
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
+  ],
+  "mainDoor": ".github/workflows/build_and_lint.yml",
+  "partLabels": {
+    ".cargo": ".cargo",
+    ".cargo-husky": ".cargo-husky",
+    ".ci-config": ".ci-config",
+    ".devcontainer": ".devcontainer",
+    ".github": ".github",
+    "assets": "assets",
+    "benches": "benches",
+    "mpt-crypto": "mpt-crypto",
+    "mpt-crypto-sys": "mpt-crypto-sys",
+    "playground": "playground",
+    "proptest-regressions": "proptest-regressions",
+    "root": "the repository root",
+    "rp2040": "rp2040",
+    "src": "src",
+    "std": "std",
+    "tests": "tests",
+    "xrpl-rust-macros": "xrpl-rust-macros"
+  },
+  "parts": 17,
+  "readers": [],
+  "repo": "mcp-tool-shop-org/xrpl-rust",
+  "sequences": [],
+  "startDoor": "Cargo.toml#xrpl",
+  "startHere": [
+    "src/bin/xrpl.rs",
+    "src/lib.rs",
+    "src/cli/mod.rs",
+    "src/models/transactions/account_set.rs",
+    "xrpl-rust-macros/src/lib.rs"
+  ],
+  "startReason": "This path follows xrpl (a command people run) from its entry, since Build & Lint only checks code.",
+  "summary": null,
+  "summaryFrom": null,
+  "testFiles": 349,
+  "testedBy": {
+    "benches": 0,
+    "mpt-crypto": 4,
+    "mpt-crypto-sys": 1,
+    "playground": 0,
+    "rp2040": 0,
+    "src": 341,
+    "std": 0,
+    "xrpl-rust-macros": 62
+  },
+  "testedCodeParts": 8,
+  "unnamedWrites": 0,
+  "unread": [],
+  "unreadFiles": 0,
+  "unreadNote": [],
+  "untested": [
+    {
+      "part": "benches",
+      "partLabel": "benches",
+      "testedBy": 0
+    },
+    {
+      "part": "playground",
+      "partLabel": "playground",
+      "testedBy": 0
+    },
+    {
+      "part": "rp2040",
+      "partLabel": "rp2040",
+      "testedBy": 0
+    },
+    {
+      "part": "std",
+      "partLabel": "std",
+      "testedBy": 0
+    }
+  ],
+  "untestedNote": [],
+  "written": 0
+}

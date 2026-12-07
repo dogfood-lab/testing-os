@@ -1,0 +1,371 @@
+{
+  "authored": [
+    ".github/",
+    "docs/",
+    "packaging/",
+    "root",
+    "site/"
+  ],
+  "breaks": [
+    {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "InControl.App",
+      "partLabel": "InControl.App"
+    },
+    {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "tests",
+      "partLabel": "tests"
+    }
+  ],
+  "changes": {
+    "fileCounts": {
+      "added": 1,
+      "assigned": 0,
+      "changed": 9,
+      "moved": 0,
+      "parts": 3,
+      "removed": 0,
+      "unassigned": 0
+    },
+    "items": [
+      {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 7 * * 5`), Friday at 07:37 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
+        "kind": "counts",
+        "sentence": "1 file added and 9 changed content, across 3 parts.",
+        "subjects": []
+      }
+    ],
+    "since": {
+      "commit": "1476e6801a8140e65c3ed9e2ac9764c4a81f4914",
+      "generatedAt": "2026-12-05T18:30:12.032Z"
+    },
+    "unchanged": false
+  },
+  "changesTogether": [],
+  "changesTogetherNote": [
+    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
+  ],
+  "changesTogetherWithTests": 0,
+  "commit": "bd516c113abb7ca3ed375a346253551ff143cfb0",
+  "defaultBranch": "main",
+  "derived": "13 parts, mostly C# (293 files), PowerShell (9), shell (3), CSS (2), TypeScript (2), Astro (1), HTML (1), JavaScript (1) and Python (1). Work enters through 7 doors; Publish to NuGet and Signed Release each reach 2 parts, and Publish to NuGet is followed because it comes first by name. It deploys a site to GitHub Pages.",
+  "doors": [
+    {
+      "builds": [
+        "src/InControl.Core/InControl.Core.csproj",
+        "src/InControl.Inference/InControl.Inference.csproj"
+      ],
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/publish.yml",
+      "id": ".github/workflows/publish.yml",
+      "landings": [],
+      "name": "Publish to NuGet",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "InControl.Core",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "InControl.Inference",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [
+        "by hand"
+      ]
+    },
+    {
+      "builds": [
+        "src/InControl.App/InControl.App.csproj"
+      ],
+      "checks": [
+        "packaging/AppxManifest.template.xml"
+      ],
+      "checksCount": 1,
+      "checksMore": 0,
+      "file": ".github/workflows/release-signed.yml",
+      "id": ".github/workflows/release-signed.yml",
+      "landings": [],
+      "name": "Signed Release",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "InControl.App",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "packaging",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "creates a GitHub release and uploads artifacts/*.msix, artifacts/checksums-*.txt and artifacts/signature-info-*.json to the release, on a tag push"
+      ],
+      "stages": [],
+      "triggers": [
+        "by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/ci.yml",
+      "id": ".github/workflows/ci.yml",
+      "landings": [],
+      "name": "CI",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "tests/InControl.Core.Tests/InControl.Core.Tests.csproj"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [
+        "uploads coverage to Codecov"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a pull request except when only **/*.md or docs/** change",
+        "on a push to main except when only **/*.md or docs/** change",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/pages.yml",
+      "id": ".github/workflows/pages.yml",
+      "landings": [],
+      "name": "Deploy site to GitHub Pages",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "site",
+          "depth": 0,
+          "files": 5
+        }
+      ],
+      "runs": [
+        "site/astro.config.mjs",
+        "site/src/"
+      ],
+      "runsCount": 2,
+      "runsMore": 0,
+      "sends": [
+        "deploys the site"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a push to main touching 2 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/release.yml",
+      "id": ".github/workflows/release.yml",
+      "landings": [],
+      "name": "Release",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "tests/InControl.Core.Tests/InControl.Core.Tests.csproj"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [
+        "when a tag matching `v*` is pushed",
+        "or by hand"
+      ]
+    },
+    {
+      "builds": [
+        "src/InControl.App/InControl.App.csproj"
+      ],
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/release-portable.yml",
+      "id": ".github/workflows/release-portable.yml",
+      "landings": [],
+      "name": "Release Portable",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "InControl.App",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads files to the release"
+      ],
+      "stages": [],
+      "triggers": [
+        "when a release is published",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`37 7 * * 5`), Friday at 07:37 UTC",
+        "or by hand"
+      ]
+    }
+  ],
+  "duplicates": [],
+  "duplicatesLead": null,
+  "duplicatesNote": [],
+  "edges": [],
+  "engine": "1.28.0",
+  "generated": [
+    {
+      "place": "assets/icon-mark.png",
+      "writers": [
+        "scripts/generate-icons.py"
+      ]
+    },
+    {
+      "place": "src/InControl.App/Assets/*.png",
+      "writers": [
+        "scripts/generate-icons.py"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-07T18:51:41.966Z",
+  "limits": [
+    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
+  ],
+  "mainDoor": ".github/workflows/publish.yml",
+  "partLabels": {
+    ".github": ".github",
+    "InControl.App": "InControl.App",
+    "InControl.Core": "InControl.Core",
+    "InControl.Inference": "InControl.Inference",
+    "InControl.Services": "InControl.Services",
+    "InControl.ViewModels": "InControl.ViewModels",
+    "assets": "assets",
+    "docs": "docs",
+    "packaging": "packaging",
+    "root": "the repository root",
+    "scripts": "scripts",
+    "site": "the site",
+    "tests": "tests"
+  },
+  "parts": 13,
+  "readers": [],
+  "repo": "mcp-tool-shop-org/incontrol",
+  "sequences": [],
+  "startDoor": ".github/workflows/ci.yml",
+  "startHere": [],
+  "startNote": "CI runs no code this map can follow, so there is no path of files to read in order.",
+  "summary": null,
+  "summaryFrom": null,
+  "testFiles": 116,
+  "testedBy": {
+    "scripts": 0
+  },
+  "testedCodeParts": 1,
+  "unnamedWrites": 0,
+  "unread": [
+    {
+      "place": "assets/icon-mark.png",
+      "writers": [
+        "scripts/generate-icons.py"
+      ]
+    },
+    {
+      "place": "src/InControl.App/Assets/*.png",
+      "writers": [
+        "scripts/generate-icons.py"
+      ]
+    }
+  ],
+  "unreadCode": [
+    "InControl.App",
+    "InControl.Core",
+    "InControl.Inference",
+    "InControl.Services",
+    "InControl.ViewModels"
+  ],
+  "unreadCodeUses": "InControl.App, InControl.Core, InControl.Inference, InControl.Services and InControl.ViewModels hold only C# and PowerShell files, which this map does not read, so what uses them cannot be seen.",
+  "unreadFiles": 0,
+  "unreadNote": [],
+  "untested": [
+    {
+      "part": "scripts",
+      "partLabel": "scripts",
+      "testedBy": 0
+    }
+  ],
+  "untestedNote": [
+    "InControl.App, InControl.Core, InControl.Inference, InControl.Services and InControl.ViewModels hold only C# and PowerShell files, which this map does not read, so whether a test touches them cannot be seen."
+  ],
+  "written": 2
+}

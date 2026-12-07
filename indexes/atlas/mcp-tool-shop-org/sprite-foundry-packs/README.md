@@ -1,20 +1,22 @@
 # sprite-foundry-packs: how it works
 
-Mapped at 2026-11-16 from commit 7023ffb by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit bd6a205 by Atlas 1.28.0.
 
 ## What this is
 
-19 parts, mostly images (6651 files); code in CSS (2), JavaScript (2), TypeScript (2), Astro (1) and Python (1). Work enters through 3 doors; CI and Deploy site to GitHub Pages each reach 1 part, and CI is followed because a pull request goes through it. It publishes one of the 14 packages under packages/ to npm, chosen by the tag. It deploys a site to GitHub Pages.
+19 parts, mostly images (6651 files); code in CSS (2), JavaScript (2), TypeScript (2), Astro (1) and Python (1). Work enters through 4 doors; CI and Deploy site to GitHub Pages each reach 1 part, and CI is followed because a pull request goes through it. It publishes one of the 14 packages under packages/ to npm, chosen by the tag. It deploys a site to GitHub Pages.
 
-## What changed since 2026-11-11 (116e02a)
+## What changed since 2026-12-05 (f3eca2b)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 6 * * 5`), Friday at 06:37 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
 1. **CI.** On a pull request; on a push to main touching 9 paths; or by hand. Runs tooling/verify-all.mjs.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-3. **Release.** When a tag matching `*-v[0-9]*.[0-9]*.[0-9]*` is pushed; or by hand. Runs no file this map can see.
+3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 6 * * 5`), Friday at 06:37 UTC; or by hand. Runs no file this map can see.
+4. **Release.** When a tag matching `*-v[0-9]*.[0-9]*.[0-9]*` is pushed; or by hand. Runs no file this map can see.
 
 ## What happens through CI
 
@@ -27,6 +29,8 @@ CI writes nothing this map can see.
 ## The other doors
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **Release** runs no file this map can see, publishes one of the 14 packages under packages/ to npm, chosen by the tag, and creates a GitHub release.
 

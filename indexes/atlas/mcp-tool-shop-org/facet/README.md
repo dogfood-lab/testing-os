@@ -1,23 +1,25 @@
 # facet: how it works
 
-Mapped at 2026-11-16 from commit e1f486d by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 8ea9331 by Atlas 1.28.0.
 
 ## What this is
 
-10 parts, mostly Markdown (489 files); code in Python (292), CSS (2), JavaScript (2), TypeScript (2), Astro (1), PowerShell (1) and shell (1). Work enters through 6 doors; the busiest is ci, which reaches 2 parts. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run facet, facet-index and facet-mcp.
+10 parts, mostly Markdown (490 files); code in Python (292), CSS (2), JavaScript (2), TypeScript (2), Astro (1), PowerShell (1) and shell (1). Work enters through 7 doors; the busiest is ci, which reaches 2 parts. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run facet, facet-index and facet-mcp.
 
-## What changed since 2026-11-11 (80ff9ac)
+## What changed since 2026-12-06 (873b9b5)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 9 * * 5`), Friday at 09:41 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
 1. **ci.** On a push touching 10 paths; or by hand. Runs tests/.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **Release.** When a tag matching `v*` is pushed; or by hand. Runs tools/facet_index.py and tools/record_mcp.py; checks tools/diagnostics/ and tools/verify/.
-4. **facet** (a command people run). Runs bin/facet.js.
-5. **facet-index** (a command people run). Runs tools/facet_index.py.
-6. **facet-mcp** (a command people run). Runs tools/record_mcp.py.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 9 * * 5`), Friday at 09:41 UTC; or by hand. Runs no file this map can see.
+5. **facet** (a command people run). Runs bin/facet.js.
+6. **facet-index** (a command people run). Runs tools/facet_index.py.
+7. **facet-mcp** (a command people run). Runs tools/record_mcp.py.
 
 ## What happens through ci
 
@@ -34,6 +36,8 @@ ci writes nothing this map can see.
 
 **Release** runs tools/facet_index.py and tools/record_mcp.py, checks tools/diagnostics/ and tools/verify/, publishes to npm and PyPI, and creates a GitHub release.
 
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
+
 **facet** (a command people run) runs bin/facet.js.
 
 **facet-index** (a command people run) runs tools/facet_index.py.
@@ -47,7 +51,7 @@ ci writes nothing this map can see.
 ## What tends to change together
 
 - **tests/test_t41_instrument_census.py** and **tools/instrument_census.py** changed together in 8 of 9 commits, and the tests part imports the tools part.
-- **bin/facet.js** and **tools/record_mcp.py** changed together in 10 of 15 commits, though neither part imports the other.
+- **bin/facet.js** and **tools/record_mcp.py** changed together in 11 of 17 commits, though neither part imports the other.
 - **tests/test_t41_instrument_census.py** and **tests/test_t62_recorded_invocation_form.py** changed together in 6 of 10 commits, inside the tests part.
 - **tests/test_t87_canon_gate.py** and **tools/canon_gate.py** changed together in 7 of 13 commits, and the tests part imports the tools part.
 - **tests/test_t62_recorded_invocation_form.py** and **tools/instrument_census.py** changed together in 5 of 10 commits, and the tests part imports the tools part.

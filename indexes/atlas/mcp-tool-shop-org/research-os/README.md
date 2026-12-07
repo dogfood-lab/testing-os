@@ -1,22 +1,24 @@
 # research-os: how it works
 
-Mapped at 2026-11-30 from commit 098ae2b by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit c6234ee by Atlas 1.28.0.
 
 ## What this is
 
-10 parts, mostly TypeScript (426 files), JavaScript (7), CSS (2) and Astro (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run research-os. People import @mcptoolshop/research-os.
+10 parts, mostly TypeScript (426 files), JavaScript (7), CSS (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run research-os. People import @mcptoolshop/research-os.
 
-## What changed since 2026-11-12 (f1d1e3d)
+## What changed since 2026-12-05 (fb9834d)
 
-Nothing structural changed since 2026-11-12; 1 file changed content.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`13 9 * * 3`), Wednesday at 09:13 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 8 changed content, across 4 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main; or by hand. Runs test/audit-aggregate.test.ts, test/audit-run.test.ts, test/calibration-aggregate.test.ts and 220 more; builds src/calibration/aggregate-receipt-schema.ts, src/calibration/aggregate.ts, src/calibration/receipt-schema.ts and 3 more; checks src/.
+1. **CI.** On a pull request to main; on a push to main except when only the 4 paths it ignores change; or by hand. Runs test/audit-aggregate.test.ts, test/audit-run.test.ts, test/calibration-aggregate.test.ts and 220 more; builds src/calibration/aggregate-receipt-schema.ts, src/calibration/aggregate.ts, src/calibration/receipt-schema.ts and 3 more; checks src/.
 2. **Release.** When a tag matching `v*.*.*` is pushed; when a release is published; or by hand. Runs test/audit-aggregate.test.ts, test/audit-run.test.ts, test/calibration-aggregate.test.ts and 220 more; builds src/calibration/aggregate-receipt-schema.ts, src/calibration/aggregate.ts, src/calibration/receipt-schema.ts and 3 more; checks src/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **@mcptoolshop/research-os** (the package people import). Loads src/index.ts.
-5. **research-os** (a command people run). Runs src/cli.ts.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`13 9 * * 3`), Wednesday at 09:13 UTC; or by hand. Runs no file this map can see.
+5. **@mcptoolshop/research-os** (the package people import). Loads src/index.ts.
+6. **research-os** (a command people run). Runs src/cli.ts.
 
 ## What happens through CI
 
@@ -32,6 +34,8 @@ CI writes nothing this map can see.
 **Release** runs test/audit-aggregate.test.ts, test/audit-run.test.ts, test/calibration-aggregate.test.ts and 220 more, builds src/calibration/aggregate-receipt-schema.ts, src/calibration/aggregate.ts, src/calibration/receipt-schema.ts and 3 more, checks src/, publishes to npm, and creates a GitHub release on a tag push or by hand.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **@mcptoolshop/research-os** (the package people import) loads src/index.ts.
 

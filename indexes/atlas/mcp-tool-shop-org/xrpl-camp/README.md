@@ -1,24 +1,26 @@
 # xrpl-camp: how it works
 
-Mapped at 2026-11-16 from commit a9160e5 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 8a3125b by Atlas 1.28.0.
 
 ## What this is
 
-7 parts, mostly Python (40 files), shell (29), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 7 doors; the busiest is CI, which reaches 4 parts. It publishes to npm and PyPI, and a container image. It deploys a site to GitHub Pages. People run xrpl-camp.
+7 parts, mostly Python (42 files), shell (29), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 8 doors; the busiest is CI, which reaches 4 parts. It publishes to npm and PyPI, and a container image. It deploys a site to GitHub Pages. People run xrpl-camp.
 
-## What changed since 2026-11-13 (f76a594)
+## What changed since 2026-12-05 (e6d7987)
 
-Nothing structural changed since 2026-11-13; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 9 * * 2`), Tuesday at 09:23 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 1 changed content, across 1 part.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push touching 12 paths; or by hand. Runs scripts/check-versions.sh and scripts/verify.sh; checks bin/xrpl-camp.js, xrpl_camp/, scripts/ and 28 more.
+1. **CI.** On a pull request; on a push touching 12 paths; or by hand. Runs scripts/check-versions.sh and scripts/verify.sh; checks bin/xrpl-camp.js, xrpl_camp/, scripts/ and 30 more.
 2. **Publish.** When a tag matching `v*` is pushed; or by hand. On a tag push, it runs docker-entrypoint.sh, scripts/check_bundle.py, scripts/verify-pypi-publish.sh and 1 more; builds xrpl_camp/__main__.py; checks xrpl_camp/; packs LICENSE, README.md and pyproject.toml into an image.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **Release (npm).** When a tag matching `v*` is pushed; or by hand. Runs scripts/check-versions.sh.
 5. **Freshness Check.** On a schedule (`0 8 * * 1`), Monday at 08:00 UTC; or by hand. Runs scripts/check-freshness.sh.
-6. **xrpl-camp** (a command people run, from package.json). Runs bin/xrpl-camp.js.
-7. **xrpl-camp** (a command people run, from pyproject.toml). Runs xrpl_camp/cli.py.
+6. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 9 * * 2`), Tuesday at 09:23 UTC; or by hand. Runs no file this map can see.
+7. **xrpl-camp** (a command people run, from package.json). Runs bin/xrpl-camp.js.
+8. **xrpl-camp** (a command people run, from pyproject.toml). Runs xrpl_camp/cli.py.
 
 ## What happens through CI
 
@@ -39,6 +41,8 @@ CI writes nothing this map can see.
 
 **Freshness Check** runs scripts/check-freshness.sh, writes to .github/freshness-report.md, commits .github/freshness-report.md and pushes to a branch for review, never to main, and opens an issue.
 
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
+
 **xrpl-camp** (a command people run, from package.json) runs bin/xrpl-camp.js.
 
 **xrpl-camp** (a command people run, from pyproject.toml) runs xrpl_camp/cli.py.
@@ -51,7 +55,9 @@ CI writes nothing this map can see.
 
 ## What tends to change together
 
-- **xrpl_camp/cli.py** and **xrpl_camp/proof_pack.py** changed together in 4 of 6 commits, inside the xrpl_camp part.
+- **xrpl_camp/lessons.py** and **xrpl_camp/transport.py** changed together in 4 of 6 commits, inside the xrpl_camp part.
+- **xrpl_camp/proof_pack.py** and **xrpl_camp/transport.py** changed together in 4 of 6 commits, inside the xrpl_camp part.
+- **xrpl_camp/cli.py** and **xrpl_camp/proof_pack.py** changed together in 4 of 7 commits, inside the xrpl_camp part.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 

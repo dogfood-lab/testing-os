@@ -1,22 +1,24 @@
 # engine-room: how it works
 
-Mapped at 2026-11-16 from commit 7e667f5 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 8563ffb by Atlas 1.28.0.
 
 ## What this is
 
-8 parts, in Python (12 files), JavaScript (7 files), CSS (3 files), HTML (2 files), TypeScript (2 files) and Astro (1 file). Work enters through 5 doors; the busiest is CI, which reaches 2 parts. It publishes @mcptoolshop/engine-room to npm. It deploys a site to GitHub Pages. People run engine-room and er.
+8 parts, in Python (12 files), JavaScript (7 files), CSS (3 files), HTML (2 files), TypeScript (2 files) and Astro (1 file). Work enters through 6 doors; the busiest is CI, which reaches 2 parts. It publishes @mcptoolshop/engine-room to npm. It deploys a site to GitHub Pages. People run engine-room and er.
 
-## What changed since 2026-11-11 (75118d1)
+## What changed since 2026-12-05 (889584f)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 16 * * 1`), Monday at 16:29 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
 1. **CI.** On a pull request; on a push touching 8 paths; or by hand. Runs tests/.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **Release.** When a tag matching `v*` is pushed; or by hand. Checks npm/bin/engine-room.mjs.
-4. **engine-room** (a command people run). Runs npm/bin/engine-room.mjs.
-5. **er** (a command people run). Runs executor/cli.py.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 16 * * 1`), Monday at 16:29 UTC; or by hand. Runs no file this map can see.
+5. **engine-room** (a command people run). Runs npm/bin/engine-room.mjs.
+6. **er** (a command people run). Runs executor/cli.py.
 
 ## What happens through CI
 
@@ -32,6 +34,8 @@ CI writes nothing this map can see.
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
 **Release** checks npm/bin/engine-room.mjs, publishes @mcptoolshop/engine-room to npm, and creates a GitHub release on a tag push.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **engine-room** (a command people run) runs npm/bin/engine-room.mjs.
 

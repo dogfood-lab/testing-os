@@ -1,14 +1,15 @@
 # star-freight: how it works
 
-Mapped at 2026-11-16 from commit aa0b1bb by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit b9a386f by Atlas 1.28.0.
 
 ## What this is
 
-8 parts, mostly Python (207 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 5 doors; the busiest is CI, which reaches 2 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run starfreight.
+8 parts, mostly Python (207 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 6 doors; the busiest is CI, which reaches 2 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run starfreight.
 
-## What changed since 2026-11-11 (dc4e6bc)
+## What changed since 2026-12-05 (780eb08)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`53 2 * * 4`), Thursday at 02:53 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
@@ -16,7 +17,8 @@ Nothing structural changed since 2026-11-11; no file changed.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **Release Binaries.** When a release is published; or by hand. Builds src/portlight/__main__.py.
 4. **Publish to PyPI.** When a release is published; or by hand. Checks src/portlight/.
-5. **starfreight** (a command people run). Runs src/portlight/app/cli.py.
+5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`53 2 * * 4`), Thursday at 02:53 UTC; or by hand. Runs no file this map can see.
+6. **starfreight** (a command people run). Runs src/portlight/app/cli.py.
 
 ## What happens through CI
 
@@ -35,6 +37,8 @@ CI writes nothing this map can see.
 **Release Binaries** builds src/portlight/__main__.py into binaries for darwin-arm64, linux-x64 and win-x64 and uploads them to the release.
 
 **Publish to PyPI** checks src/portlight/ and publishes to PyPI.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **starfreight** (a command people run) runs src/portlight/app/cli.py.
 

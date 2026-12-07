@@ -28,35 +28,49 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 0,
+      "changed": 12,
       "moved": 0,
-      "parts": 0,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.",
+        "subjects": [
+          ".github/workflows/pages.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 15 * * 4`), Thursday at 15:37 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; no file changed.",
+        "sentence": "1 file added and 12 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "01b3022a35cb93f17b098b457c285b381da9b30a",
-      "generatedAt": "2026-11-11T22:11:32.845Z"
+      "commit": "bd328c8f713411a0d71d71d281cfac8033b88577",
+      "generatedAt": "2026-12-05T18:15:39.189Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "89f424a65ee45c64bdb8fafe9d2940871b83f812",
+  "commit": "163d57c26bcd88d6ba8bfa24c2cd27329881ade3",
   "defaultBranch": "main",
-  "derived": "7 parts, mostly Markdown (75 files); code in TypeScript (41), CSS (2), Astro (1) and JavaScript (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-guardian.",
+  "derived": "7 parts, mostly Markdown (75 files); code in TypeScript (43), CSS (2), Astro (1) and JavaScript (1). Work enters through 6 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-guardian.",
   "doors": [
     {
       "builds": [
@@ -79,7 +93,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 18
+          "files": 20
         }
       ],
       "runs": [
@@ -118,7 +132,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 18
+          "files": 20
         }
       ],
       "runs": [
@@ -159,10 +173,11 @@
       "runsCount": 2,
       "runsMore": 0,
       "sends": [
-        "deploys the site"
+        "deploys the site on a push to main or by hand"
       ],
       "stages": [],
       "triggers": [
+        "on a pull request to main touching 2 paths",
         "on a push to main touching 2 paths",
         "or by hand"
       ]
@@ -214,6 +229,29 @@
       "checks": [],
       "checksCount": 0,
       "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`37 15 * * 4`), Thursday at 15:37 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
       "file": "package.json",
       "id": "package.json#claude-guardian",
       "kind": "command",
@@ -247,9 +285,9 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-11-16T15:12:55.096Z",
+  "generatedAt": "2026-12-07T18:48:34.148Z",
   "limits": [
     "1 import could not be resolved: `src/mcp-server.ts` imports `zod`, which is not declared.",
     "1 write and 3 reads use paths built at run time and are not named here.",
@@ -284,9 +322,9 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 18,
+  "testFiles": 20,
   "testedBy": {
-    "src": 18
+    "src": 20
   },
   "testedCodeParts": 1,
   "unnamedWrites": 1,

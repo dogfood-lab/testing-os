@@ -1,31 +1,34 @@
 # accessibility-suite: how it works
 
-Mapped at 2026-11-30 from commit 25d0744 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 1520aa0 by Atlas 1.28.0.
 
 ## What this is
 
-15 parts, mostly Python (74 files), JavaScript (32), HTML (7), CSS (2), TypeScript (2), shell (2), Astro (1) and PowerShell (1). Work enters through 10 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run a11y, a11y-assist, a11y-ci, a11y-engine, a11y-lint, a11y-mcp and assist-run.
+15 parts, mostly Python (74 files), JavaScript (33), HTML (7), CSS (2), TypeScript (2), shell (2), Astro (1) and PowerShell (1). Work enters through 11 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run a11y, a11y-assist, a11y-ci, a11y-engine, a11y-lint, a11y-mcp and assist-run.
 
-## What changed since 2026-11-11 (82394a2)
+## What changed since 2026-12-05 (25d0744)
 
-Nothing structural changed since 2026-11-11; 3 files changed content.
+- CI now also runs src/a11y-mcp-tools/test/server.test.js.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 8 * * 5`), Friday at 08:37 UTC; or by hand. It runs no file this map can see.
+- 2 files added and 5 changed content, across 3 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 13 paths; or by hand. Runs scripts/verify_handbooks.py, src/a11y-ci/a11y_ci/cli.py, src/a11y-lint/a11y_lint/cli.py and 39 more.
+1. **CI.** On a pull request to main; on a push to main touching 13 paths; or by hand. Runs scripts/verify_handbooks.py, src/a11y-ci/a11y_ci/cli.py, src/a11y-lint/a11y_lint/cli.py and 40 more.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **Publish to npm.** By hand. Runs scripts/verify.sh and scripts/verify_handbooks.py.
-4. **a11y** (a command people run). Runs src/a11y-mcp-tools/bin/cli.js.
-5. **a11y-assist** (a command people run). Runs src/a11y-assist/a11y_assist/cli.py.
-6. **a11y-ci** (a command people run). Runs src/a11y-ci/a11y_ci/cli.py.
-7. **a11y-engine** (a command people run). Runs src/a11y-evidence-engine/bin/a11y-engine.js.
-8. **a11y-lint** (a command people run). Runs src/a11y-lint/a11y_lint/cli.py.
-9. **a11y-mcp** (a command people run). Runs src/a11y-mcp-tools/bin/server.js.
-10. **assist-run** (a command people run). Runs src/a11y-assist/a11y_assist/cli.py.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 8 * * 5`), Friday at 08:37 UTC; or by hand. Runs no file this map can see.
+5. **a11y** (a command people run). Runs src/a11y-mcp-tools/bin/cli.js.
+6. **a11y-assist** (a command people run). Runs src/a11y-assist/a11y_assist/cli.py.
+7. **a11y-ci** (a command people run). Runs src/a11y-ci/a11y_ci/cli.py.
+8. **a11y-engine** (a command people run). Runs src/a11y-evidence-engine/bin/a11y-engine.js.
+9. **a11y-lint** (a command people run). Runs src/a11y-lint/a11y_lint/cli.py.
+10. **a11y-mcp** (a command people run). Runs src/a11y-mcp-tools/bin/server.js.
+11. **assist-run** (a command people run). Runs src/a11y-assist/a11y_assist/cli.py.
 
 ## What happens through CI
 
-1. The workflow runs src/a11y-assist/tests/ in a11y-assist, src/a11y-ci/a11y_ci/cli.py and src/a11y-ci/tests/ in a11y-ci, src/a11y-evidence-engine/test/ in a11y-evidence-engine, src/a11y-lint/a11y_lint/cli.py and src/a11y-lint/tests/ in a11y-lint, 4 files in a11y-mcp-tools, and scripts/verify_handbooks.py in scripts.
+1. The workflow runs src/a11y-assist/tests/ in a11y-assist, src/a11y-ci/a11y_ci/cli.py and src/a11y-ci/tests/ in a11y-ci, src/a11y-evidence-engine/test/ in a11y-evidence-engine, src/a11y-lint/a11y_lint/cli.py and src/a11y-lint/tests/ in a11y-lint, 5 files in a11y-mcp-tools, and scripts/verify_handbooks.py in scripts.
 2. When run by hand, it writes to docs/baselines/a11y.scorecard.json.
 3. It writes to src/a11y-ci/report.json, which is not tracked.
 4. It commits docs/baselines/a11y.scorecard.json and pushes when run by hand.
@@ -39,6 +42,8 @@ Only CI itself reads what it writes.
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
 **Publish to npm** runs scripts/verify.sh and scripts/verify_handbooks.py.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **a11y** (a command people run) runs src/a11y-mcp-tools/bin/cli.js.
 

@@ -111,26 +111,52 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 2,
       "assigned": 0,
-      "changed": 12,
+      "changed": 17,
       "moved": 0,
-      "parts": 2,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI runs 1 more file than before.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Deploy site to GitHub Pages now also starts on a pull request to main touching 3 paths.",
+        "subjects": [
+          ".github/workflows/pages.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release runs 1 more file than before.",
+        "subjects": [
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 1 more change to a door.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-25; 1 file added and 12 changed content.",
+        "sentence": "2 files added and 17 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "9677684d73c3798556eb77a6c5133ce61b451a66",
-      "generatedAt": "2026-11-25T09:19:13.386Z"
+      "commit": "9d60dbf44328e07e4e77a157b634a56b5dffbae4",
+      "generatedAt": "2026-12-05T18:43:36.934Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
@@ -155,9 +181,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 9 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 5,
-  "commit": "61f6a0169202eccf56c3fd8c6fd160115818923d",
+  "commit": "7190c3301f3d8ebd8366484da2be746e0516df56",
   "defaultBranch": "main",
-  "derived": "14 parts, mostly JSON data (1555 files) and Markdown (357); code in TypeScript (627), Python (77), JavaScript (32), shell (30), PowerShell (3), Astro (2), CSS (2) and HTML (2). Work enters through 10 doors; CI and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the Hugging Face Hub and npm, a container image, and a record on Zenodo. It deploys a site to GitHub Pages. People run ai-jam-sessions and ai-jam-sessions-mcp. People import @mcptoolshop/ai-jam-sessions.",
+  "derived": "14 parts, mostly JSON data (1555 files) and Markdown (357); code in TypeScript (628), Python (77), JavaScript (32), shell (30), PowerShell (3), Astro (2), CSS (2) and HTML (2). Work enters through 11 doors; CI and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the Hugging Face Hub and npm, a container image, and a record on Zenodo. It deploys a site to GitHub Pages. People run ai-jam-sessions and ai-jam-sessions-mcp. People import @mcptoolshop/ai-jam-sessions.",
   "doors": [
     {
       "builds": [
@@ -302,7 +328,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 430
+          "files": 431
         }
       ],
       "runs": [
@@ -401,8 +427,8 @@
         "src/vocal/g2p.stage4.test.ts",
         "src/vocal/g2p.test.ts"
       ],
-      "runsCount": 368,
-      "runsMore": 365,
+      "runsCount": 369,
+      "runsMore": 366,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -552,7 +578,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 430
+          "files": 431
         }
       ],
       "runs": [
@@ -664,8 +690,8 @@
         "src/vocal/g2p.stage4.test.ts",
         "src/vocal/g2p.test.ts"
       ],
-      "runsCount": 374,
-      "runsMore": 371,
+      "runsCount": 375,
+      "runsMore": 372,
       "sends": [
         "publishes to npm and a container image"
       ],
@@ -710,10 +736,11 @@
       "runsCount": 4,
       "runsMore": 3,
       "sends": [
-        "deploys the site"
+        "deploys the site on a push to main or by hand"
       ],
       "stages": [],
       "triggers": [
+        "on a pull request to main touching 3 paths",
         "on a push to main touching 3 paths",
         "or by hand"
       ],
@@ -754,6 +781,29 @@
       "stages": [],
       "triggers": [
         "by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`41 19 * * 6`), Saturday at 19:41 UTC",
+        "or by hand"
       ]
     },
     {
@@ -1011,7 +1061,7 @@
       "to": "scripts"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "into": true,
@@ -1682,11 +1732,11 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-30T18:38:45.907Z",
+  "generatedAt": "2026-12-07T18:44:16.390Z",
   "limits": [
     "5 import sites name declared dependencies that share their names with local modules (datasets and spaces); they are read as the dependencies, which are not in this repository.",
     "2 imports could not be resolved: `scripts/cast-kokoro-lock.mjs` imports a path built at run time; `scripts/cast-kokoro-lock.mjs` probes `kokoro-js`, which is not declared.",
-    "59 writes and 127 reads use paths built at run time and are not named here.",
+    "59 writes and 128 reads use paths built at run time and are not named here.",
     "29 writes go to places this repository does not track, so they are not listed as generated.",
     "117 writes and 408 reads go to a path their caller passes, not to this repository.",
     "1 write and 19 reads go to the directory the command is run in, not to this repository.",
@@ -1698,8 +1748,8 @@
     "17 commands are built at run time and not followed, 2 of them in tests.",
     "There is a docker-compose.yml that no workflow runs; what deploys from it does so from outside this repository, and is not on this page.",
     "There is a Hugging Face Space under spaces/jam-actions-live/; what ships from it goes from outside this repository, and is not on this page.",
-    "CI runs or checks 532 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 532.",
-    "Release runs or checks 467 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 467.",
+    "CI runs or checks 533 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 533.",
+    "Release runs or checks 468 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 468.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -1806,13 +1856,13 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 256,
+  "testFiles": 257,
   "testedBy": {
     "cockpit": 13,
     "experiments": 10,
     "scripts": 28,
     "spaces": 0,
-    "src": 218
+    "src": 219
   },
   "testedCodeParts": 5,
   "unnamedWrites": 59,

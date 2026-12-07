@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "88feb31db5fc36c3e6101bec6f6743373cf653a6bdff667364961f1002360524",
+          "hash": "85010ddf8991a481132e5ca260ea7554bcfc876ee9f8771b4930e1b366d7a71a",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -17,8 +17,12 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "c4c9200d59a3585ae831ff8bdd74a690bdc4e84f9a4ad86b347dfa1c3e469ff5",
+          "hash": "853bb4ac4e923cd823ef5c91fcf0fd054217d05fd44c406387162907862e6f03",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "f4bac575c27a8a818983603322102b50864ae27de15f326508b42e216baf8dfa",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -79,7 +83,7 @@
           "path": ".npmignore"
         },
         {
-          "hash": "74d0d2b5fdf9f46cdd4c83e5330e1d92d3c186babd33728de2909a42742d021b",
+          "hash": "9b8e35c18adfe8cc395b8f684b4e8c831f478a52d3b99d59e7d64a3f2dcdc189",
           "path": "CHANGELOG.md"
         },
         {
@@ -111,7 +115,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "334c30efb2f7bb8ea977b0eefb3b8f055a83430f62ebce8d03006ec78e3e29cf",
+          "hash": "efc387d5085e28b21e3c0d438a19ec1dc26a26dc19c85927cfb0faeb4bb2cc27",
           "path": "README.md"
         },
         {
@@ -147,11 +151,11 @@
           "path": "logo.png"
         },
         {
-          "hash": "f6ffcdaed2e8f9223d2a4d3bf581023fc5c6f8c83fd1c17d7f2522d46457b184",
+          "hash": "083fb4edddeb889543cd669aebc10fcef5814cf540829aff860ad9a6d8154ecb",
           "path": "package-lock.json"
         },
         {
-          "hash": "65712ab20dba0affc3355b09144929cffec9b7954f1d51e9607e5ea940d49826",
+          "hash": "28d9ff3ea223f9625b30d7e10da138a85561935dbbd8b54eb8f7dc1894b785fb",
           "path": "package.json"
         },
         {
@@ -613,7 +617,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "0607a19c4f60b635244a906c7ad2424359b50e20c4a83bc140f202abce4a941e",
+          "hash": "c7c4430187f65ae5492eb9b95e4662ad80a1ec0e0a07c487461e14e709a3d466",
           "path": "site/package-lock.json"
         },
         {
@@ -907,7 +911,7 @@
           "exports": [
             "validateProfile"
           ],
-          "hash": "de9f17ac24a8ee68289eb224b887ecf8bac7ddefca82c5df3624df3b9ebc3852",
+          "hash": "d2f421ffec35289054151f6bec0ec79ab1a4c24a7c9515bcc8ddfaa401c9f6e3",
           "importNames": [
             {
               "form": "import",
@@ -1208,7 +1212,7 @@
           "path": "src/dataset/pii-scrub.ts"
         },
         {
-          "hash": "b5cf9dc0b07e0a3ae983b90c557366d7075e1da02bfb2cdff53a2688e0f5546e",
+          "hash": "35c044a1840b0675f5e18140ab56637ef83f1c20f7cbeb77c6c42a467904ae5b",
           "importNames": [
             {
               "form": "import",
@@ -1300,58 +1304,72 @@
         {
           "entry": "main",
           "entryRule": 1,
+          "exports": [
+            "createServer"
+          ],
           "failurePaths": [
             {
+              "in": "createServer",
               "kind": "catch",
-              "line": 91
+              "line": 115
             },
             {
+              "in": "createServer",
               "kind": "catch",
-              "line": 108
+              "line": 141
             },
             {
+              "in": "createServer",
               "kind": "catch",
-              "line": 133
+              "line": 176
             },
             {
+              "in": "createServer",
               "kind": "catch",
-              "line": 162
+              "line": 214
             },
             {
+              "in": "createServer",
               "kind": "catch",
-              "line": 187
+              "line": 248
             },
             {
+              "in": "createServer",
               "kind": "catch",
-              "line": 206
+              "line": 277
             },
             {
+              "in": "createServer",
               "kind": "catch",
-              "line": 228
+              "line": 309
             },
             {
+              "in": "createServer",
               "kind": "catch",
-              "line": 253
+              "line": 344
             },
             {
+              "in": "createServer",
               "kind": "catch",
-              "line": 321
+              "line": 422
             },
             {
+              "in": "createServer",
               "kind": "catch",
-              "line": 353
+              "line": 463
             },
             {
+              "in": "createServer",
               "kind": "catch",
-              "line": 370
+              "line": 491
             },
             {
               "in": "shutdown",
               "kind": "catch",
-              "line": 425
+              "line": 550
             }
           ],
-          "hash": "86b44827c5befb6b9dd03e95590666449b65dbc03af9c5ae37bd8e531cae48b7",
+          "hash": "93d2552f2862d45d76fb6b1644060b0392c9c54b7cd8d29cb5582ac096967f5e",
           "importNames": [
             {
               "form": "import",
@@ -1419,7 +1437,47 @@
             {
               "calls": [
                 {
-                  "line": 378,
+                  "line": 95,
+                  "name": "MOOD_STYLES",
+                  "passed": true,
+                  "target": {
+                    "file": "src/types.ts"
+                  }
+                },
+                {
+                  "line": 154,
+                  "name": "COMIC_TECHNIQUES",
+                  "passed": true,
+                  "target": {
+                    "file": "src/types.ts"
+                  }
+                },
+                {
+                  "line": 189,
+                  "name": "ROAST_CONTEXTS",
+                  "passed": true,
+                  "target": {
+                    "file": "src/types.ts"
+                  }
+                },
+                {
+                  "line": 193,
+                  "name": "COMIC_TECHNIQUES",
+                  "passed": true,
+                  "target": {
+                    "file": "src/types.ts"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "createServer"
+            },
+            {
+              "calls": [
+                {
+                  "line": 502,
                   "name": "probeOllama",
                   "target": {
                     "file": "src/ollama.ts"
@@ -1427,7 +1485,7 @@
                 },
                 {
                   "branch": "probe.reason === 'auth'",
-                  "line": 385,
+                  "line": 509,
                   "name": "getOllamaHost",
                   "target": {
                     "file": "src/ollama.ts"
@@ -1435,7 +1493,7 @@
                 },
                 {
                   "branch": "!probe.reachable",
-                  "line": 391,
+                  "line": 515,
                   "name": "getOllamaHost",
                   "target": {
                     "file": "src/ollama.ts"
@@ -1450,7 +1508,43 @@
             {
               "calls": [
                 {
-                  "line": 378,
+                  "line": 95,
+                  "name": "MOOD_STYLES",
+                  "passed": true,
+                  "target": {
+                    "file": "src/types.ts"
+                  },
+                  "via": "createServer"
+                },
+                {
+                  "line": 154,
+                  "name": "COMIC_TECHNIQUES",
+                  "passed": true,
+                  "target": {
+                    "file": "src/types.ts"
+                  },
+                  "via": "createServer"
+                },
+                {
+                  "line": 189,
+                  "name": "ROAST_CONTEXTS",
+                  "passed": true,
+                  "target": {
+                    "file": "src/types.ts"
+                  },
+                  "via": "createServer"
+                },
+                {
+                  "line": 193,
+                  "name": "COMIC_TECHNIQUES",
+                  "passed": true,
+                  "target": {
+                    "file": "src/types.ts"
+                  },
+                  "via": "createServer"
+                },
+                {
+                  "line": 502,
                   "name": "probeOllama",
                   "target": {
                     "file": "src/ollama.ts"
@@ -1459,7 +1553,7 @@
                 },
                 {
                   "branch": "probe.reason === 'auth'",
-                  "line": 385,
+                  "line": 509,
                   "name": "getOllamaHost",
                   "target": {
                     "file": "src/ollama.ts"
@@ -1468,7 +1562,7 @@
                 },
                 {
                   "branch": "!probe.reachable",
-                  "line": 391,
+                  "line": 515,
                   "name": "getOllamaHost",
                   "target": {
                     "file": "src/ollama.ts"
@@ -2094,7 +2188,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 25,
+      "testedBy": 26,
       "unresolvedSites": 0
     },
     {
@@ -2654,7 +2748,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "bf80be6b13c380edce11681e89e80b403918e993c87d8c28b8dfa93d5f039196",
+          "hash": "5da3ac0427bfffe626280e74c9c044aa2e2117ab43e2b1ca99f97c9a7d73825b",
           "importNames": [
             {
               "form": "import",
@@ -2685,7 +2779,7 @@
             },
             {
               "form": "dynamic",
-              "line": 101,
+              "line": 106,
               "names": [
                 {
                   "name": "McpServer"
@@ -2697,7 +2791,7 @@
             },
             {
               "form": "dynamic",
-              "line": 208,
+              "line": 218,
               "names": [
                 {
                   "name": "McpServer"
@@ -2709,7 +2803,7 @@
             },
             {
               "form": "dynamic",
-              "line": 285,
+              "line": 300,
               "names": [
                 {
                   "name": "McpServer"
@@ -2838,7 +2932,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "85fbeaa09181a7ae95c3ca1d710c915121943c0db23baa01c6e3c5e34ff6106b",
+          "hash": "de3cee05b63ce6ba5d45b180eac71ef4d0c987aee423f935f2547ad8d42c7349",
           "importNames": [
             {
               "form": "import",
@@ -3194,6 +3288,96 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "b541ed8b290ea6b7bf967b70627430f4942b0607db240f217098064b3ff3469b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "vi"
+                },
+                {
+                  "name": "beforeAll"
+                },
+                {
+                  "name": "afterAll"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "Client"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/client/index.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "InMemoryTransport"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/inMemory.js",
+              "typeOnly": false
+            },
+            {
+              "form": "dynamic",
+              "line": 14,
+              "names": [
+                {
+                  "name": "InMemoryTransport"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/inMemory.js",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "tests/setup.ts",
+            "src/ollama.ts",
+            "src/index.ts"
+          ],
+          "importsFiles": [
+            "src/index.ts",
+            "src/ollama.ts",
+            "tests/setup.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "tests/tool-annotations.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "b029e1e8c0f68a6c22073532c46e05096f8d1a816ecb753ba6bf30e0158b0f05",
           "importNames": [
             {
@@ -3433,10 +3617,6 @@
             {
               "ranges": [
                 {
-                  "from": "18",
-                  "range": ">=18.0.0 <19.0.0-0"
-                },
-                {
                   "from": "20",
                   "range": ">=20.0.0 <21.0.0-0"
                 },
@@ -3524,7 +3704,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 27
+          "files": 28
         }
       ],
       "readers": [],
@@ -3707,6 +3887,13 @@
         {
           "job": "build-and-test",
           "matched": true,
+          "path": "tests/tool-annotations.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "build-and-test",
+          "matched": true,
           "path": "tests/tools.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
@@ -3726,7 +3913,7 @@
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 28,
+      "runsCount": 29,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -3743,7 +3930,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 26,
+          "files": 27,
           "job": "build-and-test",
           "junit": true,
           "runner": "vitest",
@@ -4183,7 +4370,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 27
+          "files": 28
         }
       ],
       "readers": [],
@@ -4403,6 +4590,13 @@
         {
           "job": "verify",
           "matched": true,
+          "path": "tests/tool-annotations.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
           "path": "tests/tools.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
@@ -4436,7 +4630,7 @@
           "via": "docker build Dockerfile"
         }
       ],
-      "runsCount": 33,
+      "runsCount": 34,
       "secrets": [
         "GITHUB_TOKEN"
       ],
@@ -4464,7 +4658,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 26,
+          "files": 27,
           "job": "verify",
           "runner": "vitest",
           "step": "Test",
@@ -4479,6 +4673,9 @@
           "tags": [
             "v*"
           ]
+        },
+        {
+          "event": "workflow_dispatch"
         }
       ],
       "uses": [
@@ -4489,6 +4686,75 @@
         "docker/metadata-action"
       ],
       "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "29 7 * * 4",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
     },
     {
       "checksCount": 0,
@@ -4590,10 +4856,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "c83739a1b026959fc2e781a67baedc1ff58777dd",
-    "tracked": 154
+    "commit": "2a09ec33ca731ab10f447e42f44c6ef998ed0cb2",
+    "tracked": 156
   },
   "landings": [
     {
@@ -4773,7 +5039,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.3.2"
+      "version": "1.3.3"
     },
     {
       "name": "site",
@@ -4812,8 +5078,8 @@
       "manifest": "package.json",
       "name": "zod",
       "purl": "pkg:npm/zod",
-      "range": "^3.24.0",
-      "version": "3.25.76",
+      "range": "^4.6.7",
+      "version": "4.6.7",
       "versionFrom": "package-lock.json"
     },
     {
@@ -4832,8 +5098,8 @@
       "manifest": "package.json",
       "name": "@vitest/coverage-v8",
       "purl": "pkg:npm/%40vitest/coverage-v8",
-      "range": "3.2.4",
-      "version": "3.2.4",
+      "range": "4.1.12",
+      "version": "4.1.12",
       "versionFrom": "package-lock.json"
     },
     {
@@ -4862,8 +5128,8 @@
       "manifest": "package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
-      "range": "^3.1.0",
-      "version": "3.2.4",
+      "range": "^4.1.12",
+      "version": "4.1.12",
       "versionFrom": "package-lock.json"
     },
     {
@@ -4903,7 +5169,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.3",
-      "version": "7.3.3",
+      "version": "7.4.13",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -4917,6 +5183,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [
@@ -4927,11 +5194,11 @@
       "name": "@mcptoolshop/sensor-humor",
       "purl": "pkg:npm/%40mcptoolshop/sensor-humor",
       "repository": "https://github.com/mcp-tool-shop-org/sensor-humor",
-      "version": "1.3.2"
+      "version": "1.3.3"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 27,
+  "testFiles": 28,
   "unassigned": []
 }

@@ -62,7 +62,7 @@
     "fileCounts": {
       "added": 1,
       "assigned": 0,
-      "changed": 11,
+      "changed": 4,
       "moved": 0,
       "parts": 2,
       "removed": 0,
@@ -70,37 +70,36 @@
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "Release now also starts by hand.",
+        "subjects": [
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 9 * * 6`), Saturday at 09:41 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-26; 1 file added and 11 changed content.",
+        "sentence": "1 file added and 4 changed content, across 2 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "63c68310002afbdedf0e6dd732b42ab55525dc34",
-      "generatedAt": "2026-11-26T06:38:29.675Z"
+      "commit": "8e9a4c5fc6bd19f2aad34894f5318200f72eef16",
+      "generatedAt": "2026-12-05T18:41:56.359Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
       "a": "packages/cli/src/pretool-rules.ts",
       "b": "packages/cli/src/tests/pretool.test.ts",
-      "either": 6,
-      "partLabels": [
-        "cli",
-        "cli"
-      ],
-      "parts": [
-        "cli",
-        "cli"
-      ],
-      "relation": "inside",
-      "shared": 5
-    },
-    {
-      "a": "packages/cli/src/doctor.ts",
-      "b": "packages/cli/src/help.ts",
-      "either": 8,
+      "either": 7,
       "partLabels": [
         "cli",
         "cli"
@@ -128,7 +127,7 @@
       "shared": 6
     },
     {
-      "a": "packages/cli/src/cli.ts",
+      "a": "packages/cli/src/doctor.ts",
       "b": "packages/cli/src/help.ts",
       "either": 9,
       "partLabels": [
@@ -143,9 +142,24 @@
       "shared": 6
     },
     {
-      "a": "packages/cli/src/help.ts",
+      "a": "packages/cli/src/cli.ts",
+      "b": "packages/cli/src/help.ts",
+      "either": 10,
+      "partLabels": [
+        "cli",
+        "cli"
+      ],
+      "parts": [
+        "cli",
+        "cli"
+      ],
+      "relation": "inside",
+      "shared": 6
+    },
+    {
+      "a": "packages/cli/src/cli.ts",
       "b": "packages/cli/src/tests/doctor.test.ts",
-      "either": 9,
+      "either": 10,
       "partLabels": [
         "cli",
         "cli"
@@ -159,14 +173,14 @@
     }
   ],
   "changesTogetherNote": [
-    "3 files changed together with their own tests, as expected.",
+    "6 files changed together with their own tests, as expected.",
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
-  "changesTogetherWithTests": 3,
-  "commit": "c778d1ca3a23197f95470ebf5732d5f478e596af",
+  "changesTogetherWithTests": 6,
+  "commit": "18b1f614a047274f2e63f6e8c83bd1b23739e27e",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly Markdown (236 files); code in TypeScript (91), CSS (8), JavaScript (7), Astro (4) and PowerShell (1). Work enters through 6 doors; the busiest is CI, which reaches 6 parts. It publishes @mcptoolshop/loadout-os to npm. It deploys a site to GitHub Pages. People run ai-loadout, claude-memories, claude-rules and loadout-os.",
+  "derived": "9 parts, mostly Markdown (236 files); code in TypeScript (91), CSS (8), JavaScript (7), Astro (4) and PowerShell (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It publishes @mcptoolshop/loadout-os to npm. It deploys a site to GitHub Pages. People run ai-loadout, claude-memories, claude-rules and loadout-os.",
   "doors": [
     {
       "builds": [
@@ -327,9 +341,33 @@
       ],
       "stages": [],
       "triggers": [
-        "when a tag matching `v*` is pushed"
+        "when a tag matching `v*` is pushed",
+        "or by hand"
       ],
       "untracked": ".claude/loadout/, which is not tracked"
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`41 9 * * 6`), Saturday at 09:41 UTC",
+        "or by hand"
+      ]
     },
     {
       "checks": [],
@@ -552,15 +590,15 @@
       "to": "kernel"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-11-30T18:42:03.030Z",
+  "generatedAt": "2026-12-07T18:52:12.016Z",
   "limits": [
     "6 writes and 31 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
-    "7 writes and 67 reads go to a path their caller passes, not to this repository.",
+    "7 writes and 69 reads go to a path their caller passes, not to this repository.",
     "2 writes and 32 reads go to the directory the command is run in, not to this repository.",
-    "7 writes and 15 reads go to the home directory (.ai-loadout/) or a path their caller passes, not to this repository.",
+    "8 writes and 16 reads go to the home directory (.ai-loadout/) or a path their caller passes, not to this repository.",
     "8 writes and 1 read go to a temporary directory, not to this repository.",
     "2 writes and 5 reads go to the directory the command is run in (.claude/ and MEMORY.md/) or the home directory (.claude/), not to this repository.",
     "4 reads go to the directory the command is run in (.claude/ and MEMORY.md/), the home directory (.claude/) or a temporary directory, not to this repository.",

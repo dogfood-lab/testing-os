@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "378bc24f5cef64efa74b49e1a8c77a8f9aeee4672131fe4b0dad1814f65913b6",
+          "hash": "b84022e1d787585f9b456011ae6e391623d2ecc8f686cd9f95f6ff8a57166bc0",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -19,6 +19,10 @@
         {
           "hash": "e9ebf6d48279d66331da76d680d2dbd7eecff4183d7d52db6a09b8d82d838444",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "9f9d495164aed39d49403c527a2170277f5d4103ba30351c54ab38df775f584e",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -691,7 +695,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "0607a19c4f60b635244a906c7ad2424359b50e20c4a83bc140f202abce4a941e",
+          "hash": "2de9d46a24d0be6fe14fdaf6aa6a4e707f34d0b59b9a527605f7a8a000b6b6be",
           "path": "site/package-lock.json"
         },
         {
@@ -992,11 +996,13 @@
             "tests/graph_lint.py"
           ],
           "path": "tests/test_api_detectors.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
           "hash": "806e0683f76dd1301c43f94054efd0177240a770e551e89d41eb245b2bc12a16",
           "path": "tests/test_assets.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -1018,6 +1024,7 @@
             "tools/media_probe.py"
           ],
           "path": "tests/test_audition_receipt.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -1031,11 +1038,13 @@
             "tools/dialogue_receipt.py"
           ],
           "path": "tests/test_dialogue_receipt.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
           "hash": "3ba5b3540d5afaedcdfe48dbd122226ac21aad83e619f2d60b3c3e4cf1fde6cd",
           "path": "tests/test_docs.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -1044,6 +1053,7 @@
             "tests/flac_info.py"
           ],
           "path": "tests/test_flac_info.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -1052,6 +1062,7 @@
             "tests/graph_lint.py"
           ],
           "path": "tests/test_graphs.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -1064,6 +1075,7 @@
             "kb/build_db.py"
           ],
           "path": "tests/test_kb.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -1079,6 +1091,7 @@
             "tools/verify.py"
           ],
           "path": "tests/test_no_local_paths.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -1092,6 +1105,7 @@
             "tools/verify.py"
           ],
           "path": "tests/test_verify.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -1107,6 +1121,7 @@
             "tools/__init__.py"
           ],
           "path": "tests/test_vo_graphs.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -1116,6 +1131,7 @@
           ],
           "hash": "c91bdb4afbdb2db6031f25e8ac29cdf1e121677973a71c843c630df14e7412a5",
           "path": "tests/test_workflows.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         }
       ],
@@ -2312,6 +2328,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "19 20 * * 1",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "file": "pyproject.toml",
       "kind": "command",
       "landings": [],
@@ -2401,10 +2486,10 @@
       "to": "tools"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "a4d7c7749adbd61757f9b5e5bd7a959bc62a2b8e",
-    "tracked": 178
+    "commit": "80db4bd5e907053b2125d229e76170a351889495",
+    "tracked": 179
   },
   "landings": [
     {
@@ -2916,7 +3001,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.3",
-      "version": "7.3.3",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -2930,6 +3015,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],

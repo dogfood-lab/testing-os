@@ -1,22 +1,24 @@
 # fx-dub: how it works
 
-Mapped at 2026-11-16 from commit a4d7c77 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 80db4bd by Atlas 1.28.0.
 
 ## What this is
 
-9 parts, mostly Python (22 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 5 doors; ci and release each reach 3 parts, and ci is followed because a pull request goes through it. It publishes to PyPI. It deploys a site to GitHub Pages. People run fxdub-dialogue and fxdub-receipt.
+9 parts, mostly Python (22 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 6 doors; ci and release each reach 3 parts, and ci is followed because a pull request goes through it. It publishes to PyPI. It deploys a site to GitHub Pages. People run fxdub-dialogue and fxdub-receipt.
 
-## What changed since 2026-11-11 (fb4f362)
+## What changed since 2026-12-05 (8ce8ec9)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`19 20 * * 1`), Monday at 20:19 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
 1. **ci.** On a pull request touching 13 paths; on a push to main touching 13 paths; or by hand. Runs verify.sh and tests/.
 2. **release.** When a release is published; or by hand. Runs verify.sh and tests/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **fxdub-dialogue** (a command people run). Runs tools/dialogue_receipt.py.
-5. **fxdub-receipt** (a command people run). Runs tools/audition_receipt.py.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`19 20 * * 1`), Monday at 20:19 UTC; or by hand. Runs no file this map can see.
+5. **fxdub-dialogue** (a command people run). Runs tools/dialogue_receipt.py.
+6. **fxdub-receipt** (a command people run). Runs tools/audition_receipt.py.
 
 ## What happens through ci
 
@@ -33,6 +35,8 @@ Nothing structural changed since 2026-11-11; no file changed.
 **release** runs verify.sh and tests/, reaches tools, writes to kb/fxdub.db, publishes to PyPI, and uploads dist/* and files named at run time to the release on a release event.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **fxdub-dialogue** (a command people run) runs tools/dialogue_receipt.py.
 

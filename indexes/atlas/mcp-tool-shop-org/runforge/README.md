@@ -1,22 +1,24 @@
 # runforge: how it works
 
-Mapped at 2026-11-23 from commit ce54e55 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 140f587 by Atlas 1.28.0.
 
 ## What this is
 
 A Windows instrument for fine-tuning runs: it draws every stored sample from a folder of run records, writes a report, and gives a local model a workbench. A Rust core library and a workbench crate shared with ScalarScope, with an egui desktop app on top. (written by a person)
 
-11 parts, mostly Rust (35 files), CSS (2), PowerShell (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 3 doors; CI and runforge each reach 3 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. runforge is a command built from crates/runforge (nothing ships it).
+11 parts, mostly Rust (35 files), CSS (2), PowerShell (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 4 doors; CI and runforge each reach 3 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. runforge is a command built from crates/runforge (nothing ships it).
 
-## What changed since 2026-11-11 (ca3aae2)
+## What changed since 2026-12-05 (8b6dfb7)
 
-Nothing structural changed since 2026-11-11; 3 files changed content.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 17 * * 2`), Tuesday at 17:29 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 1 changed content, across 2 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push to main. Runs crates/runforge-core/src/expr.rs, crates/runforge-core/src/parse.rs, crates/runforge-core/src/report.rs and 18 more; checks crates/runforge-core/src/lib.rs and crates/workbench/src/lib.rs.
+1. **CI.** On a pull request touching 6 paths; on a push to main touching 6 paths; or by hand. Runs crates/runforge-core/src/expr.rs, crates/runforge-core/src/parse.rs, crates/runforge-core/src/report.rs and 18 more; checks crates/runforge-core/src/lib.rs and crates/workbench/src/lib.rs.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-3. **runforge** (a command built from crates/runforge, which nothing ships). Runs crates/runforge/src/main.rs.
+3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 17 * * 2`), Tuesday at 17:29 UTC; or by hand. Runs no file this map can see.
+4. **runforge** (a command built from crates/runforge, which nothing ships). Runs crates/runforge/src/main.rs.
 
 ## What happens through CI
 
@@ -30,6 +32,8 @@ CI writes nothing this map can see.
 ## The other doors
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **runforge** (a command built from crates/runforge, which nothing ships) runs crates/runforge/src/main.rs and reaches runforge-core and workbench.
 

@@ -1,27 +1,29 @@
 # gpu-container: how it works
 
-Mapped at 2026-11-30 from commit eb1e7fb by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 8c1aa33 by Atlas 1.28.0.
 
 ## What this is
 
-10 parts, mostly Python (33 files), JavaScript (3), CSS (2), TypeScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 3 parts. It publishes to PyPI, gpu-container to npm, and a container image. It deploys a site to GitHub Pages. People run gpu-container, gpu-container-concentration, gpu-container-plan, gpu-container-profile, gpu-container-receipt and gpu-container-watchdog.
+10 parts, mostly Python (33 files), JavaScript (3), CSS (2), TypeScript (2) and Astro (1). Work enters through 11 doors; the busiest is CI, which reaches 3 parts. It publishes to PyPI, gpu-container to npm, and a container image. It deploys a site to GitHub Pages. People run gpu-container, gpu-container-concentration, gpu-container-plan, gpu-container-profile, gpu-container-receipt and gpu-container-watchdog.
 
-## What changed since 2026-11-11 (d535701)
+## What changed since 2026-12-05 (eb1e7fb)
 
-Nothing structural changed since 2026-11-11; 2 files changed content.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 17 * * 1`), Monday at 17:41 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
 1. **CI.** On a pull request touching 9 paths; on a push touching 9 paths; or by hand. Runs gpu_container/watchdog.py, scripts/verify.py and tests/; checks gpu_container/.
 2. **Release.** When a release is published; or by hand. Runs gpu_container/profiler/cli.py; builds gpu_container/__main__.py; checks gpu_container/; packs LICENSE, README.md and pyproject.toml into an image.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **gpu-container** (a command people run, from npm/package.json). Runs npm/bin/gpu-container.js.
-5. **gpu-container** (a command people run, from pyproject.toml). Runs gpu_container/__main__.py.
-6. **gpu-container-concentration** (a command people run). Runs gpu_container/planner/concentration_cli.py.
-7. **gpu-container-plan** (a command people run). Runs gpu_container/planner/cli.py.
-8. **gpu-container-profile** (a command people run). Runs gpu_container/profiler/cli.py.
-9. **gpu-container-receipt** (a command people run). Runs gpu_container/planner/receipt_cli.py.
-10. **gpu-container-watchdog** (a command people run). Runs gpu_container/watchdog.py.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 17 * * 1`), Monday at 17:41 UTC; or by hand. Runs no file this map can see.
+5. **gpu-container** (a command people run, from npm/package.json). Runs npm/bin/gpu-container.js.
+6. **gpu-container** (a command people run, from pyproject.toml). Runs gpu_container/__main__.py.
+7. **gpu-container-concentration** (a command people run). Runs gpu_container/planner/concentration_cli.py.
+8. **gpu-container-plan** (a command people run). Runs gpu_container/planner/cli.py.
+9. **gpu-container-profile** (a command people run). Runs gpu_container/profiler/cli.py.
+10. **gpu-container-receipt** (a command people run). Runs gpu_container/planner/receipt_cli.py.
+11. **gpu-container-watchdog** (a command people run). Runs gpu_container/watchdog.py.
 
 ## What happens through CI
 
@@ -36,6 +38,8 @@ CI writes nothing this map can see.
 **Release** runs gpu_container/profiler/cli.py, checks gpu_container/, packs LICENSE, README.md and pyproject.toml into an image, publishes to PyPI, gpu-container to npm, and a container image, and builds gpu_container/__main__.py into binaries for darwin-arm64, linux-x64 and win-x64 and uploads them to the release.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **gpu-container** (a command people run, from npm/package.json) runs npm/bin/gpu-container.js.
 
@@ -58,11 +62,9 @@ CI writes nothing this map can see.
 
 ## What tends to change together
 
-- **gpu_container/__init__.py** and **npm/bin/gpu-container.js** changed together in 4 of 6 commits, though neither part imports the other.
+No two source files changed together often enough to name.
 
-Confidence is low: fewer than 25 source files reach 10 revisions in the window.
-
-Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
 
 ## What no test touches
 
@@ -96,6 +98,6 @@ Read those in order to follow one pull request end to end.
 - 2 imports could not be resolved: `.claude/hooks/pre-tool-use.mjs` imports `../../E:/AI/role-os/src/hooks.mjs`, which is not in this repository; `gpu_container/__main__.py` imports a path built at run time.
 - 4 writes and 5 reads use paths built at run time and are not named here.
 - 11 writes and 12 reads go to a path their caller passes, not to this repository.
-- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
+- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

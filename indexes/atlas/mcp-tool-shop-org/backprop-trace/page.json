@@ -62,35 +62,61 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 4,
+      "changed": 7,
       "moved": 0,
-      "parts": 1,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "ci's push trigger now also names `**/*.md` and `LICENSE`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "codeql's push trigger now also names `**/*.md` and `LICENSE`.",
+        "subjects": [
+          ".github/workflows/codeql.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "pack-smoke's push trigger now also names `**/*.md` and `LICENSE`.",
+        "subjects": [
+          ".github/workflows/pack-smoke.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 2 more changes to doors.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-12; 4 files changed content.",
+        "sentence": "1 file added and 7 changed content, across 2 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "ce06a6db19c5036966709fb0116f6705a136ee21",
-      "generatedAt": "2026-11-12T00:55:45.687Z"
+      "commit": "eb357a71ec5f8a12cf206ec19505ef4636f4799e",
+      "generatedAt": "2026-12-05T19:35:34.174Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
-    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
+    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "670787a9b9d34a049bf9a29510223d1653219d59",
+  "commit": "f22229cbf86d914684ebb219586805f53aec81a7",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly JSON data (242 files); code in TypeScript (148), Python (5), JavaScript (4), CSS (2) and Astro (1). Work enters through 7 doors; ci and Release each reach 3 parts, and ci is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run bp. People import @mcptoolshop/backprop-trace.",
+  "derived": "10 parts, mostly JSON data (242 files); code in TypeScript (148), Python (5), JavaScript (4), CSS (2) and Astro (1). Work enters through 8 doors; ci and Release each reach 3 parts, and ci is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run bp. People import @mcptoolshop/backprop-trace.",
   "doors": [
     {
       "builds": [
@@ -239,7 +265,7 @@
       "stages": [],
       "triggers": [
         "on a pull request to main",
-        "on a push to main",
+        "on a push to main except when only **/*.md or LICENSE change",
         "or by hand"
       ]
     },
@@ -427,7 +453,8 @@
       "stages": [],
       "triggers": [
         "on a pull request to main",
-        "on a push to main"
+        "on a push to main except when only **/*.md or LICENSE change",
+        "or by hand"
       ]
     },
     {
@@ -453,10 +480,11 @@
       "runsCount": 2,
       "runsMore": 0,
       "sends": [
-        "deploys the site"
+        "deploys the site on a push to main or by hand"
       ],
       "stages": [],
       "triggers": [
+        "on a pull request to main touching 2 paths",
         "on a push to main touching 2 paths",
         "or by hand"
       ]
@@ -480,8 +508,32 @@
       "stages": [],
       "triggers": [
         "on a pull request to main",
-        "on a push to main",
-        "on a schedule (`0 6 * * 1`), Monday at 06:00 UTC"
+        "on a push to main except when only **/*.md or LICENSE change",
+        "on a schedule (`0 6 * * 1`), Monday at 06:00 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`29 3 * * 6`), Saturday at 03:29 UTC",
+        "or by hand"
       ]
     },
     {
@@ -594,7 +646,7 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "place": "fixtures/bad/",
@@ -893,7 +945,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-30T18:40:59.471Z",
+  "generatedAt": "2026-12-07T18:47:25.110Z",
   "limits": [
     "1 import site names a declared dependency that shares its name with a local module (jax); it is read as the dependency, which is not in this repository.",
     "15 writes and 11 reads use paths built at run time and are not named here.",
@@ -901,7 +953,7 @@
     "10 reads go to the directory the command is run in (fixtures/ and scripts/), not to this repository.",
     "2 writes and 3 reads go to a temporary directory, not to this repository.",
     "21 commands are built at run time and not followed, 20 of them in tests.",
-    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
+    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {

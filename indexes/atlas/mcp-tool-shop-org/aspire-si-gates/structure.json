@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "3f1e0e4dfbe11edc14615aef61c1fad67fda1aa9e7e390c42cef212d7e48a216",
+          "hash": "8e11f1a19ca20bebf0ca34b9c4b0c7623567504da99adc584cfb5ce800f90f2e",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -19,6 +19,10 @@
         {
           "hash": "6bce1d28af32c257bac50f9683726960280989bb5acb81d626b90e96c7ebc56d",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "72eb24bced692325dca98d63c58a890994e74d88c4b87637a8b79b67a3ceee07",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -52,7 +56,7 @@
           "path": ".polyglot-pins.json"
         },
         {
-          "hash": "100f9bed812039b40e4e33eb36696ae3dfe3d8df0e4e3b31ce2bcd77b418ce73",
+          "hash": "f65e6e55bbdbce55b79bd599d3645f0530b028ffab07925b9f849f27304e1d30",
           "path": "CHANGELOG.md"
         },
         {
@@ -104,7 +108,7 @@
           "path": "SHIP_GATE.md"
         },
         {
-          "hash": "006055a68269cd8dd120f1434ebe6d945755d08cfe2d2c70e2c4a3c8e193c2a8",
+          "hash": "2aa016f9c8a6cce620914b2387b3caa70366f8c711eed543d5dd0d4011e3aadc",
           "path": "pyproject.toml"
         },
         {
@@ -210,11 +214,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "ceafb4ab01b251c322ed41b8f41cfb92bac18137e768ddba70976316934fb1c6",
+          "hash": "cec8d3255da910002619ebde486e9499c1f6341d8206881d216461fdecc0f753",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "9c39e620ebae2c5718ecd8c6188bd3451409a614ec8f5308dc15d5fd886e5b91",
+          "hash": "81bf68cc6becff5cca0ad7443d6ad655881506040718815f3bef048f2c9dd43e",
           "path": "site/package.json"
         },
         {
@@ -445,7 +449,7 @@
           "exports": [
             "gates_identity"
           ],
-          "hash": "c52a984d20ddef77913253ec0165899adb71b5f8b602f659e884ca197d10b015",
+          "hash": "1b82dbc9d98a3ac5ff47450786237b6706ab06b2e92c49216dcd98181f3c6a46",
           "importOrder": [
             "src/aspire_si_gates/context.py",
             "src/aspire_si_gates/scorer_rules.py",
@@ -1078,7 +1082,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 5,
+      "testedBy": 10,
       "unresolvedSites": 0
     },
     {
@@ -1111,6 +1115,22 @@
         },
         {
           "exports": [
+            "a_item",
+            "apply_item",
+            "b_item",
+            "c_item",
+            "d_item",
+            "mt_d",
+            "puzzle",
+            "star_row",
+            "vb",
+            "verdict_e"
+          ],
+          "hash": "1a2df36f6a8d5686926bf101a2909b39a87f9597702ba95e0ec6f9f380ec23ad",
+          "path": "tests/synthetic.py"
+        },
+        {
+          "exports": [
             "apply_row",
             "test_a_valid_apply_item_passes",
             "test_neither_door_lets_an_apply_item_into_training",
@@ -1125,7 +1145,62 @@
             "src/aspire_si_gates/gates.py"
           ],
           "path": "tests/test_apply_item.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_a_lesson_ranks_skips_non_a_rows",
+            "test_a_multi_turn_reply_needs_its_own_three_lines",
+            "test_batch_report_and_closed_form_helpers",
+            "test_check_puzzles_batch_cap_across_lessons",
+            "test_floors_fail_each_way",
+            "test_floors_pass_on_a_balanced_lesson",
+            "test_formulas_refuse_a_repeated_sentence_template",
+            "test_frames_refuses_a_six_word_opening_in_three_items",
+            "test_framing_mismatch_is_refused",
+            "test_framing_repeats_across_cd_items",
+            "test_freeze_report_flags_framings_repeated_across_files",
+            "test_freeze_report_lists_share_and_escalate_shortfalls",
+            "test_freeze_report_passes_and_reports_an_exempt_lesson",
+            "test_load_models_skips_a_blank_sidecar_line",
+            "test_material_reuse_and_the_pair_exemption",
+            "test_multi_line_share_passes_and_fails",
+            "test_pairs_fail_each_way",
+            "test_pairs_pass_with_two_contrast_pairs",
+            "test_phrases_refuse_an_over_used_phrase",
+            "test_puzzle_signature_counts_names_when_there_is_no_numeral",
+            "test_shared_spans_are_reported_and_refused",
+            "test_stamps_refuse_a_repeated_eight_word_phrase",
+            "test_stamps_skip_non_b_rows_and_pass_on_distinct_phrasing",
+            "test_template_maps_numerals_and_determiner_noun_phrases",
+            "test_turn_verdicts_without_turn_keys_read_the_parsed_reply"
+          ],
+          "hash": "e227022d4df939ef5d7f4fbf1786fbc647f61b448ae2ad99624e84dcee8c3314",
+          "importsFiles": [
+            "src/aspire_si_gates/__init__.py",
+            "src/aspire_si_gates/gates.py",
+            "tests/synthetic.py"
+          ],
+          "path": "tests/test_batch_gates.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_a_fresh_kind_b_row_against_an_empty_trait_is_accepted",
+            "test_b_phrase_reused_when_eight_word_phrase_already_in_two_kind_b_items",
+            "test_b_phrase_shingles_builder_sees_thinking_and_reply",
+            "test_opening_of_fewer_than_six_words_is_not_counted",
+            "test_opening_reused_when_six_word_opening_already_opens_two_items"
+          ],
+          "hash": "deab3d6500e44bba29fd927008fb10fc69eee17230c0c734c842ab758bd72e1a",
+          "importsFiles": [
+            "src/aspire_si_gates/__init__.py",
+            "src/aspire_si_gates/context.py"
+          ],
+          "path": "tests/test_check_against_more.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -1155,6 +1230,44 @@
             "src/aspire_si_gates/gates.py"
           ],
           "path": "tests/test_closed_form.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_a_changelog_line_must_quote_its_version_heading",
+            "test_a_duplicate_id_is_caught_only_with_the_seen_set",
+            "test_a_plain_heading_closes_the_version_section_above_it",
+            "test_a_t10_apply_item_needs_exactly_one_statement_line",
+            "test_a_table_row_must_be_quoted_whole",
+            "test_an_apply_row_is_never_trained_and_a_star_row_goes_elsewhere",
+            "test_an_undated_time_word_in_the_statement_is_refused",
+            "test_check_keys_branches",
+            "test_key_points_reads_dicts_lists_and_scalars",
+            "test_kind_a_valid_and_each_refusal",
+            "test_kind_b_valid_and_refusals",
+            "test_kind_c_valid_and_refusals",
+            "test_kind_d_needs_material",
+            "test_kind_e_verdict_variant_valid_and_refusals",
+            "test_kind_e_written_quiz_needs_key_points",
+            "test_material_must_be_what_the_first_turn_shows",
+            "test_multi_turn_kind_d_checks_each_turns_keys",
+            "test_reply_must_match_the_key",
+            "test_required_fields_and_enums",
+            "test_sentences_counts_terminators",
+            "test_source_ok_reads_strings_dicts_and_rejects_other_types",
+            "test_sources_must_be_present_and_well_formed",
+            "test_the_prompt_may_not_name_the_role_or_a_trait",
+            "test_turn_fields_replies_and_new_material"
+          ],
+          "hash": "a2efc350631df4d19f4185c8880860c4e4f981ce711c1e0930a5444d6283d11f",
+          "importsFiles": [
+            "src/aspire_si_gates/__init__.py",
+            "src/aspire_si_gates/gates.py",
+            "tests/synthetic.py"
+          ],
+          "path": "tests/test_item_validation.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1173,6 +1286,7 @@
             "tests/test_package.py"
           ],
           "path": "tests/test_material_and_puzzles.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1192,6 +1306,7 @@
             "src/aspire_si_gates/gates.py"
           ],
           "path": "tests/test_model_signature.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1224,12 +1339,65 @@
             "test_trace_reused_refuses_wording_from_a_stored_trace",
             "test_validate_is_check_item_then_check_batch"
           ],
-          "hash": "3e80f03774a212bd69324294c05bbe71b8a6fdc727960a68b17df171cb30e7d6",
+          "hash": "8d94ecd89e7fafb8aab9e595d08ac45cf495f4dd7e71e2ba7393faf526d5efd8",
           "importsFiles": [
             "src/aspire_si_gates/__init__.py",
             "src/aspire_si_gates/gates.py"
           ],
           "path": "tests/test_package.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_critic_mismatch_a_shared_line_is_agreement",
+            "test_critic_mismatch_disjoint_uncovered_sets_mismatch",
+            "test_critic_mismatch_none_on_both_sides_is_agreement",
+            "test_critic_mismatch_none_on_one_side_only_is_a_mismatch",
+            "test_deciding_covers_is_one_way_containment_in_the_material",
+            "test_deciding_ok_cannot_tell_is_exactly_empty",
+            "test_deciding_ok_needs_every_given_line_inside_the_material",
+            "test_deciding_ok_needs_given_lines_for_a_decided_verdict",
+            "test_ident_is_the_identity_normaliser",
+            "test_lines_of_reads_a_none_or_pipe_separated_deciding"
+          ],
+          "hash": "d3993f0ed8271be5fc263301959479be4cece804c9ce8dbf1b8a96d6ab72b2a8",
+          "importsFiles": [
+            "src/aspire_si_gates/__init__.py",
+            "src/aspire_si_gates/scorer_rules.py"
+          ],
+          "path": "tests/test_scorer_rules.py",
+          "pytestStyle": true
+        },
+        {
+          "exports": [
+            "test_batch_of_takes_the_name_up_to_the_first_dash",
+            "test_check_closed_form_spans_skips_non_quizzable_variants",
+            "test_check_star_row_shape_refusals",
+            "test_check_trace_leaks_skips_pre_amendment_and_exempt_rows",
+            "test_leakage_flags_an_interview_question_for_kind_a_and_e",
+            "test_leakage_flags_shared_material_lines",
+            "test_load_reads_non_blank_jsonl_lines",
+            "test_role_words_in_prompt_scans_the_e_variant",
+            "test_trace_leak_keeps_a_quoted_span_that_is_not_the_material",
+            "test_trace_leak_reads_the_explicit_checker_trace_field",
+            "test_trace_leak_returns_early_for_non_c_rows_and_empty_traces",
+            "test_trace_leak_two_step_carve_out_boundary",
+            "test_validate_runs_check_batch_after_check_item",
+            "test_validate_training_set_full_pass_separates_star_rows",
+            "test_validate_training_set_partial_reports_freeze_shortfalls",
+            "test_validate_training_set_refuses_a_star_row_that_duplicates_a_curriculum_id",
+            "test_validate_training_set_reraises_the_freeze_refusal_when_required",
+            "test_validate_training_set_wraps_a_per_batch_refusal"
+          ],
+          "hash": "5543810b8a70069e64ad4f67e620019daea99ef030842c8f85fcec66c37a8856",
+          "importsFiles": [
+            "src/aspire_si_gates/__init__.py",
+            "src/aspire_si_gates/gates.py",
+            "tests/synthetic.py"
+          ],
+          "path": "tests/test_validate_and_misc.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1243,7 +1411,8 @@
           "names": [
             "src/aspire_si_gates/__init__.py"
           ],
-          "path": "tests/test_workflows.py"
+          "path": "tests/test_workflows.py",
+          "pytestStyle": true
         }
       ],
       "globs": [
@@ -1356,7 +1525,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 6
+          "files": 12
         },
         {
           "boundary": "src",
@@ -1380,7 +1549,28 @@
         {
           "job": "test",
           "matched": true,
+          "path": "tests/test_batch_gates.py",
+          "runKind": "executes",
+          "via": "pytest"
+        },
+        {
+          "job": "test",
+          "matched": true,
+          "path": "tests/test_check_against_more.py",
+          "runKind": "executes",
+          "via": "pytest"
+        },
+        {
+          "job": "test",
+          "matched": true,
           "path": "tests/test_closed_form.py",
+          "runKind": "executes",
+          "via": "pytest"
+        },
+        {
+          "job": "test",
+          "matched": true,
+          "path": "tests/test_item_validation.py",
           "runKind": "executes",
           "via": "pytest"
         },
@@ -1408,12 +1598,26 @@
         {
           "job": "test",
           "matched": true,
+          "path": "tests/test_scorer_rules.py",
+          "runKind": "executes",
+          "via": "pytest"
+        },
+        {
+          "job": "test",
+          "matched": true,
+          "path": "tests/test_validate_and_misc.py",
+          "runKind": "executes",
+          "via": "pytest"
+        },
+        {
+          "job": "test",
+          "matched": true,
           "path": "tests/test_workflows.py",
           "runKind": "executes",
           "via": "pytest"
         }
       ],
-      "runsCount": 6,
+      "runsCount": 11,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -1429,7 +1633,7 @@
       "tests": [
         {
           "coverage": true,
-          "files": 6,
+          "files": 11,
           "job": "test",
           "runner": "pytest",
           "step": "3"
@@ -1781,6 +1985,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "53 10 * * 0",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "entry": "src/aspire_si_gates/__init__.py",
       "file": "pyproject.toml",
       "kind": "package",
@@ -1829,10 +2102,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "fc5a869d5a1efaa7c6984fe032ba6ea85b99a817",
-    "tracked": 54
+    "commit": "988df63483a88dc90136fd61dcc358495eb424e1",
+    "tracked": 61
   },
   "landings": [
     {
@@ -1996,8 +2269,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.3.1",
-      "version": "7.4.1",
+      "range": "^7.4.14",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -2011,9 +2284,10 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 11,
+  "testFiles": 17,
   "unassigned": []
 }

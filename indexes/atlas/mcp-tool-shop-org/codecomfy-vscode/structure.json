@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "b593923c0d59ae1d920e1c243b81824b931366e8f08c6499eed87ee4ef7cf712",
+          "hash": "c48ec2ad78b2caccab977009d2396bc86089eebd3829a092a47839410938405e",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -19,6 +19,10 @@
         {
           "hash": "eb25977e5c3287ef908133706a837d319f55485a7ba97a8ebbf9828e4dadc1ea",
           "path": ".github/workflows/publish.yml"
+        },
+        {
+          "hash": "6398860db42ce0ea5142ad420ea4fc306dcb8dd4d3fd86beb0943b9230149ab6",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -132,7 +136,7 @@
           "path": ".vscodeignore"
         },
         {
-          "hash": "9e96df39e920cb1c7184161f60042ce164f0ad9f8a5005bd4226711e7dd067fc",
+          "hash": "4adf4a44fde1520292dc4323168ebc9dd98b120741105ff2e6a618b460c49dcb",
           "path": "CHANGELOG.md"
         },
         {
@@ -216,11 +220,11 @@
           "path": "eslint.config.mjs"
         },
         {
-          "hash": "fb095a298f8eb82a6b573615fe94c5508de622b821c2e114db0de7a50d006922",
+          "hash": "3a202187cb80d3358fd969e1403828af0c82863ffef4957a39639be06bce3875",
           "path": "package-lock.json"
         },
         {
-          "hash": "cdb598215c5b7d47d99bebf396655ec45f562ee46f8ce6005298ea4a1976e530",
+          "hash": "28b17e86f985ddbabf13173699640a0fbecf7f5a0cad76190ceda8b9ad335814",
           "path": "package.json"
         },
         {
@@ -370,7 +374,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "0607a19c4f60b635244a906c7ad2424359b50e20c4a83bc140f202abce4a941e",
+          "hash": "c7c4430187f65ae5492eb9b95e4662ad80a1ec0e0a07c487461e14e709a3d466",
           "path": "site/package-lock.json"
         },
         {
@@ -3295,6 +3299,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "29 10 * * 0",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "entry": "src/extension.ts",
       "extension": true,
       "file": "package.json",
@@ -3347,10 +3420,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "c9cd98bd27632e1ad48941f989ece3df0aac9f25",
-    "tracked": 113
+    "commit": "a4b91dcddd0444f64fb59bca0252990b39861ef1",
+    "tracked": 114
   },
   "landings": [
     {
@@ -3479,7 +3552,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.4.0"
+      "version": "1.4.1"
     },
     {
       "name": "site",
@@ -3589,7 +3662,7 @@
       "name": "typescript-eslint",
       "purl": "pkg:npm/typescript-eslint",
       "range": "^8.55.0",
-      "version": "8.55.0",
+      "version": "8.74.0",
       "versionFrom": "package-lock.json"
     },
     {
@@ -3629,7 +3702,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.3",
-      "version": "7.3.3",
+      "version": "7.4.13",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -3643,6 +3716,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],

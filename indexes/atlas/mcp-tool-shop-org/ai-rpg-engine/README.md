@@ -1,16 +1,15 @@
 # ai-rpg-engine: how it works
 
-Mapped at 2026-11-30 from commit 90f4ea7 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 6dbc77f by Atlas 1.28.0.
 
 ## What this is
 
-40 parts, mostly TypeScript (802 files), JavaScript (13), GDScript (3), CSS (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 35 parts, and CI is followed because a pull request goes through it. It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run ai and ai-rpg-engine.
+40 parts, mostly TypeScript (802 files), JavaScript (13), GDScript (3), CSS (2) and Astro (1). Work enters through 7 doors; CI and Release each reach 35 parts, and CI is followed because a pull request goes through it. It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run ai and ai-rpg-engine.
 
-## What changed since 2026-11-25 (18d6551)
+## What changed since 2026-12-05 (5151f22)
 
-- CI runs 1 more file than before.
-- Release runs 1 more file than before.
-- 1 file added and 52 changed content, across 20 parts.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 13 * * 2`), Tuesday at 13:29 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 7 changed content, across 4 parts.
 
 ## What comes in
 
@@ -18,8 +17,9 @@ Mapped at 2026-11-30 from commit 90f4ea7 by Atlas 1.26.0.
 2. **Release.** When a release is published; or by hand. Runs packages/cli/src/bin.ts, scripts/check-packaging.mjs, scripts/verify-isolated-consumer.mjs and 392 more; builds docs/mixed-game-viability-proof.ts; checks templates/, docs/, eslint.config.js and 5 more; packs package-lock.json, package.json, packages/ and 1 more into an image.
 3. **Deploy site to GitHub Pages.** On a pull request touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **Docs Integrity.** On a pull request touching 5 paths; on a push touching 5 paths; or by hand. Runs docs/check-docs-integrity.mjs.
-5. **ai-rpg-engine** (a command people run). Runs packages/cli/src/bin.ts.
-6. **ai** (a command people run). Runs packages/ollama/src/bin.ts.
+5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 13 * * 2`), Tuesday at 13:29 UTC; or by hand. Runs no file this map can see.
+6. **ai-rpg-engine** (a command people run). Runs packages/cli/src/bin.ts.
+7. **ai** (a command people run). Runs packages/ollama/src/bin.ts.
 
 ## What happens through CI
 
@@ -53,6 +53,8 @@ Mapped at 2026-11-30 from commit 90f4ea7 by Atlas 1.26.0.
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on main.
 
 **Docs Integrity** runs docs/check-docs-integrity.mjs and runs git.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **ai-rpg-engine** (a command people run) runs packages/cli/src/bin.ts and reaches audio-director, campaign-memory, character-creation, character-profile, content-schema, core, equipment, modules, pack-registry, presentation, sidecar, soundpack-core, starter-bounty-hunter, starter-colony, starter-cyberpunk, starter-detective, starter-fantasy, starter-gladiator, starter-merchant, starter-pirate, starter-ronin, starter-vampire, starter-weird-west, starter-zombie and terminal-ui.
 

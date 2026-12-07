@@ -1,27 +1,29 @@
 # aspire-si-gates: how it works
 
-Mapped at 2026-11-16 from commit fc5a869 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 988df63 by Atlas 1.28.0.
 
 ## What this is
 
 aspire-si-gates is the Stage 1 data gates for role-training sets: one standard-library Python package that decides whether a row, a batch or a frozen set is fit to train on. It reads the rows it is given and nothing else. (written by a person)
 
-6 parts, mostly Python (13 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 4 doors; the busiest is ci, which reaches 2 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People import aspire_si_gates.
+6 parts, mostly Python (19 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 5 doors; the busiest is ci, which reaches 2 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People import aspire_si_gates.
 
-## What changed since 2026-11-11 (967bf47)
+## What changed since 2026-12-06 (3b4f95b)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`53 10 * * 0`), Sunday at 10:53 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
-1. **ci.** On a pull request; on a push to main touching 6 paths; or by hand. Runs tests/test_apply_item.py, tests/test_closed_form.py, tests/test_material_and_puzzles.py and 3 more.
+1. **ci.** On a pull request; on a push to main touching 6 paths; or by hand. Runs tests/test_apply_item.py, tests/test_batch_gates.py, tests/test_check_against_more.py and 8 more.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **Release.** When a release is published. Checks src/.
-4. **aspire_si_gates** (the package people import). Loads src/aspire_si_gates/__init__.py.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`53 10 * * 0`), Sunday at 10:53 UTC; or by hand. Runs no file this map can see.
+5. **aspire_si_gates** (the package people import). Loads src/aspire_si_gates/__init__.py.
 
 ## What happens through ci
 
-1. The workflow runs 6 files in tests.
+1. The workflow runs 11 files in tests.
 2. That reaches src (6 files).
 
 ## Who reads the results
@@ -33,6 +35,8 @@ ci writes nothing this map can see.
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
 **Release** checks src/, publishes to PyPI, and uploads dist/*.tar.gz and dist/*.whl to the release.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **aspire_si_gates** (the package people import) loads src/aspire_si_gates/__init__.py.
 

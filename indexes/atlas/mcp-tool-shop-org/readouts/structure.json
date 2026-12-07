@@ -36,7 +36,11 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "5ad12cf7a1b47fb7dd85db4056ada3cba9e8bcffd52da55be9c7fd72ee23f126",
+          "hash": "df7eb24573cdf8d170730bec319dbde761e7134027d032b69155f491e5e300e3",
+          "path": ".github/workflows/scorecard.yml"
+        },
+        {
+          "hash": "aebebd7d64fca2ee683ad7d15ee74263c89c12d01fee19a81f4e9f6a09dfca80",
           "path": ".github/workflows/verify.yml"
         }
       ],
@@ -8231,6 +8235,75 @@
     },
     {
       "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "7 3 * * 5",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
       "commands": [
         {
           "dir": "",
@@ -8412,10 +8485,10 @@
       "to": "shared"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "b16093d2da8994fe5ab8ed47fa41c1faff98f185",
-    "tracked": 1257
+    "commit": "aed6dda3c6b1975294eeb1d782dea32b4c453ad0",
+    "tracked": 1258
   },
   "landings": [
     {
@@ -13128,6 +13201,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],

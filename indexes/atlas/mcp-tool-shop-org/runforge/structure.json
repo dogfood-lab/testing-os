@@ -32,12 +32,16 @@
       "externals": 0,
       "files": [
         {
-          "hash": "9e96188c81ecb76e0d64bf0a16cde80576ca8420e97dc247ecf21692dfff3b53",
+          "hash": "5a4882aeee63a3aa22be554457cf02da020dfd6ec67b89fd70522464af965613",
           "path": ".github/workflows/ci.yml"
         },
         {
           "hash": "fe1db5f18ca42c6e2363f0860db9c117b03a6bff39b375189f7c9d2f1882b4a1",
           "path": ".github/workflows/pages.yml"
+        },
+        {
+          "hash": "585475769e01e12d297ad2fdee70ab1aba616c1c982bc0c452a31edc282181dd",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -193,7 +197,7 @@
           "path": "CHANGELOG.md"
         },
         {
-          "hash": "ab3dd094e3ec56e6f29ef39a0fe61850521c784ddd5401502714dd5657929c30",
+          "hash": "2f23e885e7e8b58d6a4124a140e701068de6c53ba8624a2b7326fa33939973b5",
           "path": "Cargo.lock"
         },
         {
@@ -1290,7 +1294,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "791833e5299efff846e792df71a28eea854648842d335dde8af17fe960eb54aa",
+          "hash": "bfc70d71ae203261f004086b7998e13c4d86bf44cdbf07ccd7382475dc5ef10b",
           "path": "site/package-lock.json"
         },
         {
@@ -2302,13 +2306,32 @@
       ],
       "triggers": [
         {
-          "event": "pull_request"
+          "event": "pull_request",
+          "paths": [
+            "**/*.rs",
+            "**/Cargo.toml",
+            ".github/workflows/**",
+            "Cargo.lock",
+            "atlas/**",
+            "deny.toml"
+          ]
         },
         {
           "branches": [
             "main"
           ],
-          "event": "push"
+          "event": "push",
+          "paths": [
+            "**/*.rs",
+            "**/Cargo.toml",
+            ".github/workflows/**",
+            "Cargo.lock",
+            "atlas/**",
+            "deny.toml"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
         }
       ],
       "uses": [
@@ -2469,6 +2492,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "29 17 * * 2",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "file": "crates/runforge/Cargo.toml",
       "kind": "command",
       "landings": [],
@@ -2539,10 +2631,10 @@
       "to": "workbench"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "ce54e55efc0cc3e2d4125c3b3c3f9497b271204b",
-    "tracked": 116
+    "commit": "140f587989ac5e8ed7193e420de860bf7026331a",
+    "tracked": 117
   },
   "landings": [
     {
@@ -2698,7 +2790,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.1",
-      "version": "7.3.5",
+      "version": "7.4.13",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -2712,6 +2804,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],

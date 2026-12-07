@@ -54,7 +54,7 @@
     {
       "a": "bin/study-swarm.mjs",
       "b": "scripts/smoke.mjs",
-      "either": 11,
+      "either": 10,
       "partLabels": [
         "bin",
         "scripts"
@@ -64,12 +64,12 @@
         "scripts"
       ],
       "relation": "none",
-      "shared": 9
+      "shared": 8
     }
   ],
   "changesTogetherNote": [
-    "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
+    "Confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.",
+    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
   "commit": "f5a37fa55f11d1557d7f9a3e839273bbdfb2444b",
@@ -208,16 +208,16 @@
   "duplicatesLead": null,
   "duplicatesNote": [],
   "edges": [],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-10-19T12:27:34.032Z",
+  "generatedAt": "2026-12-07T18:42:52.036Z",
   "limits": [
     "6 writes and 31 reads use paths built at run time and are not named here.",
     "110 writes and 20 reads go to a temporary directory, not to this repository.",
     "1 write and 12 reads go to a path their caller passes, not to this repository.",
     "2 reads go to the directory the command is run in or a path their caller passes, not to this repository.",
     "2 reads go to the directory the command is run in, not to this repository.",
-    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {

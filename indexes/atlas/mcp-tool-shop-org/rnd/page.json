@@ -6,6 +6,8 @@
     "changes/",
     "datapacks/",
     "docs/",
+    "entries/",
+    "instruments/",
     "questions/"
   ],
   "breaks": [
@@ -61,6 +63,16 @@
       "partLabel": "rnd"
     },
     {
+      "doors": 1,
+      "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "scripts",
+      "partLabel": "scripts"
+    },
+    {
       "kind": "place",
       "readers": [
         "experiments"
@@ -71,55 +83,44 @@
       ]
     },
     {
-      "into": true,
       "kind": "place",
       "readers": [
-        "experiments",
-        "mcptoolshop_rnd"
+        "experiments"
       ],
-      "target": "entries/",
-      "tests": 2,
+      "target": "experiments/e4b/results/",
+      "tests": 1,
       "writers": [
-        "mcptoolshop_rnd"
+        "experiments"
       ]
     }
   ],
   "changes": {
     "fileCounts": {
-      "added": 33,
+      "added": 1,
       "assigned": 0,
-      "changed": 32,
+      "changed": 0,
       "moved": 0,
-      "parts": 9,
-      "removed": 1,
+      "parts": 1,
+      "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "landing",
-        "sentence": "CHANGELOG.md is now also read by tests/test_rnd_1_3_a.py.",
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 15 * * 5`), Friday at 15:41 UTC; or by hand. It runs no file this map can see.",
         "subjects": [
-          "CHANGELOG.md",
-          "tests/test_rnd_1_3_a.py"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "README.md is now also read by tests/test_rnd_1_3_a.py.",
-        "subjects": [
-          "README.md",
-          "tests/test_rnd_1_3_a.py"
+          ".github/workflows/scorecard.yml"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "33 files added, 1 removed and 32 changed content, across 9 parts.",
+        "sentence": "1 file added, across 1 part.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "0c14743c213299b8d29b146fcd10d8c49fc9f455",
-      "generatedAt": "2026-11-20T03:56:36.901Z"
+      "commit": "df7494ee62d0fdc2aa5bb7ad4d7f68ec90e36986",
+      "generatedAt": "2026-12-06T18:21:08.312Z"
     },
     "unchanged": false
   },
@@ -176,22 +177,21 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 5 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 2,
-  "commit": "031a41044d74a2948889f736ac7ecea4f87d4a45",
+  "commit": "5c78c35cefc6bd98d5ef1862b9a1ad66294e8364",
   "defaultBranch": "main",
-  "derived": "16 parts, mostly Python (152 files), shell (30), CSS (2), HTML (2), TypeScript (2), Astro (1), JavaScript (1) and PowerShell (1). Work enters through 4 doors; the busiest is CI, which reaches 6 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run rnd.",
+  "derived": "17 parts, mostly Python (152 files), shell (30), TypeScript (6), Astro (4), CSS (2), HTML (2), JavaScript (1) and PowerShell (1). Work enters through 5 doors; the busiest is CI, which reaches 7 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run rnd.",
   "doors": [
     {
       "checks": [
-        "mcptoolshop_rnd/"
+        "mcptoolshop_rnd/",
+        "rnd.cmd"
       ],
-      "checksCount": 1,
+      "checksCount": 2,
       "checksMore": 0,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [
-        "entries/",
         "experiments/charts/",
-        "instruments/",
         "site/public/charts/"
       ],
       "name": "CI",
@@ -205,7 +205,7 @@
         {
           "boundary": "root",
           "depth": 0,
-          "files": 1
+          "files": 2
         },
         {
           "boundary": "tests",
@@ -226,13 +226,19 @@
           "boundary": "rnd",
           "depth": 1,
           "files": 1
+        },
+        {
+          "boundary": "scripts",
+          "depth": 1,
+          "files": 2
         }
       ],
       "runs": [
+        "mcptoolshop_rnd/__main__.py",
         "verify.sh",
         "tests/"
       ],
-      "runsCount": 2,
+      "runsCount": 3,
       "runsMore": 0,
       "sends": [
         "uploads coverage to Codecov"
@@ -240,7 +246,7 @@
       "stages": [],
       "triggers": [
         "on a pull request to main",
-        "on a push to main touching 15 paths",
+        "on a push to main touching 19 paths",
         "or by hand"
       ]
     },
@@ -295,7 +301,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 12
         }
       ],
       "runs": [
@@ -317,13 +323,33 @@
       "checks": [],
       "checksCount": 0,
       "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`41 15 * * 5`), Friday at 15:41 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
       "file": "pyproject.toml",
       "id": "pyproject.toml#rnd",
       "kind": "command",
-      "landings": [
-        "entries/",
-        "instruments/"
-      ],
+      "landings": [],
       "name": "rnd",
       "pushes": false,
       "reach": [
@@ -345,18 +371,22 @@
   ],
   "duplicates": [
     {
+      "contract": true,
       "files": [
         "experiments/npu-probe/probe.py",
-        "mcptoolshop_rnd/localbuilders/probe.py"
+        "mcptoolshop_rnd/localbuilders/probe.py",
+        "scripts/colab/probe.py"
       ],
       "name": "main",
       "partLabels": [
         "experiments",
-        "mcptoolshop_rnd"
+        "mcptoolshop_rnd",
+        "scripts"
       ],
       "parts": [
         "experiments",
-        "mcptoolshop_rnd"
+        "mcptoolshop_rnd",
+        "scripts"
       ]
     }
   ],
@@ -374,18 +404,8 @@
       "to": "mcptoolshop_rnd"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
-    {
-      "into": true,
-      "place": "entries/",
-      "sources": [
-        "entries/_template.md"
-      ],
-      "writers": [
-        "mcptoolshop_rnd/cli.py"
-      ]
-    },
     {
       "into": true,
       "place": "experiments/charts/",
@@ -491,12 +511,6 @@
       ]
     },
     {
-      "place": "instruments/",
-      "writers": [
-        "mcptoolshop_rnd/cli.py"
-      ]
-    },
-    {
       "block": true,
       "place": "licences/registry.json",
       "writers": [
@@ -517,16 +531,15 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-30T18:45:38.207Z",
+  "generatedAt": "2026-12-07T18:58:39.177Z",
   "limits": [
-    "12 imports could not be resolved: `experiments/data-designer/tests/test_lockdown.py` imports `egress`, which is no module on its import path and no declared dependency; `experiments/data-designer/tests/test_lockdown.py` imports `studio_lock`, which is no module on its import path and no declared dependency; `experiments/distill-ladder/make_ladder_v2.py` imports a path built at run time; and 9 more.",
-    "28 writes and 36 reads use paths built at run time and are not named here.",
+    "13 imports could not be resolved: `experiments/data-designer/tests/test_lockdown.py` imports `egress`, which is no module on its import path and no declared dependency; `experiments/data-designer/tests/test_lockdown.py` imports `studio_lock`, which is no module on its import path and no declared dependency; `experiments/distill-ladder/make_ladder_v2.py` imports a path built at run time; and 10 more.",
+    "31 writes and 41 reads use paths built at run time and are not named here.",
     "7 writes go to places this repository does not track, so they are not listed as generated.",
-    "45 writes and 140 reads go to a path their caller passes, not to this repository.",
+    "37 writes and 140 reads go to a path their caller passes, not to this repository.",
     "18 reads go to the directory the command is run in, not to this repository.",
-    "2 reads go to the directory the command is run in or a path their caller passes, not to this repository.",
+    "3 reads go to the directory the command is run in or a path their caller passes, not to this repository.",
     "2 reads go to the home directory (.claude/), not to this repository.",
-    "4 files belong to no part: scripts/colab/collect_windows.py, scripts/colab/probe.py, scripts/colab/rates.sh and 1 more.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -545,48 +558,38 @@
     "questions": "questions",
     "rnd": "rnd",
     "root": "the repository root",
+    "scripts": "scripts",
     "site": "site",
     "tests": "tests"
   },
-  "parts": 16,
+  "parts": 17,
   "readers": [
-    {
-      "readers": [
-        "experiments/embeddinggemma-2/harness/build_corpus.py"
-      ],
-      "target": "entries/",
-      "tests": 2
-    },
     {
       "readers": [],
       "target": "experiments/charts/"
-    },
-    {
-      "readers": [
-        "experiments/embeddinggemma-2/harness/build_corpus.py"
-      ],
-      "target": "instruments/"
     }
   ],
   "repo": "mcp-tool-shop-org/rnd",
   "sequences": [],
-  "startDoor": "pyproject.toml#rnd",
+  "startDoor": ".github/workflows/ci.yml",
   "startHere": [
+    ".github/workflows/ci.yml",
+    "mcptoolshop_rnd/__main__.py",
     "mcptoolshop_rnd/cli.py",
-    "entries/",
-    "experiments/embeddinggemma-2/harness/build_corpus.py"
+    "mcptoolshop_rnd/catalog.py",
+    "mcptoolshop_rnd/frontmatter.py"
   ],
-  "startReason": "This path follows rnd (a command people run) from its entry, since CI runs only tests and checks.",
   "summary": "The studio research bench: Markdown entries with tiered sources and checked claims, rig experiments, an instrument registry and rated catalogues, indexed and searched by the rnd CLI (Python, standard library only).",
   "summaryFrom": "person",
   "testFiles": 64,
   "testedBy": {
     "experiments": 7,
     "mcptoolshop_rnd": 23,
-    "rnd": 1
+    "rnd": 9,
+    "scripts": 2
   },
-  "testedCodeParts": 3,
-  "unnamedWrites": 28,
+  "testedCodeParts": 4,
+  "unnamedWrites": 31,
   "unread": [
     {
       "into": true,
@@ -733,5 +736,5 @@
     "the repository root holds only shell files, which this map does not read, so whether a test touches it cannot be seen.",
     "5 test files run in no workflow: experiments/cuda-graphs/test_graphed_heads.py, experiments/data-designer/tests/test_lockdown.py, experiments/interlock-relay/stage1/test_analyze.py and 2 more."
   ],
-  "written": 19
+  "written": 17
 }

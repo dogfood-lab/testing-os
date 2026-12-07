@@ -32,11 +32,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "769506914bd9a90ca5ae86c9535e7bdb30cab0e936d726830e4d2fb1be0984a4",
+          "hash": "7642b03ef5309c27986f1a6a4e9247907a3e16e87bb5108c6fc04c55288e196d",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "e5e97fe7a36c80cce29d5dfef1ce0e2b9301ed82cec7c8930bac4e5b1789496e",
+          "hash": "99f52489175a2e17fcd4d7dc5dcdfdf6bfd482932b7bfc37e84cda64612a3c78",
           "path": ".github/workflows/daily-refresh.yml"
         },
         {
@@ -44,12 +44,16 @@
           "path": ".github/workflows/desktop-ci.yml"
         },
         {
-          "hash": "7ab51e6a32fc6acb26e04ec96fc20c145adbc3231c0e333d2e98577c53b922f6",
+          "hash": "31041c55cafb12e0e628b3b1a1aee209d402bfab4a0bc228fa217f9e6955370c",
           "path": ".github/workflows/pages.yml"
         },
         {
           "hash": "87cc155d3973367a640e6db2b85b3236222f6978d3b3f4003b7f098f1368c581",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "6b60423bca87dea2c81aeec01bea27c2282a9fff6bde9d14555c6527b3df1d30",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -469,7 +473,7 @@
           "path": "package-lock.json"
         },
         {
-          "hash": "ac1ba6436258ff22c18df27f516699d42498965b0a2b568d8fc52b9b1acd626b",
+          "hash": "6c49df12b8d0725c2773f63ba985a3c55b228553b17df8b389e03296816cc8ed",
           "path": "package.json"
         },
         {
@@ -601,7 +605,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "610292962670292e4bc2041946cb4d16dbed35466f75444389232ce2f6c03d2b",
+          "hash": "bf6e3db9ee2845cfcdbb94103bf09766f1dac7ec24bed77e3578d5297de650b1",
           "path": "site/package-lock.json"
         },
         {
@@ -3580,7 +3584,7 @@
   ],
   "doors": [
     {
-      "checksCount": 0,
+      "checksCount": 1,
       "commands": [
         {
           "dir": "",
@@ -3621,6 +3625,14 @@
             "npm"
           ],
           "step": "6"
+        },
+        {
+          "dir": "",
+          "job": "build-test",
+          "programs": [
+            "npm"
+          ],
+          "step": "7"
         }
       ],
       "elsewhere": [],
@@ -3677,6 +3689,14 @@
       ],
       "readers": [],
       "runs": [
+        {
+          "directory": true,
+          "job": "build-test",
+          "matched": true,
+          "path": "src/",
+          "runKind": "checks",
+          "via": "tsc tsconfig.json"
+        },
         {
           "job": "build-test",
           "matched": true,
@@ -3755,7 +3775,7 @@
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 11,
+      "runsCount": 12,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -3866,13 +3886,11 @@
           "dir": "",
           "job": "persist",
           "programs": [
-            "1",
             "cp",
             "echo",
-            "git",
-            "grep"
+            "git"
           ],
-          "step": "Commit fresh stats back to repo"
+          "step": "Publish fresh stats to the data branch"
         }
       ],
       "elsewhere": [],
@@ -3979,7 +3997,8 @@
         "contents:write",
         "issues:write"
       ],
-      "pushes": true,
+      "pushes": false,
+      "pushesForReview": true,
       "reach": [
         {
           "boundary": "site",
@@ -4172,7 +4191,7 @@
       ],
       "triggers": [
         {
-          "cron": "0 6 * * *",
+          "cron": "0 6 * * 1",
           "event": "schedule"
         },
         {
@@ -4701,13 +4720,11 @@
           "dir": "",
           "job": "persist",
           "programs": [
-            "1",
             "cp",
             "echo",
-            "git",
-            "grep"
+            "git"
           ],
-          "step": "Commit fresh stats back to repo"
+          "step": "Publish fresh stats to the data branch"
         }
       ],
       "elsewhere": [],
@@ -4719,7 +4736,8 @@
             "deploy",
             "persist"
           ],
-          "pushes": true,
+          "pushes": false,
+          "pushesForReview": true,
           "sends": [
             "deploysPages"
           ],
@@ -5354,6 +5372,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "19 22 * * 1",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "entry": "src/index.ts",
       "file": "package.json",
       "kind": "package",
@@ -5449,10 +5536,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "a5ef1debbd6d9a54e3b2c1de0eddcad7196b5035",
-    "tracked": 142
+    "commit": "085947e969d6e62565624b298ad298d065c2d115",
+    "tracked": 143
   },
   "landings": [
     {
@@ -5948,7 +6035,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.1",
-      "version": "7.4.1",
+      "version": "7.4.13",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -5982,6 +6069,7 @@
       "version": null
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [

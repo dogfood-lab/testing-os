@@ -252,7 +252,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "ad918836b65ddcb36a5736410a900cd7d944da7626c561dea69a82e9f35a29a4",
+          "hash": "7f9a62ad2199c70ed7570ba0f948105069be49cd19148358c2b49d61455ad952",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -266,6 +266,10 @@
         {
           "hash": "3726794018888b9422547e4fa437fec92facfd7ea7fee59240f7f5e21545be1b",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "c3f89ee4fe2d9453f6e09faa23dc27cf60c8b64b7da5a170b833f2ba8bb35fbb",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -948,25 +952,25 @@
           "failurePaths": [
             {
               "kind": "catch",
-              "line": 38
+              "line": 40
             },
             {
               "in": "handleToolCall",
               "kind": "catch",
-              "line": 96
+              "line": 121
             },
             {
               "in": "startServer",
               "kind": "catch",
-              "line": 161
+              "line": 186
             },
             {
               "in": "startServer",
               "kind": "catch",
-              "line": 169
+              "line": 194
             }
           ],
-          "hash": "2cf1b8c5f75480a5cbac023818d6884fb80296dedefef7b5cbfb4cb7b6e33512",
+          "hash": "3a95a6b0cf6c75ae30e16de04ce82328bad4c4cdd7bf8e60efe8a741ef40e554",
           "importsFiles": [
             "cli/front-door/standard.mjs",
             "cli/front-door/verify.mjs"
@@ -977,7 +981,7 @@
               "calls": [
                 {
                   "branch": "name === 'front_door_verify'",
-                  "line": 95,
+                  "line": 120,
                   "name": "verify",
                   "target": {
                     "file": "cli/front-door/verify.mjs"
@@ -985,7 +989,7 @@
                 },
                 {
                   "branch": "name === 'front_door_standard'",
-                  "line": 110,
+                  "line": 135,
                   "name": "renderStandard",
                   "target": {
                     "file": "cli/front-door/standard.mjs"
@@ -1001,7 +1005,7 @@
               "calls": [
                 {
                   "branch": "name === 'front_door_verify'",
-                  "line": 95,
+                  "line": 120,
                   "name": "verify",
                   "target": {
                     "file": "cli/front-door/verify.mjs"
@@ -1010,7 +1014,7 @@
                 },
                 {
                   "branch": "name === 'front_door_standard'",
-                  "line": 110,
+                  "line": 135,
                   "name": "renderStandard",
                   "target": {
                     "file": "cli/front-door/standard.mjs"
@@ -1636,7 +1640,7 @@
           "path": "AGENTS.md"
         },
         {
-          "hash": "a5ca803a6d383a03808e1048688353f03fd16cd7ed44cfbb8d7816e4425e41c5",
+          "hash": "1e846146ee04df4758bc9d993e4cc0ab74eed9929f8f086aa0f11848a43fae00",
           "path": "CHANGELOG.md"
         },
         {
@@ -1664,7 +1668,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "338de72f49bb807ae3a7adf162e49717871772603052d219e530d14a4cb8e2d0",
+          "hash": "bbd3f23e9dfe7af9c43774ce41a0ac0c3e70baf148cdade1995021f4b067736c",
           "path": "README.md"
         },
         {
@@ -1696,11 +1700,11 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "9cc4474e4a81637600c6257215302b6688d2ca4edd71919a41156bede79c3864",
+          "hash": "c204dfcf487cf7ded0f975c8b1fecbbc10e488e8e476502e8f2b0acefddea6fe",
           "path": "package-lock.json"
         },
         {
-          "hash": "5d22d3764e499165a84ee9ae9a4f90a4c96a4a9cfefb6de21fd6a482a82f0999",
+          "hash": "ea574f801e3a380875854e96e1ed368bf7450ef5245a44ad8472014818c99efd",
           "path": "package.json"
         },
         {
@@ -1784,7 +1788,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "07b46126b83f8996e5b27f667caf47f6497ef71257d2beae84dab35d97617615",
+          "hash": "a11d14c66c1c44cf56a1125dc7ad2ff2304bb1dc7ea38ef952b350731d506358",
           "path": "site/package-lock.json"
         },
         {
@@ -3372,7 +3376,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "ed5f41b98abd3a86b7820a2df6195d8054d87db3b6fc6b6d40c8663a5a88d867",
+          "hash": "5919ccc9c7d6e4fe1803504f8ea931616d1d74c3e6076272052cde18095aceea",
           "importNames": [
             {
               "form": "import",
@@ -4605,6 +4609,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "47 16 * * 5",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "entry": "types/config.ts",
       "file": "package.json",
       "kind": "package",
@@ -4835,10 +4908,10 @@
       "to": "lib"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "b9b9dc2923987b69215169e5eb1cd192f788c24d",
-    "tracked": 269
+    "commit": "f72fbb8e67cfe791c5dc3ff17bf10f8bba28814b",
+    "tracked": 270
   },
   "landings": [
     {
@@ -5272,7 +5345,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.2.0"
+      "version": "2.2.1"
     },
     {
       "name": "site",
@@ -5350,7 +5423,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": ">=5.0.0",
-      "version": "7.4.1",
+      "version": "7.4.13",
       "versionFrom": "package-lock.json"
     },
     {
@@ -5400,7 +5473,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.1",
-      "version": "7.3.1",
+      "version": "7.4.13",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -5454,6 +5527,7 @@
       "version": null
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [
@@ -5464,7 +5538,7 @@
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
       "repository": "https://github.com/mcp-tool-shop-org/site-theme",
-      "version": "2.2.0"
+      "version": "2.2.1"
     }
   ],
   "submodules": [],

@@ -9,12 +9,16 @@
       "externals": 0,
       "files": [
         {
-          "hash": "c447f373dac3ee4c47d675443216e8ba0ce4f1e3b702241e7780e3951d21b5d6",
+          "hash": "f40dd3be2659ac1265b7216bc827e89ccc167077b1a408486cc4578f5193f096",
           "path": ".github/workflows/ci.yml"
         },
         {
           "hash": "6f8225955d15941fce5f2607c9df014424e7f4fb49468a826058416843b29fd6",
           "path": ".github/workflows/pages.yml"
+        },
+        {
+          "hash": "1c8732363979487250e54b3db122f4361e0500dbf16f805cb2214dabe8bc7aa0",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -763,11 +767,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "5a6da7178c7895e8b1ee22dbe98268dc48712e97225ee2d19c4bda793e0442ea",
+          "hash": "8ad0d770482d115386083542b633dd280f7bbfd68118dc3ff847467f488194b2",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "9c39e620ebae2c5718ecd8c6188bd3451409a614ec8f5308dc15d5fd886e5b91",
+          "hash": "81bf68cc6becff5cca0ad7443d6ad655881506040718815f3bef048f2c9dd43e",
           "path": "site/package.json"
         },
         {
@@ -9696,6 +9700,7 @@
             "scripts/colab/vm_udlab.py"
           ],
           "path": "tests/test_colab_launcher.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -9713,6 +9718,7 @@
             "src/udlab_generator/render.py"
           ],
           "path": "tests/test_constraint_table.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -9870,6 +9876,7 @@
             "src/udlab_generator/world.py"
           ],
           "path": "tests/test_generator.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -9892,6 +9899,7 @@
             "src/udlab_generator/render.py"
           ],
           "path": "tests/test_stage3_fix1.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -9915,6 +9923,7 @@
             "src/udlab_generator/render.py"
           ],
           "path": "tests/test_stage4_shape_fault.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -9940,6 +9949,7 @@
             "src/udlab_generator/world.py"
           ],
           "path": "tests/test_stage4_shape_plan.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -9996,6 +10006,7 @@
             "src/udlab_generator/stage5_pipeline.py"
           ],
           "path": "tests/test_stage5_pipeline.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -10033,6 +10044,7 @@
             "src/udlab_generator/cli.py"
           ],
           "path": "tests/test_stage5_rewrite.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -10051,6 +10063,7 @@
             "src/udlab_generator/render.py"
           ],
           "path": "tests/test_stage5_sentence_index.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -10086,6 +10099,7 @@
             "src/udlab_generator/cli.py"
           ],
           "path": "tests/test_stage5_templates.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -10431,6 +10445,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "7 3 * * 4",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "file": "pyproject.toml",
       "kind": "command",
       "landings": [],
@@ -10484,10 +10567,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "ee5f624ff96a16638e38d355dcfb5556f7a619d6",
-    "tracked": 86
+    "commit": "3a655b92af3229c0c8d5090f6d4f1642423e3364",
+    "tracked": 87
   },
   "landings": [
     {
@@ -11008,8 +11091,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.3.1",
-      "version": "7.4.1",
+      "range": "^7.4.14",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -11023,6 +11106,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],

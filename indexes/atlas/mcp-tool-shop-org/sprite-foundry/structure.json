@@ -9,12 +9,16 @@
       "externals": 0,
       "files": [
         {
-          "hash": "06fa8f225c55e0ec9d824d60521a8043e4c85708d94872a075c95ebcf6d610db",
+          "hash": "4915acf86d8ec25730fb6e70541f0d0a6e027bec3078c8bdb702bc257dac37ac",
           "path": ".github/workflows/ci.yml"
         },
         {
           "hash": "93dc62c74dfddae3a1dc3291b236a3e266cc0f9963100f2967357b3f3833b310",
           "path": ".github/workflows/pages.yml"
+        },
+        {
+          "hash": "90572d92a81fe740bc827a5f7b7b3daa579cabbdc3d3fc7c1beea3f8c785414e",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -368,6 +372,7 @@
             "3d-prerender/texture_patch_region.py"
           ],
           "path": "3d-prerender/test_texture_patch_region.py",
+          "pytestStyle": true,
           "sequences": [
             {
               "calls": [
@@ -3465,7 +3470,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "d312e6a4ec4356805c9fdfb89de403b38dfee6a245a173564fd13f9c2d702e15",
+          "hash": "b16cad2daa32fb933406257a4fef9c59387efe0b449583c63711b92999a2ea8c",
           "path": "site/package-lock.json"
         },
         {
@@ -3710,6 +3715,7 @@
             "foundry/cli.py"
           ],
           "path": "tests/test_cli_parser.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3726,6 +3732,7 @@
             "foundry/db.py"
           ],
           "path": "tests/test_db_helpers.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3742,6 +3749,7 @@
             "foundry/db.py"
           ],
           "path": "tests/test_db_lineage.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3757,6 +3765,7 @@
             "foundry/db.py"
           ],
           "path": "tests/test_db_migration.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3779,6 +3788,7 @@
             "foundry/db.py"
           ],
           "path": "tests/test_db_transitions.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3803,6 +3813,7 @@
             "foundry/decisions.py"
           ],
           "path": "tests/test_decisions.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3818,7 +3829,8 @@
             "foundry/__init__.py",
             "foundry/cli.py"
           ],
-          "path": "tests/test_export.py"
+          "path": "tests/test_export.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -3844,6 +3856,7 @@
             "pipeline/foundry_ingest.py"
           ],
           "path": "tests/test_ingest.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3872,6 +3885,7 @@
             "foundry/mechanical.py"
           ],
           "path": "tests/test_mechanical.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -4291,6 +4305,75 @@
       "usesWorkflowToken": false
     },
     {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "19 1 * * 6",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
       "app": "game",
       "checksCount": 0,
       "commands": [],
@@ -4363,10 +4446,10 @@
       "to": "pipeline"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "1395a653696d10d32afa9e1781b8c96b01e72f13",
-    "tracked": 203
+    "commit": "1d7349c5b7970ae2bbba871b6f28a29db758c160",
+    "tracked": 204
   },
   "landings": [
     {
@@ -5036,7 +5119,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.3",
-      "version": "7.3.3",
+      "version": "7.4.13",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -5056,10 +5139,11 @@
       "name": "vite",
       "purl": "pkg:npm/vite",
       "range": "^8.0.3",
-      "version": "8.3.0",
+      "version": "8.4.0",
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],

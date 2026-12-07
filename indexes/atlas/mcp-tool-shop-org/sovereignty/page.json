@@ -98,40 +98,38 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 53,
+      "added": 1,
       "assigned": 0,
-      "changed": 30,
+      "changed": 10,
       "moved": 0,
-      "parts": 8,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "landing",
-        "sentence": "app/package-lock.json is now read by tests/test_tauri_versions_in_step.py.",
+        "kind": "door",
+        "sentence": "CI's schedule trigger now also names `0 14 * * 1` and no longer names `0 14 * * *`.",
         "subjects": [
-          "app/package-lock.json",
-          "tests/test_tauri_versions_in_step.py"
+          ".github/workflows/ci.yml"
         ]
       },
       {
-        "kind": "landing",
-        "sentence": "app/src-tauri/Cargo.lock is now also read by tests/test_tauri_versions_in_step.py.",
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`19 12 * * 6`), Saturday at 12:19 UTC; or by hand. It runs no file this map can see.",
         "subjects": [
-          "app/src-tauri/Cargo.lock",
-          "tests/test_tauri_versions_in_step.py"
+          ".github/workflows/scorecard.yml"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "53 files added and 30 changed content, across 8 parts.",
+        "sentence": "1 file added and 10 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "fc1d04269cea3fee90a48b16bcc81cad29067e07",
-      "generatedAt": "2026-11-13T16:13:01.413Z"
+      "commit": "eb6c5e619b497a9cca5bfa7e078d53496a91150a",
+      "generatedAt": "2026-12-05T18:42:10.562Z"
     },
     "unchanged": false
   },
@@ -157,9 +155,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "f20f8481762647b45717b48f51b2027ad1cc8a22",
+  "commit": "eb7acc9b888838ac777b58574285fe911b010d2c",
   "defaultBranch": "main",
-  "derived": "14 parts, mostly Python (125 files), TypeScript (61), JavaScript (21), CSS (19), Rust (6), shell (5), HTML (4) and Astro (2). Work enters through 8 doors; the busiest is CI, which reaches 11 parts. It publishes to PyPI, @mcptoolshop/sovereignty to npm, and a container image. It deploys a site to GitHub Pages. People run sov and sovereignty. People install the sov-tauri-shell desktop app.",
+  "derived": "14 parts, mostly Python (125 files), TypeScript (61), JavaScript (21), CSS (19), Rust (6), shell (5), HTML (4) and Astro (2). Work enters through 9 doors; the busiest is CI, which reaches 11 parts. It publishes to PyPI, @mcptoolshop/sovereignty to npm, and a container image. It deploys a site to GitHub Pages. People run sov and sovereignty. People install the sov-tauri-shell desktop app.",
   "doors": [
     {
       "checks": [],
@@ -282,7 +280,7 @@
       "triggers": [
         "on a pull request",
         "on a push touching 12 paths",
-        "on a schedule (`0 14 * * *`)",
+        "on a schedule (`0 14 * * 1`), Monday at 14:00 UTC",
         "or by hand"
       ],
       "untracked": "app/src-tauri/gen/schemas, which is not tracked"
@@ -492,6 +490,29 @@
       "checks": [],
       "checksCount": 0,
       "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`19 12 * * 6`), Saturday at 12:19 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
       "file": "pyproject.toml",
       "id": "pyproject.toml#sov",
       "kind": "command",
@@ -628,7 +649,7 @@
       "to": "sov_transport"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "place": "assets/print/source/print-bundle.js",
@@ -637,7 +658,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-30T18:47:05.692Z",
+  "generatedAt": "2026-12-07T19:01:01.743Z",
   "limits": [
     "37 import sites name a declared dependency that shares its name with a local module (xrpl); they are read as the dependency, which is not in this repository.",
     "3 imports could not be resolved: `assets/print/source/render.mjs` imports `puppeteer-core`, which is not declared; `assets/print/source/vendor/react-dom.production.min.js` imports `react`, which is not declared; `sov_cli/main.py` imports a path built at run time.",

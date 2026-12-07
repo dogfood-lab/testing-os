@@ -21,16 +21,20 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "9cb2bebb83d0180462bab990168796177a88f35e2bf999ffaefe573728852ad5",
+          "hash": "3e980802590eb60227593fd30c5fab3b3f8a1d5765efb25732ecc764d6df7e58",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "366369cfe5b2c95aeb6ea8ae1478c088162a20ebde59982cc5f7e645e559401c",
+          "hash": "39a4c15437eaa34878f156133850f56c90677df524374e3cc51827e1a80493a9",
           "path": ".github/workflows/pages.yml"
         },
         {
           "hash": "9d977afc62d138f99d8f80e0b2a5f5a9d723c0bb6cf5c3dc0acb8776759564d9",
           "path": ".github/workflows/publish.yml"
+        },
+        {
+          "hash": "85319a681e28bd92e37e1efed0671f2ac5ba05e022f440695d60aa559c874230",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -2497,11 +2501,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "022b76bb7f9550faf75975fd6af7e4c75680cef907d3fabc46d4ec88410f6e8a",
+          "hash": "455b6f483979b0c1c09db5bc1f72dfa890df1a2b2f51b87e7b9d18d633e5716a",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "c1a30f1c6d1e4abe8b46397f48f1743b845830c8eef2b56231fe4d25f16b9e83",
+          "hash": "a08a85e2ef6a8d413ac538abab2b106f5c1e96ebe183787d4fdc683bb248f4da",
           "path": "site/package.json"
         },
         {
@@ -2819,6 +2823,7 @@
             "comfy_headless/workflows.py"
           ],
           "path": "tests/test_addressing.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2834,6 +2839,7 @@
             "comfy_headless/exceptions.py"
           ],
           "path": "tests/test_audio_profile.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2841,7 +2847,8 @@
           "importsFiles": [
             "comfy_headless/cleanup.py"
           ],
-          "path": "tests/test_cleanup.py"
+          "path": "tests/test_cleanup.py",
+          "pytestStyle": true
         },
         {
           "hash": "72c5e55922026cd272ade8b0488c3758426697668ff78b786220b2422896de10",
@@ -2853,7 +2860,8 @@
             "comfy_headless/__init__.py",
             "comfy_headless/cleanup.py"
           ],
-          "path": "tests/test_cleanup_extended.py"
+          "path": "tests/test_cleanup_extended.py",
+          "pytestStyle": true
         },
         {
           "hash": "f42291e0e0e4e6e242d9c1fa5cb726e14539960f8a69710f2691f811aa1d68b0",
@@ -2862,6 +2870,7 @@
             "comfy_headless/exceptions.py"
           ],
           "path": "tests/test_client.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2871,6 +2880,7 @@
             "comfy_headless/exceptions.py"
           ],
           "path": "tests/test_client_coverage.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2881,6 +2891,7 @@
             "comfy_headless/retry.py"
           ],
           "path": "tests/test_client_generation.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2900,6 +2911,7 @@
             "comfy_headless/video.py"
           ],
           "path": "tests/test_client_upload.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2912,7 +2924,8 @@
             "comfy_headless/__init__.py",
             "comfy_headless/config.py"
           ],
-          "path": "tests/test_config.py"
+          "path": "tests/test_config.py",
+          "pytestStyle": true
         },
         {
           "hash": "be782d32d618fe32b0634b77997b221f7ac89612bf7fda241dcbe68180ac4963",
@@ -2921,6 +2934,7 @@
             "comfy_headless/config.py"
           ],
           "path": "tests/test_config_extended.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2950,6 +2964,7 @@
             "comfy_headless/workflows.py"
           ],
           "path": "tests/test_error_paths.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2957,7 +2972,8 @@
           "importsFiles": [
             "comfy_headless/exceptions.py"
           ],
-          "path": "tests/test_exceptions.py"
+          "path": "tests/test_exceptions.py",
+          "pytestStyle": true
         },
         {
           "hash": "9cec905e67b33ce8fdfdbc9fce872bd734c45f40edeab6d9ff2528abeb298c60",
@@ -2970,6 +2986,7 @@
             "comfy_headless/exceptions.py"
           ],
           "path": "tests/test_exceptions_extended.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2983,6 +3000,7 @@
             "comfy_headless/feature_flags.py"
           ],
           "path": "tests/test_feature_flags_extended.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3005,6 +3023,7 @@
             "comfy_headless/workflows.py"
           ],
           "path": "tests/test_fuzz.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3012,7 +3031,8 @@
           "importsFiles": [
             "comfy_headless/health.py"
           ],
-          "path": "tests/test_health.py"
+          "path": "tests/test_health.py",
+          "pytestStyle": true
         },
         {
           "hash": "37f93e0b11508ccc0ab50e0c7e1310caf9e71b68e62d6843eae61df9118b6f4c",
@@ -3024,21 +3044,24 @@
             "comfy_headless/__init__.py",
             "comfy_headless/health.py"
           ],
-          "path": "tests/test_health_extended.py"
+          "path": "tests/test_health_extended.py",
+          "pytestStyle": true
         },
         {
           "hash": "ab201d58d5dd08be415ddb5167986335bba1ac09275e8ea13de2543d5d44b2c1",
           "importsFiles": [
             "comfy_headless/help_system.py"
           ],
-          "path": "tests/test_help_system.py"
+          "path": "tests/test_help_system.py",
+          "pytestStyle": true
         },
         {
           "hash": "32670b726bf83f73c6b748255d5b175d02eee42f23510067d5b28bf711cd2426",
           "importsFiles": [
             "comfy_headless/http_client.py"
           ],
-          "path": "tests/test_http_client.py"
+          "path": "tests/test_http_client.py",
+          "pytestStyle": true
         },
         {
           "hash": "bece74c73704907982e31e1b0823d0abe1de97abb49f861ddee2eeb994af6937",
@@ -3053,6 +3076,7 @@
             "comfy_headless/http_client.py"
           ],
           "path": "tests/test_http_client_extended.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3068,6 +3092,7 @@
             "comfy_headless/inference.py"
           ],
           "path": "tests/test_inference.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3077,6 +3102,7 @@
             "comfy_headless/feature_flags.py"
           ],
           "path": "tests/test_init_extended.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3103,21 +3129,24 @@
             "comfy_headless/video.py",
             "comfy_headless/workflows.py"
           ],
-          "path": "tests/test_integration.py"
+          "path": "tests/test_integration.py",
+          "pytestStyle": true
         },
         {
           "hash": "bc483db5574583e516adda308abf0d0be6c8e8e971e92a1259592b0acfe3fc96",
           "importsFiles": [
             "comfy_headless/intelligence.py"
           ],
-          "path": "tests/test_intelligence.py"
+          "path": "tests/test_intelligence.py",
+          "pytestStyle": true
         },
         {
           "hash": "c23c94cfc6d627a64d4383d899a728c0990f206ca5547466d9070821284d60a8",
           "importsFiles": [
             "comfy_headless/intelligence.py"
           ],
-          "path": "tests/test_intelligence_coverage.py"
+          "path": "tests/test_intelligence_coverage.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -3139,6 +3168,7 @@
             "scripts/gen_kb.py"
           ],
           "path": "tests/test_kb.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3152,6 +3182,7 @@
             "comfy_headless/logging_config.py"
           ],
           "path": "tests/test_logging_config_extended.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3166,7 +3197,8 @@
             "comfy_headless/__main__.py",
             "comfy_headless/feature_flags.py"
           ],
-          "path": "tests/test_main.py"
+          "path": "tests/test_main.py",
+          "pytestStyle": true
         },
         {
           "hash": "c62a7fe1178d9b72b8404aca1a8e51df86539ac62cda77e0bacd7c9d67cf984e",
@@ -3176,6 +3208,7 @@
             "comfy_headless/feature_flags.py"
           ],
           "path": "tests/test_main_extended.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3191,6 +3224,7 @@
             "comfy_headless/metadata.py"
           ],
           "path": "tests/test_metadata.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3198,7 +3232,8 @@
           "names": [
             "comfy_headless/http_client.py"
           ],
-          "path": "tests/test_optional_dep_annotations.py"
+          "path": "tests/test_optional_dep_annotations.py",
+          "pytestStyle": true
         },
         {
           "hash": "d31db8827917aa451c5281b3469bcb92a449d6e5d9012cd7b200ad8c6181ab92",
@@ -3225,6 +3260,7 @@
             "comfy_headless/workflows.py"
           ],
           "path": "tests/test_profile_contract.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3249,7 +3285,8 @@
             "comfy_headless/video.py",
             "comfy_headless/workflows.py"
           ],
-          "path": "tests/test_property_based.py"
+          "path": "tests/test_property_based.py",
+          "pytestStyle": true
         },
         {
           "hash": "edca1366b2ff8baa435e2e9cb55cbdca212ee768cd3803e2493c82d8d971470c",
@@ -3262,6 +3299,7 @@
             "comfy_headless/retry.py"
           ],
           "path": "tests/test_retry.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3275,6 +3313,7 @@
             "comfy_headless/retry.py"
           ],
           "path": "tests/test_retry_extended.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3288,6 +3327,7 @@
             "comfy_headless/secrets.py"
           ],
           "path": "tests/test_secrets_extended.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3309,6 +3349,7 @@
             "comfy_headless/websocket_client.py"
           ],
           "path": "tests/test_security_features.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3317,6 +3358,7 @@
             "comfy_headless/websocket_client.py"
           ],
           "path": "tests/test_security_limits.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3325,6 +3367,7 @@
             "comfy_headless/workflows.py"
           ],
           "path": "tests/test_snapshots.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3335,7 +3378,8 @@
           "names": [
             "comfy_headless/__init__.py"
           ],
-          "path": "tests/test_test_runner_ui.py"
+          "path": "tests/test_test_runner_ui.py",
+          "pytestStyle": true
         },
         {
           "hash": "55e6bd93884b9f952fc71f6893c1e211cdeb1f23755251be2569fcfd970993c3",
@@ -3343,7 +3387,8 @@
             "comfy_headless/theme.py",
             "comfy_headless/ui.py"
           ],
-          "path": "tests/test_theme.py"
+          "path": "tests/test_theme.py",
+          "pytestStyle": true
         },
         {
           "hash": "ace8399ef4a09ab3d0ce371b992327660e6e37b7c0009f1095a2ce3ede944662",
@@ -3351,6 +3396,7 @@
             "comfy_headless/three_d.py"
           ],
           "path": "tests/test_three_d.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3358,7 +3404,8 @@
           "importsFiles": [
             "comfy_headless/ui.py"
           ],
-          "path": "tests/test_ui.py"
+          "path": "tests/test_ui.py",
+          "pytestStyle": true
         },
         {
           "hash": "2baa75903fc33e6c2b11621d50d9aa1354fe5d504d43832a0007ff45943bf231",
@@ -3371,6 +3418,7 @@
             "comfy_headless/validation.py"
           ],
           "path": "tests/test_validation.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3379,6 +3427,7 @@
             "comfy_headless/video.py"
           ],
           "path": "tests/test_video.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3394,6 +3443,7 @@
             "comfy_headless/video.py"
           ],
           "path": "tests/test_video_coverage.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3407,6 +3457,7 @@
             "comfy_headless/websocket_client.py"
           ],
           "path": "tests/test_websocket_client.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3422,6 +3473,7 @@
             "comfy_headless/websocket_client.py"
           ],
           "path": "tests/test_websocket_extended.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3429,7 +3481,8 @@
           "importsFiles": [
             "comfy_headless/workflows.py"
           ],
-          "path": "tests/test_workflows.py"
+          "path": "tests/test_workflows.py",
+          "pytestStyle": true
         }
       ],
       "globs": [
@@ -4295,6 +4348,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "53 12 * * 0",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "file": "pyproject.toml",
       "kind": "command",
       "landings": [],
@@ -4353,10 +4475,10 @@
       "to": "scripts"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "e682c208c4c966aa605d6f2e37be935c0926d58c",
-    "tracked": 180
+    "commit": "d324e458c6e42412fb6b36293e5779ed4fae63f4",
+    "tracked": 181
   },
   "landings": [
     {
@@ -4619,8 +4741,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.3.3",
-      "version": "7.3.3",
+      "range": "^7.4.14",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -4634,6 +4756,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],

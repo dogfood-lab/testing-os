@@ -80,16 +80,20 @@
           "path": ".github/release.yml"
         },
         {
-          "hash": "c92502bd9990cd75300fcd7d47500f15d5bbab2de36c6df5f284d807e09fd1a7",
+          "hash": "2c2c8b3e0442e70b888fa321cdd416317e217e4955f3230e103b541e10877e63",
           "path": ".github/workflows/docs-quality.yml"
         },
         {
-          "hash": "22c1f9b9ed760124ea140d17c718efeaa660fb1ee85c2e89ab0899d6606d72a0",
+          "hash": "f652ed8e6b9ca9688cfa132694b3afcb5ebe2aeef56ce8b71bcd3cff4064acbd",
           "path": ".github/workflows/org-guard.yml"
         },
         {
-          "hash": "e770ddbb119d772f6772ae98a084df3cd8185b989f2cbf9e0ab632a9cda852f1",
+          "hash": "3d5bb4e5e7614d7116c95bd59ed0a74c9876ad323efe43e0abd121ed535a4de0",
           "path": ".github/workflows/pages.yml"
+        },
+        {
+          "hash": "66238376ae2c160a49d3d36b015c0cd0241a7088f7c2fb209ebb5699e59482de",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -269,7 +273,7 @@
           "path": "docs/BRANCH_POLICY.md"
         },
         {
-          "hash": "5a2a4baf6dc393e48c15bf9a1618014375ff5ff7c14e427b04a57062bea12eab",
+          "hash": "2ba655c4b31545c01a8abb042bc2a4f53b10137ee4c50eaac8ba7a69e5fbde16",
           "path": "docs/ECOSYSTEM.md"
         },
         {
@@ -293,7 +297,7 @@
           "path": "docs/VERSIONING.md"
         },
         {
-          "hash": "7d8867ead4a6f4fee5e72fdf9fddf1acdd14d07dc451949b80d94a32ea56f713",
+          "hash": "5e8b7f1ff47ebbf29ea5404aef78afcedf1aee8431b80a9aa7bb6835a720ce80",
           "path": "docs/catalog.yaml"
         },
         {
@@ -320,7 +324,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "d00278fa8591d0f91b6e12afcf317c482ed346b0bad171f6f8003388d7def6b8",
+          "hash": "039c3ba0135005ddeba2b2e822924907f282dd41b35dc3ff03f7f0440fd6fc58",
           "path": "profile/README.md"
         }
       ],
@@ -415,11 +419,11 @@
           "path": "SUPPORT.md"
         },
         {
-          "hash": "3eb247d28fbd722cc4d9acfccb904d4babc09ed41d3f6fe037238d9fa559c096",
+          "hash": "24dea7dd2f025ac845a89eed6a88195149722f652dd7b904745fa82723d0d076",
           "path": "llms.txt"
         },
         {
-          "hash": "359f2cc0531de48213fe46bad988f6ba6921faf9985470d959ec77df1feb92dc",
+          "hash": "83ba30650946113b096a1bdba81aa69ae224c5a06f0659be5811b4fe7fab7279",
           "path": "lychee.toml"
         },
         {
@@ -450,20 +454,20 @@
             {
               "in": "getJSON",
               "kind": "catch",
-              "line": 250
+              "line": 254
             },
             {
               "in": "getText",
               "kind": "catch",
-              "line": 253
+              "line": 257
             },
             {
               "in": "main",
               "kind": "catch",
-              "line": 320
+              "line": 324
             }
           ],
-          "hash": "4894d52deb10a8ff6a301d39c232105ef7df67f7d1d3b2bbbc41c2349bfd2374",
+          "hash": "596347b0f403881e4025e8505d6f6f0a3f39239ad6cfdc5899e2ec1752e59bcd",
           "path": "scripts/build-catalog.mjs"
         },
         {
@@ -533,11 +537,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "f90deebe284fd26262e641a5fec63851bc75468940eaeb9c9d1f06025ad3a634",
+          "hash": "11b2321db39b7758eeaf441ca538238a7f47285371fdd96a15de721618279a79",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "f83cfeca1ef10e5afd543f27c3fa059443103f6e576bb947a13ba304fadba457",
+          "hash": "348c94276bdde7e544b1f4b3ec394d1e1c3c606b1348cb7eda9b38fd416fba06",
           "path": "site/package.json"
         },
         {
@@ -864,7 +868,9 @@
           "event": "pull_request",
           "paths": [
             "**/*.md",
+            ".github/workflows/docs-quality.yml",
             "docs/catalog.yaml",
+            "lychee.toml",
             "scripts/**"
           ]
         },
@@ -875,7 +881,9 @@
           "event": "push",
           "paths": [
             "**/*.md",
+            ".github/workflows/docs-quality.yml",
             "docs/catalog.yaml",
+            "lychee.toml",
             "scripts/**"
           ]
         },
@@ -1279,13 +1287,82 @@
         "actions/upload-pages-artifact"
       ],
       "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "41 14 * * 3",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
     }
   ],
   "edges": [],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "6c17449fd78f2404ce8b5155b09e63479230156c",
-    "tracked": 82
+    "commit": "eef0484da3c31d77ac505c781136e037247d33b7",
+    "tracked": 83
   },
   "landings": [
     {
@@ -1777,8 +1854,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.3.3",
-      "version": "7.3.3",
+      "range": "^7.4.7",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -1792,6 +1869,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],

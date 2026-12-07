@@ -1,0 +1,324 @@
+{
+  "boundaries": [
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "010dd12e5530ddffdbd8c129a75af236dc1fa0ab97991078414b8ac90b0ecb9d",
+          "path": ".github/workflows/atlas.yml"
+        },
+        {
+          "hash": "c2bc356468b03ef279d7e2b2519233a0da2d1db8043c9da84a25e082b0ef6a04",
+          "path": ".github/workflows/scorecard.yml"
+        }
+      ],
+      "globs": [
+        ".github/**"
+      ],
+      "importConfidence": "full",
+      "name": ".github",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "e504872a44fe8bda3068a0f3877d84808c4891a066b050f6821e396e91ca6d8d",
+          "path": ".gitignore"
+        },
+        {
+          "hash": "2c71ec234192fa7ef34e62f4d902cf069143b106e953457ebd94f1f27ccd8a96",
+          "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
+          "path": "LICENSE"
+        },
+        {
+          "hash": "fddacaef015433db1376abb884fb721e7be840edcd0a40bcb66427a1cdcc2129",
+          "path": "README.md"
+        },
+        {
+          "hash": "a49d8610b11a99507b828f235d0e21e0a8b0056f2edf7f01aa4288011ea945c7",
+          "path": "SECURITY.md"
+        },
+        {
+          "exports": [
+            "build_parser",
+            "cmd_add",
+            "cmd_list",
+            "cmd_update",
+            "die",
+            "load_rows",
+            "main",
+            "render_md",
+            "write_rows"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 36
+            },
+            {
+              "in": "load_rows",
+              "kind": "except",
+              "line": 75
+            }
+          ],
+          "hash": "aacf65962f2e36b64176e2e1662525ec7deb827f466ec410ce605010061c739a",
+          "path": "chip.py"
+        },
+        {
+          "hash": "f340da5d3648c567154b52dabcdcbc71d621a80e99509339a5151648d1ea9304",
+          "path": "registry.jsonl"
+        },
+        {
+          "hash": "15a15ed387316bb71d51fd14f0b089c2303bd45e1bb6d88c8a60b41f44944453",
+          "path": "registry.md"
+        }
+      ],
+      "globs": [
+        "*"
+      ],
+      "importConfidence": "full",
+      "name": "root",
+      "origin": "mixed",
+      "role": "code",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    }
+  ],
+  "doors": [
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "atlas",
+          "programs": [
+            "npx"
+          ],
+          "step": "Atlas check"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/atlas.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "atlas",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "Atlas",
+      "permissions": [
+        "contents:read"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request",
+          "paths-ignore": [
+            "**/*.md"
+          ]
+        },
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push",
+          "paths-ignore": [
+            "**/*.md"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/setup-node"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "19 8 * * 4",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    }
+  ],
+  "edges": [],
+  "engine": "1.28.0",
+  "generatedFrom": {
+    "commit": "89ef393d6e2a95ebaa47cb796b5025216de7e60f",
+    "tracked": 10
+  },
+  "landings": [
+    {
+      "readers": [
+        {
+          "by": "chip.py",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "chip.py",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "chip.py",
+          "call": "open",
+          "confidence": "ast"
+        }
+      ],
+      "target": "registry.jsonl",
+      "writers": [
+        {
+          "by": "chip.py",
+          "confidence": "ast",
+          "stamps": true
+        }
+      ]
+    },
+    {
+      "readers": [],
+      "target": "registry.md",
+      "writers": [
+        {
+          "by": "chip.py",
+          "confidence": "ast"
+        }
+      ]
+    }
+  ],
+  "overlaps": [],
+  "packageFacts": 1,
+  "submodules": [],
+  "symlinks": [],
+  "testFiles": 0,
+  "unassigned": []
+}

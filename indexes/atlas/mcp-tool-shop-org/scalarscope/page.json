@@ -9,7 +9,7 @@
   ],
   "breaks": [
     {
-      "doors": 5,
+      "doors": 8,
       "importedBy": [],
       "importedByTests": [],
       "kind": "part",
@@ -46,13 +46,13 @@
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-13; no file changed.",
+        "sentence": "Nothing structural changed since 2026-12-07; no file changed.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "51b0464ad98677a4a47686caedde8bcc29c2345f",
-      "generatedAt": "2026-11-13T00:07:40.803Z"
+      "commit": "0bccea38b00717ec9a2cbea9973d2566b556ff52",
+      "generatedAt": "2026-12-07T18:17:26.364Z"
     },
     "unchanged": true
   },
@@ -60,7 +60,7 @@
     {
       "a": "rust/src/open.rs",
       "b": "rust/tests/review_tests.rs",
-      "either": 13,
+      "either": 14,
       "partLabels": [
         "rust",
         "rust"
@@ -116,21 +116,6 @@
       ],
       "relation": "inside",
       "shared": 11
-    },
-    {
-      "a": "rust/src/open.rs",
-      "b": "rust/tests/edge_tests.rs",
-      "either": 14,
-      "partLabels": [
-        "rust",
-        "rust"
-      ],
-      "parts": [
-        "rust",
-        "rust"
-      ],
-      "relation": "inside",
-      "shared": 7
     }
   ],
   "changesTogetherNote": [
@@ -138,9 +123,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 8 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "874ba6abd2a9c49b3cd468c812c687887aac8fae",
+  "commit": "e528b5a316d0d99621307d81c0da72cc9d541a2b",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly C# (181 files), Rust (40), CSS (2), PowerShell (2), TypeScript (2), Astro (1), JavaScript (1), Python (1) and shell (1). Work enters through 7 doors; the busiest is Build and Test, which reaches 4 parts. It deploys a site to GitHub Pages. People run scalarscope.",
+  "derived": "10 parts, mostly C# (181 files), Rust (44), CSS (2), PowerShell (2), TypeScript (2), Astro (1), JavaScript (1), Python (1) and shell (1). Work enters through 11 doors; the busiest is Build and Test, which reaches 4 parts. It deploys a site to GitHub Pages. People run scalarscope. bundle_verify_open, geometry_and_runtrace and open_text are commands built from rust/fuzz (nothing ships them).",
   "doors": [
     {
       "builds": [
@@ -250,7 +235,7 @@
         {
           "boundary": "rust",
           "depth": 0,
-          "files": 37
+          "files": 39
         }
       ],
       "runs": [
@@ -267,6 +252,7 @@
         "rust/tests/bundle_tests.rs",
         "rust/tests/compat_tests.rs",
         "rust/tests/edge_tests.rs",
+        "rust/tests/fuzz_corpus_tests.rs",
         "rust/tests/geometry_delta_tests.rs",
         "rust/tests/history_tests.rs",
         "rust/tests/prefs_tests.rs",
@@ -277,15 +263,16 @@
         "rust/tests/trends_tests.rs",
         "rust/tests/workbench_tests.rs"
       ],
-      "runsCount": 22,
-      "runsMore": 19,
+      "runsCount": 23,
+      "runsMore": 20,
       "sends": [
         "uploads coverage to Codecov"
       ],
       "stages": [],
       "triggers": [
-        "on a pull request",
-        "on a push to main"
+        "on a pull request except when only **/*.md, .gitignore or LICENSE change",
+        "on a push to main except when only **/*.md, .gitignore or LICENSE change",
+        "or by hand"
       ]
     },
     {
@@ -352,6 +339,85 @@
       "checks": [],
       "checksCount": 0,
       "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`19 21 * * 4`), Thursday at 21:19 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "builtFrom": "rust/fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "rust/fuzz/Cargo.toml",
+      "id": "rust/fuzz/Cargo.toml#bundle_verify_open",
+      "kind": "command",
+      "landings": [],
+      "name": "bundle_verify_open",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "rust",
+          "depth": 0,
+          "files": 13
+        }
+      ],
+      "runs": [
+        "rust/fuzz/fuzz_targets/bundle_verify_open.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "rust/fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "rust/fuzz/Cargo.toml",
+      "id": "rust/fuzz/Cargo.toml#geometry_and_runtrace",
+      "kind": "command",
+      "landings": [],
+      "name": "geometry_and_runtrace",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "rust",
+          "depth": 0,
+          "files": 4
+        }
+      ],
+      "runs": [
+        "rust/fuzz/fuzz_targets/geometry_and_runtrace.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
       "example": true,
       "file": "rust/Cargo.toml",
       "id": "rust/Cargo.toml#live_workbench",
@@ -375,6 +441,34 @@
       "sends": [],
       "stages": [],
       "triggers": []
+    },
+    {
+      "builtFrom": "rust/fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "rust/fuzz/Cargo.toml",
+      "id": "rust/fuzz/Cargo.toml#open_text",
+      "kind": "command",
+      "landings": [],
+      "name": "open_text",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "rust",
+          "depth": 0,
+          "files": 25
+        }
+      ],
+      "runs": [
+        "rust/fuzz/fuzz_targets/open_text.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
     },
     {
       "checks": [],
@@ -407,9 +501,9 @@
   "duplicatesLead": null,
   "duplicatesNote": [],
   "edges": [],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-11-16T15:24:56.793Z",
+  "generatedAt": "2026-12-07T19:00:06.602Z",
   "limits": [
     "5 writes and 4 reads use paths built at run time and are not named here.",
     "5 writes and 12 reads go to a path their caller passes, not to this repository.",
@@ -445,10 +539,10 @@
       "from": "rust/src/open.rs"
     }
   ],
-  "startDoor": ".github/workflows/coverage.yml",
+  "startDoor": ".github/workflows/build.yml",
   "startHere": [
-    ".github/workflows/coverage.yml",
-    "rust/src/lib.rs",
+    ".github/workflows/build.yml",
+    "rust/fuzz/fuzz_targets/bundle_verify_open.rs",
     "rust/src/bundle.rs",
     "rust/src/review.rs",
     "rust/src/open.rs",
@@ -456,12 +550,11 @@
     "rust/src/stats.rs",
     "rust/src/readings.rs"
   ],
-  "startReason": "This path follows Coverage, since Build and Test only checks code.",
   "summary": "A review of two machine-learning runs. The app is the Rust program in rust/, packed as an MSIX for the Microsoft Store; src/ holds the earlier .NET MAUI app the Store copy still runs.",
   "summaryFrom": "person",
-  "testFiles": 103,
+  "testFiles": 104,
   "testedBy": {
-    "rust": 21
+    "rust": 22
   },
   "testedCodeParts": 1,
   "unnamedWrites": 5,

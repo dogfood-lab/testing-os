@@ -1,34 +1,37 @@
 # merchant-league: how it works
 
-Mapped at 2026-11-30 from commit 0c44d91 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 9865593 by Atlas 1.28.0.
 
 ## What this is
 
 Merchant League: a slow-turn trading game for 2 to 6 players, played only on the XRPL Testnet. (written by a person)
 
-16 parts, mostly Rust (446 files), JavaScript (5), shell (5), Python (3), CSS (2), TypeScript (2) and Astro (1). Work enters through 11 doors; the busiest is CI, which reaches 13 parts. It deploys a site to GitHub Pages. People run league-eval, league-relay, league-scorer and league-tui. xrpl is a command built from vendor/xrpl-rust (nothing ships it).
+20 parts, mostly Rust (449 files), shell (7), JavaScript (5), Python (3), Astro (2), CSS (2) and TypeScript (2). Work enters through 13 doors; the busiest is CI, which reaches 15 parts. It deploys a site to GitHub Pages. People run league-eval, league-relay, league-scorer, league-steward and league-tui. xrpl is a command built from vendor/xrpl-rust (nothing ships it).
 
-## What changed since 2026-11-30 (ab39143)
+## What changed since 2026-12-07 (3186449)
 
-Nothing structural changed since 2026-11-30; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`13 17 * * 5`), Friday at 17:13 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 1 changed content, across 2 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push to main touching 16 paths; or by hand. Runs scripts/check-audit-allowlist.mjs, scripts/check-audit-allowlist.test.mjs, scripts/check-copy.sh and 107 more; checks crates/league-eval/src/lib.rs, crates/league-eval/src/main.rs, crates/league-gen/src/lib.rs and 5 more.
+1. **CI.** On a pull request; on a push to main touching 18 paths; or by hand. Runs scripts/check-audit-allowlist.mjs, scripts/check-audit-allowlist.test.mjs, scripts/check-copy.sh and 118 more; checks crates/league-eval/src/lib.rs, crates/league-eval/src/main.rs, crates/league-gen/src/lib.rs and 6 more.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-3. **league-tui** (a command people run). Runs crates/league-tui/src/main.rs.
-4. **testnet_qualification_drills** (a command people run with `cargo run --example testnet_qualification_drills`). Runs crates/league-steward/examples/testnet_qualification_drills.rs.
-5. **league-eval** (a command people run). Runs crates/league-eval/src/main.rs.
-6. **league-relay** (a command people run). Runs crates/league-relay/src/main.rs.
-7. **league-scorer** (a command people run). Runs crates/league-scorer/src/main.rs.
-8. **testnet_escrow_expiry** (a command people run with `cargo run --example testnet_escrow_expiry`). Runs crates/league-ledger/examples/testnet_escrow_expiry.rs.
-9. **testnet_proof** (a command people run with `cargo run --example testnet_proof`). Runs crates/league-ledger/examples/testnet_proof.rs.
-10. **testnet_requireauth** (a command people run with `cargo run --example testnet_requireauth`). Runs crates/league-ledger/examples/testnet_requireauth.rs.
-11. **xrpl** (a command built from vendor/xrpl-rust, which nothing ships). Runs vendor/xrpl-rust/src/bin/xrpl.rs.
+3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`13 17 * * 5`), Friday at 17:13 UTC; or by hand. Runs no file this map can see.
+4. **league-steward** (a command people run). Runs crates/league-steward/src/bin/league-steward.rs.
+5. **testnet_qualification_drills** (a command people run with `cargo run --example testnet_qualification_drills`). Runs crates/league-steward/examples/testnet_qualification_drills.rs.
+6. **league-tui** (a command people run). Runs crates/league-tui/src/main.rs.
+7. **league-eval** (a command people run). Runs crates/league-eval/src/main.rs.
+8. **league-relay** (a command people run). Runs crates/league-relay/src/main.rs.
+9. **league-scorer** (a command people run). Runs crates/league-scorer/src/main.rs.
+10. **testnet_escrow_expiry** (a command people run with `cargo run --example testnet_escrow_expiry`). Runs crates/league-ledger/examples/testnet_escrow_expiry.rs.
+11. **testnet_proof** (a command people run with `cargo run --example testnet_proof`). Runs crates/league-ledger/examples/testnet_proof.rs.
+12. **testnet_requireauth** (a command people run with `cargo run --example testnet_requireauth`). Runs crates/league-ledger/examples/testnet_requireauth.rs.
+13. **xrpl** (a command built from vendor/xrpl-rust, which nothing ships). Runs vendor/xrpl-rust/src/bin/xrpl.rs.
 
 ## What happens through CI
 
-1. The workflow runs 6 files in scripts, 20 files in league-core, crates/league-error/ in league-error, 18 files in league-eval, 10 files in league-gen, and 54 files in 27 more places; it checks crates/league-eval/src/lib.rs and crates/league-eval/src/main.rs in league-eval, crates/league-gen/src/lib.rs in league-gen, crates/league-relay/src/lib.rs and crates/league-relay/src/main.rs in league-relay, crates/league-scorer/src/lib.rs and crates/league-scorer/src/main.rs in league-scorer, and crates/league-steward/src/lib.rs.
+1. The workflow runs 6 files in scripts, 21 files in league-core, crates/league-error/ in league-error, 21 files in league-eval, 10 files in league-gen, and 61 files in 10 more parts; it checks crates/league-eval/src/lib.rs and crates/league-eval/src/main.rs in league-eval, crates/league-gen/src/lib.rs in league-gen, crates/league-relay/src/lib.rs and crates/league-relay/src/main.rs in league-relay, crates/league-scorer/src/lib.rs and crates/league-scorer/src/main.rs in league-scorer, and crates/league-steward/src/bin/league-steward.rs and crates/league-steward/src/lib.rs in league-steward.
 2. It writes to site/audit-report.json, which is not tracked.
 3. It uploads coverage to Codecov.
 
@@ -40,9 +43,13 @@ CI writes only to site/audit-report.json, which is not tracked.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on main.
 
-**league-tui** (a command people run) runs crates/league-tui/src/main.rs and reaches league-core, league-error, league-gen, league-relay, league-seat-types and league-seat-ui.
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
+
+**league-steward** (a command people run) runs crates/league-steward/src/bin/league-steward.rs and reaches league-core, league-error, league-ledger, league-relay, league-season, league-seat-types and league-standalone.
 
 **testnet_qualification_drills** (a command people run with `cargo run --example testnet_qualification_drills`) runs crates/league-steward/examples/testnet_qualification_drills.rs and reaches league-core, league-error, league-ledger, league-relay, league-season, league-seat-types and league-standalone.
+
+**league-tui** (a command people run) runs crates/league-tui/src/main.rs and reaches league-core, league-error, league-gen, league-relay, league-seat-types and league-seat-ui.
 
 **league-eval** (a command people run) runs crates/league-eval/src/main.rs and reaches league-core, league-error, league-relay, league-scorer and league-seat-types.
 
@@ -60,26 +67,26 @@ CI writes only to site/audit-report.json, which is not tracked.
 
 ## What breaks what
 
-- **league-seat-types** is imported by 7 parts (league-core, league-eval, league-gen, league-relay, league-scorer, league-seat-ui, league-tui) and sits on the path of 6 doors.
-- **league-core** is imported by 6 parts (league-eval, league-gen, league-relay, league-scorer, league-standalone, league-tui) and sits on the path of 6 doors.
-- **league-error** is imported by 5 parts (league-core, league-ledger, league-relay, league-seat-types, league-standalone) and sits on the path of 9 doors.
-- **league-relay** is imported by 2 parts (league-eval, league-tui) and sits on the path of 5 doors.
-- **league-ledger** is imported by 1 part (league-standalone) and sits on the path of 5 doors.
+- **league-seat-types** is imported by 8 parts (league-core, league-eval, league-gen, league-relay, league-scorer, league-seat-ui, league-steward, league-tui) and sits on the path of 7 doors.
+- **league-core** is imported by 7 parts (league-eval, league-gen, league-relay, league-scorer, league-standalone, league-steward, league-tui) and sits on the path of 7 doors.
+- **league-error** is imported by 6 parts (league-core, league-ledger, league-relay, league-seat-types, league-standalone, league-steward) and sits on the path of 10 doors.
+- **league-relay** is imported by 3 parts (league-eval, league-steward, league-tui) and sits on the path of 6 doors.
+- **league-ledger** is imported by 2 parts (league-standalone, league-steward) and sits on the path of 6 doors.
 - **league-scorer** is imported by 1 part (league-eval) and sits on the path of 3 doors.
-- **league-gen** is imported by 1 part (league-tui) and sits on the path of 2 doors.
-- **league-seat-ui** is imported by 1 part (league-tui) and sits on the path of 2 doors.
+- **league-season** is imported by 1 part (league-steward) and sits on the path of 3 doors.
+- **league-standalone** is imported by 1 part (league-steward) and sits on the path of 3 doors.
 
 ## What tends to change together
 
+- **crates/league-eval/src/driver.rs** and **crates/league-eval/tests/play_and_branch.rs** changed together in 8 of 8 commits, inside the league-eval part.
 - **crates/league-eval/src/cli.rs** and **crates/league-eval/src/lib.rs** changed together in 7 of 7 commits, inside the league-eval part.
-- **crates/league-eval/src/driver.rs** and **crates/league-eval/tests/play_and_branch.rs** changed together in 7 of 7 commits, inside the league-eval part.
 - **crates/league-seat-types/src/view.rs** and **crates/league-seat-ui/src/composer.rs** changed together in 6 of 6 commits, and the league-seat-ui part imports the league-seat-types part.
 - **crates/league-seat-types/src/view.rs** and **crates/league-seat-ui/src/lib.rs** changed together in 6 of 6 commits, and the league-seat-ui part imports the league-seat-types part.
 - **crates/league-seat-types/src/view.rs** and **crates/league-seat-ui/src/render.rs** changed together in 6 of 6 commits, and the league-seat-ui part imports the league-seat-types part.
 
-Confidence is low: fewer than 25 source files reach 10 revisions in the window.
+Confidence is low: fewer than 20 source files reach 10 revisions in the window.
 
-Window: 180 days; a pair counts from 3 shared commits, since 13 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 14 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
@@ -103,22 +110,24 @@ Nothing in the files this map could read writes to a tracked place; 1 file could
 
 ## Hand-authored
 
-People write .github/, docs/ and the repository root; 68 writes with paths built at run time may land here.
+People write .github/, deploy/, docs/, the repository root and site/; 68 writes with paths built at run time may land here.
 
 ## Where to start
 
-Start at crates/league-tui/src/main.rs, which leads on to crates/league-core/src/club/host.rs and crates/league-core/src/lib.rs; this map records no order among them, so the path ends there. This path follows league-tui (a command people run) from its entry, since CI runs only tests, scripts that import no code here and checks.
+crates/league-steward/src/bin/league-steward.rs → crates/league-steward/src/lib.rs → crates/league-steward/src/daemon.rs → crates/league-core/src/lib.rs → crates/league-core/src/bot.rs → crates/league-core/src/commit.rs → crates/league-seat-types/src/lib.rs → crates/league-error/src/lib.rs
+
+Read those in order to follow one run of league-steward end to end. This path follows league-steward (a command people run) from its entry, since CI runs only tests, scripts that import no code here and checks.
 
 ## What this map cannot see
 
+- 55 imports could not be resolved: `vendor/xrpl-rust/src/asynch/clients/websocket/_no_std.rs` imports `embedded_websocket_embedded_io::Client`; `vendor/xrpl-rust/src/asynch/clients/websocket/_no_std.rs` imports `embedded_websocket_embedded_io::framer_async::Framer`; `vendor/xrpl-rust/src/asynch/clients/websocket/_no_std.rs` imports `embedded_websocket_embedded_io::framer_async::ReadResult`; and 52 more.
 - 1 file uses syntax the parser cannot read (crates/league-ledger/tests/vectors/LICENSE-xrpl.js), so what it imports is not known.
-- 68 writes and 74 reads use paths built at run time and are not named here.
+- 68 writes and 81 reads use paths built at run time and are not named here.
 - 1 write goes to places this repository does not track, so it is not listed as generated.
-- 29 writes and 100 reads go to a path their caller passes, not to this repository.
-- 2 writes and 1 read go to a temporary directory, not to this repository.
+- 33 writes and 113 reads go to a path their caller passes, not to this repository.
+- 3 writes and 1 read go to a temporary directory, not to this repository.
 - 4 commands are built at run time and not followed.
 - There is a Dockerfile that no workflow runs; what deploys from it does so from outside this repository, and is not on this page.
-- 404 files belong to no part: crates/league-steward/Cargo.toml, crates/league-steward/examples/testnet_qualification_drills.rs, crates/league-steward/src/amount.rs and 401 more.
-- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
+- Statistics confidence is low: fewer than 20 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

@@ -20,35 +20,50 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 2,
       "assigned": 0,
-      "changed": 0,
+      "changed": 28,
       "moved": 0,
-      "parts": 0,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also runs tests/annotations.test.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "tests/annotations.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 5 * * 2`), Tuesday at 05:29 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; no file changed.",
+        "sentence": "2 files added and 28 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "64604215255da1edaa888aeee1bd7cc370ec74d7",
-      "generatedAt": "2026-11-11T22:17:30.376Z"
+      "commit": "d0228e4496ca540c4de52ec6e0fa6887d7db41a2",
+      "generatedAt": "2026-12-05T18:16:26.152Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "d29d88e12afd7c4c933fbe4a98ba7446d31ff991",
+  "commit": "23cbc501375e9a963053d607b76b3d4ae04fa8bc",
   "defaultBranch": "main",
-  "derived": "7 parts, mostly TypeScript (133 files), CSS (2), Astro (1) and JavaScript (1). Work enters through 6 doors; the busiest is CI, which reaches 2 parts. It publishes to npm. It deploys a site to GitHub Pages. People run forkctl and forkctl-mcp. People import @mcptoolshop/forkctl.",
+  "derived": "7 parts, mostly TypeScript (134 files), CSS (2), Astro (1) and JavaScript (1). Work enters through 7 doors; the busiest is CI, which reaches 2 parts. It publishes to npm. It deploys a site to GitHub Pages. People run forkctl and forkctl-mcp. People import @mcptoolshop/forkctl.",
   "doors": [
     {
       "builds": [
@@ -71,10 +86,11 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 62
+          "files": 63
         }
       ],
       "runs": [
+        "tests/annotations.test.ts",
         "tests/assess.test.ts",
         "tests/audit.test.ts",
         "tests/backend-hardening.test.ts",
@@ -118,8 +134,8 @@
         "tests/state.test.ts",
         "tests/sync.test.ts"
       ],
-      "runsCount": 42,
-      "runsMore": 49,
+      "runsCount": 43,
+      "runsMore": 50,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -158,6 +174,29 @@
       "stages": [],
       "triggers": [
         "on a push to main touching 2 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`29 5 * * 2`), Tuesday at 05:29 UTC",
         "or by hand"
       ]
     },
@@ -270,9 +309,9 @@
   "duplicatesLead": null,
   "duplicatesNote": [],
   "edges": [],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-11-16T15:15:50.159Z",
+  "generatedAt": "2026-12-07T18:51:14.171Z",
   "limits": [
     "8 writes and 8 reads use paths built at run time and are not named here.",
     "26 writes and 22 reads go to a path their caller passes, not to this repository.",
@@ -312,9 +351,9 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 62,
+  "testFiles": 63,
   "testedBy": {
-    "src": 53
+    "src": 54
   },
   "testedCodeParts": 1,
   "unnamedWrites": 8,

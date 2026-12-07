@@ -1,26 +1,23 @@
 # ai-rpg-stage: how it works
 
-Mapped at 2026-11-30 from commit 65932c4 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 909f0e2 by Atlas 1.28.0.
 
 ## What this is
 
-12 parts, mostly GDScript (43 files), Python (8), JavaScript (3), CSS (2), TypeScript (2), shell (2) and Astro (1). Work enters through 4 doors; the busiest is ci, which reaches 5 parts. It deploys a site to GitHub Pages. People run the game.
+12 parts, mostly GDScript (43 files), Python (8), JavaScript (3), CSS (2), TypeScript (2), shell (2) and Astro (1). Work enters through 5 doors; the busiest is ci, which reaches 5 parts. It deploys a site to GitHub Pages. People run the game.
 
-## What changed since 2026-11-24 (35725b3)
+## What changed since 2026-12-05 (330dee6)
 
-- ci now also runs tests/test_actor_gate.gd, tests/test_cross_repo_play.gd, tests/test_event_manifest.gd and 1 more.
-- README.md is now read by tests/test_profile_policy.gd.
-- client/event_manifest.json is now read by tests/test_event_manifest.gd.
-- fixtures/handled_events_replay.json is now read by tests/test_event_manifest.gd.
-- And 1 more new writer or reader of a place.
-- 10 files added and 30 changed content, across 8 parts.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 11 * * 3`), Wednesday at 11:29 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 1 changed content, across 1 part.
 
 ## What comes in
 
 1. **ci.** On a pull request touching 12 paths; on a push touching 12 paths; or by hand. On a push, or a pull request from a fork, it runs tools/check_ci_log.sh and tools/headless.gd, which runs the 17 test suites under tests/ it finds at run time.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-3. **Bump upstream pins.** On a schedule (`0 7 * * 1`), Monday at 07:00 UTC; or by hand. Runs no file this map can see.
-4. **the game** (what Godot runs). Starts stage/diorama.tscn.
+3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 11 * * 3`), Wednesday at 11:29 UTC; or by hand. Runs no file this map can see.
+4. **Bump upstream pins.** On a schedule (`0 7 * * 1`), Monday at 07:00 UTC; or by hand. Runs no file this map can see.
+5. **the game** (what Godot runs). Starts stage/diorama.tscn.
 
 ## What happens through ci
 
@@ -36,6 +33,8 @@ Mapped at 2026-11-30 from commit 65932c4 by Atlas 1.26.0.
 ## The other doors
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **Bump upstream pins** runs no file this map can see, writes to .github/upstream-pins.env, commits .github/upstream-pins.env and pushes to a branch for review, never to main, opens an issue, and reads other repositories through the GitHub API.
 

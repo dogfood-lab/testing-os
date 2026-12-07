@@ -1,9 +1,9 @@
 {
   "repo": "mcp-tool-shop-org/portlight-bounty",
   "generated_from": {
-    "commit_sha": "6e2c0db2b090cafee2694aafd768ab68cc1b6b52"
+    "commit_sha": "4c2867024b28b854e6f38bc658cabddae8ec4c87"
   },
-  "generated_at": "2026-11-16T15:19:41.678Z",
+  "generated_at": "2026-12-07T18:55:12.838Z",
   "shared_commit_floor": 3,
   "confidence": "low",
   "rows": [
@@ -15,9 +15,22 @@
       "confidence": "low",
       "state": "open",
       "first_seen": "2026-10-12T14:46:43.978Z",
-      "last_seen": "2026-11-16T15:19:41.678Z",
+      "last_seen": "2026-12-07T18:55:12.838Z",
       "boundary": "portlight-chart",
       "file": "crates/portlight-chart/src/landing.rs",
+      "partner_boundary": "tools"
+    },
+    {
+      "id": "mcp-tool-shop-org/portlight-bounty|file-moved|portlight-sim|crates/portlight-sim/tests/parity.rs",
+      "rule": "file-moved",
+      "value": 0.5,
+      "threshold": 0.5,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-07T18:55:12.838Z",
+      "last_seen": "2026-12-07T18:55:12.838Z",
+      "boundary": "portlight-sim",
+      "file": "crates/portlight-sim/tests/parity.rs",
       "partner_boundary": "tools"
     },
     {
@@ -28,7 +41,7 @@
       "confidence": "low",
       "state": "open",
       "first_seen": "2026-10-12T14:46:43.978Z",
-      "last_seen": "2026-11-16T15:19:41.678Z",
+      "last_seen": "2026-12-07T18:55:12.838Z",
       "boundary": "tools",
       "file": "tools/build_manifest_pb002.py",
       "partner_boundary": "portlight-chart"
@@ -41,7 +54,7 @@
       "confidence": "low",
       "state": "open",
       "first_seen": "2026-10-12T14:46:43.978Z",
-      "last_seen": "2026-11-16T15:19:41.678Z",
+      "last_seen": "2026-12-07T18:55:12.838Z",
       "boundary": "tools",
       "file": "tools/parity/oracle.py",
       "partner_boundary": "portlight-sim"
@@ -50,22 +63,22 @@
       "id": "mcp-tool-shop-org/portlight-bounty|leaks|tools",
       "rule": "leaks",
       "value": 2.5,
-      "threshold": 1.333333,
+      "threshold": 1.25,
       "confidence": "low",
       "state": "open",
       "first_seen": "2026-10-12T14:46:43.978Z",
-      "last_seen": "2026-11-16T15:19:41.678Z",
+      "last_seen": "2026-12-07T18:55:12.838Z",
       "boundary": "tools"
     },
     {
       "id": "mcp-tool-shop-org/portlight-bounty|two-may-be-one|portlight-sim|tools",
       "rule": "two-may-be-one",
       "value": 2,
-      "threshold": 1.333333,
+      "threshold": 1.25,
       "confidence": "low",
       "state": "open",
       "first_seen": "2026-10-12T14:46:43.978Z",
-      "last_seen": "2026-11-16T15:19:41.678Z",
+      "last_seen": "2026-12-07T18:55:12.838Z",
       "boundaries": [
         "portlight-sim",
         "tools"

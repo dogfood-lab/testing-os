@@ -9,20 +9,24 @@
       "externals": 0,
       "files": [
         {
-          "hash": "337227b404dcf50ffad7674b6d0aabc4c371b50dab90a0bd5f26db2f67fb9006",
+          "hash": "ba9ad5e89b54ba1890e40de39d244d4e88092521cad3bd3445242aab5258de7d",
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "ba575c1fdd43f52d77f2cb9adf0223ccb676d2d5f985f7d5fa81e2df1a75b0b1",
+          "hash": "a25b510e430892f6cf443be1a6a8d3b999b154046c73f9599b9a116d256ba00a",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "c61915127216d1c0dea023f25942971caf1cea8c43ff3d156c040aff7cc14cf6",
+          "hash": "1594e43f78a6b277c30f7b38c20fc4bb79ce56576fd4e1887e4289f559fc5fda",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "9451d7e995c7e285a9ac14f71168e6fcfb5bed6105cd068d4510d0c11fe85d62",
+          "hash": "204ed245529f6982bb29c554e7acbeb1ce7ad7f7b8d07a9b97173f1294198212",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "add241770795c3c48380f322f6938d3985e0a98e5cad8640c6c6c18e99cf97dc",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -476,11 +480,11 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "256512930404982b3248742f625624eb394af19b1334c0b974ba9c7b16c3e6c5",
+          "hash": "c43501bae8365f2d7afa2705f59d483c7d10ab0cfa9f91b77ed65319fcd7b96b",
           "path": "package-lock.json"
         },
         {
-          "hash": "db7170bb8096fd0f4cde5b99bf423542a3a6353582f090b0565dddea0539deb6",
+          "hash": "31fa5f84999aab9510d6ab6980bf89439201045c8af714aff5de240d8b926544",
           "path": "package.json"
         },
         {
@@ -564,11 +568,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "bd15e57c9afd80af4ea9fdcdfffe4951583c50219e3877d6c634e49700536f2c",
+          "hash": "b7e9e694d6ed9a6f62050d3665a963cb5abdd052f4e69174b72b6f77e46e1110",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "9c39e620ebae2c5718ecd8c6188bd3451409a614ec8f5308dc15d5fd886e5b91",
+          "hash": "bbd4952382b8b78ce295d266dd6908e8c7c8a709ad8ead4393bbfac84f65239a",
           "path": "site/package.json"
         },
         {
@@ -1690,7 +1694,12 @@
           "branches": [
             "main"
           ],
-          "event": "push"
+          "event": "push",
+          "paths-ignore": [
+            "**/*.md",
+            ".gitignore",
+            "LICENSE"
+          ]
         },
         {
           "event": "workflow_dispatch"
@@ -1909,6 +1918,9 @@
           "tags": [
             "v*"
           ]
+        },
+        {
+          "event": "workflow_dispatch"
         }
       ],
       "uses": [
@@ -1916,6 +1928,75 @@
         "actions/setup-node"
       ],
       "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "29 10 * * 4",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
     },
     {
       "checksCount": 0,
@@ -2011,10 +2092,10 @@
       "to": "tools"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "59527431ac5ef86f964e875c25210061515ee482",
-    "tracked": 160
+    "commit": "910a469fa810ba484e5b15ca5af2f79c71e9a6f7",
+    "tracked": 161
   },
   "landings": [
     {
@@ -2317,8 +2398,8 @@
       "manifest": "site/package.json",
       "name": "@astrojs/starlight",
       "purl": "pkg:npm/%40astrojs/starlight",
-      "range": "^0.42.0",
-      "version": "0.42.0",
+      "range": "^0.43.2",
+      "version": "0.43.2",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -2337,8 +2418,8 @@
       "manifest": "site/package.json",
       "name": "@tailwindcss/vite",
       "purl": "pkg:npm/%40tailwindcss/vite",
-      "range": "^4.2.0",
-      "version": "4.3.3",
+      "range": "^4.3.5",
+      "version": "4.3.5",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -2347,8 +2428,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.3.1",
-      "version": "7.3.1",
+      "range": "^7.4.14",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -2358,10 +2439,11 @@
       "name": "tailwindcss",
       "purl": "pkg:npm/tailwindcss",
       "range": "^4.2.0",
-      "version": "4.3.3",
+      "version": "4.3.5",
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [

@@ -37,32 +37,60 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 2,
       "assigned": 0,
-      "changed": 0,
+      "changed": 6,
       "moved": 0,
-      "parts": 0,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also runs tests/tool-annotations.test.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "tests/tool-annotations.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release now also starts by hand.",
+        "subjects": [
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release now also runs tests/tool-annotations.test.ts.",
+        "subjects": [
+          ".github/workflows/release.yml",
+          "tests/tool-annotations.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 1 more change to a door.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; no file changed.",
+        "sentence": "2 files added and 6 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "aaaa90385dff7af5f6367effd387cb75cd3c792f",
-      "generatedAt": "2026-11-11T22:40:34.859Z"
+      "commit": "72165f40bb397c14d25f448370d230065c11239e",
+      "generatedAt": "2026-12-05T20:06:36.665Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
       "a": "src/tools/heckle.ts",
       "b": "src/tools/roast.ts",
-      "either": 10,
+      "either": 8,
       "partLabels": [
         "src",
         "src"
@@ -72,11 +100,26 @@
         "src"
       ],
       "relation": "inside",
-      "shared": 8
+      "shared": 7
     },
     {
       "a": "src/ollama.ts",
       "b": "src/tools/catchphrase.ts",
+      "either": 7,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 6
+    },
+    {
+      "a": "src/ollama.ts",
+      "b": "src/tools/comic_timing.ts",
       "either": 9,
       "partLabels": [
         "src",
@@ -92,7 +135,7 @@
     {
       "a": "src/tools/catchphrase.ts",
       "b": "src/tools/roast.ts",
-      "either": 9,
+      "either": 8,
       "partLabels": [
         "src",
         "src"
@@ -102,12 +145,12 @@
         "src"
       ],
       "relation": "inside",
-      "shared": 7
+      "shared": 6
     },
     {
-      "a": "src/ollama.ts",
-      "b": "src/tools/comic_timing.ts",
-      "either": 11,
+      "a": "src/tools/heckle.ts",
+      "b": "src/types.ts",
+      "either": 7,
       "partLabels": [
         "src",
         "src"
@@ -117,33 +160,18 @@
         "src"
       ],
       "relation": "inside",
-      "shared": 8
-    },
-    {
-      "a": "src/tools/comic_timing.ts",
-      "b": "src/tools/roast.ts",
-      "either": 11,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 8
+      "shared": 5
     }
   ],
   "changesTogetherNote": [
-    "3 files changed together with their own tests, as expected.",
+    "2 files changed together with their own tests, as expected.",
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 3 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
-  "changesTogetherWithTests": 3,
-  "commit": "c83739a1b026959fc2e781a67baedc1ff58777dd",
+  "changesTogetherWithTests": 2,
+  "commit": "2a09ec33ca731ab10f447e42f44c6ef998ed0cb2",
   "defaultBranch": "main",
-  "derived": "8 parts, mostly TypeScript (86 files), JavaScript (3), CSS (2), Astro (1), Python (1) and shell (1). Work enters through 5 doors; the busiest is Release, which reaches 4 parts. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run sensor-humor.",
+  "derived": "8 parts, mostly TypeScript (87 files), JavaScript (3), CSS (2), Astro (1), Python (1) and shell (1). Work enters through 6 doors; the busiest is Release, which reaches 4 parts. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run sensor-humor.",
   "doors": [
     {
       "builds": [
@@ -182,7 +210,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 27
+          "files": 28
         }
       ],
       "runs": [
@@ -211,19 +239,21 @@
         "tests/scorecard-stats.test.ts",
         "tests/session.test.ts",
         "tests/techniques.test.ts",
+        "tests/tool-annotations.test.ts",
         "tests/tools.test.ts",
         "tests/validators.test.ts",
         "tests/version-alignment.test.ts"
       ],
-      "runsCount": 28,
-      "runsMore": 25,
+      "runsCount": 29,
+      "runsMore": 26,
       "sends": [
         "publishes to npm and a container image",
         "creates a GitHub release"
       ],
       "stages": [],
       "triggers": [
-        "when a tag matching `v*` is pushed"
+        "when a tag matching `v*` is pushed",
+        "or by hand"
       ]
     },
     {
@@ -252,7 +282,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 27
+          "files": 28
         }
       ],
       "runs": [
@@ -280,12 +310,13 @@
         "tests/scorecard-stats.test.ts",
         "tests/session.test.ts",
         "tests/techniques.test.ts",
+        "tests/tool-annotations.test.ts",
         "tests/tools.test.ts",
         "tests/validators.test.ts",
         "tests/version-alignment.test.ts"
       ],
-      "runsCount": 27,
-      "runsMore": 24,
+      "runsCount": 28,
+      "runsMore": 25,
       "sends": [
         "uploads coverage to Codecov",
         "scans for secrets with TruffleHog"
@@ -325,6 +356,29 @@
       "stages": [],
       "triggers": [
         "on a push to main touching 2 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`29 7 * * 4`), Thursday at 07:29 UTC",
         "or by hand"
       ]
     },
@@ -397,7 +451,7 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "place": "swarms/mcp-tool-shop-org--sensor-humor/evidence/study-swarm-feature-pass-2026-09/citation-receipt.json",
@@ -412,7 +466,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-16T15:25:07.143Z",
+  "generatedAt": "2026-12-07T19:00:16.715Z",
   "limits": [
     "1 import could not be resolved: `swarms/mcp-tool-shop-org--sensor-humor/evidence/study-swarm-feature-pass-2026-09/run-gate.mjs` imports `../../../../E:/AI/role-os/src/verify-citations.mjs`, which is not in this repository.",
     "2 writes use paths built at run time and are not named here.",
@@ -447,10 +501,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 27,
+  "testFiles": 28,
   "testedBy": {
     "scripts": 1,
-    "src": 25
+    "src": 26
   },
   "testedCodeParts": 2,
   "unnamedWrites": 2,

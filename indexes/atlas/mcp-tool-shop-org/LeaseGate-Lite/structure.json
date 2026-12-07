@@ -25,12 +25,16 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "23dd6a042a8944ce2b78d9403275efd8ca482f8cedfd9f810c4e8e0ba9d7f14b",
+          "hash": "5b4b79b34b514572f7525c500d9ed641980bce908034ee6b4908b1b08d6f2151",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "3d5bb4e5e7614d7116c95bd59ed0a74c9876ad323efe43e0abd121ed535a4de0",
+          "hash": "387e160f79f099a0cfeef11e64a0a4c8d1d6850752466b6b9b349f7336c38aeb",
           "path": ".github/workflows/pages.yml"
+        },
+        {
+          "hash": "2b887c387c9dc83be03caee603b36b1cde920046823828d985e0e99072bea64c",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -270,7 +274,7 @@
           "path": "src/LeaseGateLite.Daemon/ISystemMetrics.cs"
         },
         {
-          "hash": "61d7b1fc45a046e8dd56cf52fd64699afb7da054606349e43f753f9f698fdcb2",
+          "hash": "fa00a83c4f13ea8704ee087f0a3fd68523a4a2596ee6a7f9c193d45425435fad",
           "path": "src/LeaseGateLite.Daemon/LeaseGateLite.Daemon.csproj"
         },
         {
@@ -566,11 +570,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "424bbcc9ae120b2a7183a38b1fadfa430a4ffca50a4fac56dbe660909374780a",
+          "hash": "14332938d0fcfb8c84e28150c0179f95b793ed967dc59fdc99c0757cce5ad262",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "f70476bbf956f26e144852469081483b247f4867786b127be7c97ffdc39cfb39",
+          "hash": "d1dc6e98bd03651ba3a1af63a3f522528a9dd6d319a8a200ed1aadb6fc01e99e",
           "path": "site/package.json"
         },
         {
@@ -804,7 +808,7 @@
           "path": "tests/LeaseGateLite.Tests/DaemonStateTests.cs"
         },
         {
-          "hash": "26a7c715f8014eb9c06480ec3cbb35340dc8f9f3ded67a1a5f76a00d326fb007",
+          "hash": "dc39ae9dc5b33c8179634284f102f3869b4dd6362047de3c457cc722fdcaa5ee",
           "path": "tests/LeaseGateLite.Tests/LeaseGateLite.Tests.csproj"
         }
       ],
@@ -1121,13 +1125,82 @@
         "actions/upload-pages-artifact"
       ],
       "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "19 14 * * 5",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
     }
   ],
   "edges": [],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "1d4c0fd511d0c8808f0f471252af3188c0e262a9",
-    "tracked": 110
+    "commit": "c6229f8a79a1813025d5fd3af11e7e2102beb1dc",
+    "tracked": 111
   },
   "landings": [
     {
@@ -1338,8 +1411,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.3.3",
-      "version": "7.3.3",
+      "range": "^7.4.14",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -1353,6 +1426,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],

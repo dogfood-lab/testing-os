@@ -45,16 +45,20 @@
           "path": ".github/issue_bodies/005-p2-performance-regression-suite.md"
         },
         {
-          "hash": "567eb5818007233e8363c47b3b45512efaa23465deae433afbb460a4562bacf6",
+          "hash": "32e28316a9169a465e468cf3b4d95206ffa504d0e2df2d59b7c7c9d222d8a625",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "662dd992903c9d9365ff3f629035756cb6ed486b6666826eb72a9d9e69554a2d",
+          "hash": "c9587739a2fa5a027bf2527b207d1b0bd83b6a9fc355a2f6a7ea9d119565321d",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "e716a623df7669e08319e8630bd0f0a8aee10b85ea77dad35a0a36179a7a79e3",
+          "hash": "93a7cca69348164278d1bd5a813660088c6cb4602ced8eb09f893e992cdf6ff4",
           "path": ".github/workflows/publish.yml"
+        },
+        {
+          "hash": "425f4e5fbb3973697f7bed610e11d89206899197636766817e126b5b1ac1173d",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -115,7 +119,7 @@
           "path": "CONTRIBUTING.md"
         },
         {
-          "hash": "05b1aea0843e929a13246f252981ad8b5dfd8d864daab00d0cd5cd20a91e328f",
+          "hash": "61bbe5f6fd86b47d6127d585a59dd42ff9d8e3672cf7fc6d4b0b1f0245179c37",
           "path": "Dockerfile"
         },
         {
@@ -151,7 +155,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "747e75a0b321e7e475aee0062b42b45d92bfab6b15571a1bd3f55ea4bd5ee081",
+          "hash": "63c94f630f7d132b9166e23a5a5b760ffc7aa73702fb7c0d047afcd4b1dc3e6f",
           "path": "README.md"
         },
         {
@@ -2021,6 +2025,7 @@
             "src/mcp_stress_test/cli_legacy.py"
           ],
           "path": "tests/test_cli.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2044,6 +2049,7 @@
             "src/mcp_stress_test/models.py"
           ],
           "path": "tests/test_generator.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2051,7 +2057,8 @@
           "importsFiles": [
             "src/mcp_stress_test/models.py"
           ],
-          "path": "tests/test_models.py"
+          "path": "tests/test_models.py",
+          "pytestStyle": true
         },
         {
           "hash": "caee3dfe2da4a0106357455fa2b187ca63b46b1ad3bac0a47feaf749b72e948e",
@@ -2092,6 +2099,7 @@
             "src/mcp_stress_test/scanners/mock.py"
           ],
           "path": "tests/test_new_features.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2132,6 +2140,7 @@
             "src/mcp_stress_test/scanners/mock.py"
           ],
           "path": "tests/test_operator_contract.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2142,6 +2151,7 @@
             "src/mcp_stress_test/patterns/payloads.py"
           ],
           "path": "tests/test_patterns.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2175,6 +2185,7 @@
             "src/mcp_stress_test/scanner/runner.py"
           ],
           "path": "tests/test_scanner.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2191,6 +2202,7 @@
             "src/mcp_stress_test/scanners/tool_scan.py"
           ],
           "path": "tests/test_scanner_adapters.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2210,6 +2222,7 @@
             "src/mcp_stress_test/servers/farm.py"
           ],
           "path": "tests/test_servers.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -3217,6 +3230,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "19 10 * * 4",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "file": "pyproject.toml",
       "kind": "command",
       "landings": [],
@@ -3264,10 +3346,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "4d0d10a0cba5d05a690f8a789938fe3cbe61270e",
-    "tracked": 136
+    "commit": "d047d72e04a3c12c0b898b3d503435a058dbca31",
+    "tracked": 137
   },
   "landings": [
     {
@@ -3465,6 +3547,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],

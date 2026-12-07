@@ -9,8 +9,12 @@
       "externals": 0,
       "files": [
         {
-          "hash": "065c25817ad4adc5aeb4cc1d0c272968ec84568b9c3b5833fc4aaa7b9aaa31d7",
+          "hash": "5e52c849b8c72c2b5dbb603d90168d895cbde46cb2475d9b3d5b0bb0db9e8f9e",
           "path": ".github/workflows/ci.yml"
+        },
+        {
+          "hash": "c211a5fa8e5fad104e962e18f66dc682d6dc975c44ccc07c21a1330bc2ed3231",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -288,6 +292,7 @@
             "packages/decisions/src/decisions/kev.py"
           ],
           "path": "packages/decisions/tests/test_client.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -298,7 +303,8 @@
           "importsFiles": [
             "tools/coverage_bar.py"
           ],
-          "path": "packages/decisions/tests/test_coverage_bar.py"
+          "path": "packages/decisions/tests/test_coverage_bar.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -324,6 +330,7 @@
             "packages/decisions/src/decisions/kev.py"
           ],
           "path": "packages/decisions/tests/test_kev.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -722,7 +729,8 @@
           "importsFiles": [
             "tools/phrase_calibration.py"
           ],
-          "path": "packages/ears/tests/test_calibration_rule.py"
+          "path": "packages/ears/tests/test_calibration_rule.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -749,7 +757,8 @@
             "packages/ears/src/ai_ears/record.py",
             "tools/decision_learning.py"
           ],
-          "path": "packages/ears/tests/test_decision_learning.py"
+          "path": "packages/ears/tests/test_decision_learning.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -777,6 +786,7 @@
             "packages/ears/src/ai_ears/record.py"
           ],
           "path": "packages/ears/tests/test_questions.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -807,6 +817,7 @@
             "packages/ears/src/ai_ears/record.py"
           ],
           "path": "packages/ears/tests/test_record.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -1006,11 +1017,11 @@
           "path": "packages/eyes/site/astro.config.mjs"
         },
         {
-          "hash": "424bbcc9ae120b2a7183a38b1fadfa430a4ffca50a4fac56dbe660909374780a",
+          "hash": "14332938d0fcfb8c84e28150c0179f95b793ed967dc59fdc99c0757cce5ad262",
           "path": "packages/eyes/site/package-lock.json"
         },
         {
-          "hash": "de4b9d60c9cb82ead73c183b6eeda0850e6028dda883f1d55cbf6706f44d40cb",
+          "hash": "d1dc6e98bd03651ba3a1af63a3f522528a9dd6d319a8a200ed1aadb6fc01e99e",
           "path": "packages/eyes/site/package.json"
         },
         {
@@ -1396,160 +1407,160 @@
             {
               "in": "_construct_engine",
               "kind": "except",
-              "line": 66
+              "line": 67
             },
             {
               "in": "_construct_engine",
               "kind": "raise",
-              "line": 73
+              "line": 74
             },
             {
               "in": "_parse_baseline_pairs",
               "kind": "raise",
-              "line": 96
+              "line": 97
             },
             {
               "in": "_ensure_engine_ready",
               "kind": "except",
-              "line": 160
-            },
-            {
-              "in": "_ensure_engine_ready",
-              "kind": "raise",
               "line": 161
             },
             {
+              "in": "_ensure_engine_ready",
+              "kind": "raise",
+              "line": 162
+            },
+            {
               "in": "image_contains",
               "kind": "raise",
-              "line": 191
+              "line": 225
             },
             {
               "in": "image_contains",
               "kind": "except",
-              "line": 197
-            },
-            {
-              "in": "image_contains",
-              "kind": "raise",
-              "line": 198
-            },
-            {
-              "in": "image_classify",
-              "kind": "raise",
               "line": 231
             },
             {
+              "in": "image_contains",
+              "kind": "raise",
+              "line": 232
+            },
+            {
               "in": "image_classify",
               "kind": "raise",
-              "line": 233
+              "line": 265
+            },
+            {
+              "in": "image_classify",
+              "kind": "raise",
+              "line": 267
             },
             {
               "in": "image_classify",
               "kind": "except",
-              "line": 241
+              "line": 275
             },
             {
               "in": "image_classify",
               "kind": "raise",
-              "line": 242
+              "line": 276
             },
             {
               "in": "image_compare",
               "kind": "except",
-              "line": 302
+              "line": 336
             },
             {
               "in": "image_compare",
               "kind": "raise",
-              "line": 303
+              "line": 337
             },
             {
               "in": "image_rank",
               "kind": "raise",
-              "line": 350
+              "line": 384
             },
             {
               "in": "image_rank",
               "kind": "raise",
-              "line": 352
+              "line": 386
             },
             {
               "in": "image_rank",
               "kind": "raise",
-              "line": 354
+              "line": 388
             },
             {
               "in": "image_rank",
               "kind": "except",
-              "line": 365
+              "line": 399
             },
             {
               "in": "image_rank",
               "kind": "raise",
-              "line": 366
+              "line": 400
             },
             {
               "in": "image_score_batch",
               "kind": "raise",
-              "line": 420
+              "line": 454
             },
             {
               "in": "image_score_batch",
               "kind": "raise",
-              "line": 422
-            },
-            {
-              "in": "image_score_batch",
-              "kind": "raise",
-              "line": 424
-            },
-            {
-              "in": "image_score_batch",
-              "kind": "except",
-              "line": 436
-            },
-            {
-              "in": "image_score_batch",
-              "kind": "raise",
-              "line": 437
-            },
-            {
-              "in": "image_score_batch",
-              "kind": "except",
-              "line": 448
-            },
-            {
-              "in": "image_score_batch",
-              "kind": "except",
-              "line": 450
-            },
-            {
-              "in": "image_score_batch",
-              "kind": "except",
               "line": 456
             },
             {
+              "in": "image_score_batch",
+              "kind": "raise",
+              "line": 458
+            },
+            {
+              "in": "image_score_batch",
+              "kind": "except",
+              "line": 470
+            },
+            {
+              "in": "image_score_batch",
+              "kind": "raise",
+              "line": 471
+            },
+            {
+              "in": "image_score_batch",
+              "kind": "except",
+              "line": 482
+            },
+            {
+              "in": "image_score_batch",
+              "kind": "except",
+              "line": 484
+            },
+            {
+              "in": "image_score_batch",
+              "kind": "except",
+              "line": 490
+            },
+            {
               "in": "image_verify",
               "kind": "except",
-              "line": 551
+              "line": 585
             },
             {
               "in": "image_verify",
               "kind": "raise",
-              "line": 552
+              "line": 586
             },
             {
               "in": "eyes_selftest",
               "kind": "except",
-              "line": 569
+              "line": 603
             },
             {
               "in": "eyes_selftest",
               "kind": "raise",
-              "line": 570
+              "line": 604
             }
           ],
-          "hash": "d0f865b5a5f67e4397fdba645e51ecb52b22f4be950399b0a7d4fc7d79d8195c",
+          "hash": "8a62758e91fc4b83022417c04d54cbce21c1ee83ddfc8ea4c508bd0115ce2a06",
           "importsFiles": [
             "packages/eyes/src/ai_eyes_mcp/engine.py"
           ],
@@ -1558,14 +1569,14 @@
             {
               "calls": [
                 {
-                  "line": 58,
+                  "line": 59,
                   "name": "SigLIPEngine",
                   "target": {
                     "file": "packages/eyes/src/ai_eyes_mcp/engine.py"
                   }
                 },
                 {
-                  "line": 62,
+                  "line": 63,
                   "name": "DEFAULT_CACHE_DIR",
                   "passed": true,
                   "target": {
@@ -1573,7 +1584,7 @@
                   }
                 },
                 {
-                  "line": 63,
+                  "line": 64,
                   "name": "DEFAULT_DEVICE",
                   "passed": true,
                   "target": {
@@ -1581,7 +1592,7 @@
                   }
                 },
                 {
-                  "line": 64,
+                  "line": 65,
                   "name": "DEFAULT_DTYPE",
                   "passed": true,
                   "target": {
@@ -1597,14 +1608,14 @@
             {
               "calls": [
                 {
-                  "line": 110,
+                  "line": 111,
                   "name": "round_margin",
                   "target": {
                     "file": "packages/eyes/src/ai_eyes_mcp/engine.py"
                   }
                 },
                 {
-                  "line": 112,
+                  "line": 113,
                   "name": "confidence_from_magnitude",
                   "target": {
                     "file": "packages/eyes/src/ai_eyes_mcp/engine.py"
@@ -1619,7 +1630,7 @@
             {
               "calls": [
                 {
-                  "line": 205,
+                  "line": 239,
                   "name": "round_preserving_gt",
                   "target": {
                     "file": "packages/eyes/src/ai_eyes_mcp/engine.py"
@@ -1634,7 +1645,7 @@
             {
               "calls": [
                 {
-                  "line": 250,
+                  "line": 284,
                   "name": "display_round",
                   "target": {
                     "file": "packages/eyes/src/ai_eyes_mcp/engine.py"
@@ -1649,7 +1660,7 @@
             {
               "calls": [
                 {
-                  "line": 110,
+                  "line": 111,
                   "name": "round_margin",
                   "target": {
                     "file": "packages/eyes/src/ai_eyes_mcp/engine.py"
@@ -1657,7 +1668,7 @@
                   "via": "_separation"
                 },
                 {
-                  "line": 112,
+                  "line": 113,
                   "name": "confidence_from_magnitude",
                   "target": {
                     "file": "packages/eyes/src/ai_eyes_mcp/engine.py"
@@ -1673,7 +1684,7 @@
             {
               "calls": [
                 {
-                  "line": 391,
+                  "line": 425,
                   "name": "round_margin",
                   "target": {
                     "file": "packages/eyes/src/ai_eyes_mcp/engine.py"
@@ -1688,7 +1699,7 @@
             {
               "calls": [
                 {
-                  "line": 445,
+                  "line": 479,
                   "name": "round_preserving_gt",
                   "target": {
                     "file": "packages/eyes/src/ai_eyes_mcp/engine.py"
@@ -1799,6 +1810,7 @@
             "packages/eyes/src/ai_eyes_mcp/server.py"
           ],
           "path": "packages/eyes/tests/test_ci_gates.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1809,6 +1821,7 @@
             "packages/eyes/tests/conftest.py"
           ],
           "path": "packages/eyes/tests/test_edge_cases.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1848,6 +1861,7 @@
             "packages/eyes/tests/conftest.py"
           ],
           "path": "packages/eyes/tests/test_engine_ci.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1857,6 +1871,7 @@
             "packages/eyes/tests/conftest.py"
           ],
           "path": "packages/eyes/tests/test_engine_dogfood.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1899,6 +1914,7 @@
             "packages/eyes/src/ai_eyes_mcp/__main__.py"
           ],
           "path": "packages/eyes/tests/test_forward_ci.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1931,6 +1947,23 @@
             "packages/eyes/tests/conftest.py"
           ],
           "path": "packages/eyes/tests/test_server_ci.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_each_tool_declares_the_audited_read_only_profile",
+            "test_every_tool_emits_all_four_explicit_boolean_hints",
+            "test_read_only_is_never_also_destructive",
+            "test_tools_list_covers_exactly_the_shipped_set"
+          ],
+          "hash": "63df788a818ed697b094bbc06c61a3d5905a26a6bf48cbef0c9f29e1e3c3dd4b",
+          "importsFiles": [
+            "packages/eyes/src/ai_eyes_mcp/__init__.py",
+            "packages/eyes/src/ai_eyes_mcp/server.py"
+          ],
+          "path": "packages/eyes/tests/test_tool_annotations_ci.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1941,6 +1974,7 @@
             "packages/eyes/tests/test_ci_gates.py"
           ],
           "path": "packages/eyes/tests/test_tools_dogfood.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1961,7 +1995,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 8,
+      "testedBy": 9,
       "unresolvedSites": 0
     },
     {
@@ -1977,12 +2011,20 @@
           "path": ".gitignore"
         },
         {
+          "hash": "4a09033c675ea44d4e5656c819607a556b4a559f6cbb0d1e69dfdaf8560bd345",
+          "path": "CHANGELOG.md"
+        },
+        {
           "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
           "path": "LICENSE"
         },
         {
-          "hash": "f65a339bb97e72bbdc1da3a6b5ff6dd6faff3ca1d7b9150be94626bafbf21d77",
+          "hash": "0650e95bd82ab774c36977739324c042154f567c26afa118a49047dab224a542",
           "path": "README.md"
+        },
+        {
+          "hash": "3b3d5057bee55c661761b4960a7bc91e9a5d9659da73195ebf5b0bbc049a7e27",
+          "path": "SECURITY.md"
         },
         {
           "hash": "fbebd5f3d08e8028d7c1209480928ac2c5cb99cbdf034462f0c41c7105debbdd",
@@ -2466,7 +2508,7 @@
         {
           "boundary": "eyes",
           "depth": 0,
-          "files": 11
+          "files": 12
         },
         {
           "boundary": "tools",
@@ -2523,7 +2565,7 @@
         {
           "config": "pyproject.toml",
           "coverage": true,
-          "files": 15,
+          "files": 16,
           "job": "pytest",
           "runner": "pytest",
           "step": "pytest"
@@ -2555,6 +2597,75 @@
         "actions/setup-node",
         "actions/setup-python",
         "codecov/codecov-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "41 21 * * 5",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
       ],
       "usesWorkflowToken": false
     },
@@ -2630,10 +2741,10 @@
       "to": "ears"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "fbcca92d978531224c4dbee79f5275b3dd21339e",
-    "tracked": 113
+    "commit": "9980ba08621de4b4f51bec9d8a1e2cedd9516d1d",
+    "tracked": 117
   },
   "landings": [
     {
@@ -2697,6 +2808,22 @@
           "confidence": "text"
         }
       ],
+      "target": "CHANGELOG.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/eyes/atlas/statistics.json",
+          "call": "literal",
+          "confidence": "text"
+        },
+        {
+          "by": "packages/eyes/atlas/structure.json",
+          "call": "literal",
+          "confidence": "text"
+        }
+      ],
       "target": "LICENSE",
       "writers": []
     },
@@ -2719,6 +2846,22 @@
         }
       ],
       "target": "README.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/eyes/atlas/statistics.json",
+          "call": "literal",
+          "confidence": "text"
+        },
+        {
+          "by": "packages/eyes/atlas/structure.json",
+          "call": "literal",
+          "confidence": "text"
+        }
+      ],
+      "target": "SECURITY.md",
       "writers": []
     },
     {
@@ -3256,8 +3399,8 @@
       "manifest": "packages/eyes/site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.3.3",
-      "version": "7.3.3",
+      "range": "^7.4.14",
+      "version": "7.4.14",
       "versionFrom": "packages/eyes/site/package-lock.json"
     },
     {
@@ -3271,9 +3414,10 @@
       "versionFrom": "packages/eyes/site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 33,
+  "testFiles": 34,
   "unassigned": []
 }

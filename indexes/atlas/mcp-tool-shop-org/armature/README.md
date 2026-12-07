@@ -1,22 +1,24 @@
 # armature: how it works
 
-Mapped at 2026-11-30 from commit b12d7a9 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit bc9b848 by Atlas 1.28.0.
 
 ## What this is
 
-8 parts, mostly Python (327 files), CSS (2), JavaScript (2), TypeScript (2), Astro (1) and PowerShell (1). Work enters through 5 doors; the busiest is ci, which reaches 4 parts. It publishes to PyPI and @mcptoolshop/armature-studio to npm. It deploys a site to GitHub Pages. People run armature.
+8 parts, mostly Python (338 files), Astro (5), CSS (2), JavaScript (2), TypeScript (2) and PowerShell (1). Work enters through 6 doors; the busiest is ci, which reaches 4 parts. It publishes to PyPI and @mcptoolshop/armature-studio to npm. It deploys a site to GitHub Pages. People run armature.
 
-## What changed since 2026-11-26 (9a802d3)
+## What changed since 2026-12-05 (a8edf05)
 
-Nothing structural changed since 2026-11-26; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 21 * * 1`), Monday at 21:37 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 1 changed content, across 2 parts.
 
 ## What comes in
 
 1. **ci.** On a pull request touching 46 paths; on a push touching 46 paths; or by hand. Runs npm/bin/armature.mjs, tests/, tools/armature_core/cli.py and 3 more; checks tools/.
 2. **release.** When a release is published; or by hand. Runs tools/armature_core/cli.py and tests/; checks tools/.
 3. **pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **armature** (a command people run, from npm/package.json). Runs npm/bin/armature.mjs.
-5. **armature** (a command people run, from pyproject.toml). Runs tools/armature_core/cli.py.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 21 * * 1`), Monday at 21:37 UTC; or by hand. Runs no file this map can see.
+5. **armature** (a command people run, from npm/package.json). Runs npm/bin/armature.mjs.
+6. **armature** (a command people run, from pyproject.toml). Runs tools/armature_core/cli.py.
 
 ## What happens through ci
 
@@ -28,7 +30,8 @@ Nothing structural changed since 2026-11-26; no file changed.
    5. **`build`** (tools) runs, in order: `gate_create_video_fps` and `cascade_plan`.
    6. Inside tests/test_donor_gate.py, `test_the_motion_threshold_bites_at_the_stated_number` does, in order: `__init__.py` (tools, 8 steps).
    7. Inside tests/test_instruments_amend_w18_optics.py, `test_every_float_flag_in_both_parsers_is_bounded_by_name` does, in order: `_fn` and `read_source`.
-   8. Inside tools/armature_core/cli.py, `main` does, in order: `add_spend_flags`, `known_hosted_tiers`, `parts.py` (3 steps), `load_graph` and `verify`.
+   8. Inside tools/armature_core/cli.py, `main` does, in order: `add_spend_flags`, `known_hosted_tiers` and `items`.
+   9. Or, when `a.cmd == "canon"`, `main` does `emit_halt` instead.
 
 ## Who reads the results
 
@@ -39,6 +42,8 @@ ci writes nothing this map can see.
 **release** runs tools/armature_core/cli.py and tests/, checks tools/, and publishes to PyPI and @mcptoolshop/armature-studio to npm (on a run by hand, only with rehearse false).
 
 **pages** runs site/astro.config.mjs and site/src/, and deploys the site on main.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **armature** (a command people run, from npm/package.json) runs npm/bin/armature.mjs.
 
@@ -81,7 +86,7 @@ Nothing in this repository writes to a tracked place this map can see.
 
 ## Hand-authored
 
-People write .github/, docs/, the repository root and site/. The data in specs/ is written by no code this map names; 118 writes with paths built at run time may land here.
+People write .github/, docs/, the repository root and site/. The data in specs/ is written by no code this map names; 113 writes with paths built at run time may land here.
 
 ## Where to start
 
@@ -93,10 +98,10 @@ Beside the path, tools/armature_core/cli.py also calls tools/armature_core/parts
 
 ## What this map cannot see
 
-- 43 imports could not be resolved: `tests/blender/test_check_pack.py` imports `conftest`, which is no module on its import path and no declared dependency; `tests/blender_stub.py` imports a path built at run time; `tests/conftest.py` imports a path built at run time; and 40 more.
-- 118 writes and 75 reads use paths built at run time and are not named here.
-- 80 writes and 162 reads go to a path their caller passes, not to this repository.
-- 3 writes go to the directory the command is run in, not to this repository.
-- 3 commands are built at run time and not followed.
+- 44 imports could not be resolved: `tests/blender/test_check_pack.py` imports `conftest`, which is no module on its import path and no declared dependency; `tests/blender_stub.py` imports a path built at run time; `tests/conftest.py` imports a path built at run time; and 41 more.
+- 113 writes and 59 reads use paths built at run time and are not named here.
+- 81 writes and 174 reads go to a path their caller passes, not to this repository.
+- 4 writes go to the directory the command is run in, not to this repository.
+- 4 commands are built at run time and not followed.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

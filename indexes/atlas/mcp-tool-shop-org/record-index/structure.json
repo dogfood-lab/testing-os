@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "4c2319409ec87784579b8b9a6cb2d58ddadca5134f0ae7d7c9557ed844d48d55",
+          "hash": "27b27ca21a9590736cd5b56485d2aba86a3d9fb73d1157f24b30271a519cb12d",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -19,6 +19,10 @@
         {
           "hash": "c727326e5eac53f0420e26b4a8309eb46b9ed1140452397663f278e6aaa79de5",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "526ce780c6d0127e53c138d0f22cd0b90c33541fbf0e05047d7cc3296edb9ef9",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -549,7 +553,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "25a2e1813502bae5aaf0a688c35c93d26024eed894b558310be43bd8a7d3655c",
+          "hash": "4f9749893d8f62eae89c3f87a9cdca97e671af6dc16ba7ac01f89b44f0314aa8",
           "path": "site/package-lock.json"
         },
         {
@@ -909,6 +913,7 @@
             "record_index/mechanism.py"
           ],
           "path": "tests/test_binding.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -953,6 +958,7 @@
             "record_index/index.py"
           ],
           "path": "tests/test_certificate.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -990,6 +996,7 @@
             "record_index/parse.py"
           ],
           "path": "tests/test_claims.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1040,6 +1047,7 @@
             "tests/conftest.py"
           ],
           "path": "tests/test_cli.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1082,6 +1090,7 @@
             "tests/conftest.py"
           ],
           "path": "tests/test_conventions.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1102,7 +1111,8 @@
             "record_index/__init__.py",
             "record_index/certificate.py"
           ],
-          "path": "tests/test_determinism.py"
+          "path": "tests/test_determinism.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -1149,6 +1159,7 @@
             "record_index/vocab.py"
           ],
           "path": "tests/test_gates_and_writes.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1180,6 +1191,7 @@
             "record_index/index.py"
           ],
           "path": "tests/test_index_build.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1199,6 +1211,7 @@
             "record_index/mechanism.py"
           ],
           "path": "tests/test_mechanism.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1233,6 +1246,7 @@
             "record_index/vocab.py"
           ],
           "path": "tests/test_packaging.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1305,6 +1319,7 @@
             "record_index/parse.py"
           ],
           "path": "tests/test_parse.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1334,6 +1349,7 @@
             "record_index/mechanism.py"
           ],
           "path": "tests/test_query.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1381,6 +1397,7 @@
             "record_index/text.py"
           ],
           "path": "tests/test_text.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1428,6 +1445,7 @@
             "record_index/parse.py"
           ],
           "path": "tests/test_verify.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1457,6 +1475,7 @@
             "record_index/vocab.py"
           ],
           "path": "tests/test_vocab.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -1935,6 +1954,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "7 17 * * 5",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "entry": "record_index/__init__.py",
       "file": "pyproject.toml",
       "kind": "package",
@@ -1983,10 +2071,10 @@
       "to": "record_index"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "578a36d8eea302149098c0ae010c5d3208968b01",
-    "tracked": 82
+    "commit": "71298edd0db31cf7ddebe006e1ec35e78e9cdbbe",
+    "tracked": 83
   },
   "landings": [
     {
@@ -2137,7 +2225,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.2.0",
-      "version": "7.3.3",
+      "version": "7.4.13",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -2151,6 +2239,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],

@@ -43,35 +43,57 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 2,
       "assigned": 0,
-      "changed": 0,
+      "changed": 9,
       "moved": 0,
-      "parts": 0,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also runs packages/mcp-server/tests/annotations.test.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "packages/mcp-server/tests/annotations.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.",
+        "subjects": [
+          ".github/workflows/pages.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 7 * * 0`), Sunday at 07:37 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; no file changed.",
+        "sentence": "2 files added and 9 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "ffab8a547a0b9c0a0d9ea4dbf51b841b2afdfe36",
-      "generatedAt": "2026-11-11T22:24:55.789Z"
+      "commit": "b52efb5d149c20a7fdd11a9b2ee8255df32e425b",
+      "generatedAt": "2026-12-05T18:18:34.117Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "8df81ae57e1b0114dc3b0fe3fcdcd7d96392a96e",
+  "commit": "528d27a78fbb07b0b4c5d4d17a67ad238ef13e48",
   "defaultBranch": "main",
-  "derived": "14 parts, mostly Python (209 files), TypeScript (89), CSS (2), Astro (1) and JavaScript (1). Work enters through 9 doors; CI, Publish to GHCR, Publish to npm, @mcptoolshop/voice-soundboard-mcp and voice-soundboard-mcp each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
+  "derived": "14 parts, mostly Python (209 files), TypeScript (90), CSS (2), Astro (1) and JavaScript (1). Work enters through 10 doors; CI, Publish to GHCR, Publish to npm, @mcptoolshop/voice-soundboard-mcp and voice-soundboard-mcp each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
   "doors": [
     {
       "builds": [
@@ -95,12 +117,13 @@
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 28
+          "files": 29
         }
       ],
       "runs": [
         "packages/core/tests/",
         "packages/mcp-server/tests/abuse.test.ts",
+        "packages/mcp-server/tests/annotations.test.ts",
         "packages/mcp-server/tests/backend-http.test.ts",
         "packages/mcp-server/tests/dialogue-e2e.test.ts",
         "packages/mcp-server/tests/e2e.test.ts",
@@ -110,8 +133,8 @@
         "packages/mcp-server/tests/retention.test.ts",
         "packages/mcp-server/tests/validation.test.ts"
       ],
-      "runsCount": 10,
-      "runsMore": 7,
+      "runsCount": 11,
+      "runsMore": 8,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -223,10 +246,11 @@
       "runsCount": 2,
       "runsMore": 0,
       "sends": [
-        "deploys the site"
+        "deploys the site on a push to main or by hand"
       ],
       "stages": [],
       "triggers": [
+        "on a pull request to main touching 2 paths",
         "on a push to main touching 2 paths",
         "or by hand"
       ]
@@ -258,6 +282,29 @@
       "stages": [],
       "triggers": [
         "when a release is published",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`37 7 * * 0`), Sunday at 07:37 UTC",
         "or by hand"
       ]
     },
@@ -402,9 +449,9 @@
       "to": "core"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-11-16T15:18:15.945Z",
+  "generatedAt": "2026-12-07T18:53:46.460Z",
   "limits": [
     "5 import sites name declared dependencies that share their names with local modules (elevenlabs and openai); they are read as the dependencies, which are not in this repository.",
     "16 imports could not be resolved: `voice_soundboard/accessibility/screen_readers/detection.py` imports a path built at run time; `voice_soundboard/engine/backends/azure.py` imports `azure.cognitiveservices.speech`, which is no module on its import path and no declared dependency, twice; and 13 more.",
@@ -447,7 +494,7 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 81,
+  "testFiles": 82,
   "testedBy": {
     "backend-python": 0,
     "core": 23,

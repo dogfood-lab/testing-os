@@ -1,22 +1,25 @@
 # cognate: how it works
 
-Mapped at 2026-11-16 from commit 0d8a92f by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 3630119 by Atlas 1.28.0.
 
 ## What this is
 
-14 parts, mostly TypeScript (119 files), JavaScript (5), CSS (2) and Astro (1). Work enters through 5 doors; CI, Publish to GHCR and Release each reach 9 parts, and CI is followed because a pull request goes through it. It publishes @mcptoolshop/cognate to npm and a container image. It deploys a site to GitHub Pages. People import @mcptoolshop/cognate.
+14 parts, mostly TypeScript (119 files), JavaScript (5), CSS (2) and Astro (1). Work enters through 6 doors; CI, Publish to GHCR and Release each reach 9 parts, and CI is followed because a pull request goes through it. It publishes @mcptoolshop/cognate to npm and a container image. It deploys a site to GitHub Pages. People import @mcptoolshop/cognate.
 
-## What changed since 2026-11-11 (90d8b20)
+## What changed since 2026-12-05 (c4ea0fa)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- Release now also starts by hand.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`47 6 * * 2`), Tuesday at 06:47 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 5 changed content, across 3 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request to main; on a push to main touching 10 paths; or by hand. Runs packages/cognate/scripts/vendor-types.mjs, scripts/check-bundle-types.mjs, scripts/make-tenant-root.mjs and 42 more; builds packages/cognate/src/agent-identity.ts, packages/cognate/src/civility-kernel.ts, packages/cognate/src/index.ts and 61 more.
 2. **Publish to GHCR.** When a release is published; on a `workflow_call` event; or by hand. Runs packages/node/src/index.ts; builds packages/agent-identity/src/, packages/civility-kernel/src/, packages/model-registry/src/ and 30 more; packs package.json, packages/, packages/agent-identity/package.json and 11 more into an image.
-3. **Release.** When a tag matching `v*` is pushed. Runs packages/cognate/scripts/vendor-types.mjs, packages/node/src/index.ts, packages/agent-identity/tests/ and 40 more; builds packages/cognate/src/agent-identity.ts, packages/cognate/src/civility-kernel.ts, packages/cognate/src/index.ts and 61 more; packs package.json, packages/, packages/agent-identity/package.json and 11 more into an image.
+3. **Release.** When a tag matching `v*` is pushed; or by hand. Runs packages/cognate/scripts/vendor-types.mjs, packages/node/src/index.ts, packages/agent-identity/tests/ and 40 more; builds packages/cognate/src/agent-identity.ts, packages/cognate/src/civility-kernel.ts, packages/cognate/src/index.ts and 61 more; packs package.json, packages/, packages/agent-identity/package.json and 11 more into an image.
 4. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-5. **@mcptoolshop/cognate** (the package people import). Loads packages/cognate/dist/index.d.ts, built from a source this map cannot place.
+5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`47 6 * * 2`), Tuesday at 06:47 UTC; or by hand. Runs no file this map can see.
+6. **@mcptoolshop/cognate** (the package people import). Loads packages/cognate/dist/index.d.ts, built from a source this map cannot place.
 
 ## What happens through CI
 
@@ -31,9 +34,11 @@ CI writes only to packages/cognate/dist/, which is not tracked.
 
 **Publish to GHCR** runs packages/node/src/index.ts, builds packages/agent-identity/src/, packages/civility-kernel/src/, packages/model-registry/src/ and 30 more, packs package.json, packages/, packages/agent-identity/package.json and 11 more into an image, and publishes a container image on a tag push.
 
-**Release** runs packages/cognate/scripts/vendor-types.mjs, packages/node/src/index.ts, packages/agent-identity/tests/ and 40 more, builds packages/cognate/src/agent-identity.ts, packages/cognate/src/civility-kernel.ts, packages/cognate/src/index.ts and 61 more, packs package.json, packages/, packages/agent-identity/package.json and 11 more into an image, writes to packages/cognate/dist/, which is not tracked, publishes @mcptoolshop/cognate to npm and a container image, and creates a GitHub release.
+**Release** runs packages/cognate/scripts/vendor-types.mjs, packages/node/src/index.ts, packages/agent-identity/tests/ and 40 more, builds packages/cognate/src/agent-identity.ts, packages/cognate/src/civility-kernel.ts, packages/cognate/src/index.ts and 61 more, packs package.json, packages/, packages/agent-identity/package.json and 11 more into an image, writes to packages/cognate/dist/, which is not tracked, publishes @mcptoolshop/cognate to npm, creates a GitHub release, and publishes a container image on a tag push.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **@mcptoolshop/cognate** (the package people import) loads packages/cognate/dist/index.d.ts, built from a source this map cannot place.
 

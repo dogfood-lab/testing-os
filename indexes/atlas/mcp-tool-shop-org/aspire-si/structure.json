@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "fdc8e37f981b927e440dfec51104ef6413cf88fd71ec9dacc054420e100c4ee2",
+          "hash": "5539cfe6832846cb3ce10ed56c9d522ddc3fbe615f036797b68b011ca7d96e81",
           "path": ".github/SECURITY.md"
         },
         {
@@ -17,7 +17,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "f58ee94ca4534d6579b94b814dd9a9a9572a254de0a9d69f5cd5e9f588d4b595",
+          "hash": "51a5c2e779c26f441d8c15e107e74b1b44f5254e8064a77436d9661f10d28af9",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -27,6 +27,10 @@
         {
           "hash": "9d7851cac1da338922b10b6e475d1206a1a7d7f069a439029cec5c3c0900b791",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "30eb33f54f515344b4083768b8685196afa29f21cb3cae8ff4de7d35caa39348",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -53,7 +57,7 @@
       "externals": 1,
       "files": [
         {
-          "hash": "0c6a1bd55655f6ad0e9305b64a049e90fe923fcf36e65d60690ad07052e1d7c3",
+          "hash": "3a8d2ddc7d8e6f3e620c5c2cd31f00a68411f421a1a18bb52fdd81a487a0bad3",
           "importsFiles": [
             "aspire/config.py",
             "aspire/trainer.py"
@@ -169,40 +173,40 @@
             {
               "in": "doctor",
               "kind": "except",
-              "line": 474
+              "line": 475
             },
             {
               "in": "doctor",
               "kind": "except",
-              "line": 483
+              "line": 484
             },
             {
               "in": "doctor",
               "kind": "except",
-              "line": 530
+              "line": 531
             },
             {
               "in": "doctor",
               "kind": "raise",
-              "line": 550
+              "line": 551
             },
             {
               "in": "diagnose",
               "kind": "except",
-              "line": 593
+              "line": 594
             },
             {
               "in": "diagnose",
               "kind": "except",
-              "line": 628
+              "line": 629
             },
             {
               "in": "diagnose",
               "kind": "raise",
-              "line": 663
+              "line": 664
             }
           ],
-          "hash": "e87ebf85cab9bea9f223daa50e4fb4380f44d285d2976ce9dc9889fda57540fa",
+          "hash": "c7210650e1d5f16bd0c7e336b42ad5139532a7a3b91b9558fdde366d967620b8",
           "importOrder": [
             "aspire/__init__.py",
             "aspire/errors.py",
@@ -583,21 +587,21 @@
             {
               "calls": [
                 {
-                  "line": 372,
+                  "line": 373,
                   "name": "get_teacher",
                   "target": {
                     "file": "aspire/teachers/registry.py"
                   }
                 },
                 {
-                  "line": 375,
+                  "line": 376,
                   "name": "DialogueGenerator",
                   "target": {
                     "file": "aspire/dialogue/generator.py"
                   }
                 },
                 {
-                  "line": 382,
+                  "line": 383,
                   "name": "generate_dialogue",
                   "receiver": "DialogueGenerator",
                   "target": {
@@ -613,7 +617,7 @@
             {
               "calls": [
                 {
-                  "line": 422,
+                  "line": 423,
                   "name": "list",
                   "target": {
                     "file": "aspire/teachers/registry.py"
@@ -628,14 +632,14 @@
             {
               "calls": [
                 {
-                  "line": 436,
+                  "line": 437,
                   "name": "AspireConfig",
                   "target": {
                     "file": "aspire/config.py"
                   }
                 },
                 {
-                  "line": 437,
+                  "line": 438,
                   "name": "to_yaml",
                   "receiver": "AspireConfig",
                   "target": {
@@ -692,10 +696,10 @@
             {
               "in": "forward",
               "kind": "raise",
-              "line": 158
+              "line": 159
             }
           ],
-          "hash": "0aaf8b4209f7174070ca0d1e106f39ae640fb179ee5e5102b915201b64c8d626",
+          "hash": "edc5924aa0b91bc32877a3852b3faac1f2144529b325dd4a5c5b1ebc5d6d506c",
           "importsFiles": [
             "aspire/critic/base.py"
           ],
@@ -753,21 +757,22 @@
             {
               "in": "_evaluation_from_dict",
               "kind": "except",
-              "line": 26
+              "line": 36
             },
             {
               "in": "_load_from_cache",
               "kind": "except",
-              "line": 109
+              "line": 177
             },
             {
               "in": "iterate_cached",
               "kind": "except",
-              "line": 219
+              "line": 288
             }
           ],
-          "hash": "ccb6f469863fbefa9a14bc6cf49ec6c683c617022c5459ecbd081c0a6deecd7a",
+          "hash": "c50c2ebcb19241a792a745d9defeff11dae226d08227dfd51bf5b63c944b268b",
           "importsFiles": [
+            "aspire/__init__.py",
             "aspire/dialogue/generator.py",
             "aspire/teachers/base.py"
           ],
@@ -790,11 +795,6 @@
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 91
-            },
-            {
-              "in": "__post_init__",
-              "kind": "raise",
               "line": 93
             },
             {
@@ -805,7 +805,7 @@
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 99
+              "line": 97
             },
             {
               "in": "__post_init__",
@@ -818,40 +818,45 @@
               "line": 103
             },
             {
+              "in": "__post_init__",
+              "kind": "raise",
+              "line": 105
+            },
+            {
               "in": "record_step",
               "kind": "raise",
-              "line": 161
+              "line": 176
             },
             {
               "in": "build",
               "kind": "raise",
-              "line": 185
+              "line": 200
             },
             {
               "in": "pool_hidden_states",
               "kind": "raise",
-              "line": 277
+              "line": 296
             }
           ],
-          "hash": "c013b54ea914fbccdc0518c283e552af1958cc0eeedb00bddabd1b41f3413133",
+          "hash": "67cfc59c2012c29b97797f07771f7d24611f25d25bbbd67f3e4c1d635a8b674d",
           "path": "aspire/geometry.py",
           "sequences": [
             {
               "calls": [
                 {
-                  "line": 290,
+                  "line": 309,
                   "name": "detach",
                   "target": null,
                   "via": "_to_numpy"
                 },
                 {
-                  "line": 292,
+                  "line": 311,
                   "name": "float",
                   "target": null,
                   "via": "_to_numpy"
                 },
                 {
-                  "line": 293,
+                  "line": 312,
                   "name": "cpu",
                   "target": null,
                   "via": "_to_numpy"
@@ -865,17 +870,17 @@
             {
               "calls": [
                 {
-                  "line": 290,
+                  "line": 309,
                   "name": "detach",
                   "target": null
                 },
                 {
-                  "line": 292,
+                  "line": 311,
                   "name": "float",
                   "target": null
                 },
                 {
-                  "line": 293,
+                  "line": 312,
                   "name": "cpu",
                   "target": null
                 }
@@ -888,7 +893,7 @@
             {
               "calls": [
                 {
-                  "line": 333,
+                  "line": 352,
                   "name": "mean",
                   "target": null
                 }
@@ -901,7 +906,7 @@
             {
               "calls": [
                 {
-                  "line": 393,
+                  "line": 412,
                   "name": "mean",
                   "target": null
                 }
@@ -915,7 +920,7 @@
               "calls": [
                 {
                   "branch": "scores.shape[1] == 1",
-                  "line": 403,
+                  "line": 422,
                   "name": "var",
                   "target": null
                 }
@@ -928,7 +933,7 @@
             {
               "calls": [
                 {
-                  "line": 423,
+                  "line": 442,
                   "name": "mean",
                   "target": null
                 }
@@ -971,7 +976,7 @@
               "line": 137
             }
           ],
-          "hash": "e27e6420e741a9b0a5ee1b397d764f741139b2d40f979912d7052fca34b0702d",
+          "hash": "2eef7a65cd2af5a8cb91b6fcd787829ec481bca0c5cac658bd144db44c4e4020",
           "importsFiles": [
             "aspire/config.py",
             "aspire/critic/__init__.py",
@@ -1331,32 +1336,41 @@
           ],
           "failurePaths": [
             {
+              "kind": "except",
+              "line": 11
+            },
+            {
               "in": "reply_text",
               "kind": "raise",
-              "line": 49
+              "line": 52
             },
             {
               "in": "__init__",
               "kind": "raise",
-              "line": 84
+              "line": 85
+            },
+            {
+              "in": "__init__",
+              "kind": "raise",
+              "line": 93
             },
             {
               "in": "challenge",
               "kind": "except",
-              "line": 159
+              "line": 168
             },
             {
               "in": "evaluate",
               "kind": "except",
-              "line": 242
+              "line": 251
             },
             {
               "in": "evaluate",
               "kind": "except",
-              "line": 254
+              "line": 263
             }
           ],
-          "hash": "e9d6679356da98cf87f9e75566dbf79916587fe73818dcc5cb8c65a456a04c2c",
+          "hash": "52473d74ebc86c5f77aea29a506e747128245e86a49b525ab8ea81fd06728825",
           "importsFiles": [
             "aspire/errors.py",
             "aspire/teachers/base.py"
@@ -1408,7 +1422,7 @@
               "line": 117
             }
           ],
-          "hash": "c981c4c921ac4b1f6ac2e93858423aa5e205b312cdf8ba7387d721d955185075",
+          "hash": "29c1d63f3561c00017be2bb73cab8da2b8a1cbe638fc26d665098845e424bb9c",
           "importsFiles": [
             "aspire/teachers/base.py"
           ],
@@ -1417,27 +1431,36 @@
         {
           "failurePaths": [
             {
+              "kind": "except",
+              "line": 10
+            },
+            {
               "in": "__init__",
               "kind": "raise",
-              "line": 50
+              "line": 51
+            },
+            {
+              "in": "__init__",
+              "kind": "raise",
+              "line": 59
             },
             {
               "in": "challenge",
               "kind": "except",
-              "line": 111
+              "line": 120
             },
             {
               "in": "evaluate",
               "kind": "except",
-              "line": 182
+              "line": 191
             },
             {
               "in": "evaluate",
               "kind": "except",
-              "line": 194
+              "line": 203
             }
           ],
-          "hash": "939a6bdcea97ad365899b41027ef4c658be3b3559490926df6d06792e35627da",
+          "hash": "08c77207a21d4164eed1b023e06fe4f99fc9dbf8da865d311c7c54fb6dc9cb4d",
           "importsFiles": [
             "aspire/errors.py",
             "aspire/teachers/base.py"
@@ -1637,25 +1660,25 @@
             {
               "in": "_build_critic",
               "kind": "raise",
-              "line": 309
+              "line": 315
             },
             {
               "in": "_init_optimizers",
               "kind": "raise",
-              "line": 349
+              "line": 355
             },
             {
               "in": "_init_optimizers",
               "kind": "raise",
-              "line": 357
+              "line": 363
             },
             {
               "in": "_write_geometry",
               "kind": "except",
-              "line": 474
+              "line": 480
             }
           ],
-          "hash": "4c3c6d8813d2bb1e358490b3baf228374001975beea0a6d6aaee4803a8f46505",
+          "hash": "244401425cfe0fbb227f0d9b17b0a57e5b375b7a7f96173c2c7065c68e8fda54",
           "importsFiles": [
             "aspire/config.py",
             "aspire/critic/__init__.py",
@@ -1758,7 +1781,7 @@
             {
               "calls": [
                 {
-                  "line": 665,
+                  "line": 671,
                   "name": "AspireConfig",
                   "target": {
                     "file": "aspire/config.py"
@@ -1801,7 +1824,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 49,
+      "testedBy": 50,
       "unresolvedNamed": [
         {
           "path": "aspire/cli.py",
@@ -2913,25 +2936,30 @@
             {
               "in": "pick_device",
               "kind": "raise",
-              "line": 211
+              "line": 215
             },
             {
               "in": "pick_device",
               "kind": "raise",
-              "line": 217
+              "line": 221
             },
             {
               "in": "pick_device",
               "kind": "raise",
-              "line": 218
+              "line": 227
+            },
+            {
+              "in": "pick_device",
+              "kind": "raise",
+              "line": 228
             },
             {
               "in": "run",
               "kind": "except",
-              "line": 238
+              "line": 248
             }
           ],
-          "hash": "c6c1778edd0859c1e90d9383946ff4d7247a84f1b809bbe3bbb2c6df0b73c423",
+          "hash": "165aa7ba2b62ca345b5fa1a1ed4f478c9182b66e49c2030d10ffc7f0f6e06e9a",
           "path": "examples/verifier-distill/s1_nli_critic.py"
         },
         {
@@ -3020,6 +3048,8 @@
             "dry_smi",
             "dtype_census",
             "environment",
+            "evaluate_host_memory",
+            "evaluate_truncation_ceiling",
             "evaluation_summary",
             "evidence_of",
             "execute",
@@ -3063,17 +3093,20 @@
             "quote_pass_role_text",
             "read_gold",
             "read_gpu_adapter_memory",
+            "read_host_memory",
             "read_save_all",
             "readout",
             "real_bundle",
             "require_exclusive",
             "require_heartbeat",
+            "require_host_memory",
             "require_single_nvidia_gpu",
             "require_torch",
             "restore_bf16",
             "restore_rng_state",
             "reward",
             "reward_details",
+            "rollout_truncation_counts",
             "run_paired_estimators_from_spec",
             "run_prepass",
             "run_probe_memory",
@@ -3101,6 +3134,7 @@
             "tracked_archives",
             "train_rollout_seed",
             "train_verdict_line",
+            "validate_max_truncation_rate",
             "validate_pass_mode_args",
             "validate_replay_check_args",
             "validate_s2_v11_args",
@@ -3108,6 +3142,7 @@
             "validate_t0_pass_args",
             "validate_training_args",
             "verdict_line",
+            "verify_gates_identity",
             "wait_ready",
             "write_consumed_marker",
             "write_save_all",
@@ -3214,1447 +3249,1487 @@
               "line": 1724
             },
             {
+              "in": "verify_gates_identity",
+              "kind": "except",
+              "line": 1755
+            },
+            {
+              "in": "verify_gates_identity",
+              "kind": "raise",
+              "line": 1756
+            },
+            {
+              "in": "verify_gates_identity",
+              "kind": "raise",
+              "line": 1760
+            },
+            {
+              "in": "verify_gates_identity",
+              "kind": "raise",
+              "line": 1767
+            },
+            {
+              "in": "evaluate_host_memory",
+              "kind": "except",
+              "line": 1800
+            },
+            {
+              "in": "require_host_memory",
+              "kind": "raise",
+              "line": 1859
+            },
+            {
+              "in": "validate_max_truncation_rate",
+              "kind": "raise",
+              "line": 1905
+            },
+            {
+              "in": "validate_max_truncation_rate",
+              "kind": "raise",
+              "line": 1908
+            },
+            {
               "in": "require_single_nvidia_gpu",
-              "kind": "raise",
-              "line": 1738
-            },
-            {
-              "in": "require_single_nvidia_gpu",
-              "kind": "raise",
-              "line": 1740
-            },
-            {
-              "in": "require_exclusive",
-              "kind": "raise",
-              "line": 1748
-            },
-            {
-              "in": "refuse",
-              "kind": "raise",
-              "line": 1793
-            },
-            {
-              "in": "check_report_markup",
-              "kind": "except",
-              "line": 1813
-            },
-            {
-              "in": "check_report_markup",
-              "kind": "raise",
-              "line": 1814
-            },
-            {
-              "in": "parse_gpu_processes",
-              "kind": "except",
-              "line": 1855
-            },
-            {
-              "in": "parse_gpu_processes",
-              "kind": "raise",
-              "line": 1856
-            },
-            {
-              "in": "refuse",
-              "kind": "raise",
-              "line": 1861
-            },
-            {
-              "in": "parse_memory_used",
-              "kind": "raise",
-              "line": 1922
-            },
-            {
-              "in": "parse_memory_used",
-              "kind": "raise",
-              "line": 1924
-            },
-            {
-              "in": "parse_memory_used",
-              "kind": "raise",
-              "line": 1928
-            },
-            {
-              "in": "ask_smi",
-              "kind": "except",
-              "line": 1951
-            },
-            {
-              "in": "ask_smi",
-              "kind": "raise",
-              "line": 1952
-            },
-            {
-              "in": "ask_smi",
-              "kind": "except",
-              "line": 1953
-            },
-            {
-              "in": "ask_smi",
-              "kind": "raise",
-              "line": 1954
-            },
-            {
-              "in": "ask_smi",
-              "kind": "except",
-              "line": 1955
-            },
-            {
-              "in": "ask_smi",
-              "kind": "raise",
-              "line": 1956
-            },
-            {
-              "in": "ask_smi",
-              "kind": "except",
-              "line": 1957
-            },
-            {
-              "in": "ask_smi",
-              "kind": "raise",
-              "line": 1958
-            },
-            {
-              "in": "parse_gpus",
               "kind": "raise",
               "line": 1969
             },
             {
-              "in": "check_exclusive",
+              "in": "require_single_nvidia_gpu",
               "kind": "raise",
-              "line": 2012
+              "line": 1971
             },
             {
-              "in": "require_heartbeat",
+              "in": "require_exclusive",
+              "kind": "raise",
+              "line": 1979
+            },
+            {
+              "in": "refuse",
+              "kind": "raise",
+              "line": 2024
+            },
+            {
+              "in": "check_report_markup",
+              "kind": "except",
+              "line": 2044
+            },
+            {
+              "in": "check_report_markup",
               "kind": "raise",
               "line": 2045
             },
             {
+              "in": "parse_gpu_processes",
+              "kind": "except",
+              "line": 2086
+            },
+            {
+              "in": "parse_gpu_processes",
+              "kind": "raise",
+              "line": 2087
+            },
+            {
+              "in": "refuse",
+              "kind": "raise",
+              "line": 2092
+            },
+            {
+              "in": "parse_memory_used",
+              "kind": "raise",
+              "line": 2153
+            },
+            {
+              "in": "parse_memory_used",
+              "kind": "raise",
+              "line": 2155
+            },
+            {
+              "in": "parse_memory_used",
+              "kind": "raise",
+              "line": 2159
+            },
+            {
+              "in": "ask_smi",
+              "kind": "except",
+              "line": 2182
+            },
+            {
+              "in": "ask_smi",
+              "kind": "raise",
+              "line": 2183
+            },
+            {
+              "in": "ask_smi",
+              "kind": "except",
+              "line": 2184
+            },
+            {
+              "in": "ask_smi",
+              "kind": "raise",
+              "line": 2185
+            },
+            {
+              "in": "ask_smi",
+              "kind": "except",
+              "line": 2186
+            },
+            {
+              "in": "ask_smi",
+              "kind": "raise",
+              "line": 2187
+            },
+            {
+              "in": "ask_smi",
+              "kind": "except",
+              "line": 2188
+            },
+            {
+              "in": "ask_smi",
+              "kind": "raise",
+              "line": 2189
+            },
+            {
+              "in": "parse_gpus",
+              "kind": "raise",
+              "line": 2200
+            },
+            {
+              "in": "check_exclusive",
+              "kind": "raise",
+              "line": 2243
+            },
+            {
               "in": "require_heartbeat",
               "kind": "raise",
-              "line": 2047
-            },
-            {
-              "in": "_prepare_save_all_resume",
-              "kind": "except",
-              "line": 2250
-            },
-            {
-              "in": "_prepare_save_all_resume",
-              "kind": "except",
               "line": 2276
             },
             {
+              "in": "require_heartbeat",
+              "kind": "raise",
+              "line": 2278
+            },
+            {
               "in": "_prepare_save_all_resume",
               "kind": "except",
-              "line": 2304
+              "line": 2484
+            },
+            {
+              "in": "_prepare_save_all_resume",
+              "kind": "except",
+              "line": 2510
+            },
+            {
+              "in": "_prepare_save_all_resume",
+              "kind": "except",
+              "line": 2538
             },
             {
               "in": "validate_save_all_args",
               "kind": "raise",
-              "line": 2380
+              "line": 2614
             },
             {
               "in": "validate_save_all_args",
               "kind": "raise",
-              "line": 2386
+              "line": 2620
             },
             {
               "in": "configure_alloc_conf",
               "kind": "raise",
-              "line": 2436
+              "line": 2670
             },
             {
               "in": "expandable_segments_supported",
               "kind": "raise",
-              "line": 2447
-            },
-            {
-              "in": "expandable_segments_supported",
-              "kind": "except",
-              "line": 2458
-            },
-            {
-              "in": "expandable_segments_supported",
-              "kind": "raise",
-              "line": 2459
+              "line": 2681
             },
             {
               "in": "expandable_segments_supported",
               "kind": "except",
-              "line": 2460
+              "line": 2692
             },
             {
               "in": "expandable_segments_supported",
               "kind": "raise",
-              "line": 2461
+              "line": 2693
+            },
+            {
+              "in": "expandable_segments_supported",
+              "kind": "except",
+              "line": 2694
             },
             {
               "in": "expandable_segments_supported",
               "kind": "raise",
-              "line": 2463
+              "line": 2695
+            },
+            {
+              "in": "expandable_segments_supported",
+              "kind": "raise",
+              "line": 2697
             },
             {
               "in": "require_torch",
               "kind": "except",
-              "line": 2477
+              "line": 2711
             },
             {
               "in": "require_torch",
               "kind": "raise",
-              "line": 2479
+              "line": 2713
             },
             {
               "in": "require_torch",
               "kind": "raise",
-              "line": 2482
+              "line": 2716
             },
             {
               "in": "completion_logprobs_microbatch",
               "kind": "raise",
-              "line": 2536
+              "line": 2770
             },
             {
               "in": "grpo_microbatch_backward",
               "kind": "raise",
-              "line": 2628
+              "line": 2862
             },
             {
               "in": "detect_sdpa_backend",
               "kind": "except",
-              "line": 2869
+              "line": 3103
             },
             {
               "in": "detect_sdpa_backend",
               "kind": "except",
-              "line": 2894
+              "line": 3128
             },
             {
               "in": "http_json",
               "kind": "except",
-              "line": 3068
+              "line": 3302
             },
             {
               "in": "http_json",
               "kind": "raise",
-              "line": 3069
+              "line": 3303
             },
             {
               "in": "http_json",
               "kind": "except",
-              "line": 3070
+              "line": 3304
             },
             {
               "in": "http_json",
               "kind": "raise",
-              "line": 3072
+              "line": 3306
             },
             {
               "in": "http_json",
               "kind": "raise",
-              "line": 3073
+              "line": 3307
             },
             {
               "in": "wait_ready",
               "kind": "raise",
-              "line": 3091
+              "line": 3325
             },
             {
               "in": "wait_ready",
               "kind": "except",
-              "line": 3096
+              "line": 3330
             },
             {
               "in": "wait_ready",
               "kind": "raise",
-              "line": 3099
+              "line": 3333
             },
             {
               "in": "terminate_and_wait",
               "kind": "except",
-              "line": 3110
+              "line": 3344
             },
             {
               "in": "start_llama_server",
               "kind": "except",
-              "line": 3152
+              "line": 3386
             },
             {
               "in": "start_llama_server",
               "kind": "raise",
-              "line": 3154
+              "line": 3388
             },
             {
               "in": "_call_reward_fn",
               "kind": "except",
-              "line": 3206
+              "line": 3440
             },
             {
               "in": "_call_reward_fn",
               "kind": "except",
-              "line": 3210
+              "line": 3444
             },
             {
               "in": "seed_everything",
               "kind": "except",
-              "line": 3237
+              "line": 3471
             },
             {
               "in": "capture_rng_state",
               "kind": "except",
-              "line": 3260
+              "line": 3494
             },
             {
               "in": "restore_rng_state",
               "kind": "raise",
-              "line": 3274
+              "line": 3508
             },
             {
               "in": "run_steps",
               "kind": "raise",
-              "line": 3449
+              "line": 3683
             },
             {
               "in": "run_steps",
               "kind": "raise",
-              "line": 3455
+              "line": 3689
             },
             {
               "in": "run_steps",
               "kind": "raise",
-              "line": 3495
+              "line": 3729
             },
             {
               "in": "run_steps",
               "kind": "raise",
-              "line": 3500
+              "line": 3734
             },
             {
               "in": "run_steps",
               "kind": "raise",
-              "line": 3510
+              "line": 3744
             },
             {
               "in": "run_steps",
               "kind": "raise",
-              "line": 3566
+              "line": 3800
             },
             {
               "in": "run_steps",
               "kind": "raise",
-              "line": 3887
+              "line": 4121
             },
             {
               "in": "run_steps",
               "kind": "except",
-              "line": 4185
+              "line": 4419
             },
             {
               "in": "run_steps",
               "kind": "except",
-              "line": 4187
+              "line": 4421
             },
             {
               "in": "vram_query",
               "kind": "except",
-              "line": 4352
+              "line": 4586
             },
             {
               "in": "real_bundle",
               "kind": "raise",
-              "line": 4448
+              "line": 4682
             },
             {
               "in": "read_gpu_adapter_memory",
               "kind": "raise",
-              "line": 4503
+              "line": 4737
             },
             {
               "in": "read_gpu_adapter_memory",
               "kind": "raise",
-              "line": 4506
+              "line": 4740
             },
             {
               "in": "read_gpu_adapter_memory",
               "kind": "raise",
-              "line": 4522
+              "line": 4756
             },
             {
               "in": "read_gpu_adapter_memory",
               "kind": "except",
-              "line": 4528
+              "line": 4762
             },
             {
               "in": "parse_probe_lengths",
               "kind": "raise",
-              "line": 4570
+              "line": 4804
             },
             {
               "in": "checkpoint_file_shas",
               "kind": "raise",
-              "line": 4796
+              "line": 5030
             },
             {
               "in": "checkpoint_file_shas",
-              "kind": "raise",
-              "line": 4801
-            },
-            {
-              "in": "attach_or_load_adapter",
-              "kind": "except",
-              "line": 4859
-            },
-            {
-              "in": "attach_or_load_adapter",
-              "kind": "raise",
-              "line": 4860
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
-              "line": 4923
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
-              "line": 4930
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
-              "line": 4935
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
-              "line": 4940
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
-              "line": 4949
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "except",
-              "line": 4957
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
-              "line": 4958
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
-              "line": 4961
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
-              "line": 4966
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
-              "line": 4975
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
-              "line": 4981
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
-              "line": 4986
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
-              "line": 4992
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
-              "line": 4997
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
-              "line": 5002
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
-              "line": 5007
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
-              "line": 5012
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
-              "line": 5017
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
-              "line": 5022
-            },
-            {
-              "in": "validate_s2_v11_args",
               "kind": "raise",
               "line": 5035
             },
             {
-              "in": "validate_s2_v11_args",
+              "in": "attach_or_load_adapter",
+              "kind": "except",
+              "line": 5093
+            },
+            {
+              "in": "attach_or_load_adapter",
               "kind": "raise",
-              "line": 5041
+              "line": 5094
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5046
+              "line": 5157
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5054
+              "line": 5164
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5059
+              "line": 5169
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5064
+              "line": 5174
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5069
+              "line": 5183
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "except",
+              "line": 5191
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5077
+              "line": 5192
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5081
+              "line": 5195
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5088
+              "line": 5200
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5092
+              "line": 5209
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5215
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5220
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5226
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5231
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5236
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5241
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5246
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5251
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5256
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5269
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5275
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5280
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5288
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5293
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5298
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5303
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5311
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5315
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5322
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5326
             },
             {
               "in": "run_v11_t0_pass",
               "kind": "except",
-              "line": 5163
+              "line": 5397
             },
             {
               "in": "run_v11_t0_pass",
               "kind": "except",
-              "line": 5289
+              "line": 5523
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5339
+              "line": 5573
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5344
+              "line": 5578
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5347
+              "line": 5581
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5352
+              "line": 5586
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5357
+              "line": 5591
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5362
+              "line": 5596
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5368
+              "line": 5602
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5374
+              "line": 5608
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5380
+              "line": 5614
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5386
+              "line": 5620
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5393
+              "line": 5627
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5398
+              "line": 5632
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5405
+              "line": 5639
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5410
+              "line": 5644
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5415
+              "line": 5649
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5420
+              "line": 5654
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5425
+              "line": 5659
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5432
+              "line": 5666
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5437
+              "line": 5671
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5441
+              "line": 5675
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5446
+              "line": 5680
             },
             {
               "in": "aspire_commit",
               "kind": "except",
-              "line": 5464
+              "line": 5698
             },
             {
               "in": "save_train_state",
               "kind": "except",
-              "line": 5743
+              "line": 5977
             },
             {
               "in": "write_consumed_marker",
               "kind": "except",
-              "line": 5835
+              "line": 6069
             },
             {
               "in": "write_consumed_marker",
               "kind": "except",
-              "line": 5838
+              "line": 6072
             },
             {
               "in": "write_consumed_marker",
-              "kind": "raise",
-              "line": 5843
-            },
-            {
-              "in": "precheck_resume",
-              "kind": "raise",
-              "line": 5893
-            },
-            {
-              "in": "precheck_resume",
-              "kind": "raise",
-              "line": 5899
-            },
-            {
-              "in": "precheck_resume",
-              "kind": "raise",
-              "line": 5904
-            },
-            {
-              "in": "precheck_resume",
-              "kind": "raise",
-              "line": 5910
-            },
-            {
-              "in": "precheck_resume",
-              "kind": "raise",
-              "line": 5918
-            },
-            {
-              "in": "precheck_resume",
-              "kind": "raise",
-              "line": 5923
-            },
-            {
-              "in": "precheck_resume",
-              "kind": "raise",
-              "line": 5929
-            },
-            {
-              "in": "precheck_resume",
-              "kind": "raise",
-              "line": 5935
-            },
-            {
-              "in": "precheck_resume",
-              "kind": "raise",
-              "line": 5940
-            },
-            {
-              "in": "precheck_resume",
-              "kind": "raise",
-              "line": 5945
-            },
-            {
-              "in": "precheck_resume",
-              "kind": "raise",
-              "line": 5948
-            },
-            {
-              "in": "precheck_resume",
-              "kind": "raise",
-              "line": 5956
-            },
-            {
-              "in": "precheck_resume",
-              "kind": "raise",
-              "line": 5965
-            },
-            {
-              "in": "precheck_resume",
-              "kind": "raise",
-              "line": 5971
-            },
-            {
-              "in": "finish_resume",
-              "kind": "raise",
-              "line": 6004
-            },
-            {
-              "in": "finish_resume",
-              "kind": "raise",
-              "line": 6010
-            },
-            {
-              "in": "finish_resume",
-              "kind": "raise",
-              "line": 6021
-            },
-            {
-              "in": "finish_resume",
-              "kind": "raise",
-              "line": 6034
-            },
-            {
-              "in": "apply_train_state",
-              "kind": "raise",
-              "line": 6070
-            },
-            {
-              "in": "apply_train_state",
               "kind": "raise",
               "line": 6077
             },
             {
-              "in": "validate_replay_check_args",
+              "in": "precheck_resume",
               "kind": "raise",
-              "line": 6131
+              "line": 6127
             },
             {
-              "in": "validate_replay_check_args",
+              "in": "precheck_resume",
               "kind": "raise",
-              "line": 6136
+              "line": 6133
             },
             {
-              "in": "validate_replay_check_args",
+              "in": "precheck_resume",
               "kind": "raise",
-              "line": 6141
+              "line": 6138
             },
             {
-              "in": "validate_pass_mode_args",
+              "in": "precheck_resume",
               "kind": "raise",
-              "line": 6160
+              "line": 6144
             },
             {
-              "in": "validate_pass_mode_args",
+              "in": "precheck_resume",
               "kind": "raise",
-              "line": 6164
+              "line": 6152
             },
             {
-              "in": "validate_pass_mode_args",
+              "in": "precheck_resume",
+              "kind": "raise",
+              "line": 6157
+            },
+            {
+              "in": "precheck_resume",
+              "kind": "raise",
+              "line": 6163
+            },
+            {
+              "in": "precheck_resume",
+              "kind": "raise",
+              "line": 6169
+            },
+            {
+              "in": "precheck_resume",
               "kind": "raise",
               "line": 6174
             },
             {
-              "in": "validate_pass_mode_args",
+              "in": "precheck_resume",
               "kind": "raise",
               "line": 6179
             },
             {
-              "in": "validate_pass_mode_args",
+              "in": "precheck_resume",
               "kind": "raise",
-              "line": 6186
+              "line": 6182
+            },
+            {
+              "in": "precheck_resume",
+              "kind": "raise",
+              "line": 6190
+            },
+            {
+              "in": "precheck_resume",
+              "kind": "raise",
+              "line": 6199
+            },
+            {
+              "in": "precheck_resume",
+              "kind": "raise",
+              "line": 6205
+            },
+            {
+              "in": "finish_resume",
+              "kind": "raise",
+              "line": 6238
+            },
+            {
+              "in": "finish_resume",
+              "kind": "raise",
+              "line": 6244
+            },
+            {
+              "in": "finish_resume",
+              "kind": "raise",
+              "line": 6255
+            },
+            {
+              "in": "finish_resume",
+              "kind": "raise",
+              "line": 6268
+            },
+            {
+              "in": "apply_train_state",
+              "kind": "raise",
+              "line": 6304
+            },
+            {
+              "in": "apply_train_state",
+              "kind": "raise",
+              "line": 6311
+            },
+            {
+              "in": "validate_replay_check_args",
+              "kind": "raise",
+              "line": 6365
+            },
+            {
+              "in": "validate_replay_check_args",
+              "kind": "raise",
+              "line": 6370
+            },
+            {
+              "in": "validate_replay_check_args",
+              "kind": "raise",
+              "line": 6375
             },
             {
               "in": "validate_pass_mode_args",
               "kind": "raise",
-              "line": 6198
+              "line": 6394
             },
             {
               "in": "validate_pass_mode_args",
               "kind": "raise",
-              "line": 6204
+              "line": 6398
             },
             {
               "in": "validate_pass_mode_args",
               "kind": "raise",
-              "line": 6221
+              "line": 6408
             },
             {
               "in": "validate_pass_mode_args",
               "kind": "raise",
-              "line": 6226
+              "line": 6413
+            },
+            {
+              "in": "validate_pass_mode_args",
+              "kind": "raise",
+              "line": 6420
+            },
+            {
+              "in": "validate_pass_mode_args",
+              "kind": "raise",
+              "line": 6432
+            },
+            {
+              "in": "validate_pass_mode_args",
+              "kind": "raise",
+              "line": 6438
+            },
+            {
+              "in": "validate_pass_mode_args",
+              "kind": "raise",
+              "line": 6455
+            },
+            {
+              "in": "validate_pass_mode_args",
+              "kind": "raise",
+              "line": 6460
             },
             {
               "in": "_verify_pass_provenance",
               "kind": "raise",
-              "line": 6499
+              "line": 6733
             },
             {
               "in": "_verify_pass_provenance",
               "kind": "raise",
-              "line": 6507
+              "line": 6741
             },
             {
               "in": "_verify_pass_provenance",
               "kind": "raise",
-              "line": 6517
+              "line": 6751
             },
             {
               "in": "_verify_pass_provenance",
               "kind": "raise",
-              "line": 6522
+              "line": 6756
             },
             {
               "in": "_verify_pass_provenance",
               "kind": "raise",
-              "line": 6527
+              "line": 6761
             },
             {
               "in": "_verify_pass_provenance",
               "kind": "raise",
-              "line": 6532
+              "line": 6766
             },
             {
               "in": "compute_paired_arm_estimators",
               "kind": "raise",
-              "line": 6561
+              "line": 6795
             },
             {
               "in": "compute_paired_arm_estimators",
               "kind": "raise",
-              "line": 6597
+              "line": 6831
             },
             {
               "in": "compute_paired_arm_estimators",
               "kind": "raise",
-              "line": 6605
+              "line": 6839
             },
             {
               "in": "_load_verified_pass_entry",
               "kind": "raise",
-              "line": 6736
+              "line": 6970
             },
             {
               "in": "_load_verified_pass_entry",
               "kind": "raise",
-              "line": 6742
+              "line": 6976
             },
             {
               "in": "_load_verified_pass_entry",
               "kind": "raise",
-              "line": 6750
+              "line": 6984
             },
             {
               "in": "run_paired_estimators_from_spec",
               "kind": "raise",
-              "line": 6779
+              "line": 7013
             },
             {
               "in": "run_paired_estimators_from_spec",
               "kind": "raise",
-              "line": 6785
+              "line": 7019
             },
             {
               "in": "run_paired_estimators_from_spec",
               "kind": "raise",
-              "line": 6789
+              "line": 7023
             },
             {
               "in": "run_paired_estimators_from_spec",
               "kind": "raise",
-              "line": 6799
+              "line": 7033
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 6918
+              "line": 7152
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "except",
-              "line": 6924
+              "line": 7158
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 6925
+              "line": 7159
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 6929
+              "line": 7163
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "except",
-              "line": 6938
+              "line": 7172
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 6939
+              "line": 7173
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 6944
+              "line": 7178
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 6963
+              "line": 7197
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 6975
+              "line": 7209
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "except",
-              "line": 6997
+              "line": 7231
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 7000
+              "line": 7234
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 7004
+              "line": 7238
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 7030
+              "line": 7264
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 7037
+              "line": 7271
             },
             {
               "in": "run_prepass",
               "kind": "raise",
-              "line": 7115
+              "line": 7349
             },
             {
               "in": "run_prepass",
               "kind": "except",
-              "line": 7303
-            },
-            {
-              "in": "run_prepass",
-              "kind": "except",
-              "line": 7305
-            },
-            {
-              "in": "_check_header_not_descriptive",
-              "kind": "except",
-              "line": 7358
-            },
-            {
-              "in": "_check_header_not_descriptive",
-              "kind": "raise",
-              "line": 7365
-            },
-            {
-              "in": "_check_header_not_descriptive",
-              "kind": "raise",
-              "line": 7375
-            },
-            {
-              "in": "load_prepass_baseline",
-              "kind": "raise",
-              "line": 7398
-            },
-            {
-              "in": "load_prepass_baseline",
-              "kind": "raise",
-              "line": 7404
-            },
-            {
-              "in": "load_prepass_baseline",
-              "kind": "raise",
-              "line": 7415
-            },
-            {
-              "in": "load_prepass_baseline",
-              "kind": "except",
-              "line": 7427
-            },
-            {
-              "in": "load_prepass_baseline",
-              "kind": "raise",
-              "line": 7428
-            },
-            {
-              "in": "load_prepass_baseline",
-              "kind": "raise",
-              "line": 7434
-            },
-            {
-              "in": "load_prepass_baseline",
-              "kind": "raise",
-              "line": 7445
-            },
-            {
-              "in": "load_prepass_baseline",
-              "kind": "raise",
-              "line": 7451
-            },
-            {
-              "in": "load_prepass_baseline",
-              "kind": "raise",
-              "line": 7457
-            },
-            {
-              "in": "load_prepass_baseline",
-              "kind": "raise",
-              "line": 7463
-            },
-            {
-              "in": "load_prepass_baseline",
-              "kind": "raise",
-              "line": 7470
-            },
-            {
-              "in": "load_prepass_baseline",
-              "kind": "raise",
-              "line": 7476
-            },
-            {
-              "in": "load_prepass_baseline",
-              "kind": "raise",
-              "line": 7481
-            },
-            {
-              "in": "load_prepass_baseline",
-              "kind": "raise",
-              "line": 7486
-            },
-            {
-              "in": "load_prepass_baseline",
-              "kind": "raise",
-              "line": 7493
-            },
-            {
-              "in": "load_replay_check_jsonl",
-              "kind": "raise",
-              "line": 7511
-            },
-            {
-              "in": "load_replay_check_jsonl",
-              "kind": "raise",
-              "line": 7517
-            },
-            {
-              "in": "load_replay_check_jsonl",
-              "kind": "raise",
-              "line": 7525
-            },
-            {
-              "in": "load_replay_check_jsonl",
-              "kind": "except",
-              "line": 7536
-            },
-            {
-              "in": "load_replay_check_jsonl",
-              "kind": "raise",
               "line": 7537
             },
             {
-              "in": "load_replay_check_jsonl",
+              "in": "run_prepass",
+              "kind": "except",
+              "line": 7539
+            },
+            {
+              "in": "_check_header_not_descriptive",
+              "kind": "except",
+              "line": 7592
+            },
+            {
+              "in": "_check_header_not_descriptive",
               "kind": "raise",
-              "line": 7541
+              "line": 7599
+            },
+            {
+              "in": "_check_header_not_descriptive",
+              "kind": "raise",
+              "line": 7609
+            },
+            {
+              "in": "load_prepass_baseline",
+              "kind": "raise",
+              "line": 7632
+            },
+            {
+              "in": "load_prepass_baseline",
+              "kind": "raise",
+              "line": 7638
+            },
+            {
+              "in": "load_prepass_baseline",
+              "kind": "raise",
+              "line": 7649
+            },
+            {
+              "in": "load_prepass_baseline",
+              "kind": "except",
+              "line": 7661
+            },
+            {
+              "in": "load_prepass_baseline",
+              "kind": "raise",
+              "line": 7662
+            },
+            {
+              "in": "load_prepass_baseline",
+              "kind": "raise",
+              "line": 7668
+            },
+            {
+              "in": "load_prepass_baseline",
+              "kind": "raise",
+              "line": 7679
+            },
+            {
+              "in": "load_prepass_baseline",
+              "kind": "raise",
+              "line": 7685
+            },
+            {
+              "in": "load_prepass_baseline",
+              "kind": "raise",
+              "line": 7691
+            },
+            {
+              "in": "load_prepass_baseline",
+              "kind": "raise",
+              "line": 7697
+            },
+            {
+              "in": "load_prepass_baseline",
+              "kind": "raise",
+              "line": 7704
+            },
+            {
+              "in": "load_prepass_baseline",
+              "kind": "raise",
+              "line": 7710
+            },
+            {
+              "in": "load_prepass_baseline",
+              "kind": "raise",
+              "line": 7715
+            },
+            {
+              "in": "load_prepass_baseline",
+              "kind": "raise",
+              "line": 7720
+            },
+            {
+              "in": "load_prepass_baseline",
+              "kind": "raise",
+              "line": 7727
             },
             {
               "in": "load_replay_check_jsonl",
               "kind": "raise",
-              "line": 7548
+              "line": 7745
             },
             {
               "in": "load_replay_check_jsonl",
               "kind": "raise",
-              "line": 7555
+              "line": 7751
             },
             {
               "in": "load_replay_check_jsonl",
               "kind": "raise",
-              "line": 7561
+              "line": 7759
+            },
+            {
+              "in": "load_replay_check_jsonl",
+              "kind": "except",
+              "line": 7770
             },
             {
               "in": "load_replay_check_jsonl",
               "kind": "raise",
-              "line": 7566
+              "line": 7771
             },
             {
               "in": "load_replay_check_jsonl",
               "kind": "raise",
-              "line": 7571
+              "line": 7775
             },
             {
               "in": "load_replay_check_jsonl",
               "kind": "raise",
-              "line": 7578
+              "line": 7782
+            },
+            {
+              "in": "load_replay_check_jsonl",
+              "kind": "raise",
+              "line": 7789
+            },
+            {
+              "in": "load_replay_check_jsonl",
+              "kind": "raise",
+              "line": 7795
+            },
+            {
+              "in": "load_replay_check_jsonl",
+              "kind": "raise",
+              "line": 7800
+            },
+            {
+              "in": "load_replay_check_jsonl",
+              "kind": "raise",
+              "line": 7805
+            },
+            {
+              "in": "load_replay_check_jsonl",
+              "kind": "raise",
+              "line": 7812
             },
             {
               "in": "active_flags",
               "kind": "raise",
-              "line": 7684
+              "line": 7918
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 7786
+              "line": 8020
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 7788
+              "line": 8022
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 7790
+              "line": 8024
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 7792
+              "line": 8027
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 7809
+              "line": 8044
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 7845
+              "line": 8080
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 7857
+              "line": 8092
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 7923
+              "line": 8158
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 7926
+              "line": 8161
             },
             {
               "in": "execute",
               "kind": "except",
-              "line": 7974
+              "line": 8209
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 7975
+              "line": 8210
             },
             {
               "in": "execute",
               "kind": "except",
-              "line": 8003
+              "line": 8238
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 8004
+              "line": 8239
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 8031
+              "line": 8271
             },
             {
               "in": "mark_consumed",
               "kind": "except",
-              "line": 8274
+              "line": 8514
             },
             {
               "in": "run_guarded",
               "kind": "except",
-              "line": 8511
+              "line": 8751
             },
             {
               "in": "execute",
               "kind": "except",
-              "line": 8540
+              "line": 8780
             },
             {
               "in": "execute",
               "kind": "except",
-              "line": 8695
+              "line": 8941
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 8835
+              "line": 9082
             },
             {
               "in": "t0_pass_requested",
               "kind": "raise",
-              "line": 8865
+              "line": 9112
             },
             {
               "in": "validate_t0_pass_args",
               "kind": "raise",
-              "line": 8872
+              "line": 9119
             },
             {
               "in": "validate_t0_pass_args",
               "kind": "raise",
-              "line": 8893
+              "line": 9140
             },
             {
               "in": "validate_t0_pass_args",
               "kind": "raise",
-              "line": 8898
+              "line": 9145
             },
             {
               "in": "validate_t0_pass_args",
               "kind": "raise",
-              "line": 8915
+              "line": 9162
             },
             {
               "in": "validate_t0_pass_args",
               "kind": "raise",
-              "line": 8920
+              "line": 9167
             },
             {
               "in": "validate_t0_pass_args",
               "kind": "raise",
-              "line": 8925
+              "line": 9172
             },
             {
               "in": "validate_t0_pass_args",
               "kind": "raise",
-              "line": 8930
+              "line": 9177
             },
             {
               "in": "validate_t0_pass_args",
               "kind": "raise",
-              "line": 8936
+              "line": 9183
             },
             {
               "in": "validate_t0_pass_args",
               "kind": "raise",
-              "line": 8941
+              "line": 9188
             },
             {
               "in": "t0_pass_item_sets",
               "kind": "except",
-              "line": 8980
+              "line": 9227
             },
             {
               "in": "t0_pass_item_sets",
               "kind": "raise",
-              "line": 8982
+              "line": 9229
             },
             {
               "in": "t0_pass_item_sets",
               "kind": "raise",
-              "line": 8987
+              "line": 9234
             },
             {
               "in": "t0_pass_item_sets",
               "kind": "raise",
-              "line": 8992
+              "line": 9239
             },
             {
               "in": "t0_pass_colab_gpu",
               "kind": "raise",
-              "line": 9017
+              "line": 9264
             },
             {
               "in": "t0_pass_colab_gpu",
               "kind": "except",
-              "line": 9019
+              "line": 9266
             },
             {
               "in": "t0_pass_colab_gpu",
               "kind": "raise",
-              "line": 9020
+              "line": 9267
             },
             {
               "in": "t0_pass_colab_gpu",
               "kind": "raise",
-              "line": 9023
+              "line": 9270
             },
             {
               "in": "t0_pass_code_commit",
               "kind": "raise",
-              "line": 9031
+              "line": 9278
             },
             {
               "in": "t0_pass_code_commit",
               "kind": "raise",
-              "line": 9034
+              "line": 9281
             },
             {
               "in": "t0_pass_code_commit",
               "kind": "raise",
-              "line": 9039
+              "line": 9286
             },
             {
               "in": "_t0_read_rows",
               "kind": "except",
-              "line": 9066
+              "line": 9313
             },
             {
               "in": "_t0_read_rows",
               "kind": "raise",
-              "line": 9067
+              "line": 9314
             },
             {
               "in": "_t0_read_rows",
               "kind": "except",
-              "line": 9074
+              "line": 9321
             },
             {
               "in": "_t0_read_rows",
               "kind": "raise",
-              "line": 9075
+              "line": 9322
             },
             {
               "in": "execute_t0_pass",
               "kind": "raise",
-              "line": 9233
+              "line": 9480
             },
             {
               "in": "execute_t0_pass",
               "kind": "raise",
-              "line": 9296
+              "line": 9543
             },
             {
               "in": "execute_t0_pass",
               "kind": "except",
-              "line": 9301
+              "line": 9548
             },
             {
               "in": "execute_t0_pass",
               "kind": "raise",
-              "line": 9302
+              "line": 9549
             },
             {
               "in": "execute_t0_pass",
               "kind": "raise",
-              "line": 9306
+              "line": 9553
             },
             {
               "in": "execute_t0_pass",
               "kind": "raise",
-              "line": 9311
+              "line": 9558
             },
             {
               "in": "execute_t0_pass",
               "kind": "raise",
-              "line": 9324
+              "line": 9571
             },
             {
               "in": "execute_t0_pass",
               "kind": "raise",
-              "line": 9332
+              "line": 9579
             },
             {
               "in": "execute_t0_pass",
               "kind": "raise",
-              "line": 9341
+              "line": 9588
             },
             {
               "in": "execute_t0_pass",
               "kind": "raise",
-              "line": 9357
+              "line": 9604
             },
             {
               "in": "apply_dry_defaults",
               "kind": "raise",
-              "line": 9885
+              "line": 10149
             }
           ],
-          "hash": "422a4ba34940c2aeedb5ca46ac828b30bdcd43007d38d3a17e640be36d79b2cc",
+          "hash": "d43a39518f71938499864a8923633cb4d53128bfd7f3445257c06326662385ee",
           "importsFiles": [
             "examples/verifier-distill/quote_rule.py",
             "examples/verifier-distill/s2_draw.py",
@@ -5285,7 +5360,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 15,
+      "testedBy": 16,
       "unresolvedNamed": [
         {
           "path": "examples/verifier-distill/s2_v11_config.py",
@@ -5431,7 +5506,7 @@
               "line": 410
             }
           ],
-          "hash": "530bf2e05383cd78f46fd0b7c210aadb5afda1d1ecd251266883baa6460da137",
+          "hash": "4cbd86ae5e6f0144598443db1ec1a372a99e195e88641f04583c22ad7c736d2e",
           "importsFiles": [
             "integrations/code/config.py"
           ],
@@ -5599,25 +5674,25 @@
             {
               "in": "__init__",
               "kind": "except",
-              "line": 115
+              "line": 116
             },
             {
               "in": "_load_student_model",
               "kind": "except",
-              "line": 150
+              "line": 156
             },
             {
               "in": "train_student",
               "kind": "raise",
-              "line": 305
+              "line": 311
             },
             {
               "in": "_save_checkpoint",
               "kind": "raise",
-              "line": 471
+              "line": 477
             }
           ],
-          "hash": "c95361da043f277c2e384a04f2f437fa18127dae43674fee5a8196fcdef4da8f",
+          "hash": "27d143ed9a26195f4748892400d40b108511c9adeefbd448355a9dc76f230ef4",
           "importOrder": [
             "integrations/code/config.py",
             "integrations/code/code_teacher.py",
@@ -5672,22 +5747,40 @@
           ],
           "failurePaths": [
             {
-              "in": "critique",
               "kind": "except",
-              "line": 233
+              "line": 18
+            },
+            {
+              "kind": "except",
+              "line": 23
+            },
+            {
+              "in": "__init__",
+              "kind": "raise",
+              "line": 155
             },
             {
               "in": "critique",
               "kind": "except",
-              "line": 314
+              "line": 245
+            },
+            {
+              "in": "__init__",
+              "kind": "raise",
+              "line": 265
+            },
+            {
+              "in": "critique",
+              "kind": "except",
+              "line": 331
             },
             {
               "in": "get_vision_teacher",
               "kind": "raise",
-              "line": 335
+              "line": 352
             }
           ],
-          "hash": "97ab1d08dccaf3ad5e3be3d8ac38147ad92bd687acaeb27cf6b1cc4cd8bf71a4",
+          "hash": "7b81fede0fe68b3811cb2242e8bf39482c15191167f2f7967c2fed1455bb4844",
           "path": "integrations/forge/vision_teacher.py"
         },
         {
@@ -5821,7 +5914,7 @@
               "line": 279
             }
           ],
-          "hash": "9fece832a8755beaf195bbda3784b9e506088e25d4e2ef9f13c8562c0e54d5d1",
+          "hash": "f6fda8456411524404e8a83195fa9b47c42ec007ab8fe28693572f89e9542b37",
           "importOrder": [
             "integrations/isaac/config.py",
             "integrations/isaac/motion_teacher.py",
@@ -5896,7 +5989,7 @@
           "path": "ASPIRE-SPEC.md"
         },
         {
-          "hash": "5cafd966ee05de124282d2315bf028189cc85f192356ee08dc26f73215914c55",
+          "hash": "6c6da7023fc64a3c993d40a15c76d590e021f0459959a25a8c452e89545c97db",
           "path": "CHANGELOG.md"
         },
         {
@@ -5956,15 +6049,15 @@
           "path": "README.zh.md"
         },
         {
-          "hash": "aa04f575aefd91bf92a79556d47207ed72942eb33eb0e59b9e8c0519f8da6d1d",
+          "hash": "2a57b92d9eb2b6414842baa7f611ca4a8f7ed05978e8a9b6e69d504bee12f9e5",
           "path": "SCORECARD.md"
         },
         {
-          "hash": "2771321525a022871087d4d483ff14e8d07082469e522cdb7458955ffeb77f19",
+          "hash": "fd11f0c90c996a270fd08bce514ec1f9778f902a9cd8a448a2457435f62c63ea",
           "path": "SECURITY.md"
         },
         {
-          "hash": "f5c8057b8ff39d35288aee03e2aa4e9bfe705bdb73815f97be3f6dce3126408e",
+          "hash": "abc4f8f99d786b4149ba773d2d361c8b19a1f33387bf3c892b43607c865e0119",
           "path": "SHIP_GATE.md"
         },
         {
@@ -5984,7 +6077,7 @@
           "path": "passport.json"
         },
         {
-          "hash": "289fe05db5c6e0006d4744c893ebd86e6a401f747aac95c844b872fe0ec106d3",
+          "hash": "963b43da30e716865e685b919375921ef6c8abe9cc4bb2442dc76730551ab25d",
           "path": "pyproject.toml"
         },
         {
@@ -6067,11 +6160,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "c0653a8ecd00aba7b66cbe7ad317735ae1fecb0139315f53a943bccef151ada1",
+          "hash": "567953e4a486782523d749e3236a571c1cafe4fa22edda135b05c42f36125264",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "94643a24381ca43296261ff90186d0de0f0a7cd94690b813d1b1bb5f13186e3c",
+          "hash": "6522714195b2642711fb540d4f07f11fcff877c137a6f579590859313acf9073",
           "path": "site/package.json"
         },
         {
@@ -6364,6 +6457,7 @@
             "aspire/losses/student.py"
           ],
           "path": "tests/core/test_losses_comprehensive.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6405,6 +6499,7 @@
             "integrations/code/config.py"
           ],
           "path": "tests/integrations/code/test_code_analysis_comprehensive.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6419,6 +6514,7 @@
             "integrations/code/config.py"
           ],
           "path": "tests/integrations/code/test_code_analysis_unit.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6427,15 +6523,17 @@
             "integrations/code/config.py"
           ],
           "path": "tests/integrations/code/test_code_config_unit.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
-          "hash": "68172e5996a7c167d80a88b3b1ba406b4f22fb9d830539afb2b005c935f1e692",
+          "hash": "3aa3aab40b4718bb0edb818b3883eb57d099da4801b59aaeda9373410a52b091",
           "importsFiles": [
             "integrations/code/code_critic.py",
             "integrations/code/config.py"
           ],
           "path": "tests/integrations/code/test_code_critic_unit.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6446,6 +6544,7 @@
             "integrations/code/data.py"
           ],
           "path": "tests/integrations/code/test_code_data.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6466,6 +6565,7 @@
             "tests/integrations/code/conftest.py"
           ],
           "path": "tests/integrations/code/test_code_data_extra.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6475,6 +6575,7 @@
             "integrations/code/config.py"
           ],
           "path": "tests/integrations/code/test_code_teachers_comprehensive.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6494,6 +6595,7 @@
             "integrations/code/config.py"
           ],
           "path": "tests/integrations/code/test_code_teachers_unit.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6518,6 +6620,7 @@
             "tests/integrations/code/conftest.py"
           ],
           "path": "tests/integrations/code/test_code_trainer_unit.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6531,6 +6634,7 @@
             "integrations/forge/image_critic.py"
           ],
           "path": "tests/integrations/forge/test_image_critic.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6542,18 +6646,20 @@
             "integrations/forge/__init__.py",
             "integrations/forge/preload.py"
           ],
-          "path": "tests/integrations/forge/test_preload.py"
+          "path": "tests/integrations/forge/test_preload.py",
+          "pytestStyle": true
         },
         {
           "exports": [
             "claude_client",
             "gpt_client"
           ],
-          "hash": "dd11b20844a7cb1f799eab947c14f6b6b1d9503ae662ced8ac3c2b2a0ff0ad6a",
+          "hash": "f8929d1c30e7131ed025ed0ef75a3b309a22fe76353f0beeb7230129cf423599",
           "importsFiles": [
             "integrations/forge/vision_teacher.py"
           ],
           "path": "tests/integrations/forge/test_vision_teacher.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6569,6 +6675,7 @@
             "integrations/isaac/trainer.py"
           ],
           "path": "tests/integrations/isaac/test_config.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6583,6 +6690,7 @@
             "integrations/isaac/motion_teacher.py"
           ],
           "path": "tests/integrations/isaac/test_isaac_wrapper.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6596,6 +6704,7 @@
             "integrations/isaac/motion_teacher.py"
           ],
           "path": "tests/integrations/isaac/test_motion_teacher.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6617,6 +6726,7 @@
             "integrations/isaac/trajectory_critic.py"
           ],
           "path": "tests/integrations/isaac/test_trainer.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6631,6 +6741,7 @@
             "integrations/isaac/trajectory_critic.py"
           ],
           "path": "tests/integrations/isaac/test_trajectory_critic.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6644,6 +6755,7 @@
             "aspire/perception/character.py"
           ],
           "path": "tests/perception/test_character.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6652,6 +6764,7 @@
             "aspire/perception/character.py"
           ],
           "path": "tests/perception/test_character_more.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6660,6 +6773,7 @@
             "aspire/perception/controlled_chaos.py"
           ],
           "path": "tests/perception/test_controlled_chaos.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6672,6 +6786,7 @@
             "aspire/perception/controlled_chaos.py"
           ],
           "path": "tests/perception/test_controlled_chaos_more.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6682,6 +6797,7 @@
             "aspire/teachers/base.py"
           ],
           "path": "tests/perception/test_empathy_evaluation.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6693,6 +6809,7 @@
             "aspire/perception/theory_of_mind.py"
           ],
           "path": "tests/perception/test_integration.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6701,6 +6818,7 @@
             "aspire/perception/metacognition.py"
           ],
           "path": "tests/perception/test_metacognition.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6713,6 +6831,7 @@
             "aspire/perception/metacognition.py"
           ],
           "path": "tests/perception/test_metacognition_more.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6721,6 +6840,7 @@
             "aspire/perception/syntropy.py"
           ],
           "path": "tests/perception/test_syntropy.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6732,6 +6852,7 @@
             "aspire/perception/syntropy.py"
           ],
           "path": "tests/perception/test_syntropy_more.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6740,6 +6861,7 @@
             "aspire/perception/theory_of_mind.py"
           ],
           "path": "tests/perception/test_theory_of_mind.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6751,6 +6873,7 @@
             "aspire/perception/theory_of_mind.py"
           ],
           "path": "tests/perception/test_theory_of_mind_more.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6766,6 +6889,7 @@
             "aspire/teachers/base.py"
           ],
           "path": "tests/performance/test_dialogue_cache_performance.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6784,6 +6908,7 @@
             "examples/sft-experiment/build_equivalence.py"
           ],
           "path": "tests/test_build_equivalence.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6797,6 +6922,7 @@
             "aspire/critic/__init__.py"
           ],
           "path": "tests/test_checkpoint_safety.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6826,7 +6952,8 @@
             "aspire/__init__.py",
             "aspire/cli.py"
           ],
-          "path": "tests/test_cli.py"
+          "path": "tests/test_cli.py",
+          "pytestStyle": true
         },
         {
           "hash": "a2866fdbdeb086ff7962172ba880e8b45ece53cb7932f56c83aae5e48c40f4e3",
@@ -6837,6 +6964,7 @@
             "aspire/teachers/base.py"
           ],
           "path": "tests/test_cli_errors.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6851,12 +6979,13 @@
             "seq_len",
             "vocab_size"
           ],
-          "hash": "74bfc1269bb09b7d25378093a71807a31cf1ee6f23dfea8fdfc7c9332132ea9c",
+          "hash": "9d1031f135f539f5fb44930baff61993d4f3dcb757f3c6ad631ce5ecdc597790",
           "importsFiles": [
             "integrations/code/code_critic.py",
             "integrations/code/config.py"
           ],
           "path": "tests/test_code_critic.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6865,6 +6994,7 @@
             "aspire/config.py"
           ],
           "path": "tests/test_config.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6878,6 +7008,7 @@
             "aspire/critic/shared.py"
           ],
           "path": "tests/test_coverage_critic.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6893,6 +7024,7 @@
             "aspire/teachers/base.py"
           ],
           "path": "tests/test_coverage_dialogue.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6901,6 +7033,7 @@
             "aspire/losses/student.py"
           ],
           "path": "tests/test_coverage_losses.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6918,6 +7051,7 @@
             "aspire/teachers/openai.py"
           ],
           "path": "tests/test_coverage_teachers.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6930,6 +7064,7 @@
             "aspire/trainer.py"
           ],
           "path": "tests/test_coverage_trainer.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6939,6 +7074,7 @@
             "aspire/critic/head.py"
           ],
           "path": "tests/test_critic_edge_cases.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6964,6 +7100,7 @@
             "examples/sft-experiment/second_planter.py"
           ],
           "path": "tests/test_critic_heads.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6978,6 +7115,7 @@
             "aspire/trainer.py"
           ],
           "path": "tests/test_critic_init_seed.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6989,6 +7127,7 @@
             "aspire/critic/shared.py"
           ],
           "path": "tests/test_critics.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6999,14 +7138,23 @@
             "sample_dialogue_history",
             "sample_generated_dialogue"
           ],
-          "hash": "b2b72ad4cedf3fb4a07c76f4b78096fd452bfdd1ef634399ec7fe4f416c1f64c",
+          "hash": "e0512246f85882cbd944d898b7ecf3853edc3f567334a8fb7506c8974aebcf2d",
+          "importOrder": [
+            "aspire/dialogue/formatter.py",
+            "aspire/dialogue/generator.py",
+            "aspire/dialogue/manager.py",
+            "aspire/teachers/base.py",
+            "aspire/__init__.py"
+          ],
           "importsFiles": [
+            "aspire/__init__.py",
             "aspire/dialogue/formatter.py",
             "aspire/dialogue/generator.py",
             "aspire/dialogue/manager.py",
             "aspire/teachers/base.py"
           ],
           "path": "tests/test_dialogue.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7023,6 +7171,7 @@
             "aspire/teachers/base.py"
           ],
           "path": "tests/test_dialogue_edge_cases.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7043,6 +7192,7 @@
             "examples/sft-experiment/fast_heads.py"
           ],
           "path": "tests/test_fast_heads.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7051,7 +7201,7 @@
             "line_run",
             "recorder"
           ],
-          "hash": "92cfc74f5ba4a9e1b26c1b9a7e3bafdc71bffed60b85b5ea64c92e23a4a0c078",
+          "hash": "a52b0f5efcedd7d8063824e70f33c717a5476041a1965fe1fd3178708a3ef21a",
           "importOrder": [
             "aspire/geometry.py",
             "aspire/teachers/base.py",
@@ -7065,6 +7215,7 @@
             "aspire/trainer.py"
           ],
           "path": "tests/test_geometry.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7089,6 +7240,7 @@
             "aspire/judge.py"
           ],
           "path": "tests/test_judge.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7108,6 +7260,7 @@
             "aspire/losses/student.py"
           ],
           "path": "tests/test_losses_combined.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7118,6 +7271,7 @@
             "aspire/losses/student.py"
           ],
           "path": "tests/test_losses_edge_cases.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7129,7 +7283,8 @@
           "importsFiles": [
             "examples/sft-experiment/matched_set.py"
           ],
-          "path": "tests/test_matched_set.py"
+          "path": "tests/test_matched_set.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -7168,6 +7323,7 @@
             "tests/test_coverage_teachers.py"
           ],
           "path": "tests/test_real_run_fixes.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7178,7 +7334,26 @@
           "importsFiles": [
             "examples/sft-experiment/recheck.py"
           ],
-          "path": "tests/test_recheck.py"
+          "path": "tests/test_recheck.py",
+          "pytestStyle": true
+        },
+        {
+          "exports": [
+            "test_claude_teacher_without_sdk_raises",
+            "test_every_torch_load_passes_weights_only",
+            "test_load_dataset_has_no_pickle_loaders",
+            "test_model_loaders_force_safetensors",
+            "test_openai_teacher_without_sdk_raises",
+            "test_package_imports_with_cloud_sdks_blocked"
+          ],
+          "hash": "01ca0949d51a4f41ae65c3964d43f294e2a481290baaecfe43f6b22d0204ac4a",
+          "importsFiles": [
+            "aspire/teachers/claude.py",
+            "aspire/teachers/openai.py"
+          ],
+          "path": "tests/test_safe_loading.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
         },
         {
           "exports": [
@@ -7222,6 +7397,7 @@
             "examples/sft-experiment/sft.py"
           ],
           "path": "tests/test_sft_experiment.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7240,6 +7416,7 @@
             "examples/sft-experiment/sft.py"
           ],
           "path": "tests/test_sft_properties.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7256,6 +7433,7 @@
             "examples/sft-experiment/skeptic_pairs.py"
           ],
           "path": "tests/test_skeptic.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7267,6 +7445,7 @@
             "examples/sft-experiment/surprisal_baseline.py"
           ],
           "path": "tests/test_surprisal_baseline.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7278,6 +7457,7 @@
             "aspire/teachers/registry.py"
           ],
           "path": "tests/test_teachers.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7287,6 +7467,7 @@
             "aspire/teachers/claude.py"
           ],
           "path": "tests/test_teachers_claude.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7296,6 +7477,7 @@
             "aspire/teachers/local.py"
           ],
           "path": "tests/test_teachers_local.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7305,6 +7487,7 @@
             "aspire/teachers/openai.py"
           ],
           "path": "tests/test_teachers_openai.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7320,6 +7503,7 @@
             "aspire/trainer.py"
           ],
           "path": "tests/test_trainer.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7328,6 +7512,7 @@
             "aspire/trainer.py"
           ],
           "path": "tests/test_trainer_edge_cases.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7337,6 +7522,7 @@
             "aspire/trainer.py"
           ],
           "path": "tests/test_trainer_unit.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7345,18 +7531,20 @@
             "examples/sft-experiment/typicality.py"
           ],
           "path": "tests/test_typicality.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
-          "hash": "27e0e02a1f9b3cd264341bb27de029fe0ccf349b05afca87bc70cfe30296c6c1",
+          "hash": "61a6848c24e7750e49482af693551a4dddfb8200a3fd08cf0b459533ca6491b2",
           "importsFiles": [
             "examples/verifier-distill/s1_nli_critic.py"
           ],
           "path": "tests/test_verifier_s1.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
-          "hash": "49822e497a6941dc8faa8a7325f4ed5f5510fa49b00a8d146eba8e86b9f57b89",
+          "hash": "0fcdbc1e73036459f3f06af009454609180cf9175f747dcc1e79b5ccc0849cad",
           "importOrder": [
             "examples/verifier-distill/s2_grpo_smoke.py",
             "examples/verifier-distill/quote_rule.py",
@@ -7372,6 +7560,7 @@
             "examples/verifier-distill/s2_interview_tag.py"
           ],
           "path": "tests/test_verifier_s2.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7411,6 +7600,7 @@
             "examples/verifier-distill/sim_guard_chain.py"
           ],
           "path": "tests/test_verifier_s2_guard_sim.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7458,6 +7648,16 @@
             "tests/test_verifier_s2_train.py"
           ],
           "path": "tests/test_verifier_s2_t0_pass.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "hash": "48a2dbcff55422141164ff18a6cf3dfd4201c3526f977be16a39234fd0b66ad8",
+          "importsFiles": [
+            "examples/verifier-distill/s2_grpo_smoke.py"
+          ],
+          "path": "tests/test_verifier_s2_track_c3.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7480,11 +7680,13 @@
             "examples/verifier-distill/quote_rule.py"
           ],
           "path": "tests/test_verifier_s2_train.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
           "hash": "36758350f1be5ce63e1116535f2047f53138bf1dd05df8db5324d90ba0b4467a",
           "path": "tests/test_windows_compatibility.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -7584,9 +7786,10 @@
           "dir": "",
           "job": "dep-audit",
           "programs": [
-            "pip"
+            "pip",
+            "python"
           ],
-          "step": "2"
+          "step": "Install the project with optional extras"
         },
         {
           "dir": "",
@@ -7701,7 +7904,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 83
+          "files": 85
         }
       ],
       "readers": [],
@@ -7748,7 +7951,7 @@
         {
           "config": "pyproject.toml",
           "coverage": true,
-          "files": 83,
+          "files": 85,
           "job": "ci",
           "runner": "pytest",
           "step": "Run tests with coverage"
@@ -8107,6 +8310,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "13 13 * * 5",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "file": "pyproject.toml",
       "kind": "command",
       "landings": [],
@@ -8171,10 +8443,10 @@
       "to": "integrations"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "3526218dd0ecc147ea25f5d3bc94acd7ac93cd58",
-    "tracked": 292
+    "commit": "b5c460ff097c3338cb8bda2bafff592a6bec830f",
+    "tracked": 295
   },
   "landings": [
     {
@@ -8210,6 +8482,11 @@
         {
           "by": "CONTRIBUTING.md",
           "call": "--fix",
+          "confidence": "text"
+        },
+        {
+          "by": "SHIP_GATE.md",
+          "call": "--cov",
           "confidence": "text"
         },
         {
@@ -8415,6 +8692,12 @@
         },
         {
           "by": "tests/test_verifier_s2_t0_pass.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "tests/test_verifier_s2_track_c3.py",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
@@ -8752,8 +9035,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.3.1",
-      "version": "7.3.6",
+      "range": "^7.4.14",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -8767,9 +9050,10 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 85,
+  "testFiles": 87,
   "unassigned": []
 }

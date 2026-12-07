@@ -152,7 +152,7 @@
           "path": ".github/scripts/stage-tauri-artifacts.sh"
         },
         {
-          "hash": "9422a184e665a8a68dadb41823734e2a16ada44e5c2c58d1b3117468c9697f88",
+          "hash": "803a83d7664fcb06cb3a6a73e7f3cfdb8da95f60e6ad3f4b5bca847ddecaffc4",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -160,16 +160,20 @@
           "path": ".github/workflows/docker.yml"
         },
         {
-          "hash": "602ee1e972f08fc8419d04a07b36c576ed82b220454cc7346faddec66cec97ca",
+          "hash": "9222d209f84905576cf4ab29900aaabc31f4814e0eb6ea07eeb39753e3277135",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "a43fc2a20d7c254c70c5fd509b919183fb2a44f5ec7ba1b78cf51e4463d715ce",
+          "hash": "c188a65479d5fa4c58fc2029183b7e6237317836d926e1ffac2f096a05161009",
           "path": ".github/workflows/publish.yml"
         },
         {
           "hash": "a947150d1fff6a2caec0f4ac4fdbfe493cdc6814244bf4050ba545098cc3420a",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "e3348d36f5c3e3fe4d1fadfa94b743d162f89929c6bc226c6dce8d4a85825474",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -217,11 +221,11 @@
           "path": "app/index.html"
         },
         {
-          "hash": "3a56d1be33e2044f6d2aebe38100fab6fcd6ed436792126a6e48e363ef145b9b",
+          "hash": "2f0c82ed8e2a8851dcf9768c3f76a5fec2b98229b8987350eaa7e0f193540684",
           "path": "app/package-lock.json"
         },
         {
-          "hash": "6319b5776ab95e92a9cc6fcc09183b83c4fb2841d211d775ae54645830582eb0",
+          "hash": "f14e197783d2fa52ba5eb3bc558fc9d684395b073c5137135cace245d4a4e45a",
           "path": "app/package.json"
         },
         {
@@ -229,7 +233,7 @@
           "path": "app/src-tauri/.cargo/audit.toml"
         },
         {
-          "hash": "f166637c89d45e7cdd73257e97ff7a210ddf1df187d4c9c42aa0bfa69137c3ca",
+          "hash": "029b5488eac4d0e539637eec3b7c8f7be60b6e3d0b4cc9ebd6215f706fd14f7a",
           "path": "app/src-tauri/Cargo.lock"
         },
         {
@@ -5316,11 +5320,11 @@
           "path": "compose.yaml"
         },
         {
-          "hash": "f7f0a3515f01a6006238c197eaf3216eb7528bbe78a286ce98a61de35609b67f",
+          "hash": "e86c9c14ee48ff89412a16012c1fc2ee2febe7b93aaeadd998c472392c9cdfb4",
           "path": "pyproject.toml"
         },
         {
-          "hash": "311e9ad439f212c43a24e17c95c2c4e38cb0b713ffe07c20edaab0cdbe3fa014",
+          "hash": "01f08bd5a1607ef688966a2287f232c9939cda80accf0b1c4ae05f06b1d779c4",
           "path": "uv.lock"
         }
       ],
@@ -5430,11 +5434,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "ea838a4e65a14a1ad77fd5d561b9df1f5abe638b371b045c887229e0d09778d6",
+          "hash": "5c6716409e52b8ad50f8cd941c2f8a3ac767b12dab3da3521859a61a1f5e4645",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "8a7b10efa7ec3dfd40721ff7a1b18a771287f19dfbce5321da362da589d127b1",
+          "hash": "5ed2949a5b27aac7abb3330284fbef0b99e2eb47fef610f1b0a1cf80683c4639",
           "path": "site/package.json"
         },
         {
@@ -16218,6 +16222,7 @@
             "sov_engine/io_utils.py"
           ],
           "path": "tests/test_active_game_resolution.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16238,6 +16243,7 @@
             "sov_transport/xrpl.py"
           ],
           "path": "tests/test_anchor_batch.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16269,6 +16275,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_anchor_cli.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16284,7 +16291,8 @@
           "names": [
             "sov_cli/main.py"
           ],
-          "path": "tests/test_anchor_contract.py"
+          "path": "tests/test_anchor_contract.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -16308,6 +16316,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_anchors_json_shape.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16336,6 +16345,7 @@
             "sov_engine/io_utils.py"
           ],
           "path": "tests/test_backend_amend_wave6.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16359,7 +16369,8 @@
             "sov_cli/errors.py",
             "sov_cli/main.py"
           ],
-          "path": "tests/test_backtick_rendering.py"
+          "path": "tests/test_backtick_rendering.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -16382,6 +16393,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_bridge_amend_wave11.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16411,6 +16423,7 @@
             "sov_transport/xrpl.py"
           ],
           "path": "tests/test_cli_amend_wave9.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16429,7 +16442,8 @@
             "sov_cli/__init__.py",
             "sov_cli/main.py"
           ],
-          "path": "tests/test_cli_empty_states.py"
+          "path": "tests/test_cli_empty_states.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -16555,6 +16569,7 @@
             "sov_engine/serialize.py"
           ],
           "path": "tests/test_cli_endgame_commands.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16677,6 +16692,7 @@
             "sov_engine/rules/town_hall.py"
           ],
           "path": "tests/test_cli_gameplay_commands.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16688,6 +16704,7 @@
             "sov_cli/main.py"
           ],
           "path": "tests/test_cli_help_no_placeholders.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16733,6 +16750,7 @@
             "sov_engine/serialize.py"
           ],
           "path": "tests/test_cli_integration.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16887,6 +16905,7 @@
             "sov_transport/xrpl.py"
           ],
           "path": "tests/test_cli_ops_commands.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -16913,7 +16932,8 @@
           "names": [
             "sov_daemon/server.py"
           ],
-          "path": "tests/test_daemon_amend_wave11.py"
+          "path": "tests/test_daemon_amend_wave11.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -16954,6 +16974,7 @@
             "sov_transport/xrpl_async.py"
           ],
           "path": "tests/test_daemon_amend_wave7.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17003,6 +17024,7 @@
             "app/src/types/daemon.ts"
           ],
           "path": "tests/test_daemon_amend_wave9.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17019,6 +17041,7 @@
             "sov_daemon/server.py"
           ],
           "path": "tests/test_daemon_auth.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17033,6 +17056,7 @@
             "sov_daemon/lifecycle.py"
           ],
           "path": "tests/test_daemon_container_host.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17047,6 +17071,7 @@
             "sov_daemon/server.py"
           ],
           "path": "tests/test_daemon_cors.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17079,6 +17104,7 @@
             "sov_engine/proof.py"
           ],
           "path": "tests/test_daemon_endpoints.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17112,6 +17138,7 @@
             "tests/test_cli_integration.py"
           ],
           "path": "tests/test_daemon_lifecycle.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17190,6 +17217,7 @@
             "sov_daemon/log_fields.py"
           ],
           "path": "tests/test_daemon_lifecycle_coverage.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17207,6 +17235,7 @@
             "sov_daemon/server.py"
           ],
           "path": "tests/test_daemon_readonly.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17222,6 +17251,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_daemon_seed_leak.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17340,6 +17370,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_daemon_server_coverage.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17362,6 +17393,7 @@
             "sov_daemon/server.py"
           ],
           "path": "tests/test_daemon_sse.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17387,6 +17419,7 @@
             "app/src/types/daemon.ts"
           ],
           "path": "tests/test_daemon_types_ts_in_sync.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17413,6 +17446,7 @@
             "sov_transport/base.py"
           ],
           "path": "tests/test_daemon_verify_endpoint.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17431,6 +17465,7 @@
             "tests/test_daemon_endpoints.py"
           ],
           "path": "tests/test_daemon_wallet_file.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17450,7 +17485,8 @@
             "sov_engine/models.py",
             "sov_engine/rules/campfire.py"
           ],
-          "path": "tests/test_deals.py"
+          "path": "tests/test_deals.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -17473,7 +17509,8 @@
             "sov_cli/__init__.py",
             "sov_cli/main.py"
           ],
-          "path": "tests/test_doctor_summary.py"
+          "path": "tests/test_doctor_summary.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -17544,6 +17581,7 @@
             "sov_engine/rules/campfire.py"
           ],
           "path": "tests/test_engine.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17556,6 +17594,7 @@
             "sov_cli/errors.py"
           ],
           "path": "tests/test_error_hints_have_commands.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17586,7 +17625,8 @@
           "importsFiles": [
             "sov_cli/errors.py"
           ],
-          "path": "tests/test_errors.py"
+          "path": "tests/test_errors.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -17600,6 +17640,7 @@
             "sov_cli/errors.py"
           ],
           "path": "tests/test_errors_hint_backticks.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17611,7 +17652,8 @@
           "names": [
             "sov_cli/errors.py"
           ],
-          "path": "tests/test_errors_registry_no_inline_codes.py"
+          "path": "tests/test_errors_registry_no_inline_codes.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -17628,6 +17670,7 @@
             "sov_transport/xrpl_testnet.py"
           ],
           "path": "tests/test_fund_dev_wallet.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17641,7 +17684,8 @@
             "sov_engine/io_utils.py",
             "tests/test_anchor_cli.py"
           ],
-          "path": "tests/test_game_end_final_hash.py"
+          "path": "tests/test_game_end_final_hash.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -17653,6 +17697,7 @@
             "sov_engine/models.py"
           ],
           "path": "tests/test_game_types_ts_in_sync.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17672,6 +17717,7 @@
             "sov_engine/serialize.py"
           ],
           "path": "tests/test_load_proof_errors.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17701,6 +17747,7 @@
             "sov_engine/serialize.py"
           ],
           "path": "tests/test_log_contracts.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17732,7 +17779,8 @@
             "sov_engine/rules/market_day.py",
             "sov_engine/serialize.py"
           ],
-          "path": "tests/test_market_day.py"
+          "path": "tests/test_market_day.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -17747,7 +17795,8 @@
           "importsFiles": [
             "sov_engine/models.py"
           ],
-          "path": "tests/test_models.py"
+          "path": "tests/test_models.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -17779,6 +17828,7 @@
             "sov_engine/io_utils.py"
           ],
           "path": "tests/test_multi_save.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17824,7 +17874,7 @@
             "test_verify_reports_a_reset_anchor_with_exit_3",
             "test_which_proofs_an_announced_reset_covers"
           ],
-          "hash": "4930347a24d016aec7b5048ea116569079cf8390c6255cfff8d24e45056f18ca",
+          "hash": "7e487d161f3c929cf975f266605346b51d73dbdee094f315ad6fdc0730793513",
           "importOrder": [
             "sov_cli/errors.py",
             "sov_cli/main.py",
@@ -17850,6 +17900,7 @@
             "tests/test_transport_coverage.py"
           ],
           "path": "tests/test_network_reset_verdict.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17857,7 +17908,8 @@
             "test_npm_launcher_version_matches_pyproject"
           ],
           "hash": "6bdddd9ecedbda25cd9336806aa8fde0d93f6a07bbb24c36435529cf4e153766",
-          "path": "tests/test_npm_launcher_in_sync.py"
+          "path": "tests/test_npm_launcher_in_sync.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -17877,6 +17929,7 @@
             "sov_engine/io_utils.py"
           ],
           "path": "tests/test_pending_anchors.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -17980,6 +18033,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_persistence_coverage.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18005,6 +18059,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_proof_anchor_status.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18041,6 +18096,7 @@
             "sov_engine/serialize.py"
           ],
           "path": "tests/test_proofs.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18048,7 +18104,8 @@
             "test_linux_bundles_deb_and_appimage"
           ],
           "hash": "c0824a093aa4fb3ede980025229c248c9a4277182300f5e45248dcce75d6ba36",
-          "path": "tests/test_publish_linux_bundles.py"
+          "path": "tests/test_publish_linux_bundles.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -18061,6 +18118,7 @@
             "sov_cli/main.py"
           ],
           "path": "tests/test_readme_examples.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18108,6 +18166,7 @@
             "tests/test_cli_ops_commands.py"
           ],
           "path": "tests/test_reanchor_cli.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18208,6 +18267,7 @@
             "sov_engine/rules/treaty_table.py"
           ],
           "path": "tests/test_rules_coverage.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18224,6 +18284,7 @@
             "sov_engine/schemas.py"
           ],
           "path": "tests/test_schema_reader.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18238,6 +18299,7 @@
             "sov_engine/schemas.py"
           ],
           "path": "tests/test_schema_version_error_has_hint.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18253,6 +18315,7 @@
             "sov_cli/main.py"
           ],
           "path": "tests/test_share_codes.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18268,6 +18331,7 @@
             "sov_engine/io_utils.py"
           ],
           "path": "tests/test_sov_games_cli.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18283,7 +18347,8 @@
           "importsFiles": [
             "sov_cli/main.py"
           ],
-          "path": "tests/test_sov_play_alias.py"
+          "path": "tests/test_sov_play_alias.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -18300,6 +18365,7 @@
             "sov_engine/io_utils.py"
           ],
           "path": "tests/test_sov_resume_cli.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18314,7 +18380,8 @@
             "sov_engine/hashing.py",
             "sov_engine/io_utils.py"
           ],
-          "path": "tests/test_sov_undo.py"
+          "path": "tests/test_sov_undo.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -18325,7 +18392,8 @@
             "test_updater_plugin_is_the_only_new_native_updater_dep"
           ],
           "hash": "b549c78b4a8ef268846a0d616b5935a8a0e9bdac5402a2fb75405b03390c770e",
-          "path": "tests/test_tauri_updater_secrets.py"
+          "path": "tests/test_tauri_updater_secrets.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -18338,6 +18406,7 @@
           ],
           "hash": "2241776e36cd04472989275e4c63728e4a2ca44683dce1d8125dec5b31ce8a9d",
           "path": "tests/test_tauri_versions_in_step.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18380,7 +18449,8 @@
             "sov_engine/rules/town_hall.py",
             "sov_engine/serialize.py"
           ],
-          "path": "tests/test_town_hall.py"
+          "path": "tests/test_town_hall.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -18391,7 +18461,8 @@
           "importsFiles": [
             "sov_transport/null.py"
           ],
-          "path": "tests/test_transport.py"
+          "path": "tests/test_transport.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -18480,6 +18551,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_transport_coverage.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18513,7 +18585,8 @@
             "sov_engine/rules/treaty_table.py",
             "sov_engine/serialize.py"
           ],
-          "path": "tests/test_treaty_table.py"
+          "path": "tests/test_treaty_table.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -18534,6 +18607,7 @@
             "sov_engine/io_utils.py"
           ],
           "path": "tests/test_v1_migration.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18549,6 +18623,7 @@
             "sov_engine/io_utils.py"
           ],
           "path": "tests/test_validate_game_id.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18564,6 +18639,7 @@
             "sov_cli/main.py"
           ],
           "path": "tests/test_version.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18575,6 +18651,7 @@
             "sov_cli/main.py"
           ],
           "path": "tests/test_version_frozen_fallback.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18591,7 +18668,8 @@
           "names": [
             "sov_cli/errors.py"
           ],
-          "path": "tests/test_version_in_sync.py"
+          "path": "tests/test_version_in_sync.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -18614,7 +18692,8 @@
             "sov_engine/models.py",
             "sov_engine/rules/campfire.py"
           ],
-          "path": "tests/test_vouchers.py"
+          "path": "tests/test_vouchers.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -18630,6 +18709,7 @@
             "sov_engine/wallet_seed.py"
           ],
           "path": "tests/test_wallet_keychain.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18668,6 +18748,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_xrpl_amend_regressions.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18691,6 +18772,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_xrpl_async_integration.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18732,6 +18814,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_xrpl_async_transport.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18754,6 +18837,7 @@
             "sov_transport/xrpl_testnet.py"
           ],
           "path": "tests/test_xrpl_integration.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18805,6 +18889,7 @@
             "sov_transport/xrpl_internals.py"
           ],
           "path": "tests/test_xrpl_internals.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18844,6 +18929,7 @@
             "sov_transport/xrpl.py"
           ],
           "path": "tests/test_xrpl_transport.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -18871,6 +18957,7 @@
             "sov_transport/xrpl_testnet.py"
           ],
           "path": "tests/test_xrpl_transport_legacy.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -19647,7 +19734,7 @@
           ]
         },
         {
-          "cron": "0 14 * * *",
+          "cron": "0 14 * * 1",
           "event": "schedule"
         },
         {
@@ -20803,6 +20890,75 @@
       "usesWorkflowToken": true
     },
     {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "19 12 * * 6",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
       "app": "desktop",
       "checksCount": 0,
       "commands": [],
@@ -21028,10 +21184,10 @@
       "to": "sov_transport"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "f20f8481762647b45717b48f51b2027ad1cc8a22",
-    "tracked": 482
+    "commit": "eb7acc9b888838ac777b58574285fe911b010d2c",
+    "tracked": 483
   },
   "landings": [
     {
@@ -22285,8 +22441,8 @@
       "manifest": "app/package.json",
       "name": "@tauri-apps/api",
       "purl": "pkg:npm/%40tauri-apps/api",
-      "range": "^2.12.3",
-      "version": "2.12.3",
+      "range": "^2.13.0",
+      "version": "2.13.0",
       "versionFrom": "app/package-lock.json"
     },
     {
@@ -22295,8 +22451,8 @@
       "manifest": "app/package.json",
       "name": "@tauri-apps/plugin-updater",
       "purl": "pkg:npm/%40tauri-apps/plugin-updater",
-      "range": "^2.10.1",
-      "version": "2.10.1",
+      "range": "^2.14.1",
+      "version": "2.14.1",
       "versionFrom": "app/package-lock.json"
     },
     {
@@ -22345,8 +22501,8 @@
       "manifest": "app/package.json",
       "name": "@tauri-apps/cli",
       "purl": "pkg:npm/%40tauri-apps/cli",
-      "range": "^2.11.4",
-      "version": "2.11.4",
+      "range": "^2.13.0",
+      "version": "2.13.0",
       "versionFrom": "app/package-lock.json"
     },
     {
@@ -22365,8 +22521,8 @@
       "manifest": "app/package.json",
       "name": "@types/node",
       "purl": "pkg:npm/%40types/node",
-      "range": "^24.19.2",
-      "version": "24.19.2",
+      "range": "^26.6.11",
+      "version": "26.6.11",
       "versionFrom": "app/package-lock.json"
     },
     {
@@ -22405,8 +22561,8 @@
       "manifest": "app/package.json",
       "name": "@vitest/coverage-v8",
       "purl": "pkg:npm/%40vitest/coverage-v8",
-      "range": "^5.1.0",
-      "version": "5.1.0",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "app/package-lock.json"
     },
     {
@@ -22455,8 +22611,8 @@
       "manifest": "app/package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
-      "range": "^5.1.0",
-      "version": "5.1.0",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "app/package-lock.json"
     },
     {
@@ -22495,8 +22651,8 @@
       "manifest": "site/package.json",
       "name": "@tailwindcss/vite",
       "purl": "pkg:npm/%40tailwindcss/vite",
-      "range": "^4.2.4",
-      "version": "4.3.3",
+      "range": "^4.3.5",
+      "version": "4.3.5",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -22505,8 +22661,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.4.10",
-      "version": "7.4.10",
+      "range": "^7.4.14",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -22515,11 +22671,12 @@
       "manifest": "site/package.json",
       "name": "tailwindcss",
       "purl": "pkg:npm/tailwindcss",
-      "range": "^4.2.4",
-      "version": "4.3.3",
+      "range": "^4.3.5",
+      "version": "4.3.5",
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [

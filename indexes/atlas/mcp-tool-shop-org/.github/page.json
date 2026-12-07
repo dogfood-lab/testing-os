@@ -10,9 +10,9 @@
   "breaks": [],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 1,
+      "changed": 0,
       "moved": 0,
       "parts": 1,
       "removed": 0,
@@ -20,25 +20,32 @@
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 14 * * 3`), Wednesday at 14:41 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; 1 file changed content.",
+        "sentence": "1 file added, across 1 part.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "05835d73b05f0618dfb774b0c1eaa675a8b1469f",
-      "generatedAt": "2026-11-11T22:01:34.342Z"
+      "commit": "bf5d2d9103eb57d70a243280148e267efac3f454",
+      "generatedAt": "2026-12-06T12:14:17.788Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "6c17449fd78f2404ce8b5155b09e63479230156c",
+  "commit": "eef0484da3c31d77ac505c781136e037247d33b7",
   "defaultBranch": "main",
-  "derived": "This is the organization's profile page and the community-health files its repositories inherit. 8 parts, in JavaScript (4 files), Astro (1 file), CSS (1 file), Python (1 file), TypeScript (1 file) and shell (1 file). Work enters through 4 doors; the busiest is Org Drift Guard, which reaches 3 parts. It deploys a site to GitHub Pages. Other repositories use the Delta dependency audit action.",
+  "derived": "This is the organization's profile page and the community-health files its repositories inherit. 8 parts, in JavaScript (4 files), Astro (1 file), CSS (1 file), Python (1 file), TypeScript (1 file) and shell (1 file). Work enters through 5 doors; the busiest is Org Drift Guard, which reaches 3 parts. It deploys a site to GitHub Pages. Other repositories use the Delta dependency audit action.",
   "doors": [
     {
       "checks": [
@@ -119,8 +126,8 @@
       ],
       "stages": [],
       "triggers": [
-        "on a pull request touching 3 paths",
-        "on a push to main touching 3 paths",
+        "on a pull request touching 5 paths",
+        "on a push to main touching 5 paths",
         "or by hand"
       ]
     },
@@ -159,6 +166,29 @@
       "checks": [],
       "checksCount": 0,
       "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`41 14 * * 3`), Wednesday at 14:41 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
       "file": ".github/actions/delta-audit/action.yml",
       "id": ".github/actions/delta-audit/action.yml#Delta dependency audit",
       "kind": "action",
@@ -189,7 +219,7 @@
   "duplicatesLead": null,
   "duplicatesNote": [],
   "edges": [],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "place": "docs/catalog.yaml",
@@ -198,7 +228,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-16T15:07:32.139Z",
+  "generatedAt": "2026-12-07T18:43:34.979Z",
   "limits": [
     "12 writes go to places this repository does not track, so they are not listed as generated.",
     "1 write goes to a temporary directory, not to this repository.",

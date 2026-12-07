@@ -1,22 +1,24 @@
 # prism-verify: how it works
 
-Mapped at 2026-11-16 from commit 4dff386 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 4a46a2d by Atlas 1.28.0.
 
 ## What this is
 
-18 parts, mostly Python (200 files), JavaScript (6), CSS (2), TypeScript (2) and Astro (1). Work enters through 5 doors; CI and Release each reach 9 parts, and CI is followed because a pull request goes through it. It publishes to PyPI and @mcptoolshop/prism-verify to npm. It deploys a site to GitHub Pages. People run prism.
+18 parts, mostly Python (200 files), JavaScript (6), CSS (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 9 parts, and CI is followed because a pull request goes through it. It publishes to PyPI and @mcptoolshop/prism-verify to npm. It deploys a site to GitHub Pages. People run prism.
 
-## What changed since 2026-11-11 (025f4b6)
+## What changed since 2026-12-05 (1683402)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 5 * * 2`), Tuesday at 05:23 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 8 changed content, across 6 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request; on a push touching 9 paths; or by hand. Runs tests/; checks src/.
 2. **Release.** When a release is published; or by hand. Checks npm/bin/prism.js and src/prism/. On a run by hand with tag false, it also builds src/prism/__main__.py.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **prism** (a command people run, from pyproject.toml). Runs src/prism/cli/main.py.
-5. **prism** (a command people run, from npm/package.json). Runs npm/bin/prism.js.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 5 * * 2`), Tuesday at 05:23 UTC; or by hand. Runs no file this map can see.
+5. **prism** (a command people run, from pyproject.toml). Runs src/prism/cli/main.py.
+6. **prism** (a command people run, from npm/package.json). Runs npm/bin/prism.js.
 
 ## What happens through CI
 
@@ -33,6 +35,8 @@ CI writes only to eval/corpus-familyab-v3/, which is not tracked.
 **Release** checks npm/bin/prism.js and src/prism/, publishes to PyPI and @mcptoolshop/prism-verify to npm, and builds src/prism/__main__.py into binaries for darwin-arm64, linux-x64 and win-x64 and uploads them to the release.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **prism** (a command people run, from pyproject.toml) runs src/prism/cli/main.py and reaches core, eval-harness, lenses, probes, providers, receipts and servers.
 
@@ -51,17 +55,11 @@ CI writes only to eval/corpus-familyab-v3/, which is not tracked.
 
 ## What tends to change together
 
-- **src/prism/providers/ollama.py** and **src/prism/providers/openai.py** changed together in 5 of 6 commits, inside the providers part.
-- **src/prism/receipts/store.py** and **tests/unit/test_receipts.py** changed together in 9 of 12 commits, and the tests part imports the receipts part.
-- **src/prism/http/app.py** and **tests/integration/test_http.py** changed together in 6 of 8 commits, and the tests part imports the servers part.
-- **src/prism/providers/anthropic.py** and **src/prism/providers/openai.py** changed together in 4 of 6 commits, inside the providers part.
-- **src/prism/providers/anthropic.py** and **src/prism/providers/ollama.py** changed together in 4 of 7 commits, inside the providers part.
+No two source files, other than a file and its own test, changed together often enough to name.
 
 1 file changed together with its own test, as expected.
 
-Confidence is low: fewer than 25 source files reach 10 revisions in the window.
-
-Window: 180 days; a pair counts from 3 shared commits, since 7 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 

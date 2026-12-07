@@ -52,7 +52,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "2ef5fdba742ed78c2e8b434ca2fa4b389748fb161fdb2bc4dd18f27d21865c9e",
+          "hash": "2680dff405d8d9c400209b6320d7a798e41bb00b965df9f6abd558a328aba021",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -60,8 +60,12 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "12952dae44c419da7983071ab82502da43196c1a0d101c631a59f6ddc97d760c",
+          "hash": "9e19438cd18c1acabda1d07c610820e2ce1ce4137373decf89ddd28e6804917a",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "72b5763e861c96807e904116dddda39b0ccb9575aade5921b5433e2a7aada259",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -2576,7 +2580,7 @@
           "path": "AUDIT-WORKLIST.md"
         },
         {
-          "hash": "e9cf624af8045e6107fc231147e75b4725237118ae317654ebf14a773a43d4f3",
+          "hash": "4c083ccf49c1ca90645c83a96b820f8de0810956fd909f679c0ad6b2541fb2d6",
           "path": "CHANGELOG.md"
         },
         {
@@ -2620,7 +2624,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "4c07c39ff2362d1e8dc8f5ba66538b6311d66c244c58aeed81500a55c1fbbad0",
+          "hash": "d5509a938af7a3eec4c9846f271f5359255c0ebcb721e3c696609305052d6500",
           "path": "README.md"
         },
         {
@@ -2712,11 +2716,11 @@
           "path": "eslint.config.js"
         },
         {
-          "hash": "1fefc778faa87ce897130f66d5499ceb5a58a653ca8909dec9fc0de265cd3bbe",
+          "hash": "66cb96a2911090c72f41cf6d2d672daf884ed2a1b34f51d4269677612292a3b9",
           "path": "package-lock.json"
         },
         {
-          "hash": "92b1b2332700d353c67419622f8f31fd99544bc01174108c3502f1a74eed0257",
+          "hash": "c30eb791ad2c2e5a3a6eff43d6121a2d768f4b32870dab1f47dff28abecdf1a4",
           "path": "package.json"
         },
         {
@@ -3130,7 +3134,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "0607a19c4f60b635244a906c7ad2424359b50e20c4a83bc140f202abce4a941e",
+          "hash": "c7c4430187f65ae5492eb9b95e4662ad80a1ec0e0a07c487461e14e709a3d466",
           "path": "site/package-lock.json"
         },
         {
@@ -4735,32 +4739,32 @@
             },
             {
               "kind": "catch",
-              "line": 176
+              "line": 177
             },
             {
               "kind": "catch",
-              "line": 179
+              "line": 180
             },
             {
               "kind": "catch",
-              "line": 182
+              "line": 183
             },
             {
               "kind": "catch",
-              "line": 759
+              "line": 776
             },
             {
               "in": "tryParse",
               "kind": "catch",
-              "line": 1145
+              "line": 1183
             },
             {
               "in": "shutdown",
               "kind": "catch",
-              "line": 1161
+              "line": 1199
             }
           ],
-          "hash": "a91d18ec4af529a55ebacc8303870d99659edfa56b6cd18927fa13f51cb3737a",
+          "hash": "cb702cbcd9ca692f9fcefbf572a5c9854aedcaf40b4452bef4b8af78987bd817",
           "importNames": [
             {
               "form": "import",
@@ -4840,7 +4844,7 @@
             {
               "calls": [
                 {
-                  "line": 1124,
+                  "line": 1162,
                   "name": "getDb",
                   "target": {
                     "file": "src/db/init.ts"
@@ -4855,7 +4859,7 @@
             {
               "calls": [
                 {
-                  "line": 1124,
+                  "line": 1162,
                   "name": "getDb",
                   "target": {
                     "file": "src/db/init.ts"
@@ -5635,7 +5639,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 48,
+      "testedBy": 49,
       "unresolvedNamed": [
         {
           "path": "src/mcp/server.ts",
@@ -6978,6 +6982,46 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "f563e06387bb7651925faafc2e76a8c7141e15b0d49f52abcd1a34236ca0adf5",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 24,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "test/mcp-tool-annotations.test.ts",
+          "spawns": [
+            "src/mcp/server.ts"
+          ],
+          "testFramework": "vitest"
+        },
+        {
           "hash": "d56b6eaf12f9613d8c8adb3f8d5a48f0979a0c85c1f25d1a56d8523339162cbe",
           "importNames": [
             {
@@ -7966,7 +8010,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 48
+          "files": 49
         }
       ],
       "readers": [],
@@ -8028,7 +8072,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 48,
+          "files": 49,
           "job": "build-and-test",
           "junit": true,
           "runner": "vitest",
@@ -8427,7 +8471,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 48
+          "files": 49
         }
       ],
       "readers": [],
@@ -8500,7 +8544,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 48,
+          "files": 49,
           "job": "release",
           "runner": "vitest",
           "step": "Verify (build + typecheck + lint + test)",
@@ -8529,6 +8573,75 @@
         "actions/setup-node"
       ],
       "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "29 20 * * 2",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
     },
     {
       "checksCount": 0,
@@ -8632,10 +8745,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "f6b55f8c3d785facd7e0541dcbbaa6d94c2e3a13",
-    "tracked": 778
+    "commit": "6e2792ba8cbc80ac8bc1e7af5192df8b0a17ff27",
+    "tracked": 780
   },
   "landings": [
     {
@@ -9084,7 +9197,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.1.2"
+      "version": "2.1.3"
     },
     {
       "name": "site",
@@ -9131,7 +9244,7 @@
       "name": "commander",
       "purl": "pkg:npm/commander",
       "range": "^15.0.0",
-      "version": "15.0.0",
+      "version": "15.1.0",
       "versionFrom": "package-lock.json"
     },
     {
@@ -9161,7 +9274,7 @@
       "name": "@types/node",
       "purl": "pkg:npm/%40types/node",
       "range": "^26.0.0",
-      "version": "26.0.0",
+      "version": "26.6.11",
       "versionFrom": "package-lock.json"
     },
     {
@@ -9181,7 +9294,7 @@
       "name": "eslint",
       "purl": "pkg:npm/eslint",
       "range": "^10.1.0",
-      "version": "10.14.0",
+      "version": "10.16.0",
       "versionFrom": "package-lock.json"
     },
     {
@@ -9211,7 +9324,7 @@
       "name": "typescript-eslint",
       "purl": "pkg:npm/typescript-eslint",
       "range": "^8.0.0",
-      "version": "8.72.1",
+      "version": "8.74.0",
       "versionFrom": "package-lock.json"
     },
     {
@@ -9261,7 +9374,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.3",
-      "version": "7.3.3",
+      "version": "7.4.13",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -9305,6 +9418,7 @@
       "version": null
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [
@@ -9315,11 +9429,11 @@
       "name": "@mcptoolshop/repo-knowledge",
       "purl": "pkg:npm/%40mcptoolshop/repo-knowledge",
       "repository": "https://github.com/mcp-tool-shop-org/repo-knowledge",
-      "version": "2.1.2"
+      "version": "2.1.3"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 55,
+  "testFiles": 56,
   "unassigned": []
 }

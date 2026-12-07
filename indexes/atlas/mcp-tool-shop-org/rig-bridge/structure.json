@@ -13,16 +13,20 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "15f06b50d7b80fca8300ce394e0e91df2fb1152d439ae907cdc1fbb91d2f485c",
+          "hash": "f61ffb30aa136184eacb30423739bd8d357e28e8384f8c2cabdce468491b6e14",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "186759944a5f149676ed74fa56af1ce15d77a355c81f2bf01149174c95598e75",
+          "hash": "58454fdd994a1bdc89f25836d2503f0602c9fe8f54bbc83e2123277100c3eba5",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "0cfaa57dd3a24b959144aa02740796abca3a79eed5236a132bc7747db10bf99e",
+          "hash": "3fd3f595e566004c7b7fc82c5f32011e6300a277d10ac48360f701043f2b2f30",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "ece7ed220aa3ec3bcbff8ee121a1f18b1962cbd90a9e8a61dca5417400540144",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -139,11 +143,15 @@
           "path": "SHIP_GATE.md"
         },
         {
-          "hash": "ddc3050f75f8d1b0640776793f643710cc0644aed613967ff10884f0ac71f464",
+          "hash": "59ca3f6a5be96b80fee73bebf2b778211208d17cd3fb82e2134608dff0729c76",
+          "path": "codecov.yml"
+        },
+        {
+          "hash": "0a7e3da3b63d1b79007cb7baae6c8ea93fce97208d7262c29f339a9e6721b11c",
           "path": "package-lock.json"
         },
         {
-          "hash": "bce18e346a37da7cc3a149cc06a10b2fb0aa9f906ae4081acc30c42122d96281",
+          "hash": "77459f98d79e158ecf35dbcf82240afb1c2bc85497ac16e7f94d75438466b1c0",
           "path": "package.json"
         },
         {
@@ -151,7 +159,7 @@
           "path": "tsconfig.build.json"
         },
         {
-          "hash": "3cee6dd7f62aa46dc17de0ce7217b52f21f98b7a29e8ed5dd9bad4e4610f9a2c",
+          "hash": "4d6c55df34de6386ad0f1607da99b2bbc00d0a0f63bc7141de763b0bb16096ba",
           "path": "tsconfig.json"
         }
       ],
@@ -254,7 +262,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "0607a19c4f60b635244a906c7ad2424359b50e20c4a83bc140f202abce4a941e",
+          "hash": "c7c4430187f65ae5492eb9b95e4662ad80a1ec0e0a07c487461e14e709a3d466",
           "path": "site/package-lock.json"
         },
         {
@@ -3656,6 +3664,22 @@
               "version": "22"
             }
           ]
+        },
+        {
+          "basis": "declared",
+          "name": "codecov",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
         }
       ],
       "landings": [],
@@ -3671,7 +3695,8 @@
       ],
       "name": "ci",
       "permissions": [
-        "contents:read"
+        "contents:read",
+        "id-token:write"
       ],
       "programs": [
         "git"
@@ -3697,179 +3722,11 @@
         },
         {
           "job": "build-and-test",
-          "matched": true,
-          "path": "src/cli-e2e.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/cli.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
           "path": "src/cli.ts",
           "runKind": "executes"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/commands/close.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/commands/init.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/commands/new.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/commands/relay.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/commands/send.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/commands/status.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/commands/sync.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/commands/thread.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/cross-rig.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/engine/body-hash.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/engine/config.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/engine/envelope.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/engine/git-diff.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/engine/git.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/engine/peer-rigs.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/engine/rig-id.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/engine/schema-validator.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/engine/status.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/engine/threads.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/engine/validate-file.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/engine/verify-hash.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "src/smoke.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
         }
       ],
-      "runsCount": 26,
+      "runsCount": 2,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -3884,8 +3741,10 @@
       "stages": [],
       "tests": [
         {
-          "files": 24,
+          "coverage": true,
+          "files": 0,
           "job": "build-and-test",
+          "junit": true,
           "runner": "vitest",
           "step": "Tests",
           "through": [
@@ -3902,6 +3761,7 @@
           "paths": [
             ".github/workflows/**",
             "atlas/**",
+            "codecov.yml",
             "docs/**",
             "package-lock.json",
             "package.json",
@@ -3919,7 +3779,10 @@
       ],
       "uses": [
         "actions/checkout",
+        "actions/download-artifact",
         "actions/setup-node",
+        "actions/upload-artifact",
+        "codecov/codecov-action",
         "mcp-tool-shop-org/.github/.github/actions/delta-audit"
       ],
       "usesWorkflowToken": false
@@ -3946,6 +3809,26 @@
       ],
       "elsewhere": [],
       "file": ".github/workflows/pages.yml",
+      "gated": [
+        {
+          "jobs": [
+            "build",
+            "deploy"
+          ],
+          "pushes": false,
+          "sends": [
+            "deploysPages"
+          ],
+          "stages": [],
+          "when": {
+            "branches": [
+              "main"
+            ],
+            "byHand": true,
+            "event": "push"
+          }
+        }
+      ],
       "jobs": [
         {
           "basis": "declared",
@@ -4033,7 +3916,7 @@
       "runsCount": 2,
       "secrets": [],
       "sends": {
-        "deploysPages": true,
+        "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
         "opensIssuesOnFailure": false,
@@ -4044,6 +3927,16 @@
       },
       "stages": [],
       "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request",
+          "paths": [
+            ".github/workflows/pages.yml",
+            "site/**"
+          ]
+        },
         {
           "branches": [
             "main"
@@ -4417,6 +4310,9 @@
             "v[0-9]+.[0-9]+.[0-9]+",
             "v[0-9]+.[0-9]+.[0-9]+-*"
           ]
+        },
+        {
+          "event": "workflow_dispatch"
         }
       ],
       "uses": [
@@ -4424,6 +4320,75 @@
         "actions/setup-node"
       ],
       "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "7 9 * * 3",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
     },
     {
       "checksCount": 0,
@@ -4472,10 +4437,10 @@
     }
   ],
   "edges": [],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "79d327aad6b18683645d997d73035304ec2cdb7f",
-    "tracked": 88
+    "commit": "90e05b79ed314f3bfbeefcbc56f98177f40e121d",
+    "tracked": 90
   },
   "landings": [
     {
@@ -4632,7 +4597,7 @@
       "name": "yaml",
       "purl": "pkg:npm/yaml",
       "range": "^2.8.3",
-      "version": "2.9.0",
+      "version": "2.9.1",
       "versionFrom": "package-lock.json"
     },
     {
@@ -4649,10 +4614,20 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "package.json",
+      "name": "@vitest/coverage-v8",
+      "purl": "pkg:npm/%40vitest/coverage-v8",
+      "range": "5.1.2",
+      "version": "5.1.2",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
       "name": "typescript",
       "purl": "pkg:npm/typescript",
-      "range": "^5.6.0",
-      "version": "5.9.3",
+      "range": "^7.0.2",
+      "version": "7.0.2",
       "versionFrom": "package-lock.json"
     },
     {
@@ -4662,7 +4637,7 @@
       "name": "vitest",
       "purl": "pkg:npm/vitest",
       "range": "^5.0.0",
-      "version": "5.1.0",
+      "version": "5.1.2",
       "versionFrom": "package-lock.json"
     },
     {
@@ -4702,7 +4677,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.3",
-      "version": "7.3.3",
+      "version": "7.4.13",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -4716,6 +4691,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [

@@ -1,22 +1,25 @@
 # synthesis: how it works
 
-Mapped at 2026-11-30 from commit 12484eb by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit f6c8734 by Atlas 1.28.0.
 
 ## What this is
 
-12 parts, mostly Markdown (83 files) and JSON data (16); code in TypeScript (36), JavaScript (6), Astro (3) and CSS (2). Work enters through 5 doors; CI and Release (npm via Trusted Publishing) each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run synthesis. People import @mcptoolshop/synthesis.
+12 parts, mostly Markdown (83 files) and JSON data (16); code in TypeScript (36), JavaScript (6), Astro (3) and CSS (2). Work enters through 6 doors; CI and Release (npm via Trusted Publishing) each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run synthesis. People import @mcptoolshop/synthesis.
 
-## What changed since 2026-11-11 (02864f0)
+## What changed since 2026-12-05 (12484eb)
 
-Nothing structural changed since 2026-11-11; 3 files changed content.
+- Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 10 * * 1`), Monday at 10:29 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 8 changed content, across 3 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request to main; on a push to main touching 13 paths; or by hand. Runs scripts/check-report-schema.mjs, scripts/eval-planted.mjs, src/index.ts and 16 more; builds src/.
 2. **Release (npm via Trusted Publishing).** When a release is published; or by hand. Runs scripts/check-report-schema.mjs, src/index.ts and tests/; builds src/.
-3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **@mcptoolshop/synthesis** (the package people import). Loads src/index.ts.
-5. **synthesis** (a command people run). Runs src/index.ts.
+3. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 10 * * 1`), Monday at 10:29 UTC; or by hand. Runs no file this map can see.
+5. **@mcptoolshop/synthesis** (the package people import). Loads src/index.ts.
+6. **synthesis** (a command people run). Runs src/index.ts.
 
 ## What happens through CI
 
@@ -34,7 +37,9 @@ CI writes nothing this map can see.
 
 **Release (npm via Trusted Publishing)** runs scripts/check-report-schema.mjs, src/index.ts and tests/, builds src/, and publishes to npm.
 
-**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main or by hand.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **@mcptoolshop/synthesis** (the package people import) loads src/index.ts.
 

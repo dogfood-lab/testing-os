@@ -240,7 +240,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "cac24b6e6a0cd46ab3da74f89aa8451da897dd138e733ca66c5a0d5d86466475",
+          "hash": "4820342e9aeaa4b5e878e2bdc8c571fb9e62d8eb69ddde8367e0a723701547e9",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -254,6 +254,10 @@
         {
           "hash": "393a8db5fe330a3d5480362f5331efc4c383b868272cafd63b7e990eadfcf14e",
           "path": ".github/workflows/repomesh-broadcast.yml"
+        },
+        {
+          "hash": "ad6065b209d5e1993750a77fb5673853922690e6a04e263fd3e0559a55ed479d",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -1989,6 +1993,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "7 1 * * 6",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "file": "package.json",
       "kind": "command",
       "landings": [],
@@ -2039,10 +2112,10 @@
       "to": "bin"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "cb693ae82a290bc2c04822cf49fedfb420f7dd3c",
-    "tracked": 102
+    "commit": "dfcb382e083abd439d018f3ed3d467650374f89f",
+    "tracked": 103
   },
   "landings": [
     {
@@ -2370,6 +2443,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [

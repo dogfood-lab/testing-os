@@ -36,32 +36,69 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 0,
+      "changed": 1,
       "moved": 0,
-      "parts": 0,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 9 * * 2`), Tuesday at 09:23 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-13; no file changed.",
+        "sentence": "1 file added and 1 changed content, across 1 part.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "f76a5949ef34e1d76d8e6603297fa9969c741650",
-      "generatedAt": "2026-11-13T13:43:42.816Z"
+      "commit": "e6d79871bcc70226203ed818d978bb9ac5dade64",
+      "generatedAt": "2026-12-05T18:47:28.921Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
+      "a": "xrpl_camp/lessons.py",
+      "b": "xrpl_camp/transport.py",
+      "either": 6,
+      "partLabels": [
+        "xrpl_camp",
+        "xrpl_camp"
+      ],
+      "parts": [
+        "xrpl_camp",
+        "xrpl_camp"
+      ],
+      "relation": "inside",
+      "shared": 4
+    },
+    {
+      "a": "xrpl_camp/proof_pack.py",
+      "b": "xrpl_camp/transport.py",
+      "either": 6,
+      "partLabels": [
+        "xrpl_camp",
+        "xrpl_camp"
+      ],
+      "parts": [
+        "xrpl_camp",
+        "xrpl_camp"
+      ],
+      "relation": "inside",
+      "shared": 4
+    },
+    {
       "a": "xrpl_camp/cli.py",
       "b": "xrpl_camp/proof_pack.py",
-      "either": 6,
+      "either": 7,
       "partLabels": [
         "xrpl_camp",
         "xrpl_camp"
@@ -79,9 +116,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "a9160e500072abd5a8fd2b8673008d0262dcaf11",
+  "commit": "8a3125b54e081a79918e63e3369fb85b2869f3e8",
   "defaultBranch": "main",
-  "derived": "7 parts, mostly Python (40 files), shell (29), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 7 doors; the busiest is CI, which reaches 4 parts. It publishes to npm and PyPI, and a container image. It deploys a site to GitHub Pages. People run xrpl-camp.",
+  "derived": "7 parts, mostly Python (42 files), shell (29), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 8 doors; the busiest is CI, which reaches 4 parts. It publishes to npm and PyPI, and a container image. It deploys a site to GitHub Pages. People run xrpl-camp.",
   "doors": [
     {
       "checks": [
@@ -91,7 +128,7 @@
         "tests/"
       ],
       "checksCount": 4,
-      "checksMore": 28,
+      "checksMore": 30,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [],
@@ -111,7 +148,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 28
+          "files": 30
         },
         {
           "boundary": "xrpl_camp",
@@ -298,6 +335,29 @@
       "checks": [],
       "checksCount": 0,
       "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`23 9 * * 2`), Tuesday at 09:23 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
       "file": "package.json",
       "id": "package.json#xrpl-camp",
       "kind": "command",
@@ -351,7 +411,7 @@
   "duplicatesLead": null,
   "duplicatesNote": [],
   "edges": [],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "place": ".github/freshness-report.md",
@@ -360,7 +420,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-16T15:29:56.990Z",
+  "generatedAt": "2026-12-07T19:04:32.930Z",
   "limits": [
     "1 import could not be resolved: `xrpl_camp/cli.py` imports a path built at run time.",
     "6 reads use paths built at run time and are not named here.",
@@ -392,10 +452,10 @@
   "startReason": "This path follows xrpl-camp (a command people run, from pyproject.toml) from its entry, since CI only checks code.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 36,
+  "testFiles": 38,
   "testedBy": {
     "bin": 0,
-    "xrpl_camp": 25
+    "xrpl_camp": 27
   },
   "testedCodeParts": 2,
   "unnamedWrites": 0,

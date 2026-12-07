@@ -41,26 +41,41 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 4,
+      "changed": 7,
       "moved": 0,
-      "parts": 2,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`13 13 * * 5`), Friday at 13:13 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "aspire/ is now also read by SHIP_GATE.md.",
+        "subjects": [
+          "aspire/",
+          "SHIP_GATE.md"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-12; 4 files changed content.",
+        "sentence": "1 file added and 7 changed content, across 3 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "78ae66688aadf1905fe46cbd1b8ee32a7574cd1f",
-      "generatedAt": "2026-11-12T18:13:38.319Z"
+      "commit": "9051d6d1c7d2421d99f72eb2abe3fd34212ab954",
+      "generatedAt": "2026-12-06T08:58:31.513Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
@@ -81,7 +96,7 @@
     {
       "a": "examples/verifier-distill/s2_grpo_smoke.py",
       "b": "tests/test_verifier_s2.py",
-      "either": 20,
+      "either": 21,
       "partLabels": [
         "examples",
         "tests"
@@ -91,22 +106,7 @@
         "tests"
       ],
       "relation": "b-imports-a",
-      "shared": 15
-    },
-    {
-      "a": "aspire/config.py",
-      "b": "aspire/trainer.py",
-      "either": 7,
-      "partLabels": [
-        "aspire",
-        "aspire"
-      ],
-      "parts": [
-        "aspire",
-        "aspire"
-      ],
-      "relation": "inside",
-      "shared": 4
+      "shared": 16
     }
   ],
   "changesTogetherNote": [
@@ -115,9 +115,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 4 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "3526218dd0ecc147ea25f5d3bc94acd7ac93cd58",
+  "commit": "b5c460ff097c3338cb8bda2bafff592a6bec830f",
   "defaultBranch": "main",
-  "derived": "8 parts, mostly Python (185 files), shell (11), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 4 doors; the busiest is CI, which reaches 4 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run aspire.",
+  "derived": "8 parts, mostly Python (187 files), shell (11), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 5 doors; the busiest is CI, which reaches 4 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run aspire.",
   "doors": [
     {
       "checks": [
@@ -150,7 +150,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 83
+          "files": 85
         }
       ],
       "runs": [
@@ -239,6 +239,29 @@
       "checks": [],
       "checksCount": 0,
       "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`13 13 * * 5`), Friday at 13:13 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
       "file": "pyproject.toml",
       "id": "pyproject.toml#aspire",
       "kind": "command",
@@ -272,9 +295,9 @@
       "to": "aspire"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-11-16T15:10:54.569Z",
+  "generatedAt": "2026-12-07T18:46:43.798Z",
   "limits": [
     "3 import sites name a declared dependency that shares its name with a local module (openai); they are read as the dependency, which is not in this repository.",
     "3 imports could not be resolved: `aspire/cli.py` imports a path built at run time; `examples/verifier-distill/s2_v11_config.py` imports a path built at run time; `tests/test_cli_errors.py` imports a path built at run time.",
@@ -330,10 +353,10 @@
   ],
   "summary": "ASPIRE training system (student, critic, teachers) with a training-dynamics export for ScalarScope",
   "summaryFrom": "person",
-  "testFiles": 85,
+  "testFiles": 87,
   "testedBy": {
-    "aspire": 49,
-    "examples": 15,
+    "aspire": 50,
+    "examples": 16,
     "integrations": 21
   },
   "testedCodeParts": 3,

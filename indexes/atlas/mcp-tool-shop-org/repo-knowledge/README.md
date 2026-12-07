@@ -1,22 +1,24 @@
 # repo-knowledge: how it works
 
-Mapped at 2026-11-16 from commit f6b55f8 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 6e2792b by Atlas 1.28.0.
 
 ## What this is
 
-11 parts, mostly Markdown (646 files); code in TypeScript (84), JavaScript (10), CSS (2) and Astro (1). Work enters through 5 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run rk. People import @mcptoolshop/repo-knowledge.
+11 parts, mostly Markdown (646 files); code in TypeScript (85), JavaScript (10), CSS (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run rk. People import @mcptoolshop/repo-knowledge.
 
-## What changed since 2026-11-11 (df78cdf)
+## What changed since 2026-12-05 (bc6fa17)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 20 * * 2`), Tuesday at 20:29 UTC; or by hand. It runs no file this map can see.
+- 2 files added and 5 changed content, across 4 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request; on a push to main touching 15 paths; or by hand. Runs scripts/postbuild.js and test/; builds src/cli.ts, src/index.ts and src/mcp/server.ts; checks src/.
-2. **Release.** When a tag matching `v*.*.*` is pushed; or by hand. Runs scripts/gen-audit-report.mjs, scripts/gen-worklist.mjs, scripts/postbuild.js and 48 more; builds src/cli.ts, src/index.ts and src/mcp/server.ts; checks src/.
+2. **Release.** When a tag matching `v*.*.*` is pushed; or by hand. Runs scripts/gen-audit-report.mjs, scripts/gen-worklist.mjs, scripts/postbuild.js and 49 more; builds src/cli.ts, src/index.ts and src/mcp/server.ts; checks src/.
 3. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **@mcptoolshop/repo-knowledge** (the package people import). Loads src/index.ts and src/mcp/server.ts.
-5. **rk** (a command people run). Runs src/cli.ts.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 20 * * 2`), Tuesday at 20:29 UTC; or by hand. Runs no file this map can see.
+5. **@mcptoolshop/repo-knowledge** (the package people import). Loads src/index.ts and src/mcp/server.ts.
+6. **rk** (a command people run). Runs src/cli.ts.
 
 ## What happens through CI
 
@@ -30,9 +32,11 @@ CI writes only to dist/, which is not tracked.
 
 ## The other doors
 
-**Release** runs scripts/gen-audit-report.mjs, scripts/gen-worklist.mjs, scripts/postbuild.js and 48 more, builds src/cli.ts, src/index.ts and src/mcp/server.ts, checks src/, writes to dist/, which is not tracked, and publishes to npm, creates a GitHub release, and uploads sbom.json to the release, on a tag push.
+**Release** runs scripts/gen-audit-report.mjs, scripts/gen-worklist.mjs, scripts/postbuild.js and 49 more, builds src/cli.ts, src/index.ts and src/mcp/server.ts, checks src/, writes to dist/, which is not tracked, and publishes to npm, creates a GitHub release, and uploads sbom.json to the release, on a tag push.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main or by hand.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **@mcptoolshop/repo-knowledge** (the package people import) loads src/index.ts and src/mcp/server.ts.
 
@@ -46,15 +50,15 @@ CI writes only to dist/, which is not tracked.
 
 ## What tends to change together
 
-- **src/mcp/server.ts** and **test/mcp-server.test.ts** changed together in 5 of 5 commits, and the test part imports the src part.
-- **src/db/init.ts** and **test/migration-sequence.test.ts** changed together in 9 of 12 commits, and the test part imports the src part.
-- **src/index.ts** and **src/sync/index.ts** changed together in 5 of 7 commits, inside the src part.
-- **src/index.ts** and **test/migration-sequence.test.ts** changed together in 6 of 9 commits, and the test part imports the src part.
-- **test/migration-sequence.test.ts** and **test/publish-state.test.ts** changed together in 6 of 9 commits, inside the test part.
+- **src/mcp/server.ts** and **test/mcp-server.test.ts** changed together in 5 of 6 commits, and the test part imports the src part.
+- **src/db/init.ts** and **test/mcp-server.test.ts** changed together in 4 of 6 commits, and the test part imports the src part.
+- **src/db/init.ts** and **src/mcp/server.ts** changed together in 4 of 7 commits, inside the src part.
+- **src/cli.ts** and **src/db/init.ts** changed together in 5 of 10 commits, inside the src part.
+- **src/cli.ts** and **test/mcp-server.test.ts** changed together in 5 of 10 commits, and the test part imports the src part.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
-Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 

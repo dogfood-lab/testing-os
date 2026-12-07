@@ -1,21 +1,23 @@
 # plain-sight: how it works
 
-Mapped at 2026-11-16 from commit 04c4130 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 134dee7 by Atlas 1.28.0.
 
 ## What this is
 
-5 parts, mostly Python (9 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 2 parts. It deploys a site to GitHub Pages. People run plain-sight and plain-sight-mcp.
+5 parts, mostly Python (9 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 5 doors; the busiest is CI, which reaches 2 parts. It deploys a site to GitHub Pages. People run plain-sight and plain-sight-mcp.
 
-## What changed since 2026-11-11 (67b4009)
+## What changed since 2026-12-05 (5461db4)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 12 * * 5`), Friday at 12:41 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 3 changed content, across 4 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request touching 9 paths; on a push touching 9 paths; or by hand. Runs src/plain_sight/engine.py, src/plain_sight/server.py and tests/.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-3. **plain-sight** (a command people run). Runs src/plain_sight/cli.py.
-4. **plain-sight-mcp** (a command people run). Runs src/plain_sight/server.py.
+3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 12 * * 5`), Friday at 12:41 UTC; or by hand. Runs no file this map can see.
+4. **plain-sight** (a command people run). Runs src/plain_sight/cli.py.
+5. **plain-sight-mcp** (a command people run). Runs src/plain_sight/server.py.
 
 ## What happens through CI
 
@@ -29,6 +31,8 @@ CI writes nothing this map can see.
 ## The other doors
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **plain-sight** (a command people run) runs src/plain_sight/cli.py.
 

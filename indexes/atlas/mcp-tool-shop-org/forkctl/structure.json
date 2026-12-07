@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "8c00d24b91e0fbc3c928c6602aa1777e07cc90be7ef61ada9dc8d74ea4c46c6f",
+          "hash": "31209124e3a0b2b60ef134b358967d48b9efef9ebed559d31900b24860eec56f",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -19,6 +19,10 @@
         {
           "hash": "35f45cf8a9fb01f29c78a6b4e0c276e192be00476b7a8c46bbe361a52132d4a4",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "d6bdb863f8264a128b03af3f573edeb2399d3d0f40548b17623a040b2493b382",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -102,7 +106,7 @@
           "path": ".gitignore"
         },
         {
-          "hash": "fc88da5c5bd38cebefcef514afc993c463bdd6abcd4c9766448bd8ce2ff08673",
+          "hash": "8364eace77e9b8d1f0a01c252a28e974cab5db43f3cc3bf4e7a5d7f68e522547",
           "path": "CHANGELOG.md"
         },
         {
@@ -130,7 +134,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "9c6bb91f65b6d56c1a6bdbd96e1d6500bdeaccb99d21af1fa183872cd75e200a",
+          "hash": "ab010235ec5bad1dc7b4484680eb68d688d68ae2e854696c49c8fe02074b07c0",
           "path": "README.md"
         },
         {
@@ -154,11 +158,11 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "e0756114e9b30c8687936038fba6412ed7d09a4eafd21fcf9d25f7727b6af7e8",
+          "hash": "6617773f623a0ed467908e265f34fd90aa313fdd9dd4eb408f28ab1f9363c641",
           "path": "package-lock.json"
         },
         {
-          "hash": "6883c0b7f8e4601699c000cbee5c849b5eacc0dded3e101c1fa3eba2f0175012",
+          "hash": "1d80bfcf77a31551f4c2c0c2278e9432f72068f9ec8793d0e00510a028110de6",
           "path": "package.json"
         },
         {
@@ -266,7 +270,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "0607a19c4f60b635244a906c7ad2424359b50e20c4a83bc140f202abce4a941e",
+          "hash": "c7c4430187f65ae5492eb9b95e4662ad80a1ec0e0a07c487461e14e709a3d466",
           "path": "site/package-lock.json"
         },
         {
@@ -2420,7 +2424,7 @@
         {
           "entry": "main",
           "entryRule": 1,
-          "hash": "46162b7f84f21160e17db90af8409ef5cdc88ba517aa04334f80b4eee07faf35",
+          "hash": "e772f2cd01cc94e84825d3fbf968240d970109936ef7d82bd121e642fcca581f",
           "importNames": [
             {
               "form": "import",
@@ -2491,7 +2495,7 @@
                       }
                     }
                   ],
-                  "line": 29,
+                  "line": 30,
                   "name": "buildOctokit",
                   "target": {
                     "file": "src/lib/github.ts"
@@ -2518,7 +2522,7 @@
                       "via": "runMigrations"
                     }
                   ],
-                  "line": 30,
+                  "line": 31,
                   "name": "openState",
                   "target": {
                     "file": "src/lib/state.ts"
@@ -2534,7 +2538,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "a746a48f26dce4d88a387ce08b3c1d6fe0ba01562f6adf2f8cc4e98b924e0bdc",
+          "hash": "2163044d7aea6b54dc29270ae437bb568160b0f67838b9120408ca93c9e135d2",
           "importOrder": [
             "src/lib/github.ts",
             "src/lib/snapshot.ts",
@@ -2554,7 +2558,7 @@
           "path": "src/tools/assess.ts"
         },
         {
-          "hash": "e55b4b8e274137ee9601c37be159bbd04baa1cdc72d18711684d6c85dad89d0d",
+          "hash": "da88930a5494b52afa3a0bd03f5ca7727c8fe9cd08f18ca586bf0679f083532c",
           "importsFiles": [
             "src/lib/audit.ts",
             "src/lib/result.ts",
@@ -2568,14 +2572,14 @@
             {
               "in": "syncOne",
               "kind": "catch",
-              "line": 98
+              "line": 103
             }
           ],
-          "hash": "5dba43781d2cea5a213311aff85cdd73c5f8a205bf47215c1075c1c3c8ee593c",
+          "hash": "89106ca36800c29171f267a2c3306ecf7a532da5698e30593ec2ada646422538",
           "importNames": [
             {
               "form": "type-import",
-              "line": 79,
+              "line": 84,
               "names": [
                 {
                   "name": "Octokit",
@@ -2602,7 +2606,7 @@
           "path": "src/tools/batch-sync.ts"
         },
         {
-          "hash": "7f6269fb1ffb0a2294c188e59021cb405b4f76d548af3fc6db13bffc6cdb791d",
+          "hash": "46f78e7dc81be1f8c4015bda80560e617dfec26629e11e798328ab1fe29c3805",
           "importOrder": [
             "src/lib/github.ts",
             "src/lib/profiles.ts",
@@ -2627,20 +2631,20 @@
             {
               "in": "handler",
               "kind": "throw",
-              "line": 25
+              "line": 30
             },
             {
               "in": "handler",
               "kind": "catch",
-              "line": 40
+              "line": 45
             },
             {
               "in": "handler",
               "kind": "throw",
-              "line": 51
+              "line": 56
             }
           ],
-          "hash": "d1f9f42209568a13ced6aeb4bac234ded661cd1a555447edbdbe026574130f87",
+          "hash": "76d81dd91a25e173d379426202f55efbdd6302b960810062ffad2622dcfe2d25",
           "importsFiles": [
             "src/lib/errors.ts",
             "src/lib/github.ts",
@@ -2652,7 +2656,7 @@
           "path": "src/tools/check-operation.ts"
         },
         {
-          "hash": "40e4f16926cd0ca156f2968231ca1f0536ff06ea30cd198003ea31e49780b9ac",
+          "hash": "b9308de7ac5a61dff8ec08a7798fe0c6b9c76a9dc591257fd3d228c482df5ce5",
           "importOrder": [
             "src/lib/github.ts",
             "src/lib/policy.ts",
@@ -2674,7 +2678,7 @@
           "path": "src/tools/choose-path.ts"
         },
         {
-          "hash": "de53b90edafa94dfd7b3d2a50cf1ae511d65a303b99b45ee7bdd0c8930d31e21",
+          "hash": "c3c1baf80f69ba5e939257e9fa0deaf15b97283e0ca4d5133218196ed181194e",
           "importOrder": [
             "src/lib/github.ts",
             "src/lib/bootstrap-steps.ts",
@@ -2696,34 +2700,34 @@
             {
               "in": "handler",
               "kind": "throw",
-              "line": 42
+              "line": 47
             },
             {
               "in": "handler",
               "kind": "catch",
-              "line": 66
+              "line": 71
             },
             {
               "in": "handler",
               "kind": "throw",
-              "line": 73
+              "line": 78
             },
             {
               "in": "getAuthenticatedLogin",
               "kind": "catch",
-              "line": 91
+              "line": 96
             },
             {
               "in": "getAuthenticatedLogin",
               "kind": "throw",
-              "line": 93
+              "line": 98
             }
           ],
-          "hash": "530997b16c9d12fe5b26daa471aa9702d08ac7a2bc4bb4f283b8495747a5f3e1",
+          "hash": "c4cb21cb627b8a4f92ee36e50eb2e6f96a4fd0309e4eee3528424ea9886b833b",
           "importNames": [
             {
               "form": "type-import",
-              "line": 87,
+              "line": 92,
               "names": [
                 {
                   "name": "Octokit",
@@ -2766,15 +2770,15 @@
             {
               "in": "handler",
               "kind": "catch",
-              "line": 65
+              "line": 70
             },
             {
               "in": "handler",
               "kind": "throw",
-              "line": 72
+              "line": 77
             }
           ],
-          "hash": "3f3665c719e341912c3dcbff61487117e75f15ee7a016d5e47d305c3001e57c5",
+          "hash": "44be6a5f21f4712c1009c0dbac84f9b1fc159b3ab38009a636f94785781e0886",
           "importsFiles": [
             "src/lib/github.ts",
             "src/lib/operations.ts",
@@ -2789,12 +2793,7 @@
             {
               "in": "handler",
               "kind": "catch",
-              "line": 53
-            },
-            {
-              "in": "handler",
-              "kind": "throw",
-              "line": 54
+              "line": 56
             },
             {
               "in": "handler",
@@ -2803,16 +2802,21 @@
             },
             {
               "in": "handler",
+              "kind": "throw",
+              "line": 60
+            },
+            {
+              "in": "handler",
               "kind": "catch",
-              "line": 106
+              "line": 109
             },
             {
               "in": "handler",
               "kind": "throw",
-              "line": 107
+              "line": 110
             }
           ],
-          "hash": "1edc46b84e923f0a7d4b3851a3b92659c60e4d879e30b131b990770702b67b84",
+          "hash": "4c241f069ed18221ba562a582219b1f7ff3d4835ec36f2673da3273739e39d7d",
           "importsFiles": [
             "src/lib/errors.ts",
             "src/lib/github.ts",
@@ -2823,7 +2827,7 @@
           "path": "src/tools/diagnose-divergence.ts"
         },
         {
-          "hash": "1b85ffc1634119d1454d4ab7dcf3e2fbdea8bd54959403a02e64801af0473fe0",
+          "hash": "255248c70c58eb4f40e96b2876a621d99d04d3ddbe683fe160d212bfb740b390",
           "importsFiles": [
             "src/lib/github.ts",
             "src/lib/profiles.ts",
@@ -2838,24 +2842,24 @@
             {
               "in": "handler",
               "kind": "catch",
-              "line": 47
+              "line": 50
             },
             {
               "in": "listMyForkRefs",
               "kind": "catch",
-              "line": 93
+              "line": 96
             },
             {
               "in": "listMyForkRefs",
               "kind": "throw",
-              "line": 94
+              "line": 97
             }
           ],
-          "hash": "b27eb8a6e16da3343063637a16736cb86ad5ee20f1b715c1578925a0171360e9",
+          "hash": "2ee8a778fbd2aae38bb7ead33fe9b2a11ea6f14b01b1e5aa987ceb0f57d1bade",
           "importNames": [
             {
               "form": "type-import",
-              "line": 78,
+              "line": 81,
               "names": [
                 {
                   "name": "Octokit",
@@ -2868,7 +2872,7 @@
             },
             {
               "form": "type-import",
-              "line": 99,
+              "line": 102,
               "names": [
                 {
                   "name": "Octokit",
@@ -2926,29 +2930,29 @@
             {
               "in": "listMyForks",
               "kind": "catch",
-              "line": 66
+              "line": 69
             },
             {
               "in": "listMyForks",
               "kind": "throw",
-              "line": 67
+              "line": 70
             },
             {
               "in": "listForksOfRepo",
               "kind": "catch",
-              "line": 98
+              "line": 101
             },
             {
               "in": "listForksOfRepo",
               "kind": "throw",
-              "line": 99
+              "line": 102
             }
           ],
-          "hash": "c6d0cc88cb638cdc75d2bc2f7443356eadc16878d9cf3f4da54bcebfe4864676",
+          "hash": "2481497dbe983dc92d7e02715abbde195108757fb805df82e70602f8bda688ec",
           "importNames": [
             {
               "form": "type-import",
-              "line": 42,
+              "line": 45,
               "names": [
                 {
                   "name": "Octokit",
@@ -2961,7 +2965,7 @@
             },
             {
               "form": "type-import",
-              "line": 72,
+              "line": 75,
               "names": [
                 {
                   "name": "Octokit",
@@ -2992,69 +2996,69 @@
             {
               "in": "openPatchPr",
               "kind": "catch",
-              "line": 116
+              "line": 121
             },
             {
               "in": "openPatchPr",
               "kind": "throw",
-              "line": 117
+              "line": 122
             },
             {
               "in": "openPatchPr",
               "kind": "catch",
-              "line": 127
+              "line": 132
             },
             {
               "in": "openPatchPr",
               "kind": "throw",
-              "line": 129
+              "line": 134
             },
             {
               "in": "openPatchPr",
               "kind": "catch",
-              "line": 143
+              "line": 148
             },
             {
               "in": "openPatchPr",
               "kind": "throw",
-              "line": 144
+              "line": 149
             },
             {
               "in": "openPatchPr",
               "kind": "throw",
-              "line": 155
+              "line": 160
             },
             {
               "in": "openPatchPr",
               "kind": "catch",
-              "line": 177
+              "line": 182
             },
             {
               "in": "openPatchPr",
               "kind": "throw",
-              "line": 183
+              "line": 188
             },
             {
               "in": "openPatchPr",
               "kind": "catch",
-              "line": 197
+              "line": 202
             },
             {
               "in": "openPatchPr",
               "kind": "throw",
-              "line": 201
+              "line": 206
             },
             {
               "in": "openPatchPr",
               "kind": "throw",
-              "line": 207
+              "line": 212
             }
           ],
-          "hash": "85c73b1c7bc355e07d3e386b421417d4369b7dc45248bb5b33dbf6936a0f6c6f",
+          "hash": "ccc6936246a719fb1a2298df5e3a839a8868955d418fcdd6d787fc787b8991bf",
           "importNames": [
             {
               "form": "type-import",
-              "line": 100,
+              "line": 105,
               "names": [
                 {
                   "name": "Octokit",
@@ -3094,7 +3098,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "60a752158a35ebc9aeabe8925a51256af22e9749020fecdd85d02fb292913892",
+          "hash": "38116c61c15ad59d192273e1deb8d5904cc3c3c686ac48a4b3835200b80d20dc",
           "importsFiles": [
             "src/lib/github.ts",
             "src/lib/policy.ts",
@@ -3109,60 +3113,60 @@
             {
               "in": "handler",
               "kind": "throw",
-              "line": 37
+              "line": 42
             },
             {
               "in": "handler",
               "kind": "throw",
-              "line": 45
+              "line": 50
             },
             {
               "in": "handler",
               "kind": "throw",
-              "line": 63
+              "line": 68
             },
             {
               "in": "handler",
               "kind": "catch",
-              "line": 74
+              "line": 79
             },
             {
               "in": "handler",
               "kind": "throw",
-              "line": 76
+              "line": 81
             },
             {
               "in": "handler",
               "kind": "catch",
-              "line": 91
+              "line": 96
             },
             {
               "in": "handler",
               "kind": "throw",
-              "line": 93
+              "line": 98
             },
             {
               "in": "handler",
               "kind": "throw",
-              "line": 104
+              "line": 109
             },
             {
               "in": "handler",
               "kind": "catch",
-              "line": 137
+              "line": 142
             },
             {
               "in": "handler",
               "kind": "throw",
-              "line": 140
+              "line": 145
             },
             {
               "in": "handler",
               "kind": "throw",
-              "line": 148
+              "line": 153
             }
           ],
-          "hash": "a2f862fefef24ca5bab08596ced74cce48e686a20c6165d90a032b53d378e26a",
+          "hash": "cba78caf073a39d09a1dfd02c2c00c8ed540fd8fda3a26795640dbbed8dd8fca",
           "importsFiles": [
             "src/lib/errors.ts",
             "src/lib/github.ts",
@@ -3177,10 +3181,10 @@
             {
               "in": "handler",
               "kind": "throw",
-              "line": 25
+              "line": 28
             }
           ],
-          "hash": "db4adcd488a9f7c307aced6dd8bbc4ec5d903f05889e3423d8101ad544ac9220",
+          "hash": "8af724fe33ef71d61d9a3f90af4441bf4195df2127a2b5659a8d355641dfe5bd",
           "importOrder": [
             "src/lib/errors.ts",
             "src/lib/operations.ts",
@@ -3266,20 +3270,20 @@
             {
               "in": "handler",
               "kind": "catch",
-              "line": 86
+              "line": 92
             },
             {
               "in": "handler",
               "kind": "throw",
-              "line": 87
+              "line": 93
             },
             {
               "in": "handler",
               "kind": "throw",
-              "line": 88
+              "line": 94
             }
           ],
-          "hash": "aeb1eaba273467202f7149711e57e93cfce832be6dc4124bc19703df234e1781",
+          "hash": "3942b543d96bd53d42fd242fa5bb85d3853e907a9dbf69c7243484bc3cdd16d0",
           "importOrder": [
             "src/lib/errors.ts",
             "src/lib/result.ts",
@@ -3322,7 +3326,7 @@
               "line": 21
             }
           ],
-          "hash": "e8d881b1ea70044d5160da85ce92a7182868abd51d30940603804232fa668f4d",
+          "hash": "87a86df2df541f0448cbb66808182b22f39465bc92a16b98ead313a939708448",
           "importOrder": [
             "src/lib/errors.ts",
             "src/lib/result.ts",
@@ -3351,7 +3355,7 @@
               "line": 16
             }
           ],
-          "hash": "03ea11473286c1bae4e35e6152ebf2038c18836bb705f3223f6e9b2ff7984b3a",
+          "hash": "f1fc08cbb36e8ac5d7b24c234858ba1385218d9dc590621ddfa231221ba9186e",
           "importOrder": [
             "src/lib/errors.ts",
             "src/lib/result.ts",
@@ -3375,15 +3379,15 @@
             {
               "in": "handler",
               "kind": "catch",
-              "line": 56
+              "line": 59
             },
             {
               "in": "handler",
               "kind": "throw",
-              "line": 62
+              "line": 65
             }
           ],
-          "hash": "81538db98647869b28c9de471f0dd42e1d0deaa855b57805747351835bd09a4c",
+          "hash": "068b6b3b5a21e93078c28def02987c7d27d48108bc92e1c313cdbbb1cabb05dc",
           "importOrder": [
             "src/lib/github.ts",
             "src/lib/drift.ts",
@@ -3405,25 +3409,25 @@
             {
               "in": "handler",
               "kind": "throw",
-              "line": 33
+              "line": 38
             },
             {
               "in": "handler",
               "kind": "catch",
-              "line": 55
+              "line": 60
             },
             {
               "in": "handler",
               "kind": "throw",
-              "line": 58
+              "line": 63
             },
             {
               "in": "handler",
               "kind": "throw",
-              "line": 67
+              "line": 72
             }
           ],
-          "hash": "ad45104a79f524eefbdcad21f81dd9e742cafb4b0333ea502c3777a3700b5812",
+          "hash": "d7ca93673ef8af376206d007605dcab8ecf6915b61a7f60e7e016fa4aeaf9366",
           "importsFiles": [
             "src/lib/errors.ts",
             "src/lib/github.ts",
@@ -3434,7 +3438,7 @@
           "path": "src/tools/sync.ts"
         },
         {
-          "hash": "6ab3ff8b626cc5f4892a755ec783b3be26de67cf9bdbe3b643f1847ba5df11f7",
+          "hash": "bde81351779abbcbc4cbfdc23cdce2f65e3fe82d54ce8d968bbc4ed8b525abcc",
           "importNames": [
             {
               "form": "import",
@@ -3574,7 +3578,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 53,
+      "testedBy": 54,
       "unresolvedSites": 0
     },
     {
@@ -3936,6 +3940,97 @@
             }
           ],
           "path": "tests/_helpers/sync-octokit.ts"
+        },
+        {
+          "hash": "3c5a1393917ccf76e6953d0b3c8d7f444066238ede8054759be3f2f24831c35f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "Server"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/server/index.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "Client"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/client/index.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "InMemoryTransport"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/inMemory.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "ListToolsRequestSchema"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/types.js",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/tools/registry.ts",
+            "src/tools/json-schema.ts"
+          ],
+          "importsFiles": [
+            "src/tools/json-schema.ts",
+            "src/tools/registry.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "tests/annotations.test.ts",
+          "testFramework": "vitest"
         },
         {
           "hash": "84622dd7792c722808d1aa14083005d4a51ded0e1fc216ae654f13a82ace32cc",
@@ -6614,7 +6709,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 62
+          "files": 63
         }
       ],
       "readers": [],
@@ -6636,6 +6731,13 @@
           "path": "src/",
           "runKind": "executes",
           "via": "tsc tsconfig.json"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "tests/annotations.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
         },
         {
           "job": "verify",
@@ -6933,7 +7035,7 @@
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 43,
+      "runsCount": 44,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -6950,7 +7052,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 52,
+          "files": 53,
           "job": "verify",
           "junit": true,
           "runner": "vitest",
@@ -7281,6 +7383,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "29 5 * * 2",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "entry": "src/index.ts",
       "file": "package.json",
       "kind": "package",
@@ -7415,10 +7586,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "d29d88e12afd7c4c933fbe4a98ba7446d31ff991",
-    "tracked": 176
+    "commit": "23cbc501375e9a963053d607b76b3d4ae04fa8bc",
+    "tracked": 178
   },
   "landings": [
     {
@@ -7732,7 +7903,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.1.1"
+      "version": "2.1.2"
     },
     {
       "name": "site",
@@ -8072,7 +8243,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.3",
-      "version": "7.3.3",
+      "version": "7.4.13",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -8086,6 +8257,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [
@@ -8096,11 +8268,11 @@
       "name": "@mcptoolshop/forkctl",
       "purl": "pkg:npm/%40mcptoolshop/forkctl",
       "repository": "https://github.com/mcp-tool-shop-org/forkctl",
-      "version": "2.1.1"
+      "version": "2.1.2"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 62,
+  "testFiles": 63,
   "unassigned": []
 }

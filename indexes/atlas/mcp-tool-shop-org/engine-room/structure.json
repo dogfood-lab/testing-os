@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "f69cf5ec9921c4fdd307ab7b98fcb4f2ec2daca5f27e7503f2f4d5c51007b2e0",
+          "hash": "2805e0d7aca1b93150789530dc939fc62bac73157219ff8f677508b535f2d886",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -19,6 +19,10 @@
         {
           "hash": "c76a3a5c94b6da2630070eb70d8e02ccf8fbae642da3ba892e8f1f037ae0d05a",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "216a85922a805df7e302695ca99e69a6cf2fbb525967890c8612d67590619acf",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -963,7 +967,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "0607a19c4f60b635244a906c7ad2424359b50e20c4a83bc140f202abce4a941e",
+          "hash": "c7c4430187f65ae5492eb9b95e4662ad80a1ec0e0a07c487461e14e709a3d466",
           "path": "site/package-lock.json"
         },
         {
@@ -1230,6 +1234,7 @@
             "tests/_fixtures.py"
           ],
           "path": "tests/test_backend.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         },
         {
@@ -1255,6 +1260,7 @@
             "tests/_fixtures.py"
           ],
           "path": "tests/test_provision.py",
+          "pytestStyle": true,
           "testFramework": "unittest"
         }
       ],
@@ -1772,6 +1778,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "29 16 * * 1",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "file": "npm/package.json",
       "kind": "command",
       "landings": [],
@@ -1871,10 +1946,10 @@
       "to": "executor"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "7e667f53660952520dbf64a9b57f83bf52db64a6",
-    "tracked": 74
+    "commit": "8563ffb95272419a95029d4a88155717f9deca16",
+    "tracked": 75
   },
   "landings": [
     {
@@ -2051,7 +2126,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.3",
-      "version": "7.3.3",
+      "version": "7.4.13",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -2065,6 +2140,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [

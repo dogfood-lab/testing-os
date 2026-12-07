@@ -9,8 +9,12 @@
       "externals": 0,
       "files": [
         {
-          "hash": "70ab2d24350f9be482e63b8dbde1cf6da53a454f461f382ea3233da152db2daf",
+          "hash": "e3a842a3a167b01a568869b892712d8f4fac63ab26a07f3f2adf79fc0f7619b4",
           "path": ".github/workflows/ci.yml"
+        },
+        {
+          "hash": "0fe1e7a4be5e4f53dd339a9089b9994ba160f07006336eb758535de4561112ac",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -44,7 +48,7 @@
           "path": "LICENSE"
         },
         {
-          "hash": "b9d1368271d7ab9ae6809a4f826d472ca38af003ffed04c62397a6507af69fbe",
+          "hash": "3185d8a861db69f32d59ff9d8c7ea109ec1dce5224088993a197cfee0ecb520a",
           "path": "README.md"
         },
         {
@@ -1115,10 +1119,10 @@
             {
               "in": "_call",
               "kind": "except",
-              "line": 59
+              "line": 98
             }
           ],
-          "hash": "5f17356ce7415eb4d03a4fcbc1c773cc6f59e4ac967bca662c6a862c69b95a64",
+          "hash": "64e8f19aa3b91ed5046f26cdaf04b337aaee755212798b0234a849458b4ab9ec",
           "importsFiles": [
             "src/session_record/grok.py",
             "src/session_record/store.py"
@@ -1128,14 +1132,14 @@
             {
               "calls": [
                 {
-                  "line": 51,
+                  "line": 90,
                   "name": "RecordStore",
                   "target": {
                     "file": "src/session_record/store.py"
                   }
                 },
                 {
-                  "line": 52,
+                  "line": 91,
                   "name": "initialize",
                   "receiver": "RecordStore",
                   "target": {
@@ -1151,7 +1155,7 @@
             {
               "calls": [
                 {
-                  "line": 51,
+                  "line": 90,
                   "name": "RecordStore",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1159,7 +1163,7 @@
                   "via": "get_store"
                 },
                 {
-                  "line": 52,
+                  "line": 91,
                   "name": "initialize",
                   "receiver": "RecordStore",
                   "target": {
@@ -1176,7 +1180,7 @@
             {
               "calls": [
                 {
-                  "line": 51,
+                  "line": 90,
                   "name": "RecordStore",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1184,7 +1188,7 @@
                   "via": "get_store"
                 },
                 {
-                  "line": 52,
+                  "line": 91,
                   "name": "initialize",
                   "receiver": "RecordStore",
                   "target": {
@@ -1201,7 +1205,7 @@
             {
               "calls": [
                 {
-                  "line": 51,
+                  "line": 90,
                   "name": "RecordStore",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1209,7 +1213,7 @@
                   "via": "get_store"
                 },
                 {
-                  "line": 52,
+                  "line": 91,
                   "name": "initialize",
                   "receiver": "RecordStore",
                   "target": {
@@ -1226,7 +1230,7 @@
             {
               "calls": [
                 {
-                  "line": 51,
+                  "line": 90,
                   "name": "RecordStore",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1234,7 +1238,7 @@
                   "via": "get_store"
                 },
                 {
-                  "line": 52,
+                  "line": 91,
                   "name": "initialize",
                   "receiver": "RecordStore",
                   "target": {
@@ -1251,7 +1255,7 @@
             {
               "calls": [
                 {
-                  "line": 51,
+                  "line": 90,
                   "name": "RecordStore",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1259,7 +1263,7 @@
                   "via": "get_store"
                 },
                 {
-                  "line": 52,
+                  "line": 91,
                   "name": "initialize",
                   "receiver": "RecordStore",
                   "target": {
@@ -1268,7 +1272,7 @@
                   "via": "get_store"
                 },
                 {
-                  "line": 175,
+                  "line": 214,
                   "name": "file_grok_transcript",
                   "target": {
                     "file": "src/session_record/grok.py"
@@ -1283,7 +1287,7 @@
             {
               "calls": [
                 {
-                  "line": 51,
+                  "line": 90,
                   "name": "RecordStore",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1291,7 +1295,7 @@
                   "via": "get_store"
                 },
                 {
-                  "line": 52,
+                  "line": 91,
                   "name": "initialize",
                   "receiver": "RecordStore",
                   "target": {
@@ -1308,7 +1312,7 @@
             {
               "calls": [
                 {
-                  "line": 51,
+                  "line": 90,
                   "name": "RecordStore",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1316,7 +1320,7 @@
                   "via": "get_store"
                 },
                 {
-                  "line": 52,
+                  "line": 91,
                   "name": "initialize",
                   "receiver": "RecordStore",
                   "target": {
@@ -1665,7 +1669,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 5,
+      "testedBy": 6,
       "unresolvedSites": 0
     },
     {
@@ -1676,6 +1680,21 @@
       "entryPoints": [],
       "externals": 0,
       "files": [
+        {
+          "exports": [
+            "test_every_tool_emits_all_four_boolean_hints",
+            "test_hint_values_match_each_handler_behavior",
+            "test_no_tool_claims_the_open_world",
+            "test_only_search_and_inspect_tools_are_read_only",
+            "test_tools_list_covers_exactly_the_known_tools"
+          ],
+          "hash": "633484d272cc574663a1ea4e197e05189dc0f89bcaffe1336a80d8db9c237c01",
+          "importsFiles": [
+            "src/session_record/server.py"
+          ],
+          "path": "tests/test_annotations.py",
+          "pytestStyle": true
+        },
         {
           "exports": [
             "test_find_pages_and_notices_a_missing_row",
@@ -1690,6 +1709,7 @@
             "src/session_record/store.py"
           ],
           "path": "tests/test_callback.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1717,6 +1737,7 @@
             "src/session_record/store.py"
           ],
           "path": "tests/test_cli.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1738,6 +1759,7 @@
             "src/session_record/store.py"
           ],
           "path": "tests/test_grok.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1762,6 +1784,7 @@
             "src/session_record/store.py"
           ],
           "path": "tests/test_store.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1778,6 +1801,7 @@
             "src/session_record/store.py"
           ],
           "path": "tests/test_validation.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -1910,14 +1934,14 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 5
+          "files": 6
         },
         {
           "boundary": "src",
           "depth": 1,
           "enters": {
-            "file": "src/session_record/store.py",
-            "from": "tests/test_callback.py"
+            "file": "src/session_record/server.py",
+            "from": "tests/test_annotations.py"
           },
           "files": 5
         }
@@ -1950,7 +1974,7 @@
         {
           "config": "pyproject.toml",
           "coverage": true,
-          "files": 5,
+          "files": 6,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -1968,7 +1992,11 @@
           "branches": [
             "main"
           ],
-          "event": "push"
+          "event": "push",
+          "paths-ignore": [
+            "**/*.md",
+            "LICENSE"
+          ]
         },
         {
           "event": "workflow_dispatch"
@@ -1981,6 +2009,75 @@
         "actions/setup-python",
         "actions/upload-artifact",
         "codecov/codecov-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "47 19 * * 1",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
       ],
       "usesWorkflowToken": false
     },
@@ -2045,10 +2142,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "5b7b0ef91e76b9dcaaf6e70b325b8a1efbf30d0f",
-    "tracked": 21
+    "commit": "8dbe38d4f51087ed1c683a721273df3c67929c6d",
+    "tracked": 23
   },
   "landings": [
     {
@@ -2075,8 +2172,9 @@
     }
   ],
   "overlaps": [],
+  "packageFacts": 1,
   "submodules": [],
   "symlinks": [],
-  "testFiles": 5,
+  "testFiles": 6,
   "unassigned": []
 }

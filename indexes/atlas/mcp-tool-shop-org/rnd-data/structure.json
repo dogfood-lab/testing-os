@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "33786055de4f8e246e33fafae44a251a3ec34334b5a5414d91e34e9ad06a63cc",
+          "hash": "132628ae673867779273ae34ec39039ee76d89dd1d0adf04d99aecb48f2ea3d3",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -19,6 +19,10 @@
         {
           "hash": "29f3e71d5cfbf8df244441ba352eb952156ba974fe4fd1d76e7e2a8bb7fd6dc0",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "1ab060d959e26c04136a962fe22423d62ef4c1f3c39292bb7ab85aee9a5284c7",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -8576,11 +8580,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "bfaee447202e6cfb7fb65fc5cd0cb76a062e54ad35d3fcefdcc0b9c7d9615d43",
+          "hash": "1d612a486e6f027e99f0ff80ac9355c1ae4fa5b1f6844fd82165259adf4716f9",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "3d6a0ba855f8b5fdd67cf410eca7311b73b2cc857a2758f8899d0b4c8e9528d9",
+          "hash": "0b160438385bead1ea3bcf51bd088c6fd3974229021a376667dab925ee301398",
           "path": "site/package.json"
         },
         {
@@ -9134,6 +9138,7 @@
             "src/rnd_data/cli.py"
           ],
           "path": "tests/test_rnd_data.py",
+          "pytestStyle": true,
           "spawns": [
             "src/rnd_data/__init__.py",
             "src/rnd_data/__main__.py",
@@ -9800,6 +9805,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "23 1 * * 1",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "file": "pyproject.toml",
       "kind": "command",
       "landings": [],
@@ -9847,10 +9921,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "9404eb79271c148e3d77105a001ced4ea3a12f07",
-    "tracked": 1266
+    "commit": "bf30659da5fc6eb571d07dcb85a1fff175647d82",
+    "tracked": 1267
   },
   "landings": [
     {
@@ -23378,8 +23452,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.3.1",
-      "version": "7.4.1",
+      "range": "^7.4.14",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -23393,6 +23467,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],

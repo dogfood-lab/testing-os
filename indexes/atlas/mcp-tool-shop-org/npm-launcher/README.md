@@ -1,27 +1,29 @@
 # npm-launcher: how it works
 
-Mapped at 2026-11-16 from commit 280a643 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 4be849e by Atlas 1.28.0.
 
 ## What this is
 
-10 parts, mostly JavaScript (15 files), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 10 doors; the busiest is CI, which reaches 3 parts. It publishes @mcptoolshop/npm-launcher, @mcptoolshop/backpropagate (examples/backpropagate), @mcptoolshop/sovereignty (examples/sovereignty), @mcptoolshop/xrpl-camp (examples/xrpl-camp) and @mcptoolshop/xrpl-lab (examples/xrpl-lab) to npm. It deploys a site to GitHub Pages. People run backpropagate, mcptoolshop-launch, sovereignty, xrpl-camp and xrpl-lab. People import @mcptoolshop/npm-launcher.
+10 parts, mostly JavaScript (15 files), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 11 doors; the busiest is CI, which reaches 3 parts. It publishes @mcptoolshop/npm-launcher, @mcptoolshop/backpropagate (examples/backpropagate), @mcptoolshop/sovereignty (examples/sovereignty), @mcptoolshop/xrpl-camp (examples/xrpl-camp) and @mcptoolshop/xrpl-lab (examples/xrpl-lab) to npm. It deploys a site to GitHub Pages. People run backpropagate, mcptoolshop-launch, sovereignty, xrpl-camp and xrpl-lab. People import @mcptoolshop/npm-launcher.
 
-## What changed since 2026-11-11 (1957985)
+## What changed since 2026-12-05 (ded28b6)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`53 8 * * 1`), Monday at 08:53 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
 1. **CI.** On a pull request touching 10 paths; on a push touching 10 paths; or by hand. Runs bin/mcptoolshop-launch.js and test/.
 2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs test/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **Publish wrapper.** By hand. Runs no file this map can see.
-5. **mcptoolshop-launch** (a command people run). Runs bin/mcptoolshop-launch.js.
-6. **@mcptoolshop/npm-launcher** (the package people import). Loads src/index.js.
-7. **backpropagate** (a command people run). Runs examples/backpropagate/bin/backpropagate.js.
-8. **sovereignty** (a command people run). Runs examples/sovereignty/bin/sovereignty.js.
-9. **xrpl-camp** (a command people run). Runs examples/xrpl-camp/bin/xrpl-camp.js.
-10. **xrpl-lab** (a command people run). Runs examples/xrpl-lab/bin/xrpl-lab.js.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`53 8 * * 1`), Monday at 08:53 UTC; or by hand. Runs no file this map can see.
+5. **Publish wrapper.** By hand. Runs no file this map can see.
+6. **mcptoolshop-launch** (a command people run). Runs bin/mcptoolshop-launch.js.
+7. **@mcptoolshop/npm-launcher** (the package people import). Loads src/index.js.
+8. **backpropagate** (a command people run). Runs examples/backpropagate/bin/backpropagate.js.
+9. **sovereignty** (a command people run). Runs examples/sovereignty/bin/sovereignty.js.
+10. **xrpl-camp** (a command people run). Runs examples/xrpl-camp/bin/xrpl-camp.js.
+11. **xrpl-lab** (a command people run). Runs examples/xrpl-lab/bin/xrpl-lab.js.
 
 ## What happens through CI
 
@@ -38,6 +40,8 @@ CI writes nothing this map can see.
 **Release** runs test/, reaches src, publishes to npm, and creates a GitHub release.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **Publish wrapper** runs no file this map can see and publishes @mcptoolshop/backpropagate (examples/backpropagate), @mcptoolshop/sovereignty (examples/sovereignty), @mcptoolshop/xrpl-camp (examples/xrpl-camp) and @mcptoolshop/xrpl-lab (examples/xrpl-lab) to npm.
 

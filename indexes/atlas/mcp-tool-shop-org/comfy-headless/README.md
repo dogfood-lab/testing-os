@@ -1,21 +1,23 @@
 # comfy-headless: how it works
 
-Mapped at 2026-11-16 from commit e682c20 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit d324e45 by Atlas 1.28.0.
 
 ## What this is
 
-9 parts, mostly Python (83 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 4 doors; the busiest is CI, which reaches 3 parts. It publishes to PyPI and a container image. It deploys a site to GitHub Pages. People run comfy-headless.
+9 parts, mostly Python (83 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 5 doors; the busiest is CI, which reaches 3 parts. It publishes to PyPI and a container image. It deploys a site to GitHub Pages. People run comfy-headless.
 
-## What changed since 2026-11-12 (9fde86d)
+## What changed since 2026-12-05 (ed4f7be)
 
-Nothing structural changed since 2026-11-12; 1 file changed content.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`53 12 * * 0`), Sunday at 12:53 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 2 changed content, across 1 part.
 
 ## What comes in
 
 1. **CI.** On a pull request to main; on a push to main touching 6 paths; or by hand. Runs tests/; checks comfy_headless/ and scripts/.
 2. **Publish.** When a release is published; or by hand. Runs comfy_headless/__init__.py and comfy_headless/__main__.py; checks comfy_headless/. On a release event, it also packs LICENSE, README.md and pyproject.toml into an image.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **comfy-headless** (a command people run). Runs comfy_headless/__main__.py.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`53 12 * * 0`), Sunday at 12:53 UTC; or by hand. Runs no file this map can see.
+5. **comfy-headless** (a command people run). Runs comfy_headless/__main__.py.
 
 ## What happens through CI
 
@@ -32,6 +34,8 @@ CI writes nothing this map can see.
 **Publish** runs comfy_headless/__init__.py and comfy_headless/__main__.py, checks comfy_headless/, packs LICENSE, README.md and pyproject.toml into an image on a release event, publishes a container image on a release event, and publishes to PyPI (on a run by hand, only with dry_run false).
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **comfy-headless** (a command people run) runs comfy_headless/__main__.py.
 

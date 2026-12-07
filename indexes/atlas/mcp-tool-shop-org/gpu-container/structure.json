@@ -57,7 +57,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "b972546bb54a01c1f0a9336d0ec120776473c66be9697a2331e7a07f2a99946a",
+          "hash": "16a79abc0a9a83b97df688e98bb6872cc20a220b181ccdfdac979aa55c2478ec",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -67,6 +67,10 @@
         {
           "hash": "dfec550f9b55758ee069ab38afa3b72367c9f22d9392b3ba2d779a8ab411557c",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "f7581003487221c95c60f6ee62904504ac471ee5f096de86018fe0cf5204979b",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -2334,7 +2338,8 @@
           "importsFiles": [
             "gpu_container/planner/activation.py"
           ],
-          "path": "tests/test_activation.py"
+          "path": "tests/test_activation.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -2373,7 +2378,8 @@
             "gpu_container/profiler/model.py",
             "gpu_container/profiler/schema.py"
           ],
-          "path": "tests/test_calibration.py"
+          "path": "tests/test_calibration.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -2391,7 +2397,8 @@
             "gpu_container/planner/activation.py",
             "gpu_container/planner/concentration_cli.py"
           ],
-          "path": "tests/test_concentration_cli.py"
+          "path": "tests/test_concentration_cli.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -2404,7 +2411,8 @@
             "gpu_container/__init__.py",
             "gpu_container/__main__.py"
           ],
-          "path": "tests/test_dispatch.py"
+          "path": "tests/test_dispatch.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -2421,6 +2429,7 @@
             "gpu_container/errors.py"
           ],
           "path": "tests/test_errors.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2441,7 +2450,8 @@
             "gpu_container/profiler/nvme_bench.py",
             "gpu_container/profiler/schema.py"
           ],
-          "path": "tests/test_measure.py"
+          "path": "tests/test_measure.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -2462,7 +2472,8 @@
             "gpu_container/profiler/model.py",
             "gpu_container/profiler/schema.py"
           ],
-          "path": "tests/test_planner.py"
+          "path": "tests/test_planner.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -2476,7 +2487,8 @@
             "gpu_container/profiler/__init__.py",
             "gpu_container/profiler/model.py"
           ],
-          "path": "tests/test_profiler.py"
+          "path": "tests/test_profiler.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -2499,7 +2511,8 @@
             "gpu_container/planner/receipt.py",
             "gpu_container/profiler/schema.py"
           ],
-          "path": "tests/test_receipt_trace.py"
+          "path": "tests/test_receipt_trace.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -2540,7 +2553,8 @@
             "gpu_container/__init__.py",
             "gpu_container/watchdog.py"
           ],
-          "path": "tests/test_watchdog.py"
+          "path": "tests/test_watchdog.py",
+          "pytestStyle": true
         }
       ],
       "globs": [
@@ -3351,6 +3365,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "41 17 * * 1",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "file": "npm/package.json",
       "kind": "command",
       "landings": [],
@@ -3665,10 +3748,10 @@
       "to": "gpu_container"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "eb1e7fbeba57ea620fbce12fed130b6a347b2cc0",
-    "tracked": 97
+    "commit": "8c1aa332e21211eef550987229758d356cbdee27",
+    "tracked": 98
   },
   "landings": [
     {
@@ -3854,6 +3937,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [

@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "aa3745042280995f0e6869c1b2ae6d274b5ce9e5bc7d5deb3da544d26b1158d7",
+          "hash": "9febb86e8f4ab5ab6ee888e63c582e3d0d88ef36cb898ac67a83737e226cad75",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -19,6 +19,10 @@
         {
           "hash": "22134e73242d41b55c777a501d8429a17a2eb6f4859980a95c4716e86d1dfa02",
           "path": ".github/workflows/docker.yml"
+        },
+        {
+          "hash": "7f31d6721e6b65dd9c8924eb9e3e9e96f5e55341cfc4a329c59ac80e9d60dfc9",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -2452,7 +2456,7 @@
           "path": ".gitignore"
         },
         {
-          "hash": "e29e642f99b59d5311dda21eedd88c69f65170d7f79bc2960ecd454c201818b7",
+          "hash": "939921fab5506636e300f9a0af3969e62cb0964f0cd28a67fd488d6eeaa63bd0",
           "path": "CHANGELOG.md"
         },
         {
@@ -2460,7 +2464,7 @@
           "path": "CLAUDE.md"
         },
         {
-          "hash": "83aa927bfec1f702c259163a994206b1ce9d84c56ba3a705e56b9b09c1a3ae20",
+          "hash": "d59d4aa3894bf7b0bbc9188aa018adbc3176d25e1e3887ac4c41489a20d8f5e0",
           "path": "Dockerfile"
         },
         {
@@ -2639,11 +2643,11 @@
           "path": "modular.md"
         },
         {
-          "hash": "81f8dc10146117efb9a4242c12a7c9ee62277296674dcdff7960875774fa8e5f",
+          "hash": "d2a23af96ca060532ed7877e4178fca2c398a2f3d955f05491a298b8227a32b2",
           "path": "package-lock.json"
         },
         {
-          "hash": "50df4d056d254b5f26b4f0fc5838d2fc79d0f5a56574108e64319841e5ff4d6a",
+          "hash": "d9dd7bff6cf39673b8ec9d02232ce6b83dd906d9f955b9c4d20b2a0c30440732",
           "path": "package.json"
         },
         {
@@ -8266,6 +8270,75 @@
         "docker/setup-buildx-action"
       ],
       "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "41 12 * * 2",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
     }
   ],
   "edges": [
@@ -8276,10 +8349,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "bbe2cb158608254a350771ae0465301fad497a56",
-    "tracked": 477
+    "commit": "3dac5dc9ce645c69d48c6ac9010e425e24e4708e",
+    "tracked": 478
   },
   "landings": [
     {
@@ -8924,7 +8997,7 @@
       "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.0.0"
+      "version": "2.0.2"
     },
     {
       "name": "site",
@@ -8964,7 +9037,7 @@
       "name": "react-router-dom",
       "purl": "pkg:npm/react-router-dom",
       "range": "^7.13.0",
-      "version": "7.18.4",
+      "version": "7.18.7",
       "versionFrom": "package-lock.json"
     },
     {
@@ -9184,7 +9257,7 @@
       "name": "vite-plugin-pwa",
       "purl": "pkg:npm/vite-plugin-pwa",
       "range": "^1.2.0",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "versionFrom": "package-lock.json"
     },
     {
@@ -9248,6 +9321,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],

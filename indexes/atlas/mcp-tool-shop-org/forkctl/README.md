@@ -1,27 +1,30 @@
 # forkctl: how it works
 
-Mapped at 2026-11-16 from commit d29d88e by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 23cbc50 by Atlas 1.28.0.
 
 ## What this is
 
-7 parts, mostly TypeScript (133 files), CSS (2), Astro (1) and JavaScript (1). Work enters through 6 doors; the busiest is CI, which reaches 2 parts. It publishes to npm. It deploys a site to GitHub Pages. People run forkctl and forkctl-mcp. People import @mcptoolshop/forkctl.
+7 parts, mostly TypeScript (134 files), CSS (2), Astro (1) and JavaScript (1). Work enters through 7 doors; the busiest is CI, which reaches 2 parts. It publishes to npm. It deploys a site to GitHub Pages. People run forkctl and forkctl-mcp. People import @mcptoolshop/forkctl.
 
-## What changed since 2026-11-11 (6460421)
+## What changed since 2026-12-05 (d0228e4)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- CI now also runs tests/annotations.test.ts.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 5 * * 2`), Tuesday at 05:29 UTC; or by hand. It runs no file this map can see.
+- 2 files added and 28 changed content, across 4 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push to main touching 12 paths; or by hand. Runs tests/assess.test.ts, tests/audit.test.ts, tests/backend-hardening.test.ts and 49 more; builds src/.
+1. **CI.** On a pull request; on a push to main touching 12 paths; or by hand. Runs tests/annotations.test.ts, tests/assess.test.ts, tests/audit.test.ts and 50 more; builds src/.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-3. **Release.** When a release is published; or by hand. Runs no file this map can see.
-4. **@mcptoolshop/forkctl** (the package people import). Loads src/index.ts.
-5. **forkctl** (a command people run). Runs src/cli.ts.
-6. **forkctl-mcp** (a command people run). Runs src/server.ts.
+3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 5 * * 2`), Tuesday at 05:29 UTC; or by hand. Runs no file this map can see.
+4. **Release.** When a release is published; or by hand. Runs no file this map can see.
+5. **@mcptoolshop/forkctl** (the package people import). Loads src/index.ts.
+6. **forkctl** (a command people run). Runs src/cli.ts.
+7. **forkctl-mcp** (a command people run). Runs src/server.ts.
 
 ## What happens through CI
 
-1. The workflow runs 52 files in tests; it builds src/ in src.
+1. The workflow runs 53 files in tests; it builds src/ in src.
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -31,6 +34,8 @@ CI writes nothing this map can see.
 ## The other doors
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **Release** runs no file this map can see and publishes to npm.
 

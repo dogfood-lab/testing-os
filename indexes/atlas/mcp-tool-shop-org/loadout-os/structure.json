@@ -32,12 +32,16 @@
       "externals": 0,
       "files": [
         {
-          "hash": "6bf205fa99d904c133d6294b1de01458804115e7c570310ab3e7c3ced90ed8f6",
+          "hash": "71c6577b8cbab60985abce84b4ec908c16e779192a6469b086ec705a43076d79",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "55bf96510cd3f864ae3ce0975ec8b07f4b22b47a7a67024dea7ee34462116df3",
+          "hash": "7362dca17bfafdd250817a35147e010b6f18327b880cdae25d1f1fb677b93f82",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "06a29399706018ad65096eb5a0bf3e6cc4f7c37f1f8836ced279dc6bc7165e2f",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -95,7 +99,7 @@
           "path": "packages/cli/esbuild.config.mjs"
         },
         {
-          "hash": "3fccf785fdca5baf4a6b60c8d2f67794d52c2a4fc59df5a1331e18a81d8d5f42",
+          "hash": "f1a327d7aca8d425606568dfa88fb3ae4cf85ad22288157f042a8faf8abfe60f",
           "path": "packages/cli/package.json"
         },
         {
@@ -573,7 +577,7 @@
             "renderCommandHelp",
             "wantsHelp"
           ],
-          "hash": "cd181be31fcf6df81eab6d8d071c2cefbb0ab1414fdc09b54e541894d1b19fff",
+          "hash": "3eb95923c3e17acfafb2b1c6a1a41e0b57b3b5e48fea38ad97a54da31475cc13",
           "importsFiles": [
             "packages/cli/src/console.ts"
           ],
@@ -597,65 +601,70 @@
             {
               "in": "readHookStdin",
               "kind": "catch",
-              "line": 73
+              "line": 81
             },
             {
               "in": "runHookTest",
               "kind": "catch",
-              "line": 142
+              "line": 150
             },
             {
               "in": "runHookTest",
               "kind": "catch",
-              "line": 163
+              "line": 171
             },
             {
               "in": "isStoreNewerThanIndex",
               "kind": "catch",
-              "line": 259
+              "line": 267
             },
             {
               "in": "runSessionStart",
               "kind": "catch",
-              "line": 363
+              "line": 371
             },
             {
               "in": "runSessionStart",
               "kind": "catch",
-              "line": 391
+              "line": 399
             },
             {
               "in": "runSessionStart",
               "kind": "catch",
-              "line": 467
+              "line": 475
             },
             {
               "in": "runSessionStart",
               "kind": "catch",
-              "line": 471
+              "line": 479
             },
             {
               "in": "runSessionStart",
               "kind": "catch",
-              "line": 497
+              "line": 505
             },
             {
               "in": "parsePostToolUsePayload",
               "kind": "catch",
-              "line": 679
+              "line": 687
             },
             {
               "in": "runPostWrite",
               "kind": "catch",
-              "line": 736
+              "line": 744
             },
             {
               "in": "runPostWrite",
               "kind": "catch",
-              "line": 763
+              "line": 758
+            },
+            {
+              "in": "runPostWrite",
+              "kind": "catch",
+              "line": 786
             }
           ],
-          "hash": "bb9a7d24d7e994088ed59b2c83f4de6c3900f7ab30bb69c6e0575421c590c937",
+          "hash": "a46e83bb6462fc3d3c1df29be3f634a0745850963f611356862a988e13e92a80",
           "importNames": [
             {
               "form": "import",
@@ -766,15 +775,15 @@
             {
               "in": "isReadOnlyScriptInvocation",
               "kind": "catch",
-              "line": 1234
+              "line": 1250
             },
             {
               "in": "reconstructEditedLinesFromDisk",
               "kind": "catch",
-              "line": 2062
+              "line": 2166
             }
           ],
-          "hash": "6570e215ed940064ef63f74421fabef06741e5c2a5d6080201ee80654ea6f77a",
+          "hash": "7dcbb0ad8607ee084ee8f5660e8b49893df4923a3feb83991f6ee75f20c35aeb",
           "importsFiles": [
             "packages/cli/src/pretool.ts"
           ],
@@ -922,109 +931,94 @@
               "line": 84
             },
             {
-              "in": "withFileLock",
+              "in": "acquireOneLock",
               "kind": "catch",
-              "line": 235
+              "line": 229
             },
             {
-              "in": "withFileLock",
+              "in": "acquireOneLock",
               "kind": "throw",
-              "line": 238
+              "line": 232
             },
             {
-              "in": "withFileLock",
+              "in": "acquireOneLock",
               "kind": "catch",
-              "line": 247
+              "line": 242
             },
             {
-              "in": "withFileLock",
+              "in": "acquireOneLock",
               "kind": "throw",
-              "line": 256
+              "line": 262
             },
             {
               "in": "withFileLock",
               "kind": "catch",
-              "line": 268
+              "line": 310
             },
             {
               "in": "withFileLock",
               "kind": "catch",
-              "line": 273
+              "line": 315
             },
             {
               "in": "runGit",
               "kind": "throw",
-              "line": 297
+              "line": 340
             },
             {
               "in": "runGit",
               "kind": "throw",
-              "line": 303
+              "line": 346
             },
             {
               "in": "runSnapshotAndMirror",
               "kind": "throw",
-              "line": 342
+              "line": 385
             },
             {
               "in": "runSnapshotAndMirror",
               "kind": "catch",
-              "line": 359
+              "line": 402
             },
             {
               "in": "runSnapshotAndMirror",
               "kind": "catch",
-              "line": 371
+              "line": 414
             },
             {
               "in": "runSnapshotAndMirror",
               "kind": "throw",
-              "line": 378
+              "line": 421
             },
             {
               "in": "runSnapshotAndMirror",
               "kind": "throw",
-              "line": 409
+              "line": 452
             },
             {
               "in": "runSnapshotAndMirror",
               "kind": "throw",
-              "line": 429
+              "line": 472
             },
             {
               "in": "runSnapshotAndMirror",
               "kind": "throw",
-              "line": 439
+              "line": 482
             },
             {
               "in": "runSnapshotAndMirror",
               "kind": "throw",
-              "line": 448
+              "line": 491
             },
             {
               "in": "extractIndexSourceStore",
               "kind": "catch",
-              "line": 520
+              "line": 563
             },
             {
               "in": "resolveStoreForProject",
               "kind": "catch",
-              "line": 551
-            },
-            {
-              "in": "runRefresh",
-              "kind": "throw",
-              "line": 574
-            },
-            {
-              "in": "runRefresh",
-              "kind": "throw",
-              "line": 584
-            },
-            {
-              "in": "runRefresh",
-              "kind": "throw",
-              "line": 610
+              "line": 594
             },
             {
               "in": "runRefresh",
@@ -1034,50 +1028,80 @@
             {
               "in": "runRefresh",
               "kind": "throw",
-              "line": 628
+              "line": 627
             },
             {
               "in": "runRefresh",
               "kind": "throw",
-              "line": 666
-            },
-            {
-              "in": "runRefresh",
-              "kind": "catch",
-              "line": 743
-            },
-            {
-              "in": "runRefresh",
-              "kind": "catch",
-              "line": 746
-            },
-            {
-              "in": "runRefresh",
-              "kind": "catch",
-              "line": 752
+              "line": 662
             },
             {
               "in": "runRefresh",
               "kind": "throw",
-              "line": 756
+              "line": 669
             },
             {
               "in": "runRefresh",
               "kind": "throw",
-              "line": 757
+              "line": 680
+            },
+            {
+              "in": "runRefresh",
+              "kind": "throw",
+              "line": 718
+            },
+            {
+              "in": "runRefresh",
+              "kind": "catch",
+              "line": 795
+            },
+            {
+              "in": "runRefresh",
+              "kind": "catch",
+              "line": 798
+            },
+            {
+              "in": "runRefresh",
+              "kind": "catch",
+              "line": 804
+            },
+            {
+              "in": "runRefresh",
+              "kind": "throw",
+              "line": 808
+            },
+            {
+              "in": "runRefresh",
+              "kind": "throw",
+              "line": 809
+            },
+            {
+              "in": "runRefresh",
+              "kind": "catch",
+              "line": 829
+            },
+            {
+              "in": "runRefresh",
+              "kind": "catch",
+              "line": 838
+            },
+            {
+              "in": "runRefresh",
+              "kind": "throw",
+              "line": 842
             },
             {
               "in": "dispatchRefresh",
               "kind": "catch",
-              "line": 941
+              "line": 1009
             },
             {
               "in": "dispatchRefresh",
               "kind": "throw",
-              "line": 953
+              "line": 1021
             }
           ],
-          "hash": "4b31c0186a4db4b422d0fec2f80effb17acd8923fe6fc266c89ad220abac52ea",
+          "hash": "fe5df4e7b721d380ad838745a7dff9defd28b5d9ac30cc7a8b197a3048cd299d",
           "importNames": [
             {
               "form": "import",
@@ -1353,8 +1377,14 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "b1148c93fe7f3ef1b2c77c9f083bdd520c551112c7e8946999528f2aa7672877",
+          "hash": "4a58f325e5d645b2784a1cb66d0c5366c685d6b8e2d504c04d3989a16518c6a8",
+          "importOrder": [
+            "packages/cli/src/hook.ts",
+            "packages/cli/src/refresh.ts",
+            "packages/cli/src/doctor.ts"
+          ],
           "importsFiles": [
+            "packages/cli/src/doctor.ts",
             "packages/cli/src/hook.ts",
             "packages/cli/src/refresh.ts"
           ],
@@ -1365,7 +1395,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "35dc02ea6cd45da8b087c75a9fadd4b335ee0fb3cf62c1c3a1712cf1e504b47e",
+          "hash": "7dbd7f26b39222d83a0b41c9e6f07db78c8f81fd9084abba052577af79163ad5",
           "importOrder": [
             "packages/cli/src/pretool.ts",
             "packages/cli/src/cli.ts",
@@ -1395,7 +1425,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "18534a648a8ed55d7cf7b10532950fb07b5304925c14f8b3a9eba06b88b6437c",
+          "hash": "e3a0549f19dbac5e16f5a46154bf7be87503b6f9a37c7f9b97f2ff91ae29099a",
           "importOrder": [
             "packages/cli/src/refresh.ts",
             "packages/cli/src/hook.ts",
@@ -1452,7 +1482,7 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 49,
+          "reads": 51,
           "where": [
             "caller"
           ],
@@ -1475,12 +1505,12 @@
           "writes": 0
         },
         {
-          "reads": 12,
+          "reads": 13,
           "where": [
             "caller",
             "home:.ai-loadout/"
           ],
-          "writes": 7
+          "writes": 8
         },
         {
           "reads": 4,
@@ -1526,8 +1556,8 @@
           "writes": 5
         }
       ],
-      "outsideReads": 72,
-      "outsideWrites": 16,
+      "outsideReads": 75,
+      "outsideWrites": 17,
       "role": "code",
       "testRunners": [
         "node --test"
@@ -1589,34 +1619,34 @@
             {
               "in": "main",
               "kind": "catch",
-              "line": 190
+              "line": 201
             },
             {
               "in": "main",
               "kind": "catch",
-              "line": 202
+              "line": 213
             },
             {
               "in": "main",
               "kind": "catch",
-              "line": 215
+              "line": 226
             },
             {
               "in": "main",
               "kind": "catch",
-              "line": 244
+              "line": 255
             },
             {
               "in": "main",
               "kind": "catch",
-              "line": 308
+              "line": 319
             }
           ],
-          "hash": "89a7b208234b8a9b38c988787cdfc0e974f9ea9a0e61b5f6ba7b6d4bcc911ff6",
+          "hash": "f3ea2e51fd665351b7a9a43ce266b6617cef17219475765da60827c7583ada87",
           "importNames": [
             {
               "form": "dynamic",
-              "line": 201,
+              "line": 212,
               "names": [
                 {
                   "name": "*"
@@ -2030,7 +2060,7 @@
           "path": "packages/kernel/site/astro.config.mjs"
         },
         {
-          "hash": "0607a19c4f60b635244a906c7ad2424359b50e20c4a83bc140f202abce4a941e",
+          "hash": "2de9d46a24d0be6fe14fdaf6aa6a4e707f34d0b59b9a527605f7a8a000b6b6be",
           "path": "packages/kernel/site/package-lock.json"
         },
         {
@@ -2612,7 +2642,7 @@
             "parseFrontmatter",
             "serializeFrontmatter"
           ],
-          "hash": "61bae956e61dc176a2aae4828048bca38dec3b3617c5d50ef74ea3428713c46c",
+          "hash": "38d97c3edd1a0c17104e59831125ea5ab28d11218982f282fccb7ee9ab395c44",
           "importsFiles": [
             "packages/kernel/src/types.ts"
           ],
@@ -2757,7 +2787,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "fef3c709b17aaa80aca58307e1f6067cd99e9a60afae94617236c9edd42103b3",
+          "hash": "3a8321c3c1468bdcaf68086aea15d8c664407dbeb872cffcd5d055d92035b901",
           "importsFiles": [
             "packages/kernel/src/frontmatter.ts",
             "packages/kernel/src/types.ts"
@@ -3248,7 +3278,7 @@
           "path": "packages/memories/site/astro.config.mjs"
         },
         {
-          "hash": "0607a19c4f60b635244a906c7ad2424359b50e20c4a83bc140f202abce4a941e",
+          "hash": "2de9d46a24d0be6fe14fdaf6aa6a4e707f34d0b59b9a527605f7a8a000b6b6be",
           "path": "packages/memories/site/package-lock.json"
         },
         {
@@ -3466,22 +3496,17 @@
             {
               "in": "analyzeMemoryMd",
               "kind": "catch",
-              "line": 62
+              "line": 66
             },
             {
               "in": "analyzeMemoryMd",
               "kind": "throw",
-              "line": 64
+              "line": 68
             },
             {
               "in": "expandIndexRefs",
               "kind": "catch",
-              "line": 135
-            },
-            {
-              "in": "analyzeMemoryMd",
-              "kind": "catch",
-              "line": 217
+              "line": 139
             },
             {
               "in": "analyzeMemoryMd",
@@ -3489,17 +3514,22 @@
               "line": 221
             },
             {
-              "in": "scanDir",
+              "in": "analyzeMemoryMd",
               "kind": "catch",
-              "line": 265
+              "line": 225
             },
             {
               "in": "scanDir",
               "kind": "catch",
-              "line": 283
+              "line": 269
+            },
+            {
+              "in": "scanDir",
+              "kind": "catch",
+              "line": 287
             }
           ],
-          "hash": "dfa8945572e57ff7ea00a274f1c75c5993407e734d5d643cc7d01cf2e916788d",
+          "hash": "9b5f8b90bda0d6b51f68a18c7f68084084b037faa123238b26a1e99cd5a558fb",
           "importNames": [
             {
               "form": "import",
@@ -3547,7 +3577,7 @@
             {
               "calls": [
                 {
-                  "line": 36,
+                  "line": 40,
                   "name": "parseFrontmatter",
                   "target": {
                     "file": "packages/kernel/src/index.ts"
@@ -3562,21 +3592,21 @@
             {
               "calls": [
                 {
-                  "line": 69,
+                  "line": 73,
                   "name": "parseMemoryMd",
                   "target": {
                     "file": "packages/memories/src/parser.ts"
                   }
                 },
                 {
-                  "line": 71,
+                  "line": 75,
                   "name": "estimateTokens",
                   "target": {
                     "file": "packages/kernel/src/index.ts"
                   }
                 },
                 {
-                  "line": 119,
+                  "line": 123,
                   "name": "resolveRefPath",
                   "target": {
                     "file": "packages/memories/src/paths.ts"
@@ -3584,7 +3614,7 @@
                   "via": "expandIndexRefs"
                 },
                 {
-                  "line": 36,
+                  "line": 40,
                   "name": "parseFrontmatter",
                   "target": {
                     "file": "packages/kernel/src/index.ts"
@@ -3592,7 +3622,7 @@
                   "via": "detectSubindex"
                 },
                 {
-                  "line": 171,
+                  "line": 175,
                   "name": "parseMemoryMd",
                   "target": {
                     "file": "packages/memories/src/parser.ts"
@@ -3600,7 +3630,7 @@
                   "via": "expandIndexRefs"
                 },
                 {
-                  "line": 191,
+                  "line": 195,
                   "name": "estimateTokens",
                   "target": {
                     "file": "packages/kernel/src/index.ts"
@@ -3666,21 +3696,21 @@
                 {
                   "inner": [
                     {
-                      "line": 69,
+                      "line": 73,
                       "name": "parseMemoryMd",
                       "target": {
                         "file": "packages/memories/src/parser.ts"
                       }
                     },
                     {
-                      "line": 71,
+                      "line": 75,
                       "name": "estimateTokens",
                       "target": {
                         "file": "packages/kernel/src/index.ts"
                       }
                     },
                     {
-                      "line": 119,
+                      "line": 123,
                       "name": "resolveRefPath",
                       "target": {
                         "file": "packages/memories/src/paths.ts"
@@ -3688,7 +3718,7 @@
                       "via": "expandIndexRefs"
                     },
                     {
-                      "line": 36,
+                      "line": 40,
                       "name": "parseFrontmatter",
                       "target": {
                         "file": "packages/kernel/src/index.ts"
@@ -3696,7 +3726,7 @@
                       "via": "detectSubindex"
                     },
                     {
-                      "line": 171,
+                      "line": 175,
                       "name": "parseMemoryMd",
                       "target": {
                         "file": "packages/memories/src/parser.ts"
@@ -3704,7 +3734,7 @@
                       "via": "expandIndexRefs"
                     },
                     {
-                      "line": 191,
+                      "line": 195,
                       "name": "estimateTokens",
                       "target": {
                         "file": "packages/kernel/src/index.ts"
@@ -3721,7 +3751,7 @@
                 {
                   "inner": [
                     {
-                      "line": 216,
+                      "line": 272,
                       "name": "parseFrontmatter",
                       "target": {
                         "file": "packages/kernel/src/index.ts"
@@ -3729,28 +3759,36 @@
                       "via": "resolveStoreIdSource"
                     },
                     {
-                      "line": 256,
+                      "line": 203,
+                      "name": "parseMemoryMd",
+                      "target": {
+                        "file": "packages/memories/src/parser.ts"
+                      },
+                      "via": "linksNamedSubindex"
+                    },
+                    {
+                      "line": 316,
                       "name": "resolveRefPath",
                       "target": {
                         "file": "packages/memories/src/paths.ts"
                       }
                     },
                     {
-                      "line": 289,
+                      "line": 349,
                       "name": "detectSubindex",
                       "target": {
                         "file": "packages/memories/src/analyze.ts"
                       }
                     },
                     {
-                      "line": 293,
+                      "line": 353,
                       "name": "parseFrontmatter",
                       "target": {
                         "file": "packages/kernel/src/index.ts"
                       }
                     },
                     {
-                      "line": 409,
+                      "line": 469,
                       "name": "extractKeywords",
                       "target": {
                         "file": "packages/memories/src/analyze.ts"
@@ -3758,7 +3796,7 @@
                       "via": "entryFromFrontmatter"
                     },
                     {
-                      "line": 436,
+                      "line": 496,
                       "name": "estimateTokens",
                       "target": {
                         "file": "packages/kernel/src/index.ts"
@@ -3766,7 +3804,7 @@
                       "via": "entryFromFrontmatter"
                     },
                     {
-                      "line": 456,
+                      "line": 516,
                       "name": "extractKeywords",
                       "target": {
                         "file": "packages/memories/src/analyze.ts"
@@ -3774,7 +3812,7 @@
                       "via": "entryFromContent"
                     },
                     {
-                      "line": 471,
+                      "line": 531,
                       "name": "estimateTokens",
                       "target": {
                         "file": "packages/kernel/src/index.ts"
@@ -3791,7 +3829,7 @@
                 {
                   "inner": [
                     {
-                      "line": 54,
+                      "line": 58,
                       "name": "parseFrontmatter",
                       "target": {
                         "file": "packages/kernel/src/index.ts"
@@ -3799,42 +3837,42 @@
                       "via": "resolveStoreLimitOptIn"
                     },
                     {
-                      "line": 231,
+                      "line": 234,
                       "name": "resolveStoreIdSource",
                       "target": {
                         "file": "packages/memories/src/index-gen.ts"
                       }
                     },
                     {
-                      "line": 233,
+                      "line": 236,
                       "name": "nameToId",
                       "target": {
                         "file": "packages/memories/src/index-gen.ts"
                       }
                     },
                     {
-                      "line": 236,
+                      "line": 239,
                       "name": "resolveRefPath",
                       "target": {
                         "file": "packages/memories/src/paths.ts"
                       }
                     },
                     {
-                      "line": 240,
+                      "line": 243,
                       "name": "parseFrontmatter",
                       "target": {
                         "file": "packages/kernel/src/index.ts"
                       }
                     },
                     {
-                      "line": 242,
-                      "name": "hasExplicitId",
+                      "line": 250,
+                      "name": "readExplicitId",
                       "target": {
                         "file": "packages/memories/src/index-gen.ts"
                       }
                     },
                     {
-                      "line": 246,
+                      "line": 254,
                       "name": "nameToId",
                       "target": {
                         "file": "packages/memories/src/index-gen.ts"
@@ -3850,7 +3888,7 @@
                 {
                   "inner": [
                     {
-                      "line": 294,
+                      "line": 302,
                       "name": "validateIndex",
                       "target": {
                         "file": "packages/kernel/src/index.ts"
@@ -3974,21 +4012,28 @@
             "hasExplicitId",
             "hasExplicitPriority",
             "nameToId",
+            "readExplicitId",
+            "readExplicitPriority",
             "resolveStoreIdSource"
           ],
           "failurePaths": [
             {
-              "in": "resolveStoreIdSource",
+              "in": "linksNamedSubindex",
               "kind": "catch",
-              "line": 202
+              "line": 205
             },
             {
               "in": "resolveStoreIdSource",
               "kind": "catch",
-              "line": 211
+              "line": 258
+            },
+            {
+              "in": "resolveStoreIdSource",
+              "kind": "catch",
+              "line": 267
             }
           ],
-          "hash": "f356985a1518a8a78643ef6fa1da7cd3887aba52d616463803d33f6549d4f105",
+          "hash": "c8293fbf3203b1033dff801bb78836f01b25f000d2d544238fd18a5924426ea9",
           "importNames": [
             {
               "form": "import",
@@ -4046,6 +4091,7 @@
           "importsFiles": [
             "packages/kernel/src/index.ts",
             "packages/memories/src/analyze.ts",
+            "packages/memories/src/parser.ts",
             "packages/memories/src/paths.ts",
             "packages/memories/src/types.ts"
           ],
@@ -4060,7 +4106,7 @@
             {
               "calls": [
                 {
-                  "line": 22,
+                  "line": 23,
                   "name": "extractKeywords",
                   "target": {
                     "file": "packages/memories/src/analyze.ts"
@@ -4075,11 +4121,34 @@
             {
               "calls": [
                 {
-                  "line": 216,
+                  "line": 203,
+                  "name": "parseMemoryMd",
+                  "target": {
+                    "file": "packages/memories/src/parser.ts"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "linksNamedSubindex"
+            },
+            {
+              "calls": [
+                {
+                  "line": 272,
                   "name": "parseFrontmatter",
                   "target": {
                     "file": "packages/kernel/src/index.ts"
                   }
+                },
+                {
+                  "line": 203,
+                  "name": "parseMemoryMd",
+                  "target": {
+                    "file": "packages/memories/src/parser.ts"
+                  },
+                  "via": "linksNamedSubindex"
                 }
               ],
               "exported": true,
@@ -4090,7 +4159,7 @@
             {
               "calls": [
                 {
-                  "line": 216,
+                  "line": 272,
                   "name": "parseFrontmatter",
                   "target": {
                     "file": "packages/kernel/src/index.ts"
@@ -4098,28 +4167,36 @@
                   "via": "resolveStoreIdSource"
                 },
                 {
-                  "line": 256,
+                  "line": 203,
+                  "name": "parseMemoryMd",
+                  "target": {
+                    "file": "packages/memories/src/parser.ts"
+                  },
+                  "via": "linksNamedSubindex"
+                },
+                {
+                  "line": 316,
                   "name": "resolveRefPath",
                   "target": {
                     "file": "packages/memories/src/paths.ts"
                   }
                 },
                 {
-                  "line": 289,
+                  "line": 349,
                   "name": "detectSubindex",
                   "target": {
                     "file": "packages/memories/src/analyze.ts"
                   }
                 },
                 {
-                  "line": 293,
+                  "line": 353,
                   "name": "parseFrontmatter",
                   "target": {
                     "file": "packages/kernel/src/index.ts"
                   }
                 },
                 {
-                  "line": 409,
+                  "line": 469,
                   "name": "extractKeywords",
                   "target": {
                     "file": "packages/memories/src/analyze.ts"
@@ -4127,7 +4204,7 @@
                   "via": "entryFromFrontmatter"
                 },
                 {
-                  "line": 436,
+                  "line": 496,
                   "name": "estimateTokens",
                   "target": {
                     "file": "packages/kernel/src/index.ts"
@@ -4135,7 +4212,7 @@
                   "via": "entryFromFrontmatter"
                 },
                 {
-                  "line": 456,
+                  "line": 516,
                   "name": "extractKeywords",
                   "target": {
                     "file": "packages/memories/src/analyze.ts"
@@ -4143,7 +4220,7 @@
                   "via": "entryFromContent"
                 },
                 {
-                  "line": 471,
+                  "line": 531,
                   "name": "estimateTokens",
                   "target": {
                     "file": "packages/kernel/src/index.ts"
@@ -4159,14 +4236,14 @@
             {
               "calls": [
                 {
-                  "line": 409,
+                  "line": 469,
                   "name": "extractKeywords",
                   "target": {
                     "file": "packages/memories/src/analyze.ts"
                   }
                 },
                 {
-                  "line": 436,
+                  "line": 496,
                   "name": "estimateTokens",
                   "target": {
                     "file": "packages/kernel/src/index.ts"
@@ -4181,14 +4258,14 @@
             {
               "calls": [
                 {
-                  "line": 456,
+                  "line": 516,
                   "name": "extractKeywords",
                   "target": {
                     "file": "packages/memories/src/analyze.ts"
                   }
                 },
                 {
-                  "line": 471,
+                  "line": 531,
                   "name": "estimateTokens",
                   "target": {
                     "file": "packages/kernel/src/index.ts"
@@ -4233,7 +4310,7 @@
           "exports": [
             "parseMemoryMd"
           ],
-          "hash": "38a3c971c1c56d86ae695eff1530a6eeb75420056a6fe851019163cbe72bf231",
+          "hash": "9c24aebb8bd542ec94ecb456ade3a327aa12676ea5d2119a03bc8d2725aec25a",
           "importOrder": [
             "packages/memories/src/types.ts",
             "packages/memories/src/index-gen.ts"
@@ -4577,7 +4654,7 @@
           "path": "packages/memories/src/sync.ts"
         },
         {
-          "hash": "43224c2ee8f1fe92a115e92073c1cb858cc3781a75b9fc7ecefe944dea1d69de",
+          "hash": "2a93001dd9147ff4b7caefdc20c79b861f2677d56bf14b519333a46c777e93e7",
           "importsFiles": [
             "packages/memories/src/analyze.ts"
           ],
@@ -4658,7 +4735,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "d4dc4a282f726680664fe10794f7ef8c5884451c2cffb7ccb3ad9165805f8365",
+          "hash": "dfc3ed71394d8f31ac54a6fa510c2507568233e6bd8c0f5a39048b778877f4ae",
           "importNames": [
             {
               "form": "import",
@@ -4666,6 +4743,9 @@
               "names": [
                 {
                   "name": "matchLoadout"
+                },
+                {
+                  "name": "parseFrontmatter"
                 }
               ],
               "purl": "pkg:npm/%40mcptoolshop/ai-loadout",
@@ -4697,7 +4777,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "92b1ed8f6e93d09baa92830bc1e223df695416efec496d6dff05e607b76443fb",
+          "hash": "ee8a3405933b13185fb80b0bdee3653537be45e2535f536928a3884133189b36",
           "importOrder": [
             "packages/memories/src/parser.ts",
             "packages/memories/src/analyze.ts",
@@ -4730,7 +4810,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "569f4044b5ad971366c0d80138debf090ae9ac12d4bfde519e25ce2f24b6745c",
+          "hash": "1f0c4fd61393b64c929d3970ddf020622158d4593cdb81cfe53c5a9bb712e106",
           "importsFiles": [
             "packages/memories/src/analyze.ts",
             "packages/memories/src/index-gen.ts",
@@ -4866,20 +4946,20 @@
             {
               "in": "resolveStoreLimitOptIn",
               "kind": "catch",
-              "line": 95
+              "line": 98
             },
             {
               "in": "validateMemory",
               "kind": "catch",
-              "line": 168
+              "line": 171
             },
             {
               "in": "validateMemory",
               "kind": "catch",
-              "line": 269
+              "line": 277
             }
           ],
-          "hash": "abb9838af6e3050e8aab0012253b90eabafd2f17c825cfb1a295a68ffdbd1322",
+          "hash": "225bd062a89f8f07ccee3aea413d0ff48caae13035299355b147489ff32a186a",
           "importNames": [
             {
               "form": "import",
@@ -4927,7 +5007,7 @@
             {
               "calls": [
                 {
-                  "line": 54,
+                  "line": 58,
                   "name": "parseFrontmatter",
                   "target": {
                     "file": "packages/kernel/src/index.ts"
@@ -4942,7 +5022,7 @@
             {
               "calls": [
                 {
-                  "line": 54,
+                  "line": 58,
                   "name": "parseFrontmatter",
                   "target": {
                     "file": "packages/kernel/src/index.ts"
@@ -4950,42 +5030,42 @@
                   "via": "resolveStoreLimitOptIn"
                 },
                 {
-                  "line": 231,
+                  "line": 234,
                   "name": "resolveStoreIdSource",
                   "target": {
                     "file": "packages/memories/src/index-gen.ts"
                   }
                 },
                 {
-                  "line": 233,
+                  "line": 236,
                   "name": "nameToId",
                   "target": {
                     "file": "packages/memories/src/index-gen.ts"
                   }
                 },
                 {
-                  "line": 236,
+                  "line": 239,
                   "name": "resolveRefPath",
                   "target": {
                     "file": "packages/memories/src/paths.ts"
                   }
                 },
                 {
-                  "line": 240,
+                  "line": 243,
                   "name": "parseFrontmatter",
                   "target": {
                     "file": "packages/kernel/src/index.ts"
                   }
                 },
                 {
-                  "line": 242,
-                  "name": "hasExplicitId",
+                  "line": 250,
+                  "name": "readExplicitId",
                   "target": {
                     "file": "packages/memories/src/index-gen.ts"
                   }
                 },
                 {
-                  "line": 246,
+                  "line": 254,
                   "name": "nameToId",
                   "target": {
                     "file": "packages/memories/src/index-gen.ts"
@@ -5000,7 +5080,7 @@
             {
               "calls": [
                 {
-                  "line": 294,
+                  "line": 302,
                   "name": "validateIndex",
                   "target": {
                     "file": "packages/kernel/src/index.ts"
@@ -5145,7 +5225,7 @@
           "path": ".polyglot-pins.json"
         },
         {
-          "hash": "5da84dd098870d992b6a409fcc3787ddff4a9e347b5238ee91f67f23bde8c24e",
+          "hash": "01dae97d3a9eacf2900d4fe0d1f9641330b1746326620a91c71ef4c29bf538f2",
           "path": "CHANGELOG.md"
         },
         {
@@ -5209,11 +5289,11 @@
           "path": "logo.png"
         },
         {
-          "hash": "b5c649fc39d485ba93edc0442a97e479aec6f811d5d77911b16e5d0d619c5fe8",
+          "hash": "7ae188323677763d5c4dd098cacea57c6ad6acd1d663455105a78ede5211753c",
           "path": "package-lock.json"
         },
         {
-          "hash": "d1752f4453871740299880e84347f9e2a5091bcec833321bbeed8c68f6da7b42",
+          "hash": "a4aa290d4c08e46fdc2ba587f3f6bdd0d1e46c6968bba122c9be2f68ddb5f195",
           "path": "package.json"
         },
         {
@@ -5555,7 +5635,7 @@
           "path": "packages/rules/site/astro.config.mjs"
         },
         {
-          "hash": "0607a19c4f60b635244a906c7ad2424359b50e20c4a83bc140f202abce4a941e",
+          "hash": "2de9d46a24d0be6fe14fdaf6aa6a4e707f34d0b59b9a527605f7a8a000b6b6be",
           "path": "packages/rules/site/package-lock.json"
         },
         {
@@ -7393,7 +7473,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "0607a19c4f60b635244a906c7ad2424359b50e20c4a83bc140f202abce4a941e",
+          "hash": "c7c4430187f65ae5492eb9b95e4662ad80a1ec0e0a07c487461e14e709a3d466",
           "path": "site/package-lock.json"
         },
         {
@@ -8126,6 +8206,14 @@
           "dir": "",
           "job": "release",
           "programs": [
+            "echo"
+          ],
+          "step": "Resolve tag"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
             "echo",
             "node"
           ],
@@ -8477,6 +8565,9 @@
           "tags": [
             "v*"
           ]
+        },
+        {
+          "event": "workflow_dispatch"
         }
       ],
       "untrackedLandings": [
@@ -8487,6 +8578,75 @@
         "actions/setup-node"
       ],
       "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "41 9 * * 6",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
     },
     {
       "checksCount": 0,
@@ -8697,10 +8857,10 @@
       "to": "kernel"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "c778d1ca3a23197f95470ebf5732d5f478e596af",
-    "tracked": 390
+    "commit": "18b1f614a047274f2e63f6e8c83bd1b23739e27e",
+    "tracked": 391
   },
   "landings": [
     {
@@ -9241,7 +9401,7 @@
       "path": "packages/cli/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "1.2.0"
+      "version": "1.2.1"
     },
     {
       "name": "@mcptoolshop/ai-loadout",
@@ -9460,7 +9620,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.3",
-      "version": "7.3.3",
+      "version": "7.4.14",
       "versionFrom": "packages/kernel/site/package-lock.json"
     },
     {
@@ -9551,7 +9711,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.3",
-      "version": "7.3.3",
+      "version": "7.4.14",
       "versionFrom": "packages/memories/site/package-lock.json"
     },
     {
@@ -9642,7 +9802,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.3",
-      "version": "7.3.3",
+      "version": "7.4.14",
       "versionFrom": "packages/rules/site/package-lock.json"
     },
     {
@@ -9692,7 +9852,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.3",
-      "version": "7.3.3",
+      "version": "7.4.13",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -9706,6 +9866,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [
@@ -9716,7 +9877,7 @@
       "name": "@mcptoolshop/loadout-os",
       "purl": "pkg:npm/%40mcptoolshop/loadout-os",
       "repository": "https://github.com/mcp-tool-shop-org/loadout-os",
-      "version": "1.2.0"
+      "version": "1.2.1"
     }
   ],
   "submodules": [],

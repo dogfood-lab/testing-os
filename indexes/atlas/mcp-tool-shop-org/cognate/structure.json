@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "0db38ba507e652e0dac2b3d085ffb42a284188171591e63e031c0fe45d11d961",
+          "hash": "dce9c0857f40ad8426620c40f3af6ef19b47effe017d2b25cd33b0094c0028c7",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -21,8 +21,12 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "3c4bf3b55265a7498da2ea14d1e4d6a015d1080ef7c18f2cd56fec4db9d768b9",
+          "hash": "0f52bab3a074f0f9fa80e492bfaa246396150e126296b67cc697999897463006",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "3dd30bf4a18fc2e0a216e9663b85e3ab9d401d202f6dde4d610930a67c914990",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -6041,11 +6045,11 @@
           "path": "package.json"
         },
         {
-          "hash": "753faa4f01bec1747964beae9b7506da46c050be3073f40be819cbd3f653e216",
+          "hash": "3df31ded1876633f036cf823532ae44bad2562df4c4401e29489cebb8c0f7ad0",
           "path": "pnpm-lock.yaml"
         },
         {
-          "hash": "18abfc850a1129c9254d47f994dd5d72525ba56054bc23375cb012ee2d3995ca",
+          "hash": "bafe407d3db7884001341836fcbf7aa2e00b7eee44528e2298ce5c3ebbc031b5",
           "path": "pnpm-workspace.yaml"
         },
         {
@@ -6353,11 +6357,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "617f162a63407087d335d257c91973301b49ac2eaff7da281ed64c871116d062",
+          "hash": "e28db4697d31abb8684e18a19139421c931644b7903cc0e460ad773b21fd780e",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "9c39e620ebae2c5718ecd8c6188bd3451409a614ec8f5308dc15d5fd886e5b91",
+          "hash": "81bf68cc6becff5cca0ad7443d6ad655881506040718815f3bef048f2c9dd43e",
           "path": "site/package.json"
         },
         {
@@ -7275,6 +7279,15 @@
           "event": "workflow_dispatch"
         }
       ],
+      "unresolvedChecks": [
+        {
+          "job": "build-and-test",
+          "lock": "pnpm-lock.yaml",
+          "rule": "D2",
+          "step": "4",
+          "why": "pnpm install may add a missing binding at install time; only pnpm install --frozen-lockfile installs the lock as written"
+        }
+      ],
       "untrackedLandings": [
         "packages/cognate/dist/"
       ],
@@ -7831,6 +7844,22 @@
       ],
       "elsewhere": [],
       "file": ".github/workflows/release.yml",
+      "gated": [
+        {
+          "jobs": [
+            "image/build-and-push"
+          ],
+          "pushes": false,
+          "sends": [
+            "publishesTo:container image"
+          ],
+          "stages": [],
+          "when": {
+            "event": "push",
+            "tags": true
+          }
+        }
+      ],
       "jobs": [
         {
           "basis": "declared",
@@ -8401,7 +8430,6 @@
         ],
         "publishes": true,
         "publishesTo": [
-          "container image",
           "npm"
         ],
         "releases": true
@@ -8522,6 +8550,9 @@
           "tags": [
             "v*"
           ]
+        },
+        {
+          "event": "workflow_dispatch"
         }
       ],
       "untrackedLandings": [
@@ -8535,6 +8566,75 @@
         "docker/metadata-action"
       ],
       "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "47 6 * * 2",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
     },
     {
       "checksCount": 0,
@@ -8656,10 +8756,10 @@
       "to": "node"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "0d8a92f7cd9d604eeb64af19fa424486f5c34624",
-    "tracked": 206
+    "commit": "36301198ce513085be214a590e0e5c20e785d907",
+    "tracked": 207
   },
   "landings": [
     {
@@ -9807,8 +9907,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.3.1",
-      "version": "7.3.5",
+      "range": "^7.4.14",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -9822,6 +9922,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [

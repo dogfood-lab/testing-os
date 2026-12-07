@@ -67,26 +67,33 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 0,
+      "changed": 1,
       "moved": 0,
-      "parts": 0,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`53 13 * * 3`), Wednesday at 13:53 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; no file changed.",
+        "sentence": "1 file added and 1 changed content, across 2 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "0b72cb94f97939c76af8c7f2ab4dadbc9cd0d313",
-      "generatedAt": "2026-11-11T22:28:35.193Z"
+      "commit": "2e1d9c5f000456e180391d956d2f520b2109b6f4",
+      "generatedAt": "2026-12-06T06:51:00.015Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
@@ -137,7 +144,7 @@
     {
       "a": "crates/portlight-godot/src/game.rs",
       "b": "crates/portlight-godot/src/logic.rs",
-      "either": 58,
+      "either": 60,
       "partLabels": [
         "portlight-godot",
         "portlight-godot"
@@ -147,12 +154,12 @@
         "portlight-godot"
       ],
       "relation": "inside",
-      "shared": 34
+      "shared": 36
     },
     {
-      "a": "crates/portlight-sim/src/content.rs",
-      "b": "crates/portlight-sim/tests/parity.rs",
-      "either": 11,
+      "a": "crates/portlight-sim/src/save.rs",
+      "b": "crates/portlight-sim/tests/save_parity.rs",
+      "either": 15,
       "partLabels": [
         "portlight-sim",
         "portlight-sim"
@@ -162,18 +169,18 @@
         "portlight-sim"
       ],
       "relation": "inside",
-      "shared": 6
+      "shared": 8
     }
   ],
   "changesTogetherNote": [
     "1 file changed together with its own test, as expected.",
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 14 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 15 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "6e2c0db2b090cafee2694aafd768ab68cc1b6b52",
+  "commit": "4c2867024b28b854e6f38bc658cabddae8ec4c87",
   "defaultBranch": "main",
-  "derived": "12 parts, mostly Rust (83 files), Python (15), CSS (2), JavaScript (2), TypeScript (2), Astro (1), GDScript (1), PowerShell (1) and shell (1). Work enters through 5 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. gen_placeholders is a command built from crates/portlight-chart (nothing ships it).",
+  "derived": "12 parts, mostly Rust (86 files), Python (15), CSS (2), JavaScript (2), PowerShell (2), TypeScript (2), Astro (1), GDScript (1) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. gen_placeholders is a command built from crates/portlight-chart (nothing ships it).",
   "doors": [
     {
       "checks": [
@@ -216,7 +223,7 @@
         {
           "boundary": "portlight-sim",
           "depth": 0,
-          "files": 49
+          "files": 52
         },
         {
           "boundary": "tools",
@@ -268,6 +275,7 @@
         "crates/portlight-sim/src/cross_port_networks.rs",
         "crates/portlight-sim/src/culture.rs",
         "crates/portlight-sim/src/custom_captain.rs",
+        "crates/portlight-sim/src/economy.rs",
         "crates/portlight-sim/src/error.rs",
         "crates/portlight-sim/src/fleet.rs",
         "crates/portlight-sim/src/hunting.rs",
@@ -284,6 +292,7 @@
         "crates/portlight-sim/src/script.rs",
         "crates/portlight-sim/src/sea_culture.rs",
         "crates/portlight-sim/src/session.rs",
+        "crates/portlight-sim/src/session_order_pricing_tests.rs",
         "crates/portlight-sim/src/skills.rs",
         "crates/portlight-sim/src/training.rs",
         "crates/portlight-sim/src/util.rs",
@@ -293,18 +302,18 @@
         "crates/portlight-sim/src/world.rs",
         "crates/portlight-sim/tests/"
       ],
-      "runsCount": 67,
-      "runsMore": 69,
+      "runsCount": 69,
+      "runsMore": 73,
       "sends": [
         "uploads coverage to Codecov"
       ],
       "stages": [],
       "triggers": [
-        "on a pull request except when only **/*.md or docs/** change",
+        "on a pull request",
         "on a push to main except when only **/*.md or docs/** change",
         "or by hand"
       ],
-      "untracked": "portlight-newgame-smoke/, which is not tracked"
+      "untracked": "portlight-newgame-smoke/ and portlight-playtest-saves/, which are not tracked"
     },
     {
       "checks": [],
@@ -338,6 +347,29 @@
       ]
     },
     {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`53 13 * * 3`), Wednesday at 13:53 UTC",
+        "or by hand"
+      ]
+    },
+    {
       "builtFrom": "crates/portlight-chart",
       "checks": [],
       "checksCount": 0,
@@ -357,7 +389,7 @@
         {
           "boundary": "portlight-sim",
           "depth": 3,
-          "files": 43
+          "files": 44
         }
       ],
       "runs": [
@@ -389,7 +421,7 @@
         {
           "boundary": "portlight-sim",
           "depth": 1,
-          "files": 43
+          "files": 44
         }
       ],
       "runs": [
@@ -444,7 +476,7 @@
       "to": "portlight-sim"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "place": "crates/portlight-sim/data/content.json",
@@ -480,12 +512,12 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-16T15:19:41.678Z",
+  "generatedAt": "2026-12-07T18:55:12.838Z",
   "limits": [
     "2 imports could not be resolved: `crates/portlight-sim/src/memory.rs` imports `md5::Digest`; `crates/portlight-sim/src/memory.rs` imports `md5::Md5`.",
-    "6 writes and 19 reads use paths built at run time and are not named here.",
-    "1 write goes to places this repository does not track, so it is not listed as generated.",
-    "12 writes and 19 reads go to a path their caller passes, not to this repository.",
+    "7 writes and 18 reads use paths built at run time and are not named here.",
+    "2 writes go to places this repository does not track, so they are not listed as generated.",
+    "11 writes and 20 reads go to a path their caller passes, not to this repository.",
     "1 write and 1 read go to a temporary directory, not to this repository.",
     "5 files belong to no part: hf/portlight-bounty-landing-art/README.md, hf/portlight-bounty-landing-art/metadata.jsonl, playtest/README.md and 2 more.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
@@ -552,13 +584,13 @@
   "startReason": "This path follows gen_placeholders (a command built from crates/portlight-chart, which nothing ships) from its entry, since CI runs only tests, scripts that import no code here and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 66,
+  "testFiles": 70,
   "testedBy": {
     "godot": 0,
     "portlight-chart": 7,
     "portlight-cli": 1,
     "portlight-godot": 16,
-    "portlight-sim": 38,
+    "portlight-sim": 42,
     "site": 0,
     "tools": 3
   },
@@ -568,7 +600,7 @@
     "portlight-cli",
     "portlight-godot"
   ],
-  "unnamedWrites": 6,
+  "unnamedWrites": 7,
   "unread": [],
   "unreadCode": [
     "scripts"

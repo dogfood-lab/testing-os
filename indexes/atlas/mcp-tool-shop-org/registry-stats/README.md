@@ -1,45 +1,49 @@
 # registry-stats: how it works
 
-Mapped at 2026-11-16 from commit a5ef1de by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 085947e by Atlas 1.28.0.
 
 ## What this is
 
-8 parts, mostly TypeScript (45 files), C# (10), JavaScript (9), Astro (6), HTML (4) and CSS (3). Work enters through 7 doors; Daily Refresh and Desktop CI (MSIX) each reach 3 parts, and Daily Refresh is followed because it commits into the repository. It publishes to npm. It deploys a site to GitHub Pages. People run registry-stats. People import @mcptoolshop/registry-stats.
+8 parts, mostly TypeScript (45 files), C# (10), JavaScript (9), Astro (6), HTML (4) and CSS (3). Work enters through 8 doors; Desktop CI (MSIX) and Daily Refresh each reach 3 parts, and Desktop CI (MSIX) is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run registry-stats. People import @mcptoolshop/registry-stats.
 
-## What changed since 2026-11-12 (6dd488b)
+## What changed since 2026-12-05 (5ae318e)
 
-Nothing structural changed since 2026-11-12; no file changed.
+- Daily Refresh's schedule trigger now also names `0 6 * * 1` and no longer names `0 6 * * *`.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`19 22 * * 1`), Monday at 22:19 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 2 changed content, across 1 part.
 
 ## What comes in
 
 1. **Desktop CI (MSIX).** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/scripts/audit.mjs, desktop/RegistryPulse.Tests/RegistryPulse.Tests.csproj, site/astro.config.mjs and 2 more; builds src/index.ts and desktop/RegistryPulse.Desktop/RegistryPulse.Desktop.csproj. On a push to main or by hand, it also runs site/scripts/fetch-stats.mjs.
-2. **Daily Refresh.** On a schedule (`0 6 * * *`); or by hand. Runs site/scripts/fetch-stats.mjs, src/backend-fixes.test.ts, src/bulk-settle.test.ts and 25 more; builds src/index.ts.
-3. **CI.** On a pull request; on a push to main touching 8 paths; or by hand. Runs src/backend-fixes.test.ts, src/bulk-settle.test.ts, src/cache.test.ts and 24 more; builds src/index.ts.
+2. **Daily Refresh.** On a schedule (`0 6 * * 1`), Monday at 06:00 UTC; or by hand. Runs site/scripts/fetch-stats.mjs, src/backend-fixes.test.ts, src/bulk-settle.test.ts and 25 more; builds src/index.ts.
+3. **CI.** On a pull request; on a push to main touching 8 paths; or by hand. Runs src/backend-fixes.test.ts, src/bulk-settle.test.ts, src/cache.test.ts and 24 more; builds src/index.ts; checks src/.
 4. **Deploy site to GitHub Pages.** On a pull request touching 3 paths; on a push to main touching 3 paths; on a schedule (`0 7 * * 1`), Monday at 07:00 UTC; or by hand. Runs site/scripts/audit.mjs, site/astro.config.mjs and site/src/; builds src/index.ts. Except on a pull request, it also runs site/scripts/fetch-stats.mjs.
 5. **Release.** When a release is published; or by hand. Runs src/backend-fixes.test.ts, src/bulk-settle.test.ts, src/cache.test.ts and 24 more; builds src/index.ts.
-6. **@mcptoolshop/registry-stats** (the package people import). Loads src/index.ts.
-7. **registry-stats** (a command people run). Runs src/cli.ts.
+6. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`19 22 * * 1`), Monday at 22:19 UTC; or by hand. Runs no file this map can see.
+7. **@mcptoolshop/registry-stats** (the package people import). Loads src/index.ts.
+8. **registry-stats** (a command people run). Runs src/cli.ts.
 
-## What happens through Daily Refresh
+## What happens through Desktop CI (MSIX)
 
-1. The workflow runs site/scripts/fetch-stats.mjs in the site, 9 files in src, and test/ in test; it builds src/index.ts in src.
-   1. Inside site/scripts/fetch-stats.mjs, `main` does, in order: `index.ts` (src, 6 steps).
-2. It writes to site/public/data/packages.json, site/public/data/stats.json, site/src/data/history.json, site/src/data/snapshots.json and site/src/data/stats.json.
-3. It commits site/public/data/packages.json, site/public/data/stats.json, site/src/data/history.json, site/src/data/snapshots.json and site/src/data/stats.json, then pushes.
+1. The workflow runs desktop/RegistryPulse.Tests/RegistryPulse.Tests.csproj in desktop and site/scripts/audit.mjs, site/astro.config.mjs and site/src/ in the site; it builds desktop/RegistryPulse.Desktop/RegistryPulse.Desktop.csproj in desktop and src/index.ts in src.
+2. On a push to main or by hand, it also runs site/scripts/fetch-stats.mjs.
+3. On a push to main or by hand, it writes to site/public/data/packages.json, site/public/data/stats.json, site/src/data/history.json, site/src/data/snapshots.json and site/src/data/stats.json.
 
 ## Who reads the results
 
-Only Daily Refresh itself reads what it writes.
+Only Desktop CI (MSIX) itself reads what it writes.
 
 ## The other doors
 
-**Desktop CI (MSIX)** runs site/scripts/audit.mjs, desktop/RegistryPulse.Tests/RegistryPulse.Tests.csproj, site/astro.config.mjs and 2 more, builds src/index.ts and desktop/RegistryPulse.Desktop/RegistryPulse.Desktop.csproj, runs site/scripts/fetch-stats.mjs on a push to main or by hand, and writes to site/public/data/packages.json, site/public/data/stats.json, site/src/data/history.json, site/src/data/snapshots.json and site/src/data/stats.json on a push to main or by hand.
+**Daily Refresh** runs site/scripts/fetch-stats.mjs, src/backend-fixes.test.ts, src/bulk-settle.test.ts and 25 more, builds src/index.ts, writes to site/public/data/packages.json, site/public/data/stats.json, site/src/data/history.json, site/src/data/snapshots.json and site/src/data/stats.json, and commits site/public/data/packages.json, site/public/data/stats.json, site/src/data/history.json, site/src/data/snapshots.json and site/src/data/stats.json, then pushes to a branch for review, never to main.
 
-**CI** runs src/backend-fixes.test.ts, src/bulk-settle.test.ts, src/cache.test.ts and 24 more, and builds src/index.ts.
+**CI** runs src/backend-fixes.test.ts, src/bulk-settle.test.ts, src/cache.test.ts and 24 more, builds src/index.ts, and checks src/.
 
-**Deploy site to GitHub Pages** runs site/scripts/audit.mjs, site/astro.config.mjs and site/src/, builds src/index.ts, runs site/scripts/fetch-stats.mjs except on a pull request, writes to site/public/data/packages.json, site/public/data/stats.json, site/src/data/history.json, site/src/data/snapshots.json and site/src/data/stats.json except on a pull request, and commits site/public/data/packages.json, site/public/data/stats.json, site/src/data/history.json, site/src/data/snapshots.json and site/src/data/stats.json, then pushes, and deploys the site, except on a pull request.
+**Deploy site to GitHub Pages** runs site/scripts/audit.mjs, site/astro.config.mjs and site/src/, builds src/index.ts, runs site/scripts/fetch-stats.mjs except on a pull request, writes to site/public/data/packages.json, site/public/data/stats.json, site/src/data/history.json, site/src/data/snapshots.json and site/src/data/stats.json except on a pull request, and commits site/public/data/packages.json, site/public/data/stats.json, site/src/data/history.json, site/src/data/snapshots.json and site/src/data/stats.json, then pushes to a branch for review, never to main, and deploys the site, except on a pull request.
 
 **Release** runs src/backend-fixes.test.ts, src/bulk-settle.test.ts, src/cache.test.ts and 24 more, builds src/index.ts, and publishes to npm.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **@mcptoolshop/registry-stats** (the package people import) loads src/index.ts.
 

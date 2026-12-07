@@ -1,19 +1,21 @@
 # sense-si: how it works
 
-Mapped at 2026-11-16 from commit fbcca92 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 9980ba0 by Atlas 1.28.0.
 
 ## What this is
 
-7 parts, mostly Python (28 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 2 doors; the busiest is CI, which reaches 4 parts. People run ai-eyes.
+7 parts, mostly Python (29 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 3 doors; the busiest is CI, which reaches 4 parts. People run ai-eyes.
 
-## What changed since 2026-11-11 (c52316e)
+## What changed since 2026-12-05 (514d579)
 
-Nothing structural changed since 2026-11-11; 1 file changed content.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 21 * * 5`), Friday at 21:41 UTC; or by hand. It runs no file this map can see.
+- 2 files added and 2 changed content, across 3 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push to main touching 5 paths; or by hand. Runs tools/coverage_bar.py, packages/decisions/tests/, packages/ears/tests/ and 8 more.
-2. **ai-eyes** (a command people run). Runs packages/eyes/src/ai_eyes_mcp/server.py.
+1. **CI.** On a pull request; on a push to main touching 5 paths; or by hand. Runs tools/coverage_bar.py, packages/decisions/tests/, packages/ears/tests/ and 9 more.
+2. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 21 * * 5`), Friday at 21:41 UTC; or by hand. Runs no file this map can see.
+3. **ai-eyes** (a command people run). Runs packages/eyes/src/ai_eyes_mcp/server.py.
 
 ## What happens through CI
 
@@ -25,6 +27,8 @@ Nothing structural changed since 2026-11-11; 1 file changed content.
 CI writes nothing this map can see.
 
 ## The other doors
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **ai-eyes** (a command people run) runs packages/eyes/src/ai_eyes_mcp/server.py.
 
@@ -39,7 +43,7 @@ CI writes nothing this map can see.
 
 No two source files changed together often enough to name.
 
-Window: 180 days; a pair counts from 3 shared commits, since 3 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 

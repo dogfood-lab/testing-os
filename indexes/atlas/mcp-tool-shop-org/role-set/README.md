@@ -1,23 +1,25 @@
 # role-set: how it works
 
-Mapped at 2026-11-30 from commit 173f2c3 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit df16def by Atlas 1.28.0.
 
 ## What this is
 
 role-set plans every slot of a role-shaping batch, has a loopback model write only the writer's parts, and passes each item through aspire-si's gates. It never rents a pod. (written by a person)
 
-9 parts, mostly Python (126 files), shell (9), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and PowerShell (1). Work enters through 4 doors; the busiest is CI, which reaches 3 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run role-set.
+9 parts, mostly Python (126 files), shell (9), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and PowerShell (1). Work enters through 5 doors; the busiest is CI, which reaches 3 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run role-set.
 
-## What changed since 2026-11-11 (15cb913)
+## What changed since 2026-12-05 (7351fed)
 
-Nothing structural changed since 2026-11-11; 3 files changed content.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`13 5 * * 5`), Friday at 05:13 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
 1. **CI.** On a pull request; on a push to main touching 12 paths; or by hand. Runs tests/.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **Release.** When a release is published. Checks src/role_set/.
-4. **role-set** (a command people run). Runs src/role_set/cli.py.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`13 5 * * 5`), Friday at 05:13 UTC; or by hand. Runs no file this map can see.
+5. **role-set** (a command people run). Runs src/role_set/cli.py.
 
 ## What happens through CI
 
@@ -34,6 +36,8 @@ CI writes nothing this map can see.
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
 **Release** checks src/role_set/, publishes to PyPI, and uploads dist/*.tar.gz and dist/*.whl to the release.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **role-set** (a command people run) runs src/role_set/cli.py.
 

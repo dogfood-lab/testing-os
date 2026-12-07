@@ -20,35 +20,56 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 0,
+      "changed": 1,
       "moved": 0,
-      "parts": 0,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 21 * * 5`), Friday at 21:41 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Verify's push trigger now also names `**/*.md` and `LICENSE`.",
+        "subjects": [
+          ".github/workflows/verify.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Verify now also starts by hand.",
+        "subjects": [
+          ".github/workflows/verify.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-12; no file changed.",
+        "sentence": "1 file added and 1 changed content, across 1 part.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "39644fadfdf20eae363cc062a466ba9ecabef7aa",
-      "generatedAt": "2026-11-12T00:49:08.326Z"
+      "commit": "ce75443a9ec45f2ca390f73d13d23683069115bf",
+      "generatedAt": "2026-12-05T18:45:40.704Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "534a7fb27aefeaf7686cc68591947670ab7920c0",
+  "commit": "880e0111bc3b759fececc75bdf44c5ad64055c36",
   "defaultBranch": "main",
-  "derived": "7 parts, mostly JSON data (1166 files) and Markdown (430); code in HTML (174), JavaScript (8), CSS (2), TypeScript (2) and Astro (1). Work enters through 2 doors; the busiest is Verify, which reaches 2 parts. It deploys a site to GitHub Pages.",
+  "derived": "7 parts, mostly JSON data (1166 files) and Markdown (430); code in HTML (174), JavaScript (8), CSS (2), TypeScript (2) and Astro (1). Work enters through 3 doors; the busiest is Verify, which reaches 2 parts. It deploys a site to GitHub Pages.",
   "doors": [
     {
       "checks": [],
@@ -85,7 +106,8 @@
       "stages": [],
       "triggers": [
         "on a pull request to main",
-        "on a push to main"
+        "on a push to main except when only **/*.md or LICENSE change",
+        "or by hand"
       ]
     },
     {
@@ -118,15 +140,38 @@
         "on a push to main touching 2 paths",
         "or by hand"
       ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`41 21 * * 5`), Friday at 21:41 UTC",
+        "or by hand"
+      ]
     }
   ],
   "duplicates": [],
   "duplicatesLead": null,
   "duplicatesNote": [],
   "edges": [],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-11-16T15:22:46.602Z",
+  "generatedAt": "2026-12-07T18:58:12.715Z",
   "limits": [
     "1 read uses a path built at run time and is not named here.",
     "1 write and 9 reads go to a path their caller passes, not to this repository.",

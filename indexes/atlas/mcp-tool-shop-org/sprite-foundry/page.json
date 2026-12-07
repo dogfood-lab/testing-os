@@ -35,35 +35,42 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
       "changed": 0,
       "moved": 0,
-      "parts": 0,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`19 1 * * 6`), Saturday at 01:19 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; no file changed.",
+        "sentence": "1 file added, across 1 part.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "9f0f3f75dce79d638f9ad2e6ae0b73cf015edaac",
-      "generatedAt": "2026-11-11T22:43:14.665Z"
+      "commit": "3d94fda271cf6a289f2ae4335f14f9b31787272a",
+      "generatedAt": "2026-12-05T18:22:44.990Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "1395a653696d10d32afa9e1781b8c96b01e72f13",
+  "commit": "1d7349c5b7970ae2bbba871b6f28a29db758c160",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly Python (65 files), GDScript (4), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 3 doors; the busiest is CI, which reaches 4 parts. It deploys a site to GitHub Pages. People run the Godot project.",
+  "derived": "10 parts, mostly Python (65 files), GDScript (4), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 4 parts. It deploys a site to GitHub Pages. People run the Godot project.",
   "doors": [
     {
       "checks": [
@@ -153,6 +160,29 @@
       ]
     },
     {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`19 1 * * 6`), Saturday at 01:19 UTC",
+        "or by hand"
+      ]
+    },
+    {
       "app": "game",
       "checks": [],
       "checksCount": 0,
@@ -221,7 +251,7 @@
       "to": "foundry"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "place": "game/godot/render-lab/scripts/auto_lab.gd",
@@ -236,7 +266,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-16T15:26:10.375Z",
+  "generatedAt": "2026-12-07T19:01:13.740Z",
   "limits": [
     "15 writes and 19 reads use paths built at run time and are not named here.",
     "26 writes go to places this repository does not track, so they are not listed as generated.",

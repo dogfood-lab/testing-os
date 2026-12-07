@@ -77,35 +77,42 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 2,
       "assigned": 0,
-      "changed": 1,
+      "changed": 2,
       "moved": 0,
-      "parts": 1,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 21 * * 5`), Friday at 21:41 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; 1 file changed content.",
+        "sentence": "2 files added and 2 changed content, across 3 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "c52316e31cbb086128f7cd7f22cb836ce6bee663",
-      "generatedAt": "2026-11-11T22:40:16.968Z"
+      "commit": "514d579ee042b987303b7b1a2ca8d5f69120cada",
+      "generatedAt": "2026-12-05T19:24:03.332Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
-    "Window: 180 days; a pair counts from 3 shared commits, since 3 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "fbcca92d978531224c4dbee79f5275b3dd21339e",
+  "commit": "9980ba08621de4b4f51bec9d8a1e2cedd9516d1d",
   "defaultBranch": "main",
-  "derived": "7 parts, mostly Python (28 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 2 doors; the busiest is CI, which reaches 4 parts. People run ai-eyes.",
+  "derived": "7 parts, mostly Python (29 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 3 doors; the busiest is CI, which reaches 4 parts. People run ai-eyes.",
   "doors": [
     {
       "checks": [],
@@ -130,7 +137,7 @@
         {
           "boundary": "eyes",
           "depth": 0,
-          "files": 11
+          "files": 12
         },
         {
           "boundary": "tools",
@@ -145,7 +152,7 @@
         "packages/eyes/tests/"
       ],
       "runsCount": 4,
-      "runsMore": 8,
+      "runsMore": 9,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -153,6 +160,29 @@
       "triggers": [
         "on a pull request",
         "on a push to main touching 5 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`41 21 * * 5`), Friday at 21:41 UTC",
         "or by hand"
       ]
     },
@@ -213,7 +243,7 @@
       "to": "ears"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "block": true,
@@ -235,7 +265,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-16T15:25:02.708Z",
+  "generatedAt": "2026-12-07T19:00:12.345Z",
   "limits": [
     "6 reads use paths built at run time and are not named here.",
     "3 writes and 11 reads go to a path their caller passes, not to this repository.",
@@ -263,11 +293,11 @@
   "startReason": "This path follows ai-eyes (a command people run) from its entry, since CI runs only tests and scripts that import no code here.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 33,
+  "testFiles": 34,
   "testedBy": {
     "decisions": 5,
     "ears": 4,
-    "eyes": 8,
+    "eyes": 9,
     "tools": 3
   },
   "testedCodeParts": 4,

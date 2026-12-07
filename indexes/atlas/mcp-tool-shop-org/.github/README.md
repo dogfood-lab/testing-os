@@ -1,21 +1,23 @@
 # .github: how it works
 
-Mapped at 2026-11-16 from commit 6c17449 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit eef0484 by Atlas 1.28.0.
 
 ## What this is
 
-This is the organization's profile page and the community-health files its repositories inherit. 8 parts, in JavaScript (4 files), Astro (1 file), CSS (1 file), Python (1 file), TypeScript (1 file) and shell (1 file). Work enters through 4 doors; the busiest is Org Drift Guard, which reaches 3 parts. It deploys a site to GitHub Pages. Other repositories use the Delta dependency audit action.
+This is the organization's profile page and the community-health files its repositories inherit. 8 parts, in JavaScript (4 files), Astro (1 file), CSS (1 file), Python (1 file), TypeScript (1 file) and shell (1 file). Work enters through 5 doors; the busiest is Org Drift Guard, which reaches 3 parts. It deploys a site to GitHub Pages. Other repositories use the Delta dependency audit action.
 
-## What changed since 2026-11-11 (05835d7)
+## What changed since 2026-12-06 (bf5d2d9)
 
-Nothing structural changed since 2026-11-11; 1 file changed content.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 14 * * 3`), Wednesday at 14:41 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
 1. **Org Drift Guard.** On a pull request; or by hand. Checks CODE_OF_CONDUCT.md, CONTRIBUTING.md, LICENSE and 10 more.
-2. **Docs Quality.** On a pull request touching 3 paths; on a push to main touching 3 paths; or by hand. Runs scripts/check-catalog.mjs.
+2. **Docs Quality.** On a pull request touching 5 paths; on a push to main touching 5 paths; or by hand. Runs scripts/check-catalog.mjs.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **Delta dependency audit** (an action other repositories use). Runs .github/actions/delta-audit/delta-audit.mjs.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 14 * * 3`), Wednesday at 14:41 UTC; or by hand. Runs no file this map can see.
+5. **Delta dependency audit** (an action other repositories use). Runs .github/actions/delta-audit/delta-audit.mjs.
 
 ## What happens through Org Drift Guard
 
@@ -31,6 +33,8 @@ Org Drift Guard writes nothing this map can see.
 **Docs Quality** runs scripts/check-catalog.mjs, lints Markdown with markdownlint-cli2, and checks links with lychee.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **Delta dependency audit** (an action other repositories use) runs .github/actions/delta-audit/delta-audit.mjs and runs git.
 

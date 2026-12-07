@@ -1,38 +1,36 @@
 # rnd: how it works
 
-Mapped at 2026-11-30 from commit 031a410 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 5c78c35 by Atlas 1.28.0.
 
 ## What this is
 
 The studio research bench: Markdown entries with tiered sources and checked claims, rig experiments, an instrument registry and rated catalogues, indexed and searched by the rnd CLI (Python, standard library only). (written by a person)
 
-16 parts, mostly Python (152 files), shell (30), CSS (2), HTML (2), TypeScript (2), Astro (1), JavaScript (1) and PowerShell (1). Work enters through 4 doors; the busiest is CI, which reaches 6 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run rnd.
+17 parts, mostly Python (152 files), shell (30), TypeScript (6), Astro (4), CSS (2), HTML (2), JavaScript (1) and PowerShell (1). Work enters through 5 doors; the busiest is CI, which reaches 7 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run rnd.
 
-## What changed since 2026-11-20 (0c14743)
+## What changed since 2026-12-06 (df7494e)
 
-- CHANGELOG.md is now also read by tests/test_rnd_1_3_a.py.
-- README.md is now also read by tests/test_rnd_1_3_a.py.
-- 33 files added, 1 removed and 32 changed content, across 9 parts.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 15 * * 5`), Friday at 15:41 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 15 paths; or by hand. Runs verify.sh and tests/; checks mcptoolshop_rnd/.
+1. **CI.** On a pull request to main; on a push to main touching 19 paths; or by hand. Runs mcptoolshop_rnd/__main__.py, verify.sh and tests/; checks mcptoolshop_rnd/ and rnd.cmd.
 2. **Release.** When a release is published; or by hand. Runs mcptoolshop_rnd/__init__.py and verify.sh; checks mcptoolshop_rnd/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **rnd** (a command people run). Runs mcptoolshop_rnd/cli.py.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 15 * * 5`), Friday at 15:41 UTC; or by hand. Runs no file this map can see.
+5. **rnd** (a command people run). Runs mcptoolshop_rnd/cli.py.
 
 ## What happens through CI
 
-1. The workflow runs verify.sh in the repository root and tests/ in tests; it checks mcptoolshop_rnd/ in mcptoolshop_rnd.
-2. That reaches experiments (7 files), licences (1 file) and rnd (1 file).
-3. It writes to entries/, experiments/charts/, instruments/ and site/public/charts/.
+1. The workflow runs mcptoolshop_rnd/__main__.py in mcptoolshop_rnd, verify.sh in the repository root and tests/ in tests; it checks mcptoolshop_rnd/ in mcptoolshop_rnd and rnd.cmd in the repository root.
+2. That reaches experiments (7 files), licences (1 file), rnd (1 file) and scripts (2 files).
+3. It writes to experiments/charts/ and site/public/charts/.
 4. It uploads coverage to Codecov.
 
 ## Who reads the results
 
-- **entries/** is read by experiments/embeddinggemma-2/harness/build_corpus.py, and by 2 tests.
 - **experiments/charts/** has no reader in this repository.
-- **instruments/** is read by experiments/embeddinggemma-2/harness/build_corpus.py.
 
 ## The other doors
 
@@ -40,7 +38,9 @@ The studio research bench: Markdown entries with tiered sources and checked clai
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
-**rnd** (a command people run) runs mcptoolshop_rnd/cli.py and writes to entries/ and instruments/.
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
+
+**rnd** (a command people run) runs mcptoolshop_rnd/cli.py.
 
 ## What breaks what
 
@@ -49,8 +49,9 @@ The studio research bench: Markdown entries with tiered sources and checked clai
 - **experiments** is imported only from tests, by 1 part (tests), and sits on the path of 1 door.
 - **licences** is imported only from tests, by 1 part (tests), and sits on the path of 1 door.
 - **rnd** is imported only from tests, by 1 part (tests), and sits on the path of 1 door.
+- **scripts** is imported only from tests, by 1 part (tests), and sits on the path of 1 door.
 - **experiments/natural-errors/data/** is written by experiments and read by experiments; a hand edit reaches every reader.
-- **entries/** holds files written by mcptoolshop_rnd and read by experiments and mcptoolshop_rnd, and by 2 tests; a hand edit reaches every reader.
+- **experiments/e4b/results/** is written by experiments and read by experiments, and by 1 test; a hand edit reaches every reader.
 
 the repository root holds only shell files, which this map does not read, so what uses it cannot be seen.
 
@@ -89,11 +90,10 @@ the repository root holds only shell files, which this map does not read, so whe
 
 These are candidates from names and call order, not a judgement.
 
-- **main** is exported by experiments/npu-probe/probe.py (experiments) and mcptoolshop_rnd/localbuilders/probe.py (mcptoolshop_rnd); the two look alike.
+- **main** is exported by 3 parts (experiments, mcptoolshop_rnd and scripts); with the same name in this many parts it is most likely a shared contract, not a copy.
 
 ## Generated, never hand-edited
 
-- **entries/** holds files written by mcptoolshop_rnd/cli.py, except entries/_template.md, which it reads and people write.
 - **experiments/charts/** holds files written by experiments/charts/make_charts.py.
 - **experiments/colab-golden-path/figures.json** is written by experiments/colab-golden-path/figures.py.
 - **experiments/e4b/results/** is written by experiments/e4b/extract.py.
@@ -108,31 +108,29 @@ These are candidates from names and call order, not a judgement.
 - **experiments/verifier-gold/crossfamily/blind_in.json** is written by experiments/verifier-gold/crossfamily/make_sample.py.
 - **experiments/verifier-gold/crossfamily/blind_key.json** is written by experiments/verifier-gold/crossfamily/make_sample.py.
 - **experiments/verifier-gold/crossfamily/sample.jsonl** is written by experiments/verifier-gold/crossfamily/make_sample.py.
-- **instruments/** is written by mcptoolshop_rnd/cli.py.
 - **licences/registry.json** has a block written by licences/snapshot.py.
 - **site/public/charts/** is written by experiments/charts/make_charts.py.
 - **site/public/charts/png-manifest.json** has a block written by site/scripts/render_chart_pngs.py.
 
 ## Hand-authored
 
-People write .claude/, .github/, changes/, docs/ and questions/. The data in catalogs/ and datapacks/ is written by no code this map names; 28 writes with paths built at run time may land here.
+People write .claude/, .github/, changes/, docs/, entries/, instruments/ and questions/. The data in catalogs/ and datapacks/ is written by no code this map names; 31 writes with paths built at run time may land here.
 
 ## Where to start
 
-mcptoolshop_rnd/cli.py → entries/ → experiments/embeddinggemma-2/harness/build_corpus.py
+.github/workflows/ci.yml → mcptoolshop_rnd/__main__.py → mcptoolshop_rnd/cli.py → mcptoolshop_rnd/catalog.py → mcptoolshop_rnd/frontmatter.py
 
-Read those in order to follow one run of rnd end to end. This path follows rnd (a command people run) from its entry, since CI runs only tests and checks.
+Read those in order to follow one pull request end to end.
 
 ## What this map cannot see
 
-- 12 imports could not be resolved: `experiments/data-designer/tests/test_lockdown.py` imports `egress`, which is no module on its import path and no declared dependency; `experiments/data-designer/tests/test_lockdown.py` imports `studio_lock`, which is no module on its import path and no declared dependency; `experiments/distill-ladder/make_ladder_v2.py` imports a path built at run time; and 9 more.
-- 28 writes and 36 reads use paths built at run time and are not named here.
+- 13 imports could not be resolved: `experiments/data-designer/tests/test_lockdown.py` imports `egress`, which is no module on its import path and no declared dependency; `experiments/data-designer/tests/test_lockdown.py` imports `studio_lock`, which is no module on its import path and no declared dependency; `experiments/distill-ladder/make_ladder_v2.py` imports a path built at run time; and 10 more.
+- 31 writes and 41 reads use paths built at run time and are not named here.
 - 7 writes go to places this repository does not track, so they are not listed as generated.
-- 45 writes and 140 reads go to a path their caller passes, not to this repository.
+- 37 writes and 140 reads go to a path their caller passes, not to this repository.
 - 18 reads go to the directory the command is run in, not to this repository.
-- 2 reads go to the directory the command is run in or a path their caller passes, not to this repository.
+- 3 reads go to the directory the command is run in or a path their caller passes, not to this repository.
 - 2 reads go to the home directory (.claude/), not to this repository.
-- 4 files belong to no part: scripts/colab/collect_windows.py, scripts/colab/probe.py, scripts/colab/rates.sh and 1 more.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

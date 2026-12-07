@@ -1,21 +1,23 @@
 # codecomfy-vscode: how it works
 
-Mapped at 2026-11-16 from commit c9cd98b by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit a4b91dc by Atlas 1.28.0.
 
 ## What this is
 
-9 parts, mostly TypeScript (50 files), JavaScript (5), CSS (2) and Astro (1). Work enters through 4 doors; CI and Build and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the codecomfy-vscode extension.
+9 parts, mostly TypeScript (50 files), JavaScript (5), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the codecomfy-vscode extension.
 
-## What changed since 2026-11-11 (ae5d8dc)
+## What changed since 2026-12-05 (ded0014)
 
-Nothing structural changed since 2026-11-11; 1 file changed content.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 10 * * 0`), Sunday at 10:29 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
 1. **CI.** On a pull request to main; on a push to main touching 11 paths; or by hand. Runs test/register-vscode-stub.js and test/unit/; builds src/ and test/; checks eslint.config.mjs, scripts/ and site/.
 2. **Build and Release.** When a tag matching `v*` is pushed; or by hand. Runs test/register-vscode-stub.js and test/unit/; builds src/ and test/; checks eslint.config.mjs, scripts/ and site/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **codecomfy-vscode** (the extension people install from the VS Code Marketplace). Loads src/extension.ts.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 10 * * 0`), Sunday at 10:29 UTC; or by hand. Runs no file this map can see.
+5. **codecomfy-vscode** (the extension people install from the VS Code Marketplace). Loads src/extension.ts.
 
 ## What happens through CI
 
@@ -30,6 +32,8 @@ CI writes nothing this map can see.
 **Build and Release** runs test/register-vscode-stub.js and test/unit/, builds src/ and test/, checks eslint.config.mjs, scripts/ and site/, creates a GitHub release and uploads SHA256SUMS.txt and files named at run time to the release on a tag push, and publishes to the VS Code Marketplace when run by hand.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **codecomfy-vscode** (the extension people install from the VS Code Marketplace) loads src/extension.ts.
 

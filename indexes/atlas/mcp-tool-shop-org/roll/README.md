@@ -1,25 +1,27 @@
 # roll: how it works
 
-Mapped at 2026-11-16 from commit 56b5eab by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 2733273 by Atlas 1.28.0.
 
 ## What this is
 
-8 parts, mostly TypeScript (58 files), Rust (24), CSS (2), Astro (1) and JavaScript (1). Work enters through 8 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run roll, roll-bridge and roll-mcp. People import @mcptoolshop/roll. roll is a command built from crates/roll-cli (nothing ships it).
+8 parts, mostly TypeScript (58 files), Rust (24), CSS (2), Astro (1) and JavaScript (1). Work enters through 9 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run roll, roll-bridge and roll-mcp. People import @mcptoolshop/roll. roll is a command built from crates/roll-cli (nothing ships it).
 
-## What changed since 2026-11-14 (7b58b2a)
+## What changed since 2026-12-06 (a3af380)
 
-Nothing structural changed since 2026-11-14; 13 files changed content.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`53 13 * * 3`), Wednesday at 13:53 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 2 changed content, across 2 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request; on a push touching 15 paths; or by hand. Runs crates/roll-cli/src/main.rs, src/bin.ts, crates/roll-cli/tests/ and 37 more; builds src/; checks crates/roll-cli/src/lib.rs and crates/roll-core/src/lib.rs.
 2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs tests/; builds src/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **roll** (a command built from crates/roll-cli, which nothing ships, from crates/roll-cli/Cargo.toml). Runs crates/roll-cli/src/main.rs.
-5. **@mcptoolshop/roll** (the package people import). Loads src/index.ts, src/bridge/handler.ts and src/tables/engine.ts.
-6. **roll** (a command people run, from package.json). Runs src/bin.ts.
-7. **roll-bridge** (a command people run). Runs src/bridge/server.ts.
-8. **roll-mcp** (a command people run). Runs src/mcp/server.ts.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`53 13 * * 3`), Wednesday at 13:53 UTC; or by hand. Runs no file this map can see.
+5. **roll** (a command built from crates/roll-cli, which nothing ships, from crates/roll-cli/Cargo.toml). Runs crates/roll-cli/src/main.rs.
+6. **@mcptoolshop/roll** (the package people import). Loads src/index.ts, src/bridge/handler.ts and src/tables/engine.ts.
+7. **roll** (a command people run, from package.json). Runs src/bin.ts.
+8. **roll-bridge** (a command people run). Runs src/bridge/server.ts.
+9. **roll-mcp** (a command people run). Runs src/mcp/server.ts.
 
 ## What happens through CI
 
@@ -35,6 +37,8 @@ CI writes nothing this map can see.
 **Release** runs tests/, builds src/, publishes to npm, and creates a GitHub release.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **roll** (a command built from crates/roll-cli, which nothing ships, from crates/roll-cli/Cargo.toml) runs crates/roll-cli/src/main.rs and reaches roll-core.
 
@@ -56,8 +60,8 @@ CI writes nothing this map can see.
 ## What tends to change together
 
 - **crates/roll-core/src/ast.rs** and **crates/roll-core/src/error.rs** changed together in 5 of 5 commits, inside the roll-core part.
+- **crates/roll-core/src/analyze.rs** and **crates/roll-core/tests/analyzer.rs** changed together in 7 of 8 commits, inside the roll-core part.
 - **src/bin.ts** and **src/mcp/server.ts** changed together in 7 of 8 commits, inside the src part.
-- **crates/roll-core/src/analyze.rs** and **crates/roll-core/src/lib.rs** changed together in 6 of 7 commits, inside the roll-core part.
 - **crates/roll-core/src/lib.rs** and **crates/roll-core/tests/properties.rs** changed together in 6 of 7 commits, inside the roll-core part.
 - **src/bridge/handler.ts** and **src/mcp/server.ts** changed together in 6 of 7 commits, inside the src part.
 

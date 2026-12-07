@@ -133,8 +133,13 @@
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 10,
-        "lines": 264,
+        "commits": 1,
+        "lines": 57,
+        "path": ".github/workflows/scorecard.yml"
+      },
+      {
+        "commits": 11,
+        "lines": 270,
         "path": ".github/workflows/verify.yml"
       },
       {
@@ -208,8 +213,8 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 7,
-        "lines": 126,
+        "commits": 8,
+        "lines": 134,
         "path": "atlas/README.md"
       },
       {
@@ -218,18 +223,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 7,
-        "lines": 286,
+        "commits": 8,
+        "lines": 304,
         "path": "atlas/page.json"
       },
       {
-        "commits": 7,
-        "lines": 19432,
+        "commits": 8,
+        "lines": 19473,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 7,
-        "lines": 9223,
+        "commits": 8,
+        "lines": 9640,
         "path": "atlas/structure.json"
       },
       {
@@ -9568,8 +9573,8 @@
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 4,
-        "lines": 13876,
+        "commits": 5,
+        "lines": 15778,
         "path": "site/package-lock.json"
       },
       {
@@ -9678,9 +9683,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-11-16T15:22:46.602Z",
+  "generatedAt": "2026-12-07T18:58:12.715Z",
   "generatedFrom": {
-    "commit": "534a7fb27aefeaf7686cc68591947670ab7920c0"
+    "commit": "880e0111bc3b759fececc75bdf44c5ad64055c36"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -9690,7 +9695,78 @@
     "namesLeftOut": {},
     "namesLeftOutOmitted": 0
   },
-  "pairs": [],
+  "pairs": [
+    {
+      "a": ".github/workflows/verify.yml",
+      "b": "atlas/README.md",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": ".github/workflows/verify.yml",
+      "b": "atlas/page.json",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": ".github/workflows/verify.yml",
+      "b": "atlas/statistics.json",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": ".github/workflows/verify.yml",
+      "b": "atlas/structure.json",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/page.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/statistics.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/statistics.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/statistics.json",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    }
+  ],
   "parameters": {
     "appliedChangesetLimit": 50,
     "changeset": 50,
@@ -9701,16 +9777,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-11-11T20:04:38-05:00",
-    "inScopeFiles": 1910,
+    "headDate": "2026-12-07T09:36:16-05:00",
+    "inScopeFiles": 1911,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 10,
+    "qualifyingCommits": 13,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-05-16T01:04:38.000Z",
+    "since": "2026-06-10T14:36:16.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

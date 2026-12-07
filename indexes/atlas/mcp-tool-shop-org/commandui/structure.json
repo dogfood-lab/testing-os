@@ -260,7 +260,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "945c4c66fc6f8a4a27893d7cc5a4fd1945b6cbc0bc1f71fd652d7b7fc8dd1580",
+          "hash": "bce94987fd65a817a0124d70b73ccee29a6e889fdf97897f3a698274ab7979bb",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -270,6 +270,10 @@
         {
           "hash": "6f0d495d64bc335af45c222461d4889a393fcbdce7b6ee5863a84e11cb65392e",
           "path": ".github/workflows/release-desktop.yml"
+        },
+        {
+          "hash": "be60246dae5f10da7fc757ae994b6c4f968ff12acb324a112ad5616d4727d475",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -942,7 +946,7 @@
           "path": "apps/desktop/index.html"
         },
         {
-          "hash": "fe6b9227008949658e7929df98556a541650fadc6e06734679aaabd6660f63b9",
+          "hash": "d0a43e056a0db330bb3f825248ec0c2529676515d730b463e8090251fe5fe042",
           "path": "apps/desktop/package.json"
         },
         {
@@ -974,7 +978,7 @@
           "path": "apps/desktop/src-tauri/Cargo.lock"
         },
         {
-          "hash": "360c181a74fb7b5b2d4e3262630beae75dbe0764c56db7877589beb28e5af447",
+          "hash": "7b1cee7b3c29f2f8a92447c121fa15a21cadc9803d311e8f8e2270f14b8bf6d5",
           "path": "apps/desktop/src-tauri/Cargo.toml"
         },
         {
@@ -1494,7 +1498,7 @@
           "path": "apps/desktop/src-tauri/src/types/mod.rs"
         },
         {
-          "hash": "37076e0671b7701d27912c0a5faaf4cbf9ba71e1703a77bdd87a6c2af383c218",
+          "hash": "797a87e3e3303833e15309d139847afa73fd79877b607ccdb786a8ea3bf61a15",
           "path": "apps/desktop/src-tauri/tauri.conf.json"
         },
         {
@@ -8063,7 +8067,7 @@
           "sequences": []
         },
         {
-          "hash": "4cade09e282f42f9032659e7d2acf7df7d027259d1536c1fadaf4a6c076f04a6",
+          "hash": "d51bc1bb450e09ce422f414ac0ba4a630f434a9183705421fc9b8996cd5f83dc",
           "path": "packaging/msix/AppxManifest.xml"
         },
         {
@@ -8250,7 +8254,7 @@
           "path": ".prettierignore"
         },
         {
-          "hash": "80eaebf6893805a9fdfd3ae777fb69bc3895871164feec8f2556f67763a30ec3",
+          "hash": "3b998e569619e325266f1567c427f46e650dfefa18dde13b979b67da1e6ec5ce",
           "path": "CHANGELOG.md"
         },
         {
@@ -8314,15 +8318,15 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "b8fefdebfa94e4f3691243c2b317942f91329db0e1d16366f642fb4d1ccd73ac",
+          "hash": "af3dc60f5229498a6a5b3640e37a3ac3299d855c3a0c630f79dd4beeb321d42b",
           "path": "package.json"
         },
         {
-          "hash": "f3fa31eaf6375804ab855a4dfcf31664429af73f9781353f55d6f754cce500ba",
+          "hash": "cbab6c8a9890d135743dbc6880549a4fe8319a467e16358f295c719277194842",
           "path": "pnpm-lock.yaml"
         },
         {
-          "hash": "c684193ab87b4a9e73614d5676c19653d36fb39bf8993bcd455f2e5175d085a9",
+          "hash": "996958be9f026ec375e0065ec8a81aa58aea56dee778ab94d52770ecd1af2524",
           "path": "pnpm-workspace.yaml"
         },
         {
@@ -9166,7 +9170,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "879b119da80a5792a7bc7d40eea751d7c87ad60f00e00ee3859fd7bd9e268bfb",
+          "hash": "57c093139453db3f2935185ab209b1c677c085b40f4e62191e24830a9dad8fe4",
           "path": "site/package-lock.json"
         },
         {
@@ -10987,6 +10991,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "37 9 * * 3",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "file": "apps/console/Cargo.toml",
       "kind": "command",
       "landings": [],
@@ -11172,10 +11245,10 @@
       "to": "domain"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "1eb0e02bf2e4a88fb7964a353c3329aefbb0bf0b",
-    "tracked": 465
+    "commit": "be282ca3ff94b1cf35be6a5a20bcb0fafe520f5e",
+    "tracked": 466
   },
   "landings": [
     {
@@ -11548,7 +11621,7 @@
       "private": true,
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "name": "commandui",
@@ -11556,7 +11629,7 @@
       "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "name": "@commandui/api-contract",
@@ -12008,7 +12081,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.3",
-      "version": "7.3.3",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -12022,6 +12095,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],

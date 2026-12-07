@@ -1,0 +1,215 @@
+{
+  "authored": [
+    ".github/",
+    "requirements/"
+  ],
+  "breaks": [
+    {
+      "doors": 1,
+      "importedBy": [
+        "fuzz"
+      ],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "root",
+      "partLabel": "the repository root"
+    },
+    {
+      "doors": 1,
+      "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "fuzz",
+      "partLabel": "fuzz"
+    }
+  ],
+  "changes": {
+    "fileCounts": {
+      "added": 0,
+      "assigned": 0,
+      "changed": 0,
+      "moved": 0,
+      "parts": 0,
+      "removed": 0,
+      "unassigned": 0
+    },
+    "items": [
+      {
+        "kind": "counts",
+        "sentence": "Nothing structural changed since 2026-12-07; no file changed.",
+        "subjects": []
+      }
+    ],
+    "since": {
+      "commit": "199e49c59eb275d886ad26d3a661108369dd6566",
+      "generatedAt": "2026-12-07T18:17:30.673Z"
+    },
+    "unchanged": true
+  },
+  "changesTogether": [],
+  "changesTogetherNote": [
+    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
+  ],
+  "changesTogetherWithTests": 0,
+  "commit": "b589e02fde69472f1d3f3bc234a79231e8c91013",
+  "defaultBranch": "main",
+  "derived": "5 parts, mostly Python (11 files). Work enters through 4 doors; the busiest is CI, which reaches 3 parts.",
+  "doors": [
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/ci.yml",
+      "id": ".github/workflows/ci.yml",
+      "landings": [],
+      "name": "CI",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 2
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 1,
+          "files": 5
+        },
+        {
+          "boundary": "root",
+          "depth": 1,
+          "files": 4
+        }
+      ],
+      "runs": [
+        "tests/"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [
+        "on a pull request to main except when only **/*.md changes",
+        "on a push to main except when only **/*.md changes",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/atlas.yml",
+      "id": ".github/workflows/atlas.yml",
+      "landings": [],
+      "name": "Atlas",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [
+        "on a pull request to main except when only **/*.md changes",
+        "on a push to main except when only **/*.md changes",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/fuzz.yml",
+      "id": ".github/workflows/fuzz.yml",
+      "landings": [],
+      "name": "Fuzz",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [
+        "by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`53 6 * * 0`), Sunday at 06:53 UTC",
+        "or by hand"
+      ]
+    }
+  ],
+  "duplicates": [],
+  "duplicatesLead": null,
+  "duplicatesNote": [],
+  "edges": [
+    {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "root"
+    }
+  ],
+  "engine": "1.28.0",
+  "generated": [],
+  "generatedAt": "2026-12-07T19:01:15.789Z",
+  "limits": [
+    "1 write and 1 read use paths built at run time and are not named here.",
+    "10 writes and 1 read go to a path their caller passes, not to this repository.",
+    "5 writes go to a temporary directory, not to this repository.",
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
+  ],
+  "mainDoor": ".github/workflows/ci.yml",
+  "partLabels": {
+    ".github": ".github",
+    "fuzz": "fuzz",
+    "requirements": "requirements",
+    "root": "the repository root",
+    "tests": "tests"
+  },
+  "parts": 5,
+  "readers": [],
+  "repo": "mcp-tool-shop-org/sprite-foundry-2p5d",
+  "sequences": [],
+  "startDoor": ".github/workflows/ci.yml",
+  "startHere": [
+    ".github/workflows/ci.yml",
+    "fuzz/fuzz_common.py"
+  ],
+  "summary": null,
+  "summaryFrom": null,
+  "testFiles": 2,
+  "testedBy": {
+    "root": 2
+  },
+  "testedCodeParts": 1,
+  "unnamedWrites": 1,
+  "unread": [],
+  "unreadFiles": 0,
+  "unreadNote": [],
+  "untested": [],
+  "untestedNote": [],
+  "written": 0
+}

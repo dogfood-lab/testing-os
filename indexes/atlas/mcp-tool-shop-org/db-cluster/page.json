@@ -69,35 +69,82 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 3,
       "assigned": 0,
-      "changed": 2,
+      "changed": 25,
       "moved": 0,
-      "parts": 1,
+      "parts": 7,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI's push trigger now also names `**/*.md` and `LICENSE`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also runs test/mcp-tool-hints-complete.test.ts and test/wave-b2-cli-defects-regression.test.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "test/mcp-tool-hints-complete.test.ts",
+          "test/wave-b2-cli-defects-regression.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release Gate now also runs test/mcp-tool-hints-complete.test.ts and test/wave-b2-cli-defects-regression.test.ts.",
+        "subjects": [
+          ".github/workflows/release-gate.yml",
+          "test/mcp-tool-hints-complete.test.ts",
+          "test/wave-b2-cli-defects-regression.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 2 more changes to doors.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; 2 files changed content.",
+        "sentence": "3 files added and 25 changed content, across 7 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "0ae53ee4dcc9e908b83f0184a8777b3857cb8403",
-      "generatedAt": "2026-11-11T22:15:05.580Z"
+      "commit": "f1d70e16d862ab683a47216db7f96cb7b06c77f2",
+      "generatedAt": "2026-12-05T19:44:41.594Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
-  "changesTogether": [],
+  "changesTogether": [
+    {
+      "a": "src/cli.ts",
+      "b": "test/wave-c1-tests-exit-codes.test.ts",
+      "either": 6,
+      "partLabels": [
+        "src",
+        "test"
+      ],
+      "parts": [
+        "src",
+        "test"
+      ],
+      "relation": "b-imports-a",
+      "shared": 5
+    }
+  ],
   "changesTogetherNote": [
+    "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "a9604ffe7d958d9571318e864903c06174349787",
+  "commit": "600cf02c0013ecaf9d3a4bc359edbe79f106c966",
   "defaultBranch": "main",
-  "derived": "13 parts, mostly TypeScript (291 files), JavaScript (17), CSS (2), Astro (1) and HTML (1). Work enters through 9 doors; CI and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run db-cluster and db-cluster-mcp. People import @mcptoolshop/db-cluster.",
+  "derived": "13 parts, mostly TypeScript (293 files), JavaScript (17), CSS (2), Astro (1) and HTML (1). Work enters through 10 doors; CI and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run db-cluster and db-cluster-mcp. People import @mcptoolshop/db-cluster.",
   "doors": [
     {
       "builds": [
@@ -132,7 +179,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 161
+          "files": 163
         },
         {
           "boundary": "dashboard",
@@ -201,6 +248,7 @@
         "test/install-smoke.test.ts",
         "test/kernel-errors-contract.test.ts",
         "test/kernel.test.ts",
+        "test/mcp-tool-hints-complete.test.ts",
         "test/merge-child-coverage.test.ts",
         "test/path-traversal.test.ts",
         "test/phase10-proof.test.ts",
@@ -255,6 +303,7 @@
         "test/wave-b1-kernel-regression.test.ts",
         "test/wave-b1-stores-regression.test.ts",
         "test/wave-b1-surface-regression.test.ts",
+        "test/wave-b2-cli-defects-regression.test.ts",
         "test/wave-c1-cidocs-regression.test.ts",
         "test/wave-c1-fixup-regression.test.ts",
         "test/wave-c1-kernel-regression.test.ts",
@@ -303,15 +352,15 @@
         "test/wave6-policy-proof.test.ts",
         "test/wave6-proof.test.ts"
       ],
-      "runsCount": 161,
-      "runsMore": 158,
+      "runsCount": 163,
+      "runsMore": 160,
       "sends": [
         "uploads coverage to Codecov"
       ],
       "stages": [],
       "triggers": [
         "on a pull request",
-        "on a push",
+        "on a push except when only **/*.md or LICENSE change",
         "or by hand"
       ],
       "untracked": "examples/dogfood-project-memory/.db-cluster, which is not tracked"
@@ -344,7 +393,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 161
+          "files": 163
         },
         {
           "boundary": "dashboard",
@@ -417,6 +466,7 @@
         "test/install-smoke.test.ts",
         "test/kernel-errors-contract.test.ts",
         "test/kernel.test.ts",
+        "test/mcp-tool-hints-complete.test.ts",
         "test/merge-child-coverage.test.ts",
         "test/path-traversal.test.ts",
         "test/phase10-proof.test.ts",
@@ -471,6 +521,7 @@
         "test/wave-b1-kernel-regression.test.ts",
         "test/wave-b1-stores-regression.test.ts",
         "test/wave-b1-surface-regression.test.ts",
+        "test/wave-b2-cli-defects-regression.test.ts",
         "test/wave-c1-cidocs-regression.test.ts",
         "test/wave-c1-fixup-regression.test.ts",
         "test/wave-c1-kernel-regression.test.ts",
@@ -519,15 +570,16 @@
         "test/wave6-policy-proof.test.ts",
         "test/wave6-proof.test.ts"
       ],
-      "runsCount": 160,
-      "runsMore": 157,
+      "runsCount": 162,
+      "runsMore": 159,
       "sends": [
         "publishes to npm",
         "creates a GitHub release"
       ],
       "stages": [],
       "triggers": [
-        "when a tag matching `v*` is pushed"
+        "when a tag matching `v*` is pushed",
+        "or by hand"
       ],
       "untracked": "examples/dogfood-project-memory/.db-cluster, which is not tracked"
     },
@@ -557,7 +609,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 161
+          "files": 163
         },
         {
           "boundary": "dashboard",
@@ -630,6 +682,7 @@
         "test/install-smoke.test.ts",
         "test/kernel-errors-contract.test.ts",
         "test/kernel.test.ts",
+        "test/mcp-tool-hints-complete.test.ts",
         "test/merge-child-coverage.test.ts",
         "test/path-traversal.test.ts",
         "test/phase10-proof.test.ts",
@@ -684,6 +737,7 @@
         "test/wave-b1-kernel-regression.test.ts",
         "test/wave-b1-stores-regression.test.ts",
         "test/wave-b1-surface-regression.test.ts",
+        "test/wave-b2-cli-defects-regression.test.ts",
         "test/wave-c1-cidocs-regression.test.ts",
         "test/wave-c1-fixup-regression.test.ts",
         "test/wave-c1-kernel-regression.test.ts",
@@ -732,12 +786,12 @@
         "test/wave6-policy-proof.test.ts",
         "test/wave6-proof.test.ts"
       ],
-      "runsCount": 165,
-      "runsMore": 162,
+      "runsCount": 167,
+      "runsMore": 164,
       "sends": [],
       "stages": [],
       "triggers": [
-        "on a push to main",
+        "on a push to main except when only **/*.md, .gitignore or LICENSE change",
         "when a tag matching `v*` is pushed",
         "or by hand"
       ],
@@ -863,6 +917,29 @@
       "checks": [],
       "checksCount": 0,
       "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`29 5 * * 6`), Saturday at 05:29 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
       "file": "package.json",
       "id": "package.json#@mcptoolshop/db-cluster",
       "kind": "package",
@@ -971,9 +1048,9 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-11-30T18:41:49.952Z",
+  "generatedAt": "2026-12-07T18:49:52.931Z",
   "limits": [
     "17 imports could not be resolved: `dashboard/lib/apply-redaction.d.ts` imports `../../dist/dashboard/dashboard-model.js`, which a build generates; `examples/agent-safe-app-db/index.ts` imports `@mcptoolshop/db-cluster/policy`, which a build generates, twice; `examples/agent-safe-app-db/index.ts` imports `@mcptoolshop/db-cluster/sdk`, which a build generates; and 13 more.",
     "5 writes and 14 reads use paths built at run time and are not named here.",
@@ -1015,12 +1092,12 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 175,
+  "testFiles": 177,
   "testedBy": {
     "dashboard": 3,
     "examples": 0,
     "scripts": 18,
-    "src": 154
+    "src": 156
   },
   "testedCodeParts": 4,
   "unnamedWrites": 5,

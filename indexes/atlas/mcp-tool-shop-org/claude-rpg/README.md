@@ -1,22 +1,25 @@
 # claude-rpg: how it works
 
-Mapped at 2026-11-23 from commit ea46c5a by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit b7ad911 by Atlas 1.28.0.
 
 ## What this is
 
-8 parts, mostly TypeScript (218 files), JavaScript (3), CSS (2) and Astro (1). Work enters through 5 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-rpg. People import @mcptoolshop/claude-rpg.
+8 parts, mostly TypeScript (218 files), JavaScript (3), CSS (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-rpg. People import @mcptoolshop/claude-rpg.
 
-## What changed since 2026-11-19 (8e8531c)
+## What changed since 2026-12-05 (5779d6c)
 
-Nothing structural changed since 2026-11-19; 5 files changed content.
+- Release now also starts by hand.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`47 12 * * 6`), Saturday at 12:47 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 4 changed content, across 2 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request; on a push touching 14 paths; or by hand. Runs src/action-interpreter.test.ts, src/bin-defenses.test.ts, src/character/builder.test.ts and 118 more; checks src/ and test/. On a pull request, it also runs scripts/check-critical-coverage.mjs.
-2. **Release.** When a tag matching `v*` is pushed. Runs src/action-interpreter.test.ts, src/bin-defenses.test.ts, src/character/builder.test.ts and 118 more; builds src/.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs src/action-interpreter.test.ts, src/bin-defenses.test.ts, src/character/builder.test.ts and 118 more; builds src/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **@mcptoolshop/claude-rpg** (the package people import). Loads src/index.ts.
-5. **claude-rpg** (a command people run). Runs src/bin.ts.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`47 12 * * 6`), Saturday at 12:47 UTC; or by hand. Runs no file this map can see.
+5. **@mcptoolshop/claude-rpg** (the package people import). Loads src/index.ts.
+6. **claude-rpg** (a command people run). Runs src/bin.ts.
 
 ## What happens through CI
 
@@ -35,6 +38,8 @@ Nothing structural changed since 2026-11-19; 5 files changed content.
 **Release** runs src/action-interpreter.test.ts, src/bin-defenses.test.ts, src/character/builder.test.ts and 118 more, builds src/, reaches scripts, writes to dogfood/tuning/matrix-*.json, publishes to npm, and creates a GitHub release.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **@mcptoolshop/claude-rpg** (the package people import) loads src/index.ts.
 

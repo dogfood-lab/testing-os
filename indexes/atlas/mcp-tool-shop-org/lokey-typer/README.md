@@ -1,22 +1,24 @@
 # lokey-typer: how it works
 
-Mapped at 2026-11-16 from commit bbe2cb1 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 3dac5dc by Atlas 1.28.0.
 
 ## What this is
 
 LoKey Typer is a calm typing practice app: a browser client, a Windows shell for the Store package, and ambient audio that stays on the device. (written by a person)
 
-12 parts, mostly TypeScript (88 files), JavaScript (16), Python (9), C# (7), HTML (4) and CSS (3). Work enters through 3 doors; the busiest is CI, which reaches 6 parts. It publishes a container image. It deploys a site to GitHub Pages.
+12 parts, mostly TypeScript (88 files), JavaScript (16), Python (9), C# (7), HTML (4) and CSS (3). Work enters through 4 doors; the busiest is CI, which reaches 6 parts. It publishes a container image. It deploys a site to GitHub Pages.
 
-## What changed since 2026-11-13 (4390910)
+## What changed since 2026-12-05 (aa0a2df)
 
-Nothing structural changed since 2026-11-13; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 12 * * 2`), Tuesday at 12:41 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
 1. **CI.** On a pull request touching 18 paths; on a push touching 18 paths; or by hand. Runs scripts/qaAmbientAssets.mjs, scripts/qaSoundDesignManifesto.mjs, scripts/validatePhase2Content.mjs and 89 more; builds desktop/LoKeyTyper.sln; checks scripts/audio/check_bed_policy.py, scripts/audio/check_loudness.py, scripts/audio/check_spectrum.py and 1 more.
 2. **Deploy to GitHub Pages.** On a push to main touching 11 paths; or by hand. Runs scripts/qaAmbientAssets.mjs, scripts/qaSoundDesignManifesto.mjs, scripts/validatePhase2Content.mjs and 89 more; checks scripts/audio/check_bed_policy.py, scripts/audio/check_loudness.py, scripts/audio/check_spectrum.py and 1 more.
 3. **Docker.** When a release is published; or by hand. Runs site/astro.config.mjs, site/src/, src/ and 1 more; packs docker/nginx.conf, package-lock.json, package.json and 2 more into an image.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 12 * * 2`), Tuesday at 12:41 UTC; or by hand. Runs no file this map can see.
 
 ## What happens through CI
 
@@ -32,6 +34,8 @@ CI writes nothing this map can see.
 **Deploy to GitHub Pages** runs scripts/qaAmbientAssets.mjs, scripts/qaSoundDesignManifesto.mjs, scripts/validatePhase2Content.mjs and 89 more, checks scripts/audio/check_bed_policy.py, scripts/audio/check_loudness.py, scripts/audio/check_spectrum.py and 1 more, and deploys the site.
 
 **Docker** runs site/astro.config.mjs, site/src/, src/ and 1 more, packs docker/nginx.conf, package-lock.json, package.json and 2 more into an image, and publishes a container image.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 ## What breaks what
 

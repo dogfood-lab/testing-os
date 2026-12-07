@@ -194,14 +194,19 @@
         "path": ".cargo/audit.toml"
       },
       {
-        "commits": 7,
-        "lines": 101,
+        "commits": 9,
+        "lines": 122,
         "path": ".github/workflows/ci.yml"
       },
       {
         "commits": 1,
         "lines": 50,
         "path": ".github/workflows/pages.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 57,
+        "path": ".github/workflows/scorecard.yml"
       },
       {
         "commits": 4,
@@ -214,8 +219,8 @@
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 6,
-        "lines": 4558,
+        "commits": 7,
+        "lines": 4562,
         "path": "Cargo.lock"
       },
       {
@@ -289,8 +294,8 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 4,
-        "lines": 274,
+        "commits": 6,
+        "lines": 297,
         "path": "atlas/README.md"
       },
       {
@@ -299,18 +304,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 4,
-        "lines": 1149,
+        "commits": 6,
+        "lines": 1234,
         "path": "atlas/page.json"
       },
       {
-        "commits": 4,
-        "lines": 2059,
+        "commits": 6,
+        "lines": 2143,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 4,
-        "lines": 5800,
+        "commits": 6,
+        "lines": 6102,
         "path": "atlas/structure.json"
       },
       {
@@ -709,8 +714,8 @@
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 1,
-        "lines": 6112,
+        "commits": 2,
+        "lines": 8075,
         "path": "site/package-lock.json"
       },
       {
@@ -804,9 +809,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-11-23T17:39:52.220Z",
+  "generatedAt": "2026-12-07T18:59:53.598Z",
   "generatedFrom": {
-    "commit": "ce54e55efc0cc3e2d4125c3b3c3f9497b271204b"
+    "commit": "140f587989ac5e8ed7193e420de860bf7026331a"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -817,6 +822,76 @@
     "namesLeftOutOmitted": 0
   },
   "pairs": [
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/README.md",
+      "either": 8,
+      "shared": 4,
+      "strength": 0.5
+    },
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/page.json",
+      "either": 8,
+      "shared": 4,
+      "strength": 0.5
+    },
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/statistics.json",
+      "either": 8,
+      "shared": 4,
+      "strength": 0.5
+    },
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/structure.json",
+      "either": 8,
+      "shared": 4,
+      "strength": 0.5
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/page.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/statistics.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/statistics.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/statistics.json",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
     {
       "a": "crates/runforge-core/src/bench.rs",
       "b": "crates/runforge-core/src/ledger.rs",
@@ -861,7 +936,7 @@
     }
   ],
   "parameters": {
-    "appliedChangesetLimit": 30.25,
+    "appliedChangesetLimit": 30.5,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -870,16 +945,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-11-23T07:45:59-05:00",
-    "inScopeFiles": 121,
+    "headDate": "2026-12-07T11:39:59-05:00",
+    "inScopeFiles": 122,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 40,
+    "qualifyingCommits": 44,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-05-27T12:45:59.000Z",
+    "since": "2026-06-10T16:39:59.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

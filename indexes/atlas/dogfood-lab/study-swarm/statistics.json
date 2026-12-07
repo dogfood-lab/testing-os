@@ -51,7 +51,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "bin",
-      "qualifyingSourceCommits": 11,
+      "qualifyingSourceCommits": 10,
       "rebaseline": null
     },
     {
@@ -101,7 +101,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 9,
+      "qualifyingSourceCommits": 8,
       "rebaseline": null
     },
     {
@@ -117,7 +117,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 4,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     }
   ],
@@ -130,23 +130,23 @@
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 4,
-        "lines": 70,
+        "commits": 3,
+        "lines": 62,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 9,
+        "commits": 8,
         "lines": 121,
         "path": ".github/workflows/release.yml"
       },
       {
-        "commits": 4,
+        "commits": 3,
         "lines": 18,
         "path": ".gitignore"
       },
       {
-        "commits": 43,
-        "lines": 235,
+        "commits": 40,
+        "lines": 231,
         "path": "CHANGELOG.md"
       },
       {
@@ -160,53 +160,53 @@
         "path": "PROTOCOL.md"
       },
       {
-        "commits": 22,
+        "commits": 21,
         "lines": 358,
         "path": "README.es.md"
       },
       {
-        "commits": 20,
-        "lines": 460,
+        "commits": 19,
+        "lines": 406,
         "path": "README.fr.md"
       },
       {
-        "commits": 20,
-        "lines": 414,
+        "commits": 19,
+        "lines": 376,
         "path": "README.hi.md"
       },
       {
-        "commits": 22,
+        "commits": 21,
         "lines": 450,
         "path": "README.it.md"
       },
       {
-        "commits": 20,
+        "commits": 19,
         "lines": 458,
         "path": "README.ja.md"
       },
       {
-        "commits": 23,
-        "lines": 226,
+        "commits": 19,
+        "lines": 218,
         "path": "README.md"
       },
       {
-        "commits": 22,
+        "commits": 21,
         "lines": 386,
         "path": "README.pt-BR.md"
       },
       {
-        "commits": 20,
-        "lines": 442,
+        "commits": 19,
+        "lines": 396,
         "path": "README.zh.md"
       },
       {
-        "commits": 9,
-        "lines": 63,
+        "commits": 8,
+        "lines": 47,
         "path": "SECURITY.md"
       },
       {
-        "commits": 6,
-        "lines": 120,
+        "commits": 4,
+        "lines": 78,
         "path": "SHIP_GATE.md"
       },
       {
@@ -240,8 +240,8 @@
         "path": "atlas/structure.json"
       },
       {
-        "commits": 25,
-        "lines": 2215,
+        "commits": 24,
+        "lines": 2205,
         "path": "bin/study-swarm.mjs"
       },
       {
@@ -290,13 +290,13 @@
         "path": "examples/study-swarm-v1_1.dispatch.md"
       },
       {
-        "commits": 9,
-        "lines": 67,
+        "commits": 8,
+        "lines": 63,
         "path": "package.json"
       },
       {
-        "commits": 21,
-        "lines": 1065,
+        "commits": 20,
+        "lines": 995,
         "path": "scripts/smoke.mjs"
       },
       {
@@ -335,23 +335,23 @@
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
-        "commits": 2,
-        "lines": 51,
+        "commits": 1,
+        "lines": 49,
         "path": "site/src/content/docs/handbook/research-grounding.md"
       },
       {
-        "commits": 15,
-        "lines": 187,
+        "commits": 12,
+        "lines": 173,
         "path": "site/src/content/docs/handbook/running-it.md"
       },
       {
-        "commits": 5,
-        "lines": 69,
+        "commits": 4,
+        "lines": 67,
         "path": "site/src/content/docs/handbook/the-protocol.md"
       },
       {
-        "commits": 5,
-        "lines": 48,
+        "commits": 4,
+        "lines": 46,
         "path": "site/src/content/docs/handbook/verification-gate.md"
       },
       {
@@ -360,8 +360,8 @@
         "path": "site/src/pages/index.astro"
       },
       {
-        "commits": 9,
-        "lines": 107,
+        "commits": 8,
+        "lines": 101,
         "path": "site/src/site-config.ts"
       },
       {
@@ -383,9 +383,9 @@
   },
   "confidence": {
     "level": "low",
-    "reason": "fewer than 25 source files reach 10 revisions in the window"
+    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-10-19T12:27:34.032Z",
+  "generatedAt": "2026-12-07T18:42:52.036Z",
   "generatedFrom": {
     "commit": "f5a37fa55f11d1557d7f9a3e839273bbdfb2444b"
   },
@@ -548,9 +548,9 @@
     {
       "a": "bin/study-swarm.mjs",
       "b": "scripts/smoke.mjs",
-      "either": 11,
-      "shared": 9,
-      "strength": 0.818182
+      "either": 10,
+      "shared": 8,
+      "strength": 0.8
     }
   ],
   "parameters": {
@@ -562,12 +562,12 @@
     "fallenShared": 3,
     "floor": "fallen",
     "floorHeld": false,
-    "floorTrigger": "revision-depth",
+    "floorTrigger": "both",
     "headDate": "2026-10-01T13:06:36-07:00",
     "inScopeFiles": 51,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 31,
+    "qualifyingCommits": 26,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,

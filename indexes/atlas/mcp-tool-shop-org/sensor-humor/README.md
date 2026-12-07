@@ -1,26 +1,31 @@
 # sensor-humor: how it works
 
-Mapped at 2026-11-16 from commit c83739a by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 2a09ec3 by Atlas 1.28.0.
 
 ## What this is
 
-8 parts, mostly TypeScript (86 files), JavaScript (3), CSS (2), Astro (1), Python (1) and shell (1). Work enters through 5 doors; the busiest is Release, which reaches 4 parts. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run sensor-humor.
+8 parts, mostly TypeScript (87 files), JavaScript (3), CSS (2), Astro (1), Python (1) and shell (1). Work enters through 6 doors; the busiest is Release, which reaches 4 parts. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run sensor-humor.
 
-## What changed since 2026-11-11 (aaaa903)
+## What changed since 2026-12-05 (72165f4)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- CI now also runs tests/tool-annotations.test.ts.
+- Release now also starts by hand.
+- Release now also runs tests/tool-annotations.test.ts.
+- And 1 more change to a door.
+- 2 files added and 6 changed content, across 4 parts.
 
 ## What comes in
 
-1. **Release.** When a tag matching `v*` is pushed. Runs scripts/check-pack.mjs, src/index.ts, tests/capture.test.ts and 25 more; builds src/; packs package-lock.json, package.json, tsconfig.build.json and 1 more into an image.
-2. **CI.** On a pull request; on a push touching 13 paths; or by hand. Runs scripts/check-pack.mjs, tests/capture.test.ts, tests/character-voice-schema.test.ts and 24 more; builds src/.
+1. **Release.** When a tag matching `v*` is pushed; or by hand. Runs scripts/check-pack.mjs, src/index.ts, tests/capture.test.ts and 26 more; builds src/; packs package-lock.json, package.json, tsconfig.build.json and 1 more into an image.
+2. **CI.** On a pull request; on a push touching 13 paths; or by hand. Runs scripts/check-pack.mjs, tests/capture.test.ts, tests/character-voice-schema.test.ts and 25 more; builds src/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **@mcptoolshop/sensor-humor** (the package's entry, which runs the command sensor-humor; it is not a library). Loads src/index.ts.
-5. **sensor-humor** (a command people run). Runs src/index.ts.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 7 * * 4`), Thursday at 07:29 UTC; or by hand. Runs no file this map can see.
+5. **@mcptoolshop/sensor-humor** (the package's entry, which runs the command sensor-humor; it is not a library). Loads src/index.ts.
+6. **sensor-humor** (a command people run). Runs src/index.ts.
 
 ## What happens through Release
 
-1. The workflow runs scripts/check-pack.mjs in scripts, src/index.ts in src, and 26 files in tests; it builds src/ in src; it packs 4 files in the repository root into an image.
+1. The workflow runs scripts/check-pack.mjs in scripts, src/index.ts in src, and 27 files in tests; it builds src/ in src; it packs 4 files in the repository root into an image.
 2. It publishes to npm and a container image.
 3. It creates a GitHub release.
 
@@ -30,9 +35,11 @@ Release writes nothing this map can see.
 
 ## The other doors
 
-**CI** runs scripts/check-pack.mjs, tests/capture.test.ts, tests/character-voice-schema.test.ts and 24 more, builds src/, uploads coverage to Codecov, and scans for secrets with TruffleHog.
+**CI** runs scripts/check-pack.mjs, tests/capture.test.ts, tests/character-voice-schema.test.ts and 25 more, builds src/, uploads coverage to Codecov, and scans for secrets with TruffleHog.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **@mcptoolshop/sensor-humor** (the package's entry, which runs the command sensor-humor; it is not a library) loads src/index.ts.
 
@@ -46,17 +53,17 @@ Release writes nothing this map can see.
 
 ## What tends to change together
 
-- **src/tools/heckle.ts** and **src/tools/roast.ts** changed together in 8 of 10 commits, inside the src part.
-- **src/ollama.ts** and **src/tools/catchphrase.ts** changed together in 7 of 9 commits, inside the src part.
-- **src/tools/catchphrase.ts** and **src/tools/roast.ts** changed together in 7 of 9 commits, inside the src part.
-- **src/ollama.ts** and **src/tools/comic_timing.ts** changed together in 8 of 11 commits, inside the src part.
-- **src/tools/comic_timing.ts** and **src/tools/roast.ts** changed together in 8 of 11 commits, inside the src part.
+- **src/tools/heckle.ts** and **src/tools/roast.ts** changed together in 7 of 8 commits, inside the src part.
+- **src/ollama.ts** and **src/tools/catchphrase.ts** changed together in 6 of 7 commits, inside the src part.
+- **src/ollama.ts** and **src/tools/comic_timing.ts** changed together in 7 of 9 commits, inside the src part.
+- **src/tools/catchphrase.ts** and **src/tools/roast.ts** changed together in 6 of 8 commits, inside the src part.
+- **src/tools/heckle.ts** and **src/types.ts** changed together in 5 of 7 commits, inside the src part.
 
-3 files changed together with their own tests, as expected.
+2 files changed together with their own tests, as expected.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
-Window: 180 days; a pair counts from 3 shared commits, since 3 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 

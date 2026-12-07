@@ -1,21 +1,23 @@
 # runforge-vscode: how it works
 
-Mapped at 2026-11-30 from commit 6cdb8cd by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 224d686 by Atlas 1.28.0.
 
 ## What this is
 
-10 parts, mostly TypeScript (90 files), Python (45), JavaScript (3), CSS (2) and Astro (1). Work enters through 4 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.
+10 parts, mostly TypeScript (90 files), Python (45), JavaScript (4), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.
 
-## What changed since 2026-11-11 (7bda38c)
+## What changed since 2026-12-06 (a1d1584)
 
-Nothing structural changed since 2026-11-11; 2 files changed content.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`13 13 * * 3`), Wednesday at 13:13 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 5 changed content, across 2 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request to main; on a push to main touching 13 paths; or by hand. Runs test/browse-runs.test.ts, test/cancel-state-machine.test.ts, test/cancelled-marker-reader.test.ts and 50 more; builds test/extension-host/; checks src/extension.ts.
 2. **Build and Release.** When a tag matching `v*` is pushed; or by hand. Runs test/browse-runs.test.ts, test/cancel-state-machine.test.ts, test/cancelled-marker-reader.test.ts and 50 more; checks src/extension.ts.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **runforge** (the extension people install from the VS Code Marketplace). Loads src/extension.ts.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`13 13 * * 3`), Wednesday at 13:13 UTC; or by hand. Runs no file this map can see.
+5. **runforge** (the extension people install from the VS Code Marketplace). Loads src/extension.ts.
 
 ## What happens through CI
 
@@ -33,10 +35,13 @@ CI writes nothing this map can see.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
+
 **runforge** (the extension people install from the VS Code Marketplace) loads src/extension.ts and reaches python.
 
 ## What breaks what
 
+- **eslint-rules** is imported by 1 part (the repository root) and sits on the path of no door.
 - **python** is run as a child process by 1 part (src) and sits on the path of 3 doors.
 - **src** is imported only from tests, by 1 part (test), and sits on the path of 3 doors.
 - **test** is imported by no other part and sits on the path of 2 doors.
@@ -79,8 +84,8 @@ Beside the path, src/runner/run-manager.ts also calls src/runner/gpu-probe.ts, s
 
 ## What this map cannot see
 
-- 1 write and 9 reads use paths built at run time and are not named here.
-- 21 writes and 31 reads go to a path their caller passes, not to this repository.
+- 1 write and 7 reads use paths built at run time and are not named here.
+- 21 writes and 28 reads go to a path their caller passes, not to this repository.
 - 4 commands are built at run time and not followed, 2 of them in tests.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 

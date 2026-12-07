@@ -9,7 +9,7 @@
   ],
   "breaks": [
     {
-      "doors": 5,
+      "doors": 6,
       "importedBy": [
         "scripts"
       ],
@@ -41,24 +41,24 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 106,
+      "added": 0,
       "assigned": 0,
-      "changed": 9,
+      "changed": 0,
       "moved": 0,
-      "parts": 3,
+      "parts": 0,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-13; 106 files added and 9 changed content.",
+        "sentence": "Nothing structural changed since 2026-12-07; no file changed.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "61cbd9a84d0beec56f47e40d677955503d7a003b",
-      "generatedAt": "2026-11-13T12:14:16.693Z"
+      "commit": "712ede44f373bdffbd8dec9825fe9b41268209b0",
+      "generatedAt": "2026-12-07T18:17:19.311Z"
     },
     "unchanged": true
   },
@@ -66,7 +66,7 @@
     {
       "a": "bin/xrpl-lab.js",
       "b": "xrpl_lab/__init__.py",
-      "either": 6,
+      "either": 7,
       "partLabels": [
         "bin",
         "xrpl_lab"
@@ -76,7 +76,7 @@
         "xrpl_lab"
       ],
       "relation": "none",
-      "shared": 5
+      "shared": 6
     },
     {
       "a": "xrpl_lab/api/routes.py",
@@ -92,21 +92,6 @@
       ],
       "relation": "inside",
       "shared": 5
-    },
-    {
-      "a": "xrpl_lab/doctor.py",
-      "b": "xrpl_lab/workshop.py",
-      "either": 7,
-      "partLabels": [
-        "xrpl_lab",
-        "xrpl_lab"
-      ],
-      "parts": [
-        "xrpl_lab",
-        "xrpl_lab"
-      ],
-      "relation": "inside",
-      "shared": 4
     }
   ],
   "changesTogetherNote": [
@@ -114,9 +99,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "7d7c730e28214acf9006a33c8c027cd205222e3f",
+  "commit": "74550a2cd138da126dcfc1912cd8bcb30c0c88eb",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly Python (241 files), Astro (13), TypeScript (8), CSS (4), shell (3), JavaScript (2) and HTML (1). Work enters through 8 doors; the busiest is CI, which reaches 4 parts. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run xrpl-lab.",
+  "derived": "10 parts, mostly Python (241 files), Astro (13), TypeScript (8), CSS (4), shell (3), JavaScript (2) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 4 parts. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run xrpl-lab.",
   "doors": [
     {
       "checks": [
@@ -164,7 +149,7 @@
       "stages": [],
       "triggers": [
         "on a pull request",
-        "on a push touching 11 paths",
+        "on a push touching 14 paths",
         "or by hand"
       ]
     },
@@ -206,6 +191,39 @@
       "checks": [],
       "checksCount": 0,
       "checksMore": 0,
+      "file": ".github/workflows/release.yml",
+      "id": ".github/workflows/release.yml",
+      "landings": [],
+      "name": "Release",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "xrpl_lab",
+          "depth": 0,
+          "files": 51
+        }
+      ],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "publishes to npm",
+        "creates a GitHub release",
+        "builds xrpl_lab/__main__.py into binaries for linux-x64 and win-x64 and uploads them to the release"
+      ],
+      "stages": [],
+      "triggers": [
+        "when a tag matching `v*` is pushed",
+        "or by hand"
+      ]
+    },
+    {
+      "builds": [
+        "xrpl_lab/__main__.py"
+      ],
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
       "file": ".github/workflows/release-binaries.yml",
       "id": ".github/workflows/release-binaries.yml",
       "landings": [],
@@ -228,7 +246,7 @@
       "stages": [],
       "triggers": [
         "when a release is published",
-        "when the workflow Release completes",
+        "on a `workflow_call` event",
         "or by hand"
       ]
     },
@@ -285,8 +303,8 @@
       ],
       "stages": [],
       "triggers": [
+        "when a tag matching `v*` is pushed",
         "when a release is published",
-        "when the workflow Release completes",
         "or by hand"
       ]
     },
@@ -294,22 +312,22 @@
       "checks": [],
       "checksCount": 0,
       "checksMore": 0,
-      "file": ".github/workflows/release.yml",
-      "id": ".github/workflows/release.yml",
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
       "landings": [],
-      "name": "Release",
+      "name": "OpenSSF Scorecard",
       "pushes": false,
       "reach": [],
       "runs": [],
       "runsCount": 0,
       "runsMore": 0,
       "sends": [
-        "publishes to npm",
-        "creates a GitHub release"
+        "uploads a SARIF report to code scanning"
       ],
       "stages": [],
       "triggers": [
-        "when a tag matching `v*` is pushed",
+        "on a `branch_protection_rule` event",
+        "on a schedule (`37 15 * * 2`), Tuesday at 15:37 UTC",
         "or by hand"
       ]
     },
@@ -376,9 +394,9 @@
       "to": "xrpl_lab"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-11-16T15:30:20.813Z",
+  "generatedAt": "2026-12-07T19:04:52.210Z",
   "limits": [
     "1 import could not be resolved: `tests/test_product_smoke.py` imports a path built at run time.",
     "3 writes and 6 reads use paths built at run time and are not named here.",

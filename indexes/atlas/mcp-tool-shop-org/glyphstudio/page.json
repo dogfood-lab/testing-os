@@ -4,6 +4,7 @@
     "assets/",
     "audit/",
     "dogfood/",
+    "examples/",
     "root",
     "site/"
   ],
@@ -44,6 +45,14 @@
       "partLabel": "state"
     },
     {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "desktop",
+      "partLabel": "desktop"
+    },
+    {
       "into": true,
       "kind": "place",
       "readers": [
@@ -58,54 +67,73 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 2,
       "assigned": 0,
-      "changed": 0,
+      "changed": 18,
       "moved": 0,
-      "parts": 0,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also runs packages/mcp-sprite-server/src/tools/annotations.test.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "packages/mcp-sprite-server/src/tools/annotations.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 8 * * 6`), Saturday at 08:29 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; no file changed.",
+        "sentence": "2 files added and 18 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "ad36a11278a5727d7dbb39e06c4d835c053ea5f4",
-      "generatedAt": "2026-11-11T22:18:24.919Z"
+      "commit": "3e055144cc7bc7edb8d4e56cde931f2eaf07979d",
+      "generatedAt": "2026-12-05T18:58:53.547Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "8dcb9f5127e4b787440b355023422599d0fdce03",
+  "commit": "20b3c5465e010770dd91e8872003f6a2f92b7213",
   "defaultBranch": "main",
-  "derived": "15 parts, mostly TypeScript (426 files), Rust (46), JavaScript (20), CSS (4), Astro (1) and HTML (1). Work enters through 4 doors; the busiest is CI, which reaches 4 parts. It deploys a site to GitHub Pages. glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).",
+  "derived": "15 parts, mostly TypeScript (427 files), Rust (46), JavaScript (20), CSS (4), Astro (1) and HTML (1). Work enters through 5 doors; the busiest is CI, which reaches 5 parts. It deploys a site to GitHub Pages. glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).",
   "doors": [
     {
       "checks": [
+        "apps/desktop/src/",
         "packages/domain/src/",
         "packages/mcp-sprite-server/src/",
         "packages/state/src/"
       ],
-      "checksCount": 3,
-      "checksMore": 0,
+      "checksCount": 4,
+      "checksMore": 173,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [
-        "docs/benchmark-assets/",
-        "examples/benchmark-assets/",
         "packages/mcp-sprite-server/fixtures/golden/"
       ],
       "name": "CI",
       "pushes": false,
       "reach": [
+        {
+          "boundary": "desktop",
+          "depth": 0,
+          "files": 154
+        },
         {
           "boundary": "domain",
           "depth": 0,
@@ -114,7 +142,7 @@
         {
           "boundary": "mcp-sprite-server",
           "depth": 0,
-          "files": 58
+          "files": 59
         },
         {
           "boundary": "state",
@@ -128,6 +156,70 @@
         }
       ],
       "runs": [
+        "apps/desktop/src/components/AISettingsPanel.test.tsx",
+        "apps/desktop/src/components/AnchorPanel.test.tsx",
+        "apps/desktop/src/components/AssetBrowserPanel.test.tsx",
+        "apps/desktop/src/components/BottomDock.test.tsx",
+        "apps/desktop/src/components/BundlePanel.test.tsx",
+        "apps/desktop/src/components/CameraKeyframePanel.test.tsx",
+        "apps/desktop/src/components/CameraTimelineLane.test.tsx",
+        "apps/desktop/src/components/Canvas.test.tsx",
+        "apps/desktop/src/components/CharacterBuilderPanel.test.tsx",
+        "apps/desktop/src/components/ClipPanel.test.tsx",
+        "apps/desktop/src/components/ColorPickerPopover.test.tsx",
+        "apps/desktop/src/components/ComfyUIGeneratePanel.test.tsx",
+        "apps/desktop/src/components/CopilotPanel.test.tsx",
+        "apps/desktop/src/components/EditorStatusBar.test.tsx",
+        "apps/desktop/src/components/ExportPreviewPanel.test.tsx",
+        "apps/desktop/src/components/LayerPanel.test.tsx",
+        "apps/desktop/src/components/LibraryPanel.test.tsx",
+        "apps/desktop/src/components/MotionPanel.test.tsx",
+        "apps/desktop/src/components/OutputPresetsPanel.test.tsx",
+        "apps/desktop/src/components/PalettePropsPanel.test.tsx",
+        "apps/desktop/src/components/PaletteSetsPanel.test.tsx",
+        "apps/desktop/src/components/PartsPanel.test.tsx",
+        "apps/desktop/src/components/PresetPanel.test.tsx",
+        "apps/desktop/src/components/ProjectHome.test.tsx",
+        "apps/desktop/src/components/QuickPaletteStrip.test.tsx",
+        "apps/desktop/src/components/RecoveryPrompt.test.tsx",
+        "apps/desktop/src/components/RightDock.test.tsx",
+        "apps/desktop/src/components/SandboxPanel.test.tsx",
+        "apps/desktop/src/components/SceneCanvas.test.tsx",
+        "apps/desktop/src/components/SceneInstancesPanel.test.tsx",
+        "apps/desktop/src/components/ScenePlaybackControls.test.tsx",
+        "apps/desktop/src/components/SceneProvenancePanel.test.tsx",
+        "apps/desktop/src/components/ShortcutHelpOverlay.test.tsx",
+        "apps/desktop/src/components/SliceManagerPanel.test.tsx",
+        "apps/desktop/src/components/TemplateBrowserPanel.test.tsx",
+        "apps/desktop/src/components/ToastStack.test.tsx",
+        "apps/desktop/src/components/ToolRail.test.tsx",
+        "apps/desktop/src/components/TopBar.test.tsx",
+        "apps/desktop/src/components/TransformBar.test.tsx",
+        "apps/desktop/src/components/ValidationPanel.test.tsx",
+        "apps/desktop/src/components/VariantBar.test.tsx",
+        "apps/desktop/src/components/VectorAICreationPanel.test.tsx",
+        "apps/desktop/src/components/VectorCopilotPanel.test.tsx",
+        "apps/desktop/src/components/VectorLivePreview.test.tsx",
+        "apps/desktop/src/components/VectorPropertiesPanel.test.tsx",
+        "apps/desktop/src/components/VectorReductionPanel.test.tsx",
+        "apps/desktop/src/components/VectorShapesPanel.test.tsx",
+        "apps/desktop/src/components/VectorSourceBanner.test.tsx",
+        "apps/desktop/src/lib/aiSettings.test.ts",
+        "apps/desktop/src/lib/aiSuggestions.test.ts",
+        "apps/desktop/src/lib/aiToolDispatcher.test.ts",
+        "apps/desktop/src/lib/aiToolRegistry.test.ts",
+        "apps/desktop/src/lib/animationPresetLibrary.test.ts",
+        "apps/desktop/src/lib/animationSequenceGenerator.test.ts",
+        "apps/desktop/src/lib/canvasPixelMath.test.ts",
+        "apps/desktop/src/lib/canvasRenderBenchmarks.test.ts",
+        "apps/desktop/src/lib/canvasRenderHelpers.test.ts",
+        "apps/desktop/src/lib/comfyuiWorkflows.test.ts",
+        "apps/desktop/src/lib/partLibraryStorage.test.ts",
+        "apps/desktop/src/lib/spriteTemplateLibrary.test.ts",
+        "apps/desktop/src/lib/spriteTemplateRenderer.test.ts",
+        "apps/desktop/src/lib/useCanvasPointerHandlers.test.ts",
+        "apps/desktop/src/test/smoke.test.ts",
+        "apps/desktop/src/workflows/definitions.test.ts",
         "packages/domain/src/ciGates.test.ts",
         "packages/domain/src/shortcutManifest.test.ts",
         "packages/domain/src/sizeProfile.test.ts",
@@ -147,6 +239,7 @@
         "packages/mcp-sprite-server/src/schemaContract.test.ts",
         "packages/mcp-sprite-server/src/server.test.ts",
         "packages/mcp-sprite-server/src/session/sessionManager.test.ts",
+        "packages/mcp-sprite-server/src/tools/annotations.test.ts",
         "packages/mcp-sprite-server/src/tools/conformance.test.ts",
         "packages/mcp-sprite-server/src/tools/shared.test.ts",
         "packages/mcp-sprite-server/src/tools/structuredErrors.test.ts",
@@ -250,15 +343,15 @@
         "packages/state/src/workflowStore.test.ts",
         "packages/state/src/workspaceStore.test.ts"
       ],
-      "runsCount": 121,
-      "runsMore": 119,
+      "runsCount": 186,
+      "runsMore": 184,
       "sends": [
         "uploads coverage to Codecov"
       ],
       "stages": [],
       "triggers": [
         "on a pull request to main",
-        "on a push to main touching 9 paths",
+        "on a push to main touching 10 paths",
         "or by hand"
       ]
     },
@@ -315,6 +408,29 @@
       ]
     },
     {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`29 8 * * 6`), Saturday at 08:29 UTC",
+        "or by hand"
+      ]
+    },
+    {
       "app": "desktop",
       "builtFrom": "apps/desktop/src-tauri",
       "checks": [],
@@ -354,6 +470,21 @@
       "to": "domain"
     },
     {
+      "from": "desktop",
+      "fromTests": false,
+      "to": "api-contract"
+    },
+    {
+      "from": "desktop",
+      "fromTests": false,
+      "to": "domain"
+    },
+    {
+      "from": "desktop",
+      "fromTests": false,
+      "to": "state"
+    },
+    {
       "from": "state",
       "fromTests": false,
       "to": "api-contract"
@@ -364,19 +495,12 @@
       "to": "domain"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "place": "apps/desktop/src-tauri/gen/schemas/",
       "writers": [
         "apps/desktop/src-tauri/build.rs (a build script)"
-      ]
-    },
-    {
-      "into": true,
-      "place": "docs/benchmark-assets/",
-      "writers": [
-        "packages/mcp-sprite-server/src/dogfood/materialize.test.ts (a test)"
       ]
     },
     {
@@ -518,12 +642,6 @@
       ]
     },
     {
-      "place": "examples/benchmark-assets/",
-      "writers": [
-        "packages/mcp-sprite-server/src/dogfood/materialize.test.ts (a test)"
-      ]
-    },
-    {
       "into": true,
       "place": "packages/mcp-sprite-server/fixtures/golden/",
       "writers": [
@@ -562,7 +680,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-16T15:16:11.242Z",
+  "generatedAt": "2026-12-07T18:51:32.651Z",
   "limits": [
     "17 imports could not be resolved: `scripts/critique-sprite.mjs` imports a path built at run time; `scripts/critique-sprite.mjs` loads `fast-png` when it is installed, which is not declared; `scripts/dogfood-43-creature.mjs` imports a path built at run time; and 14 more.",
     "59 writes and 10 reads use paths built at run time and are not named here.",
@@ -589,14 +707,6 @@
   },
   "parts": 15,
   "readers": [
-    {
-      "readers": [],
-      "target": "docs/benchmark-assets/"
-    },
-    {
-      "readers": [],
-      "target": "examples/benchmark-assets/"
-    },
     {
       "readers": [
         "packages/mcp-sprite-server/examples/run-workflows.ts"
@@ -628,12 +738,12 @@
   "startReason": "This path follows glyphstudio (a desktop app built from apps/desktop/src-tauri, which nothing ships) from its entry, since CI runs only tests and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 203,
+  "testFiles": 204,
   "testedBy": {
     "api-contract": 5,
     "desktop": 78,
     "domain": 140,
-    "mcp-sprite-server": 24,
+    "mcp-sprite-server": 25,
     "scripts": 0,
     "showcase": 0,
     "state": 145
@@ -645,13 +755,6 @@
       "place": "apps/desktop/src-tauri/gen/schemas/",
       "writers": [
         "apps/desktop/src-tauri/build.rs (a build script)"
-      ]
-    },
-    {
-      "into": true,
-      "place": "docs/benchmark-assets/",
-      "writers": [
-        "packages/mcp-sprite-server/src/dogfood/materialize.test.ts (a test)"
       ]
     },
     {
@@ -689,11 +792,17 @@
       "writers": [
         "scripts/dogfood-44-curves.mjs"
       ]
+    },
+    {
+      "place": "docs/dogfood/stage44-quality/*-post-*x*.png",
+      "writers": [
+        "scripts/dogfood-44-quality.mjs"
+      ]
     }
   ],
   "unreadFiles": 0,
   "unreadNote": [
-    "And 21 more places."
+    "And 19 more places."
   ],
   "untested": [
     {
@@ -707,8 +816,6 @@
       "testedBy": 0
     }
   ],
-  "untestedNote": [
-    "64 test files run in no workflow: apps/desktop/src/components/AISettingsPanel.test.tsx, apps/desktop/src/components/AnchorPanel.test.tsx, apps/desktop/src/components/AssetBrowserPanel.test.tsx and 61 more."
-  ],
-  "written": 32
+  "untestedNote": [],
+  "written": 30
 }

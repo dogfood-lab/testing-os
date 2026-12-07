@@ -1,21 +1,23 @@
 # mcp-stress-test: how it works
 
-Mapped at 2026-11-30 from commit 4d0d10a by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit d047d72 by Atlas 1.28.0.
 
 ## What this is
 
-6 parts, mostly Python (76 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 4 doors; the busiest is Publish, which reaches 3 parts. It publishes to PyPI and a container image. It deploys a site to GitHub Pages. People run mcp-stress.
+6 parts, mostly Python (76 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 5 doors; the busiest is Publish, which reaches 3 parts. It publishes to PyPI and a container image. It deploys a site to GitHub Pages. People run mcp-stress.
 
-## What changed since 2026-11-11 (034aa3f)
+## What changed since 2026-12-05 (4d0d10a)
 
-Nothing structural changed since 2026-11-11; 2 files changed content.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`19 10 * * 4`), Thursday at 10:19 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 5 changed content, across 2 parts.
 
 ## What comes in
 
 1. **Publish.** When a release is published; or by hand. Runs src/mcp_stress_test/cli/__init__.py and tests/; checks src/mcp_stress_test/. On a run by hand with publish_docker true, it also packs README.md, pyproject.toml and src/ into an image.
 2. **CI.** On a pull request to main; on a push to main touching 9 paths; or by hand. Runs src/mcp_stress_test/cli/__init__.py and tests/; checks src/.
 3. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **mcp-stress** (a command people run). Runs src/mcp_stress_test/cli/__init__.py.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`19 10 * * 4`), Thursday at 10:19 UTC; or by hand. Runs no file this map can see.
+5. **mcp-stress** (a command people run). Runs src/mcp_stress_test/cli/__init__.py.
 
 ## What happens through Publish
 
@@ -34,6 +36,8 @@ Publish writes nothing this map can see.
 **CI** runs src/mcp_stress_test/cli/__init__.py and tests/, checks src/, and uploads coverage to Codecov.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **mcp-stress** (a command people run) runs src/mcp_stress_test/cli/__init__.py.
 

@@ -46,35 +46,49 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 0,
+      "changed": 2,
       "moved": 0,
-      "parts": 0,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "Daily Refresh's schedule trigger now also names `0 6 * * 1` and no longer names `0 6 * * *`.",
+        "subjects": [
+          ".github/workflows/daily-refresh.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`19 22 * * 1`), Monday at 22:19 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-12; no file changed.",
+        "sentence": "1 file added and 2 changed content, across 1 part.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "6dd488bb611b4d600b9b18b5ca3cebf8f5ef01cb",
-      "generatedAt": "2026-11-12T00:41:06.992Z"
+      "commit": "5ae318e93f5f676a8a9b13a0a17e66623102efc2",
+      "generatedAt": "2026-12-05T19:23:03.075Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "a5ef1debbd6d9a54e3b2c1de0eddcad7196b5035",
+  "commit": "085947e969d6e62565624b298ad298d065c2d115",
   "defaultBranch": "main",
-  "derived": "8 parts, mostly TypeScript (45 files), C# (10), JavaScript (9), Astro (6), HTML (4) and CSS (3). Work enters through 7 doors; Daily Refresh and Desktop CI (MSIX) each reach 3 parts, and Daily Refresh is followed because it commits into the repository. It publishes to npm. It deploys a site to GitHub Pages. People run registry-stats. People import @mcptoolshop/registry-stats.",
+  "derived": "8 parts, mostly TypeScript (45 files), C# (10), JavaScript (9), Astro (6), HTML (4) and CSS (3). Work enters through 8 doors; Desktop CI (MSIX) and Daily Refresh each reach 3 parts, and Desktop CI (MSIX) is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run registry-stats. People import @mcptoolshop/registry-stats.",
   "doors": [
     {
       "builds": [
@@ -164,7 +178,8 @@
         "site/src/data/stats.json"
       ],
       "name": "Daily Refresh",
-      "pushes": true,
+      "pushes": false,
+      "pushesForReview": true,
       "reach": [
         {
           "boundary": "site",
@@ -206,7 +221,7 @@
         "site/src/data/stats.json"
       ],
       "triggers": [
-        "on a schedule (`0 6 * * *`)",
+        "on a schedule (`0 6 * * 1`), Monday at 06:00 UTC",
         "or by hand"
       ]
     },
@@ -214,8 +229,10 @@
       "builds": [
         "src/index.ts"
       ],
-      "checks": [],
-      "checksCount": 0,
+      "checks": [
+        "src/"
+      ],
+      "checksCount": 1,
       "checksMore": 0,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
@@ -313,7 +330,7 @@
       "runsCount": 3,
       "runsMore": 0,
       "sends": [
-        "commits site/public/data/packages.json, site/public/data/stats.json, site/src/data/history.json, site/src/data/snapshots.json and site/src/data/stats.json, then pushes, and deploys the site, except on a pull request"
+        "commits site/public/data/packages.json, site/public/data/stats.json, site/src/data/history.json, site/src/data/snapshots.json and site/src/data/stats.json, then pushes to a branch for review, never to main, and deploys the site, except on a pull request"
       ],
       "stages": [],
       "triggers": [
@@ -367,6 +384,29 @@
       "stages": [],
       "triggers": [
         "when a release is published",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`19 22 * * 1`), Monday at 22:19 UTC",
         "or by hand"
       ]
     },
@@ -438,7 +478,7 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "addedBy": "github-actions[bot]",
@@ -491,14 +531,14 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-16T15:22:03.274Z",
+  "generatedAt": "2026-12-07T18:57:36.333Z",
   "limits": [
     "4 imports could not be resolved: `desktop/RegistryPulse.Desktop/Resources/Raw/wwwroot/registry-stats/vendor/chartjs-plugin-zoom.min.js` imports `chart.js`, which is not declared; `desktop/RegistryPulse.Desktop/Resources/Raw/wwwroot/registry-stats/vendor/chartjs-plugin-zoom.min.js` imports `chart.js/helpers`, which is not declared; `desktop/RegistryPulse.Desktop/Resources/Raw/wwwroot/registry-stats/vendor/chartjs-plugin-zoom.min.js` imports `hammerjs`, which is not declared; and 1 more.",
     "45 reads go to a path their caller passes, not to this repository.",
     "1 write and 3 reads go to the directory the command is run in (registry-stats.config.json), not to this repository.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
-  "mainDoor": ".github/workflows/daily-refresh.yml",
+  "mainDoor": ".github/workflows/desktop-ci.yml",
   "partLabels": {
     ".claude": ".claude",
     ".github": ".github",
@@ -512,25 +552,7 @@
   "parts": 8,
   "readers": [],
   "repo": "mcp-tool-shop-org/registry-stats",
-  "sequences": [
-    {
-      "entry": "main",
-      "file": "site/scripts/fetch-stats.mjs",
-      "inner": [],
-      "part": "site",
-      "partLabel": "the site",
-      "phrase": "`main`",
-      "steps": [
-        {
-          "count": 6,
-          "name": null,
-          "part": "src",
-          "partLabel": "src",
-          "phrase": "`index.ts`"
-        }
-      ]
-    }
-  ],
+  "sequences": [],
   "startDoor": ".github/workflows/desktop-ci.yml",
   "startHere": [
     ".github/workflows/desktop-ci.yml",

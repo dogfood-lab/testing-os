@@ -136,6 +136,11 @@
       },
       {
         "commits": 1,
+        "lines": 57,
+        "path": ".github/workflows/scorecard.yml"
+      },
+      {
+        "commits": 1,
         "lines": 5,
         "path": ".gitignore"
       },
@@ -170,8 +175,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 6,
-        "lines": 159,
+        "commits": 7,
+        "lines": 165,
         "path": "atlas/README.md"
       },
       {
@@ -180,18 +185,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 6,
-        "lines": 463,
+        "commits": 7,
+        "lines": 481,
         "path": "atlas/page.json"
       },
       {
-        "commits": 6,
-        "lines": 689,
+        "commits": 7,
+        "lines": 733,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 6,
-        "lines": 2767,
+        "commits": 7,
+        "lines": 3014,
         "path": "atlas/structure.json"
       },
       {
@@ -380,13 +385,13 @@
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 4,
-        "lines": 14068,
+        "commits": 5,
+        "lines": 16407,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 2,
-        "lines": 27,
+        "commits": 3,
+        "lines": 30,
         "path": "site/package.json"
       },
       {
@@ -440,9 +445,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-11-16T15:11:01.491Z",
+  "generatedAt": "2026-12-07T18:46:49.092Z",
   "generatedFrom": {
-    "commit": "117821066f08b41c3b6f23c7c0c0eb701241f10f"
+    "commit": "4ab68df7d8ca31708379fa8d6850f0d6e6a7d240"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -452,9 +457,80 @@
     "namesLeftOut": {},
     "namesLeftOutOmitted": 0
   },
-  "pairs": [],
+  "pairs": [
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/README.md",
+      "either": 6,
+      "shared": 5,
+      "strength": 0.833333
+    },
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/page.json",
+      "either": 6,
+      "shared": 5,
+      "strength": 0.833333
+    },
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/statistics.json",
+      "either": 6,
+      "shared": 5,
+      "strength": 0.833333
+    },
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/structure.json",
+      "either": 6,
+      "shared": 5,
+      "strength": 0.833333
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/page.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/statistics.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/statistics.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/statistics.json",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    }
+  ],
   "parameters": {
-    "appliedChangesetLimit": 15.25,
+    "appliedChangesetLimit": 15.5,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -463,16 +539,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-11-11T18:33:19-05:00",
-    "inScopeFiles": 61,
+    "headDate": "2026-12-07T09:07:14-05:00",
+    "inScopeFiles": 62,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 7,
+    "qualifyingCommits": 9,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-05-15T23:33:19.000Z",
+    "since": "2026-06-10T14:07:14.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

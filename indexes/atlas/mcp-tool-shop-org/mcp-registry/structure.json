@@ -1,0 +1,4256 @@
+{
+  "boundaries": [
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "8751f1b8fe92d54b872f4a3698edb924d7e8c6b1282405249d292356afc196e7",
+          "path": ".github/CODEOWNERS"
+        },
+        {
+          "hash": "3e893fe577168a32badaaa56ac7c3fed39ca628f4a94f54a9c7d06d72f8d645e",
+          "path": ".github/ISSUE_TEMPLATE/mcp-submission.md"
+        },
+        {
+          "hash": "797ce98830f0d7cbd0b74a7131d5416abe53920dc7bce12f8fddbf9eddad75e8",
+          "path": ".github/PULL_REQUEST_TEMPLATE.md"
+        },
+        {
+          "hash": "6703f7b5205094e9fe8adb8716b6e8a20268c9088537f0846f2815891f432b2a",
+          "path": ".github/SECURITY.md"
+        },
+        {
+          "hash": "285af40c10cca8ad0f6b06ced988c608d5285beed8f91ec7fa4fc1c06eee138b",
+          "path": ".github/pin-upgrade-auto-merge-helper-scripts/comment-pr.sh"
+        },
+        {
+          "hash": "c4b548f7a3e6a8f8389f09e6d8eca71fe6108536efaf98259374f1dd84f1b4b5",
+          "path": ".github/pin-upgrade-auto-merge-helper-scripts/extract-server.sh"
+        },
+        {
+          "hash": "b619f52e69ef17e9e3851be3edb99769421c0f651b0b8367fd6f61b712080385",
+          "path": ".github/pin-upgrade-auto-merge-helper-scripts/get-pr-details.sh"
+        },
+        {
+          "hash": "5f9ccf99160a5ba34bcc50b9df7bd69c6e6797e5e1a962b0974081492611c6c3",
+          "path": ".github/pin-upgrade-auto-merge-helper-scripts/merge-pr.sh"
+        },
+        {
+          "hash": "304be079b7e55557ac6eb9e11c140369da975c980fe5a91e8cb900ed26a08b9d",
+          "path": ".github/pin-upgrade-auto-merge-helper-scripts/validate-pr.sh"
+        },
+        {
+          "hash": "41e6468b4cb8954f8aa7cf96f95c936dbf340970ae255d580e8c826155f60fb3",
+          "path": ".github/pin-upgrade-auto-merge-helper-scripts/wait-for-checks.sh"
+        },
+        {
+          "hash": "bfaf30f53ae0d77e588b3f05c9271c104bc53cf982b014854d75a6bad5c4a5ef",
+          "path": ".github/workflows/atlas.yml"
+        },
+        {
+          "hash": "ceff96198a4dda1a5cff586b380939fdc4994f46db843a44405745d161c68938",
+          "path": ".github/workflows/auto-merge-pins.yaml"
+        },
+        {
+          "hash": "76070a10cd4e9bbbdddeaa878fdd05ff3b10e5c377fd08bdbe7d2c5a38bd203e",
+          "path": ".github/workflows/ci.yaml"
+        },
+        {
+          "hash": "c057647f205b768d1721217d2e80fa450bbbef402aa62af3fdeaf05fc23f6f4b",
+          "path": ".github/workflows/security-review-changes.yaml"
+        },
+        {
+          "hash": "c4b0ef4c0c9e6c86c0fb0749accc6b7e8a483fa49413ba18695d8eb96a7713ff",
+          "path": ".github/workflows/security-review-manual.yaml"
+        },
+        {
+          "hash": "8e2039dde45d6c773f45122a2374601a5a5095a481f5ec941efd107e46b4ebde",
+          "path": ".github/workflows/security-review-trigger.yaml"
+        },
+        {
+          "hash": "ac80b62759695aa8f41068dabb9ed4f7ea4f2ed920bfe28355f36d53b1ec9e79",
+          "path": ".github/workflows/update-pins.yaml"
+        }
+      ],
+      "globs": [
+        ".github/**"
+      ],
+      "importConfidence": "full",
+      "name": ".github",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "70a42f088f2a4d68338ee57c02c79c4046cab1f9e174a5b33e0cf003277782cd",
+          "path": "assets/img/config-ui.png"
+        }
+      ],
+      "globs": [
+        "assets/**"
+      ],
+      "importConfidence": "full",
+      "name": "assets",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "1e1f82129f44327fbf319bc9b3a9e2eddd2a4fba34fbc90672875eb4eeea3a14",
+          "path": "cmd/build/main.go"
+        },
+        {
+          "hash": "26bd92e3ada9d24a25bf7f789f0266f8f32fc39558f55060f18544daa533733f",
+          "path": "cmd/catalog/main.go"
+        },
+        {
+          "hash": "b23319ddd150dd5735baa5607b84d1fac527ee23a9dc47e9e371e8acd4a69384",
+          "path": "cmd/ci/collect_full_audit.go"
+        },
+        {
+          "hash": "128ad5c12162bca754be577cda206048cc733a05117a32443fcd518ecccc20ca",
+          "path": "cmd/ci/collect_new_servers.go"
+        },
+        {
+          "hash": "b86c4dd59a16810ade8e29ad4fdafc0b6520ec28f3f1573c038d467ed270bfa5",
+          "path": "cmd/ci/collect_updated_pins.go"
+        },
+        {
+          "hash": "bcb0955c80099d59aee388e0260c81b084c8e54de3109f706f0ee502cddb94df",
+          "path": "cmd/ci/helpers.go"
+        },
+        {
+          "hash": "c64f828785fa9eb18916a45bdb069f87815d4b1d8f19ba8aa3a16509858d36c2",
+          "path": "cmd/ci/main.go"
+        },
+        {
+          "hash": "a53d2688d4018b5a931908396df8347547d7badcd1e62c350e7924c944fa30f4",
+          "path": "cmd/ci/types.go"
+        },
+        {
+          "hash": "bf1ce23118525e194c3bc84705f7eedaa330e74185e7d897266f965f073f85b2",
+          "path": "cmd/ci/update_pins.go"
+        },
+        {
+          "hash": "cd34f0d52a63763a1d18e1a1fb52f012a38cef4e93c3dcbcacbe145ba2e8189d",
+          "path": "cmd/clean/main.go"
+        },
+        {
+          "hash": "3da3e5cfb421240f77f5f2580688d8e9521b1aa2ee542e83631280fd9e199019",
+          "path": "cmd/create/main.go"
+        },
+        {
+          "hash": "fb850bb34ea9e1d1cfd5c4496052adf43f918bd6ef166c915dac5481948f9d54",
+          "path": "cmd/remote-wizard/main.go"
+        },
+        {
+          "hash": "2dfb9ca57f72f90b131825f76a21c56e182c029ceb38589ae6179319e57fe511",
+          "path": "cmd/security-reviewer/main.go"
+        },
+        {
+          "hash": "10f9d2d607f57c362e60314ba79a63a40c360110e181dfd0037788a560c4fcca",
+          "path": "cmd/security-reviewer/uidgid_linux.go"
+        },
+        {
+          "hash": "aca6e03ac1d4cc7cf5cba7c6556a9b7b93ca574c962d0c14726671f8122c2dc7",
+          "path": "cmd/security-reviewer/uidgid_other.go"
+        },
+        {
+          "hash": "28e611db2ff0f697ded173d102280b54ed962d2812fc281c2b2eabb5a3259499",
+          "path": "cmd/validate/main.go"
+        },
+        {
+          "hash": "d0133b060a7c1015228a23ecd88868c0d8ece2e76be026a8d0f9d60de0e37b83",
+          "path": "cmd/validate/main_test.go"
+        },
+        {
+          "hash": "80a2c0f76951724674f2759430ba93dd25a5cdefdf1a85c9484fc7022f63fe90",
+          "path": "cmd/wizard/main.go"
+        }
+      ],
+      "globs": [
+        "cmd/**"
+      ],
+      "importConfidence": "full",
+      "name": "cmd",
+      "origin": "authored",
+      "role": "code",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "07a2b5dc16dd4b9a2f8ca89d050bdbc776bf695f24ecd5bef5c3bdc022f7026d",
+          "path": "docs/configuration.md"
+        }
+      ],
+      "globs": [
+        "docs/**"
+      ],
+      "importConfidence": "full",
+      "name": "docs",
+      "origin": "authored",
+      "role": "docs",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "49ba8b816e340f1764c72131246b1dd67dcbec030b4b88ad64984883b1783477",
+          "path": "internal/licenses/check.go"
+        },
+        {
+          "hash": "06996501f36b958290bfa8583864cc0ca4a74ae0d61a662a5c88056b19d50297",
+          "path": "internal/mcp/client.go"
+        },
+        {
+          "hash": "1f7b1aa75a7869a570217624e372c784859dad334d2c5c2f543ed822211e83a1",
+          "path": "internal/mcp/helper.go"
+        },
+        {
+          "hash": "18e3eefee85b7e6fa86edfff0f59afdb41449bdb632048cddaad7f8c065a4170",
+          "path": "internal/mcp/requirements.go"
+        },
+        {
+          "hash": "60f05ad340b363fce13e48015c579f05be6d02758fbcd4f0df2a4655a26571bd",
+          "path": "internal/mcp/stdio.go"
+        },
+        {
+          "hash": "1ca09d96ecdb2f579c4f1954e341f5c1d947c2d97b52f606eea0f47da94561ac",
+          "path": "internal/mcp/types.go"
+        }
+      ],
+      "globs": [
+        "internal/**"
+      ],
+      "importConfidence": "full",
+      "name": "internal",
+      "origin": "authored",
+      "role": "code",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "7af1aaa7d030be66da949177862568a4cf69bc4de0831cf36adb3e359ebdd69a",
+          "path": "pkg/catalog/tile.go"
+        },
+        {
+          "hash": "69163002d5984aa52172d0c95d7ace0a57042ef06dcbe090f91fa02ec8ba67f2",
+          "path": "pkg/catalog/types.go"
+        },
+        {
+          "hash": "00e7646aa84565e4f79267818bd969db6b8e5df77f21a4cde641e600d4a2ef31",
+          "path": "pkg/catalog/yaml.go"
+        },
+        {
+          "hash": "a751e6da403084eadcf2c3a52e073c5947a9c9d7e561a27c01a3ca9e9bc47203",
+          "path": "pkg/github/github.go"
+        },
+        {
+          "hash": "f14737f275bcb4b582fdb26cc1099b132bcc3e41e2a01f9e4dfe99887a4f2484",
+          "path": "pkg/hub/hub.go"
+        },
+        {
+          "hash": "d17c1825bb9ddc66cf6d9353fee53a7919c103796567d9360df9eb565c350917",
+          "path": "pkg/hub/types.go"
+        },
+        {
+          "hash": "8f8386a70a592298aba1197631ce8753351508db92eaac82372691a1d4c02644",
+          "path": "pkg/servers/server.go"
+        },
+        {
+          "hash": "2b53c2e39a018d7391c3314bf535ebd8d8f04bd649b7e563b903f48b266333bf",
+          "path": "pkg/servers/types.go"
+        },
+        {
+          "hash": "d2bbb31e6fe9b99cfe63d994d48ba7a88c0c2de02808e2f5fe9922c2862ec321",
+          "path": "pkg/servers/yaml.go"
+        }
+      ],
+      "globs": [
+        "pkg/**"
+      ],
+      "importConfidence": "full",
+      "name": "pkg",
+      "origin": "authored",
+      "role": "code",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "6c2e9403042e4dd6770553e98f36e76ea2595de667c376d293129ff203062d02",
+          "path": ".gitignore"
+        },
+        {
+          "hash": "6b1cbff087f0caa7997b9db4490a1e669537757eaf5fb6a5c67b02cd191e7c3d",
+          "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "4fd62b73f3e87be45d5e6a1848dd4f09f15cb4686e9bd6083fa82198f9f831e2",
+          "path": "CODE_OF_CONDUCT.md"
+        },
+        {
+          "hash": "4b0beb9d99d636693dea456155507623c4503bc972cc3b5e4ca8c0ae00f941d8",
+          "path": "CONTRIBUTING.md"
+        },
+        {
+          "hash": "b5205b638b9000b8e5ff8d78714e18b3584e8b8ecd15ac68798995584ed533d7",
+          "path": "LICENSE"
+        },
+        {
+          "hash": "eaa0fb2a1fdc29378f2078d99ab3f42e809059b94923e5c689420cbbe5fb9a26",
+          "path": "README.md"
+        },
+        {
+          "hash": "5d34f2c2f721b59e4c86ed8f585492ace8874e45a809da7e920cf1f80fc235bd",
+          "path": "Taskfile.yml"
+        },
+        {
+          "hash": "8b1e079a5c1188a82b72927a14ed91c5e13b2571475b51abc427feb49c9cdd0e",
+          "path": "add_mcp_server.md"
+        },
+        {
+          "hash": "305ac541d39347da0306e66d299d02ee6125df6bbb06339327551ec97bb0f7b1",
+          "path": "go.mod"
+        },
+        {
+          "hash": "c8782dc0dffa4bdab9f32102f4de022dfd488aa0ae1910cefbfa4eb2c1e47f03",
+          "path": "go.sum"
+        }
+      ],
+      "globs": [
+        "*"
+      ],
+      "importConfidence": "full",
+      "name": "root",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "4f0c5896d650edb140344cc4482392656efbed7f3456eb44b99b5dc0eb6a28df",
+          "path": "scripts/ci-validation.sh"
+        }
+      ],
+      "globs": [
+        "scripts/**"
+      ],
+      "importConfidence": "full",
+      "name": "scripts",
+      "origin": "authored",
+      "role": "code",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "b962362ebe7560b534e834c2ede51186c2e3fceb94e12cc434a11180f22391f2",
+          "path": "agents/security-reviewer/.npmrc"
+        },
+        {
+          "hash": "7df2b011f6522ea4895095eafdf8187ec461bd8e418633e53dffb4354fbf2f58",
+          "path": "agents/security-reviewer/Dockerfile"
+        },
+        {
+          "hash": "2d75f8cf6e0f0661e57df3d19b91de933ed2564cd28792581ba537c5ecfc6e8b",
+          "path": "agents/security-reviewer/compose.yml"
+        },
+        {
+          "hash": "ce0b2096eb378b3bce501d3f9235c9e5a1a0d980428bf2e236694a3d6be2d3ea",
+          "path": "agents/security-reviewer/go.mod"
+        },
+        {
+          "hash": "4135351927464f473f0f1035937db17d584e1a918bac809ee543265de9feea64",
+          "path": "agents/security-reviewer/go.sum"
+        },
+        {
+          "hash": "782ac490f8e027408d732073379d411b7a716dfa93f9a77249ac2f37a350eeaf",
+          "path": "agents/security-reviewer/prompt-template.md"
+        },
+        {
+          "hash": "0ebe1834f383150a40dae9d0a306d3b2a3e2b19f96a2526c151f26a3c2e687cb",
+          "path": "agents/security-reviewer/proxy/main.go"
+        },
+        {
+          "hash": "0888b1eebf403e250ebca82c15fd6d4e42d24209957464e9bd505ded7c845c8c",
+          "path": "agents/security-reviewer/report-template.md"
+        },
+        {
+          "hash": "fc63cb8e03e4150a9ee7b0a84111a282b785e5a4fe13ab905638880d90685978",
+          "path": "agents/security-reviewer/reviewer/agent.go"
+        },
+        {
+          "hash": "9a19cc6b0d91e1640f3dd192732941649ffe186c7f6ce8faa3172ab2eb13fe47",
+          "path": "agents/security-reviewer/reviewer/claude.go"
+        },
+        {
+          "hash": "283db2d519abd7f130b9e1856a8cedbd338049b35b02a0f829658d0c3fa3b827",
+          "path": "agents/security-reviewer/reviewer/codex.go"
+        },
+        {
+          "hash": "f997bb6ef9676a198f92ce0259d271528054c639c5c79cc0491c2bed4fc6b2fb",
+          "path": "agents/security-reviewer/reviewer/main.go"
+        }
+      ],
+      "globs": [
+        "agents/security-reviewer/**"
+      ],
+      "importConfidence": "full",
+      "name": "security-reviewer",
+      "origin": "authored",
+      "role": "code",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "1eba809bd99b4cb9a37b62e1940b4773cbae73dad0ef28902cce88e31df54750",
+          "path": "servers/SQLite/server.yaml"
+        },
+        {
+          "hash": "68e3ded880e30759431197e482e77c6090bb441db174e68c53495506e14b5cdd",
+          "path": "servers/airtable-mcp-server/server.yaml"
+        },
+        {
+          "hash": "508ba5cbb7f530928840f221d06a947ae1df4aae9bab2b9829dc39c42bb18860",
+          "path": "servers/ais-fleet/readme.md"
+        },
+        {
+          "hash": "bbd8a481485da4dc1b370d771bb5829734d26bb29a1139d17f677c007eb9eea6",
+          "path": "servers/ais-fleet/server.yaml"
+        },
+        {
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "path": "servers/ais-fleet/tools.json"
+        },
+        {
+          "hash": "fa8cf84112476e9d9dcf219542d6530ec1850ea6e10e8579cfe0670766464417",
+          "path": "servers/aks/server.yaml"
+        },
+        {
+          "hash": "3edd87d99484bb34e7219bdbc4b85310413ebaed6003ef4b5fb2ac7c8d32f429",
+          "path": "servers/alfresco/server.yaml"
+        },
+        {
+          "hash": "507e29f90a389006a636b733b19d5d7b091d949846eab1e17d4453f0ba83b2fd",
+          "path": "servers/alfresco/tools.json"
+        },
+        {
+          "hash": "fdb963c36b6af0656e177b6064fd0d72cbcd2ae40faef54bac2974dc97d2b231",
+          "path": "servers/amazon-bedrock-agentcore/server.yaml"
+        },
+        {
+          "hash": "a9a650986513e8773af7f78ca9c1f81d929efa7be48e815b6eb1f9ec2bd082bf",
+          "path": "servers/amazon-kendra-index/server.yaml"
+        },
+        {
+          "hash": "f291536f91d5ce8cfc950093f794bf3d646b1d2b48c9f2ade99cdc0ee5bbe8b0",
+          "path": "servers/amazon-neptune/server.yaml"
+        },
+        {
+          "hash": "5c2ac1d8255441ed1a3705d661a82506b65f8589e6cfd14dc8738f09f11d75d4",
+          "path": "servers/amazon-qbusiness-anonymous/server.yaml"
+        },
+        {
+          "hash": "07066e1dd67150d8448fb3fff55bacdfc20c041b7c967f37cc2a34031edc3545",
+          "path": "servers/apify-mcp-server/server.yaml"
+        },
+        {
+          "hash": "8bd3be8b4001c24b3cba1e2913f1c33f373a4d987ca92b171a294d35cf445599",
+          "path": "servers/apify/readme.md"
+        },
+        {
+          "hash": "addd41d6ea2769aa992852ad1047587ad7c0085903f3125c268b93a9ebdbb406",
+          "path": "servers/apify/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/apify/tools.json"
+        },
+        {
+          "hash": "874c8795f3882a5d5e883a66d9be7c307584f727c078cabae14e13df3c2fe2c4",
+          "path": "servers/apollo-mcp-server/server.yaml"
+        },
+        {
+          "hash": "e7a64b901aaa511c40131b6876c2e8b02f017ea1a171440cc6a9ef40d27931c4",
+          "path": "servers/arm-mcp/server.yaml"
+        },
+        {
+          "hash": "76821f1350a0620d21d143c89b7d638da8426296a7a9fa10a75b52dc9505a082",
+          "path": "servers/arm-mcp/tools.json"
+        },
+        {
+          "hash": "8f74ae702826218f65e7760945d8b67505f1e09fe8fcc63ebab7cc8984a3d40f",
+          "path": "servers/arxiv-mcp-server/server.yaml"
+        },
+        {
+          "hash": "cc2f7a6211cdc642ce3cd628cc06fe08fd491546890265fb8d4935470a3c6024",
+          "path": "servers/asana/readme.md"
+        },
+        {
+          "hash": "56b6bf62b805040e6ee833ca678739352e293627b2f430c9e37c8b7712104747",
+          "path": "servers/asana/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/asana/tools.json"
+        },
+        {
+          "hash": "aec42e2d49b1f54642c7f8752a16d1133979c45ffe8c7c3a929ba0dd152e8740",
+          "path": "servers/ast-grep/server.yaml"
+        },
+        {
+          "hash": "aba7da50ca9753026571b2f226e75a6501792da36a76c12ce4e608a3544ce6e6",
+          "path": "servers/astra-db/server.yaml"
+        },
+        {
+          "hash": "5485050105b437a0e7082629f33961865ad2892468c35911b4246f33b13d2156",
+          "path": "servers/astro-docs/readme.md"
+        },
+        {
+          "hash": "9c650bfc029b7627f9b04d9c4eb3e1cdede7a948a76f521aa674a7a84e50a4e1",
+          "path": "servers/astro-docs/server.yaml"
+        },
+        {
+          "hash": "9756a1e9176917945823cbd2c8d5eb763b4c83e6257235a369474cf079919f33",
+          "path": "servers/astro-docs/tools.json"
+        },
+        {
+          "hash": "73002e3e0d3f1100b801554f6859f8aaaf42bf52d6b50c6df59978e8e365ab09",
+          "path": "servers/atlan/server.yaml"
+        },
+        {
+          "hash": "d19b9e66a3529bf88d210f260d6cbc8bbb280d7b715a70bc12201b91a1b369f1",
+          "path": "servers/atlas-docs/server.yaml"
+        },
+        {
+          "hash": "9fc6708381e3eb2ecb88d31f4bc6385f8fb6b0dee48dd5952f662f5d866dfcfb",
+          "path": "servers/atlassian-remote/readme.md"
+        },
+        {
+          "hash": "4bbecb4b3f56bb95af8fd75b9473d3bfab3254aaa6366591ea7b287198ed8828",
+          "path": "servers/atlassian-remote/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/atlassian-remote/tools.json"
+        },
+        {
+          "hash": "9243314ba622521918e2b61bd46c7a3c363039751eacb73d8e67b4f798502324",
+          "path": "servers/atlassian/server.yaml"
+        },
+        {
+          "hash": "f20d869f511bb1918b1c214d33b163d915711400c13537172fec85ef81bc07f5",
+          "path": "servers/audiense-insights/server.yaml"
+        },
+        {
+          "hash": "78b94139dc8672f6eb7440fc009447ed2d85acb74e14c19b26cb33f970f58844",
+          "path": "servers/audioscrape/readme.md"
+        },
+        {
+          "hash": "e0a5cd52b0b1720975d06eb7a46506280b688d0ee5e8d3a44766ddd7efc95dc6",
+          "path": "servers/audioscrape/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/audioscrape/tools.json"
+        },
+        {
+          "hash": "b299113d0c3609a116719fd95b88fca00b71f3a924ea70c8d0150ef19afedbfc",
+          "path": "servers/aws-api/server.yaml"
+        },
+        {
+          "hash": "9f2e45c8a7793c9e385dfbe37810550d4e808468fcff9f4b455db9750e172252",
+          "path": "servers/aws-appsync/server.yaml"
+        },
+        {
+          "hash": "37a8fc083d3423d48d86b1020cf8a3bdb467e156fc9a5f6bc8435c61cabafb6a",
+          "path": "servers/aws-bedrock-custom-model-import/server.yaml"
+        },
+        {
+          "hash": "5fa2a047ddff86d82570386504202356afeff72f5f37b396b7b80d274512f193",
+          "path": "servers/aws-bedrock-data-automation/server.yaml"
+        },
+        {
+          "hash": "7cd70bc2b7fe56e020b71bcf6436bc52e7d829c49bd859fde9487e3763e4579b",
+          "path": "servers/aws-cdk-mcp-server/server.yaml"
+        },
+        {
+          "hash": "f52a8207bc06db6ceec1015bf43ed12b9d0574fedb20708a43a8f58252a34e68",
+          "path": "servers/aws-core-mcp-server/server.yaml"
+        },
+        {
+          "hash": "9db29644d50ef82801fb2d8e49431320f54822cea5095b60faf52a98a0422041",
+          "path": "servers/aws-dataprocessing/server.yaml"
+        },
+        {
+          "hash": "c6e51a41306f4d59abef508ba3d07cb5a4ccc126331429a0e6f5b8b8bffa3511",
+          "path": "servers/aws-diagram/server.yaml"
+        },
+        {
+          "hash": "f6bfab45de54e7149ca3fdc663c6606c880ed85c72a69c4974b60cabbd2bddf6",
+          "path": "servers/aws-documentation/server.yaml"
+        },
+        {
+          "hash": "8423ce7782e4a84616ccbf7706c0a85a7a81317b2eb5373c093dd8ac6c670020",
+          "path": "servers/aws-healthomics/server.yaml"
+        },
+        {
+          "hash": "f8bd9994e9eaff61ee6bc311a59818ee9c56cc49da4a1706111dc28e58f3b0a4",
+          "path": "servers/aws-iot-sitewise/server.yaml"
+        },
+        {
+          "hash": "43a6a565b98e7bb83c1e10e27fe5c259aa1102ae988bad1bb5a9540e770463c2",
+          "path": "servers/aws-kb-retrieval-server/server.yaml"
+        },
+        {
+          "hash": "60102c15639de49fe5d92189fd0c734cecf66ce197398dec2b06071329fba1fe",
+          "path": "servers/aws-location/server.yaml"
+        },
+        {
+          "hash": "d094302782e5078fed63220b27560dcf3eab62493d25a98da94e976cb2acdd33",
+          "path": "servers/aws-msk/server.yaml"
+        },
+        {
+          "hash": "8fcdd866a16c977cff51842f6c2827a259e58f6cd1d0290284362976a421e004",
+          "path": "servers/aws-pricing/server.yaml"
+        },
+        {
+          "hash": "658b522fe64b502d4e126ff9a33f698de3050059d4564572c91de1a40480a63a",
+          "path": "servers/aws-terraform/server.yaml"
+        },
+        {
+          "hash": "cd9a78a6a47825d5868277540ec23c62042326015d09162cec26f695c2b7372a",
+          "path": "servers/awslabs-billing-cost-management/server.yaml"
+        },
+        {
+          "hash": "fe017a1f2cb84905be124b85f13cbe0e372b29b258a7450a0e33101c4c1a54f4",
+          "path": "servers/awslabs-ccapi/server.yaml"
+        },
+        {
+          "hash": "a7180529a2a19a24379a6d3aa88feaa769b983c6c9873c36752f3c8565cc6c01",
+          "path": "servers/awslabs-cfn/server.yaml"
+        },
+        {
+          "hash": "7f4ca16d00ff0c7dfcd9f7077f423c34c967821ef5f92b041dcd3cfa8913d6cc",
+          "path": "servers/awslabs-cloudtrail/server.yaml"
+        },
+        {
+          "hash": "5dc182b8b961a90694ac5fc10955b8b08c4e976a0fa3815f45659d80dc06d69d",
+          "path": "servers/awslabs-cloudwatch-appsignals/server.yaml"
+        },
+        {
+          "hash": "cfe1f9112f8fa347dd47453a921be276e0489f24cfe708b7f7750434bc041416",
+          "path": "servers/awslabs-cloudwatch/server.yaml"
+        },
+        {
+          "hash": "715473bf8ca58a42b9361e9aae94d7971b290387a7ee14f9caf5533de56c0bc3",
+          "path": "servers/awslabs-cost-explorer/server.yaml"
+        },
+        {
+          "hash": "687262e0e308889d6d1b8b0b52fe6ad52a955986c131197f93e9abd507dfdcbd",
+          "path": "servers/awslabs-dynamodb/server.yaml"
+        },
+        {
+          "hash": "5e6452bdd714bfa49f489337cba434c29d20af64704ce8ae62fcf6ef81ebce70",
+          "path": "servers/awslabs-elasticache/server.yaml"
+        },
+        {
+          "hash": "2976d498c8ed6f1a630bd0e860fe3e135ce53e0734eb85fc08565035c703383b",
+          "path": "servers/awslabs-iam/server.yaml"
+        },
+        {
+          "hash": "08a2804b46ab1adbca4bd6c12ee7093b441955dc57b5cdab5ebf4073d7a63364",
+          "path": "servers/awslabs-memcached/server.yaml"
+        },
+        {
+          "hash": "bb9ae80a8c4db4d3071af3ebe80020433e4387d1674788643b474c1d6c170c0b",
+          "path": "servers/awslabs-nova-canvas/server.yaml"
+        },
+        {
+          "hash": "4a2cbb0a7d35816a8191342ba231f6c1779882cbf86b6405672eeffa2a4891f3",
+          "path": "servers/awslabs-redshift/server.yaml"
+        },
+        {
+          "hash": "bf6f2d9b5b0f8979d7346d48e1ea9cdb167a7c94052e4ad0f21a58bd979be76b",
+          "path": "servers/awslabs-s3-tables/server.yaml"
+        },
+        {
+          "hash": "b7d21a9184336b2e9395fdef1e1c622746e5461110040e3862af32befbb663bb",
+          "path": "servers/awslabs-timestream-for-influxdb/server.yaml"
+        },
+        {
+          "hash": "28d9123b6f9e2c95818c67af3712794ed256599b2915cd4a4a041b5cb935bc2e",
+          "path": "servers/awslabs-valkey/server.yaml"
+        },
+        {
+          "hash": "17c96d663e95fa6afecc6cebdd30680abdb069c14b6a20a8b2e1d66638166d51",
+          "path": "servers/azure/server.yaml"
+        },
+        {
+          "hash": "5a8eb1cc2f910ddea3e41b97cfe277373788e4fbb4d4ac8d9a361a1ee1b1ae5a",
+          "path": "servers/beagle-security/server.yaml"
+        },
+        {
+          "hash": "06f1e1186b9007e27ee7e8ea891c1964ff45f19260c5dc9176e086db50c5d0aa",
+          "path": "servers/bitrefill/server.yaml"
+        },
+        {
+          "hash": "1178fe8962000591b811fb10acea75a980a3682e49b16ffc25b3d5dc99d67bc3",
+          "path": "servers/box/server.yaml"
+        },
+        {
+          "hash": "4b10872d4e1aa15f5ce952cac00cc3d5534dbc3e939518d9e58a2ff7a721b109",
+          "path": "servers/brave/server.yaml"
+        },
+        {
+          "hash": "7c1f3815862fd11c458cb0353a60a9c234492a3aaa327cce13036cf68a587e3c",
+          "path": "servers/brightdata/readme.md"
+        },
+        {
+          "hash": "8b763120960a91765c57d40453ace4e05290d255748af8807695234b5e534d8c",
+          "path": "servers/brightdata/server.yaml"
+        },
+        {
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "path": "servers/brightdata/tools.json"
+        },
+        {
+          "hash": "a8bcda4dc9e678b91c58c5d6c89f5c2b3c62d85f74623b1ae293d0c45e81fabf",
+          "path": "servers/browserbase/server.yaml"
+        },
+        {
+          "hash": "a7e3ee2fc7c726d015c07c5253d0ef73115ca2e93bea2c0e5f2a0dc5d7384297",
+          "path": "servers/buildkite/server.yaml"
+        },
+        {
+          "hash": "f014e40fceb58f2987efcadbf1ca1966946fe1a32358670ecb4b771ba341cf96",
+          "path": "servers/buildkite/tools.json"
+        },
+        {
+          "hash": "8d80ebd85e33eb3168473f1b5e5700e150b0c110dd92d65741fb74adeda993b0",
+          "path": "servers/camunda/server.yaml"
+        },
+        {
+          "hash": "e60cce68179bdc8b10058efe4b6a595e02b73d7b829c17ded7087f2dccf1fdff",
+          "path": "servers/carbon-voice/readme.md"
+        },
+        {
+          "hash": "fbe83b0a7b1bb4da496d43ee981456a09fdbc4607dfc3a567bf648057180b0e7",
+          "path": "servers/carbon-voice/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/carbon-voice/tools.json"
+        },
+        {
+          "hash": "31adc7e105e9b03c95b3154fd0820d487208fed27916579046cfb18591915d34",
+          "path": "servers/cdata-connectcloud/server.yaml"
+        },
+        {
+          "hash": "a28f49b3471b0012aea86312ed6bbd602b85b4b5bda01b518b31e431ad0ab2d7",
+          "path": "servers/charmhealth-mcp-server/server.yaml"
+        },
+        {
+          "hash": "d860bd6deb226273ffff1a157f5f564b4a083a3b741d128ec581d0f8d488d5f8",
+          "path": "servers/chroma/server.yaml"
+        },
+        {
+          "hash": "5c865a060a1f6281d4ebbdb1f438571c65cfa5d463836776233c102e717d3f9e",
+          "path": "servers/circleci/readme.md"
+        },
+        {
+          "hash": "6ec2af720be6fa2fac89eeb137dd47a889707766a164e4dba1892d4d61cd9d03",
+          "path": "servers/circleci/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/circleci/tools.json"
+        },
+        {
+          "hash": "9884385751e2a0061ffc3f88b492006d89212048901446a170d18a2b12c2111f",
+          "path": "servers/clickhouse/server.yaml"
+        },
+        {
+          "hash": "172155cee8dfdc7dc8ab81c71c74e61e7d3aa4fa1fa3f0e74dc38994b416996e",
+          "path": "servers/close/readme.md"
+        },
+        {
+          "hash": "9f2d003ee81e02fd049a37b9a88506f9fd9882d3f46748db0637478502ccc604",
+          "path": "servers/close/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/close/tools.json"
+        },
+        {
+          "hash": "3f1e12fb9eef322d1e8ad0745139db8655229168e36ce98566514b8533569438",
+          "path": "servers/cloud-run-mcp/server.yaml"
+        },
+        {
+          "hash": "0054500a776cff377c55e30854ddcaa86133c4816aa2c1dfa309f7d54cb283e5",
+          "path": "servers/cloudflare-ai-gateway/readme.md"
+        },
+        {
+          "hash": "8f5d95a8e58a8c817ba87dd18606c140439509b082be487efb27d3ac9bc3de7f",
+          "path": "servers/cloudflare-ai-gateway/server.yaml"
+        },
+        {
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "path": "servers/cloudflare-ai-gateway/tools.json"
+        },
+        {
+          "hash": "98696bb075fb0f670315f7a4687ec2cf6cc7921567120485e97ad63f8b1b70ce",
+          "path": "servers/cloudflare-audit-logs/readme.md"
+        },
+        {
+          "hash": "995de18bb92715b04b31036ce52384afa07d3a27406addfb1943289a7b24f1c9",
+          "path": "servers/cloudflare-audit-logs/server.yaml"
+        },
+        {
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "path": "servers/cloudflare-audit-logs/tools.json"
+        },
+        {
+          "hash": "78fdabd701cd2540428b83f634c75cf82dd81cc9e72e3a62c111528c5889c91c",
+          "path": "servers/cloudflare-autorag/readme.md"
+        },
+        {
+          "hash": "40cbb512e407cbb138c2c971c44315ad87fa3c8599908d367900d4bf9a8f6764",
+          "path": "servers/cloudflare-autorag/server.yaml"
+        },
+        {
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "path": "servers/cloudflare-autorag/tools.json"
+        },
+        {
+          "hash": "e676b5d9b5863256187b42dad9d5009695600e18d086391e1b6aa1daafac850e",
+          "path": "servers/cloudflare-browser-rendering/readme.md"
+        },
+        {
+          "hash": "ada05828a9e7880f8b07551d9bc36a6c10a8552a0eff2d52ea788962af94d3f2",
+          "path": "servers/cloudflare-browser-rendering/server.yaml"
+        },
+        {
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "path": "servers/cloudflare-browser-rendering/tools.json"
+        },
+        {
+          "hash": "ad1fd89107b8cf5d6295890fb334f7fef7377d0ea297856855bb754dce2e292c",
+          "path": "servers/cloudflare-container/readme.md"
+        },
+        {
+          "hash": "1711412bda2069df8b1ec502e01897af2ce230343d30fd9be596afb171a88ad3",
+          "path": "servers/cloudflare-container/server.yaml"
+        },
+        {
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "path": "servers/cloudflare-container/tools.json"
+        },
+        {
+          "hash": "0d56e52576ac4f671e70ce5cf91408aad4ffd42ae43936c8d0be720844841b43",
+          "path": "servers/cloudflare-digital-experience-monitoring/readme.md"
+        },
+        {
+          "hash": "76150e9d2b1b693e00ca2f51f5f53eb475643b1f15aaae89c1e9b9c7ad9c5e5a",
+          "path": "servers/cloudflare-digital-experience-monitoring/server.yaml"
+        },
+        {
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "path": "servers/cloudflare-digital-experience-monitoring/tools.json"
+        },
+        {
+          "hash": "de900849c2657e00801e22b56ef283ade7a3df20aec9223aaa15f441a3fd0e36",
+          "path": "servers/cloudflare-dns-analytics/readme.md"
+        },
+        {
+          "hash": "0c0391991975ab88808d4dc4a5d40a65e859217a2e9531f650906260a52f4782",
+          "path": "servers/cloudflare-dns-analytics/server.yaml"
+        },
+        {
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "path": "servers/cloudflare-dns-analytics/tools.json"
+        },
+        {
+          "hash": "67b739b8aaae8e12133843198a36c0aeb4d316d13f4593f8f4db36b4a5c04208",
+          "path": "servers/cloudflare-docs/readme.md"
+        },
+        {
+          "hash": "cec35e6700fb932695223915654b6b4186ad14c6ab17f7936007f41fa6094bc9",
+          "path": "servers/cloudflare-docs/server.yaml"
+        },
+        {
+          "hash": "05b04a4d68cb3eef758e864fecd74bd44f87dcf123d13df779324bf0c2f915cb",
+          "path": "servers/cloudflare-graphql/readme.md"
+        },
+        {
+          "hash": "76ae1bb39b84829fc940bec9e2a0cf9881540def2b9a6c3cf8158f22af55416b",
+          "path": "servers/cloudflare-graphql/server.yaml"
+        },
+        {
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "path": "servers/cloudflare-graphql/tools.json"
+        },
+        {
+          "hash": "4589e31a59c49d099df8fbbcfbc71f26998800aa72a22d256a73ea32c94c7ed4",
+          "path": "servers/cloudflare-logpush/readme.md"
+        },
+        {
+          "hash": "8ff2f9503f7b1a0b3ac187eb9d7e11f985b7c1c163e2ee37c33ec33d7b793687",
+          "path": "servers/cloudflare-logpush/server.yaml"
+        },
+        {
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "path": "servers/cloudflare-logpush/tools.json"
+        },
+        {
+          "hash": "e081062ea9a7b42815aa98d39d695997f619284b3fe948693b31a3992ae7a149",
+          "path": "servers/cloudflare-observability/readme.md"
+        },
+        {
+          "hash": "63f8bebf5746e87eb76e5d1c1f0f93f5edba2b6a8f7b6050fe4cd9161d759a74",
+          "path": "servers/cloudflare-observability/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/cloudflare-observability/tools.json"
+        },
+        {
+          "hash": "985193a94ed65534d526090d2aaa581eee015b7a71f819f1b84c149ad744bcb8",
+          "path": "servers/cloudflare-one-casb/readme.md"
+        },
+        {
+          "hash": "470c20ff0d15f5d22541b15a75dd9ba4b8f637513478c6af9eb4d268f831bccd",
+          "path": "servers/cloudflare-one-casb/server.yaml"
+        },
+        {
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "path": "servers/cloudflare-one-casb/tools.json"
+        },
+        {
+          "hash": "dbe6b9747f616a718d21ddaddf5067bd614628bf87b17181d9fbbb29ac918a90",
+          "path": "servers/cloudflare-radar/readme.md"
+        },
+        {
+          "hash": "2a0c7d1a65ab8ffcc48a0637a56ba7bad9ba8586b6eff4c3373e7ac5f36edb08",
+          "path": "servers/cloudflare-radar/server.yaml"
+        },
+        {
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "path": "servers/cloudflare-radar/tools.json"
+        },
+        {
+          "hash": "8c9878c3a51b69a13848534a6f0ac0d1e3a12f607da86a46d5ef96f276c72507",
+          "path": "servers/cloudflare-workers-bindings/readme.md"
+        },
+        {
+          "hash": "d32cb23ace83753b1fdec76fdca7dee8bdd61793daddf3d324147f30a73b8d1f",
+          "path": "servers/cloudflare-workers-bindings/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/cloudflare-workers-bindings/tools.json"
+        },
+        {
+          "hash": "4982a1db5c87aa0675098645fb6a9c0da99a611a5ea7c217a3e383290012772b",
+          "path": "servers/cloudflare-workers-builds/readme.md"
+        },
+        {
+          "hash": "c96c1bd8179b825bc3c8ce450fc7409e056621cc978110660d2a8dec7b2dc037",
+          "path": "servers/cloudflare-workers-builds/server.yaml"
+        },
+        {
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "path": "servers/cloudflare-workers-builds/tools.json"
+        },
+        {
+          "hash": "146f8ee9f42cd3d75f00cb82c21edf0b09e8a13f0f6a58389b5bc6deced0be88",
+          "path": "servers/cockroachdb/server.yaml"
+        },
+        {
+          "hash": "f015fa4f978850cf5a0302fff80724a280783bf9d7700a3b0ce6e2cf05801b0b",
+          "path": "servers/context7/readme.md"
+        },
+        {
+          "hash": "7d7efb6d880db84868aca686a9f27580032c770d5f6415a0f8e51bc40eefad34",
+          "path": "servers/context7/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/context7/tools.json"
+        },
+        {
+          "hash": "b0bd4a22a62b28bfd87a8cf640dde84d068ebcf98b54c14f216db2b1a315eef8",
+          "path": "servers/couchbase/server.yaml"
+        },
+        {
+          "hash": "bdb07ad60edd180a6714139c3678d27a2a1c0022709f8bdb727ebfda5c593acf",
+          "path": "servers/curl/server.yaml"
+        },
+        {
+          "hash": "344983da14666b9107692b10e9d3e5257c8aac0a90302b805c84a6c11717b193",
+          "path": "servers/cylera-mcp-server/server.yaml"
+        },
+        {
+          "hash": "82a006da6316272a18071af84e7f69251aef920c3ebe0dee1b5a45a4662ba138",
+          "path": "servers/cylera-mcp-server/tools.json"
+        },
+        {
+          "hash": "dbc6d3b52e43a50241ddb1ae8158763be08300f51347fb8a292db180f6f2fc08",
+          "path": "servers/cyreslab-ai-shodan/server.yaml"
+        },
+        {
+          "hash": "1c00526347d9b07730c9424a84dc99d10260c04fcfe4b948320bf4a5c7b6f0e0",
+          "path": "servers/dappier-remote/readme.md"
+        },
+        {
+          "hash": "d7ce67c7c9d5511563b7562f11e6014cfe3dead483202c72e072c1d850642c14",
+          "path": "servers/dappier-remote/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/dappier-remote/tools.json"
+        },
+        {
+          "hash": "d894a6dd2c284f16092d9329099c60fda87d1066cde9d2eeab61d1dbc939d10c",
+          "path": "servers/dappier/server.yaml"
+        },
+        {
+          "hash": "61d82ec8bc3b982b4c7900dbcd7f9685a97029f10bed4506509775f8696efb33",
+          "path": "servers/dart/server.yaml"
+        },
+        {
+          "hash": "d131026432a30be78a8010df945be54a60f4d81daaf35bb13532c0a238715ca0",
+          "path": "servers/database-server/readme.md"
+        },
+        {
+          "hash": "971af2b852a06f87e8576c81b8eaf2062feb8ccdcc3c2f076c0cbb141af0b8fb",
+          "path": "servers/database-server/server.yaml"
+        },
+        {
+          "hash": "7de7402e8f963bd127abe08d79684ad583cd81584254f35adcdc72735fd56f6a",
+          "path": "servers/database-server/tools.json"
+        },
+        {
+          "hash": "85fac5a35f8df5d0f5e349bfa0897adabc9e7d5916e25c2ad339dcac970f6388",
+          "path": "servers/databutton/server.yaml"
+        },
+        {
+          "hash": "0bb5be314e2ac9034934aca391e9cf366618ef9240407d6dd03caae435fa49b7",
+          "path": "servers/deepwiki/readme.md"
+        },
+        {
+          "hash": "fc5d75bbcb950aca7647e1be7f26f5755e3b32c1673dc432525ce4fd40f936e9",
+          "path": "servers/deepwiki/server.yaml"
+        },
+        {
+          "hash": "3333ff383babf1137a7bc96398230a43e69a5dba3dbbb1a77798175c28d64d4d",
+          "path": "servers/descope/server.yaml"
+        },
+        {
+          "hash": "a50c67d71c5766f389ba44c47675b2c955edf5e45c50e1469a1a10cb730be0ca",
+          "path": "servers/desktop-commander/server.yaml"
+        },
+        {
+          "hash": "54c4fd114e9908fd9d45fd381411156146d67584eec807ae2a0823a64f462efc",
+          "path": "servers/devhub-cms/server.yaml"
+        },
+        {
+          "hash": "a6d98b055b3497c8f0c6843c63749a11cef63c9bd67cb23f2c8f0f085e2585ba",
+          "path": "servers/dialer/readme.md"
+        },
+        {
+          "hash": "a43eb8592438736abc770d3faa190472045b7b925c64a4d01dcaacf130c61db6",
+          "path": "servers/dialer/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/dialer/tools.json"
+        },
+        {
+          "hash": "9d05f8b3d5996ea98992983cc1fd51f29000f9b393852d4792d496b907119c7e",
+          "path": "servers/docker-docs/readme.md"
+        },
+        {
+          "hash": "ea926c79d47b2f842bf7219c771ab9d0f590e9e31a8cb8e1a206ed09ad4040d9",
+          "path": "servers/docker-docs/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/docker-docs/tools.json"
+        },
+        {
+          "hash": "394eac3acd761c5a917bcc69fe7c3343d0633a2ee0c6bcf935c54094f4424d3c",
+          "path": "servers/docker/server.yaml"
+        },
+        {
+          "hash": "f8974be3b03d09cf7b0d0a9b9c36da2eb2b53cb989ceb8144f967d83761522f9",
+          "path": "servers/dockerhub/server.yaml"
+        },
+        {
+          "hash": "ab739027418d8909fafefb345b8db1c96ed53a9415b1dda0a5b7aea318dedd45",
+          "path": "servers/dodo-payments/readme.md"
+        },
+        {
+          "hash": "a8b2e7a23ea39b94804750703c0055f1b7515090372d138a05f9b3b7d1f3e1f1",
+          "path": "servers/dodo-payments/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/dodo-payments/tools.json"
+        },
+        {
+          "hash": "d765bddc3d753713e5e8aca44a0c6f92898fc29b5c8dd35d74cff7fa8cbfe1a6",
+          "path": "servers/dotnet-types-explorer/server.yaml"
+        },
+        {
+          "hash": "084949a7a18c09e3a03956032fdf61940899ce74b599311a0d7e94875de4f8ac",
+          "path": "servers/dotnet-types-explorer/tools.json"
+        },
+        {
+          "hash": "157dc17188f76d4682a83f8f0d39276e09a6124c55ea29a46604512cab607a70",
+          "path": "servers/dreamfactory-mcp/server.yaml"
+        },
+        {
+          "hash": "d1abb4a2e259c18661a10c1885caee5a528f38a45fcb89bcb028604ede08114a",
+          "path": "servers/duckduckgo/server.yaml"
+        },
+        {
+          "hash": "8ffe8a7df315e2910567c2da23a6f923d044a9c4ce89e835951eaadc8b6b866d",
+          "path": "servers/dynatrace-mcp-server/server.yaml"
+        },
+        {
+          "hash": "99352f0374469d977025bb1d3ff346fa76648d5e2b5ee9eb6d0d6f3ab7c0693f",
+          "path": "servers/e2b/server.yaml"
+        },
+        {
+          "hash": "bac7dfdb82f90e92b9c885c4b88b50d944f868a0b841387e97e2b115634daadd",
+          "path": "servers/edubase/server.yaml"
+        },
+        {
+          "hash": "97548783066b4c4d55aa326f067564d9855d3ea1534958e29943c3ee914e88fe",
+          "path": "servers/effect-mcp/server.yaml"
+        },
+        {
+          "hash": "b061edc90f5a3e785c755d8f77ac30ef33535ed4b4a1646608a793bf93e6125a",
+          "path": "servers/elasticsearch/server.yaml"
+        },
+        {
+          "hash": "3c904ff8729b04de79aa31aad9acdd3cc51fd044cf89dd143e42f3aeb5856870",
+          "path": "servers/elevenlabs/server.yaml"
+        },
+        {
+          "hash": "47bef99e834b3aeb1f5dd6f3d29066425b5b2b66b2979d6a6a2b426f6f65a505",
+          "path": "servers/everart/server.yaml"
+        },
+        {
+          "hash": "257b3606cd14e6d020b3c73ba7f5d9bf5a7b61e1910ff76a5807e1b630ee38a7",
+          "path": "servers/exa/server.yaml"
+        },
+        {
+          "hash": "123cf40f5c1133dfb6b36ca59948ba3f2ca5bbe5c11964b5e8e5b0cf9c634d4e",
+          "path": "servers/excalidraw-remote/readme.md"
+        },
+        {
+          "hash": "185a4f2f31642d4847b410c388be563590f7057496708acde578a21dafe05b39",
+          "path": "servers/excalidraw-remote/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/excalidraw-remote/tools.json"
+        },
+        {
+          "hash": "7c596b6400490d852476df4b470b5547afbc5ba85d6f0166ef7ef3de05ef28d9",
+          "path": "servers/explorium/server.yaml"
+        },
+        {
+          "hash": "0b1c8db604cc40fa891a416997eb91a00053d33dd042dd4015e8cddfa9f4fc55",
+          "path": "servers/explorium/tools.json"
+        },
+        {
+          "hash": "896dafbe0b5a742004910c5e6e17ef1edc8115ec8337c6585e3bf055bac6d320",
+          "path": "servers/fetch/server.yaml"
+        },
+        {
+          "hash": "06e5e29ac30f563252152fe2ceb00e19d675c60951a62255807a3d1e07c4f852",
+          "path": "servers/ffmpeg/server.yaml"
+        },
+        {
+          "hash": "c9f1394648d03b989f91f4bb151fabd2d5cf0791f54ab7d9d697b8fb3bb277af",
+          "path": "servers/fibery/server.yaml"
+        },
+        {
+          "hash": "3ddd7b362c1a5409d4e0d8d26c121520e6be373b870be22e1a3e3043ee19164b",
+          "path": "servers/filesystem/server.yaml"
+        },
+        {
+          "hash": "dac009642a7c30fefd4154b37ed66b9695c51259882bb65e2655fcdfe53f6685",
+          "path": "servers/find-a-domain/readme.md"
+        },
+        {
+          "hash": "5c05af31e9903dae7537194b3c8b6f8feced0932067ab26fe8f121afdf103752",
+          "path": "servers/find-a-domain/server.yaml"
+        },
+        {
+          "hash": "3d28bf7ad7338a9f8c23af42005726cf191f1e59045cd3681c698427eb15ab93",
+          "path": "servers/firecrawl/server.yaml"
+        },
+        {
+          "hash": "69af760ca2839bb2e65f40a71e874bc01bbb208d2fb900f949b5cca0896789c5",
+          "path": "servers/firefly/readme.md"
+        },
+        {
+          "hash": "2159d5072380e37150b85dbe4dd51105548a4c6cafe6bfc0b162e9810aa82b40",
+          "path": "servers/firefly/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/firefly/tools.json"
+        },
+        {
+          "hash": "bcf7830e16fe49ed81989ab99fc1473d767033798da489ae3ce1536f68d6c9b5",
+          "path": "servers/firewalla-mcp-server/server.yaml"
+        },
+        {
+          "hash": "14a7b6d8bb92f976bde71d42b3a9570fc9245dba10660466aa498dffd11be005",
+          "path": "servers/flexprice/server.yaml"
+        },
+        {
+          "hash": "e40263f27a1178a32e1c15d106f5d24c34d0fa0e205fb8880fbd6cb64844b029",
+          "path": "servers/gemini-api-docs/server.yaml"
+        },
+        {
+          "hash": "caf9d3029f72156a78d095e68ffe655d207c9456d1ceaa49d2db39a3f0b35088",
+          "path": "servers/git/server.yaml"
+        },
+        {
+          "hash": "4cf41299901781b81f2934637230af1dcaf1bb6f4b853a71211e9d6873dfbf40",
+          "path": "servers/github-chat/server.yaml"
+        },
+        {
+          "hash": "d0a4c4db3f130acb69e755aabc1340bb9ef09b4cea881acf8a3d7fc0d5de49df",
+          "path": "servers/github-official/server.yaml"
+        },
+        {
+          "hash": "4842209be2a9de75b60aa8c5389c61b3860f463eb47c7600861eee0648a81635",
+          "path": "servers/github/server.yaml"
+        },
+        {
+          "hash": "1cb2ec60e2d4fbffa84e9ec24fc9611e6df9ce17270724546f4ac1715ea788e2",
+          "path": "servers/gitlab/server.yaml"
+        },
+        {
+          "hash": "b3efaa70e91c6b9a5f2588b636849d3cd3755144d447c41ff67ec904a774cbbd",
+          "path": "servers/gitmcp/readme.md"
+        },
+        {
+          "hash": "a7d6f3964631723cfd2274415f6f900ee1c384cf0a3392cd33f78fa95387a241",
+          "path": "servers/gitmcp/server.yaml"
+        },
+        {
+          "hash": "aa13e36085d650fc5756d685fc83143289bc4e7b78bfcb872317399a2d71054e",
+          "path": "servers/glif/server.yaml"
+        },
+        {
+          "hash": "37e12c4e6bd52f551b6767f1ace7e75e6160e1b9fe1300e0528d0083d3b71266",
+          "path": "servers/globalping/readme.md"
+        },
+        {
+          "hash": "33089af25e984971a4c05b4940be4a59f655587cb8ba5bc0c82cddcf9a0126c9",
+          "path": "servers/globalping/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/globalping/tools.json"
+        },
+        {
+          "hash": "db6e2eab9d3d827021606e7230319dd094adfea62c30ac9af72df8dd93d4ec8d",
+          "path": "servers/gmail-mcp/server.yaml"
+        },
+        {
+          "hash": "9e79b872bc5a5c1df2338fa296f74a581f0d690dc98a574ac01943e0cb9e1687",
+          "path": "servers/gmail-mcp/tools.json"
+        },
+        {
+          "hash": "3c4d73ce167b630125a5fa764417ce173306c60d1ae642153aa2b8f17292d773",
+          "path": "servers/google-flights/server.yaml"
+        },
+        {
+          "hash": "c020a609eb636d910fbd6d02f5b28096a4ee27411b86aa45d9aa9f0805f7404d",
+          "path": "servers/google-maps-comprehensive/server.yaml"
+        },
+        {
+          "hash": "b9384dfecf2fd55d44dd29a94903109b1cac41398d18245ddcd37ac6573219ba",
+          "path": "servers/google-maps/server.yaml"
+        },
+        {
+          "hash": "5b7b80c12072f801c2e7df60c739024378a0cff581eb69ee8ed9f5a0a0ffc368",
+          "path": "servers/grafana/server.yaml"
+        },
+        {
+          "hash": "e24f2c56a7ff676fe14aeab551b0e15a35cdffbf594298b8a2bd8eee3f6a4a8c",
+          "path": "servers/grafbase/readme.md"
+        },
+        {
+          "hash": "8e3fa807d5aea1020b68d93b421b053ad39251fca89f33ced598e365f07f36c3",
+          "path": "servers/grafbase/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/grafbase/tools.json"
+        },
+        {
+          "hash": "219e58778e02dd14d0fcf8dc9e10e7b85dfaf7184e12695afafc14a744977b35",
+          "path": "servers/granola-remote/readme.md"
+        },
+        {
+          "hash": "bcc0eb4a0a9d924d0fb5dcb1b3324c0fc4e4ea2a444f48dd7ef2b615cdc9db0c",
+          "path": "servers/granola-remote/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/granola-remote/tools.json"
+        },
+        {
+          "hash": "cb2eb1c884f2f81e5799b3f4fa60578022ccd6e5b6f19b01ccdf3ad0b8449d10",
+          "path": "servers/gyazo/server.yaml"
+        },
+        {
+          "hash": "605ed85e3db74aec00f0cbd943e123c5a7df5a245213e49a040aa1a191a0023b",
+          "path": "servers/hackle/server.yaml"
+        },
+        {
+          "hash": "f564e85cf3ee45c99589be72112ecda38e56424d5417c1969664bffa37972119",
+          "path": "servers/handwriting-ocr/server.yaml"
+        },
+        {
+          "hash": "62d50c0cb78609912204ebf1664dedf94cc75f7e552fb69e740a1a8f04aaae8d",
+          "path": "servers/hdx/server.yaml"
+        },
+        {
+          "hash": "87fdcd024433852f5b975fe5cae26d2b97c784057184c2ba7f8d918123c825d8",
+          "path": "servers/heroku/server.yaml"
+        },
+        {
+          "hash": "22f4bb64e61f025640c832bdca06d52be3fc9ff62ef283d347f93da3dcb4a6b7",
+          "path": "servers/hostinger-mcp-server/server.yaml"
+        },
+        {
+          "hash": "cac715242537ad9f1217bb109916216b3841bfab22b3f71baf69e92dfc75a9d2",
+          "path": "servers/hoverfly-mcp-server/server.yaml"
+        },
+        {
+          "hash": "f874b35cf480338b7a112b77a654e2fcc8093d1bb709533c0eb5aa77b697ab67",
+          "path": "servers/hubspot/readme.md"
+        },
+        {
+          "hash": "9677ffe16ae402899ad332cce37d27031a35d0537162398f9458639a5a921e9d",
+          "path": "servers/hubspot/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/hubspot/tools.json"
+        },
+        {
+          "hash": "7f2211048ce8ec8357f4a8f14861e9181803b37a4e952e61bcbb64095f3778e6",
+          "path": "servers/hugging-face/readme.md"
+        },
+        {
+          "hash": "a4983bacd156669d71b4cd09975dd8500f4f0659d2ff6e97fbb32fa5cb089aa4",
+          "path": "servers/hugging-face/server.yaml"
+        },
+        {
+          "hash": "af649c6f120a18907464ad45471e627f17f6da3a1cde4cd913bfe293b98503f9",
+          "path": "servers/hummingbot-mcp/server.yaml"
+        },
+        {
+          "hash": "145a83411ebd44bed7c1c13f24c552cad41634a0b6b97cb9e1c12afeeb154be9",
+          "path": "servers/husqvarna-automower/server.yaml"
+        },
+        {
+          "hash": "40cd9929d6b24228d342a6dfbdbf887ec729261b773cd1d87af7d8508067f3d9",
+          "path": "servers/hyperbrowser/server.yaml"
+        },
+        {
+          "hash": "2dbb9541bb20927b0229513006c30e775f804b56db347ef5645dd06a4a7eb925",
+          "path": "servers/hyperspell/server.yaml"
+        },
+        {
+          "hash": "4cbd197253563931f3b8387e4c452471527d512424af7a0aa8e5256b8d7918a4",
+          "path": "servers/iaptic/server.yaml"
+        },
+        {
+          "hash": "79cb220bb49ec969003fe22b5181a14c2ca4ec9a0f92c58bb3cab9c196c7b2e5",
+          "path": "servers/incident-io/readme.md"
+        },
+        {
+          "hash": "bb98a9630ec58df6f4afdc99de654d32ce5defd41e6d72fb21a089c51873eba6",
+          "path": "servers/incident-io/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/incident-io/tools.json"
+        },
+        {
+          "hash": "f1469eda5ad3a7d7861d52d4ac28f4aa087b0dd072878f7f429fc8f63d6ea547",
+          "path": "servers/inspektor-gadget/server.yaml"
+        },
+        {
+          "hash": "1eae1716c3901f71d593b26e180cc8397b7b165afccb43813e55468986b03675",
+          "path": "servers/instant/readme.md"
+        },
+        {
+          "hash": "5543b0f2bcab8f10132bd7f5457dea3fb66d41a9b5d6240613d37f256db8de6a",
+          "path": "servers/instant/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/instant/tools.json"
+        },
+        {
+          "hash": "9a888bf26c50d9636cd4ecc85d00d1a7f24a3ca2887750d2d7cc70d06d3f239f",
+          "path": "servers/invideo/readme.md"
+        },
+        {
+          "hash": "1e441106146cf1bb38a2395cef6a56533a513e9f6e37cadbd96fb47f82a2d576",
+          "path": "servers/invideo/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/invideo/tools.json"
+        },
+        {
+          "hash": "82ed2aa8a68e41037bff8d42c199b7eec3433b47c5b0d7bc0fc4676fd287369f",
+          "path": "servers/javadocs/readme.md"
+        },
+        {
+          "hash": "4c4df2b40622e3e483da8c6727eede71412377507621636b5576e527394a15df",
+          "path": "servers/javadocs/server.yaml"
+        },
+        {
+          "hash": "e3522cace64243b3ec45ba348c4b4caa7c71b62e5740329b5580ca02da0c3426",
+          "path": "servers/jetbrains/server.yaml"
+        },
+        {
+          "hash": "44a4c25bca2aff132c46694aeda88b401a082ed05ae3bad264d879a74cc4f40f",
+          "path": "servers/kafka-schema-reg-mcp/server.yaml"
+        },
+        {
+          "hash": "dedeaaaf195c4994f54d713391feb0f49ed9200837e19af7bd5f4a31f207e4f1",
+          "path": "servers/kagisearch/server.yaml"
+        },
+        {
+          "hash": "549a19337970964c5e6c433bc9206f983f95992ea225b00287fe906792e200ac",
+          "path": "servers/keboola-mcp/server.yaml"
+        },
+        {
+          "hash": "3df892d39aadefe82baa36982cd263304d4dacff366c644efb833c64634262fb",
+          "path": "servers/keboola-mcp/tools.json"
+        },
+        {
+          "hash": "2654f0daec6b6db4345185222a3995c8689126c0f3e10b6c0190427c4604af7c",
+          "path": "servers/kgrag-mcp-server/server.yaml"
+        },
+        {
+          "hash": "5eed001ccf004ae9fbd31559ab195727fd1036ca4864a274f511d82357b8c191",
+          "path": "servers/kgrag-mcp-server/tools.json"
+        },
+        {
+          "hash": "6f4a01d5f43e35d38d4e18e6f2f6c2ec97f38416834d7e7b69540be67cb2a7d6",
+          "path": "servers/kong/server.yaml"
+        },
+        {
+          "hash": "d1b50b9bd249a5030282a5364b51a0f53979248087d4a6e3c7e404c745a4f406",
+          "path": "servers/kubectl-mcp-server/server.yaml"
+        },
+        {
+          "hash": "b970133d36569d6a1d29a4e3e851aa8920d5ccf935d79a96da525676b9390353",
+          "path": "servers/kubectl-mcp-server/tools.json"
+        },
+        {
+          "hash": "6b74fa79015444df3302cd547dd91ec9a330fd2a36c56d4d29c40e20a523e6d6",
+          "path": "servers/kubernetes/server.yaml"
+        },
+        {
+          "hash": "c4aedee86aa0b49db8c59c9ffdd0aa47a14db434897a802e4d698524bf8b58ad",
+          "path": "servers/lara/server.yaml"
+        },
+        {
+          "hash": "5a86d23d5ce699ec81ff3eae1d8dbabfba25d17792577c9268ce3908025c7743",
+          "path": "servers/line/server.yaml"
+        },
+        {
+          "hash": "53630565c1b96265fa6751a4d90002fa0591748efa017ab0cb00192b848e9280",
+          "path": "servers/linear/readme.md"
+        },
+        {
+          "hash": "1a87f9b0f197b72a2e6a2d8227afe87acda9eebb5b79681f647e5ddc939d2707",
+          "path": "servers/linear/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/linear/tools.json"
+        },
+        {
+          "hash": "33ffba6fe747635cff7e2f760b42214efa432892f7b167c71c07836d512d1af2",
+          "path": "servers/linkedin-mcp-server/server.yaml"
+        },
+        {
+          "hash": "91075003604f83f850e63a056c4fa7cfde77aec25f12fda48bed1b7c66e7570a",
+          "path": "servers/llmtxt/readme.md"
+        },
+        {
+          "hash": "c33a2b82303920b9fc6a2bf5659be90e64c10c354b8a43966582b3b663a3311d",
+          "path": "servers/llmtxt/server.yaml"
+        },
+        {
+          "hash": "6c7cc1584d407b27a881b59f543adc573e76c2f26db5fe23c34deec52002a01f",
+          "path": "servers/maestro-mcp-server/server.yaml"
+        },
+        {
+          "hash": "bd0f6ec6f941964dbd9b8e7f24d75b7104fc6e40696e68c0655e372329eb39a1",
+          "path": "servers/maestro-mcp-server/tools.json"
+        },
+        {
+          "hash": "30c396d195c3ab459be5a867b4a136f2a9dff4729dc9ec3eadf2311d3195097f",
+          "path": "servers/manifold/readme.md"
+        },
+        {
+          "hash": "10bd157430a032a74bee8535ac608166a966e34ec334b14d5810970f24b2a9d6",
+          "path": "servers/manifold/server.yaml"
+        },
+        {
+          "hash": "866d0b6e260f550f7c3857b616b609bdbe29cc5f5f7f19e756cf07977e4ccfdb",
+          "path": "servers/mapbox-devkit/server.yaml"
+        },
+        {
+          "hash": "6efae894152d98647aaae937dd78c44e1945196a7b9c601e99edb6216d3ac8da",
+          "path": "servers/mapbox/server.yaml"
+        },
+        {
+          "hash": "0f2dbc6b98fc6ae858ee7599bf6efff31fb0550fe194425156d9b59d119afbc4",
+          "path": "servers/markdownify/server.yaml"
+        },
+        {
+          "hash": "f1d3b0474e8dee1465d586eb618958056e50f0d8d44cc7ff5143035116d13df5",
+          "path": "servers/markitdown/server.yaml"
+        },
+        {
+          "hash": "229193c80736ee8cadfd5439305af99f0d06b5dae2278ae467a964cdc188b31e",
+          "path": "servers/maven-tools-mcp/server.yaml"
+        },
+        {
+          "hash": "fa2a6bd081a88e4b3c7fa0d82487d8edf43641aa5fe7e955a12b80743be1fe9e",
+          "path": "servers/mcp-api-gateway/server.yaml"
+        },
+        {
+          "hash": "72608b8c7b4b1ba25a22a98dba47102abc7ef7d325c0d11bd38deb4e1152e6f4",
+          "path": "servers/mcp-code-interpreter/server.yaml"
+        },
+        {
+          "hash": "452e9ffbf4e12dd742e4a5d1e34aa11ce73c69f64828a63d0f56739f6a4a7a36",
+          "path": "servers/mcp-discord/server.yaml"
+        },
+        {
+          "hash": "513703ecdce9f53a89e08eceec554f73be54bfabf07dfe16ad86f2186a7c3bcb",
+          "path": "servers/mcp-github-pr-issue-analyser/server.yaml"
+        },
+        {
+          "hash": "71bf32373f083ec16e8fb1f5d7de57f9d2233170dee998bbafca6420f8c632b4",
+          "path": "servers/mcp-hackernews/server.yaml"
+        },
+        {
+          "hash": "d40bd08c702d94b8caba7f1031dd96fe1b43e9537fd0f4a4a57cc289c0bc549d",
+          "path": "servers/mcp-python-refactoring/server.yaml"
+        },
+        {
+          "hash": "4dcce5c83f0548105e55fbeea519b5a0fa61154f7b6539af1ea9d3b49018165f",
+          "path": "servers/mcp-reddit/server.yaml"
+        },
+        {
+          "hash": "e0e775bbb977b5e135965e7d02e9b21f9402acaeb616e1ea0e4fe1d4823d8c37",
+          "path": "servers/memory/server.yaml"
+        },
+        {
+          "hash": "451df30ccaaae32227c3053d8e2c4a868f9e90d78b7265c9e3cfd57c8881f25a",
+          "path": "servers/mercado-libre/readme.md"
+        },
+        {
+          "hash": "df8e725b3d4bb1b37d077fd5e1e826cb8300990cc09e5703f26a36dd0c0fe941",
+          "path": "servers/mercado-libre/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/mercado-libre/tools.json"
+        },
+        {
+          "hash": "c3096cba200b1424818a051502fb80216b918ec9ab9bedcebceee5d4536b4c1c",
+          "path": "servers/mercado-pago/readme.md"
+        },
+        {
+          "hash": "3f25ccd3975467207cf6e61d3f4f3567d76db2ed33670fe814b18032dd76f752",
+          "path": "servers/mercado-pago/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/mercado-pago/tools.json"
+        },
+        {
+          "hash": "f243a2f3ca2084f17991f1a1b5a8e0cbbec4c766c40c17a2a3ecfa071246505a",
+          "path": "servers/metabase/server.yaml"
+        },
+        {
+          "hash": "6a9ca64816208e2b15fabf9a7f5d68637b2872913574ae1a4dcc53a906ce47b2",
+          "path": "servers/microsoft-learn/README.md"
+        },
+        {
+          "hash": "435c29742ad4555a6ca4ece356802f56fab6ed259dd1b80c0ded8d0cd3dd58eb",
+          "path": "servers/microsoft-learn/server.yaml"
+        },
+        {
+          "hash": "b029238cab235e5d61036096c483ed67aa60e7c5f5d8acf43f6fb4080074eda2",
+          "path": "servers/microsoft-learn/tools.json"
+        },
+        {
+          "hash": "382443e322bd2a5f0539fbc863d695c1d5d13c173e6b567bab9690cfd46ff5c1",
+          "path": "servers/minecraft-wiki/server.yaml"
+        },
+        {
+          "hash": "bad59a75d0e40647ecdc7b2a537702e49697f45f9bf49408f17c382df8f350ae",
+          "path": "servers/miro-remote/readme.md"
+        },
+        {
+          "hash": "31192f8f5b1bdc58a23bf54b93450d094563e84e6412c3655abaf123768ae83d",
+          "path": "servers/miro-remote/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/miro-remote/tools.json"
+        },
+        {
+          "hash": "5166314c2eb807877f30137989f85126f322beaa895049e376e920e2f5e2802e",
+          "path": "servers/monday/readme.md"
+        },
+        {
+          "hash": "798bc58e0a0ec6f2663c49e269300da8bf18b4a2aef862d0aee68917895bbc61",
+          "path": "servers/monday/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/monday/tools.json"
+        },
+        {
+          "hash": "70ecc1da605c9b5c2baf4c86ea381609839b6ce6f13e8c01af04f2e772a537dc",
+          "path": "servers/mongodb/server.yaml"
+        },
+        {
+          "hash": "1fcfea9e4fc438d1d1f9e3f8ce05c82e1cb5c348d62256649663b1fb18be99ff",
+          "path": "servers/morningstar-mcp-server/readme.md"
+        },
+        {
+          "hash": "7b3162abcf9ff7a2cde00c7828401ccc69cbc89e6fcc5e1fb6f89dd8c136bc1b",
+          "path": "servers/morningstar-mcp-server/server.yaml"
+        },
+        {
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "path": "servers/morningstar-mcp-server/tools.json"
+        },
+        {
+          "hash": "eebb2dc8b4ec376d5fb7ddb479f88b0cce301bbfb9622c309d882b2d5447fe63",
+          "path": "servers/multiversx-mx/server.yaml"
+        },
+        {
+          "hash": "e01efea2d4812448d066b61b1346b855502d126fd0e1ff772177e0dd222da7a3",
+          "path": "servers/n8n/server.yaml"
+        },
+        {
+          "hash": "ef1f6da27654af42e5148b74a3aa8198f69b8617bc757a831ce2271d47d46f2d",
+          "path": "servers/nasdaq-data-link/server.yaml"
+        },
+        {
+          "hash": "84ffc5a449ba1ee8d5cbfde5f242c3c3b172d577484b97b9347d2505762f7253",
+          "path": "servers/needle-mcp/server.yaml"
+        },
+        {
+          "hash": "dc436cc1d45dd41174c690a161d75a40534bfda7326f0bf5415a603b4cc8885e",
+          "path": "servers/needle/readme.md"
+        },
+        {
+          "hash": "0e7a4d395b0cada1039496e788ea2b17dfc189539b78d9804c7f6fe31a03b4d0",
+          "path": "servers/needle/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/needle/tools.json"
+        },
+        {
+          "hash": "466a0477b6b84f8aa106f3b0e20ecafb347084a0322f29439b06f0663e893641",
+          "path": "servers/neo4j-cloud-aura-api/server.yaml"
+        },
+        {
+          "hash": "aaa92bcc192df5215443ecbb78ed446e099742e4a27bd628b28c63687382d566",
+          "path": "servers/neo4j-cypher/server.yaml"
+        },
+        {
+          "hash": "0000ccfa937da0cff97d1689bf58ce5b7bd401adecffd9a32b4335f2e6efd5b8",
+          "path": "servers/neo4j-data-modeling/server.yaml"
+        },
+        {
+          "hash": "6fc1a0a807687071df1bf683a8315ed463e4ed253bdd39039d842da223af52ca",
+          "path": "servers/neo4j-memory/server.yaml"
+        },
+        {
+          "hash": "82875748af2193d1b620ec607d47f7b2fc7f79336f1df020069f24e69662ad2a",
+          "path": "servers/neo4j/server.yaml"
+        },
+        {
+          "hash": "2de9e5aea795b73dec5c525bf808db294f3a9573d2c650dd3a44baed339b5445",
+          "path": "servers/neo4j/tools.json"
+        },
+        {
+          "hash": "b277d092b4fbfac581a1e2f8c288d9d29d63a4cdae9fa905ac913eca8577b863",
+          "path": "servers/neon/server.yaml"
+        },
+        {
+          "hash": "28850c29dea52ae9977f725ced8931e8b6edaadb070d1fbfbeef73b7cbc08107",
+          "path": "servers/next-devtools-mcp/server.yaml"
+        },
+        {
+          "hash": "326cd99604e1f228b3eff0af480e39ea7e16a7451e70cface7ca9584b3c8c333",
+          "path": "servers/node-code-sandbox/server.yaml"
+        },
+        {
+          "hash": "34ca3f3b52af394f1add7b38d2a71a75f7e7326a5ac7bd2e272fa4148378d085",
+          "path": "servers/notion-remote/readme.md"
+        },
+        {
+          "hash": "9ea4b44741579d29b5e94a308806c7f0fb8cea563a78ee2702f5e42d23391cbb",
+          "path": "servers/notion-remote/server.yaml"
+        },
+        {
+          "hash": "4381f15a56ab43e5e641ef6b7055faff8c1c899b70a2a2e95dfd42598c33bbf3",
+          "path": "servers/notion-remote/tools.json"
+        },
+        {
+          "hash": "96536f7370f8ea3f8b86ea6d28f8f92a863d7f33a192023fd5536698bb056000",
+          "path": "servers/notion/server.yaml"
+        },
+        {
+          "hash": "1bbf61d18148ba3af0fe628785ecbf747ba0c03098e1e1d43c4979b57d3e691a",
+          "path": "servers/novita/server.yaml"
+        },
+        {
+          "hash": "02e76d4027f66e7f2197c8416a8be623a8d11cd9e992ca8ab9c8db2a9520a9e4",
+          "path": "servers/npm-sentinel/server.yaml"
+        },
+        {
+          "hash": "455c87bfcc8f92af9078e96d590fff74eff3bc679b3e65a290d80518ca4fe6bd",
+          "path": "servers/obsidian/server.yaml"
+        },
+        {
+          "hash": "064e503f61310ae3785ab33afe8891e8f16adef74a60e9792accfab67f6c2813",
+          "path": "servers/octagon/readme.md"
+        },
+        {
+          "hash": "a25172606ed82904204be77224a656cb45638608c8d63b7c2984876c6012c8cc",
+          "path": "servers/octagon/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/octagon/tools.json"
+        },
+        {
+          "hash": "615703f0c6abb8377d49a1822cdcd95a2309b10babcc0dbca255bb0ce038cb88",
+          "path": "servers/okta-mcp-fctr/LICENSE"
+        },
+        {
+          "hash": "cd40daba7c2933aeb6c6727322112d5439adfd1c98c5222b2ce6cbd3cc43e749",
+          "path": "servers/okta-mcp-fctr/README.md"
+        },
+        {
+          "hash": "1b7fd87a30a95909979873519f501baafb134165b4c149369f90e9caac5129f0",
+          "path": "servers/okta-mcp-fctr/server.yaml"
+        },
+        {
+          "hash": "042d232d9f49bf93582929fadb69aa09246bb013b8d029a74285435e40ee8aa2",
+          "path": "servers/okta-mcp-server/server.yaml"
+        },
+        {
+          "hash": "2b740b09adb53c9cbea690940208167df10edd710d3fc2a68ece53e9cde0c130",
+          "path": "servers/okta-mcp-server/tools.json"
+        },
+        {
+          "hash": "2472829a3b8b48e7a74668fb7790a302d7f609383e1975591029540f5fac02d1",
+          "path": "servers/omi/server.yaml"
+        },
+        {
+          "hash": "83a49f33d3681fa8303a93699071ee77cd31c02d2bda0865a409c6eda1c5918e",
+          "path": "servers/onlyoffice-docspace/server.yaml"
+        },
+        {
+          "hash": "ef2ecad0b097757cf3394f37c931b83ae5936cad2bc9c8efb1bc62f60a86e188",
+          "path": "servers/openapi-schema/server.yaml"
+        },
+        {
+          "hash": "ef677080050ff29f0712aed6e45d102cf7a7a418782d90c1ceba547a17f03f64",
+          "path": "servers/openapi/server.yaml"
+        },
+        {
+          "hash": "b0ce8723f1dd41b6a8fabee2e403661d789030c12e4c068fed6aae8093299a19",
+          "path": "servers/openbnb-airbnb/server.yaml"
+        },
+        {
+          "hash": "e0de9d37294ae6ee87f24752b1a86c4121f466bd884ff8cadeffaa9e7e63da58",
+          "path": "servers/openmesh/readme.md"
+        },
+        {
+          "hash": "3f0dd6f0c35ec11359032e1edbc4571d0d17a6b55e950e2ba19d5a25e0797d14",
+          "path": "servers/openmesh/server.yaml"
+        },
+        {
+          "hash": "18120e267529e098ff3dc818391e84e04dc1113e76fe69b34b7a783f0aea1b4a",
+          "path": "servers/openweather/server.yaml"
+        },
+        {
+          "hash": "69a4a9517376f8ae44194e76b437e7ab139fdd2123ca3883e996bcc9e4fe715a",
+          "path": "servers/openzeppelin-cairo/readme.md"
+        },
+        {
+          "hash": "d76443b285fbf1dd8c8a152200de4ab876005ca1bb41d60e637cf4bcb9eb448c",
+          "path": "servers/openzeppelin-cairo/server.yaml"
+        },
+        {
+          "hash": "69a4a9517376f8ae44194e76b437e7ab139fdd2123ca3883e996bcc9e4fe715a",
+          "path": "servers/openzeppelin-solidity/readme.md"
+        },
+        {
+          "hash": "d465deb76061b7a4cfa181ccee1cc9a9ec2bfc6c6f46c9f3b8e8573b862c822e",
+          "path": "servers/openzeppelin-solidity/server.yaml"
+        },
+        {
+          "hash": "69a4a9517376f8ae44194e76b437e7ab139fdd2123ca3883e996bcc9e4fe715a",
+          "path": "servers/openzeppelin-stellar/readme.md"
+        },
+        {
+          "hash": "076dc2f35f4489fc18b56ee4a9e38ad836f3cf234aee4781bbccd5c900811bf6",
+          "path": "servers/openzeppelin-stellar/server.yaml"
+        },
+        {
+          "hash": "69a4a9517376f8ae44194e76b437e7ab139fdd2123ca3883e996bcc9e4fe715a",
+          "path": "servers/openzeppelin-stylus/readme.md"
+        },
+        {
+          "hash": "97a52fa31b2d76229009a0d2ea490b17cfec6df2f1ff36610cffef5e927624ed",
+          "path": "servers/openzeppelin-stylus/server.yaml"
+        },
+        {
+          "hash": "121c0df9934fb0f0ed22332505c93ccf1e40239024cb362d701b7573db5b3e56",
+          "path": "servers/opik/server.yaml"
+        },
+        {
+          "hash": "bb7320a5b12bf1ca50d36fc6d884a69f8b02c11eadee80d70927250a1179c8c9",
+          "path": "servers/opine-mcp-server/server.yaml"
+        },
+        {
+          "hash": "655bd9390fa07db16bc5dbe61784e7e6adac3dab9b750003002de0f550105e5a",
+          "path": "servers/oracle/server.yaml"
+        },
+        {
+          "hash": "b28323bc4f1dec3b5bec355e82ba8af5031e09b942da6820e372ee63dac064ca",
+          "path": "servers/osp_marketing_tools/server.yaml"
+        },
+        {
+          "hash": "9396dc0a19d55becd1bec4d5b77d06677da4881da7b3973e72dfd43100734b70",
+          "path": "servers/oxylabs/server.yaml"
+        },
+        {
+          "hash": "5410e1c5f20d8f8600dcdc3ad57cd19671355125dc1907695dabea2a0149486e",
+          "path": "servers/paper-search/server.yaml"
+        },
+        {
+          "hash": "9ff73e26c76a26886477f2e3f7a6264c1a1dd78871ba87ea03f3c72bad1c97c1",
+          "path": "servers/paypal/readme.md"
+        },
+        {
+          "hash": "8c1362fe83a66b07c692226d5967218d03d73b60b92754852087103732b655dd",
+          "path": "servers/paypal/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/paypal/tools.json"
+        },
+        {
+          "hash": "300735a7ab40134b4004d8caaffc616cf0609191fb3b41f25230cdb2ad3a0c79",
+          "path": "servers/perplexity-ask/server.yaml"
+        },
+        {
+          "hash": "17b03a87e5ac69ceb9401e3b34a21cf61b786c35474d82a30f03739d53dd0c23",
+          "path": "servers/pia/server.yaml"
+        },
+        {
+          "hash": "632abe431b799d65617d5cbfad600937444686a58b5a6032aa876bc044c5724d",
+          "path": "servers/pica/server.yaml"
+        },
+        {
+          "hash": "3e261c94d8f57a80c3694425de98fd9973327fc3bf87033349bb566ec426f9dc",
+          "path": "servers/pinecone/server.yaml"
+        },
+        {
+          "hash": "400b73e33e6b275c7da7e4fecfa1d590146b2e82282b37435d52893ecd5814c4",
+          "path": "servers/playwright-mcp-server/server.yaml"
+        },
+        {
+          "hash": "5a2848936b9d6480c63d6cef224418496c34d430c200815228a50a9cc9a55d48",
+          "path": "servers/playwright/server.yaml"
+        },
+        {
+          "hash": "527b9a2bf78f74270ad2105b94b762c0133653cc8813bf98547f36a705862af6",
+          "path": "servers/pluggedin-mcp-proxy/server.yaml"
+        },
+        {
+          "hash": "477f73da21f9a04ecd37b847cbb86855fc78fa88a8967f0b9118490ea307bd50",
+          "path": "servers/polar-signals/readme.md"
+        },
+        {
+          "hash": "066f75c57694f0f72dfdf298fbc07981d4254d644771bacb77094d61b426c2f5",
+          "path": "servers/polar-signals/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/polar-signals/tools.json"
+        },
+        {
+          "hash": "bbe6e9c56b72808a55dbdc6b8adcf553bd3d21081d512d26078dca2c45b28f4b",
+          "path": "servers/pomodash/server.yaml"
+        },
+        {
+          "hash": "9010ddb2da56776961a2475def2d3a23aaf303331257871b0a1e8a134f2a5fcb",
+          "path": "servers/postman/server.yaml"
+        },
+        {
+          "hash": "ce1d70204652992429405d900e2d42ec32c264e5ea8325b532f6fd175e65379a",
+          "path": "servers/pref-editor/server.yaml"
+        },
+        {
+          "hash": "cebffcfc16551cb1c8f759153496117e24e1bbc0d08483c6d4c5f13b4afb27b2",
+          "path": "servers/prisma-postgres/readme.md"
+        },
+        {
+          "hash": "a0fbefdaa5bd7bfde78016e2771d41e28dd402e243532c250b137724098df76f",
+          "path": "servers/prisma-postgres/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/prisma-postgres/tools.json"
+        },
+        {
+          "hash": "31088d92c925f26f2d9cf3116fe85978c0b2a087b5d0862faa4497ed92249190",
+          "path": "servers/prometheus/server.yaml"
+        },
+        {
+          "hash": "381c66c9e1cce394115f51b784788a3490509256a128a8e9e4a55f0a013a53d6",
+          "path": "servers/proxmox/server.yaml"
+        },
+        {
+          "hash": "d0c6acb277590b8807152d0117419c040b8801752e8b0da48b63f9dc2d37efb1",
+          "path": "servers/pulumi-remote/readme.md"
+        },
+        {
+          "hash": "e03f3111ff1b45b1f49f26359fd5db4787927ac65b1584d8ddcabf6bb88fa508",
+          "path": "servers/pulumi-remote/server.yaml"
+        },
+        {
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "path": "servers/pulumi-remote/tools.json"
+        },
+        {
+          "hash": "5ae7d0fdace906db484838d90bc798e73a28eab0b27c3dc2bde0ac9db9a24917",
+          "path": "servers/pulumi/server.yaml"
+        },
+        {
+          "hash": "9074ab285f5f7f618113bb123192143ff07c40a8cddf037cc97be7a98268960c",
+          "path": "servers/puppeteer/server.yaml"
+        },
+        {
+          "hash": "4c59c03076b2ce97fbf59e6c154b77ff1a7828b6938b785a3a3258cfcccb82cd",
+          "path": "servers/quantconnect/server.yaml"
+        },
+        {
+          "hash": "fc6c51ca6a44d03defa049758bc03aa5a0a717ce2175ed036b2e529309da28b4",
+          "path": "servers/ramparts/server.yaml"
+        },
+        {
+          "hash": "83860e22a5b1c515cdeab96004d452dd9e0035723cc3e59ba3b137317afda3e4",
+          "path": "servers/razorpay/server.yaml"
+        },
+        {
+          "hash": "80eae4fd28a2c68791a81202002a170f71818893920f5258e64db83874a7a1b3",
+          "path": "servers/redis-cloud/server.yaml"
+        },
+        {
+          "hash": "84c82da3478c6d4e99527abede1c03080b2979146d6094d7c4aae8edff7e1eda",
+          "path": "servers/redis/server.yaml"
+        },
+        {
+          "hash": "947e606b5b970a1342f2123cb6cc30b9deacddbdf1a5c75c748c7a4f79d6f36b",
+          "path": "servers/ref/server.yaml"
+        },
+        {
+          "hash": "8f802047f35d5cc1833b71a920ae638f56ceab14e0998dfb6995063f3a7a90d0",
+          "path": "servers/ref/tools.json"
+        },
+        {
+          "hash": "83741861e00bb19d06a758baccac2c35e876bf2ff9eff05159d4c5297b8e4e6c",
+          "path": "servers/remote-mcp/readme.md"
+        },
+        {
+          "hash": "1e2495ead67375d123331adf393ae2d253aad3ce2ea72a148eb8ba5c4d802250",
+          "path": "servers/remote-mcp/server.yaml"
+        },
+        {
+          "hash": "32a86c7de85be1091d9661095e7ef5b780192e50f5891e007e8b950a7b148b55",
+          "path": "servers/render/server.yaml"
+        },
+        {
+          "hash": "5d3aa2600aaac401ba3aeab9f7145f9cebb4697332aff568713644e56b24bc55",
+          "path": "servers/resend/server.yaml"
+        },
+        {
+          "hash": "b3379596831a984aaefe8a70a07ac780f204b2d8d818f263bafb1cb09b884231",
+          "path": "servers/risken/server.yaml"
+        },
+        {
+          "hash": "2f04afd8f8c713cccb1b17a8e717d0217e79a34940ed9d6fc7f06a93cdb85f7a",
+          "path": "servers/ros2/server.yaml"
+        },
+        {
+          "hash": "b574cc8ce5d736874b6c95eb09c42fcc0635c581cad253ca0532411a0fa4d5eb",
+          "path": "servers/rube/readme.md"
+        },
+        {
+          "hash": "d45124dd671036997f498a8c13ef84f370d0e324e5f8e7d1c9750a8ac4ed4322",
+          "path": "servers/rube/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/rube/tools.json"
+        },
+        {
+          "hash": "960fdcf897f682d938b61eb2981840d483f92c7e1ef2ccb084c45ac0af36bb8f",
+          "path": "servers/rust-mcp-filesystem/server.yaml"
+        },
+        {
+          "hash": "0ee2ecd90637a67657a4723995ff9d34360c04106d261cacb8529c089ddb769c",
+          "path": "servers/schemacrawler-ai/server.yaml"
+        },
+        {
+          "hash": "b5f301c00d67044c1205a28268423e255643b43b781f5e5eb1a39995f54a2456",
+          "path": "servers/schogini-mcp-image-border/server.yaml"
+        },
+        {
+          "hash": "1b4030ffcc7ef233ad59f550df3c7363db5ec1d326c903f8f9fecab1db7ac235",
+          "path": "servers/scorecard/readme.md"
+        },
+        {
+          "hash": "15bee6a2f3ba21da358178a88d79846542a45001634c515f5aaf37b528329ae4",
+          "path": "servers/scorecard/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/scorecard/tools.json"
+        },
+        {
+          "hash": "b272cbf60f2984ec6f49a684ce4009b76f03510c81f9f663b3c793603d4d7285",
+          "path": "servers/scrapegraph/server.yaml"
+        },
+        {
+          "hash": "299006be69e1f7e72f7c20d264233b22760858376e29c9707a2e1b4157fe40c7",
+          "path": "servers/scrapezy/server.yaml"
+        },
+        {
+          "hash": "0e40982ba92eaba69379b84172a5ea2b0c5757adc7f3493f0d1653a6494d5e98",
+          "path": "servers/securenote-link-mcp-server/server.yaml"
+        },
+        {
+          "hash": "42e2b206ee7cbc00719e0f6a6a47793c0e6237a06ab560d195da8c1faaa3e7a3",
+          "path": "servers/semgrep/readme.md"
+        },
+        {
+          "hash": "b96eb5f82f7a0de2f599086459d686b12cae511c64a6ccae33a1ad1e474d356b",
+          "path": "servers/semgrep/server.yaml"
+        },
+        {
+          "hash": "c0ea224f93a5e93e803fb652bdf85b50e7216a1132ca0dceef87222e144a02e2",
+          "path": "servers/sentry-remote/readme.md"
+        },
+        {
+          "hash": "32b7b36bfda9271c4bc283c46c8c7bc61767451fab0ee4c2e777dfdf1be50fe0",
+          "path": "servers/sentry-remote/server.yaml"
+        },
+        {
+          "hash": "e9a422a72f80cf09421d381b9c539fb7c93d5f7154a86b6af06c916391c740f5",
+          "path": "servers/sentry-remote/tools.json"
+        },
+        {
+          "hash": "06d4b5a6f8ed345c589b970bac8aa03262fb9adadaad95d30f80ff4694ae8dfc",
+          "path": "servers/sentry/server.yaml"
+        },
+        {
+          "hash": "fe19968243f0823dd993c9bf746f5755863a6f1893491e90443747512d623d5a",
+          "path": "servers/sequa/server.yaml"
+        },
+        {
+          "hash": "29493772d8cb93372bb0060e4b1843361929b39f1d107b0e5c422153ebdf32ad",
+          "path": "servers/sequentialthinking/server.yaml"
+        },
+        {
+          "hash": "0be3731d9a843cb5d46d318b710bbdd99d19a8dae0fb28b391ffea686523289b",
+          "path": "servers/short-io/readme.md"
+        },
+        {
+          "hash": "b3c552d6618b05f4cd8497b4cbef6ea6d04d6d78b17cad5cb9d0e677a97887d6",
+          "path": "servers/short-io/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/short-io/tools.json"
+        },
+        {
+          "hash": "12984bf792f1c39985ed9a47d480a3e8a5463d22db946dcf0e3717bcbaac50e3",
+          "path": "servers/simplechecklist/DOCKER-USAGE-INSTRUCTIONS.txt"
+        },
+        {
+          "hash": "6d40963bb26eb2378207392aa3c7fadad0909793c73ddd74aeb8a252e90e5437",
+          "path": "servers/simplechecklist/README.md"
+        },
+        {
+          "hash": "7f0bde93de7ec2f7dd8445876a36daa05c09ca00b367bb992324cf86d0523a76",
+          "path": "servers/simplechecklist/REGISTRY-UPDATE-MESSAGE.txt"
+        },
+        {
+          "hash": "7f752bd5d76b9e78e46fab9ea22a3df291289647614cf3b615fd0369f8dae418",
+          "path": "servers/simplechecklist/server.yaml"
+        },
+        {
+          "hash": "612238c8c85000982f348233ca2e66eed608bded3562c3d496989a60b6904852",
+          "path": "servers/simplechecklist/tools.json"
+        },
+        {
+          "hash": "4f9582c615a25bcf36181d1b70b83a1cc6202ce5dac4d02cfc398f1ec034fa35",
+          "path": "servers/singlestore/server.yaml"
+        },
+        {
+          "hash": "54e572f83efb560076dc629e4ebab9162c47633583ddea2eb5af7c26ef917707",
+          "path": "servers/slack/server.yaml"
+        },
+        {
+          "hash": "08a27d97d2b4f37923f24790c8a1ec4af0f55d683ef1eb50ca1d0a01cdf6d6a9",
+          "path": "servers/smartbear/server.yaml"
+        },
+        {
+          "hash": "b8d522328ff36fef0ea8fcf2eba1e2d435345869b238134bc9a18425a848589f",
+          "path": "servers/sonarqube/server.yaml"
+        },
+        {
+          "hash": "d4fe7c7ebac9d9dba3a7c4caace7c21ec12e8000bb62e261f7e8e1cdfa7c2aeb",
+          "path": "servers/sonarqube/tools.json"
+        },
+        {
+          "hash": "05f37ed8a680afa1618662af999ea4455b7c4b47c5d795f23e420e1856229f56",
+          "path": "servers/sqlite-mcp-server/server.yaml"
+        },
+        {
+          "hash": "f4caaf2e76025816d753b839d7ef39a027557c87fafd5e2109b7b6e14e31f155",
+          "path": "servers/sqlite-mcp-server/tools.json"
+        },
+        {
+          "hash": "a09ec268e844c21cc224ca295f061a4031efe2d460033a9fa865c4e45330a499",
+          "path": "servers/stackgen/server.yaml"
+        },
+        {
+          "hash": "d3598ce4930d184c58a51fc3b070777bfb44a2ba9d965f7245a676b840087648",
+          "path": "servers/stackhawk/server.yaml"
+        },
+        {
+          "hash": "75c195af396ff0100e8975ca7fe70049e4050eeead1e54e93f1dfe3928ddaae4",
+          "path": "servers/stripe-remote/readme.md"
+        },
+        {
+          "hash": "5488cd949efd25652fc6c381f7c4820cc80f27a5501006f6f748c8b6995b9874",
+          "path": "servers/stripe-remote/server.yaml"
+        },
+        {
+          "hash": "a21007785d9a709717712f615c890b8151784fb8227818be4a62c08da43a83b0",
+          "path": "servers/stripe-remote/tools.json"
+        },
+        {
+          "hash": "76d559a495329b5a871052ff1ce5d339bb107aa369a7b04b3cd5c9e483bf8a20",
+          "path": "servers/stripe/server.yaml"
+        },
+        {
+          "hash": "43d86c541d4ed47c7dfe6fb8924ecb45f2509a69cfa6e3bd458843b61ea3cb89",
+          "path": "servers/supadata/server.yaml"
+        },
+        {
+          "hash": "d2e62a730cd76a9b42fc312b9de36376efa564a69f3d0152139d1a68209aaeb9",
+          "path": "servers/suzieq/server.yaml"
+        },
+        {
+          "hash": "2a93d0aa23a9e6ee2e2038202e8ea64a7b0ae3253a3be61e6aba7dbcec9bd1dc",
+          "path": "servers/task-orchestrator/server.yaml"
+        },
+        {
+          "hash": "3595ee4037ecb0b2e9390c9bbebbb573c1b55f6a9df8a1b20bdb35eb283f6d96",
+          "path": "servers/tavily/server.yaml"
+        },
+        {
+          "hash": "8018e696f7b6ec2e89a779888c178697560c3471f9584625b079e15dcf74c16a",
+          "path": "servers/teamwork/server.yaml"
+        },
+        {
+          "hash": "0786420f07a57f85e1b4cf8e96e885e667ba1468e4b90ffd601b3ecbfe04e4f8",
+          "path": "servers/telnyx/readme.md"
+        },
+        {
+          "hash": "99a198098177d7ef13ce327354ac8727f83525c151d5dbb3303e9bf9118207a5",
+          "path": "servers/telnyx/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/telnyx/tools.json"
+        },
+        {
+          "hash": "da4c28720e5e61561d0ce4c53b7aa97bce0b933913e6eb2247489f9c9162dc68",
+          "path": "servers/tembo/server.yaml"
+        },
+        {
+          "hash": "69d7fdc3b82ce212bf3c951ba41e469298967443bdbd796ad452014f4aebb1ec",
+          "path": "servers/temporal/server.yaml"
+        },
+        {
+          "hash": "a65a02d0e8f0c74cab536102158284a05563fe144768d3f38d90ff5c5aea0ed5",
+          "path": "servers/terraform/server.yaml"
+        },
+        {
+          "hash": "28c29737d5b87fe279579be7a78d900ae3f3dcf31e01dba9c632398c20edd50e",
+          "path": "servers/testkube/server.yaml"
+        },
+        {
+          "hash": "2546c4e4762a86d10fa030d70175b33960d4aa77a7eccb441ef9f9dfd0536465",
+          "path": "servers/text-to-graphql/server.yaml"
+        },
+        {
+          "hash": "e025bef7ba1c2317a4b3f9568b1d125405f981c0cfa92e1aa1b9c15f6f37b9ce",
+          "path": "servers/thingsboard/server.yaml"
+        },
+        {
+          "hash": "2638e80a6f21eddb25299eef8751b4e8476712970f4a1ca60b691396b318f01e",
+          "path": "servers/tigris/server.yaml"
+        },
+        {
+          "hash": "ecc6e73964033255868ed6fec559da88cda3b480db77630b84e19b108bfc4704",
+          "path": "servers/time/server.yaml"
+        },
+        {
+          "hash": "1e0ce7505bb588460c9a827767a7ccf90699977fd84c0992620d75df578dbef1",
+          "path": "servers/triplewhale/server.yaml"
+        },
+        {
+          "hash": "246b1808994bdd1350ed1d4f4f74a8d0eeb4624acb5e60a173207129119fb3a1",
+          "path": "servers/uberall/server.yaml"
+        },
+        {
+          "hash": "6a4f3d41fa4f391d2a07a6b9cd3e65fa8d1322cc09ac1cea0f775490d0a9a055",
+          "path": "servers/unreal-engine-mcp-server/server.yaml"
+        },
+        {
+          "hash": "bd70dcc923186fede1896861d83db1fc293721fcf8f6c5aed3dab8e70db10850",
+          "path": "servers/vectra-ai-rux-mcp-server/README.md"
+        },
+        {
+          "hash": "5e3b2165fcb3c91006e701d55ef04f77e17d202c8cb38c5da06df04629cacae6",
+          "path": "servers/vectra-ai-rux-mcp-server/server.yaml"
+        },
+        {
+          "hash": "d3dd673568134083aa1083132738d9269f9a87b413b932735eb0031e8247b168",
+          "path": "servers/vectra-ai-rux-mcp-server/tools.json"
+        },
+        {
+          "hash": "53c7d90c4b2003d67d81545bb0c1892803cd817dbe6a640c813e75eea7a23049",
+          "path": "servers/veyrax/server.yaml"
+        },
+        {
+          "hash": "fb424a5395d45074f0aade60483bcc45da896fa3615c436b224438633ba0b2fa",
+          "path": "servers/victorialogs/server.yaml"
+        },
+        {
+          "hash": "9b65a0b9acac2be60bd20c1c13e3ef026fb7e86a6f545046c10f86343c9f1ab7",
+          "path": "servers/victoriametrics/server.yaml"
+        },
+        {
+          "hash": "005fab79ea6e7e4f409913dda297ebd290eec89eea9db2d306e564ffa52bb3fe",
+          "path": "servers/victoriatraces/server.yaml"
+        },
+        {
+          "hash": "1eed05eb8284420335cf93ac1ca0c0ac8f6a669a66a3938b938e612acd887c94",
+          "path": "servers/vizro/server.yaml"
+        },
+        {
+          "hash": "832e791788f01a67bee131c703251bb9d3a21a02555e9c7ee69d4abfead8dac5",
+          "path": "servers/vuln-nist-mcp-server/server.yaml"
+        },
+        {
+          "hash": "218d096cc94891212af81f5d911e5e086334b6feff22ba077d98a3f7a5d6dc6b",
+          "path": "servers/wayfound/readme.md"
+        },
+        {
+          "hash": "037e0d85b9ec47284207521fb156fb9448c3dc25c4315d658a8cbc84cf0d0375",
+          "path": "servers/wayfound/server.yaml"
+        },
+        {
+          "hash": "0e75303d65164808d168c016cb9d30b3cf435ff28d471b097b0a532220367a78",
+          "path": "servers/wayfound/tools.json"
+        },
+        {
+          "hash": "f0167beda574f1402ff2a7ddac89d087a3f39b28ec6e41baae986a0df49fbd55",
+          "path": "servers/waystation/readme.md"
+        },
+        {
+          "hash": "7fa776276f7a1a3e092ec7bd19ada8ae9dc714bc6c2f50c92c5395d8379d66c6",
+          "path": "servers/waystation/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/waystation/tools.json"
+        },
+        {
+          "hash": "e3551f481af691283d684f88d76f1ff0c2367d18611fe3a3806fbd57763d9a27",
+          "path": "servers/webflow-remote/readme.md"
+        },
+        {
+          "hash": "e2706831dd8a17d699fdba27c6f73ef58d6c294d64f67a9ecae4dba0e9da3f45",
+          "path": "servers/webflow-remote/server.yaml"
+        },
+        {
+          "hash": "b80a972aaff6b6d92f8686f24d6bd32f2e228c58287a15c8dbbfa5b06de9bbaa",
+          "path": "servers/webflow-remote/tools.json"
+        },
+        {
+          "hash": "2546443bdbd0d09a630f1a225b8761d00dafb04726c614508c8de572c86c2702",
+          "path": "servers/webflow/server.yaml"
+        },
+        {
+          "hash": "f6326661010ca886d7c8b8defcd294ebe14e56c85d4031a4b6ab3839d68477db",
+          "path": "servers/wikipedia-mcp/server.yaml"
+        },
+        {
+          "hash": "cd985895a4b063877fbe9991efdf4ecd4ff599528fb8b2d94ce618cddd17a434",
+          "path": "servers/wix/readme.md"
+        },
+        {
+          "hash": "95f61d4b5864a9d8ea8c53d9c19e6ede7bdc253bcc93fd72eb9d23f17b3b0a9e",
+          "path": "servers/wix/server.yaml"
+        },
+        {
+          "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "path": "servers/wix/tools.json"
+        },
+        {
+          "hash": "6a2d2dd8b584fdaab26ae1ca77a053d46781582e295ccc3f6d8e742aedfbdd3a",
+          "path": "servers/wolfram-alpha/server.yaml"
+        },
+        {
+          "hash": "0ba30f5c40eb323f9d43435d36117de809ca4878847419f4723fb382d62e0311",
+          "path": "servers/youtube_transcript/server.yaml"
+        },
+        {
+          "hash": "c5d54f1bbe15c4af1467634d11b48268203841ff2b7ca4c20b6afd864b54d847",
+          "path": "servers/zen/server.yaml"
+        },
+        {
+          "hash": "e08ef64deb7b717e383d32d162c082c4cd5904bf2c9c04fcba2db75adfca98d0",
+          "path": "servers/zerodha-kite/server.yaml"
+        },
+        {
+          "hash": "8c6748260ce10996ab659aefb8b25c12e7c3bd0f466a96dfc228ceb474d90138",
+          "path": "servers/zerodha-kite/tools.json"
+        },
+        {
+          "hash": "19ca468f7d0562b37614fcb46b2e134bfdd14e337b9cd9e3cea8220693c36868",
+          "path": "servers/zscaler-mcp-server/readme.md"
+        },
+        {
+          "hash": "0e275c1c70c8b138c4b2be5a8d55c3600ec404428339c8d883bf51920fc9bce7",
+          "path": "servers/zscaler-mcp-server/server.yaml"
+        },
+        {
+          "hash": "627543bc82e8eee5640fc1dc4c2f1164384d9c142542180527a5da306d0868b8",
+          "path": "servers/zscaler-mcp-server/tools.json"
+        }
+      ],
+      "globs": [
+        "servers/**"
+      ],
+      "importConfidence": "full",
+      "name": "servers",
+      "origin": "authored",
+      "role": "data",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    }
+  ],
+  "doors": [
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "atlas",
+          "programs": [
+            "npx"
+          ],
+          "step": "Atlas check"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/atlas.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "atlas",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "Atlas",
+      "permissions": [
+        "contents:read"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request",
+          "paths-ignore": [
+            "**/*.md"
+          ]
+        },
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push",
+          "paths-ignore": [
+            "**/*.md"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/setup-node"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "auto-merge",
+          "programs": [
+            ".github/pin-upgrade-auto-merge-helper-scripts/get-pr-details.sh"
+          ],
+          "step": "Get PR number and details"
+        },
+        {
+          "dir": "",
+          "job": "auto-merge",
+          "programs": [
+            ".github/pin-upgrade-auto-merge-helper-scripts/validate-pr.sh"
+          ],
+          "step": "Validate PR is from bot and ready for merge"
+        },
+        {
+          "dir": "",
+          "job": "auto-merge",
+          "programs": [
+            ".github/pin-upgrade-auto-merge-helper-scripts/extract-server.sh"
+          ],
+          "step": "Extract server name from changed files"
+        },
+        {
+          "dir": "",
+          "job": "auto-merge",
+          "programs": [
+            ".github/pin-upgrade-auto-merge-helper-scripts/wait-for-checks.sh"
+          ],
+          "step": "Wait for all checks to pass"
+        },
+        {
+          "dir": "",
+          "job": "auto-merge",
+          "programs": [
+            ".github/pin-upgrade-auto-merge-helper-scripts/comment-pr.sh"
+          ],
+          "step": "Comment on PR before merging"
+        },
+        {
+          "dir": "",
+          "job": "auto-merge",
+          "programs": [
+            ".github/pin-upgrade-auto-merge-helper-scripts/merge-pr.sh"
+          ],
+          "step": "Merge PR"
+        },
+        {
+          "dir": "",
+          "job": "auto-merge",
+          "programs": [
+            ".github/pin-upgrade-auto-merge-helper-scripts/comment-pr.sh"
+          ],
+          "step": "Handle merge failure"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/auto-merge-pins.yaml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "auto-merge",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "Auto-merge Pin Upgrade PRs",
+      "permissions": [
+        "checks:read",
+        "contents:write",
+        "pull-requests:write"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": ".github",
+          "depth": 0,
+          "files": 6
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "job": "auto-merge",
+          "path": ".github/pin-upgrade-auto-merge-helper-scripts/comment-pr.sh",
+          "runKind": "executes"
+        },
+        {
+          "job": "auto-merge",
+          "path": ".github/pin-upgrade-auto-merge-helper-scripts/extract-server.sh",
+          "runKind": "executes"
+        },
+        {
+          "job": "auto-merge",
+          "path": ".github/pin-upgrade-auto-merge-helper-scripts/get-pr-details.sh",
+          "runKind": "executes"
+        },
+        {
+          "job": "auto-merge",
+          "path": ".github/pin-upgrade-auto-merge-helper-scripts/merge-pr.sh",
+          "runKind": "executes"
+        },
+        {
+          "job": "auto-merge",
+          "path": ".github/pin-upgrade-auto-merge-helper-scripts/validate-pr.sh",
+          "runKind": "executes"
+        },
+        {
+          "job": "auto-merge",
+          "path": ".github/pin-upgrade-auto-merge-helper-scripts/wait-for-checks.sh",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 6,
+      "secrets": [
+        "MCP_REGISTRY_BOT_PRIVATE_KEY"
+      ],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "check_run",
+          "types": [
+            "completed"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/create-github-app-token"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "job": "validate",
+          "programs": [
+            "cd",
+            "go",
+            "mkdir"
+          ],
+          "step": "Build validation tools from main"
+        },
+        {
+          "job": "validate",
+          "programs": [
+            "cd",
+            "go"
+          ],
+          "step": "Run unit tests against PR branch"
+        },
+        {
+          "job": "validate",
+          "programs": [
+            "cd",
+            "git",
+            "grep"
+          ],
+          "step": "Get changed servers"
+        },
+        {
+          "job": "validate",
+          "programs": [],
+          "step": "Build and catalog changed servers"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/ci.yaml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "validate",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "ci",
+      "permissions": [],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [
+        "GITHUB_TOKEN"
+      ],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "tests": [
+        {
+          "job": "validate",
+          "runner": null,
+          "step": "Run unit tests against PR branch"
+        }
+      ],
+      "triggers": [
+        {
+          "event": "pull_request",
+          "paths-ignore": [
+            "**/*.md",
+            "docs/**"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/setup-go",
+        "arduino/setup-task",
+        "docker/setup-buildx-action",
+        "docker/setup-compose-action",
+        "docker/setup-docker-action"
+      ],
+      "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "dispatch",
+          "programs": [
+            "2",
+            "echo"
+          ],
+          "step": "Validate inputs"
+        },
+        {
+          "dir": "",
+          "job": "dispatch",
+          "programs": [
+            "2",
+            "echo"
+          ],
+          "step": "Parse reviewer repository"
+        },
+        {
+          "dir": "",
+          "job": "dispatch",
+          "programs": [
+            "curl",
+            "echo",
+            "jq"
+          ],
+          "step": "Trigger private workflow"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/security-review-changes.yaml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "dispatch",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "Security Review (Changes)",
+      "permissions": [
+        "contents:read"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [
+        "MCP_REGISTRY_BOT_PRIVATE_KEY",
+        "REVIEWER_REPOSITORY"
+      ],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/create-github-app-token"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "dispatch",
+          "programs": [
+            "2",
+            "echo"
+          ],
+          "step": "Parse reviewer repository"
+        },
+        {
+          "dir": "",
+          "job": "dispatch",
+          "programs": [
+            "curl",
+            "echo",
+            "jq"
+          ],
+          "step": "Trigger private workflow"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/security-review-manual.yaml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "dispatch",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "Security Review (Manual)",
+      "permissions": [
+        "contents:read"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [
+        "MCP_REGISTRY_BOT_PRIVATE_KEY",
+        "REVIEWER_REPOSITORY"
+      ],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/create-github-app-token"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "trigger-review",
+          "programs": [
+            "2",
+            "echo"
+          ],
+          "step": "Parse reviewer repository"
+        },
+        {
+          "dir": "",
+          "job": "trigger-review",
+          "programs": [
+            "curl",
+            "echo",
+            "jq"
+          ],
+          "step": "Dispatch private workflow"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/security-review-trigger.yaml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "trigger-review",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "Security Review Trigger",
+      "permissions": [
+        "contents:read"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [
+        "MCP_REGISTRY_BOT_PRIVATE_KEY",
+        "REVIEWER_REPOSITORY"
+      ],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "pull_request",
+          "paths-ignore": [
+            "**/*.md",
+            "docs/**"
+          ],
+          "types": [
+            "labeled",
+            "opened",
+            "ready_for_review",
+            "reopened",
+            "synchronize"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/create-github-app-token"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "update-pins",
+          "programs": [
+            "git"
+          ],
+          "step": "Configure Git user"
+        },
+        {
+          "dir": "",
+          "job": "update-pins",
+          "programs": [
+            "task"
+          ],
+          "step": "Update pinned commits"
+        },
+        {
+          "dir": "",
+          "job": "update-pins",
+          "programs": [
+            "2",
+            "awk",
+            "basename",
+            "cat",
+            "dirname",
+            "echo",
+            "git",
+            "grep",
+            "mkdir",
+            "paste",
+            "printf",
+            "tr"
+          ],
+          "step": "Collect per-server patches"
+        },
+        {
+          "dir": "",
+          "job": "update-pins",
+          "programs": [
+            "1",
+            "2",
+            "diff",
+            "echo",
+            "gh",
+            "git",
+            "patch",
+            "read",
+            "rm",
+            "tr"
+          ],
+          "step": "Create or update pull requests"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/update-pins.yaml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "update-pins",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-24.04"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "Update MCP Server Version Pins",
+      "permissions": [],
+      "pushes": false,
+      "pushesForReview": true,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [
+        "GITHUB_TOKEN",
+        "MCP_REGISTRY_BOT_PRIVATE_KEY"
+      ],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": true,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [
+        "servers/${server}/server.yaml"
+      ],
+      "triggers": [
+        {
+          "cron": "0 6 * * 1",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "unwrittenStages": [
+        "servers"
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/create-github-app-token",
+        "actions/setup-go",
+        "arduino/setup-task"
+      ],
+      "usesWorkflowToken": true
+    }
+  ],
+  "edges": [],
+  "engine": "1.28.0",
+  "generatedFrom": {
+    "commit": "15b1d95ddb74f7e7f88bbe5d106fd1273c23a8a4",
+    "tracked": 571
+  },
+  "landings": [
+    {
+      "readers": [
+        {
+          "by": "CONTRIBUTING.md",
+          "call": "cat",
+          "confidence": "text"
+        }
+      ],
+      "target": "add_mcp_server.md",
+      "writers": []
+    }
+  ],
+  "overlaps": [],
+  "packageFacts": 1,
+  "submodules": [],
+  "symlinks": [],
+  "testFiles": 0,
+  "unassigned": [],
+  "unseen": [
+    {
+      "items": [
+        {
+          "kind": "image",
+          "path": "agents/security-reviewer/Dockerfile"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/SQLite/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/airtable-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/aks/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/alfresco/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/amazon-bedrock-agentcore/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/amazon-kendra-index/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/amazon-neptune/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/amazon-qbusiness-anonymous/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/apify-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/apollo-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/arm-mcp/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/arxiv-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/ast-grep/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/astra-db/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/atlan/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/atlas-docs/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/atlassian/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/audiense-insights/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/aws-api/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/aws-appsync/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/aws-bedrock-custom-model-import/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/aws-bedrock-data-automation/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/aws-cdk-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/aws-core-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/aws-dataprocessing/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/aws-diagram/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/aws-documentation/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/aws-healthomics/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/aws-iot-sitewise/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/aws-kb-retrieval-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/aws-location/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/aws-msk/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/aws-pricing/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/aws-terraform/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/awslabs-billing-cost-management/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/awslabs-ccapi/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/awslabs-cfn/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/awslabs-cloudtrail/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/awslabs-cloudwatch-appsignals/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/awslabs-cloudwatch/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/awslabs-cost-explorer/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/awslabs-dynamodb/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/awslabs-elasticache/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/awslabs-iam/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/awslabs-memcached/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/awslabs-nova-canvas/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/awslabs-redshift/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/awslabs-s3-tables/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/awslabs-timestream-for-influxdb/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/awslabs-valkey/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/azure/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/beagle-security/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/bitrefill/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/box/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/brave/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/browserbase/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/buildkite/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/camunda/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/cdata-connectcloud/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/charmhealth-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/chroma/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/clickhouse/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/cloud-run-mcp/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/cockroachdb/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/couchbase/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/cylera-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/cyreslab-ai-shodan/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/dappier/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/dart/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/database-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/databutton/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/descope/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/desktop-commander/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/devhub-cms/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/dockerhub/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/dotnet-types-explorer/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/dreamfactory-mcp/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/duckduckgo/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/dynatrace-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/e2b/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/edubase/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/effect-mcp/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/elasticsearch/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/elevenlabs/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/everart/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/exa/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/explorium/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/fetch/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/fibery/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/filesystem/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/firecrawl/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/firewalla-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/flexprice/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/gemini-api-docs/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/git/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/github-chat/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/github-official/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/github/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/gitlab/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/glif/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/gmail-mcp/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/google-flights/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/google-maps-comprehensive/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/google-maps/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/grafana/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/gyazo/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/hackle/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/handwriting-ocr/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/hdx/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/heroku/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/hostinger-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/hoverfly-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/hummingbot-mcp/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/husqvarna-automower/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/hyperbrowser/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/hyperspell/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/iaptic/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/inspektor-gadget/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/jetbrains/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/kafka-schema-reg-mcp/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/kagisearch/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/keboola-mcp/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/kgrag-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/kong/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/kubectl-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/kubernetes/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/lara/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/line/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/linkedin-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/maestro-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/mapbox-devkit/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/mapbox/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/markdownify/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/markitdown/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/maven-tools-mcp/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/mcp-api-gateway/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/mcp-code-interpreter/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/mcp-discord/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/mcp-github-pr-issue-analyser/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/mcp-hackernews/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/mcp-python-refactoring/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/mcp-reddit/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/memory/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/metabase/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/minecraft-wiki/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/mongodb/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/multiversx-mx/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/n8n/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/nasdaq-data-link/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/needle-mcp/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/neo4j-cloud-aura-api/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/neo4j-cypher/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/neo4j-data-modeling/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/neo4j-memory/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/neo4j/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/neon/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/next-devtools-mcp/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/node-code-sandbox/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/notion/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/novita/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/npm-sentinel/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/obsidian/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/okta-mcp-fctr/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/okta-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/omi/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/onlyoffice-docspace/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/openapi-schema/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/openapi/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/openbnb-airbnb/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/openweather/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/opik/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/opine-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/oracle/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/osp_marketing_tools/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/oxylabs/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/paper-search/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/perplexity-ask/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/pia/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/pica/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/pinecone/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/playwright-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/playwright/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/pluggedin-mcp-proxy/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/pomodash/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/postman/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/pref-editor/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/prometheus/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/proxmox/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/pulumi/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/puppeteer/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/quantconnect/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/ramparts/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/razorpay/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/redis-cloud/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/redis/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/ref/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/render/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/resend/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/risken/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/ros2/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/rust-mcp-filesystem/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/schemacrawler-ai/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/schogini-mcp-image-border/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/scrapegraph/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/scrapezy/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/securenote-link-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/sentry/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/sequa/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/sequentialthinking/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/simplechecklist/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/singlestore/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/slack/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/smartbear/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/sonarqube/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/sqlite-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/stackgen/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/stackhawk/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/stripe/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/supadata/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/suzieq/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/task-orchestrator/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/tavily/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/teamwork/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/tembo/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/temporal/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/terraform/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/testkube/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/text-to-graphql/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/thingsboard/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/tigris/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/time/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/triplewhale/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/uberall/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/unreal-engine-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/vectra-ai-rux-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/veyrax/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/victorialogs/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/victoriametrics/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/victoriatraces/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/vizro/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/vuln-nist-mcp-server/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/webflow/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/wikipedia-mcp/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/wolfram-alpha/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/youtube_transcript/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/zen/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/zerodha-kite/server.yaml"
+        },
+        {
+          "kind": "catalog",
+          "path": "servers/zscaler-mcp-server/server.yaml"
+        }
+      ],
+      "kind": "shipped"
+    }
+  ]
+}

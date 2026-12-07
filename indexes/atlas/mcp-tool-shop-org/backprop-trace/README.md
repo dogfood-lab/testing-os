@@ -1,24 +1,29 @@
 # backprop-trace: how it works
 
-Mapped at 2026-11-30 from commit 670787a by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit f22229c by Atlas 1.28.0.
 
 ## What this is
 
-10 parts, mostly JSON data (242 files); code in TypeScript (148), Python (5), JavaScript (4), CSS (2) and Astro (1). Work enters through 7 doors; ci and Release each reach 3 parts, and ci is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run bp. People import @mcptoolshop/backprop-trace.
+10 parts, mostly JSON data (242 files); code in TypeScript (148), Python (5), JavaScript (4), CSS (2) and Astro (1). Work enters through 8 doors; ci and Release each reach 3 parts, and ci is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run bp. People import @mcptoolshop/backprop-trace.
 
-## What changed since 2026-11-12 (ce06a6d)
+## What changed since 2026-12-05 (eb357a7)
 
-Nothing structural changed since 2026-11-12; 4 files changed content.
+- ci's push trigger now also names `**/*.md` and `LICENSE`.
+- codeql's push trigger now also names `**/*.md` and `LICENSE`.
+- pack-smoke's push trigger now also names `**/*.md` and `LICENSE`.
+- And 2 more changes to doors.
+- 1 file added and 7 changed content, across 2 parts.
 
 ## What comes in
 
-1. **ci.** On a pull request to main; on a push to main; or by hand. Runs test/import-jax-helper.jax-e2e.test.ts, test/import-pytorch-helper.torch-e2e.test.ts, test/activations.test.ts and 102 more; builds src/; checks fixtures/mazur.golden.jsonl and test/.
+1. **ci.** On a pull request to main; on a push to main except when only **/*.md or LICENSE change; or by hand. Runs test/import-jax-helper.jax-e2e.test.ts, test/import-pytorch-helper.torch-e2e.test.ts, test/activations.test.ts and 102 more; builds src/; checks fixtures/mazur.golden.jsonl and test/.
 2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs scripts/pack-install-smoke.mjs, test/activations.test.ts, test/bp.cli.help-version.test.ts and 103 more; builds src/; checks test/.
-3. **pack-smoke.** On a pull request to main; on a push to main. Runs scripts/pack-install-smoke.mjs; builds src/.
-4. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-5. **codeql.** On a pull request to main; on a push to main; on a schedule (`0 6 * * 1`), Monday at 06:00 UTC. Runs no file this map can see.
-6. **@mcptoolshop/backprop-trace** (the package people import). Loads src/index.ts, src/activations.ts, src/emit.ts and 35 more.
-7. **bp** (a command people run). Runs src/bin/bp.ts.
+3. **pack-smoke.** On a pull request to main; on a push to main except when only **/*.md or LICENSE change; or by hand. Runs scripts/pack-install-smoke.mjs; builds src/.
+4. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
+5. **codeql.** On a pull request to main; on a push to main except when only **/*.md or LICENSE change; on a schedule (`0 6 * * 1`), Monday at 06:00 UTC; or by hand. Runs no file this map can see.
+6. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 3 * * 6`), Saturday at 03:29 UTC; or by hand. Runs no file this map can see.
+7. **@mcptoolshop/backprop-trace** (the package people import). Loads src/index.ts, src/activations.ts, src/emit.ts and 35 more.
+8. **bp** (a command people run). Runs src/bin/bp.ts.
 
 ## What happens through ci
 
@@ -35,9 +40,11 @@ ci writes nothing this map can see.
 
 **pack-smoke** runs scripts/pack-install-smoke.mjs and builds src/.
 
-**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main or by hand.
 
 **codeql** runs no file this map can see and scans code with CodeQL.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **@mcptoolshop/backprop-trace** (the package people import) loads src/index.ts, src/activations.ts, src/emit.ts and 35 more.
 
@@ -55,7 +62,7 @@ ci writes nothing this map can see.
 
 No two source files changed together often enough to name.
 
-Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
+Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
@@ -151,6 +158,6 @@ Beside the path, src/reconcile.ts also calls src/emit.ts and src/hash.ts. Beside
 - 10 reads go to the directory the command is run in (fixtures/ and scripts/), not to this repository.
 - 2 writes and 3 reads go to a temporary directory, not to this repository.
 - 21 commands are built at run time and not followed, 20 of them in tests.
-- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
+- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

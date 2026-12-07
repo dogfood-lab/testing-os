@@ -21,7 +21,7 @@
           "path": ".github/ISSUE_TEMPLATE/feature_request.md"
         },
         {
-          "hash": "5b53fecad3c3e8b53ab386c913aa305efa7f2408b029bf258e2ae145b1b22a1f",
+          "hash": "a46c292dc988a2a4f06d8acf483bf535c1009463ece9877b9cec7b468730735b",
           "path": ".github/dependabot.yml"
         },
         {
@@ -29,15 +29,15 @@
           "path": ".github/pull_request_template.md"
         },
         {
-          "hash": "3788225fe4a431e33bdfa02aa06a71a412b9bf7ac41d7d13b993cd0f62d3e3da",
+          "hash": "179beddfe2ffdb4df24dba8810f1822de7001babb0a872d5be580fe221dae40a",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "489829861b175494af62a2066dfc3af8042ba8405b6770ff54d8962ed3521166",
+          "hash": "932fb36b1147fefcc37002f3a570f9ff9aa7b032096250a799bebf9eb445c421",
           "path": ".github/workflows/codeql.yml"
         },
         {
-          "hash": "384fed97489920895ad6fc44454d3ec996bb510302e3425d84a264e60d6a4f9a",
+          "hash": "678b3b0f753e36f346336c14a302633d591d8a36520a9930118aee329ba79e51",
           "path": ".github/workflows/dependency-review.yml"
         },
         {
@@ -45,12 +45,16 @@
           "path": ".github/workflows/doc-drift.yml"
         },
         {
-          "hash": "81303767b3aaf81bb9c139b7d7be00db94a18c97ccd2d0a30a26924a7f8ac95e",
+          "hash": "d37a8956b1dd6cc5a82b31bb2cddcc38e9fc266c80569e8c011a289a9c54eee2",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "270fd364738ec1c2d9eee1bfe008daf8773bd757b151fa4956962830023f0e80",
+          "hash": "08a8e32cb92e9f5ab998d47a63bd0ba4ae8bee7bb6751e97479dc29320019d94",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "567c99e5497b97d7cc38bad0194444711532d72eddd2679bf0d8133abe52c042",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -365,7 +369,7 @@
           "path": ".npmignore"
         },
         {
-          "hash": "5bef441a9ed9fd097aa57c9b11acd68c5c775ace794a34b6bf4c3307f66bd26a",
+          "hash": "15a82e914b823a3d5973ac6a344f2da6ee7e78f90cf461faed5939e77bde21a4",
           "path": "CHANGELOG.md"
         },
         {
@@ -377,7 +381,7 @@
           "path": "Dockerfile"
         },
         {
-          "hash": "98f60366bc4ccb8faa888fa2f22f7f013e760bc915c4a0991a193c56b7cb6599",
+          "hash": "4f99aad7cb51ff4aa6523dcdfc339aa2ed848f3ada5ecf202f5df24a7a085bbc",
           "path": "HANDOFF.md"
         },
         {
@@ -405,7 +409,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "d798e4ebe8960eab7e4371edf6b1c3522fcbb3ce63dca0224b223d13cfb9ca6c",
+          "hash": "0f9396e082e0b00e930dc3b4b2a482045e4c0616bd14d82b0451fbcad67abe34",
           "path": "README.md"
         },
         {
@@ -429,7 +433,7 @@
           "path": "SECURITY.md"
         },
         {
-          "hash": "884b2be9fb4520baf9209d4b6a4a01ab9e0d25987d209e0123a7269e50059de5",
+          "hash": "ac977754d895b4301360240c123d1cef4e2fe33ddc06c8de603da14ddeb3eae6",
           "path": "SHIP_GATE.md"
         },
         {
@@ -441,11 +445,11 @@
           "path": "hermes.config.example.yaml"
         },
         {
-          "hash": "10d9e196dd8ce1fc99ae71e8f912f9afb10bdbb692447a8f239156e1710a788f",
+          "hash": "470f0286e7efee9eab84a81680169e0e5f8f6b51d259e480f06076a19affed01",
           "path": "package-lock.json"
         },
         {
-          "hash": "87c485d01339fb36fe24029caff49d0d5a4d959fae0e70bd9d91ec0df346fb3a",
+          "hash": "afd2e12d4d2a68a9a83f8729f25106af8d16069ac9a4612bf9f8863159e05825",
           "path": "package.json"
         },
         {
@@ -752,11 +756,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "c0cd016d8882c027ee07931c5c5e112dbe007df01ba3c700c0a0837ad1fbbbd6",
+          "hash": "63db944fc39bc04ecd6245c6fe687bd9c100e1d483d745938326966cfad06d19",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "43d58cc49b2b28aedea3d4e8817f60f11237d770733e56138f02fd091a4c5449",
+          "hash": "84cf9324497252ea4b2054fe0ac80ad064f5e5c803b0fb1acd9bcf512abeb908",
           "path": "site/package.json"
         },
         {
@@ -2164,6 +2168,7 @@
         {
           "exports": [
             "buildCompileCheckEvent",
+            "checkerSpec",
             "compileCheck",
             "runProcess"
           ],
@@ -2171,10 +2176,10 @@
             {
               "in": "runChecker",
               "kind": "catch",
-              "line": 90
+              "line": 118
             }
           ],
-          "hash": "49f134a7f114c873711630e84144daf3cf699768428576eceeaf73ac333f9e3f",
+          "hash": "8e8b18aacd0af6c01074364c1445113b0b557fd02e1e4a01c113964dd00a5a2b",
           "importsFiles": [
             "src/killTree.ts"
           ],
@@ -2369,7 +2374,7 @@
               "line": 1411
             }
           ],
-          "hash": "8e89f8eccecc5a58fab9f462389833849028b2a932f2ce30593c6a763aab0a38",
+          "hash": "f8691fb734881d151b026108f4d385c1bc704ff140a6808edcc208dc3f16b7c4",
           "importNames": [
             {
               "form": "import",
@@ -7819,7 +7824,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "9122a306f5ce344a7ce298155ddc1a4936dd85428d69b2f2ffe41f5ed58939f2",
+          "hash": "0be904e8f7cfe084c368ac7158c37b25d80d3d5cacb1ad7da0861059d9b5bb66",
           "importNames": [
             {
               "form": "import",
@@ -8274,7 +8279,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "4c16270440ffda461c5dae07aba1f86f34abf520a42cbeb508d9a12de2ef7a27",
+          "hash": "e9dacaa03b72f30202ae50ecaa5b79778c773fc5da7efcf82879319d33f614e4",
           "importNames": [
             {
               "form": "import",
@@ -12245,7 +12250,11 @@
           "branches": [
             "main"
           ],
-          "event": "push"
+          "event": "push",
+          "paths-ignore": [
+            "**/*.md",
+            "LICENSE"
+          ]
         },
         {
           "cron": "0 9 * * 0",
@@ -12315,6 +12324,9 @@
             "main"
           ],
           "event": "pull_request"
+        },
+        {
+          "event": "workflow_dispatch"
         }
       ],
       "uses": [
@@ -13593,6 +13605,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "47 13 * * 0",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "file": "package.json",
       "kind": "command",
       "landings": [],
@@ -13698,10 +13779,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "e7257397b910a13000a78acd9d7e43ce6d55b691",
-    "tracked": 354
+    "commit": "e433c507ecfb1f8d835781a1d372ad8d0229c4a5",
+    "tracked": 355
   },
   "landings": [
     {
@@ -14256,7 +14337,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.10.2"
+      "version": "2.10.3"
     },
     {
       "name": "site",
@@ -14295,8 +14376,8 @@
       "manifest": "package.json",
       "name": "@types/node",
       "purl": "pkg:npm/%40types/node",
-      "range": "^22.19.17",
-      "version": "22.19.17",
+      "range": "^26.6.11",
+      "version": "26.6.11",
       "versionFrom": "package-lock.json"
     },
     {
@@ -14315,8 +14396,8 @@
       "manifest": "package.json",
       "name": "typescript",
       "purl": "pkg:npm/typescript",
-      "range": "^6.0.3",
-      "version": "6.0.3",
+      "range": "^7.0.2",
+      "version": "7.0.2",
       "versionFrom": "package-lock.json"
     },
     {
@@ -14335,8 +14416,8 @@
       "manifest": "site/package.json",
       "name": "@astrojs/starlight",
       "purl": "pkg:npm/%40astrojs/starlight",
-      "range": "^0.41.3",
-      "version": "0.41.3",
+      "range": "^0.43.2",
+      "version": "0.43.2",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -14345,8 +14426,8 @@
       "manifest": "site/package.json",
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
-      "range": "^2.1.0",
-      "version": "2.1.0",
+      "range": "^2.2.0",
+      "version": "2.2.0",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -14355,8 +14436,8 @@
       "manifest": "site/package.json",
       "name": "@tailwindcss/vite",
       "purl": "pkg:npm/%40tailwindcss/vite",
-      "range": "^4.2.0",
-      "version": "4.3.2",
+      "range": "^4.3.5",
+      "version": "4.3.5",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -14365,8 +14446,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.4.12",
-      "version": "7.4.12",
+      "range": "^7.4.13",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -14376,10 +14457,11 @@
       "name": "tailwindcss",
       "purl": "pkg:npm/tailwindcss",
       "range": "^4.2.0",
-      "version": "4.3.2",
+      "version": "4.3.5",
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [
@@ -14390,7 +14472,7 @@
       "name": "ollama-intern-mcp",
       "purl": "pkg:npm/ollama-intern-mcp",
       "repository": "https://github.com/mcp-tool-shop-org/ollama-intern-mcp",
-      "version": "2.10.2"
+      "version": "2.10.3"
     }
   ],
   "submodules": [],

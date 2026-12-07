@@ -1,14 +1,15 @@
 # portlight: how it works
 
-Mapped at 2026-11-16 from commit 771ff85 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit bd680f4 by Atlas 1.28.0.
 
 ## What this is
 
-12 parts, mostly Python (183 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 6 doors; CI, Release and Release Binaries each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run portlight.
+12 parts, mostly Python (183 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 7 doors; CI, Release and Release Binaries each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run portlight.
 
-## What changed since 2026-11-11 (9a49727)
+## What changed since 2026-12-05 (f83b749)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 18 * * 1`), Monday at 18:29 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
@@ -16,8 +17,9 @@ Nothing structural changed since 2026-11-11; no file changed.
 2. **Release.** When a release is published; or by hand. Runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 77 more; checks src/.
 3. **Release Binaries.** When a release is published; or by hand. Runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 77 more; builds src/portlight/__main__.py; checks src/.
 4. **Deploy Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-5. **portlight** (a command people run, from package.json). Runs bin/portlight.js.
-6. **portlight** (a command people run, from pyproject.toml). Runs src/portlight/app/cli.py.
+5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 18 * * 1`), Monday at 18:29 UTC; or by hand. Runs no file this map can see.
+6. **portlight** (a command people run, from package.json). Runs bin/portlight.js.
+7. **portlight** (a command people run, from pyproject.toml). Runs src/portlight/app/cli.py.
 
 ## What happens through CI
 
@@ -36,6 +38,8 @@ Nothing structural changed since 2026-11-11; no file changed.
 **Release Binaries** runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 77 more, checks src/, writes to artifacts/balance/balance-report.json and artifacts/balance/balance-report.md, and builds src/portlight/__main__.py into binaries for darwin-arm64, linux-x64 and win-x64 and uploads them to the release, on a release event.
 
 **Deploy Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **portlight** (a command people run, from package.json) runs bin/portlight.js.
 

@@ -1,48 +1,72 @@
 {
   "repo": "mcp-tool-shop-org/db-cluster",
   "generated_from": {
-    "commit_sha": "a9604ffe7d958d9571318e864903c06174349787"
+    "commit_sha": "600cf02c0013ecaf9d3a4bc359edbe79f106c966"
   },
-  "generated_at": "2026-11-30T18:41:49.952Z",
+  "generated_at": "2026-12-07T18:49:52.931Z",
   "shared_commit_floor": 3,
   "confidence": "low",
   "rows": [
     {
-      "id": "mcp-tool-shop-org/db-cluster|file-moved|scripts|scripts/completeness-checks.mjs",
+      "id": "mcp-tool-shop-org/db-cluster|file-moved|src|src/cli.ts",
       "rule": "file-moved",
-      "value": 0.555556,
+      "value": 0.833333,
       "threshold": 0.5,
       "confidence": "low",
-      "state": "cleared",
-      "first_seen": "2026-09-24T11:50:33.918Z",
-      "last_seen": "2026-11-16T15:14:14.504Z",
-      "boundary": "scripts",
-      "file": "scripts/completeness-checks.mjs",
+      "state": "open",
+      "first_seen": "2026-12-07T18:49:52.931Z",
+      "last_seen": "2026-12-07T18:49:52.931Z",
+      "boundary": "src",
+      "file": "src/cli.ts",
+      "partner_boundary": "test"
+    },
+    {
+      "id": "mcp-tool-shop-org/db-cluster|file-moved|test|test/wave-c1-tests-exit-codes.test.ts",
+      "rule": "file-moved",
+      "value": 0.833333,
+      "threshold": 0.5,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-07T18:49:52.931Z",
+      "last_seen": "2026-12-07T18:49:52.931Z",
+      "boundary": "test",
+      "file": "test/wave-c1-tests-exit-codes.test.ts",
       "partner_boundary": "src"
     },
     {
-      "id": "mcp-tool-shop-org/db-cluster|leaks|scripts",
+      "id": "mcp-tool-shop-org/db-cluster|leaks|src",
       "rule": "leaks",
-      "value": 0.555556,
+      "value": 0.833333,
       "threshold": 0,
       "confidence": "low",
-      "state": "cleared",
-      "first_seen": "2026-09-24T11:50:33.918Z",
-      "last_seen": "2026-11-16T15:14:14.504Z",
-      "boundary": "scripts"
+      "state": "open",
+      "first_seen": "2026-12-07T18:49:52.931Z",
+      "last_seen": "2026-12-07T18:49:52.931Z",
+      "boundary": "src"
     },
     {
-      "id": "mcp-tool-shop-org/db-cluster|two-may-be-one|scripts|src",
-      "rule": "two-may-be-one",
-      "value": 0.555556,
+      "id": "mcp-tool-shop-org/db-cluster|leaks|test",
+      "rule": "leaks",
+      "value": 0.833333,
       "threshold": 0,
       "confidence": "low",
-      "state": "cleared",
-      "first_seen": "2026-09-24T11:50:33.918Z",
-      "last_seen": "2026-11-16T15:14:14.504Z",
+      "state": "open",
+      "first_seen": "2026-12-07T18:49:52.931Z",
+      "last_seen": "2026-12-07T18:49:52.931Z",
+      "boundary": "test"
+    },
+    {
+      "id": "mcp-tool-shop-org/db-cluster|two-may-be-one|src|test",
+      "rule": "two-may-be-one",
+      "value": 0.833333,
+      "threshold": 0,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-07T18:49:52.931Z",
+      "last_seen": "2026-12-07T18:49:52.931Z",
       "boundaries": [
-        "scripts",
-        "src"
+        "src",
+        "test"
       ]
     }
   ]

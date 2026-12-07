@@ -1,23 +1,25 @@
 # rnd-data: how it works
 
-Mapped at 2026-11-30 from commit 9404eb7 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit bf30659 by Atlas 1.28.0.
 
 ## What this is
 
 The raw data behind the studio's research: every run's receipts and outputs, with a manifest per run (rnd-data-run/v1) that pins each file by SHA-256, plus its MIT read-only Python package under src/. (written by a person)
 
-6 parts, mostly shell (79 files), Python (70), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and Rust (1). Work enters through 4 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to PyPI. It deploys a site to GitHub Pages. People run rnd-data.
+6 parts, mostly shell (79 files), Python (70), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and Rust (1). Work enters through 5 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to PyPI. It deploys a site to GitHub Pages. People run rnd-data.
 
-## What changed since 2026-11-25 (890653c)
+## What changed since 2026-12-05 (0f7e9f1)
 
-Nothing structural changed since 2026-11-25; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 1 * * 1`), Monday at 01:23 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
 1. **CI.** On a pull request to main; on a push to main touching 13 paths; or by hand. Runs src/rnd_data/cli.py, tests/ and verify.sh; checks src/.
 2. **Release.** When a release is published; or by hand. Runs src/rnd_data/__init__.py, tests/ and verify.sh; checks src/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **rnd-data** (a command people run). Runs src/rnd_data/cli.py.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 1 * * 1`), Monday at 01:23 UTC; or by hand. Runs no file this map can see.
+5. **rnd-data** (a command people run). Runs src/rnd_data/cli.py.
 
 ## What happens through CI
 
@@ -32,6 +34,8 @@ CI writes nothing this map can see.
 **Release** runs src/rnd_data/__init__.py, tests/ and verify.sh, checks src/, and publishes to PyPI.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **rnd-data** (a command people run) runs src/rnd_data/cli.py.
 

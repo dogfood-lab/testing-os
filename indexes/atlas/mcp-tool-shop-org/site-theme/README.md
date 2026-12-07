@@ -1,14 +1,15 @@
 # site-theme: how it works
 
-Mapped at 2026-11-16 from commit b9b9dc2 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit f72fbb8 by Atlas 1.28.0.
 
 ## What this is
 
-14 parts, in JavaScript (51 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 6 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
+14 parts, in JavaScript (51 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
 
-## What changed since 2026-11-12 (f7d102f)
+## What changed since 2026-12-05 (9684a4b)
 
-Nothing structural changed since 2026-11-12; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`47 16 * * 5`), Friday at 16:47 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 6 changed content, across 4 parts.
 
 ## What comes in
 
@@ -17,7 +18,8 @@ Nothing structural changed since 2026-11-12; no file changed.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **Release.** When a release is published; or by hand. Runs tests/; checks types/.
 5. **Dogfood.** On a push to main touching 4 paths; or by hand. On main, it runs cli/init.mjs.
-6. **site-theme** (a command people run). Runs cli/init.mjs.
+6. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`47 16 * * 5`), Friday at 16:47 UTC; or by hand. Runs no file this map can see.
+7. **site-theme** (a command people run). Runs cli/init.mjs.
 
 ## What happens through @mcptoolshop/site-theme
 
@@ -48,6 +50,8 @@ Nothing structural changed since 2026-11-12; no file changed.
 **Release** runs tests/, checks types/, reaches cli and lib, and publishes to npm.
 
 **Dogfood** runs cli/init.mjs on main, runs git, and sends a dispatch to dogfood-lab/testing-os on main.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **site-theme** (a command people run) runs cli/init.mjs and runs git.
 

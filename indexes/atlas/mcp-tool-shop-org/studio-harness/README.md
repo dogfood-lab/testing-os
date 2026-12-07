@@ -1,20 +1,22 @@
 # studio-harness: how it works
 
-Mapped at 2026-11-16 from commit f80547d by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit baf7960 by Atlas 1.28.0.
 
 ## What this is
 
 Integration harness for Attestia, Cognate, RepoMesh and interlock, tested together at pinned commits. (written by a person)
 
-5 parts, mostly JavaScript (2 files). Work enters through 1 door; the busiest is CI, which reaches 2 parts.
+5 parts, mostly JavaScript (2 files). Work enters through 2 doors; the busiest is CI, which reaches 2 parts.
 
-## What changed since 2026-11-11 (8055ea3)
+## What changed since 2026-12-05 (f80547d)
 
-Nothing structural changed since 2026-11-11; no file changed.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 9 * * 6`), Saturday at 09:41 UTC; or by hand. It runs no file this map can see.
+- 1 file added, across 1 part.
 
 ## What comes in
 
 1. **CI.** On a pull request to main; on a push to main touching 10 paths; or by hand. Runs scripts/scan.mjs and tests/.
+2. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 9 * * 6`), Saturday at 09:41 UTC; or by hand. Runs no file this map can see.
 
 ## What happens through CI
 
@@ -24,6 +26,10 @@ Nothing structural changed since 2026-11-11; no file changed.
 ## Who reads the results
 
 CI writes nothing this map can see.
+
+## The other doors
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 ## What breaks what
 

@@ -37,7 +37,7 @@
       "confidence": "full",
       "highWater": null,
       "name": "cabinet-server",
-      "qualifyingSourceCommits": 42,
+      "qualifyingSourceCommits": 44,
       "rebaseline": null
     },
     {
@@ -69,6 +69,24 @@
       "confidence": "low",
       "highWater": null,
       "name": "catalog",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "full",
+        "importsAndCoChanges": [],
+        "importsOnly": [
+          "cabinets"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "compact",
       "qualifyingSourceCommits": 0,
       "rebaseline": null
     },
@@ -270,9 +288,14 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 3,
-        "lines": 35,
+        "commits": 4,
+        "lines": 39,
         "path": ".dockerignore"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": ".env.example"
       },
       {
         "commits": 3,
@@ -280,28 +303,38 @@
         "path": ".gitattributes"
       },
       {
-        "commits": 19,
-        "lines": 773,
+        "commits": 22,
+        "lines": 1284,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 9,
-        "lines": 562,
+        "commits": 10,
+        "lines": 759,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 13,
-        "lines": 1150,
+        "commits": 14,
+        "lines": 1309,
         "path": ".github/workflows/release.yml"
       },
       {
-        "commits": 26,
-        "lines": 100,
+        "commits": 1,
+        "lines": 57,
+        "path": ".github/workflows/scorecard.yml"
+      },
+      {
+        "commits": 27,
+        "lines": 102,
         "path": ".gitignore"
       },
       {
-        "commits": 8,
-        "lines": 21,
+        "commits": 1,
+        "lines": 23,
+        "path": ".polyglot-pins.json"
+      },
+      {
+        "commits": 9,
+        "lines": 23,
         "path": ".prettierignore"
       },
       {
@@ -310,23 +343,23 @@
         "path": ".prettierrc"
       },
       {
-        "commits": 79,
-        "lines": 483,
+        "commits": 81,
+        "lines": 524,
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 29,
-        "lines": 81,
+        "commits": 30,
+        "lines": 89,
         "path": "CLAUDE.md"
       },
       {
-        "commits": 17,
-        "lines": 227,
+        "commits": 19,
+        "lines": 242,
         "path": "Dockerfile"
       },
       {
-        "commits": 105,
-        "lines": 1479,
+        "commits": 106,
+        "lines": 1491,
         "path": "HANDOFF.md"
       },
       {
@@ -335,43 +368,43 @@
         "path": "LICENSE"
       },
       {
-        "commits": 21,
-        "lines": 474,
+        "commits": 22,
+        "lines": 520,
         "path": "README.es.md"
       },
       {
-        "commits": 21,
-        "lines": 532,
+        "commits": 22,
+        "lines": 586,
         "path": "README.fr.md"
       },
       {
-        "commits": 21,
-        "lines": 544,
+        "commits": 22,
+        "lines": 594,
         "path": "README.hi.md"
       },
       {
-        "commits": 21,
-        "lines": 508,
+        "commits": 22,
+        "lines": 564,
         "path": "README.it.md"
       },
       {
-        "commits": 21,
-        "lines": 510,
+        "commits": 22,
+        "lines": 566,
         "path": "README.ja.md"
       },
       {
-        "commits": 38,
-        "lines": 597,
+        "commits": 41,
+        "lines": 639,
         "path": "README.md"
       },
       {
-        "commits": 21,
-        "lines": 494,
+        "commits": 22,
+        "lines": 548,
         "path": "README.pt-BR.md"
       },
       {
-        "commits": 21,
-        "lines": 558,
+        "commits": 22,
+        "lines": 622,
         "path": "README.zh.md"
       },
       {
@@ -380,28 +413,28 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 5,
-        "lines": 57,
+        "commits": 6,
+        "lines": 67,
         "path": "SECURITY.md"
       },
       {
-        "commits": 13,
-        "lines": 161,
+        "commits": 14,
+        "lines": 181,
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 32,
-        "lines": 1412,
+        "commits": 34,
+        "lines": 1569,
         "path": "apps/cabinets/index.html"
       },
       {
-        "commits": 25,
-        "lines": 73,
+        "commits": 28,
+        "lines": 81,
         "path": "apps/cabinets/package.json"
       },
       {
-        "commits": 1,
-        "lines": 9,
+        "commits": 2,
+        "lines": 22,
         "path": "apps/cabinets/public/card.svg"
       },
       {
@@ -610,8 +643,8 @@
         "path": "apps/cabinets/public/keys/topre/key_08.wav"
       },
       {
-        "commits": 1,
-        "lines": 17,
+        "commits": 2,
+        "lines": 23,
         "path": "apps/cabinets/public/manifest.json"
       },
       {
@@ -1195,13 +1228,28 @@
         "path": "apps/cabinets/scripts/slice-tiles.mjs"
       },
       {
-        "commits": 4,
-        "lines": 30,
+        "commits": 1,
+        "lines": 65,
+        "path": "apps/cabinets/src/clipboard.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 1190,
+        "path": "apps/cabinets/src/compact-audio.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 2601,
+        "path": "apps/cabinets/src/compact.ts"
+      },
+      {
+        "commits": 5,
+        "lines": 32,
         "path": "apps/cabinets/src/env.d.ts"
       },
       {
-        "commits": 53,
-        "lines": 3864,
+        "commits": 54,
+        "lines": 4097,
         "path": "apps/cabinets/src/ghost.ts"
       },
       {
@@ -1215,13 +1263,13 @@
         "path": "apps/cabinets/src/house-call.ts"
       },
       {
-        "commits": 37,
-        "lines": 2724,
+        "commits": 39,
+        "lines": 3502,
         "path": "apps/cabinets/src/main.ts"
       },
       {
-        "commits": 1,
-        "lines": 24,
+        "commits": 2,
+        "lines": 26,
         "path": "apps/cabinets/src/pointer.ts"
       },
       {
@@ -1230,13 +1278,13 @@
         "path": "apps/cabinets/src/seats.ts"
       },
       {
-        "commits": 1,
-        "lines": 24,
+        "commits": 2,
+        "lines": 53,
         "path": "apps/cabinets/src/tapes.ts"
       },
       {
-        "commits": 17,
-        "lines": 2522,
+        "commits": 18,
+        "lines": 2620,
         "path": "apps/cabinets/src/typer-audio.ts"
       },
       {
@@ -1260,8 +1308,8 @@
         "path": "apps/cabinets/src/typer-tiles.ts"
       },
       {
-        "commits": 47,
-        "lines": 6063,
+        "commits": 48,
+        "lines": 6331,
         "path": "apps/cabinets/src/vibe-typer.ts"
       },
       {
@@ -1280,23 +1328,43 @@
         "path": "apps/cabinets/test/bed-length.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 187,
+        "commits": 2,
+        "lines": 405,
+        "path": "apps/cabinets/test/compact-audio.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 166,
+        "path": "apps/cabinets/test/compact-menu.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 1107,
+        "path": "apps/cabinets/test/compact-mount.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 539,
         "path": "apps/cabinets/test/dev-allowlists.test.ts"
       },
       {
-        "commits": 8,
-        "lines": 525,
+        "commits": 10,
+        "lines": 540,
         "path": "apps/cabinets/test/ghost-menu.test.ts"
       },
       {
-        "commits": 18,
-        "lines": 2036,
+        "commits": 19,
+        "lines": 2427,
         "path": "apps/cabinets/test/ghost-mount.test.ts"
       },
       {
-        "commits": 17,
-        "lines": 2030,
+        "commits": 1,
+        "lines": 640,
+        "path": "apps/cabinets/test/main-routes.test.ts"
+      },
+      {
+        "commits": 18,
+        "lines": 2185,
         "path": "apps/cabinets/test/typer-audio.test.ts"
       },
       {
@@ -1315,13 +1383,13 @@
         "path": "apps/cabinets/test/typer-keys.test.ts"
       },
       {
-        "commits": 11,
-        "lines": 849,
+        "commits": 12,
+        "lines": 886,
         "path": "apps/cabinets/test/typer-menu.test.ts"
       },
       {
-        "commits": 38,
-        "lines": 4376,
+        "commits": 39,
+        "lines": 4704,
         "path": "apps/cabinets/test/typer-mount.test.ts"
       },
       {
@@ -1335,43 +1403,43 @@
         "path": "apps/cabinets/tsconfig.json"
       },
       {
-        "commits": 16,
-        "lines": 967,
+        "commits": 18,
+        "lines": 1575,
         "path": "apps/cabinets/vite.config.ts"
       },
       {
-        "commits": 6,
-        "lines": 372,
+        "commits": 10,
+        "lines": 496,
         "path": "atlas/README.md"
       },
       {
-        "commits": 1,
-        "lines": 62,
+        "commits": 2,
+        "lines": 66,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 6,
-        "lines": 2025,
+        "commits": 10,
+        "lines": 2625,
         "path": "atlas/page.json"
       },
       {
-        "commits": 6,
-        "lines": 11631,
+        "commits": 10,
+        "lines": 13856,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 6,
-        "lines": 22734,
+        "commits": 10,
+        "lines": 34078,
         "path": "atlas/structure.json"
       },
       {
-        "commits": 4,
-        "lines": 54,
+        "commits": 5,
+        "lines": 56,
         "path": "catalog/server.vibe.yaml"
       },
       {
-        "commits": 25,
-        "lines": 228,
+        "commits": 26,
+        "lines": 230,
         "path": "catalog/server.yaml"
       },
       {
@@ -1380,8 +1448,8 @@
         "path": "catalog/tools.json"
       },
       {
-        "commits": 7,
-        "lines": 181,
+        "commits": 8,
+        "lines": 187,
         "path": "catalog/tools.vibe.json"
       },
       {
@@ -2305,8 +2373,13 @@
         "path": "docs/cabinet-voice.review.md"
       },
       {
-        "commits": 3,
-        "lines": 48,
+        "commits": 1,
+        "lines": 84,
+        "path": "docs/compact.dispatch.md"
+      },
+      {
+        "commits": 4,
+        "lines": 66,
         "path": "docs/deferred-next.md"
       },
       {
@@ -2685,8 +2758,8 @@
         "path": "docs/vibe-typer.slice4d2.review.md"
       },
       {
-        "commits": 9,
-        "lines": 37,
+        "commits": 11,
+        "lines": 235,
         "path": "eslint.config.js"
       },
       {
@@ -2790,13 +2863,13 @@
         "path": "fixtures/tapes/task-only-ndjson.tape.json"
       },
       {
-        "commits": 41,
-        "lines": 155,
+        "commits": 44,
+        "lines": 163,
         "path": "package.json"
       },
       {
-        "commits": 20,
-        "lines": 65,
+        "commits": 22,
+        "lines": 69,
         "path": "packages/cabinet-server/package.json"
       },
       {
@@ -2805,48 +2878,48 @@
         "path": "packages/cabinet-server/personas.json"
       },
       {
-        "commits": 5,
-        "lines": 54,
+        "commits": 6,
+        "lines": 66,
         "path": "packages/cabinet-server/src/browser.ts"
       },
       {
-        "commits": 14,
-        "lines": 604,
+        "commits": 15,
+        "lines": 660,
         "path": "packages/cabinet-server/src/cabinet.ts"
       },
       {
-        "commits": 13,
-        "lines": 780,
+        "commits": 14,
+        "lines": 856,
         "path": "packages/cabinet-server/src/client.ts"
       },
       {
-        "commits": 9,
-        "lines": 805,
+        "commits": 10,
+        "lines": 873,
         "path": "packages/cabinet-server/src/contract.ts"
       },
       {
-        "commits": 9,
-        "lines": 874,
+        "commits": 10,
+        "lines": 936,
         "path": "packages/cabinet-server/src/endless.ts"
       },
       {
-        "commits": 5,
-        "lines": 168,
+        "commits": 6,
+        "lines": 181,
         "path": "packages/cabinet-server/src/env.ts"
       },
       {
-        "commits": 8,
-        "lines": 237,
+        "commits": 9,
+        "lines": 243,
         "path": "packages/cabinet-server/src/gate.ts"
       },
       {
-        "commits": 11,
-        "lines": 323,
+        "commits": 12,
+        "lines": 354,
         "path": "packages/cabinet-server/src/host.ts"
       },
       {
-        "commits": 11,
-        "lines": 279,
+        "commits": 12,
+        "lines": 291,
         "path": "packages/cabinet-server/src/index.ts"
       },
       {
@@ -2855,8 +2928,8 @@
         "path": "packages/cabinet-server/src/personas.ts"
       },
       {
-        "commits": 4,
-        "lines": 291,
+        "commits": 5,
+        "lines": 315,
         "path": "packages/cabinet-server/src/say.ts"
       },
       {
@@ -2870,18 +2943,18 @@
         "path": "packages/cabinet-server/src/seeds.ts"
       },
       {
-        "commits": 20,
-        "lines": 874,
+        "commits": 22,
+        "lines": 949,
         "path": "packages/cabinet-server/src/server-vibe.ts"
       },
       {
-        "commits": 33,
-        "lines": 1149,
+        "commits": 35,
+        "lines": 1523,
         "path": "packages/cabinet-server/src/server.ts"
       },
       {
-        "commits": 3,
-        "lines": 136,
+        "commits": 4,
+        "lines": 144,
         "path": "packages/cabinet-server/src/step-guard.ts"
       },
       {
@@ -2890,13 +2963,13 @@
         "path": "packages/cabinet-server/src/tool-names.ts"
       },
       {
-        "commits": 10,
-        "lines": 874,
+        "commits": 11,
+        "lines": 944,
         "path": "packages/cabinet-server/src/vibe-cabinet.ts"
       },
       {
-        "commits": 8,
-        "lines": 826,
+        "commits": 9,
+        "lines": 940,
         "path": "packages/cabinet-server/src/vibe-host.ts"
       },
       {
@@ -2910,8 +2983,8 @@
         "path": "packages/cabinet-server/src/vibe-words.ts"
       },
       {
-        "commits": 3,
-        "lines": 767,
+        "commits": 4,
+        "lines": 779,
         "path": "packages/cabinet-server/src/voice-vibe.ts"
       },
       {
@@ -2920,28 +2993,28 @@
         "path": "packages/cabinet-server/src/voice-words.ts"
       },
       {
-        "commits": 17,
-        "lines": 692,
+        "commits": 18,
+        "lines": 892,
         "path": "packages/cabinet-server/src/voice.ts"
       },
       {
-        "commits": 12,
-        "lines": 590,
+        "commits": 13,
+        "lines": 668,
         "path": "packages/cabinet-server/test/cabinet.test.ts"
       },
       {
-        "commits": 8,
-        "lines": 528,
+        "commits": 10,
+        "lines": 596,
         "path": "packages/cabinet-server/test/contract.test.ts"
       },
       {
-        "commits": 6,
-        "lines": 606,
+        "commits": 7,
+        "lines": 618,
         "path": "packages/cabinet-server/test/endless.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 191,
+        "commits": 5,
+        "lines": 196,
         "path": "packages/cabinet-server/test/gate.test.ts"
       },
       {
@@ -2950,8 +3023,8 @@
         "path": "packages/cabinet-server/test/personas.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 219,
+        "commits": 5,
+        "lines": 295,
         "path": "packages/cabinet-server/test/say.test.ts"
       },
       {
@@ -2965,38 +3038,38 @@
         "path": "packages/cabinet-server/test/seat.test.ts"
       },
       {
-        "commits": 14,
-        "lines": 659,
+        "commits": 16,
+        "lines": 956,
         "path": "packages/cabinet-server/test/server.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 178,
+        "commits": 5,
+        "lines": 210,
         "path": "packages/cabinet-server/test/step-guard.test.ts"
       },
       {
-        "commits": 3,
-        "lines": 338,
+        "commits": 4,
+        "lines": 390,
         "path": "packages/cabinet-server/test/surfaces.test.ts"
       },
       {
-        "commits": 9,
-        "lines": 1681,
+        "commits": 10,
+        "lines": 1769,
         "path": "packages/cabinet-server/test/vibe-cabinet.test.ts"
       },
       {
-        "commits": 12,
-        "lines": 745,
+        "commits": 14,
+        "lines": 800,
         "path": "packages/cabinet-server/test/vibe-server.test.ts"
       },
       {
-        "commits": 3,
-        "lines": 1001,
+        "commits": 4,
+        "lines": 1033,
         "path": "packages/cabinet-server/test/voice-vibe.test.ts"
       },
       {
-        "commits": 14,
-        "lines": 756,
+        "commits": 15,
+        "lines": 866,
         "path": "packages/cabinet-server/test/voice.test.ts"
       },
       {
@@ -3005,8 +3078,8 @@
         "path": "packages/cabinet-server/tools.json"
       },
       {
-        "commits": 7,
-        "lines": 233,
+        "commits": 8,
+        "lines": 239,
         "path": "packages/cabinet-server/tools.vibe.json"
       },
       {
@@ -3016,17 +3089,162 @@
       },
       {
         "commits": 1,
+        "lines": 47,
+        "path": "packages/compact/README.md"
+      },
+      {
+        "commits": 3,
+        "lines": 20,
+        "path": "packages/compact/package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": "packages/compact/patterns/cabinet.json"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "packages/compact/patterns/compaction.json"
+      },
+      {
+        "commits": 2,
+        "lines": 139,
+        "path": "packages/compact/patterns/epochs.json"
+      },
+      {
+        "commits": 1,
+        "lines": 31,
+        "path": "packages/compact/patterns/physics.json"
+      },
+      {
+        "commits": 1,
+        "lines": 461,
+        "path": "packages/compact/patterns/pieces.json"
+      },
+      {
+        "commits": 2,
+        "lines": 1034,
+        "path": "packages/compact/patterns/words.json"
+      },
+      {
+        "commits": 2,
+        "lines": 374,
+        "path": "packages/compact/scripts/sweep-band.mjs"
+      },
+      {
+        "commits": 2,
+        "lines": 1168,
+        "path": "packages/compact/src/bots.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 147,
+        "path": "packages/compact/src/index.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 1078,
+        "path": "packages/compact/src/patterns.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 317,
+        "path": "packages/compact/src/play.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 139,
+        "path": "packages/compact/src/sim/code.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 765,
+        "path": "packages/compact/src/sim/compaction.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 225,
+        "path": "packages/compact/src/sim/replay.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 50,
+        "path": "packages/compact/src/sim/rng.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 148,
+        "path": "packages/compact/src/sim/rotation.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 416,
+        "path": "packages/compact/src/sim/scheduler.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 1080,
+        "path": "packages/compact/src/sim/sim.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 241,
+        "path": "packages/compact/src/sim/types.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 214,
+        "path": "packages/compact/test/band.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 600,
+        "path": "packages/compact/test/compaction.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 122,
+        "path": "packages/compact/test/determinism.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 207,
+        "path": "packages/compact/test/patterns.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 263,
+        "path": "packages/compact/test/replay.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 173,
+        "path": "packages/compact/test/rotation.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 543,
+        "path": "packages/compact/test/sim.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "packages/compact/tsconfig.json"
+      },
+      {
+        "commits": 1,
         "lines": 39,
         "path": "packages/ghost-on-the-menu/NOTES.md"
       },
       {
-        "commits": 6,
-        "lines": 94,
+        "commits": 7,
+        "lines": 104,
         "path": "packages/ghost-on-the-menu/README.md"
       },
       {
-        "commits": 22,
-        "lines": 56,
+        "commits": 24,
+        "lines": 60,
         "path": "packages/ghost-on-the-menu/package.json"
       },
       {
@@ -3080,8 +3298,8 @@
         "path": "packages/ghost-on-the-menu/patterns/shift.json"
       },
       {
-        "commits": 20,
-        "lines": 1258,
+        "commits": 21,
+        "lines": 1623,
         "path": "packages/ghost-on-the-menu/patterns/voice.json"
       },
       {
@@ -3090,8 +3308,8 @@
         "path": "packages/ghost-on-the-menu/patterns/waves.json"
       },
       {
-        "commits": 32,
-        "lines": 1839,
+        "commits": 33,
+        "lines": 1840,
         "path": "packages/ghost-on-the-menu/src/audio.ts"
       },
       {
@@ -3100,8 +3318,8 @@
         "path": "packages/ghost-on-the-menu/src/cues.ts"
       },
       {
-        "commits": 3,
-        "lines": 1105,
+        "commits": 4,
+        "lines": 1115,
         "path": "packages/ghost-on-the-menu/src/endless.ts"
       },
       {
@@ -3120,13 +3338,13 @@
         "path": "packages/ghost-on-the-menu/src/patterns.ts"
       },
       {
-        "commits": 15,
-        "lines": 960,
+        "commits": 16,
+        "lines": 1027,
         "path": "packages/ghost-on-the-menu/src/pilot.ts"
       },
       {
-        "commits": 24,
-        "lines": 1031,
+        "commits": 25,
+        "lines": 1109,
         "path": "packages/ghost-on-the-menu/src/play.ts"
       },
       {
@@ -3135,18 +3353,18 @@
         "path": "packages/ghost-on-the-menu/src/prepass.ts"
       },
       {
-        "commits": 24,
-        "lines": 1049,
+        "commits": 25,
+        "lines": 1125,
         "path": "packages/ghost-on-the-menu/src/render.ts"
       },
       {
-        "commits": 7,
-        "lines": 449,
+        "commits": 8,
+        "lines": 451,
         "path": "packages/ghost-on-the-menu/src/shift.ts"
       },
       {
-        "commits": 49,
-        "lines": 3098,
+        "commits": 50,
+        "lines": 3189,
         "path": "packages/ghost-on-the-menu/src/sim.ts"
       },
       {
@@ -3155,8 +3373,8 @@
         "path": "packages/ghost-on-the-menu/src/types.ts"
       },
       {
-        "commits": 25,
-        "lines": 1953,
+        "commits": 26,
+        "lines": 1962,
         "path": "packages/ghost-on-the-menu/test/audio.test.ts"
       },
       {
@@ -3175,8 +3393,8 @@
         "path": "packages/ghost-on-the-menu/test/cues.test.ts"
       },
       {
-        "commits": 11,
-        "lines": 901,
+        "commits": 12,
+        "lines": 916,
         "path": "packages/ghost-on-the-menu/test/endless.test.ts"
       },
       {
@@ -3185,18 +3403,18 @@
         "path": "packages/ghost-on-the-menu/test/label.test.ts"
       },
       {
-        "commits": 29,
-        "lines": 1105,
+        "commits": 30,
+        "lines": 1146,
         "path": "packages/ghost-on-the-menu/test/patterns.test.ts"
       },
       {
-        "commits": 13,
-        "lines": 800,
+        "commits": 14,
+        "lines": 889,
         "path": "packages/ghost-on-the-menu/test/pilot.test.ts"
       },
       {
-        "commits": 11,
-        "lines": 371,
+        "commits": 12,
+        "lines": 443,
         "path": "packages/ghost-on-the-menu/test/play.test.ts"
       },
       {
@@ -3210,8 +3428,8 @@
         "path": "packages/ghost-on-the-menu/test/range.test.ts"
       },
       {
-        "commits": 18,
-        "lines": 548,
+        "commits": 19,
+        "lines": 639,
         "path": "packages/ghost-on-the-menu/test/render.test.ts"
       },
       {
@@ -3220,13 +3438,13 @@
         "path": "packages/ghost-on-the-menu/test/scaffold.test.ts"
       },
       {
-        "commits": 6,
-        "lines": 553,
+        "commits": 7,
+        "lines": 554,
         "path": "packages/ghost-on-the-menu/test/shift.test.ts"
       },
       {
-        "commits": 39,
-        "lines": 3861,
+        "commits": 40,
+        "lines": 4021,
         "path": "packages/ghost-on-the-menu/test/sim.test.ts"
       },
       {
@@ -3300,13 +3518,13 @@
         "path": "packages/launcher-vibe-typer/LICENSE"
       },
       {
-        "commits": 11,
-        "lines": 212,
+        "commits": 12,
+        "lines": 224,
         "path": "packages/launcher-vibe-typer/README.md"
       },
       {
-        "commits": 13,
-        "lines": 173,
+        "commits": 15,
+        "lines": 180,
         "path": "packages/launcher-vibe-typer/package.json"
       },
       {
@@ -3315,13 +3533,13 @@
         "path": "packages/launcher-vibe-typer/scripts/build.mjs"
       },
       {
-        "commits": 19,
-        "lines": 1697,
+        "commits": 20,
+        "lines": 2042,
         "path": "packages/launcher-vibe-typer/src/cli.ts"
       },
       {
-        "commits": 15,
-        "lines": 1178,
+        "commits": 16,
+        "lines": 1238,
         "path": "packages/launcher-vibe-typer/test/cli.test.ts"
       },
       {
@@ -3340,13 +3558,13 @@
         "path": "packages/launcher/LICENSE"
       },
       {
-        "commits": 13,
-        "lines": 237,
+        "commits": 14,
+        "lines": 286,
         "path": "packages/launcher/README.md"
       },
       {
-        "commits": 17,
-        "lines": 89,
+        "commits": 19,
+        "lines": 93,
         "path": "packages/launcher/package.json"
       },
       {
@@ -3355,28 +3573,28 @@
         "path": "packages/launcher/scripts/build.d.mts"
       },
       {
-        "commits": 21,
-        "lines": 1926,
+        "commits": 22,
+        "lines": 1992,
         "path": "packages/launcher/scripts/build.mjs"
       },
       {
-        "commits": 5,
-        "lines": 93,
+        "commits": 6,
+        "lines": 100,
         "path": "packages/launcher/src/allow.ts"
       },
       {
-        "commits": 2,
-        "lines": 112,
+        "commits": 3,
+        "lines": 212,
         "path": "packages/launcher/src/check.ts"
       },
       {
-        "commits": 14,
-        "lines": 1302,
+        "commits": 15,
+        "lines": 1597,
         "path": "packages/launcher/src/cli.ts"
       },
       {
-        "commits": 1,
-        "lines": 127,
+        "commits": 2,
+        "lines": 495,
         "path": "packages/launcher/src/core.ts"
       },
       {
@@ -3390,8 +3608,8 @@
         "path": "packages/launcher/src/levers.ts"
       },
       {
-        "commits": 17,
-        "lines": 2016,
+        "commits": 18,
+        "lines": 2461,
         "path": "packages/launcher/src/serve.ts"
       },
       {
@@ -3400,8 +3618,13 @@
         "path": "packages/launcher/test/allow.test.ts"
       },
       {
-        "commits": 9,
-        "lines": 1224,
+        "commits": 1,
+        "lines": 121,
+        "path": "packages/launcher/test/check.test.ts"
+      },
+      {
+        "commits": 10,
+        "lines": 1424,
         "path": "packages/launcher/test/cli.test.ts"
       },
       {
@@ -3410,8 +3633,8 @@
         "path": "packages/launcher/test/files.test.ts"
       },
       {
-        "commits": 8,
-        "lines": 1127,
+        "commits": 9,
+        "lines": 1194,
         "path": "packages/launcher/test/pack-gate.test.ts"
       },
       {
@@ -3420,8 +3643,8 @@
         "path": "packages/launcher/test/release-workflow.test.ts"
       },
       {
-        "commits": 11,
-        "lines": 1980,
+        "commits": 12,
+        "lines": 2573,
         "path": "packages/launcher/test/serve.test.ts"
       },
       {
@@ -3430,13 +3653,13 @@
         "path": "packages/launcher/tsconfig.json"
       },
       {
-        "commits": 21,
-        "lines": 52,
+        "commits": 23,
+        "lines": 56,
         "path": "packages/tape-core/package.json"
       },
       {
-        "commits": 5,
-        "lines": 186,
+        "commits": 6,
+        "lines": 194,
         "path": "packages/tape-core/src/calibration.ts"
       },
       {
@@ -3445,13 +3668,13 @@
         "path": "packages/tape-core/src/index.ts"
       },
       {
-        "commits": 12,
-        "lines": 437,
+        "commits": 13,
+        "lines": 552,
         "path": "packages/tape-core/src/load.ts"
       },
       {
-        "commits": 2,
-        "lines": 26,
+        "commits": 3,
+        "lines": 33,
         "path": "packages/tape-core/src/reveal.ts"
       },
       {
@@ -3465,18 +3688,18 @@
         "path": "packages/tape-core/src/types.ts"
       },
       {
-        "commits": 5,
-        "lines": 230,
+        "commits": 6,
+        "lines": 239,
         "path": "packages/tape-core/test/calibration.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 18,
+        "commits": 2,
+        "lines": 26,
         "path": "packages/tape-core/test/reveal.test.ts"
       },
       {
-        "commits": 13,
-        "lines": 515,
+        "commits": 14,
+        "lines": 576,
         "path": "packages/tape-core/test/schema.test.ts"
       },
       {
@@ -3490,8 +3713,8 @@
         "path": "packages/tape-core/tsconfig.json"
       },
       {
-        "commits": 4,
-        "lines": 77,
+        "commits": 5,
+        "lines": 81,
         "path": "packages/vibe-typer/README.md"
       },
       {
@@ -3740,8 +3963,8 @@
         "path": "packages/vibe-typer/authoring/2026-09-17-041119373-snippet-reactions.json"
       },
       {
-        "commits": 17,
-        "lines": 70,
+        "commits": 19,
+        "lines": 74,
         "path": "packages/vibe-typer/package.json"
       },
       {
@@ -3760,33 +3983,33 @@
         "path": "packages/vibe-typer/patterns/context.json"
       },
       {
-        "commits": 13,
-        "lines": 1316,
+        "commits": 14,
+        "lines": 1318,
         "path": "packages/vibe-typer/patterns/corpus/bash.json"
       },
       {
-        "commits": 7,
-        "lines": 1392,
+        "commits": 8,
+        "lines": 1394,
         "path": "packages/vibe-typer/patterns/corpus/csharp.json"
       },
       {
-        "commits": 9,
-        "lines": 1418,
+        "commits": 10,
+        "lines": 1424,
         "path": "packages/vibe-typer/patterns/corpus/java.json"
       },
       {
-        "commits": 9,
-        "lines": 1482,
+        "commits": 10,
+        "lines": 1485,
         "path": "packages/vibe-typer/patterns/corpus/javascript.json"
       },
       {
-        "commits": 13,
-        "lines": 1527,
+        "commits": 14,
+        "lines": 1536,
         "path": "packages/vibe-typer/patterns/corpus/python.json"
       },
       {
-        "commits": 13,
-        "lines": 1360,
+        "commits": 14,
+        "lines": 1369,
         "path": "packages/vibe-typer/patterns/corpus/sql.json"
       },
       {
@@ -3810,8 +4033,8 @@
         "path": "packages/vibe-typer/patterns/score.json"
       },
       {
-        "commits": 21,
-        "lines": 15053,
+        "commits": 22,
+        "lines": 15063,
         "path": "packages/vibe-typer/patterns/user.json"
       },
       {
@@ -3825,33 +4048,33 @@
         "path": "packages/vibe-typer/patterns/voice/user.md"
       },
       {
-        "commits": 9,
-        "lines": 1638,
+        "commits": 10,
+        "lines": 1746,
         "path": "packages/vibe-typer/scripts/author-lib.mjs"
       },
       {
-        "commits": 14,
-        "lines": 8078,
+        "commits": 15,
+        "lines": 8332,
         "path": "packages/vibe-typer/scripts/author.mjs"
       },
       {
-        "commits": 1,
-        "lines": 283,
+        "commits": 2,
+        "lines": 315,
         "path": "packages/vibe-typer/scripts/normalize-lines.mjs"
       },
       {
-        "commits": 9,
-        "lines": 556,
+        "commits": 10,
+        "lines": 601,
         "path": "packages/vibe-typer/scripts/port-corpus.mjs"
       },
       {
-        "commits": 4,
-        "lines": 773,
+        "commits": 5,
+        "lines": 832,
         "path": "packages/vibe-typer/scripts/sweep-levels.mjs"
       },
       {
-        "commits": 11,
-        "lines": 1127,
+        "commits": 12,
+        "lines": 1237,
         "path": "packages/vibe-typer/src/codegate.ts"
       },
       {
@@ -3860,8 +4083,8 @@
         "path": "packages/vibe-typer/src/context.ts"
       },
       {
-        "commits": 18,
-        "lines": 897,
+        "commits": 19,
+        "lines": 1061,
         "path": "packages/vibe-typer/src/corpus.ts"
       },
       {
@@ -3870,33 +4093,33 @@
         "path": "packages/vibe-typer/src/difficulty.ts"
       },
       {
-        "commits": 20,
-        "lines": 438,
+        "commits": 21,
+        "lines": 441,
         "path": "packages/vibe-typer/src/index.ts"
       },
       {
-        "commits": 21,
-        "lines": 1041,
+        "commits": 22,
+        "lines": 1082,
         "path": "packages/vibe-typer/src/level.ts"
       },
       {
-        "commits": 15,
-        "lines": 847,
+        "commits": 16,
+        "lines": 899,
         "path": "packages/vibe-typer/src/lines.ts"
       },
       {
-        "commits": 29,
-        "lines": 3045,
+        "commits": 30,
+        "lines": 3072,
         "path": "packages/vibe-typer/src/patterns.ts"
       },
       {
-        "commits": 15,
-        "lines": 1201,
+        "commits": 16,
+        "lines": 1228,
         "path": "packages/vibe-typer/src/play.ts"
       },
       {
-        "commits": 2,
-        "lines": 354,
+        "commits": 3,
+        "lines": 460,
         "path": "packages/vibe-typer/src/runcode.ts"
       },
       {
@@ -3910,8 +4133,8 @@
         "path": "packages/vibe-typer/src/seed.ts"
       },
       {
-        "commits": 23,
-        "lines": 2701,
+        "commits": 24,
+        "lines": 2783,
         "path": "packages/vibe-typer/src/sim.ts"
       },
       {
@@ -3925,8 +4148,8 @@
         "path": "packages/vibe-typer/src/types.ts"
       },
       {
-        "commits": 11,
-        "lines": 1510,
+        "commits": 12,
+        "lines": 1617,
         "path": "packages/vibe-typer/test/author.test.ts"
       },
       {
@@ -3935,8 +4158,8 @@
         "path": "packages/vibe-typer/test/band.test.ts"
       },
       {
-        "commits": 9,
-        "lines": 1063,
+        "commits": 10,
+        "lines": 1203,
         "path": "packages/vibe-typer/test/codegate.test.ts"
       },
       {
@@ -3945,8 +4168,8 @@
         "path": "packages/vibe-typer/test/context.test.ts"
       },
       {
-        "commits": 13,
-        "lines": 546,
+        "commits": 14,
+        "lines": 631,
         "path": "packages/vibe-typer/test/corpus.test.ts"
       },
       {
@@ -3960,18 +4183,18 @@
         "path": "packages/vibe-typer/test/helpers.ts"
       },
       {
-        "commits": 14,
-        "lines": 829,
+        "commits": 15,
+        "lines": 925,
         "path": "packages/vibe-typer/test/level.test.ts"
       },
       {
-        "commits": 7,
-        "lines": 2770,
+        "commits": 8,
+        "lines": 2780,
         "path": "packages/vibe-typer/test/lines-neutral.test.ts"
       },
       {
-        "commits": 19,
-        "lines": 1227,
+        "commits": 20,
+        "lines": 1301,
         "path": "packages/vibe-typer/test/lines.test.ts"
       },
       {
@@ -3980,14 +4203,19 @@
         "path": "packages/vibe-typer/test/normalize.test.ts"
       },
       {
-        "commits": 24,
-        "lines": 1325,
+        "commits": 25,
+        "lines": 1351,
         "path": "packages/vibe-typer/test/patterns.test.ts"
       },
       {
-        "commits": 10,
-        "lines": 792,
+        "commits": 11,
+        "lines": 873,
         "path": "packages/vibe-typer/test/play.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 172,
+        "path": "packages/vibe-typer/test/runcode.test.ts"
       },
       {
         "commits": 2,
@@ -3995,13 +4223,13 @@
         "path": "packages/vibe-typer/test/score.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 100,
+        "commits": 2,
+        "lines": 134,
         "path": "packages/vibe-typer/test/scripts.test.ts"
       },
       {
-        "commits": 25,
-        "lines": 3397,
+        "commits": 26,
+        "lines": 3470,
         "path": "packages/vibe-typer/test/sim.test.ts"
       },
       {
@@ -4015,23 +4243,23 @@
         "path": "packages/vibe-typer/tsconfig.json"
       },
       {
-        "commits": 29,
-        "lines": 4924,
+        "commits": 32,
+        "lines": 4961,
         "path": "pnpm-lock.yaml"
       },
       {
-        "commits": 3,
-        "lines": 13,
+        "commits": 6,
+        "lines": 19,
         "path": "pnpm-workspace.yaml"
       },
       {
-        "commits": 4,
-        "lines": 946,
+        "commits": 5,
+        "lines": 956,
         "path": "scripts/beds/arrange.py"
       },
       {
-        "commits": 3,
-        "lines": 530,
+        "commits": 4,
+        "lines": 555,
         "path": "scripts/beds/encode.py"
       },
       {
@@ -4045,148 +4273,173 @@
         "path": "scripts/beds/words.py"
       },
       {
-        "commits": 6,
-        "lines": 1115,
+        "commits": 7,
+        "lines": 1167,
         "path": "scripts/film.mjs"
       },
       {
-        "commits": 2,
-        "lines": 112,
+        "commits": 3,
+        "lines": 148,
         "path": "scripts/lib/bundle.mjs"
       },
       {
-        "commits": 2,
-        "lines": 304,
+        "commits": 3,
+        "lines": 427,
         "path": "scripts/lib/cli.mjs"
       },
       {
-        "commits": 15,
-        "lines": 921,
+        "commits": 1,
+        "lines": 25,
+        "path": "scripts/lib/models.mjs"
+      },
+      {
+        "commits": 17,
+        "lines": 1156,
         "path": "scripts/play.mjs"
       },
       {
-        "commits": 8,
-        "lines": 1634,
+        "commits": 9,
+        "lines": 1745,
         "path": "scripts/sit-vibe.mjs"
       },
       {
-        "commits": 14,
-        "lines": 1852,
+        "commits": 15,
+        "lines": 2101,
         "path": "scripts/sit.mjs"
       },
       {
-        "commits": 7,
-        "lines": 619,
+        "commits": 8,
+        "lines": 696,
         "path": "scripts/sweep.mjs"
       },
       {
-        "commits": 2,
-        "lines": 260,
+        "commits": 3,
+        "lines": 310,
         "path": "scripts/test/cli-lib.test.mjs"
       },
       {
-        "commits": 5,
-        "lines": 610,
+        "commits": 6,
+        "lines": 1035,
         "path": "scripts/test/runners.test.mjs"
       },
       {
-        "commits": 4,
-        "lines": 830,
+        "commits": 5,
+        "lines": 1045,
         "path": "scripts/transcript.mjs"
       },
       {
-        "commits": 8,
-        "lines": 560,
+        "commits": 9,
+        "lines": 657,
         "path": "scripts/voice.mjs"
       },
       {
-        "commits": 1,
-        "lines": 30,
+        "commits": 2,
+        "lines": 60,
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 7,
-        "lines": 8180,
+        "commits": 8,
+        "lines": 8184,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 8,
-        "lines": 33,
+        "commits": 10,
+        "lines": 40,
         "path": "site/package.json"
       },
       {
-        "commits": 1,
-        "lines": 5,
+        "commits": 2,
+        "lines": 14,
         "path": "site/public/favicon.svg"
       },
       {
         "commits": 1,
-        "lines": 7,
-        "path": "site/src/content.config.ts"
-      },
-      {
-        "commits": 9,
-        "lines": 87,
-        "path": "site/src/content/docs/handbook/architecture.md"
-      },
-      {
-        "commits": 9,
-        "lines": 132,
-        "path": "site/src/content/docs/handbook/cabinet-server.md"
-      },
-      {
-        "commits": 20,
-        "lines": 150,
-        "path": "site/src/content/docs/handbook/getting-started.md"
-      },
-      {
-        "commits": 11,
-        "lines": 93,
-        "path": "site/src/content/docs/handbook/index.md"
-      },
-      {
-        "commits": 18,
-        "lines": 107,
-        "path": "site/src/content/docs/handbook/patterns.md"
-      },
-      {
-        "commits": 5,
-        "lines": 67,
-        "path": "site/src/content/docs/handbook/reading-a-round.md"
-      },
-      {
-        "commits": 9,
-        "lines": 97,
-        "path": "site/src/content/docs/handbook/reference.md"
-      },
-      {
-        "commits": 4,
-        "lines": 46,
-        "path": "site/src/content/docs/handbook/security.md"
-      },
-      {
-        "commits": 10,
-        "lines": 147,
-        "path": "site/src/content/docs/handbook/vibe-typer.md"
+        "lines": 11,
+        "path": "site/public/og-card.svg"
       },
       {
         "commits": 2,
-        "lines": 41,
+        "lines": 12,
+        "path": "site/src/content.config.ts"
+      },
+      {
+        "commits": 10,
+        "lines": 111,
+        "path": "site/src/content/docs/handbook/architecture.md"
+      },
+      {
+        "commits": 10,
+        "lines": 144,
+        "path": "site/src/content/docs/handbook/cabinet-server.md"
+      },
+      {
+        "commits": 2,
+        "lines": 65,
+        "path": "site/src/content/docs/handbook/compact.md"
+      },
+      {
+        "commits": 21,
+        "lines": 174,
+        "path": "site/src/content/docs/handbook/getting-started.md"
+      },
+      {
+        "commits": 13,
+        "lines": 122,
+        "path": "site/src/content/docs/handbook/index.md"
+      },
+      {
+        "commits": 19,
+        "lines": 113,
+        "path": "site/src/content/docs/handbook/patterns.md"
+      },
+      {
+        "commits": 6,
+        "lines": 73,
+        "path": "site/src/content/docs/handbook/reading-a-round.md"
+      },
+      {
+        "commits": 10,
+        "lines": 154,
+        "path": "site/src/content/docs/handbook/reference.md"
+      },
+      {
+        "commits": 5,
+        "lines": 62,
+        "path": "site/src/content/docs/handbook/security.md"
+      },
+      {
+        "commits": 11,
+        "lines": 163,
+        "path": "site/src/content/docs/handbook/vibe-typer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "site/src/content/i18n/en.json"
+      },
+      {
+        "commits": 1,
+        "lines": 70,
+        "path": "site/src/pages/404.astro"
+      },
+      {
+        "commits": 3,
+        "lines": 49,
         "path": "site/src/pages/index.astro"
       },
       {
-        "commits": 25,
-        "lines": 427,
+        "commits": 27,
+        "lines": 594,
         "path": "site/src/site-config.ts"
       },
       {
-        "commits": 1,
-        "lines": 3,
+        "commits": 2,
+        "lines": 22,
         "path": "site/src/styles/global.css"
       },
       {
-        "commits": 1,
-        "lines": 5,
+        "commits": 2,
+        "lines": 33,
         "path": "site/src/styles/starlight-custom.css"
       },
       {
@@ -4195,8 +4448,8 @@
         "path": "site/tsconfig.json"
       },
       {
-        "commits": 1,
-        "lines": 15,
+        "commits": 2,
+        "lines": 17,
         "path": "tsconfig.base.json"
       },
       {
@@ -4215,13 +4468,18 @@
         "path": "vibe-typer.kickoff.md}"
       },
       {
-        "commits": 5,
-        "lines": 34,
+        "commits": 6,
+        "lines": 39,
         "path": "vitest.config.ts"
       },
       {
-        "commits": 4,
-        "lines": 70,
+        "commits": 1,
+        "lines": 58,
+        "path": "voice/README.md"
+      },
+      {
+        "commits": 5,
+        "lines": 74,
         "path": "voice/compose.host.yaml"
       },
       {
@@ -4230,13 +4488,13 @@
         "path": "voice/tests/README"
       },
       {
-        "commits": 5,
-        "lines": 844,
+        "commits": 6,
+        "lines": 1072,
         "path": "voice/tests/test_worker.py"
       },
       {
-        "commits": 13,
-        "lines": 1024,
+        "commits": 14,
+        "lines": 1435,
         "path": "voice/worker.py"
       }
     ]
@@ -4245,9 +4503,9 @@
     "level": "full",
     "reason": "at least 30 qualifying commits, and at least 20 source files reach 10 revisions"
   },
-  "generatedAt": "2026-11-30T18:42:37.979Z",
+  "generatedAt": "2026-12-07T18:53:34.326Z",
   "generatedFrom": {
-    "commit": "f55266760d063a497e419e2c868750c35bf6c485"
+    "commit": "e7caa4d7e073b5e49e69b074b878f94112452b10"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -4302,24 +4560,17 @@
     },
     {
       "a": "README.es.md",
-      "b": "apps/cabinets/package.json",
+      "b": "packages/ghost-on-the-menu/package.json",
       "either": 28,
       "shared": 14,
       "strength": 0.5
     },
     {
       "a": "README.es.md",
-      "b": "packages/ghost-on-the-menu/package.json",
+      "b": "packages/tape-core/package.json",
       "either": 27,
       "shared": 14,
       "strength": 0.518519
-    },
-    {
-      "a": "README.es.md",
-      "b": "packages/tape-core/package.json",
-      "either": 26,
-      "shared": 14,
-      "strength": 0.538462
     },
     {
       "a": "README.es.md",
@@ -4365,24 +4616,17 @@
     },
     {
       "a": "README.fr.md",
-      "b": "apps/cabinets/package.json",
+      "b": "packages/ghost-on-the-menu/package.json",
       "either": 28,
       "shared": 14,
       "strength": 0.5
     },
     {
       "a": "README.fr.md",
-      "b": "packages/ghost-on-the-menu/package.json",
+      "b": "packages/tape-core/package.json",
       "either": 27,
       "shared": 14,
       "strength": 0.518519
-    },
-    {
-      "a": "README.fr.md",
-      "b": "packages/tape-core/package.json",
-      "either": 26,
-      "shared": 14,
-      "strength": 0.538462
     },
     {
       "a": "README.fr.md",
@@ -4421,24 +4665,17 @@
     },
     {
       "a": "README.hi.md",
-      "b": "apps/cabinets/package.json",
+      "b": "packages/ghost-on-the-menu/package.json",
       "either": 28,
       "shared": 14,
       "strength": 0.5
     },
     {
       "a": "README.hi.md",
-      "b": "packages/ghost-on-the-menu/package.json",
+      "b": "packages/tape-core/package.json",
       "either": 27,
       "shared": 14,
       "strength": 0.518519
-    },
-    {
-      "a": "README.hi.md",
-      "b": "packages/tape-core/package.json",
-      "either": 26,
-      "shared": 14,
-      "strength": 0.538462
     },
     {
       "a": "README.hi.md",
@@ -4470,24 +4707,17 @@
     },
     {
       "a": "README.it.md",
-      "b": "apps/cabinets/package.json",
+      "b": "packages/ghost-on-the-menu/package.json",
       "either": 28,
       "shared": 14,
       "strength": 0.5
     },
     {
       "a": "README.it.md",
-      "b": "packages/ghost-on-the-menu/package.json",
+      "b": "packages/tape-core/package.json",
       "either": 27,
       "shared": 14,
       "strength": 0.518519
-    },
-    {
-      "a": "README.it.md",
-      "b": "packages/tape-core/package.json",
-      "either": 26,
-      "shared": 14,
-      "strength": 0.538462
     },
     {
       "a": "README.it.md",
@@ -4512,24 +4742,17 @@
     },
     {
       "a": "README.ja.md",
-      "b": "apps/cabinets/package.json",
+      "b": "packages/ghost-on-the-menu/package.json",
       "either": 28,
       "shared": 14,
       "strength": 0.5
     },
     {
       "a": "README.ja.md",
-      "b": "packages/ghost-on-the-menu/package.json",
+      "b": "packages/tape-core/package.json",
       "either": 27,
       "shared": 14,
       "strength": 0.518519
-    },
-    {
-      "a": "README.ja.md",
-      "b": "packages/tape-core/package.json",
-      "either": 26,
-      "shared": 14,
-      "strength": 0.538462
     },
     {
       "a": "README.ja.md",
@@ -4547,24 +4770,17 @@
     },
     {
       "a": "README.pt-BR.md",
-      "b": "apps/cabinets/package.json",
+      "b": "packages/ghost-on-the-menu/package.json",
       "either": 28,
       "shared": 14,
       "strength": 0.5
     },
     {
       "a": "README.pt-BR.md",
-      "b": "packages/ghost-on-the-menu/package.json",
+      "b": "packages/tape-core/package.json",
       "either": 27,
       "shared": 14,
       "strength": 0.518519
-    },
-    {
-      "a": "README.pt-BR.md",
-      "b": "packages/tape-core/package.json",
-      "either": 26,
-      "shared": 14,
-      "strength": 0.538462
     },
     {
       "a": "README.pt-BR.md",
@@ -4575,24 +4791,17 @@
     },
     {
       "a": "README.zh.md",
-      "b": "apps/cabinets/package.json",
+      "b": "packages/ghost-on-the-menu/package.json",
       "either": 28,
       "shared": 14,
       "strength": 0.5
     },
     {
       "a": "README.zh.md",
-      "b": "packages/ghost-on-the-menu/package.json",
+      "b": "packages/tape-core/package.json",
       "either": 27,
       "shared": 14,
       "strength": 0.518519
-    },
-    {
-      "a": "README.zh.md",
-      "b": "packages/tape-core/package.json",
-      "either": 26,
-      "shared": 14,
-      "strength": 0.538462
     },
     {
       "a": "README.zh.md",
@@ -4604,37 +4813,37 @@
     {
       "a": "apps/cabinets/package.json",
       "b": "package.json",
-      "either": 35,
-      "shared": 19,
-      "strength": 0.542857
+      "either": 36,
+      "shared": 20,
+      "strength": 0.555556
     },
     {
       "a": "apps/cabinets/package.json",
       "b": "packages/cabinet-server/package.json",
-      "either": 24,
-      "shared": 16,
-      "strength": 0.666667
+      "either": 25,
+      "shared": 17,
+      "strength": 0.68
     },
     {
       "a": "apps/cabinets/package.json",
       "b": "packages/ghost-on-the-menu/package.json",
-      "either": 24,
-      "shared": 19,
-      "strength": 0.791667
+      "either": 25,
+      "shared": 20,
+      "strength": 0.8
     },
     {
       "a": "apps/cabinets/package.json",
       "b": "packages/launcher/package.json",
-      "either": 24,
-      "shared": 12,
-      "strength": 0.5
+      "either": 25,
+      "shared": 13,
+      "strength": 0.52
     },
     {
       "a": "apps/cabinets/package.json",
       "b": "packages/tape-core/package.json",
-      "either": 23,
-      "shared": 19,
-      "strength": 0.826087
+      "either": 24,
+      "shared": 20,
+      "strength": 0.833333
     },
     {
       "a": "apps/cabinets/src/vibe-typer.ts",
@@ -4646,58 +4855,58 @@
     {
       "a": "package.json",
       "b": "packages/ghost-on-the-menu/package.json",
-      "either": 33,
-      "shared": 20,
-      "strength": 0.606061
+      "either": 34,
+      "shared": 21,
+      "strength": 0.617647
     },
     {
       "a": "package.json",
       "b": "packages/tape-core/package.json",
-      "either": 33,
-      "shared": 19,
-      "strength": 0.575758
+      "either": 34,
+      "shared": 20,
+      "strength": 0.588235
     },
     {
       "a": "packages/cabinet-server/package.json",
       "b": "packages/cabinet-server/src/server.ts",
-      "either": 30,
-      "shared": 15,
-      "strength": 0.5
+      "either": 31,
+      "shared": 16,
+      "strength": 0.516129
     },
     {
       "a": "packages/cabinet-server/package.json",
       "b": "packages/ghost-on-the-menu/package.json",
+      "either": 25,
+      "shared": 16,
+      "strength": 0.64
+    },
+    {
+      "a": "packages/cabinet-server/package.json",
+      "b": "packages/launcher/package.json",
+      "either": 21,
+      "shared": 13,
+      "strength": 0.619048
+    },
+    {
+      "a": "packages/cabinet-server/package.json",
+      "b": "packages/tape-core/package.json",
       "either": 24,
-      "shared": 15,
-      "strength": 0.625
-    },
-    {
-      "a": "packages/cabinet-server/package.json",
-      "b": "packages/launcher/package.json",
-      "either": 20,
-      "shared": 12,
-      "strength": 0.6
-    },
-    {
-      "a": "packages/cabinet-server/package.json",
-      "b": "packages/tape-core/package.json",
-      "either": 23,
-      "shared": 15,
-      "strength": 0.652174
+      "shared": 16,
+      "strength": 0.666667
     },
     {
       "a": "packages/ghost-on-the-menu/package.json",
       "b": "packages/launcher/package.json",
-      "either": 23,
-      "shared": 12,
-      "strength": 0.521739
+      "either": 24,
+      "shared": 13,
+      "strength": 0.541667
     },
     {
       "a": "packages/ghost-on-the-menu/package.json",
       "b": "packages/tape-core/package.json",
-      "either": 22,
-      "shared": 19,
-      "strength": 0.863636
+      "either": 23,
+      "shared": 20,
+      "strength": 0.869565
     },
     {
       "a": "packages/ghost-on-the-menu/src/audio.ts",
@@ -4758,16 +4967,23 @@
     {
       "a": "packages/launcher-vibe-typer/package.json",
       "b": "packages/launcher/package.json",
-      "either": 14,
-      "shared": 10,
-      "strength": 0.714286
+      "either": 15,
+      "shared": 11,
+      "strength": 0.733333
     },
     {
       "a": "packages/launcher/package.json",
       "b": "packages/tape-core/package.json",
-      "either": 22,
-      "shared": 12,
-      "strength": 0.545455
+      "either": 23,
+      "shared": 13,
+      "strength": 0.565217
+    },
+    {
+      "a": "packages/launcher/package.json",
+      "b": "packages/vibe-typer/package.json",
+      "either": 19,
+      "shared": 10,
+      "strength": 0.526316
     }
   ],
   "parameters": {
@@ -4780,16 +4996,16 @@
     "floor": "strong",
     "floorHeld": false,
     "floorTrigger": null,
-    "headDate": "2026-11-25T08:01:31-05:00",
-    "inScopeFiles": 762,
+    "headDate": "2026-12-07T11:40:00-05:00",
+    "inScopeFiles": 810,
     "pinnedStart": null,
     "priorFloor": "strong",
-    "qualifyingCommits": 362,
+    "qualifyingCommits": 369,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 10,
-    "since": "2026-05-29T13:01:31.000Z",
+    "since": "2026-06-10T16:40:00.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
@@ -4805,7 +5021,7 @@
     ],
     "sourceFileReach": 20,
     "sourceFileRise": 25,
-    "sourceFilesReachingStrongFloor": 37,
+    "sourceFilesReachingStrongFloor": 38,
     "strength": 0.5,
     "windowDays": 180
   },

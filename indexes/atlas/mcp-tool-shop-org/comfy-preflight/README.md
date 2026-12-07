@@ -1,22 +1,24 @@
 # comfy-preflight: how it works
 
-Mapped at 2026-11-23 from commit 1c51864 by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit ccb2978 by Atlas 1.28.0.
 
 ## What this is
 
-8 parts, mostly Python (33 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 5 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run comfy-preflight.
+8 parts, mostly Python (33 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run comfy-preflight.
 
-## What changed since 2026-11-19 (3463703)
+## What changed since 2026-12-05 (cb1bced)
 
-Nothing structural changed since 2026-11-19; 3 files changed content.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`7 19 * * 5`), Friday at 19:07 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 8 changed content, across 5 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request touching 10 paths; on a push touching 10 paths; or by hand. Runs verify.py and tests/; checks src/.
 2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs verify.py and tests/; builds src/comfy_preflight/cli.py; checks src/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **comfy-preflight** (a command people run, from package.json). Runs bin/comfy-preflight.js.
-5. **comfy-preflight** (a command people run, from pyproject.toml). Runs src/comfy_preflight/cli.py.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`7 19 * * 5`), Friday at 19:07 UTC; or by hand. Runs no file this map can see.
+5. **comfy-preflight** (a command people run, from package.json). Runs bin/comfy-preflight.js.
+6. **comfy-preflight** (a command people run, from pyproject.toml). Runs src/comfy_preflight/cli.py.
 
 ## What happens through CI
 
@@ -32,6 +34,8 @@ CI writes nothing this map can see.
 **Release** runs verify.py and tests/, checks src/, publishes to npm and PyPI, creates a GitHub release, and builds src/comfy_preflight/cli.py into binaries for Linux and Windows and uploads them to the release.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **comfy-preflight** (a command people run, from package.json) runs bin/comfy-preflight.js.
 

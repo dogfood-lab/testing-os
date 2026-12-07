@@ -1,26 +1,28 @@
 # storyboard-os: how it works
 
-Mapped at 2026-11-16 from commit 744acba by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 65b9ebc by Atlas 1.28.0.
 
 ## What this is
 
-14 parts, mostly TypeScript (175 files), Astro (19), JavaScript (6) and CSS (2). Work enters through 9 doors; the busiest is CI, which reaches 11 parts. It publishes @storyboard-os/cinematic-domain (packages/cinematic-storyboard-domain), @storyboard-os/marketing-domain (packages/marketing-storyboard-domain), @storyboard-os/rpg-domain (packages/rpg-storyboard-domain), @storyboard-os/canvas (packages/storyboard-canvas), @storyboard-os/core (packages/storyboard-core) and @storyboard-os/routing (packages/storyboard-routing) to npm. It deploys a site to GitHub Pages. People import @storyboard-os/canvas, @storyboard-os/cinematic-domain, @storyboard-os/core, @storyboard-os/marketing-domain, @storyboard-os/routing and @storyboard-os/rpg-domain.
+14 parts, mostly TypeScript (175 files), Astro (19), JavaScript (6) and CSS (2). Work enters through 10 doors; the busiest is CI, which reaches 11 parts. It publishes @storyboard-os/cinematic-domain (packages/cinematic-storyboard-domain), @storyboard-os/marketing-domain (packages/marketing-storyboard-domain), @storyboard-os/rpg-domain (packages/rpg-storyboard-domain), @storyboard-os/canvas (packages/storyboard-canvas), @storyboard-os/core (packages/storyboard-core) and @storyboard-os/routing (packages/storyboard-routing) to npm. It deploys a site to GitHub Pages. People import @storyboard-os/canvas, @storyboard-os/cinematic-domain, @storyboard-os/core, @storyboard-os/marketing-domain, @storyboard-os/routing and @storyboard-os/rpg-domain.
 
-## What changed since 2026-11-12 (fa04c7b)
+## What changed since 2026-12-05 (1bd0bce)
 
-Nothing structural changed since 2026-11-12; 4 files changed content.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`7 8 * * 6`), Saturday at 08:07 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 13 changed content, across 12 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 12 paths. Runs .github/scripts/check-pack-contents.mjs, .github/scripts/check-site-dist.mjs, apps/cinematic-storyboard/astro.config.mjs and 103 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 3 more.
+1. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs .github/scripts/check-pack-contents.mjs, .github/scripts/check-site-dist.mjs, apps/cinematic-storyboard/astro.config.mjs and 103 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 3 more.
 2. **Publish to npm.** When a release is published; or by hand. Runs .github/scripts/check-pack-contents.mjs, apps/cinematic-storyboard/astro.config.mjs, apps/cinematic-storyboard/src/ and 90 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 3 more.
 3. **Deploy site to GitHub Pages.** On a push to main touching 6 paths; or by hand. Runs .github/scripts/check-site-dist.mjs, site/astro.config.mjs and site/src/.
-4. **@storyboard-os/cinematic-domain** (the package people import). Loads packages/cinematic-storyboard-domain/src/index.ts and packages/cinematic-storyboard-domain/schema/production-brief.json.
-5. **@storyboard-os/marketing-domain** (the package people import). Loads packages/marketing-storyboard-domain/src/index.ts and packages/marketing-storyboard-domain/schema/campaign-handoff.schema.json.
-6. **@storyboard-os/rpg-domain** (the package people import). Loads packages/rpg-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/schema/project-handoff.json and packages/rpg-storyboard-domain/schema/quest-handoff.json.
-7. **@storyboard-os/canvas** (the package people import). Loads packages/storyboard-canvas/src/index.ts.
-8. **@storyboard-os/core** (the package people import). Loads packages/storyboard-core/src/index.ts and packages/storyboard-core/schema/storyboard.schema.json.
-9. **@storyboard-os/routing** (the package people import). Loads packages/storyboard-routing/src/index.ts.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`7 8 * * 6`), Saturday at 08:07 UTC; or by hand. Runs no file this map can see.
+5. **@storyboard-os/cinematic-domain** (the package people import). Loads packages/cinematic-storyboard-domain/src/index.ts and packages/cinematic-storyboard-domain/schema/production-brief.json.
+6. **@storyboard-os/marketing-domain** (the package people import). Loads packages/marketing-storyboard-domain/src/index.ts and packages/marketing-storyboard-domain/schema/campaign-handoff.schema.json.
+7. **@storyboard-os/rpg-domain** (the package people import). Loads packages/rpg-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/schema/project-handoff.json and packages/rpg-storyboard-domain/schema/quest-handoff.json.
+8. **@storyboard-os/canvas** (the package people import). Loads packages/storyboard-canvas/src/index.ts.
+9. **@storyboard-os/core** (the package people import). Loads packages/storyboard-core/src/index.ts and packages/storyboard-core/schema/storyboard.schema.json.
+10. **@storyboard-os/routing** (the package people import). Loads packages/storyboard-routing/src/index.ts.
 
 ## What happens through CI
 
@@ -36,6 +38,8 @@ CI writes nothing this map can see.
 **Publish to npm** runs .github/scripts/check-pack-contents.mjs, apps/cinematic-storyboard/astro.config.mjs, apps/cinematic-storyboard/src/ and 90 more, builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 3 more, publishes @storyboard-os/cinematic-domain (packages/cinematic-storyboard-domain), @storyboard-os/marketing-domain (packages/marketing-storyboard-domain), @storyboard-os/rpg-domain (packages/rpg-storyboard-domain), @storyboard-os/canvas (packages/storyboard-canvas), @storyboard-os/core (packages/storyboard-core) and @storyboard-os/routing (packages/storyboard-routing) to npm, and uploads storyboard-os.cdx.json to the release.
 
 **Deploy site to GitHub Pages** runs .github/scripts/check-site-dist.mjs, site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **@storyboard-os/cinematic-domain** (the package people import) loads packages/cinematic-storyboard-domain/src/index.ts and packages/cinematic-storyboard-domain/schema/production-brief.json, and reaches storyboard-core.
 

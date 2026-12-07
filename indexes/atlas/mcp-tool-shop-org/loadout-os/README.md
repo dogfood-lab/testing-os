@@ -1,23 +1,26 @@
 # loadout-os: how it works
 
-Mapped at 2026-11-30 from commit c778d1c by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 18b1f61 by Atlas 1.28.0.
 
 ## What this is
 
-9 parts, mostly Markdown (236 files); code in TypeScript (91), CSS (8), JavaScript (7), Astro (4) and PowerShell (1). Work enters through 6 doors; the busiest is CI, which reaches 6 parts. It publishes @mcptoolshop/loadout-os to npm. It deploys a site to GitHub Pages. People run ai-loadout, claude-memories, claude-rules and loadout-os.
+9 parts, mostly Markdown (236 files); code in TypeScript (91), CSS (8), JavaScript (7), Astro (4) and PowerShell (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It publishes @mcptoolshop/loadout-os to npm. It deploys a site to GitHub Pages. People run ai-loadout, claude-memories, claude-rules and loadout-os.
 
-## What changed since 2026-11-26 (63c6831)
+## What changed since 2026-12-05 (8e9a4c5)
 
-Nothing structural changed since 2026-11-26; 1 file added and 11 changed content.
+- Release now also starts by hand.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 9 * * 6`), Saturday at 09:41 UTC; or by hand. It runs no file this map can see.
+- 1 file added and 4 changed content, across 2 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request touching 9 paths; on a push to main touching 9 paths; or by hand. Runs apps/hook/esbuild.config.mjs, packages/cli/src/tests/console.test.ts, packages/cli/src/tests/dispatch.test.ts and 35 more; builds packages/cli/src/, packages/kernel/src/, packages/memories/src/ and 17 more. On a push to main, it also runs site/astro.config.mjs and site/src/.
-2. **Release.** When a tag matching `v*` is pushed. Runs apps/hook/esbuild.config.mjs, packages/cli/esbuild.config.mjs, packages/cli/src/tests/console.test.ts and 36 more; builds packages/cli/src/, packages/kernel/src/, packages/memories/src/ and 17 more.
-3. **claude-memories** (a command people run). Runs packages/memories/src/cli.ts.
-4. **claude-rules** (a command people run). Runs packages/rules/src/cli.ts.
-5. **ai-loadout** (a command people run). Runs packages/kernel/src/cli.ts.
-6. **loadout-os** (a command people run). Runs packages/cli/dist/loadout-os.js, built from a source this map cannot place.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs apps/hook/esbuild.config.mjs, packages/cli/esbuild.config.mjs, packages/cli/src/tests/console.test.ts and 36 more; builds packages/cli/src/, packages/kernel/src/, packages/memories/src/ and 17 more.
+3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 9 * * 6`), Saturday at 09:41 UTC; or by hand. Runs no file this map can see.
+4. **claude-memories** (a command people run). Runs packages/memories/src/cli.ts.
+5. **claude-rules** (a command people run). Runs packages/rules/src/cli.ts.
+6. **ai-loadout** (a command people run). Runs packages/kernel/src/cli.ts.
+7. **loadout-os** (a command people run). Runs packages/cli/dist/loadout-os.js, built from a source this map cannot place.
 
 ## What happens through CI
 
@@ -34,6 +37,8 @@ CI writes only to .claude/loadout/, which is not tracked.
 ## The other doors
 
 **Release** runs apps/hook/esbuild.config.mjs, packages/cli/esbuild.config.mjs, packages/cli/src/tests/console.test.ts and 36 more, builds packages/cli/src/, packages/kernel/src/, packages/memories/src/ and 17 more, writes to .claude/loadout/, which is not tracked, publishes @mcptoolshop/loadout-os to npm, and creates a GitHub release.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **claude-memories** (a command people run) runs packages/memories/src/cli.ts and reaches kernel.
 
@@ -53,17 +58,17 @@ CI writes only to .claude/loadout/, which is not tracked.
 
 ## What tends to change together
 
-- **packages/cli/src/pretool-rules.ts** and **packages/cli/src/tests/pretool.test.ts** changed together in 5 of 6 commits, inside the cli part.
-- **packages/cli/src/doctor.ts** and **packages/cli/src/help.ts** changed together in 6 of 8 commits, inside the cli part.
+- **packages/cli/src/pretool-rules.ts** and **packages/cli/src/tests/pretool.test.ts** changed together in 6 of 7 commits, inside the cli part.
 - **packages/cli/src/cli.ts** and **packages/cli/src/doctor.ts** changed together in 6 of 9 commits, inside the cli part.
-- **packages/cli/src/cli.ts** and **packages/cli/src/help.ts** changed together in 6 of 9 commits, inside the cli part.
-- **packages/cli/src/help.ts** and **packages/cli/src/tests/doctor.test.ts** changed together in 6 of 9 commits, inside the cli part.
+- **packages/cli/src/doctor.ts** and **packages/cli/src/help.ts** changed together in 6 of 9 commits, inside the cli part.
+- **packages/cli/src/cli.ts** and **packages/cli/src/help.ts** changed together in 6 of 10 commits, inside the cli part.
+- **packages/cli/src/cli.ts** and **packages/cli/src/tests/doctor.test.ts** changed together in 6 of 10 commits, inside the cli part.
 
-3 files changed together with their own tests, as expected.
+6 files changed together with their own tests, as expected.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
-Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
@@ -104,9 +109,9 @@ Read those in order to follow one pull request end to end.
 
 - 6 writes and 31 reads use paths built at run time and are not named here.
 - 1 write goes to places this repository does not track, so it is not listed as generated.
-- 7 writes and 67 reads go to a path their caller passes, not to this repository.
+- 7 writes and 69 reads go to a path their caller passes, not to this repository.
 - 2 writes and 32 reads go to the directory the command is run in, not to this repository.
-- 7 writes and 15 reads go to the home directory (.ai-loadout/) or a path their caller passes, not to this repository.
+- 8 writes and 16 reads go to the home directory (.ai-loadout/) or a path their caller passes, not to this repository.
 - 8 writes and 1 read go to a temporary directory, not to this repository.
 - 2 writes and 5 reads go to the directory the command is run in (.claude/ and MEMORY.md/) or the home directory (.claude/), not to this repository.
 - 4 reads go to the directory the command is run in (.claude/ and MEMORY.md/), the home directory (.claude/) or a temporary directory, not to this repository.

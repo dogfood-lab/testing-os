@@ -1,6 +1,6 @@
 # study-swarm: how it works
 
-Mapped at 2026-10-19 from commit f5a37fa by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit f5a37fa by Atlas 1.28.0.
 
 ## What this is
 
@@ -40,11 +40,11 @@ CI writes nothing this map can see.
 
 ## What tends to change together
 
-- **bin/study-swarm.mjs** and **scripts/smoke.mjs** changed together in 9 of 11 commits, though neither part imports the other.
+- **bin/study-swarm.mjs** and **scripts/smoke.mjs** changed together in 8 of 10 commits, though neither part imports the other.
 
-Confidence is low: fewer than 25 source files reach 10 revisions in the window.
+Confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
-Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
 
 ## What no test touches
 
@@ -79,6 +79,6 @@ Read those in order to follow one pull request end to end.
 - 1 write and 12 reads go to a path their caller passes, not to this repository.
 - 2 reads go to the directory the command is run in or a path their caller passes, not to this repository.
 - 2 reads go to the directory the command is run in, not to this repository.
-- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
+- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

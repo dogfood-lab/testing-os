@@ -1,30 +1,35 @@
 # db-cluster: how it works
 
-Mapped at 2026-11-30 from commit a9604ff by Atlas 1.26.0.
+Mapped at 2026-12-07 from commit 600cf02 by Atlas 1.28.0.
 
 ## What this is
 
-13 parts, mostly TypeScript (291 files), JavaScript (17), CSS (2), Astro (1) and HTML (1). Work enters through 9 doors; CI and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run db-cluster and db-cluster-mcp. People import @mcptoolshop/db-cluster.
+13 parts, mostly TypeScript (293 files), JavaScript (17), CSS (2), Astro (1) and HTML (1). Work enters through 10 doors; CI and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run db-cluster and db-cluster-mcp. People import @mcptoolshop/db-cluster.
 
-## What changed since 2026-11-11 (0ae53ee)
+## What changed since 2026-12-05 (f1d70e1)
 
-Nothing structural changed since 2026-11-11; 2 files changed content.
+- CI's push trigger now also names `**/*.md` and `LICENSE`.
+- CI now also runs test/mcp-tool-hints-complete.test.ts and test/wave-b2-cli-defects-regression.test.ts.
+- Release Gate now also runs test/mcp-tool-hints-complete.test.ts and test/wave-b2-cli-defects-regression.test.ts.
+- And 2 more changes to doors.
+- 3 files added and 25 changed content, across 7 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push; or by hand. Runs scripts/merge-child-coverage.mjs, test/actor-required-regression.test.ts, test/adapters.test.ts and 158 more; builds src/; checks examples/.
-2. **Release.** When a tag matching `v*` is pushed. Runs test/actor-required-regression.test.ts, test/adapters.test.ts, test/backend-env-surfaces.test.ts and 157 more; builds src/; checks examples/.
-3. **Release Gate.** On a push to main; when a tag matching `v*` is pushed; or by hand. Runs scripts/completeness-checks.mjs, scripts/doc-drift.mjs, scripts/jsdoc-gate.mjs and 162 more; builds src/.
+1. **CI.** On a pull request; on a push except when only **/*.md or LICENSE change; or by hand. Runs scripts/merge-child-coverage.mjs, test/actor-required-regression.test.ts, test/adapters.test.ts and 160 more; builds src/; checks examples/.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs test/actor-required-regression.test.ts, test/adapters.test.ts, test/backend-env-surfaces.test.ts and 159 more; builds src/; checks examples/.
+3. **Release Gate.** On a push to main except when only **/*.md, .gitignore or LICENSE change; when a tag matching `v*` is pushed; or by hand. Runs scripts/completeness-checks.mjs, scripts/doc-drift.mjs, scripts/jsdoc-gate.mjs and 164 more; builds src/.
 4. **Smoke Install.** On a pull request touching 1 path; when a tag matching `v*` is pushed; or by hand. Runs scripts/smoke-install.mjs; builds src/.
 5. **Docker Publish.** When a tag matching `v*` is pushed; or by hand. Runs src/cli.ts; builds src/; packs LICENSE, README.md, docs/ and 3 more into an image.
 6. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-7. **@mcptoolshop/db-cluster** (the package people import). Loads src/index.ts, src/mcp/index.ts, src/policy/index.ts and 3 more.
-8. **db-cluster** (a command people run). Runs src/cli.ts.
-9. **db-cluster-mcp** (a command people run). Runs src/mcp/server.ts.
+7. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 5 * * 6`), Saturday at 05:29 UTC; or by hand. Runs no file this map can see.
+8. **@mcptoolshop/db-cluster** (the package people import). Loads src/index.ts, src/mcp/index.ts, src/policy/index.ts and 3 more.
+9. **db-cluster** (a command people run). Runs src/cli.ts.
+10. **db-cluster-mcp** (a command people run). Runs src/mcp/server.ts.
 
 ## What happens through CI
 
-1. The workflow runs scripts/merge-child-coverage.mjs in scripts and 160 files in test; it builds src/ in src; it checks examples/ in examples.
+1. The workflow runs scripts/merge-child-coverage.mjs in scripts and 162 files in test; it builds src/ in src; it checks examples/ in examples.
 2. That reaches dashboard (1 file).
 3. It writes to examples/dogfood-project-memory/.db-cluster, which is not tracked.
 4. It uploads coverage to Codecov.
@@ -35,15 +40,17 @@ CI writes only to examples/dogfood-project-memory/.db-cluster, which is not trac
 
 ## The other doors
 
-**Release** runs test/actor-required-regression.test.ts, test/adapters.test.ts, test/backend-env-surfaces.test.ts and 157 more, builds src/, checks examples/, reaches dashboard and scripts, writes to examples/dogfood-project-memory/.db-cluster, which is not tracked, publishes to npm, and creates a GitHub release.
+**Release** runs test/actor-required-regression.test.ts, test/adapters.test.ts, test/backend-env-surfaces.test.ts and 159 more, builds src/, checks examples/, reaches dashboard and scripts, writes to examples/dogfood-project-memory/.db-cluster, which is not tracked, publishes to npm, and creates a GitHub release.
 
-**Release Gate** runs scripts/completeness-checks.mjs, scripts/doc-drift.mjs, scripts/jsdoc-gate.mjs and 162 more, builds src/, reaches dashboard, and writes to .doc-drift-extract/, .release-gate-output/ and examples/dogfood-project-memory/.db-cluster, which are not tracked.
+**Release Gate** runs scripts/completeness-checks.mjs, scripts/doc-drift.mjs, scripts/jsdoc-gate.mjs and 164 more, builds src/, reaches dashboard, and writes to .doc-drift-extract/, .release-gate-output/ and examples/dogfood-project-memory/.db-cluster, which are not tracked.
 
 **Smoke Install** runs scripts/smoke-install.mjs and builds src/.
 
 **Docker Publish** runs src/cli.ts, builds src/, packs LICENSE, README.md, docs/ and 3 more into an image, writes to examples/dogfood-project-memory/.db-cluster, which is not tracked, and publishes a container image.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main or by hand.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **@mcptoolshop/db-cluster** (the package people import) loads src/index.ts, src/mcp/index.ts, src/policy/index.ts and 3 more, and writes to examples/dogfood-project-memory/.db-cluster, which is not tracked.
 
@@ -61,7 +68,9 @@ CI writes only to examples/dogfood-project-memory/.db-cluster, which is not trac
 
 ## What tends to change together
 
-No two source files changed together often enough to name.
+- **src/cli.ts** and **test/wave-c1-tests-exit-codes.test.ts** changed together in 5 of 6 commits, and the test part imports the src part.
+
+Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 

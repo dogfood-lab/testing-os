@@ -40,7 +40,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "adaef55a25fe710d4ffc1189d6ec43fc18d24457bc9f7f2819ed1a13a11041af",
+          "hash": "331bedda37eea5d0c5d092ca468dc64de44831c74d748420da8cbc3059fd3f42",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -52,12 +52,16 @@
           "path": ".github/workflows/npm.yml"
         },
         {
-          "hash": "739093d16fb9d181371c2bcb655a06fd76d86b23273a4f15fc37ec20d3bea99b",
+          "hash": "ae6a6694b02ab44ebc2aad8e0d2a1fc0e400a8dd5ba3a8be66bd7daa400f90bd",
           "path": ".github/workflows/pages.yml"
         },
         {
           "hash": "24ff2cde93141f7de8fd5ce41903a4c3699a91f4847c116d45a65a96dfa0dedb",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "e6ffc76f46ef76b76708ab3c7c20ca706d23ec47415e660683cad435b97aa0d2",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -183,7 +187,7 @@
           "path": "packages/core/README.md"
         },
         {
-          "hash": "369063bd7b49052af293149bd3853e711a4ccb4351f4334666bb48b01dc2ccfa",
+          "hash": "1dc0d716d51bb5d273ec380420f8762c167d0abae426e45cb6e978ab7062ccbb",
           "path": "packages/core/package.json"
         },
         {
@@ -1661,7 +1665,7 @@
           "path": "packages/mcp-server/backend-python/soundboard_bridge/__main__.py"
         },
         {
-          "hash": "d321d4eded04c7fbba0e056dae8f57a8c465f910441d763942d85fddc06d73f4",
+          "hash": "41a47ee708f04fc5f18d3ac30165f397d3b5d99ca666b3ec1cd1a7610dc114da",
           "path": "packages/mcp-server/package.json"
         },
         {
@@ -2265,15 +2269,15 @@
             {
               "in": "createServer",
               "kind": "catch",
-              "line": 155
+              "line": 180
             },
             {
               "in": "createServer",
               "kind": "catch",
-              "line": 207
+              "line": 256
             }
           ],
-          "hash": "80eb84e0441c51eec64ad012f31bf7a444f6441b8477431d591a717345c93c2a",
+          "hash": "d1eac8e26a4e539aa3962dc8c6a9e54ccfb4b8440c0ec8a8883c720ce815ea82",
           "importNames": [
             {
               "form": "import",
@@ -2866,6 +2870,43 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "802fb1a099052e80410538018c00c9ffbd78afc0a97468ae117c10550bb5fd4a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/mcp-server/tests/helpers.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/mcp-server/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/mcp-server/tests/annotations.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "883db2fdd8610e86408bf5300655cff147585303c25f0f99624595561780b989",
           "importNames": [
             {
@@ -3063,9 +3104,10 @@
           "exports": [
             "callTool",
             "initClient",
+            "listTools",
             "spawnServer"
           ],
-          "hash": "cece5967a22ac3794a73168cc45a213409344d942f9ecc9622f6a56ebc31c558",
+          "hash": "45453d1c5b957b3453131b61e2bb4372d910525cd134161f8b41d3f3c03da5ef",
           "path": "packages/mcp-server/tests/helpers.ts",
           "spawns": [
             "packages/mcp-server/src/cli.ts"
@@ -3283,7 +3325,7 @@
           "path": ".mcp.json"
         },
         {
-          "hash": "1432b3973f98aa00c4fb9092eb1059b9105c46b8528334b275e1c4a8fa0b608c",
+          "hash": "7b80f4587d4177120f8ba0496e67b596a0f3cd9c17902383a7dfa441821208a2",
           "path": "CHANGELOG.md"
         },
         {
@@ -3335,7 +3377,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "160e5e2b50306c4f7342074532138cc9ad0495fab736cd23b719116a2a4fe4f0",
+          "hash": "d6b209c50364db71e132ea6336d10f584355047b17d6a121383f5a723468a74d",
           "path": "README.md"
         },
         {
@@ -3383,15 +3425,15 @@
           "path": "package.json"
         },
         {
-          "hash": "6682426d6017e70d65f04676341dcdf9ef16862aab7b09d2d4f5d2618a4f67a5",
+          "hash": "b4ae46aa3955da5d0a09ace6a58cc985d4145362e36ab0b4114b5cc3d3fca72f",
           "path": "pnpm-lock.yaml"
         },
         {
-          "hash": "0fb360452b0231d114d0b0ad6cc76bb48fe528382f55827cf93739bf64ec79e1",
+          "hash": "ee207418dc5ba67c6c2854edc76f0773330e6e4d3f0053ed6fff8d845606fef2",
           "path": "pnpm-workspace.yaml"
         },
         {
-          "hash": "776d957625cfccf2444face850e9d1c14c774721ab8863356837cbf5b1c89456",
+          "hash": "789c5a3d1fa86c7bbd0507ee793b49d8627ae7e3d371c2fad19b4a9dbf0b8986",
           "path": "pyproject.toml"
         },
         {
@@ -3497,7 +3539,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "0607a19c4f60b635244a906c7ad2424359b50e20c4a83bc140f202abce4a941e",
+          "hash": "c7c4430187f65ae5492eb9b95e4662ad80a1ec0e0a07c487461e14e709a3d466",
           "path": "site/package-lock.json"
         },
         {
@@ -3827,6 +3869,7 @@
             "voice_soundboard/runtime/registrar/states.py"
           ],
           "path": "tests/registrum/test_accessibility.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3840,6 +3883,7 @@
             "voice_soundboard/runtime/registrar/__init__.py"
           ],
           "path": "tests/registrum/test_attestation.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3853,6 +3897,7 @@
             "voice_soundboard/runtime/registrar/__init__.py"
           ],
           "path": "tests/registrum/test_latency.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3866,6 +3911,7 @@
             "voice_soundboard/runtime/registrar/__init__.py"
           ],
           "path": "tests/registrum/test_lifecycle.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3879,6 +3925,7 @@
             "voice_soundboard/runtime/registrar/__init__.py"
           ],
           "path": "tests/registrum/test_mcp.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3894,6 +3941,7 @@
             "voice_soundboard/runtime/registrar/errors.py"
           ],
           "path": "tests/registrum/test_mediation.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3907,6 +3955,7 @@
             "voice_soundboard/runtime/registrar/__init__.py"
           ],
           "path": "tests/registrum/test_ownership.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3920,6 +3969,7 @@
             "voice_soundboard/runtime/registrar/__init__.py"
           ],
           "path": "tests/registrum/test_plugin.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3933,6 +3983,7 @@
             "voice_soundboard/runtime/registrar/__init__.py"
           ],
           "path": "tests/registrum/test_recovery.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3942,6 +3993,7 @@
             "voice_soundboard/runtime/registrar/invariants.py"
           ],
           "path": "tests/registrum/test_regression.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3955,6 +4007,7 @@
             "voice_soundboard/runtime/registrar/__init__.py"
           ],
           "path": "tests/registrum/test_replay.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3968,6 +4021,7 @@
             "voice_soundboard/graph/__init__.py"
           ],
           "path": "tests/test_audio_events.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3983,6 +4037,7 @@
             "voice_soundboard/runtime/batch.py"
           ],
           "path": "tests/test_batch.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -3996,6 +4051,7 @@
             "voice_soundboard/runtime/cache.py"
           ],
           "path": "tests/test_cache.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4006,6 +4062,7 @@
             "voice_soundboard/cloning/storage.py"
           ],
           "path": "tests/test_cloning.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4015,6 +4072,7 @@
             "voice_soundboard/graph/__init__.py"
           ],
           "path": "tests/test_compiler.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4023,6 +4081,7 @@
             "voice_soundboard/conversation/__init__.py"
           ],
           "path": "tests/test_conversation.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4047,6 +4106,7 @@
             "voice_soundboard/graph/__init__.py"
           ],
           "path": "tests/test_debug.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4055,6 +4115,7 @@
             "voice_soundboard/runtime/ducking.py"
           ],
           "path": "tests/test_ducking.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4072,6 +4133,7 @@
             "voice_soundboard/graph/__init__.py"
           ],
           "path": "tests/test_engine.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4090,6 +4152,7 @@
             "voice_soundboard/graph/__init__.py"
           ],
           "path": "tests/test_event_timing.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4099,6 +4162,7 @@
             "voice_soundboard/formats/negotiation.py"
           ],
           "path": "tests/test_formats.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4107,6 +4171,7 @@
             "voice_soundboard/runtime/timeline.py"
           ],
           "path": "tests/test_golden_timeline.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4115,6 +4180,7 @@
             "voice_soundboard/graph/__init__.py"
           ],
           "path": "tests/test_graph.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4124,6 +4190,7 @@
             "voice_soundboard/graph/__init__.py"
           ],
           "path": "tests/test_incremental.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4145,6 +4212,7 @@
             "voice_soundboard/graph/__init__.py"
           ],
           "path": "tests/test_integration.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4153,6 +4221,7 @@
             "voice_soundboard/monitoring/__init__.py"
           ],
           "path": "tests/test_monitoring.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4161,6 +4230,7 @@
             "voice_soundboard/plugins/__init__.py"
           ],
           "path": "tests/test_plugins.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4176,6 +4246,7 @@
             "voice_soundboard/quality/metrics.py"
           ],
           "path": "tests/test_quality.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4184,6 +4255,7 @@
             "voice_soundboard/realtime/__init__.py"
           ],
           "path": "tests/test_realtime.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4192,6 +4264,7 @@
             "voice_soundboard/speakers/__init__.py"
           ],
           "path": "tests/test_speakers.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4209,6 +4282,7 @@
             "voice_soundboard/streaming/synthesizer.py"
           ],
           "path": "tests/test_streaming.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4217,6 +4291,7 @@
             "voice_soundboard/runtime/timeline.py"
           ],
           "path": "tests/test_timeline_properties.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4242,6 +4317,7 @@
             "voice_soundboard/runtime/registrar/__init__.py"
           ],
           "path": "tests/v29_soak/test_soak.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4255,6 +4331,7 @@
             "voice_soundboard/v3/conversation.py"
           ],
           "path": "tests/v31_hardening/test_conversation.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4270,6 +4347,7 @@
             "voice_soundboard/v3/validation.py"
           ],
           "path": "tests/v31_hardening/test_graph_validation.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4278,6 +4356,7 @@
             "voice_soundboard/v3/plugins.py"
           ],
           "path": "tests/v31_hardening/test_plugins.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4286,6 +4365,7 @@
             "voice_soundboard/v3/presets.py"
           ],
           "path": "tests/v31_hardening/test_presets.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4306,6 +4386,7 @@
             "voice_soundboard/v3/presets.py"
           ],
           "path": "tests/v31_hardening/test_soak.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4332,6 +4413,7 @@
             "voice_soundboard/v3/spatial.py"
           ],
           "path": "tests/v32_spatial/test_spatial_core.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4340,6 +4422,7 @@
             "voice_soundboard/v3/spatial.py"
           ],
           "path": "tests/v32_spatial/test_spatial_invariants.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4348,6 +4431,7 @@
             "voice_soundboard/v3/spatial.py"
           ],
           "path": "tests/v32_spatial/test_spatial_movement.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4359,6 +4443,7 @@
             "voice_soundboard/v3/spatial.py"
           ],
           "path": "tests/v32_spatial/test_spatial_performance.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4367,6 +4452,7 @@
             "voice_soundboard/v3/spatial.py"
           ],
           "path": "tests/v32_spatial/test_spatial_stress.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4383,6 +4469,7 @@
             "voice_soundboard/runtime/registrar/__init__.py"
           ],
           "path": "tests/v3_audit/test_v3_compatibility.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -8062,7 +8149,7 @@
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 28
+          "files": 29
         }
       ],
       "readers": [],
@@ -8115,6 +8202,13 @@
           "job": "node-test",
           "matched": true,
           "path": "packages/mcp-server/tests/abuse.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/mcp-server/vitest.config.ts"
+        },
+        {
+          "job": "node-test",
+          "matched": true,
+          "path": "packages/mcp-server/tests/annotations.test.ts",
           "runKind": "executes",
           "via": "vitest packages/mcp-server/vitest.config.ts"
         },
@@ -8175,7 +8269,7 @@
           "via": "vitest packages/mcp-server/vitest.config.ts"
         }
       ],
-      "runsCount": 12,
+      "runsCount": 13,
       "secrets": [
         "CODECOV_TOKEN"
       ],
@@ -8205,7 +8299,7 @@
         {
           "config": "packages/mcp-server/vitest.config.ts",
           "dir": "packages/mcp-server",
-          "files": 9,
+          "files": 10,
           "job": "node-test",
           "runner": "vitest",
           "step": "Test MCP server",
@@ -8229,7 +8323,7 @@
           "config": "packages/mcp-server/vitest.config.ts",
           "coverage": true,
           "dir": "packages/mcp-server",
-          "files": 9,
+          "files": 10,
           "job": "node-test",
           "runner": "vitest",
           "step": "Coverage (mcp-server)",
@@ -8588,6 +8682,26 @@
       ],
       "elsewhere": [],
       "file": ".github/workflows/pages.yml",
+      "gated": [
+        {
+          "jobs": [
+            "build",
+            "deploy"
+          ],
+          "pushes": false,
+          "sends": [
+            "deploysPages"
+          ],
+          "stages": [],
+          "when": {
+            "branches": [
+              "main"
+            ],
+            "byHand": true,
+            "event": "push"
+          }
+        }
+      ],
       "jobs": [
         {
           "basis": "declared",
@@ -8675,7 +8789,7 @@
       "runsCount": 2,
       "secrets": [],
       "sends": {
-        "deploysPages": true,
+        "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
         "opensIssuesOnFailure": false,
@@ -8686,6 +8800,16 @@
       },
       "stages": [],
       "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request",
+          "paths": [
+            ".github/workflows/pages.yml",
+            "site/**"
+          ]
+        },
         {
           "branches": [
             "main"
@@ -8820,6 +8944,75 @@
         "actions/checkout",
         "actions/setup-python",
         "pypa/gh-action-pypi-publish"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "37 7 * * 0",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
       ],
       "usesWorkflowToken": false
     },
@@ -9030,10 +9223,10 @@
       "to": "voice_soundboard"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "8df81ae57e1b0114dc3b0fe3fcdcd7d96392a96e",
-    "tracked": 392
+    "commit": "528d27a78fbb07b0b4c5d4d17a67ad238ef13e48",
+    "tracked": 394
   },
   "landings": [
     {
@@ -9172,14 +9365,14 @@
       "path": "packages/core/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "name": "@mcptoolshop/voice-soundboard-mcp",
       "path": "packages/mcp-server/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.3"
+      "version": "1.0.5"
     },
     {
       "name": "site",
@@ -9198,8 +9391,8 @@
       "manifest": "packages/core/package.json",
       "name": "@types/node",
       "purl": "pkg:npm/%40types/node",
-      "range": "^25.5.0",
-      "version": "25.9.1",
+      "range": "^26.6.11",
+      "version": "26.6.11",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9208,8 +9401,8 @@
       "manifest": "packages/core/package.json",
       "name": "@vitest/coverage-v8",
       "purl": "pkg:npm/%40vitest/coverage-v8",
-      "range": "^4.1.11",
-      "version": "4.1.11",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9218,8 +9411,8 @@
       "manifest": "packages/core/package.json",
       "name": "typescript",
       "purl": "pkg:npm/typescript",
-      "range": "^6.0.2",
-      "version": "6.0.3",
+      "range": "^7.0.2",
+      "version": "7.0.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9228,8 +9421,8 @@
       "manifest": "packages/core/package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
-      "range": "^4.1.11",
-      "version": "4.1.11",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9248,8 +9441,8 @@
       "manifest": "packages/mcp-server/package.json",
       "name": "@modelcontextprotocol/sdk",
       "purl": "pkg:npm/%40modelcontextprotocol/sdk",
-      "range": "^1.12.0",
-      "version": "1.26.0",
+      "range": "^1.32.2",
+      "version": "1.32.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9258,8 +9451,8 @@
       "manifest": "packages/mcp-server/package.json",
       "name": "express",
       "purl": "pkg:npm/express",
-      "range": "^5.2.1",
-      "version": "5.2.1",
+      "range": "^5.3.0",
+      "version": "5.3.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9268,8 +9461,8 @@
       "manifest": "packages/mcp-server/package.json",
       "name": "zod",
       "purl": "pkg:npm/zod",
-      "range": "^4.0.0",
-      "version": "4.3.6",
+      "range": "^4.6.7",
+      "version": "4.6.7",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9288,8 +9481,8 @@
       "manifest": "packages/mcp-server/package.json",
       "name": "@types/node",
       "purl": "pkg:npm/%40types/node",
-      "range": "^25.5.0",
-      "version": "25.9.1",
+      "range": "^26.6.11",
+      "version": "26.6.11",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9298,8 +9491,8 @@
       "manifest": "packages/mcp-server/package.json",
       "name": "@vitest/coverage-v8",
       "purl": "pkg:npm/%40vitest/coverage-v8",
-      "range": "4",
-      "version": "4.1.11",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9308,8 +9501,8 @@
       "manifest": "packages/mcp-server/package.json",
       "name": "typescript",
       "purl": "pkg:npm/typescript",
-      "range": "^6.0.2",
-      "version": "6.0.3",
+      "range": "^7.0.2",
+      "version": "7.0.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9318,8 +9511,8 @@
       "manifest": "packages/mcp-server/package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
-      "range": "^4.1.2",
-      "version": "4.1.11",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9359,7 +9552,7 @@
       "name": "astro",
       "purl": "pkg:npm/astro",
       "range": "^7.3.3",
-      "version": "7.3.3",
+      "version": "7.4.13",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -9373,6 +9566,7 @@
       "versionFrom": "site/package-lock.json"
     }
   ],
+  "packageFacts": 1,
   "packagesPublished": [
     {
       "doors": [
@@ -9383,7 +9577,7 @@
       "name": "@mcptoolshop/voice-soundboard-core",
       "purl": "pkg:npm/%40mcptoolshop/voice-soundboard-core",
       "repository": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard",
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "doors": [
@@ -9394,12 +9588,12 @@
       "name": "@mcptoolshop/voice-soundboard-mcp",
       "purl": "pkg:npm/%40mcptoolshop/voice-soundboard-mcp",
       "repository": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard",
-      "version": "1.0.3"
+      "version": "1.0.5"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 81,
+  "testFiles": 82,
   "testsNotRun": [
     "tests/registrum/test_accessibility.py",
     "tests/registrum/test_attestation.py",
