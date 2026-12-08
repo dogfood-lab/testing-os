@@ -58,7 +58,7 @@ test('ci.yml exists', () => {
 });
 
 /** @pins F-W1-CI-002 */
-test('F-W1-CI-002: workflow-level permissions declares contents: read explicitly, not inherited', () => {
+test('F-W1-CI-002: workflow-level permissions declares {} explicitly, not inherited', () => {
   const text = readFileSync(ciPath, 'utf8');
   // Scope to the workflow-level block (before the top-level `jobs:` key) so
   // a future job-level permissions override elsewhere in the file cannot
@@ -68,8 +68,8 @@ test('F-W1-CI-002: workflow-level permissions declares contents: read explicitly
   const workflowLevel = text.slice(0, jobsIdx);
   assert.match(
     workflowLevel,
-    /^permissions:\s*\n\s*contents:\s*read\s*$/m,
-    'ci.yml must declare `permissions:\\n  contents: read` at the workflow level (F-W1-CI-002) — ci.yml runs untrusted PR code via npm ci + npm test, so the GITHUB_TOKEN scope is part of the attack surface',
+    /^permissions:\s*\{\}\s*$/m,
+    'ci.yml must declare `permissions: {}` at the workflow level (F-W1-CI-002) — ci.yml runs untrusted PR code via npm ci + npm test, so each job declares the minimum GITHUB_TOKEN scope it needs',
   );
 });
 

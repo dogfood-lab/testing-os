@@ -57,13 +57,14 @@ concurrency:
 # same permission the fine-grained-PAT design needed, now carried by the
 # job-scoped auto-expiring GITHUB_TOKEN instead of a long-lived secret. This
 # workflow never pushes; the write scope exists solely for the dispatch API.
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
   self-dogfood:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
     # Loop-safety guard (belt-and-braces). ingest.yml commits records/+indexes/
     # with an `ingest: ...` subject. That commit does NOT match ci.yml's paths
     # filter, so no CI run fires off it and no loop exists today — but if a future

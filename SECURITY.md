@@ -1,12 +1,25 @@
 # Security Policy
 
+## Supported Versions
+
+| Version | Supported |
+|---------|-----------|
+| 1.28.x (latest `1.x`) | Yes |
+| < 1.28.x | No (upgrade to latest) |
+
 ## Reporting a Vulnerability
 
 If you discover a security vulnerability in `testing-os` or any of its packages, **do not open a public issue.** Instead, report it privately:
 
 - **GitHub Security Advisories:** [Open a draft advisory](https://github.com/dogfood-lab/testing-os/security/advisories/new)
+- **Email:** [64996768+mcp-tool-shop@users.noreply.github.com](mailto:64996768+mcp-tool-shop@users.noreply.github.com)
 
-We aim to triage within 5 business days and ship a fix within 14 days for HIGH/CRITICAL issues.
+### Response & Remediation SLAs
+
+- **Initial acknowledgment:** within **48h** of report receipt
+- **Triage & severity assessment:** within **7d**
+- **Fix target (Critical/High):** within **30d**
+- **Coordinated public disclosure:** up to **90d** after report (or earlier once a fix is released)
 
 ## Scope
 

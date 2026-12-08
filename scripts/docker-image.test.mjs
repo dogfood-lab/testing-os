@@ -149,8 +149,8 @@ describe('release.yml container job', () => {
     assert.equal(job['runs-on'], 'ubuntu-latest');
     assert.equal(typeof job['timeout-minutes'], 'number');
     assert.deepEqual(job.permissions, { contents: 'read', packages: 'write', 'id-token': 'write' });
-    assert.equal(workflow.permissions.packages, undefined, 'the workflow default grants no packages scope');
-    assert.equal(workflow.jobs.publish.permissions, undefined, 'the publish job keeps the workflow default');
+    assert.deepEqual(workflow.permissions, {}, 'the workflow default grants no permissions');
+    assert.deepEqual(workflow.jobs.publish.permissions, { contents: 'write', 'id-token': 'write' }, 'the publish job grants no packages scope');
   });
 
   // The registry's version endpoint has lagged past five minutes after a

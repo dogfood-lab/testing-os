@@ -22,6 +22,7 @@ import { unifiedDiff } from './lib/codecov/diff.mjs';
 import { atlasFacts } from './lib/codecov/facts.mjs';
 import { planRepository } from './lib/codecov/plan.mjs';
 import { BRANCH, TITLE } from './lib/codecov/recipe.mjs';
+import { buildCmdExeCommand, resolveWindowsShell, resolveWindowsShim } from '../packages/dogfood-swarm/lib/win-cmd.js';
 
 const USAGE = `usage: node scripts/codecov-rollout.mjs <check|plan|apply|delivered> [options] <repository>...
 
@@ -249,26 +250,17 @@ function quote(path) {
   return /^[\w./:@-]+$/.test(path) ? path : `"${path}"`;
 }
 
-function quoteWinCmdArg(arg) {
-  if (/^[A-Za-z0-9._/@:\\-]+$/.test(arg)) return arg;
-  return `"${String(arg).replace(/"/g, '\\"')}"`;
-}
-
 // F-9e994fe4: `.cmd` shims on Windows (npx/npm/pnpm) cannot run with shell: false
 // directly, and passing an args array with shell: true triggers Node DEP0190.
-// Invoke cmd.exe /d /s /c with an explicitly quoted command line and
-// windowsVerbatimArguments: true; native .exe binaries (git, node) run directly.
+// Resolve `.cmd`/`.bat` shims and invoke cmd.exe /d /s /c via the canonical
+// win-cmd helper (which handles backslashes, quotes, %, !, and metacharacters);
+// native .exe binaries (git, node) run directly with shell: false.
 export function runCommand(command, args, cwd) {
-  const needsWinCmd =
-    process.platform === 'win32'
-    && command !== process.execPath
-    && command !== 'node'
-    && command !== 'git'
-    && !/\.exe$/i.test(command);
-  const result = needsWinCmd
+  const shimPath = process.platform === 'win32' ? resolveWindowsShim(command, cwd) : null;
+  const result = shimPath
     ? spawnSync(
-        process.env.ComSpec || 'cmd.exe',
-        ['/d', '/s', '/c', `"${[quoteWinCmdArg(command), ...args.map(quoteWinCmdArg)].join(' ')}"`],
+        resolveWindowsShell(),
+        ['/d', '/s', '/c', buildCmdExeCommand(shimPath, args)],
         { cwd, encoding: 'utf8', shell: false, windowsVerbatimArguments: true },
       )
     : spawnSync(command, args, { cwd, encoding: 'utf8', shell: false });

@@ -125,10 +125,12 @@ test('build-and-test widens its token by pull-requests: write alone, and does no
   assert.match(job, /\n {4}permissions:\n {6}contents: read\n {6}pull-requests: write\n {4}strategy:/);
   assert.match(job, /uses: actions\/checkout@[0-9a-f]{40}[^\n]*\n(?: {8}#[^\n]*\n)* {8}with:\n {10}persist-credentials: false\n/);
   const windows = text.slice(text.indexOf('\n  windows-step-fixtures-proof-of-life:'));
-  assert.doesNotMatch(windows, /pull-requests:/, 'the windows job keeps the workflow-level read-only token');
-  const workflowLevel = /^permissions:\n((?: {2}\S[^\n]*\n)+)/m.exec(text.slice(0, text.indexOf('\njobs:')));
+  assert.doesNotMatch(windows, /pull-requests:/, 'the windows job keeps a read-only token');
+  assert.match(windows, /\n {4}permissions:\n {6}contents: read\n {4}steps:/, 'the windows job declares contents: read explicitly');
+  assert.match(windows, /uses: actions\/checkout@[0-9a-f]{40}[^\n]*\n {8}with:\n {10}persist-credentials: false\n/);
+  const workflowLevel = /^permissions:\s*(\{\}|\n(?: {2}\S[^\n]*\n)+)/m.exec(text.slice(0, text.indexOf('\njobs:')));
   assert.ok(workflowLevel, 'a workflow-level permissions block');
-  assert.equal(workflowLevel[1], '  contents: read\n', 'the widening is job-level, never workflow-level');
+  assert.equal(workflowLevel[1], '{}', 'workflow-level permissions are empty; widening is job-level');
 });
 
 // The Codecov upload signs in with an OIDC token, and only a job with
