@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { after, describe, it } from 'node:test';
 import { makeRepo } from '../packages/atlas/core/fixture-repo.js';
 import { main } from './atlas-pin-bump.mjs';
+import { commandRunner } from './lib/atlas-pin/engine.mjs';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 const FIXTURE = resolve(HERE, '../fixtures/atlas-pin-bump/basic');
@@ -545,5 +546,32 @@ describe('atlas-pin-bump exit codes and errors', () => {
     );
     assert.equal(probe.status, 0, `DEP0190 or command failure: ${probe.stderr}\n${probe.stdout}`);
     assert.doesNotMatch(probe.stderr, /DEP0190/);
+  });
+
+  it('commandRunner preserves backslashes, quotes, spaces, and shell metacharacters verbatim', () => {
+    const dir = temporary('atlas-pin-bump-args-');
+    const recv = join(dir, 'recv.cjs');
+    const outPath = join(dir, 'argv.json');
+    writeFileSync(recv, `require('node:fs').writeFileSync(${JSON.stringify(outPath)}, JSON.stringify(process.argv.slice(2)));\n`);
+    const trickyArgs = [
+      'plain',
+      'with spaces',
+      'trailing-backslash\\',
+      'with "quotes" and \\"escaped\\"',
+      'C:\\Program Files\\with spaces\\',
+      '%PATH% !VAR! & echo injected',
+      '',
+    ];
+    let cmd = process.execPath;
+    let args = [recv, ...trickyArgs];
+    if (process.platform === 'win32') {
+      const shim = join(dir, 'shim.cmd');
+      writeFileSync(shim, `@echo off\r\n"${process.execPath}" "${recv}" %*\r\n`);
+      cmd = shim;
+      args = trickyArgs;
+    }
+    const res = commandRunner(process.env)(cmd, args, dir);
+    assert.equal(res.status, 0, res.stderr);
+    assert.deepEqual(JSON.parse(readFileSync(outPath, 'utf8')), trickyArgs);
   });
 });

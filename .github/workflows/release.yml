@@ -33,9 +33,7 @@ on:
         required: true
         type: string
 
-permissions:
-  contents: write       # for GitHub Release creation
-  id-token: write       # for npm OIDC trusted publishing
+permissions: {}
 
 concurrency:
   # F-60f0c4f5: normalize the group to the BARE tag on both triggers.
@@ -51,6 +49,9 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: write       # for GitHub Release creation
+      id-token: write       # for npm OIDC trusted publishing
     env:
       PUBLISH_TAG: ${{ github.event.inputs.tag || github.ref_name }}
     steps:

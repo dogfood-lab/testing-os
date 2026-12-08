@@ -528,7 +528,8 @@ describe('atlas weekly render', () => {
     assert.equal(workflow.on.schedule[0].cron, '0 6 * * 1');
     assert.equal(workflow.jobs.render['runs-on'], 'ubuntu-latest');
     assert.equal(workflow.jobs.render['timeout-minutes'], 60);
-    assert.deepEqual(workflow.permissions, { contents: 'write', issues: 'write' });
+    assert.deepEqual(workflow.permissions, {});
+    assert.deepEqual(workflow.jobs.render.permissions, { contents: 'write', issues: 'write' });
     assert.equal(workflow.concurrency.group, 'atlas-render');
     assert.equal(workflow.concurrency['cancel-in-progress'], false);
     assert.match(readFileSync(WORKFLOW, 'utf8'), /actions\/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1/);
