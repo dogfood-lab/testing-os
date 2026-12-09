@@ -4,6 +4,16 @@ All notable changes to `testing-os` are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.28.1] - 2026-12-08
+
+### Security & Hardening
+- **OpenSSF Scorecard & Best Practices hardening (`#209`, `#210`):**
+  - Routed Windows shim execution through `packages/dogfood-swarm/lib/win-cmd.js` with unit tests to clear CodeQL `js/incomplete-sanitization` alerts (`#21`, `#22`).
+  - Enforced least-privilege top-level `permissions: {}` with explicit job-level permissions across all `.github/workflows/*.yml` files, and added `.github/workflows/scorecard.yml` for continuous supply-chain posture checks.
+  - Updated `SECURITY.md` with vulnerability disclosure SLAs and supported version policy, and added OpenSSF Scorecard and Best Practices badges to `README.md`.
+- **Property fuzzing & CI hygiene (`#209`, `#210`):** Added `fast-check` property fuzz tests (`scripts/fuzz.test.js`) wired into `npm run test:scripts`.
+- **Dependency consolidation (`#208`):** Consolidated Dependabot updates across root and `site/` workspaces, migrating to `js-yaml` v5, `vitest` v5, and TypeScript 7 (`Wave C1`) with `package-lock.json` aligned.
+
 ## [1.28.0] - 2026-12-05
 
 ### Added
