@@ -624,7 +624,8 @@ export function githubScenarioFetcher(token, repoSlug, commitSha, opts = {}) {
  * @param {object} scenarioFetcher - { fetch(scenarioId), fetchWithReason?(scenarioId) }
  * @returns {Promise<{ scenarios: Map<string, object>, errors: string[], warnings: string[] }>}
  */
-export async function loadScenarios(submission, scenarioFetcher) {
+export async function loadScenarios(submission, scenarioFetcher, options = {}) {
+  const { repoPolicy = null } = options;
   const scenarios = new Map();
   const errors = [];
   const warnings = [];
@@ -637,6 +638,22 @@ export async function loadScenarios(submission, scenarioFetcher) {
     // notably a STRING iterates characters. Skip entirely; verify()'s schema
     // gate rejects the submission with the authoritative reason.
     return { scenarios, errors, warnings };
+  }
+
+  const hasRepoPolicy = Boolean(repoPolicy && typeof repoPolicy === 'object' && !repoPolicy.__torn);
+  const enforcementMode = hasRepoPolicy
+    ? (typeof repoPolicy.enforcement?.mode === 'string' ? repoPolicy.enforcement.mode : 'required')
+    : null;
+
+  function isScenarioRequiredByPolicy(id) {
+    if (!hasRepoPolicy) return false;
+    for (const sr of results) {
+      if (!sr || typeof sr !== 'object' || Array.isArray(sr)) continue;
+      if (sr.scenario_id !== id || typeof sr.product_surface !== 'string') continue;
+      const reqList = repoPolicy.surfaces?.[sr.product_surface]?.required_scenarios;
+      if (Array.isArray(reqList) && reqList.includes(id)) return true;
+    }
+    return false;
   }
 
   const supportsTypedReason = typeof scenarioFetcher.fetchWithReason === 'function';
@@ -669,7 +686,16 @@ export async function loadScenarios(submission, scenarioFetcher) {
       if (result && result.scenario) {
         scenarios.set(id, result.scenario);
       } else if (result && result.reason === 'not_found') {
-        warnings.push(`scenario definition not found for "${id}" — required_steps unenforced`);
+        if (enforcementMode === 'exempt') {
+          // Exempt repo surface: neither reject nor emit required_steps warning.
+        } else if (enforcementMode === 'required' && isScenarioRequiredByPolicy(id)) {
+          errors.push(
+            `scenario "${id}" is required by repo policy (enforcement.mode: required) ` +
+            `but dogfood/scenarios/${id}.yaml was not found at attested commit (reason: not_found)`
+          );
+        } else {
+          warnings.push(`scenario definition not found for "${id}" — required_steps unenforced`);
+        }
       } else {
         const reason = result && result.reason ? result.reason : 'unknown';
         errors.push(`scenario "${id}" could not be loaded from source repo (reason: ${reason})`);

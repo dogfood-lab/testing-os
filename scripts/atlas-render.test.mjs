@@ -521,7 +521,10 @@ describe('atlas weekly render', () => {
     const doc = parse(text);
     assert.deepEqual(Object.keys(doc.on).sort(), ['schedule', 'workflow_dispatch']);
     assert.match(text, /prepares a commit a person then merges/);
-    assert.match(text, /actions\/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0/);
+    assert.deepEqual(doc.permissions, {});
+    assert.deepEqual(doc.jobs.refresh.permissions, { contents: 'write', issues: 'write' });
+    assert.match(text, /actions\/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1/);
+    assert.match(text, /actions\/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1/);
     assert.doesNotMatch(text, /uses:.*@v\d/);
     const workflow = parse(readFileSync(WORKFLOW, 'utf8'));
     assert.deepEqual(Object.keys(workflow.on).sort(), ['schedule', 'workflow_dispatch']);

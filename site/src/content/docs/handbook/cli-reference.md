@@ -297,6 +297,20 @@ Example:
 
 `swarm redrive` remains the verb purpose-built for a failed wave — it takes a wave_id and a required `--reason`, moves the whole failure tail at once, and preserves every `complete` agent's receipt byte-identical. Use resume when you want fresh prompts and worktrees for the agents that did not report; see [`swarm redrive`](../recovery/#swarm-redrive) for the alternative.
 
+## swarm reconcile
+
+Heal interrupted `rewind_journal` (`state = 'intent_logged'`) split-state entries after a mid-rewind SQLite lock/crash, and transition overdue in-flight `running`/`dispatched` agent_runs (past `runs.timeout_policy_ms` via `classifyTimeouts`) to `timed_out` so `swarm redrive` can proceed cleanly. Dry-run preview by default; `--apply` mutates.
+
+```text
+Usage: swarm reconcile [--run <run-id>]
+           --reason "<text>"
+           [--apply] [--format=text|json]
+
+Example:
+  $ swarm reconcile --reason "heal lock split"
+  $ swarm reconcile --reason "heal lock split" --apply
+```
+
 ## swarm clean
 
 Reclaim the stranded `--isolate` worktrees + `swarm/<run>/...` branches a run left behind. Two things leave worktrees on disk: (1) a run you stop after `collect` — or any single-purpose audit run that never promotes — never reaches the teardown at all; and (2) as of the wave-4 hardening, even a run that promotes all the way to phase `complete` (`swarm advance`) — or a `swarm rewind --apply` — now **preserves** (and loudly names) any worktree with uncommitted edits or unmerged commits, rather than force-destroying agent work that never merged. So a `complete` run can still leave per-agent worktrees on disk when their work was never merged. `swarm clean` is the operator-facing reclaim for both cases, run-scoped by the run's branch prefix so it never sweeps a sibling run — and `swarm clean --apply` is the only verb that removes such preserved work.

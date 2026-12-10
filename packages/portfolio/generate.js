@@ -296,11 +296,15 @@ function sortKeysDeep(value) {
 
 // --- Main generation ---
 
-export function generatePortfolio(index, policies, { logger = console } = {}) {
+export function generatePortfolio(index, policies, { logger = console, today } = {}) {
   const repos = [];
   const stale = [];
   const unknownFreshness = [];
+  const overdueReviews = [];
   const surfacesSeen = new Set();
+  const todayStr = typeof today === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(today)
+    ? today
+    : new Date().toISOString().slice(0, 10);
 
   // Process index entries
   for (const [repo, surfaces] of Object.entries(index)) {
@@ -380,6 +384,20 @@ export function generatePortfolio(index, policies, { logger = console } = {}) {
         missing.push({ repo, surface, enforcement: policy.enforcement.mode });
       }
     }
+
+    const reviewAfter = policy?.enforcement?.review_after;
+    if (reviewAfter != null && String(reviewAfter).trim().length > 0) {
+      const dateStr = String(reviewAfter).trim();
+      const validIsoDate = /^\d{4}-\d{2}-\d{2}$/.test(dateStr) && !Number.isNaN(Date.parse(`${dateStr}T00:00:00Z`));
+      if (!validIsoDate || dateStr < todayStr) {
+        overdueReviews.push({
+          repo,
+          enforcement: policy.enforcement.mode,
+          review_after: dateStr,
+          reason: policy.enforcement.reason ?? null,
+        });
+      }
+    }
   }
 
   return {
@@ -393,6 +411,7 @@ export function generatePortfolio(index, policies, { logger = console } = {}) {
     stale,
     missing,
     unknown_freshness: unknownFreshness,
+    overdue_reviews: overdueReviews.sort((a, b) => a.repo.localeCompare(b.repo)),
   };
 }
 

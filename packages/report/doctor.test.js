@@ -192,6 +192,88 @@ describe('runOnboardingDoctor (FT-doctor)', () => {
       assert.equal(report.exitCode, 0);
     });
   });
+
+  it('flags a legacy silent-skip workflow (DOGFOOD_TOKEN not set / missing preflight exit 1) as a hard FAIL', () => {
+    const legacySilentSkip = `name: dogfood
+on:
+  workflow_run:
+    workflows: ["My Test Suite"]
+    types: [completed]
+jobs:
+  dogfood:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch
+        env:
+          GH_TOKEN: \${{ secrets.DOGFOOD_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::DOGFOOD_TOKEN not set — skipping dispatch"
+            exit 0
+          fi
+          gh api repos/dogfood-lab/testing-os/dispatches --input submission.json
+`;
+    withTempDir((root) => {
+      scaffoldGood(root, { workflow: legacySilentSkip });
+      const report = runOnboardingDoctor({
+        dir: root,
+        slug: 'acme/widgets',
+        env: { DOGFOOD_TOKEN: 'ghp_example' },
+      });
+      const guard = checkById(report, 'workflow-dispatch-guard');
+      assert.ok(guard, 'expected workflow-dispatch-guard check in doctor report');
+      assert.equal(guard.status, 'fail', 'legacy silent-skip workflow must fail closed');
+      assert.notEqual(report.exitCode, 0);
+    });
+  });
+
+  it('flags a workflow that dispatches to testing-os without any DOGFOOD_TOKEN fail-loud preflight as FAIL', () => {
+    const unguardedDispatch = `name: dogfood
+on:
+  workflow_run:
+    workflows: ["My Test Suite"]
+    types: [completed]
+jobs:
+  dogfood:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch
+        run: gh api repos/dogfood-lab/testing-os/dispatches --input submission.json || true
+`;
+    withTempDir((root) => {
+      scaffoldGood(root, { workflow: unguardedDispatch });
+      const report = runOnboardingDoctor({
+        dir: root,
+        slug: 'acme/widgets',
+        env: { DOGFOOD_TOKEN: 'ghp_example' },
+      });
+      const guard = checkById(report, 'workflow-dispatch-guard');
+      assert.ok(guard);
+      assert.equal(guard.status, 'fail');
+      assert.notEqual(report.exitCode, 0);
+    });
+  });
+
+  it('the bundled dogfood.yml template passes workflow-dispatch-guard and includes a weekly schedule trigger', () => {
+    withTempDir((root) => {
+      execFileSync(process.execPath, [INIT_JS, '--dir', root, '--slug', 'acme/widgets'], {
+        encoding: 'utf-8',
+      });
+      const wfPath = join(root, '.github', 'workflows', 'dogfood.yml');
+      const raw = execFileSync(process.execPath, ['-e', `process.stdout.write(require('node:fs').readFileSync(${JSON.stringify(wfPath)}, 'utf8'))`], { encoding: 'utf-8' });
+      assert.match(raw, /\n\s*schedule:\s*\n\s*-\s*cron:/, 'template must define a weekly schedule cron trigger');
+      assert.match(raw, /github\.event_name == 'schedule'/, 'job if-guard must allow scheduled runs');
+
+      const report = runOnboardingDoctor({
+        dir: root,
+        slug: 'acme/widgets',
+        env: { DOGFOOD_TOKEN: 'ghp_example' },
+      });
+      const guard = checkById(report, 'workflow-dispatch-guard');
+      assert.ok(guard);
+      assert.equal(guard.status, 'pass');
+    });
+  });
 });
 
 function runInit(args, opts = {}) {

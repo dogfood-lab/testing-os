@@ -608,3 +608,49 @@ describe('F-58ea181e: portfolio CLI --output parsing', () => {
     }
   });
 });
+
+describe('generatePortfolio overdue enforcement.review_after reporting', () => {
+  it('flags policies whose enforcement.review_after is past today or malformed, and ignores future/null dates', () => {
+    const policies = {
+      'acme/overdue-warn': parsePolicy([
+        'repo: acme/overdue-warn',
+        'enforcement:',
+        '  mode: warn-only',
+        '  reason: initial onboarding',
+        '  review_after: "2026-06-01"',
+        'surfaces:',
+        '  cli:',
+        '    required_scenarios: [smoke]',
+      ].join('\n')),
+      'acme/future-exempt': parsePolicy([
+        'repo: acme/future-exempt',
+        'enforcement:',
+        '  mode: exempt',
+        '  reason: archived',
+        '  review_after: "2026-12-31"',
+        'surfaces:',
+        '  cli:',
+        '    required_scenarios: [smoke]',
+      ].join('\n')),
+      'acme/required-no-date': parsePolicy([
+        'repo: acme/required-no-date',
+        'enforcement:',
+        '  mode: required',
+        'surfaces:',
+        '  cli:',
+        '    required_scenarios: [smoke]',
+      ].join('\n')),
+    };
+
+    const portfolio = generatePortfolio({}, policies, { today: '2026-12-10' });
+    assert.ok(Array.isArray(portfolio.overdue_reviews), 'expected overdue_reviews array on portfolio');
+    assert.deepEqual(portfolio.overdue_reviews, [
+      {
+        repo: 'acme/overdue-warn',
+        enforcement: 'warn-only',
+        review_after: '2026-06-01',
+        reason: 'initial onboarding',
+      },
+    ]);
+  });
+});

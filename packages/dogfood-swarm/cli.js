@@ -36,6 +36,7 @@ import { resume, formatResume } from './commands/resume.js';
 import { history, formatHistory, findingHistory, formatFindingHistory, pad, truncate } from './commands/history.js';
 import { rewind, formatRewind } from './commands/rewind.js';
 import { redrive, formatRedrive } from './commands/redrive.js';
+import { reconcile, formatReconcile } from './commands/reconcile.js';
 import { clean, formatClean } from './commands/clean.js';
 import { cleanClaims, formatCleanClaims } from './commands/clean-claims.js';
 import { buildReceipt, exportReceipt, storeReceipt } from './commands/receipt.js';
@@ -1380,6 +1381,41 @@ function cmdRewind(args) {
   } else {
     console.log('\nDry-run only — re-run with --apply to rewind the working tree + abort orphaned rows.');
   }
+}
+
+function cmdReconcile(args) {
+  const reason = parseValueFlag(args, '--reason');
+  if (!reason || !reason.trim()) {
+    console.error('Usage: swarm reconcile [--run <run-id>] --reason "<text>" [--apply] [--format=text|json]');
+    console.error('reconcile: --reason "<text>" is required (non-empty)');
+    process.exit(1);
+  }
+
+  let runId = parseValueFlag(args, '--run') || null;
+  if (!runId && args[0] && !args[0].startsWith('--')) {
+    runId = args[0];
+  }
+
+  const format = parseValueFlag(args, '--format') || 'text';
+  if (format !== 'text' && format !== 'json') {
+    console.error(`reconcile: --format must be 'text' or 'json' (got ${JSON.stringify(format)})`);
+    process.exit(1);
+  }
+
+  const apply = args.includes('--apply');
+  const report = reconcile({
+    reason,
+    runId,
+    dbPath: getDbPath(),
+    apply,
+  });
+
+  if (format === 'json') {
+    console.log(JSON.stringify(report, null, 2));
+    return;
+  }
+
+  process.stdout.write(formatReconcile(report));
 }
 
 function cmdRedrive(args) {
@@ -3912,6 +3948,7 @@ export const commands = {
   revalidate: cmdRevalidate,
   rewind: cmdRewind,
   redrive: cmdRedrive,
+  reconcile: cmdReconcile,
   clean: cmdClean,
   'clean-claims': cmdCleanClaims,
   verify: cmdVerify,
@@ -4021,6 +4058,23 @@ export const USAGE = {
     '  ownership_violation  -> REFUSED  (operator unblocks first)',
     '  aborted_for_rewind   -> REFUSED  (terminal; run a fresh wave)',
     '  running              -> REFUSED  (let timeout fire, then redrive)',
+  ].join('\n'),
+  reconcile: [
+    'Usage: swarm reconcile [--run <run-id>] --reason "<text>" [--apply] [--format=text|json]',
+    '',
+    'Heal interrupted rewind_journal state_split entries and reap overdue',
+    'in-flight agent_runs (dispatched / running past runs.timeout_policy_ms)',
+    'to timed_out so swarm redrive can resume cleanly. Dry-run by default;',
+    '--apply mutates.',
+    '',
+    'Required:',
+    '  --reason "<text>"            Non-empty audit reason (recorded with',
+    '                               reconcile: prefix)',
+    '',
+    'Optional:',
+    '  --run <run-id>               Scope reconciliation to a single run',
+    '  --apply                      Mutate (default: dry-run preview)',
+    '  --format=text|json           Output format (default: text)',
   ].join('\n'),
   clean: [
     'Usage: swarm clean <run-id> [--apply] [--force] [--format=text|json]',
@@ -4511,6 +4565,11 @@ Commands:
                              running (let timeout fire). Dry-run by default;
                              --apply mutates. Audit row in wave_state_events +
                              agent_state_events with redrive: reason prefix.
+  reconcile [opts]           Heal interrupted rewind_journal state_split rows
+                             and reap overdue running/dispatched agent_runs
+                             to timed_out. Dry-run by default; --apply
+                             mutates. Requires --reason "<text>". Optional:
+                             --run <run-id>, --format=text|json.
   clean <run-id> [opts]      Reclaim stranded --isolate worktrees + swarm
                              branches for a run (the residue of a run abandoned/
                              rewound/interrupted before its complete teardown).

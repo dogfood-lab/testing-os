@@ -229,10 +229,14 @@ export function validatePolicy(submission, { globalPolicy, repoPolicy }) {
   }
 
   // --- Surface-specific rules ---
+  const enforcementMode = repoPolicy && typeof repoPolicy === 'object'
+    ? (typeof repoPolicy.enforcement?.mode === 'string' ? repoPolicy.enforcement.mode : 'required')
+    : null;
+  const effectiveRepoPolicy = enforcementMode === 'exempt' ? null : repoPolicy;
 
   for (const sr of submission.scenario_results || []) {
     const surface = sr.product_surface;
-    const surfacePolicy = resolveSurfacePolicy(surface, globalPolicy, repoPolicy);
+    const surfacePolicy = resolveSurfacePolicy(surface, globalPolicy, effectiveRepoPolicy);
 
     // Execution mode check
     const allowedModes = surfacePolicy.execution_mode_policy?.allowed;
@@ -310,7 +314,26 @@ export function validatePolicy(submission, { globalPolicy, repoPolicy }) {
   const uniqueSurfaces = [...new Set((submission.scenario_results || []).map(sr => sr.product_surface))];
 
   for (const surface of uniqueSurfaces) {
-    const surfacePolicy = resolveSurfacePolicy(surface, globalPolicy, repoPolicy);
+    const surfacePolicy = resolveSurfacePolicy(surface, globalPolicy, effectiveRepoPolicy);
+
+    if (effectiveRepoPolicy && Array.isArray(surfacePolicy.required_scenarios) && surfacePolicy.required_scenarios.length > 0) {
+      const submittedScenarioIds = new Set(
+        (submission.scenario_results || [])
+          .filter(sr => sr.product_surface === surface && typeof sr.scenario_id === 'string')
+          .map(sr => sr.scenario_id)
+      );
+      for (const reqId of surfacePolicy.required_scenarios) {
+        if (!submittedScenarioIds.has(reqId)) {
+          const msg = `surface[${surface}]: required scenario "${reqId}" is missing from scenario_results`;
+          if (enforcementMode === 'warn-only') {
+            warnings.push(msg);
+          } else {
+            errors.push(msg);
+          }
+        }
+      }
+    }
+
     const ciReqs = surfacePolicy.ci_requirements;
     if (!ciReqs) continue;
 

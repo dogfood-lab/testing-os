@@ -468,15 +468,16 @@ describe('F4-CP-04 — ordered/versioned control-plane migration-runner', () => 
 
       const v10Slice = MIGRATIONS_MANIFEST.filter((m) => m.target_version === 10);
       assert.ok(v10Slice.length > 0, 'the v10 manifest slice must be non-empty for this test to mean anything');
-      assert.equal(afterFull.length, beforeFull.length + v10Slice.length,
-        `expected exactly the v10 manifest slice (${v10Slice.length} rows) appended; before=${beforeFull.length}, after=${afterFull.length}`);
+      const postV9Slice = MIGRATIONS_MANIFEST.filter((m) => m.target_version >= 10);
+      assert.equal(afterFull.length, beforeFull.length + postV9Slice.length,
+        `expected exactly the post-v9 manifest slice (${postV9Slice.length} rows) appended; before=${beforeFull.length}, after=${afterFull.length}`);
       const beforeIds = new Set(beforeFull.map((r) => r.migration_id));
       const newRows = afterFull.filter((r) => !beforeIds.has(r.migration_id));
-      assert.deepEqual(newRows.map((r) => r.migration_id).sort(), v10Slice.map((m) => m.id).sort(),
-        'the new ledger ids must be exactly the v10 manifest ids — no more, no fewer');
+      assert.deepEqual(newRows.map((r) => r.migration_id).sort(), postV9Slice.map((m) => m.id).sort(),
+        'the new ledger ids must be exactly the post-v9 manifest ids — no more, no fewer');
       for (const row of newRows) {
-        assert.equal(row.target_version, 10, `new v10 migration '${row.migration_id}' must have target_version 10`);
-        assert.equal(row.status, 'applied', `new v10 migration '${row.migration_id}' must be status=applied`);
+        assert.ok(row.target_version >= 10, `new post-v9 migration '${row.migration_id}' must have target_version >= 10`);
+        assert.equal(row.status, 'applied', `new post-v9 migration '${row.migration_id}' must be status=applied`);
       }
 
       // Zero re-application of any v2-v9 entry — applied_at must be

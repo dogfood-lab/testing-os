@@ -92,7 +92,7 @@ describe('guardian-into-doctor — wave-brief-bloat (swarm doctor check 8)', () 
     const { dbPath, repoPath } = freshDbPath('brief-bloat-inventory-');
     const report = runDoctor({ dbPath, repoPath, listWorktrees: () => [] });
     const ids = report.checks.map((c) => c.id);
-    assert.equal(ids.length, 8, `expected 8 checks, got: ${JSON.stringify(ids)}`);
+    assert.ok(ids.length >= 8, `expected at least 8 checks, got: ${JSON.stringify(ids)}`);
     assert.equal(ids[7], 'wave-brief-bloat');
     assert.equal(ids[6], 'stranded-worktrees');
   });

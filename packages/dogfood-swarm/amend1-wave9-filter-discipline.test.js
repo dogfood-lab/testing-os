@@ -67,6 +67,10 @@ const ALLOWLIST = [
     reason: 'rewind scans ALL non-terminal agent_runs across runs to build the destructive plan; the wave-9 filter is irrelevant — every row, terminal or not, is what the plan must enumerate.',
   },
   {
+    file: 'commands/reconcile.js',
+    reason: 'reconcile replays rewind.js\'s exact all-non-terminal agent_runs sweep across scoped_runs when healing an interrupted rewind_journal intent — every non-terminal row (superseded or latest) must transition to aborted_for_rewind so no orphan remains active.',
+  },
+  {
     file: 'commands/clean-claims.js',
     reason: 'clean-claims deliberately sweeps EVERY agent_run\'s violation claims (its main query anchors on file_claims) — stale claims on SUPERSEDED agent_runs are exactly its target, and its --agent-run owner check is a single-row-by-id lookup that must resolve superseded rows too. Its one latest-per-domain site (the revalidate-jurisdiction refusal) does adopt LATEST_AGENT_RUN_PER_DOMAIN.',
     // F-f3bef3a1: the reason above vouches for a PER-QUERY fact — "its one

@@ -11,7 +11,7 @@
  * docs/trajectory-and-closure.dispatch.md's T1/T5).
  */
 
-export const SCHEMA_VERSION = 10;
+export const SCHEMA_VERSION = 11;
 
 export const SCHEMA_SQL = `
 -- ───────────────────────────────────────────
@@ -422,6 +422,28 @@ CREATE TABLE IF NOT EXISTS roadmap_artifacts (
 );
 
 CREATE INDEX IF NOT EXISTS idx_roadmap_artifacts_run ON roadmap_artifacts(run_id);
+
+-- ───────────────────────────────────────────
+-- v11: Write-ahead rewind intent journal (Phase 5B-3).
+-- Logged inside a BEGIN IMMEDIATE transaction BEFORE swarm rewind invokes
+-- git reset --hard so SQLite write-lock contention fails before touching the
+-- working tree, and any crash/SQLITE_BUSY between git reset and Phase 3 DB
+-- finalization can be deterministically healed by swarm reconcile.
+-- ───────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS rewind_journal (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  target_tag    TEXT    NOT NULL,
+  target_sha    TEXT    NOT NULL,
+  pre_head_sha  TEXT    NOT NULL,
+  cwd           TEXT    NOT NULL,
+  scoped_runs   TEXT    NOT NULL,
+  reason        TEXT    NOT NULL,
+  state         TEXT    NOT NULL DEFAULT 'intent_logged',
+  created_at    TEXT    NOT NULL DEFAULT (datetime('now')),
+  completed_at  TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_rewind_journal_state ON rewind_journal(state);
 `;
 
 /**
@@ -531,6 +553,20 @@ export const MIGRATIONS_SQL = [
     UNIQUE(run_id, sequence_number)
   )`,
   "CREATE INDEX IF NOT EXISTS idx_roadmap_artifacts_run ON roadmap_artifacts(run_id)",
+  // v11: write-ahead rewind_journal table + state index.
+  `CREATE TABLE IF NOT EXISTS rewind_journal (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    target_tag    TEXT    NOT NULL,
+    target_sha    TEXT    NOT NULL,
+    pre_head_sha  TEXT    NOT NULL,
+    cwd           TEXT    NOT NULL,
+    scoped_runs   TEXT    NOT NULL,
+    reason        TEXT    NOT NULL,
+    state         TEXT    NOT NULL DEFAULT 'intent_logged',
+    created_at    TEXT    NOT NULL DEFAULT (datetime('now')),
+    completed_at  TEXT
+  )`,
+  "CREATE INDEX IF NOT EXISTS idx_rewind_journal_state ON rewind_journal(state)",
 ];
 
 /**
@@ -593,6 +629,9 @@ export const MIGRATIONS_MANIFEST = [
   { id: 'v10-finding-events-actor',          target_version: 10, sql: MIGRATIONS_SQL[21] },
   { id: 'v10-roadmap-artifacts-table',       target_version: 10, sql: MIGRATIONS_SQL[22] },
   { id: 'v10-roadmap-artifacts-run-index',   target_version: 10, sql: MIGRATIONS_SQL[23] },
+  // v11: write-ahead rewind_journal table + state index.
+  { id: 'v11-rewind-journal-table',          target_version: 11, sql: MIGRATIONS_SQL[24] },
+  { id: 'v11-rewind-journal-state-index',    target_version: 11, sql: MIGRATIONS_SQL[25] },
 ];
 
 /**

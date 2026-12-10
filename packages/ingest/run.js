@@ -428,7 +428,7 @@ export async function ingest(submission, options) {
   let scenarioWarnings = [];
   let scenarios = null;
   if (scenarioFetcher && submissionIsObject && Array.isArray(submission.scenario_results)) {
-    const result = await loadScenarios(submission, scenarioFetcher);
+    const result = await loadScenarios(submission, scenarioFetcher, { repoPolicy });
     scenarioErrors = result.errors;
     scenarioWarnings = result.warnings || [];
     scenarios = result.scenarios;
@@ -716,7 +716,7 @@ export async function verifyOnly(submission, options) {
   let scenarioWarnings = [];
   let scenarios = null;
   if (scenarioFetcher && submissionIsObject && Array.isArray(submission.scenario_results)) {
-    const result = await loadScenarios(submission, scenarioFetcher);
+    const result = await loadScenarios(submission, scenarioFetcher, { repoPolicy });
     scenarioErrors = result.errors;
     scenarioWarnings = result.warnings || [];
     scenarios = result.scenarios;

@@ -295,6 +295,7 @@ export function rewind(opts) {
     preserved_agent_run_count: preservedAgentRunCount,
     git_reset_done: false,
     db_transaction_done: false,
+    journal_id: null,
     headShaAfter: null,
     state_split: false,
     summary: null,
@@ -339,7 +340,35 @@ export function rewind(opts) {
     return report;
   }
 
-  // ── Apply: git reset BEFORE the DB transaction ──
+  // ── Phase 1 (Apply): Pre-lock & write-ahead rewind_journal intent ──
+  // Acquire a BEGIN IMMEDIATE write lock on control-plane.db BEFORE invoking
+  // `git reset --hard`. If another writer holds SQLite past busy_timeout, this
+  // throws immediately with zero working-tree mutation. Once committed, the
+  // durable `intent_logged` row allows `swarm reconcile` to deterministically
+  // heal or abort if a crash or lock occurs between Phase 2 and Phase 3.
+  let journalId = null;
+  if (!alreadyAtTag || planned_waves.length > 0 || planned_agent_runs.length > 0) {
+    const logIntentTx = db.transaction(() => {
+      const info = db
+        .prepare(
+          `INSERT INTO rewind_journal (target_tag, target_sha, pre_head_sha, cwd, scoped_runs, reason, state)
+           VALUES (?, ?, ?, ?, ?, ?, 'intent_logged')`
+        )
+        .run(
+          savePointTag,
+          targetSha,
+          headSha,
+          cwd,
+          JSON.stringify(targetRunIds),
+          reason
+        );
+      return Number(info.lastInsertRowid);
+    });
+    journalId = logIntentTx.immediate();
+    report.journal_id = journalId;
+  }
+
+  // ── Phase 2 (Apply): git reset BEFORE Phase 3 state-machine finalization ──
   if (!alreadyAtTag) {
     try {
       execFileSync('git', ['reset', '--hard', savePointTag], {
@@ -349,6 +378,15 @@ export function rewind(opts) {
       });
       report.git_reset_done = true;
     } catch (e) {
+      if (journalId != null) {
+        try {
+          db.prepare(
+            "UPDATE rewind_journal SET state = 'aborted', completed_at = datetime('now') WHERE id = ?"
+          ).run(journalId);
+        } catch {
+          /* best-effort journal cleanup on git failure */
+        }
+      }
       const correlationId = mintCorrelationId();
       logStage('rewind_git_reset_failed', {
         component: 'dogfood-swarm',
@@ -386,18 +424,17 @@ export function rewind(opts) {
     report.headShaAfter = headSha;
   }
 
-  // ── Apply: DB transaction ──
-  // Single tx — if any wave or agent transition fails, every prior write
-  // in this batch rolls back. The git reset already landed; a failure here
-  // surfaces loudly so the operator knows the tree and DB are out of sync.
-  if (planned_waves.length > 0 || planned_agent_runs.length > 0) {
+  // ── Phase 3 (Apply): State-machine finalization & journal completion ──
+  // Single IMMEDIATE tx — if any wave or agent transition fails, every prior
+  // write in this batch rolls back while the Phase 1 `intent_logged` journal
+  // row survives on disk for `swarm reconcile --apply` to heal.
+  try {
+    if (typeof opts._afterGitReset === 'function') {
+      opts._afterGitReset();
+    }
+
     const tx = db.transaction(() => {
       for (const ar of planned_agent_runs) {
-        // override=true is required for blocked sources (invalid_output /
-        // ownership_violation); harmless for non-blocked sources because the
-        // override branch in transitionAgent only fires when the source is
-        // in BLOCKED_STATUSES. Either way the agent_state_events audit row
-        // lands with the rewind: reason prefix.
         transitionAgent(
           db,
           ar.agent_run_id,
@@ -408,10 +445,6 @@ export function rewind(opts) {
         ar.applied = true;
       }
       for (const w of planned_waves) {
-        // Same shape for waves. transitionWave's override branch fires for
-        // BLOCKED_STATUSES (failed); the normal path covers everything else
-        // because TRANSITIONS now contains an aborted_for_rewind edge from
-        // every non-terminal wave status.
         transitionWave(
           db,
           w.wave_id,
@@ -421,37 +454,39 @@ export function rewind(opts) {
         );
         w.applied = true;
       }
+      if (journalId != null) {
+        db.prepare(
+          "UPDATE rewind_journal SET state = 'completed', completed_at = datetime('now') WHERE id = ?"
+        ).run(journalId);
+      }
     });
 
-    try {
-      tx();
-      report.db_transaction_done = true;
-    } catch (e) {
-      const correlationId = mintCorrelationId();
-      report.state_split = report.git_reset_done;
-      logStage('rewind_db_tx_failed', {
-        component: 'dogfood-swarm',
-        correlation_id: correlationId,
-        savePointTag,
-        targetSha,
-        cwd,
-        dbPath,
-        gitResetDone: report.git_reset_done,
-        wavesPlanned: planned_waves.length,
-        agentRunsPlanned: planned_agent_runs.length,
-        err: e?.message,
-      });
-      const splitNote = report.state_split
-        ? ' STATE SPLIT: git reset landed but DB transaction failed; inspect manually before retrying rewind.'
-        : '';
-      throw new Error(
-        `rewind: DB transaction failed (correlation_id=${correlationId}): ${e?.message || e}.${splitNote}`,
-      );
+    if (planned_waves.length > 0 || planned_agent_runs.length > 0 || journalId != null) {
+      tx.immediate();
     }
-  } else {
-    // Nothing in flight — DB writes were a no-op. Still mark the tx as done
-    // for report-shape consistency.
     report.db_transaction_done = true;
+  } catch (e) {
+    const correlationId = mintCorrelationId();
+    report.state_split = report.git_reset_done;
+    logStage('rewind_db_tx_failed', {
+      component: 'dogfood-swarm',
+      correlation_id: correlationId,
+      savePointTag,
+      targetSha,
+      cwd,
+      dbPath,
+      journalId,
+      gitResetDone: report.git_reset_done,
+      wavesPlanned: planned_waves.length,
+      agentRunsPlanned: planned_agent_runs.length,
+      err: e?.message,
+    });
+    const splitNote = report.state_split
+      ? ` STATE SPLIT: git reset landed (journal_id=${journalId}) but DB transaction failed; run \`swarm reconcile --reason "<text>" --apply\` to heal.`
+      : '';
+    throw new Error(
+      `rewind: DB transaction failed (correlation_id=${correlationId}): ${e?.message || e}.${splitNote}`,
+    );
   }
 
   // ── Apply: tear down the aborted agents' worktrees ──

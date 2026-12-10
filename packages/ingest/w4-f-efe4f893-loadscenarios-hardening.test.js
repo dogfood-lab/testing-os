@@ -115,8 +115,8 @@ describe('F-efe4f893 — loadScenarios is defensive against malformed pre-schema
   });
 });
 
-describe('wave-4 DESIGN RULING — true-404 scenario definitions warn, never reject', () => {
-  it('loadScenarios routes not_found to warnings[], not errors[]', async () => {
+describe('scenario definition 404 routing by enforcement.mode', () => {
+  it('loadScenarios without repoPolicy routes not_found to warnings[], not errors[]', async () => {
     const fetcher = countingFetcher({ scenario: null, reason: 'not_found' });
     const { scenarios, errors, warnings } = await loadScenarios(
       { scenario_results: [{ scenario_id: 'undeclared' }] },
@@ -139,10 +139,33 @@ describe('wave-4 DESIGN RULING — true-404 scenario definitions warn, never rej
     assert.deepEqual(warnings, []);
   });
 
-  it('end-to-end: verifyOnly() accepts a submission whose definitions are absent, with the warning on verification.warnings', async () => {
+  it('end-to-end: verifyOnly() rejects when a policy-required scenario under enforcement.mode: required returns 404 (not_found)', async () => {
+    const fetcher = countingFetcher({ scenario: null, reason: 'not_found' });
+    const submission = structuredClone(pilot0);
+    submission.run_id = 'w4-notfound-required-reject-001';
+
+    const result = await verifyOnly(submission, {
+      repoRoot: REPO_ROOT,
+      provenance: stubProvenance,
+      scenarioFetcher: fetcher
+    });
+
+    assert.equal(result.record.verification.status, 'rejected',
+      'enforcement.mode: required must fail closed when a required_scenarios YAML 404s');
+    assert.ok(
+      result.record.verification.rejection_reasons.some(
+        r => r.startsWith('scenario-load:') && r.includes('record-ingest-roundtrip') && r.includes('reason: not_found')
+      ),
+      `expected scenario-load not_found rejection; got ${JSON.stringify(result.record.verification.rejection_reasons)}`
+    );
+  });
+
+  it('end-to-end: verifyOnly() accepts with verification.warnings when the repo has no repoPolicy (opt-in by absence)', async () => {
     const fetcher = countingFetcher({ scenario: null, reason: 'not_found' });
     const submission = structuredClone(pilot0);
     submission.run_id = 'w4-notfound-warning-001';
+    submission.repo = 'mcp-tool-shop-org/unlisted-starter-repo';
+    submission.source.run_url = 'https://github.com/mcp-tool-shop-org/unlisted-starter-repo/actions/runs/9123456789';
 
     const result = await verifyOnly(submission, {
       repoRoot: REPO_ROOT,
@@ -158,5 +181,21 @@ describe('wave-4 DESIGN RULING — true-404 scenario definitions warn, never rej
       result.record.verification.warnings.some(w => w.includes('required_steps unenforced')),
       `warnings: ${JSON.stringify(result.record.verification.warnings)}`
     );
+  });
+
+  it('loadScenarios routes not_found to warnings[] under enforcement.mode: warn-only even for required_scenarios', async () => {
+    const fetcher = countingFetcher({ scenario: null, reason: 'not_found' });
+    const warnOnlyPolicy = {
+      repo: 'mcp-tool-shop-org/dogfood-labs',
+      policy_version: '1.0.0',
+      enforcement: { mode: 'warn-only', reason: 'onboarding', review_after: '2026-12-31' },
+      surfaces: { cli: { required_scenarios: ['record-ingest-roundtrip'] } }
+    };
+    const { errors, warnings } = await loadScenarios(structuredClone(pilot0), fetcher, {
+      repoPolicy: warnOnlyPolicy
+    });
+    assert.deepEqual(errors, []);
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0], /required_steps unenforced/);
   });
 });

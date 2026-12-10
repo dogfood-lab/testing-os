@@ -269,3 +269,31 @@ test('stamps the Dockerfile ARG default, and --check reds when it drifts', () =>
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('stamps localized README.*.md files in lockstep with README.md, and --check catches localized drift', (t) => {
+  const dir = makeRepo(t, '1.28.1');
+  assert.equal(syncVersion({ repoRoot: dir, check: true }).translatedReadmes, 'absent');
+
+  const esPath = join(dir, 'README.es.md');
+  const ptPath = join(dir, 'README.pt-BR.md');
+  writeFileSync(
+    esPath,
+    '# testing-os\n<!-- version:start -->\n**v1.27.0** — versión actual.\n<!-- version:end -->\n'
+  );
+  writeFileSync(
+    ptPath,
+    '# testing-os\n<!-- version:start -->\n**v1.28.1** — versão atual.\n<!-- version:end -->\n'
+  );
+
+  const beforeEs = readFileSync(esPath, 'utf8');
+  assert.throws(
+    () => syncVersion({ repoRoot: dir, check: true }),
+    (err) => err instanceof DriftError && /README\.es\.md is stale/.test(err.message)
+  );
+  assert.equal(readFileSync(esPath, 'utf8'), beforeEs, 'README.es.md must not be written under --check');
+
+  const result = syncVersion({ repoRoot: dir, check: false });
+  assert.equal(result.translatedReadmes, 'updated');
+  assert.match(readFileSync(esPath, 'utf8'), /\*\*v1\.28\.1\*\* — versión actual\./);
+  assert.equal(syncVersion({ repoRoot: dir, check: true }).translatedReadmes, 'in-sync');
+});

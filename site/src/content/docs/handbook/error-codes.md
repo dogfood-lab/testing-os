@@ -469,7 +469,7 @@ The `verification.rejection_reasons[]` entries above are stable **prefixed strin
 - **Returns:** `{ class, prefix, detail }` where `class` is one of:
   - **`submission-bad`** — the submitter fixes the payload (`schema:`, `policy:`, `policy-config:`, `steps[<id>]:`, `provenance:`, `repo:`, `submission-contains-verifier-field:`, `CONTRACT_SCHEMA_TOO_NEW:`, `CONTRACT_SCHEMA_TOO_OLD:`). Here `provenance:` is the genuine-absence case only — a 404 / not-confirmable run, i.e. the submitted run does not exist or does not bind. `policy-config:` (VERIFY-F1, v1.7.0) is a **repo** custom-rule predicate that hit an eval-time semantic fault the schema could not catch — an unknown leading field, a numeric operator over a non-number, or a depth/width budget overrun; the repo authored the bad rule YAML, so the submitter fixes it. Its **global** counterpart is operational — a malformed global predicate surfaces as `VALIDATOR_FAULT_POLICY` above.
   - **`operational`** — the verifier/tooling faulted; page ops, do NOT bounce to the submitter (the `VALIDATOR_FAULT_*` family above, matched by prefix family so a future fault class needs no parser edit; `provenance-fault:` for a provider 429/5xx/401/403 fault confirming the run; `scenario-fetch-fault:` for the same fault classes — including exhausted timeouts — while fetching a scenario definition; and `submission-malformed:` for a null/non-object payload from a malfunctioning dispatcher). As of the wave-4 hardening these faults are **thrown, not persisted**: production ingest exits 2 with no `_rejected` record, so an outage window never poisons a `run_id` against clean resubmission — you will only see the `VALIDATOR_FAULT_*` / `provenance-fault:` string forms in records persisted before that change.
-  - **`ingest`** — an ingest-side load fault (`scenario-load:`), with typed reasons `parse_error | invalid_id | too_large | schema_invalid | malformed_entry | fetch_cap`. A missing definition file (`not_found`) is NOT in this set — it is not a rejection at all; the submission is accepted and the record carries a `verification.warnings` entry (`scenario definition not found for "<id>" — required_steps unenforced`). More than 20 scenario-load reasons collapse into a count summary in the persisted record.
+  - **`ingest`** — an ingest-side load fault (`scenario-load:`), with typed reasons `not_found | parse_error | invalid_id | too_large | schema_invalid | malformed_entry | fetch_cap`. A missing definition file (`not_found`) rejects with `scenario-load:` when the repo policy sets `enforcement.mode: required` (default) and names the scenario in `surfaces.<surface>.required_scenarios`; under `enforcement.mode: warn-only` (or when no repo policy requires the scenario), `not_found` is accepted with a `verification.warnings` entry (`scenario definition not found for "<id>" — required_steps unenforced`). More than 20 scenario-load reasons collapse into a count summary in the persisted record.
   - **`unknown`** — unrecognized prefix (including the prefix-less null-submission reason); log + surface raw.
 - **Usage:**
 
@@ -506,6 +506,20 @@ The state machine refused an illegal transition; persistent state is consistent.
   - **BLOCKED:** look at the `Next:` hint — usually points at an override flag or a missing prerequisite.
   - **TERMINAL:** the agent is done; the bug is upstream. Inspect the caller for a re-advance loop.
   - **INVALID:** check `allowedTransitions[]` for what the state machine *will* accept from this `from`. Either reroute the call or, if the transition should be legal, file a finding to add the edge to `TRANSITIONS`.
+
+### `INDEX_CORPUS_CORRUPT`
+
+:::caution[Severity: HIGH]
+A strict corpus audit (`rebuildIndexes(repoRoot, { strict: true })` or `node packages/ingest/rebuild-indexes.js --strict [--dry-run]`) encountered one or more unparseable JSON record files (`corrupted[]`) or records missing `run_id` (`skipped[]`) under `records/`. Live ingestion continues building partial indexes so one damaged file does not halt portfolio updates, whereas `--strict` fails closed in CI (`npm run verify`) so damaged files never hide silently.
+:::
+
+- **Class:** `CorpusIntegrityError` (`packages/ingest/rebuild-indexes.js`)
+- **Trigger:** `corrupted.length > 0 || skipped.length > 0` when `strict: true` (or CLI `--strict` / `--check`).
+- **Message shape:** `ERROR [INDEX_CORPUS_CORRUPT]: records/ corpus integrity check failed (<c> corrupted, <s> skipped): <path> (...)`
+- **Hint:** `Inspect and repair or remove the damaged record files under records/, verify chain integrity with node packages/ingest/run.js --verify-chain --all, then re-run node packages/ingest/rebuild-indexes.js --strict.`
+- **Operator action:**
+  1. Inspect each damaged path printed in the error message (and stored on `err.corrupted` / `err.skipped`).
+  2. Repair or restore the damaged JSON from Git history, run `node packages/ingest/run.js --verify-chain --all`, then run `node packages/ingest/rebuild-indexes.js --strict`.
 
 ### `INGEST_FAILED`
 

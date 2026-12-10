@@ -50,7 +50,7 @@ enforcement:
 
 2. Create the dogfood workflow in the source repo (`.github/workflows/dogfood.yml`) that dispatches to testing-os (`dogfood-lab/testing-os`) on success.
 
-3. **Add the `DOGFOOD_TOKEN` secret to the consumer repo.** Mint a fine-grained PAT (or GitHub App token) with **`contents: write`** scoped to `dogfood-lab/testing-os`, then configure it under the consumer's **Settings → Secrets and variables → Actions** as `DOGFOOD_TOKEN`. Without it, the consumer's `dogfood.yml` runs green but the dispatch step skips with a `DOGFOOD_TOKEN not set` warning and the workflow appears successful while no record reaches testing-os — the most common silent-failure mode for new repos. See [GitHub docs on fine-grained PATs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token).
+3. **Add the `DOGFOOD_TOKEN` secret to the consumer repo.** Mint a fine-grained PAT (or GitHub App token) with **`contents: write`** scoped to `dogfood-lab/testing-os`, then configure it under the consumer's **Settings → Secrets and variables → Actions** as `DOGFOOD_TOKEN`. Without it, the scaffolded `dogfood.yml` preflight fails closed (`exit 1`) with a `DOGFOOD_TOKEN missing` error annotation so missing credentials never masquerade as a green run (`dogfood-init --check` flags legacy pre-v1.5.0 workflows that still skip silently). See [GitHub docs on fine-grained PATs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token).
 
 4. Run the workflow once to seed the first record.
 

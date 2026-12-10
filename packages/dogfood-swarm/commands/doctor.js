@@ -798,6 +798,92 @@ function checkWaveBriefBloat(cpDir, opts) {
 }
 
 /**
+ * Check (9): SQLite write-lock availability + orphaned `rewind_journal`
+ * `intent_logged` entries. WARN-class (never creates or mutates a DB).
+ *
+ * @param {string} dbPath
+ * @param {object} [opts]
+ * @param {(path: string, options?: object) => Database.Database} [opts.openDatabase]
+ * @returns {{ id, status, message, hint? }}
+ */
+function checkRewindJournalAndLock(dbPath, opts = {}) {
+  if (!existsSync(dbPath)) {
+    return {
+      id: 'rewind-journal',
+      status: 'pass',
+      message: `no control-plane.db yet at ${dbPath} — write lock clear and 0 pending rewind intents`,
+    };
+  }
+
+  const openDatabase = opts.openDatabase || ((p, o) => new Database(p, o));
+  let db;
+  try {
+    db = openDatabase(dbPath, { fileMustExist: true, timeout: 150 });
+  } catch (e) {
+    return {
+      id: 'rewind-journal',
+      status: 'warn',
+      message: `could not open ${dbPath} to probe write lock / rewind_journal (${e.code || e.message})`,
+      hint: 'if another swarm process holds an exclusive lock, wait for it to finish or run `swarm reconcile` once clear',
+    };
+  }
+
+  try {
+    // Non-destructive write-lock probe: acquires and immediately releases the
+    // WAL write lock with zero schema or row changes.
+    try {
+      db.exec('BEGIN IMMEDIATE; ROLLBACK;');
+    } catch (lockErr) {
+      return {
+        id: 'rewind-journal',
+        status: 'warn',
+        message: `control-plane.db write lock is currently contended (${lockErr.code || lockErr.message})`,
+        hint: 'another writer holds a transaction on control-plane.db; wait for completion before running mutating swarm commands',
+      };
+    }
+
+    const hasTable = db
+      .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'rewind_journal'")
+      .get();
+    if (!hasTable) {
+      return {
+        id: 'rewind-journal',
+        status: 'pass',
+        message: 'write lock clear (pre-v11 DB — rewind_journal table will be added on next openDb)',
+      };
+    }
+
+    const pendingCount = db
+      .prepare("SELECT COUNT(*) AS n FROM rewind_journal WHERE state = 'intent_logged'")
+      .get().n;
+
+    if (pendingCount > 0) {
+      return {
+        id: 'rewind-journal',
+        status: 'warn',
+        message: `${pendingCount} orphaned rewind_journal intent${pendingCount === 1 ? '' : 's'} (state='intent_logged') detected in ${dbPath}`,
+        hint: 'preview and heal split-state rewinds with `swarm reconcile` (add `--apply` to mutate; see `swarm reconcile --help`)',
+      };
+    }
+
+    return {
+      id: 'rewind-journal',
+      status: 'pass',
+      message: 'write lock clear; 0 orphaned rewind_journal intents',
+    };
+  } catch (e) {
+    return {
+      id: 'rewind-journal',
+      status: 'warn',
+      message: `could not query rewind_journal in ${dbPath} (${e.code || e.message})`,
+      hint: 'inspect control-plane.db or run `swarm reconcile --help`',
+    };
+  } finally {
+    try { db.close(); } catch { /* */ }
+  }
+}
+
+/**
  * Run every preflight check and roll up an overall verdict + exit code.
  *
  * @param {object} opts
@@ -836,6 +922,7 @@ export function runDoctor(opts) {
       perBriefWarnBytes: opts.waveBriefSizeWarnBytes ?? WAVE_BRIEF_SIZE_WARN_THRESHOLD_BYTES,
       corpusWarnBytes: opts.waveBriefCorpusWarnBytes ?? WAVE_BRIEF_CORPUS_WARN_BYTES,
     }),
+    checkRewindJournalAndLock(opts.dbPath, { openDatabase: opts.openDatabase }),
   ];
 
   const anyFail = checks.some(c => c.status === 'fail');

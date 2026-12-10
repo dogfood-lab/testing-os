@@ -79,6 +79,7 @@ describe('F-2fa28353 — doctor env health-checks (disk / WAL / stranded worktre
         'control-plane-size',
         'stranded-worktrees',
         'wave-brief-bloat',
+        'rewind-journal',
       ],
       `doctor check inventory drifted: ${JSON.stringify(ids)}`,
     );

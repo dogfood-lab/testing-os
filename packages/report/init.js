@@ -437,6 +437,58 @@ function checkWorkflowTrigger(dir) {
 }
 
 /**
+ * Check: the workflow does not carry a legacy pre-v1.5.0 silent-skip dispatch
+ * branch or an unguarded dispatch call that exits 0 when DOGFOOD_TOKEN is
+ * missing. Trigger-only workflow stubs (no jobs:/dispatches block yet) pass so
+ * minimal trigger checks remain orthogonal.
+ *
+ * @param {string} dir
+ * @returns {{id,status,message,hint?}}
+ */
+function checkWorkflowDispatchGuard(dir) {
+  const path = join(dir, '.github', 'workflows', 'dogfood.yml');
+  if (!existsSync(path)) {
+    return {
+      id: 'workflow-dispatch-guard',
+      status: 'warn',
+      message: 'cannot inspect dispatch guard until .github/workflows/dogfood.yml exists',
+      hint: 'run dogfood-init (without --check) to scaffold the workflow first.',
+    };
+  }
+  const raw = readFileSync(path, 'utf-8');
+  const yml = raw.replace(/^\s*#.*$/gm, '');
+
+  if (/DOGFOOD_TOKEN\s+not\s+set/i.test(yml) || /skipping\s+dispatch/i.test(yml)) {
+    return {
+      id: 'workflow-dispatch-guard',
+      status: 'fail',
+      message: 'legacy silent-skip DOGFOOD_TOKEN pattern detected in .github/workflows/dogfood.yml',
+      hint: 're-scaffold .github/workflows/dogfood.yml with `dogfood-init --force` so missing DOGFOOD_TOKEN fails loud (exit 1) instead of exiting 0 green.',
+    };
+  }
+
+  const hasDispatch = /repos\/dogfood-lab\/testing-os\/dispatches/.test(yml);
+  if (hasDispatch) {
+    const swallowsDispatchError = /repos\/dogfood-lab\/testing-os\/dispatches[^\n]*\|\|\s*true/.test(yml);
+    const hasTokenFailLoud = /DOGFOOD_TOKEN/.test(yml) && /\bexit\s+1\b/.test(yml);
+    if (swallowsDispatchError || !hasTokenFailLoud) {
+      return {
+        id: 'workflow-dispatch-guard',
+        status: 'fail',
+        message: 'dispatch step in .github/workflows/dogfood.yml lacks a fail-closed DOGFOOD_TOKEN preflight (exit 1)',
+        hint: 'ensure .github/workflows/dogfood.yml exits 1 when DOGFOOD_TOKEN is unset and does not swallow dispatch failures (`dogfood-init --force`).',
+      };
+    }
+  }
+
+  return {
+    id: 'workflow-dispatch-guard',
+    status: 'pass',
+    message: 'workflow fails closed (exit 1) when DOGFOOD_TOKEN is missing',
+  };
+}
+
+/**
  * Check: a starter policy file is present to PR upstream. WARN-class — the policy
  * lives in the receiver repo, not the consumer's, so a missing local starter only
  * means the consumer skipped the convenience copy.
@@ -522,6 +574,7 @@ export function runOnboardingDoctor(opts) {
     checkScenarioResults(dir, slug),
     checkRepoSlug(slug),
     checkWorkflowTrigger(dir),
+    checkWorkflowDispatchGuard(dir),
     checkUpstreamPolicy(dir),
     checkScenarioDefinitions(dir),
   ];

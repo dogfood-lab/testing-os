@@ -42,12 +42,39 @@
  * temp+rename writes under `packages/ingest/`.
  */
 
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, unlinkSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, unlinkSync, realpathSync } from 'node:fs';
+import { join, relative, resolve, dirname, sep } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { randomBytes } from 'node:crypto';
 
 import { logStage as sharedLogStage } from '@dogfood-lab/dogfood-swarm/lib/log-stage.js';
 import { stageWriteFileSync, promoteStaged, discardStaged } from './lib/atomic-write.js';
+
+/**
+ * Typed fail-closed corpus integrity error raised when `rebuildIndexes` runs
+ * with `{ strict: true }` and encounters unparseable JSON files (`corrupted[]`)
+ * or records missing `run_id` (`skipped[]`).
+ */
+export class CorpusIntegrityError extends Error {
+  /**
+   * @param {{ corrupted: Array<{ path: string, error: string }>, skipped: Array<{ path: string, reason: string }> }} details
+   */
+  constructor({ corrupted = [], skipped = [] } = {}) {
+    const damaged = [
+      ...corrupted.map((c) => `${c.path} (corrupted: ${c.error})`),
+      ...skipped.map((s) => `${s.path} (skipped: ${s.reason})`),
+    ];
+    super(
+      `records/ corpus integrity check failed (${corrupted.length} corrupted, ${skipped.length} skipped): ${damaged.slice(0, 10).join('; ')}`
+    );
+    this.name = 'CorpusIntegrityError';
+    this.code = 'INDEX_CORPUS_CORRUPT';
+    this.corrupted = corrupted;
+    this.skipped = skipped;
+    this.hint =
+      'Inspect and repair or remove the damaged record files under records/, verify chain integrity with `node packages/ingest/run.js --verify-chain --all`, then re-run `node packages/ingest/rebuild-indexes.js --strict`.';
+  }
+}
 
 /**
  * D1B-005 (Stage C humanization): one structured `logStage('warn', ...)`
@@ -211,9 +238,11 @@ function loadRecord(filePath) {
  * @returns {{ latestByRepo: object, failing: object[], stale: object[], accepted: number, rejected: number, corrupted: Array<{ path: string, error: string }>, skipped: Array<{ path: string, reason: string }> }}
  */
 export function rebuildIndexes(repoRoot, options = {}) {
-  const { staleDays = 30 } = options;
+  const { staleDays = 30, dryRun = false, strict = false } = options;
   const indexDir = join(repoRoot, 'indexes');
-  mkdirSync(indexDir, { recursive: true });
+  if (!dryRun) {
+    mkdirSync(indexDir, { recursive: true });
+  }
 
   // ingest-B-002: capture two facts BEFORE the scan so we can refuse to clobber
   // good indexes with empty ones when the corpus is invisible rather than empty.
@@ -421,27 +450,33 @@ export function rebuildIndexes(repoRoot, options = {}) {
     };
   }
 
-  // Write indexes via commit-group two-phase commit. See module header
-  // for the full design rationale.
-  const failingPath = join(indexDir, 'failing.json');
-  const stalePath = join(indexDir, 'stale.json');
+  if (!dryRun) {
+    // Write indexes via commit-group two-phase commit. See module header
+    // for the full design rationale.
+    const failingPath = join(indexDir, 'failing.json');
+    const stalePath = join(indexDir, 'stale.json');
 
-  // Phase 0: clean up any residual journal from a previous crashed run.
-  // Idempotent: rerun-from-scratch is the correct recovery (the rebuild
-  // scans all records every time), so we just delete the journal and any
-  // temp files it lists, then proceed normally.
-  cleanupCrashedJournals(indexDir);
+    // Phase 0: clean up any residual journal from a previous crashed run.
+    // Idempotent: rerun-from-scratch is the correct recovery (the rebuild
+    // scans all records every time), so we just delete the journal and any
+    // temp files it lists, then proceed normally.
+    cleanupCrashedJournals(indexDir);
 
-  commitGroupRename(indexDir, [
-    { finalPath: latestPath, content: JSON.stringify(latestByRepo, null, 2) + '\n' },
-    { finalPath: failingPath, content: JSON.stringify(failing, null, 2) + '\n' },
-    // Stale renames LAST: it is the most-derivative index (depends on
-    // latestByRepo's timestamps). If a partial-failure escape ever does
-    // happen, readers see a stale-by-stale.json that's a previous-pass
-    // shape — never a future shape pointing at run_ids the latest index
-    // doesn't reflect. Recovery on next run completes the renames.
-    { finalPath: stalePath, content: JSON.stringify(stale, null, 2) + '\n' },
-  ]);
+    commitGroupRename(indexDir, [
+      { finalPath: latestPath, content: JSON.stringify(latestByRepo, null, 2) + '\n' },
+      { finalPath: failingPath, content: JSON.stringify(failing, null, 2) + '\n' },
+      // Stale renames LAST: it is the most-derivative index (depends on
+      // latestByRepo's timestamps). If a partial-failure escape ever does
+      // happen, readers see a stale-by-stale.json that's a previous-pass
+      // shape — never a future shape pointing at run_ids the latest index
+      // doesn't reflect. Recovery on next run completes the renames.
+      { finalPath: stalePath, content: JSON.stringify(stale, null, 2) + '\n' },
+    ]);
+  }
+
+  if (strict && (corrupted.length > 0 || skipped.length > 0)) {
+    throw new CorpusIntegrityError({ corrupted, skipped });
+  }
 
   return {
     latestByRepo,
@@ -638,5 +673,70 @@ function cleanupCrashedJournals(indexDir) {
       }
     }
     try { unlinkSync(journalPath); } catch { /* race with another cleaner */ }
+  }
+}
+
+const isMain = (() => {
+  if (!process.argv[1]) return false;
+  try {
+    return pathToFileURL(realpathSync(process.argv[1])).href === import.meta.url;
+  } catch {
+    return pathToFileURL(resolve(process.argv[1])).href === import.meta.url;
+  }
+})();
+
+if (isMain) {
+  const args = process.argv.slice(2);
+  let strict = false;
+  let dryRun = false;
+
+  for (const arg of args) {
+    if (arg === '--strict') strict = true;
+    else if (arg === '--dry-run') dryRun = true;
+    else if (arg === '--check') {
+      strict = true;
+      dryRun = true;
+    } else if (arg === '--help' || arg === '-h') {
+      console.log(
+        [
+          'Usage: node packages/ingest/rebuild-indexes.js [--strict] [--dry-run] [--check]',
+          '',
+          'Rebuild or audit the generated indexes (latest-by-repo.json, failing.json, stale.json)',
+          'from the committed records/ directory.',
+          '',
+          '  --strict    Exit 1 with ERROR [INDEX_CORPUS_CORRUPT] if any record fails JSON.parse or lacks run_id',
+          '  --dry-run   Scan records/ without touching indexes/ on disk',
+          '  --check     Shorthand for --strict --dry-run (read-only CI corpus gate)',
+          '  -h, --help  Show this help',
+        ].join('\n')
+      );
+      process.exit(0);
+    } else {
+      console.error(`ERROR [BAD_ARGS]: unknown argument '${arg}'.`);
+      console.error('  Next: Run with --help for usage.');
+      process.exit(2);
+    }
+  }
+
+  const here = dirname(fileURLToPath(import.meta.url));
+  const repoRoot = process.env.INGEST_REPO_ROOT
+    ? resolve(process.env.INGEST_REPO_ROOT)
+    : resolve(here, '..', '..');
+
+  try {
+    const res = rebuildIndexes(repoRoot, { strict, dryRun });
+    const mode = dryRun ? 'OK (dry-run)' : 'Rebuilt indexes';
+    console.log(
+      `[rebuild-indexes] ${mode}: accepted=${res.accepted} rejected=${res.rejected} corrupted=${res.corrupted.length} skipped=${res.skipped.length}`
+    );
+    process.exit(0);
+  } catch (err) {
+    if (err instanceof CorpusIntegrityError) {
+      console.error(`ERROR [${err.code}]: ${err.message}`);
+      console.error(`  Next: ${err.hint}`);
+      process.exit(1);
+    }
+    console.error(`ERROR [INDEX_REBUILD_FAILED]: ${err && err.message ? err.message : String(err)}`);
+    process.exit(2);
   }
 }

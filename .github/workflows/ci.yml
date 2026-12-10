@@ -40,6 +40,7 @@ on:
       # built to catch drift was bypassed at the trigger level for the exact
       # files it guards. These steps already run; this closes the trigger gap.
       - 'README.md'
+      - 'README.*.md'
       - 'SHIP_GATE.md'
       - 'SCORECARD.md'
       - 'CLAUDE.md'
@@ -109,6 +110,7 @@ on:
       - 'policies/**'
       # d6-infra-001: honesty surfaces + schema fixtures (see push block above).
       - 'README.md'
+      - 'README.*.md'
       - 'SHIP_GATE.md'
       - 'SCORECARD.md'
       - 'CLAUDE.md'

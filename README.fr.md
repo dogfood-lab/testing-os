@@ -22,7 +22,7 @@
 *Protocoles, bases de données de preuves et boucles d’apprentissage pour les logiciels assistés par l’IA.*
 
 <!-- version:start -->
-**v1.27.0** — version actuelle. Consultez [CHANGELOG.md](CHANGELOG.md) pour connaître les nouveautés.
+**v1.28.1** — version actuelle. Consultez [CHANGELOG.md](CHANGELOG.md) pour connaître les nouveautés.
 <!-- version:end -->
 
 📖 **[Lisez le manuel →](https://dogfood-lab.github.io/testing-os/handbook/)**

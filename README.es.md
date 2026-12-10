@@ -22,7 +22,7 @@
 *Protocolos, almacenes de pruebas y ciclos de aprendizaje para software asistido por IA.*
 
 <!-- version:start -->
-**v1.27.0** — versión actual. Consulte [CHANGELOG.md](CHANGELOG.md) para ver qué se ha incluido.
+**v1.28.1** — versión actual. Consulte [CHANGELOG.md](CHANGELOG.md) para ver qué se ha incluido.
 <!-- version:end -->
 
 📖 **[Lea el manual →](https://dogfood-lab.github.io/testing-os/handbook/)**

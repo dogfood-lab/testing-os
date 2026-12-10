@@ -2,6 +2,10 @@
   "name": "@dogfood-lab/dogfood-swarm",
   "version": "1.28.1",
   "type": "module",
+  "sideEffects": [
+    "./cli.js",
+    "./commands/**"
+  ],
   "description": "10-phase parallel-agent protocol runner for testing-os. SQLite-backed control plane, durable receipts, domain-aware orchestration. Three R's recovery contract: revalidate / rewind / redrive.",
   "main": "cli.js",
   "bin": {

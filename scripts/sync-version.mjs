@@ -46,13 +46,14 @@
  *   const result = syncVersion({ repoRoot, check: false });
  *   // result = { version, readme: 'in-sync'|'updated'|'drift', lockfile: ... }
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const VERSION_BLOCK_START = '<!-- version:start -->';
 const VERSION_BLOCK_END = '<!-- version:end -->';
 const VERSION_TOKEN_REGEX = /v\d+\.\d+\.\d+(?:-[\w.]+)?/;
+const TRANSLATED_README_REGEX = /^README\.[A-Za-z0-9_-]+\.md$/;
 
 /**
  * Run the sync. Pure-ish — mutates the filesystem only when `check` is false
@@ -62,7 +63,7 @@ const VERSION_TOKEN_REGEX = /v\d+\.\d+\.\d+(?:-[\w.]+)?/;
  * @param {Object} opts
  * @param {string} opts.repoRoot - absolute path to repo root
  * @param {boolean} opts.check   - if true, never write; throw on drift
- * @returns {{version: string, readme: 'in-sync'|'updated', lockfile: 'in-sync'|'updated'|'absent'}}
+ * @returns {{version: string, readme: 'in-sync'|'updated', translatedReadmes: 'in-sync'|'updated'|'absent', updatedTranslatedReadmes: string[], lockfile: 'in-sync'|'updated'|'absent', dockerfile: 'in-sync'|'updated'|'absent'}}
  */
 export function syncVersion({ repoRoot, check = false }) {
   const pkgPath = resolve(repoRoot, 'package.json');
@@ -75,20 +76,51 @@ export function syncVersion({ repoRoot, check = false }) {
     throw new Error('[sync-version] root package.json has no version field');
   }
 
-  const readmeStatus = syncReadme({ readmePath, version, check });
+  const readmeStatus = syncReadme({ readmePath, label: 'README.md', version, check });
+  const translated = syncTranslatedReadmes({ repoRoot, version, check });
   const lockfileStatus = syncLockfile({ lockPath, version, check });
   const dockerfileStatus = syncDockerfile({ dockerfilePath: resolve(repoRoot, 'docker', 'Dockerfile'), version, check });
 
-  return { version, readme: readmeStatus, lockfile: lockfileStatus, dockerfile: dockerfileStatus };
+  return {
+    version,
+    readme: readmeStatus,
+    translatedReadmes: translated.status,
+    updatedTranslatedReadmes: translated.updatedFiles,
+    lockfile: lockfileStatus,
+    dockerfile: dockerfileStatus,
+  };
 }
 
-function syncReadme({ readmePath, version, check }) {
+function syncTranslatedReadmes({ repoRoot, version, check }) {
+  const names = readdirSync(repoRoot)
+    .filter((name) => TRANSLATED_README_REGEX.test(name))
+    .sort();
+  if (names.length === 0) {
+    return { status: 'absent', updatedFiles: [] };
+  }
+  const updatedFiles = [];
+  for (const name of names) {
+    const st = syncReadme({
+      readmePath: resolve(repoRoot, name),
+      label: name,
+      version,
+      check,
+    });
+    if (st === 'updated') updatedFiles.push(name);
+  }
+  return {
+    status: updatedFiles.length > 0 ? 'updated' : 'in-sync',
+    updatedFiles,
+  };
+}
+
+function syncReadme({ readmePath, label = 'README.md', version, check }) {
   const readme = readFileSync(readmePath, 'utf8');
   const startIdx = readme.indexOf(VERSION_BLOCK_START);
   const endIdx = readme.indexOf(VERSION_BLOCK_END);
   if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
     throw new Error(
-      `[sync-version] README.md is missing the ${VERSION_BLOCK_START} / ${VERSION_BLOCK_END} block.\n` +
+      `[sync-version] ${label} is missing the ${VERSION_BLOCK_START} / ${VERSION_BLOCK_END} block.\n` +
         `Add one around the "v${version} — ..." line so this script can keep it current.`
     );
   }
@@ -105,11 +137,11 @@ function syncReadme({ readmePath, version, check }) {
   // Assert the invariant loudly instead of leaving an unvalidated bystander.
   const tokens = inner.match(new RegExp(VERSION_TOKEN_REGEX.source, 'g')) ?? [];
   if (tokens.length === 0) {
-    throw new Error('[sync-version] README.md version block does not contain a vX.Y.Z token to replace.');
+    throw new Error(`[sync-version] ${label} version block does not contain a vX.Y.Z token to replace.`);
   }
   if (tokens.length > 1) {
     throw new Error(
-      `[sync-version] README.md version block contains ${tokens.length} vX.Y.Z tokens (${tokens.join(', ')}) — the block's contract is exactly ONE stampable token; extra tokens would go stale unvalidated. Move historical version mentions outside the version block.`
+      `[sync-version] ${label} version block contains ${tokens.length} vX.Y.Z tokens (${tokens.join(', ')}) — the block's contract is exactly ONE stampable token; extra tokens would go stale unvalidated. Move historical version mentions outside the version block.`
     );
   }
   const nextInner = inner.replace(VERSION_TOKEN_REGEX, `v${version}`);
@@ -118,7 +150,7 @@ function syncReadme({ readmePath, version, check }) {
 
   if (check) {
     throw new DriftError(
-      `[sync-version] README.md is stale. Expected v${version} but block contains a different version.\n` +
+      `[sync-version] ${label} is stale. Expected v${version} but block contains a different version.\n` +
         `Run: node scripts/sync-version.mjs`
     );
   }
@@ -218,11 +250,12 @@ if (isMain) {
     const result = syncVersion({ repoRoot, check });
     if (check) {
       console.log(
-        `[sync-version] OK at v${result.version} (README: ${result.readme}, lockfile: ${result.lockfile}, Dockerfile: ${result.dockerfile}).`
+        `[sync-version] OK at v${result.version} (README: ${result.readme}, README.*: ${result.translatedReadmes}, lockfile: ${result.lockfile}, Dockerfile: ${result.dockerfile}).`
       );
     } else {
       const changed = [
         result.readme === 'updated' ? 'README.md' : null,
+        ...(result.updatedTranslatedReadmes ?? []),
         result.lockfile === 'updated' ? 'package-lock.json' : null,
         result.dockerfile === 'updated' ? 'docker/Dockerfile' : null,
       ].filter(Boolean);

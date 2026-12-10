@@ -163,6 +163,9 @@ swarm rewind <save-point-tag> --reason "rolling back wedged amend wave" --apply
 # Transient infra failure — resume only the failed agents
 swarm redrive <wave-id> --reason "GitHub API outage retry" --apply
 
+# Heal an interrupted mid-rewind SQLITE_BUSY split or reap overdue running agents
+swarm reconcile --reason "heal mid-rewind lock split" --apply
+
 # Audit the full transition chain for any wave
 swarm history <wave-id>
 ```

@@ -10,8 +10,9 @@ The swarm control plane ships three recovery verbs. They are siblings, not synon
 | Verb | What it does | Where the row lands |
 |------|-------------|---------------------|
 | `swarm revalidate` | Repairs blocked agent_runs in place (BLOCKED → `complete`); flips the wave back to `collected` when every latest agent_run reaches `complete` | `agent_state_events` (+ wave row when the wave flips) with `revalidate:` reason prefix |
-| `swarm rewind` | Restores the working tree to a save-point tag AND lawfully aborts orphaned in-flight waves + agent_runs (status → `aborted_for_rewind`) | `wave_state_events` + `agent_state_events` with `rewind:` reason prefix |
+| `swarm rewind` | Logs a write-ahead `rewind_journal` intent (`BEGIN IMMEDIATE`), restores the working tree to a save-point tag, and lawfully aborts orphaned in-flight waves + agent_runs (status → `aborted_for_rewind`) | `rewind_journal` + `wave_state_events` + `agent_state_events` with `rewind:` reason prefix |
 | `swarm redrive` | Resumes an in-flight wave at the same `wave_id`; completed receipts survive byte-identical, only eligible failed/unstarted agent_runs are made re-dispatchable (status → `dispatched`) | `wave_state_events` + `agent_state_events` with `redrive:` reason prefix |
+| `swarm reconcile` | Heals orphaned `rewind_journal` `state_split` intents and reaps overdue in-flight `running`/`dispatched` agent_runs (past `timeout_policy_ms`) to `timed_out` | `rewind_journal` + `wave_state_events` + `agent_state_events` with `reconcile:` reason prefix |
 
 The product thesis: **Rewind erases, Redrive resumes.** They are not the same verb. A rewind is what you do when the slice itself was a wrong turn and you want the working tree back at the save-point; the in-flight rows survive as forensic evidence with status `aborted_for_rewind`. A redrive is what you do when the slice was right but a subset of agents failed mid-flight; completed receipts are immutable and only the failure tail gets re-dispatched. Revalidate is the third sibling — narrowly, "the agent's output JSON was corrected on disk; ratify it through the override path so the audit trail names who said it was good and why."
 
