@@ -4,6 +4,29 @@ All notable changes to `testing-os` are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.29.0] - 2026-12-10
+
+### Added
+- **Write-ahead `rewind_journal` (Schema v11), `swarm reconcile`, and `swarm doctor` check #9 (`@dogfood-lab/dogfood-swarm`):**
+  - Added `rewind_journal` and `idx_rewind_journal_state` at `SCHEMA_VERSION = 11` (`db/schema.js`, `db/migrate.js`).
+  - `swarm rewind --apply` now executes a `BEGIN IMMEDIATE` write-ahead transaction logging `state = 'intent_logged'` *before* invoking `git reset --hard <tag>`, aborting cleanly with zero working-tree mutation if `control-plane.db` is write-locked, and marking the entry `completed` inside the final state-machine transaction.
+  - Added `swarm reconcile` (33rd `swarm` verb; dry-run default, `--apply`, mandatory `--reason`, `--run`, `--format=text|json`) to deterministically heal `state_split` rewinds when Git `HEAD == target_sha`, clear unexecuted intents when `HEAD == pre_head_sha`, and reap overdue `running`/`dispatched` agent runs past `runs.timeout_policy_ms` (via `classifyTimeouts`) to `timed_out` so `swarm redrive` is unblocked.
+  - Added `rewind-journal` check (#9) to `swarm doctor` to probe SQLite write-lock contention (`BEGIN IMMEDIATE; ROLLBACK`) and flag orphaned `intent_logged` rows.
+- **Per-surface `required_scenarios` and fail-closed scenario 404 enforcement (`@dogfood-lab/verify`, `@dogfood-lab/ingest`):**
+  - `validatePolicy()` now enforces `surfaces.<surface>.required_scenarios` for submitted surfaces according to `repoPolicy.enforcement.mode` (rejecting under `required`, warning under `warn-only`, and skipping repo surface gates under `exempt` while preserving non-overridable global rules).
+  - `loadScenarios()` (wired into both `ingest()` and `verifyOnly()`) rejects fail-closed (`scenario-load: ... (reason: not_found)`) when a policy-required scenario under `enforcement.mode: required` returns HTTP 404 at the attested commit, preserving the `required_steps unenforced` warning for `warn-only`, unlisted scenarios, and zero-policy starter repos.
+- **Strict corpus & offline chain CI gate (`@dogfood-lab/ingest`, `scripts/`):**
+  - Added `CorpusIntegrityError` (`INDEX_CORPUS_CORRUPT`), `{ dryRun, strict }` options, `./rebuild-indexes.js` package subpath export, and CLI flags (`--strict`, `--dry-run`, `--check`) on `packages/ingest/rebuild-indexes.js`.
+  - Added `scripts/check-corpus-integrity.test.mjs` (wired into `npm run verify`) asserting zero corrupt/skipped records and full offline SHA hash-chain integrity (`verifyChain` with `collectAllBreaks` + `collectOrphans`).
+- **Consumer workflow schedule & dispatch-guard preflight (`@dogfood-lab/report`):**
+  - Added a weekly `schedule:` cron trigger (`0 9 * * 1`) + `github.event_name == 'schedule'` job `if:` guard and least-privilege `permissions: {}` to `templates/dogfood.yml` and `examples/dogfood.yml`.
+  - Added `workflow-dispatch-guard` to `dogfood-init --check` to flag legacy pre-v1.5.0 silent-skip `DOGFOOD_TOKEN` workflows or unguarded dispatch steps.
+- **Portfolio overdue `review_after` reporting (`@dogfood-lab/portfolio`):** `generatePortfolio()` now emits `overdue_reviews` for policies whose `enforcement.review_after` date is past due or malformed.
+- **Localized README version stamping (`scripts/sync-version.mjs`):** Extended `syncVersion()` and `--check` (plus `ci.yml` path filters) to stamp and enforce `<!-- version:start -->` blocks across all localized `README.*.md` files in lockstep with `README.md`.
+
+### Changed
+- Bumped `js-yaml` to `^5.6.0` across `@dogfood-lab/{verify,ingest,findings,portfolio}`, synced `packages/atlas/templates/atlas-refresh.yml` action pins (`actions/checkout` v7.0.1, `actions/setup-node` v7.1.0, top-level `permissions: {}`), declared `"sideEffects": ["./cli.js", "./commands/**"]` on `@dogfood-lab/dogfood-swarm`, and corrected stale `DOGFOOD_TOKEN` silent-skip prose across 4 docs/handbook pages.
+
 ## [1.28.1] - 2026-12-08
 
 ### Security & Hardening

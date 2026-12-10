@@ -120,81 +120,26 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 12,
+      "added": 0,
       "assigned": 0,
-      "changed": 140,
+      "changed": 27,
       "moved": 0,
-      "parts": 20,
+      "parts": 12,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI's pull request trigger now also names `README.*.md`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI's push trigger now also names `README.*.md`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI runs 5 more files than before.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 2 more changes to doors.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/dogfood-swarm/cli.js is now also read by packages/dogfood-swarm/rewind-journal-reconcile.test.js.",
-        "subjects": [
-          "packages/dogfood-swarm/cli.js",
-          "packages/dogfood-swarm/rewind-journal-reconcile.test.js"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/ingest/rebuild-indexes.js is now also read by packages/ingest/rebuild-indexes-strict.test.js.",
-        "subjects": [
-          "packages/ingest/rebuild-indexes.js",
-          "packages/ingest/rebuild-indexes-strict.test.js"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/verify/fixtures/pilot-0-submission.json is now also read by packages/verify/required-scenarios-enforcement.test.js.",
-        "subjects": [
-          "packages/verify/fixtures/pilot-0-submission.json",
-          "packages/verify/required-scenarios-enforcement.test.js"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 2 more new writers and readers of places.",
-        "subjects": []
-      },
-      {
         "kind": "counts",
-        "sentence": "12 files added and 140 changed content, across 20 parts.",
+        "sentence": "Nothing structural changed since 2026-12-10; 27 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "4a8c1b01e0742b189b64e63cbb65ac807a597c83",
-      "generatedAt": "2026-12-05T17:50:02.005Z"
+      "commit": "cf5a146dfa010dbdf3d7836ddca88431e614fda8",
+      "generatedAt": "2026-12-10T22:16:23.645Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
@@ -233,7 +178,7 @@
     "Window: 180 days; a pair counts from 10 shared commits, since 45 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do."
   ],
   "changesTogetherWithTests": 2,
-  "commit": "cf5a146dfa010dbdf3d7836ddca88431e614fda8",
+  "commit": "77da81e9d48912d51f27f26b1b8b72f08afa423d",
   "defaultBranch": "main",
   "derived": "23 parts, mostly JavaScript (1680 files), Python (253), TypeScript (227), Rust (100), GDScript (35), shell (20), HTML (16), C# (10), Astro (9), CSS (5) and PowerShell (2). Work enters through 15 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 12 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.",
   "doors": [
@@ -1451,7 +1396,7 @@
       "to": "schemas"
     }
   ],
-  "engine": "1.28.1",
+  "engine": "1.29.0",
   "generated": [
     {
       "block": true,
@@ -1507,7 +1452,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-10T22:16:23.645Z",
+  "generatedAt": "2026-12-10T23:05:47.184Z",
   "limits": [
     "4 import sites name declared dependencies that share their names with local modules (datasets, docx and xrpl); they are read as the dependencies, which are not in this repository.",
     "179 imports could not be resolved: `dogfood/scenarios/validate-scenarios.test.mjs` imports `js-yaml`, which is not declared; `fixtures/atlas/build-config/scripts/use.mjs` imports `../dist/index.js`, which a build generates; `fixtures/atlas/build-output/app/use.js` imports `@ws/bundle`, which is not declared; and 176 more.",
