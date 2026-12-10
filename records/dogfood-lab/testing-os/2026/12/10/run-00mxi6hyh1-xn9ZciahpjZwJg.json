@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "policy_version": "1.0.0",
+  "run_id": "00mxi6hyh1-xn9ZciahpjZwJg",
+  "repo": "dogfood-lab/testing-os",
+  "ref": {
+    "branch": "main",
+    "commit_sha": "8ec576476f23ec8a661f67d8ef98d1f668078fa3"
+  },
+  "source": {
+    "actor": "mcp-tool-shop",
+    "attempt": 1,
+    "provider": "github",
+    "provider_run_id": "48669990558",
+    "run_url": "https://github.com/dogfood-lab/testing-os/actions/runs/48669990558",
+    "workflow": "CI"
+  },
+  "timing": {
+    "duration_ms": 0,
+    "finished_at": "2026-12-10T23:18:53.893Z",
+    "started_at": "2026-12-10T23:18:53.893Z"
+  },
+  "scenario_results": [
+    {
+      "evidence": [
+        {
+          "description": "The testing-os CI workflow_run log for the commit under test",
+          "kind": "log",
+          "url": "https://github.com/dogfood-lab/testing-os/actions/runs/48669990558"
+        }
+      ],
+      "execution_mode": "bot",
+      "notes": "Derived from the testing-os CI workflow_run conclusion: failure.",
+      "product_surface": "cli",
+      "scenario_id": "self-verify-gate",
+      "scenario_name": "testing-os self-verification gate",
+      "scenario_version": "1.0.0",
+      "step_results": [
+        {
+          "status": "fail",
+          "step_id": "version-sync-gate"
+        },
+        {
+          "status": "fail",
+          "step_id": "doc-drift-gate"
+        },
+        {
+          "status": "fail",
+          "step_id": "regression-pins-gate"
+        },
+        {
+          "status": "fail",
+          "step_id": "build"
+        },
+        {
+          "status": "fail",
+          "step_id": "scripts-suite"
+        },
+        {
+          "status": "fail",
+          "step_id": "workspace-suites"
+        }
+      ],
+      "verdict": "fail"
+    }
+  ],
+  "overall_verdict": {
+    "proposed": "fail",
+    "verified": "fail",
+    "downgraded": false
+  },
+  "verification": {
+    "status": "accepted",
+    "verified_at": "2026-12-10T23:19:17.886Z",
+    "provenance_confirmed": true,
+    "schema_valid": true,
+    "policy_valid": true,
+    "rejection_reasons": []
+  },
+  "integrity": {
+    "submission_digest": "b518b1e83f7b52db6232599f7a76443e1fa4dcd700139a2b5bf055643f9bad40",
+    "prev_digest": "a5cdd9a6febf029abb41095c676e79e7f118218892f2533f478f480eeb43d725",
+    "seq": 154
+  }
+}
