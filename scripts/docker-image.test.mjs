@@ -150,7 +150,11 @@ describe('release.yml container job', () => {
     assert.equal(typeof job['timeout-minutes'], 'number');
     assert.deepEqual(job.permissions, { contents: 'read', packages: 'write', 'id-token': 'write' });
     assert.deepEqual(workflow.permissions, {}, 'the workflow default grants no permissions');
-    assert.deepEqual(workflow.jobs.publish.permissions, { contents: 'write', 'id-token': 'write' }, 'the publish job grants no packages scope');
+    assert.deepEqual(
+      workflow.jobs.publish.permissions,
+      { contents: 'write', 'id-token': 'write', attestations: 'write' },
+      'the publish job grants no packages scope',
+    );
   });
 
   // The registry's version endpoint has lagged past five minutes after a
