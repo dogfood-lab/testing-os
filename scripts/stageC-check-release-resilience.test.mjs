@@ -237,3 +237,16 @@ test('F-d7fb76ae: the OIDC-sandbox npm install retries with backoff on transient
     'the retried install must still pin an EXACT npm version with --ignore-scripts (F-c0348ff6 must survive the F-d7fb76ae retry wrap).',
   );
 });
+
+test('GitHub Immutable Releases: release.yml packs tarballs, attests build provenance, and seals via atomic draft-publish', () => {
+  const text = readFileSync(releasePath, 'utf8');
+  assert.match(text, /attestations:\s*write/, 'publish job must declare attestations: write for Sigstore build provenance.');
+  assert.match(
+    text,
+    /uses:\s*actions\/attest-build-provenance@[0-9a-f]{40}/,
+    'release.yml must pin actions/attest-build-provenance by full 40-char commit SHA.',
+  );
+  assert.match(text, /gh release create[^\n]*--draft|gh release create[\s\S]*?--draft/, 'release.yml must create a --draft release before uploading assets.');
+  assert.match(text, /gh release upload\s/, 'release.yml must upload packed tarballs and SHA256SUMS while the release is a draft.');
+  assert.match(text, /gh release edit[^\n]*--draft=false/, 'release.yml must atomically seal the release via --draft=false for GitHub Immutable Releases.');
+});
