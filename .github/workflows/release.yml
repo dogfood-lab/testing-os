@@ -50,8 +50,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
-      contents: write       # for GitHub Release creation
-      id-token: write       # for npm OIDC trusted publishing
+      contents: write       # for atomic draft-publish GitHub Release creation
+      id-token: write       # for npm OIDC trusted publishing & Sigstore attestations
+      attestations: write   # for GitHub Artifact Attestations (actions/attest-build-provenance)
     env:
       PUBLISH_TAG: ${{ github.event.inputs.tag || github.ref_name }}
     steps:
@@ -324,36 +325,61 @@ jobs:
 
           echo "::notice::Publish summary: ${published} published, ${skipped} already-live/skipped, $(( ${#PKGS[@]} )) total publishable packages."
 
-      - name: Create GitHub Release
+      - name: Pack publishable tarballs and compute SHA256SUMS
+        run: |
+          rm -rf /tmp/release-assets
+          mkdir -p /tmp/release-assets
+          mapfile -t PKGS < /tmp/publishable-pkgs.tsv
+          for entry in "${PKGS[@]}"; do
+            name="${entry%%$'\t'*}"
+            npm pack -w "${name}" --pack-destination /tmp/release-assets >/dev/null
+          done
+          (cd /tmp/release-assets && sha256sum *.tgz > SHA256SUMS)
+          cat /tmp/release-assets/SHA256SUMS
+
+      - name: Attest build provenance (Sigstore bundle)
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.1.0
+        with:
+          subject-path: |
+            /tmp/release-assets/*.tgz
+            /tmp/release-assets/SHA256SUMS
+
+      - name: Create GitHub Release (atomic draft-publish for Immutable Releases)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # --verify-tag asserts the tag exists. If a release already exists
-          # for this tag (e.g. a re-fire after a partial failure), skip
-          # creation rather than failing the workflow.
-          if gh release view "${PUBLISH_TAG}" >/dev/null 2>&1; then
-            echo "GitHub Release ${PUBLISH_TAG} already exists — skipping creation."
+          # With GitHub Immutable Releases enabled, assets cannot be uploaded
+          # after a release is published. Follow an idempotent atomic
+          # draft-publish sequence:
+          #   1. If a published (non-draft) release already exists, skip cleanly.
+          #   2. Create a --draft release if none exists yet.
+          #   3. Upload all attested .tgz tarballs + SHA256SUMS with --clobber.
+          #   4. Seal atomically with --draft=false (immutable once published).
+          IS_DRAFT="$(gh release view "${PUBLISH_TAG}" --json isDraft --jq .isDraft 2>/dev/null || echo "missing")"
+          if [ "${IS_DRAFT}" = "false" ]; then
+            echo "Published GitHub Release ${PUBLISH_TAG} already exists — skipping creation."
             exit 0
           fi
-          # F-60f0c4f5 defense-in-depth: the view-then-create pair above is
-          # check-then-act. Two concurrent runs for the same tag (now
-          # serialized by the normalized concurrency group, but belt-and-
-          # braces) can both pass the view before either creates; the loser's
-          # create fails AFTER packages are live. Tolerate a lost create race
-          # by re-checking: if the release exists now, another run created it
-          # and this is a no-op success, not a red run.
-          gh release create "${PUBLISH_TAG}" \
-            --title "testing-os ${PUBLISH_TAG}" \
-            --notes-file /tmp/release-notes.md \
-            --verify-tag \
-          || {
-            if gh release view "${PUBLISH_TAG}" >/dev/null 2>&1; then
-              echo "::notice::GitHub Release ${PUBLISH_TAG} was created by a concurrent run — treating as success."
-            else
-              echo "::error::gh release create failed for ${PUBLISH_TAG} and no release exists. Packages published this run are LIVE (irreversible); re-fire the workflow to create the release (publish steps are idempotent no-ops)."
-              exit 1
-            fi
-          }
+          if [ "${IS_DRAFT}" = "missing" ]; then
+            # F-60f0c4f5 defense-in-depth: tolerate a lost concurrent create race.
+            gh release create "${PUBLISH_TAG}" \
+              --draft \
+              --title "testing-os ${PUBLISH_TAG}" \
+              --notes-file /tmp/release-notes.md \
+              --verify-tag \
+            || {
+              AFTER_RACE="$(gh release view "${PUBLISH_TAG}" --json isDraft --jq .isDraft 2>/dev/null || echo "missing")"
+              if [ "${AFTER_RACE}" = "false" ]; then
+                echo "::notice::GitHub Release ${PUBLISH_TAG} was already published by a concurrent run — treating as success."
+                exit 0
+              elif [ "${AFTER_RACE}" != "true" ]; then
+                echo "::error::gh release create --draft failed for ${PUBLISH_TAG} and no release exists. Packages published this run are LIVE (irreversible); re-fire the workflow to create the release (publish steps are idempotent no-ops)."
+                exit 1
+              fi
+            }
+          fi
+          gh release upload "${PUBLISH_TAG}" /tmp/release-assets/*.tgz /tmp/release-assets/SHA256SUMS --clobber
+          gh release edit "${PUBLISH_TAG}" --draft=false
 
   # The container image, built only after every package is live, because the
   # image installs @dogfood-lab/atlas from npm like any other consumer rather
