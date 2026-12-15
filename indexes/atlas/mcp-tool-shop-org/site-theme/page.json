@@ -63,42 +63,35 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 6,
+      "changed": 0,
       "moved": 0,
-      "parts": 4,
+      "parts": 0,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`47 16 * * 5`), Friday at 16:47 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added and 6 changed content, across 4 parts.",
+        "sentence": "Nothing structural changed since 2026-12-14; no file changed.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "9684a4b1976d8714d87d77381d0c0cca861af815",
-      "generatedAt": "2026-12-05T18:22:34.396Z"
+      "commit": "038b568ca3c3aab0b2fdccacb27f4a3c668deef2",
+      "generatedAt": "2026-12-14T03:15:48.372Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
-    "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "f72fbb8e67cfe791c5dc3ff17bf10f8bba28814b",
+  "commit": "3cff362e84f8612b9e42ef4ea6e578185864489c",
   "defaultBranch": "main",
-  "derived": "14 parts, in JavaScript (51 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.",
+  "derived": "14 parts, in JavaScript (54 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.",
   "doors": [
     {
       "checks": [],
@@ -192,7 +185,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 27
+          "files": 29
         },
         {
           "boundary": "types",
@@ -263,7 +256,7 @@
       ],
       "stages": [],
       "triggers": [
-        "on a push to main touching 2 paths",
+        "on a push to main touching 6 paths",
         "or by hand"
       ]
     },
@@ -277,22 +270,25 @@
       "id": ".github/workflows/release.yml",
       "landings": [],
       "name": "Release",
+      "programs": [
+        "git"
+      ],
       "pushes": false,
       "reach": [
         {
+          "boundary": "cli",
+          "depth": 0,
+          "files": 25
+        },
+        {
           "boundary": "tests",
           "depth": 0,
-          "files": 27
+          "files": 29
         },
         {
           "boundary": "types",
           "depth": 0,
           "files": 5
-        },
-        {
-          "boundary": "cli",
-          "depth": 1,
-          "files": 24
         },
         {
           "boundary": "lib",
@@ -301,16 +297,18 @@
         }
       ],
       "runs": [
+        "cli/init.mjs",
         "tests/"
       ],
-      "runsCount": 1,
+      "runsCount": 2,
       "runsMore": 0,
       "sends": [
-        "publishes to npm"
+        "uploads dist-tarballs/* and files named at run time to the release",
+        "publishes to npm and creates a GitHub release (on a run by hand, only with dry_run false)"
       ],
       "stages": [],
       "triggers": [
-        "when a release is published",
+        "when a tag matching `v*` is pushed",
         "or by hand"
       ]
     },
@@ -430,18 +428,19 @@
       "to": "lib"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T19:00:39.085Z",
+  "generatedAt": "2026-12-15T01:13:02.425Z",
   "limits": [
+    "1 import could not be resolved: `tests/dogfood-and-safety.test.mjs` imports a path built at run time.",
     "5 writes and 2 reads use paths built at run time and are not named here.",
     "12 writes and 44 reads go to the directory the command is run in, not to this repository.",
     "7 writes and 2 reads go to a temporary directory, not to this repository.",
     "6 reads go to the directory the command is run in, a temporary directory or a path their caller passes, not to this repository.",
     "5 reads go to the directory the command is run in or a temporary directory, not to this repository.",
     "2 writes and 2 reads go to a path their caller passes, not to this repository.",
-    "7 commands are built at run time and not followed, 2 of them in tests.",
-    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
+    "8 commands are built at run time and not followed, 3 of them in tests.",
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": "package.json#@mcptoolshop/site-theme",
   "partLabels": {
@@ -643,10 +642,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 27,
+  "testFiles": 29,
   "testedBy": {
-    "cli": 20,
-    "lib": 1,
+    "cli": 22,
+    "lib": 2,
     "types": 0
   },
   "testedCodeParts": 3,

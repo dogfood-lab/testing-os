@@ -1,0 +1,2597 @@
+{
+  "boundaries": [
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "b444090fb32c70e6db33ea41c1e38d2931387877089a496356ee8fe26ffcaec8",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "6cdb9aad3dd2da6a71dc49445af8033f4f4ac4e350f1f0d80400c18b7ed3980a",
+          "path": ".github/workflows/ci.yml"
+        },
+        {
+          "hash": "84c3615a5fac1c9acf6d74a21892aa68c1eae04d9cd5e31916e58e051361be8c",
+          "path": ".github/workflows/pages.yml"
+        },
+        {
+          "hash": "ae53295ca561ed2c396ed461e0d87cbf7f88947dafb10edb8b218a575ca0c85d",
+          "path": ".github/workflows/release.yml"
+        }
+      ],
+      "globs": [
+        ".github/**"
+      ],
+      "importConfidence": "full",
+      "name": ".github",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "b962319d92cff30e143ae913b6a64f864c9b3d3518492e9961034571abce8622",
+          "path": "assets/logo.jpg"
+        }
+      ],
+      "globs": [
+        "assets/**"
+      ],
+      "importConfidence": "full",
+      "name": "assets",
+      "origin": "authored",
+      "role": "data",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 1,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [
+        "bin/dogfood-jazz.mjs"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "entry": "run",
+          "entryRule": 1,
+          "failurePaths": [
+            {
+              "in": "parseFlag",
+              "kind": "throw",
+              "line": 67
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 131
+            },
+            {
+              "in": "run",
+              "kind": "catch",
+              "line": 149
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 175
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 192
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 204
+            },
+            {
+              "kind": "catch",
+              "line": 215
+            }
+          ],
+          "hash": "3ce4d106aa29a5fee5bfc7932ba82af08ef2eb389eb13d2f414f65284bd28460",
+          "importsFiles": [
+            "src/index.mjs"
+          ],
+          "path": "bin/dogfood-jazz.mjs",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 54,
+                  "name": "toJSON",
+                  "target": null
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "emitError"
+            },
+            {
+              "calls": [
+                {
+                  "branch": "argv.includes(\"--version\") || argv.includes(\"-v\")",
+                  "line": 85,
+                  "name": "getPackageVersion",
+                  "target": {
+                    "file": "src/index.mjs"
+                  }
+                },
+                {
+                  "branch": "cmd === \"sessions\"",
+                  "line": 93,
+                  "name": "listSessions",
+                  "target": {
+                    "file": "src/index.mjs"
+                  }
+                },
+                {
+                  "branch": "cmd === \"characters\"",
+                  "line": 113,
+                  "name": "loadCharacterRoster",
+                  "target": {
+                    "file": "src/index.mjs"
+                  }
+                },
+                {
+                  "line": 140,
+                  "name": "getSession",
+                  "target": {
+                    "file": "src/index.mjs"
+                  }
+                },
+                {
+                  "line": 150,
+                  "name": "getCharacter",
+                  "target": {
+                    "file": "src/index.mjs"
+                  }
+                },
+                {
+                  "branch": "cmd === \"directive\"",
+                  "line": 167,
+                  "name": "toMusicalVoiceDirective",
+                  "target": {
+                    "file": "src/index.mjs"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "run"
+            }
+          ]
+        }
+      ],
+      "globs": [
+        "bin/**"
+      ],
+      "importConfidence": "full",
+      "name": "bin",
+      "origin": "authored",
+      "role": "code",
+      "testRunners": [
+        "node --test",
+        "pytest"
+      ],
+      "testedBy": 1,
+      "testedThroughSpawn": true,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "016b546b3ff459e94a7170ed29d1d304a7421e6e3a1aaf38428f7c1eeef923cd",
+          "path": ".gitignore"
+        },
+        {
+          "hash": "35cc92f8a608307b5fa66c7a234c4197b31d82b81632fbfe859b463cbdaa6e63",
+          "path": "AGENTS.md"
+        },
+        {
+          "hash": "b08cdfe9c0a9b7291683b54eb3ef2f300ead6cdeb5d0e6d4fc89ac6a039d80d1",
+          "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
+          "path": "LICENSE"
+        },
+        {
+          "hash": "db23f83051a530405b7589bf692d40a562b8734afa09b76f2fc5b3d01dbfa4c2",
+          "path": "README.md"
+        },
+        {
+          "hash": "71f70488cfd5474af07f6fcb6a74d1386b1be5b8b00c5ee786e5890d72bf931d",
+          "path": "SCORECARD.md"
+        },
+        {
+          "hash": "032247fc26f21d014cdf36d60c7b905ada598f4be831ca5703e0059c1bd08ee1",
+          "path": "SECURITY.md"
+        },
+        {
+          "hash": "73ca5bb2c54902b6a75c0c426dd00b7d7fb4d72d3c902f50548e778c9693572e",
+          "path": "SHIP_GATE.md"
+        },
+        {
+          "hash": "3d385297affd587418babcce498d0fe1fd2f239355e61a6a04fcfd504783a8d3",
+          "path": "package-lock.json"
+        },
+        {
+          "hash": "b4adf4f0bb9ba97dd2b84af0b6830c64f054a5c67233ef7cb089821031e1c592",
+          "path": "package.json"
+        },
+        {
+          "hash": "0e38f7c0b6c846b5fa1f15be3022d977cb75a6a27cf640c664e25ab6e25d9b6b",
+          "path": "pyproject.toml"
+        }
+      ],
+      "globs": [
+        "*"
+      ],
+      "importConfidence": "full",
+      "name": "root",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "f39816ded65857b22662661bc746094b423cff5488ac2c1514ee5ce0ddce75fd",
+          "path": "roster/characters.json"
+        }
+      ],
+      "globs": [
+        "roster/**"
+      ],
+      "importConfidence": "full",
+      "name": "roster",
+      "origin": "authored",
+      "role": "data",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "sessions/.gitkeep"
+        },
+        {
+          "hash": "1cd9e48705f355a5535ecd389f2b4600ea6eaa217bfca137b3772c871c3b6a35",
+          "path": "sessions/001-late-night-modal-ballad/README.md"
+        },
+        {
+          "hash": "51c3163bb71f54d3c7b6f5d65b9e4319a9068dce0527a0532640c38e78d3942e",
+          "path": "sessions/001-late-night-modal-ballad/ab_trio_vs_pad.mp3"
+        },
+        {
+          "hash": "4b6108125535797612e2a91a3ba404a36652894f72b7d7c7467d73945c55803f",
+          "path": "sessions/001-late-night-modal-ballad/manifest.json"
+        },
+        {
+          "hash": "1ba33a8eac143c83e46b59472ce3432214d79185cdd1806a9e90b4409711d27c",
+          "path": "sessions/001-late-night-modal-ballad/mix_trio.mp3"
+        },
+        {
+          "hash": "e46af6ef9488bfc3bbdc5e2fa191fe6a40dab1d8f254ecbf2f1b195ecd8283bf",
+          "path": "sessions/001-late-night-modal-ballad/mix_trio_pad.mp3"
+        },
+        {
+          "hash": "61dd1c7b7d63faf06ef02d9a1840c30ef725db2a2b0330605554d7c8ab11123c",
+          "path": "sessions/001-late-night-modal-ballad/modal_ballad_piano.mid"
+        },
+        {
+          "hash": "5b192d638ab0cee7dafc9bccdc777511bed6d7fd7d0f7b8a19cec60487663d75",
+          "path": "sessions/001-late-night-modal-ballad/modal_ballad_piano_bass.mid"
+        },
+        {
+          "hash": "ed0a1c21abb72bbf51c9342e4459f0c67faa5b6dd24eaad43d3fe5d6338160a7",
+          "path": "sessions/001-late-night-modal-ballad/modal_ballad_quartet.mid"
+        },
+        {
+          "hash": "3c34e30181eeb5d3392ad7dcafee6301ffaaf5d4a1b33a5eaf025dad85f9bdf7",
+          "path": "sessions/001-late-night-modal-ballad/piano_roll.svg"
+        },
+        {
+          "hash": "54933907b89b6706aebc68248191b76ddae4c0e7ae108c6aac20a117d94520e2",
+          "path": "sessions/001-late-night-modal-ballad/spectrogram.png"
+        },
+        {
+          "hash": "0298ed4c22b655ca8365cf81e5abf7b23fb0ecf6237abf03904e1be5e1bdd909",
+          "path": "sessions/001-sodium-rain-on-fifth/001-sodium-rain-on-fifth_piano.mid"
+        },
+        {
+          "hash": "e27fcafa6bc802a471d7831fd61e5d5e2eec043b91e02ada4ac51671f7af318e",
+          "path": "sessions/001-sodium-rain-on-fifth/001-sodium-rain-on-fifth_quartet.mid"
+        },
+        {
+          "hash": "5639dd19125e42a6284ea9039da25aaa3811ac9c5b2b16c2791b404d8622d72c",
+          "path": "sessions/001-sodium-rain-on-fifth/README.md"
+        },
+        {
+          "hash": "55fff183681e92b380044b6232f32c6c42a76840ed26f99fa91804e8afbef6bb",
+          "path": "sessions/001-sodium-rain-on-fifth/manifest.json"
+        },
+        {
+          "hash": "410d2bcad3a43412b33ae87ad5dcd5cb95d853d5ddd2840bb3ea2b663e57e50e",
+          "path": "sessions/001-sodium-rain-on-fifth/master_instrumental.mp3"
+        },
+        {
+          "hash": "05ca6005c2f9473a7e2f4e72f09ff7f13b9d458350edb039f86d713742a9afec",
+          "path": "sessions/001-sodium-rain-on-fifth/master_studio.mp3"
+        },
+        {
+          "hash": "509cbf5b6fd10a53971916cbd0eb89f94fb85abadd58ec7de48d2fb0a2933ec4",
+          "path": "sessions/001-sodium-rain-on-fifth/master_unplugged_trio.mp3"
+        },
+        {
+          "hash": "77dd5ac13ff8ed2c7bf06ab5d787f06e7c8ddfc5bf1446e1de74b24d278c49ad",
+          "path": "sessions/001-sodium-rain-on-fifth/piano_roll.svg"
+        },
+        {
+          "hash": "18d7c9ac40cbd7a8f49bdc0d1168ce245fb69bb2e1381b515cbd2adc715b6fd0",
+          "path": "sessions/001-sodium-rain-on-fifth/spectrogram.png"
+        },
+        {
+          "hash": "79efa9e5c0b3dea5901025171604bbee4a598455573ff42a4901ffe85542dcf5",
+          "path": "sessions/002-fifty-second-street-checkout/002-fifty-second-street-checkout_piano.mid"
+        },
+        {
+          "hash": "a17a7efbf80d39278851eee8d08c3b2fe62646840b5a8d9bd60a2e5550e7afee",
+          "path": "sessions/002-fifty-second-street-checkout/002-fifty-second-street-checkout_quartet.mid"
+        },
+        {
+          "hash": "a43297f710de80c4729451203542fd29547a11b3ef5eee6bb5caf1e278188a12",
+          "path": "sessions/002-fifty-second-street-checkout/README.md"
+        },
+        {
+          "hash": "59c7c95f456fb652d8f5dc2cd013325fa5608fb21c4a71ec6ab5e47bc949cc10",
+          "path": "sessions/002-fifty-second-street-checkout/manifest.json"
+        },
+        {
+          "hash": "8dcbc7e993e26cc1198299a9427ae8ac593411db099a5b33e09a826ef46700aa",
+          "path": "sessions/002-fifty-second-street-checkout/master_instrumental.mp3"
+        },
+        {
+          "hash": "7daac40086865ac03797e1558d02f37bd1fd7de8b3f59e9303e67181bb5241cb",
+          "path": "sessions/002-fifty-second-street-checkout/master_studio.mp3"
+        },
+        {
+          "hash": "8fa325362635012a69b93c392a62fc2e5c903cd3ad2199c29dd317f00ded3e3e",
+          "path": "sessions/002-fifty-second-street-checkout/master_unplugged_trio.mp3"
+        },
+        {
+          "hash": "0d85ab4763ab5fd2bcaddf382572b0f35b9130c3be906f8a10b46a42bcaca774",
+          "path": "sessions/002-fifty-second-street-checkout/piano_roll.svg"
+        },
+        {
+          "hash": "b548dcfd9ac5ceb0a6cff162a988d26f721644ab1a72519c727e4222f1f8b256",
+          "path": "sessions/002-fifty-second-street-checkout/spectrogram.png"
+        },
+        {
+          "hash": "88cf592ce1fff997c6b8748c49e13234923c1a8397076527cc3ab5492130f230",
+          "path": "sessions/003-salt-air-and-nylon/003-salt-air-and-nylon_piano.mid"
+        },
+        {
+          "hash": "753dbb527383e6f8ed26da37125817ebd1ead50775facf676544532ded909b15",
+          "path": "sessions/003-salt-air-and-nylon/003-salt-air-and-nylon_quartet.mid"
+        },
+        {
+          "hash": "460d3681f81b86e9d65db5d72b34cb4beb482c3677a1579a1e77aea2121d9076",
+          "path": "sessions/003-salt-air-and-nylon/README.md"
+        },
+        {
+          "hash": "76a7c8909e5371e2beba5f20ca6fbbcbcec83dc22f233e5f5048113a7a1493c4",
+          "path": "sessions/003-salt-air-and-nylon/manifest.json"
+        },
+        {
+          "hash": "2fdbcf62112c1ddcd997a5b8a7585e117ec9e93dc2406013f665540deb5c24bf",
+          "path": "sessions/003-salt-air-and-nylon/master_instrumental.mp3"
+        },
+        {
+          "hash": "6b3278d097ff2475d80be378d94f36b1edc507a8c5b1b98cb7422a1152a3f546",
+          "path": "sessions/003-salt-air-and-nylon/master_studio.mp3"
+        },
+        {
+          "hash": "8fe5961bf64f84097c6e71c2d890d9c41b9afca17bd02c76a4d1ff5f72f4f1e7",
+          "path": "sessions/003-salt-air-and-nylon/master_unplugged_trio.mp3"
+        },
+        {
+          "hash": "ae8865b6b4c59d5a547fdbedc9265f01c7db9b93da6d7b5ee3a134aa2d4a6d81",
+          "path": "sessions/003-salt-air-and-nylon/piano_roll.svg"
+        },
+        {
+          "hash": "768f6a8ebd68729b0cae614e284fbdb637a0d1c4c4786854aaa2df1279bd12e9",
+          "path": "sessions/003-salt-air-and-nylon/spectrogram.png"
+        },
+        {
+          "hash": "9fc1e8b1431978274b1b1fc1d970edb7ca8800f0dffd564e6afa952ffe829d26",
+          "path": "sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_piano.mid"
+        },
+        {
+          "hash": "7b5ce26b7c3ce3b75d0170654c061f4cd1f04c31cb649344e87f2b2ea545c4f4",
+          "path": "sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_quartet.mid"
+        },
+        {
+          "hash": "eaabebbe9911b199ad2108e9ff5db897983a03786e252162e3470b0586491f53",
+          "path": "sessions/004-old-soul-new-orleans/README.md"
+        },
+        {
+          "hash": "b57faa278f322a6f016982cb89761832881c7c1bf3a0a9fbc6b7d22d5d69e113",
+          "path": "sessions/004-old-soul-new-orleans/manifest.json"
+        },
+        {
+          "hash": "a8589861028ac41e2af74f763828586380df9636866a2ab5dc0953f215dcf3eb",
+          "path": "sessions/004-old-soul-new-orleans/master_instrumental.mp3"
+        },
+        {
+          "hash": "ab840eb31c3eb00af32e4018eae8fc80c2a9d5c6c32a488fb1847eb0bb7be8c3",
+          "path": "sessions/004-old-soul-new-orleans/master_studio.mp3"
+        },
+        {
+          "hash": "05daf85f1e25f386c0f937bad98b167d8d7eca9e93a02ffce1649b518feece6f",
+          "path": "sessions/004-old-soul-new-orleans/master_unplugged_trio.mp3"
+        },
+        {
+          "hash": "534c6dffb1fbb2c42c8117b86e6e2c591fb389d6a739d178cd28a3330c108ddf",
+          "path": "sessions/004-old-soul-new-orleans/piano_roll.svg"
+        },
+        {
+          "hash": "41f241f1c27ca13d74c8367a455aa2fa2c23fad15a9c84498ed1016ea9817f4c",
+          "path": "sessions/004-old-soul-new-orleans/spectrogram.png"
+        }
+      ],
+      "globs": [
+        "sessions/**"
+      ],
+      "importConfidence": "full",
+      "name": "sessions",
+      "origin": "authored",
+      "role": "docs",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "b4c869db6330b96e88fd09a090220ae9fa508fbcf4905bb5a8f3671065a26e59",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/astro",
+              "specifier": "astro/config",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40tailwindcss/vite",
+              "specifier": "@tailwindcss/vite",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40tailwindcss/vite"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/astro"
+            }
+          ],
+          "path": "site/astro.config.mjs"
+        },
+        {
+          "hash": "6c6fc226bcffeeee97117eafcb779b5d6c2d4e2c27b75e0ca565e629f457aefc",
+          "path": "site/package-lock.json"
+        },
+        {
+          "hash": "0a6acd6a8e0c6bd652f48783595a55d6f6d7fc4acfd650ca806621df30e2debe",
+          "path": "site/package.json"
+        },
+        {
+          "hash": "db3c76ae1d22efa9f6c9a1cf3d8b1f45a5e94210d34e4b518006018e7d3d097d",
+          "path": "site/public/favicon.svg"
+        },
+        {
+          "hash": "1773b8dde82b6beddcda7897a8f1c60a839bb9da05b9147ebb6dc82eb166966b",
+          "path": "site/src/assets/logo.png"
+        },
+        {
+          "constantOnly": true,
+          "hash": "ee756dfba4122d2acc94a39b2555d9f200fff56a87a8c0b10f9cd01df26a8b62",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "docsLoader"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/loaders",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "docsSchema"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/schema",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
+          "path": "site/src/content.config.ts"
+        },
+        {
+          "hash": "0033c2511b28b749023d270cedbbb11268ad6ec263cdf1e8fdf6a8f84f71a911",
+          "path": "site/src/content/docs/handbook/album-sessions.md"
+        },
+        {
+          "hash": "56e98f09bdf0ae44ed5599055cbe15eda1323d87417f544407db6f76bc8f9ae8",
+          "path": "site/src/content/docs/handbook/architecture.md"
+        },
+        {
+          "hash": "366557f046e5a659ed7c991fa5ebe8dd29b06da6c013ed0157896c4184accb8d",
+          "path": "site/src/content/docs/handbook/character-voices.md"
+        },
+        {
+          "hash": "8835a0d14262205cb9845d3c3277866245b216e21cf98c2ee29f111975e8d476",
+          "path": "site/src/content/docs/handbook/getting-started.md"
+        },
+        {
+          "hash": "9f50b865cfd6fa2f9ccb3314f7df1870a0b251a20c923b4474565216e1230536",
+          "path": "site/src/content/docs/handbook/index.md"
+        },
+        {
+          "hash": "04ef9a664fb5852214969212e10542c0b2a31b59fbca2bcca08f6b23dec96a91",
+          "path": "site/src/content/docs/handbook/reference.md"
+        },
+        {
+          "hash": "f57310f86cedb6f47f567c667a7033f610f990d13e31d92f31a9111b1e495b62",
+          "path": "site/src/content/docs/handbook/security.md"
+        },
+        {
+          "hash": "4fb84a646c4d833c33f4058e1ed1775849e855c65e5adb7e45d2a633674bd603",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/BaseLayout.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Hero.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Section.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/FeatureGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/DataTable.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/CodeCardGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/ApiList.astro",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "site/src/styles/global.css",
+            "site/src/site-config.ts"
+          ],
+          "importsFiles": [
+            "site/src/site-config.ts",
+            "site/src/styles/global.css"
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
+          "path": "site/src/pages/index.astro"
+        },
+        {
+          "constantOnly": true,
+          "hash": "14848c33620391c6223dd2e97e27e1da39ca63885a8b03b5cffd5751097f1091",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "SiteConfig",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme",
+              "typeOnly": true
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
+          "path": "site/src/site-config.ts"
+        },
+        {
+          "hash": "29ee8df91833e694bdba973126b34a6177de4cf01dab6d9ef7d3126e8e2b67fb",
+          "path": "site/src/styles/global.css"
+        },
+        {
+          "hash": "a5aa1a11878c543a9ace4cb22025ada0e7d7341131446764e5e7790c7ebb3154",
+          "path": "site/src/styles/starlight-custom.css"
+        },
+        {
+          "hash": "b5b0a5b04a14cddd7713c5e1c82e86c79c17c2f86b170e26e9b170b3d5e01cd9",
+          "path": "site/tsconfig.json"
+        }
+      ],
+      "globs": [
+        "site/**"
+      ],
+      "importConfidence": "full",
+      "name": "site",
+      "origin": "authored",
+      "role": "site",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 1,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [
+        "src/index.d.ts"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "exports": [
+            "main",
+            "render_session",
+            "render_themed_session"
+          ],
+          "failurePaths": [
+            {
+              "in": "main",
+              "kind": "except",
+              "line": 496
+            },
+            {
+              "kind": "raise",
+              "line": 512
+            }
+          ],
+          "hash": "4d096d2a4b253a44ce8c2e573c11d3ef6d7e1ffea7ae85fdb33ff6a90e78328e",
+          "importsFiles": [
+            "src/jazz_improv/__init__.py",
+            "src/rhythm_dsp/__init__.py"
+          ],
+          "path": "src/dogfood_jazz_cli.py"
+        },
+        {
+          "hash": "c4a2fcf046af69f053cfce2d648f31cb0ad1ec638ed4c41dd4ffd5fd5019ae8d",
+          "path": "src/index.d.ts"
+        },
+        {
+          "exports": [
+            "getCharacter",
+            "getPackageVersion",
+            "getSession",
+            "listSessions",
+            "loadCharacterRoster",
+            "toMusicalVoiceDirective"
+          ],
+          "failurePaths": [
+            {
+              "in": "loadCharacterRoster",
+              "kind": "throw",
+              "line": 43
+            },
+            {
+              "in": "getCharacter",
+              "kind": "throw",
+              "line": 57
+            },
+            {
+              "in": "getCharacter",
+              "kind": "throw",
+              "line": 77
+            },
+            {
+              "in": "getSession",
+              "kind": "throw",
+              "line": 186
+            },
+            {
+              "in": "getSession",
+              "kind": "throw",
+              "line": 203
+            }
+          ],
+          "hash": "0c028c16723f3eba05f59b2f79ec08abc67c7d91bcdd81f99eb7c6b98d174b17",
+          "path": "src/index.mjs"
+        },
+        {
+          "hash": "a4fb9a909e841ce202b1d728ceed8082e681cdbff814118f2dc0856973dbac5f",
+          "importsFiles": [
+            "src/jazz_improv/arrangement.py",
+            "src/jazz_improv/engine.py",
+            "src/jazz_improv/factor_oracle.py",
+            "src/jazz_improv/harmony_viterbi.py",
+            "src/jazz_improv/melody_ir.py",
+            "src/jazz_improv/metrics.py",
+            "src/jazz_improv/microtiming.py",
+            "src/jazz_improv/presets.py",
+            "src/jazz_improv/prng.py",
+            "src/jazz_improv/rhythm_euclid.py",
+            "src/jazz_improv/smf1.py"
+          ],
+          "path": "src/jazz_improv/__init__.py"
+        },
+        {
+          "exports": [
+            "compose_full_arrangement"
+          ],
+          "hash": "edf94f00e07017e44e34fc93e52fbe3677a984bb0176c374c236bb3258b88f26",
+          "importsFiles": [
+            "src/jazz_improv/factor_oracle.py",
+            "src/jazz_improv/harmony_viterbi.py",
+            "src/jazz_improv/melody_ir.py",
+            "src/jazz_improv/metrics.py",
+            "src/jazz_improv/microtiming.py",
+            "src/jazz_improv/presets.py",
+            "src/jazz_improv/prng.py",
+            "src/jazz_improv/rhythm_euclid.py",
+            "src/jazz_improv/smf1.py"
+          ],
+          "path": "src/jazz_improv/arrangement.py"
+        },
+        {
+          "exports": [
+            "improvise_jazz"
+          ],
+          "hash": "3a99b35d81f5cf24b8387c4b7bda84730a463793c79e19051b99912ae01afeef",
+          "importsFiles": [
+            "src/jazz_improv/factor_oracle.py",
+            "src/jazz_improv/harmony_viterbi.py",
+            "src/jazz_improv/melody_ir.py",
+            "src/jazz_improv/metrics.py",
+            "src/jazz_improv/microtiming.py",
+            "src/jazz_improv/presets.py",
+            "src/jazz_improv/prng.py",
+            "src/jazz_improv/rhythm_euclid.py",
+            "src/jazz_improv/smf1.py"
+          ],
+          "path": "src/jazz_improv/engine.py"
+        },
+        {
+          "exports": [
+            "classify_duration_beats"
+          ],
+          "hash": "43db4b1104c8d96dc5ae1541234a3765f767e8acf603ccbc1c5bb13edd460beb",
+          "importsFiles": [
+            "src/jazz_improv/prng.py"
+          ],
+          "path": "src/jazz_improv/factor_oracle.py"
+        },
+        {
+          "exports": [
+            "generate_bass_line",
+            "generate_bebop_rootless_candidates",
+            "generate_bossa_guitar_candidates",
+            "generate_gospel_soul_candidates",
+            "generate_modal_quartal_candidates",
+            "is_playable_guitar_voicing",
+            "l1_voice_leading",
+            "parse_chord",
+            "solve_viterbi_voicings"
+          ],
+          "failurePaths": [
+            {
+              "in": "parse_chord",
+              "kind": "raise",
+              "line": 202
+            },
+            {
+              "in": "l1_voice_leading",
+              "kind": "raise",
+              "line": 486
+            },
+            {
+              "in": "solve_viterbi_voicings",
+              "kind": "raise",
+              "line": 529
+            }
+          ],
+          "hash": "fd0b84308c2b633d8a0b4b2a9da6898727d77041ff42156cc9d66c9b4ed680c5",
+          "importsFiles": [
+            "src/jazz_improv/prng.py"
+          ],
+          "path": "src/jazz_improv/harmony_viterbi.py"
+        },
+        {
+          "exports": [
+            "generate_solo_melody",
+            "scale_aware_enclosure",
+            "schellenberg_reversal",
+            "tessitura_boundary_penalty"
+          ],
+          "hash": "95055bc7065ae2f39252bc277b8ba5010ae69372961b77ce9331dbca732fd9bf",
+          "importsFiles": [
+            "src/jazz_improv/factor_oracle.py",
+            "src/jazz_improv/harmony_viterbi.py",
+            "src/jazz_improv/prng.py",
+            "src/jazz_improv/rhythm_euclid.py"
+          ],
+          "path": "src/jazz_improv/melody_ir.py"
+        },
+        {
+          "exports": [
+            "compute_improv_metrics"
+          ],
+          "hash": "9ba697b94fe86a7df7addb3184ca78b1a341fc149d8b3c34a1879c393c438565",
+          "importsFiles": [
+            "src/jazz_improv/harmony_viterbi.py",
+            "src/jazz_improv/melody_ir.py",
+            "src/jazz_improv/microtiming.py",
+            "src/jazz_improv/rhythm_euclid.py"
+          ],
+          "path": "src/jazz_improv/metrics.py"
+        },
+        {
+          "exports": [
+            "apply_rhythm_microtiming",
+            "apply_solo_microtiming_and_dynamics",
+            "effective_grid_bur",
+            "kth_grid_swing_ratio",
+            "kth_offbeat_shift_ms",
+            "kth_soloist_downbeat_delay_ms",
+            "to_midi_notes"
+          ],
+          "hash": "2f76c0a960f65a0b405401fd377125e1ab51f59fb36e59266e5681a9f1786030",
+          "importsFiles": [
+            "src/jazz_improv/harmony_viterbi.py",
+            "src/jazz_improv/melody_ir.py",
+            "src/jazz_improv/prng.py",
+            "src/jazz_improv/smf1.py"
+          ],
+          "path": "src/jazz_improv/microtiming.py"
+        },
+        {
+          "hash": "877bcc3fda3edd948f6d24cf165264b977653f1af417990797478fe7f2308be8",
+          "path": "src/jazz_improv/presets.py"
+        },
+        {
+          "failurePaths": [
+            {
+              "in": "choice",
+              "kind": "raise",
+              "line": 43
+            },
+            {
+              "in": "weighted_choice",
+              "kind": "raise",
+              "line": 49
+            }
+          ],
+          "hash": "309df3769c79fdec8b113fff05fb26a5ca043c7370cffd45592ffbf84def771c",
+          "path": "src/jazz_improv/prng.py"
+        },
+        {
+          "exports": [
+            "bjorklund",
+            "generate_drum_track",
+            "inter_onset_intervals",
+            "plan_phrase_structure",
+            "schedule_comping_rhythm"
+          ],
+          "failurePaths": [
+            {
+              "in": "bjorklund",
+              "kind": "raise",
+              "line": 33
+            }
+          ],
+          "hash": "660829cc1d38e4dfed3ddce53b6701b14cc1471aed3c3bed40a34d8b6e6d9c07",
+          "importsFiles": [
+            "src/jazz_improv/harmony_viterbi.py",
+            "src/jazz_improv/prng.py"
+          ],
+          "path": "src/jazz_improv/rhythm_euclid.py"
+        },
+        {
+          "exports": [
+            "encode_smf1_midi",
+            "validate_smf1_bytes",
+            "write_smf1_midi"
+          ],
+          "failurePaths": [
+            {
+              "in": "_encode_vlq",
+              "kind": "raise",
+              "line": 33
+            },
+            {
+              "in": "validate_smf1_bytes",
+              "kind": "raise",
+              "line": 118
+            },
+            {
+              "in": "validate_smf1_bytes",
+              "kind": "raise",
+              "line": 121
+            },
+            {
+              "in": "validate_smf1_bytes",
+              "kind": "raise",
+              "line": 132
+            },
+            {
+              "in": "validate_smf1_bytes",
+              "kind": "raise",
+              "line": 140
+            },
+            {
+              "in": "validate_smf1_bytes",
+              "kind": "raise",
+              "line": 175
+            }
+          ],
+          "hash": "2be9b3209776286070a629bca1ed9b5b9b91bb9702598463a2086bcc21233b74",
+          "path": "src/jazz_improv/smf1.py"
+        },
+        {
+          "hash": "84f52759dcb52a874ab6574a6394aa382f59ef9554d6c92d031efeefecd787b4",
+          "importsFiles": [
+            "src/rhythm_dsp/brushed_drums.py",
+            "src/rhythm_dsp/characters.py",
+            "src/rhythm_dsp/hammond_b3.py",
+            "src/rhythm_dsp/mixer.py",
+            "src/rhythm_dsp/nylon_guitar.py",
+            "src/rhythm_dsp/salamander_piano.py",
+            "src/rhythm_dsp/upright_bass.py",
+            "src/rhythm_dsp/vocal_prosody.py"
+          ],
+          "path": "src/rhythm_dsp/__init__.py"
+        },
+        {
+          "exports": [
+            "render_brushed_drums"
+          ],
+          "hash": "02f567f724312f9f3b51c116bcbca21f6379ece91d93ffcfc91799271afefde4",
+          "path": "src/rhythm_dsp/brushed_drums.py"
+        },
+        {
+          "exports": [
+            "default_roster_path",
+            "load_character_roster",
+            "resolve_character_voice"
+          ],
+          "failurePaths": [
+            {
+              "in": "resolve_character_voice",
+              "kind": "raise",
+              "line": 147
+            }
+          ],
+          "hash": "8cb9a5f614d53fdc8239f046188fc99190fc1aeceaaf6955fadf40f855c30df5",
+          "path": "src/rhythm_dsp/characters.py"
+        },
+        {
+          "exports": [
+            "apply_leslie_122_chorale",
+            "render_hammond_b3"
+          ],
+          "hash": "c16f6912585613ac107e328f3cce581b8fd0002acb931e9de4a2c3e985f52cce",
+          "importsFiles": [
+            "src/rhythm_dsp/salamander_piano.py"
+          ],
+          "path": "src/rhythm_dsp/hammond_b3.py"
+        },
+        {
+          "exports": [
+            "analyze_stereo",
+            "apply_jazz_club_reverb",
+            "apply_vocal_midrange_duck",
+            "mix_quartet",
+            "write_wav_stereo"
+          ],
+          "hash": "ea693f137b14ccd73d4283c7148ec5917dad7e2b5e29d89cd32e7f984d0292c0",
+          "path": "src/rhythm_dsp/mixer.py"
+        },
+        {
+          "exports": [
+            "render_nylon_guitar"
+          ],
+          "hash": "606f3d96734f7cc4378c4732012acc80321201012b3bb66e98f2103e6a032c1e",
+          "path": "src/rhythm_dsp/nylon_guitar.py"
+        },
+        {
+          "exports": [
+            "default_salamander_dir",
+            "render_warm_pad"
+          ],
+          "failurePaths": [
+            {
+              "in": "default_salamander_dir",
+              "kind": "except",
+              "line": 72
+            },
+            {
+              "in": "_read_wav_stereo_float64",
+              "kind": "raise",
+              "line": 96
+            },
+            {
+              "in": "__init__",
+              "kind": "raise",
+              "line": 137
+            },
+            {
+              "in": "_load_wav",
+              "kind": "raise",
+              "line": 194
+            }
+          ],
+          "hash": "f54f65d5894c3dcffffb1b061baaa4ad46ec7f778f7e470f4b637f37a805c8de",
+          "path": "src/rhythm_dsp/salamander_piano.py"
+        },
+        {
+          "exports": [
+            "render_upright_bass"
+          ],
+          "hash": "fe702a6e079ce350c790918cd8c0148434a46b24960ba99bbe2f3f510ac85da4",
+          "path": "src/rhythm_dsp/upright_bass.py"
+        },
+        {
+          "exports": [
+            "apply_ribbon_mic_eq",
+            "default_kokoro_paths",
+            "equal_power_pan",
+            "estimate_pcenter_preroll",
+            "resolve_harmonic_pitch_shift",
+            "stage_active_speech_lufs",
+            "td_psola_pitch_shift",
+            "yin_pitch_track"
+          ],
+          "hash": "223803fc36ba50ca9d2ce6baa39e33b38e4f907fa4fd1fa05179bb5c817e87ec",
+          "importsFiles": [
+            "src/rhythm_dsp/characters.py"
+          ],
+          "path": "src/rhythm_dsp/vocal_prosody.py"
+        }
+      ],
+      "globs": [
+        "src/**"
+      ],
+      "importConfidence": "full",
+      "name": "src",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 7,
+          "where": [
+            "caller"
+          ],
+          "writes": 7
+        }
+      ],
+      "outsideReads": 7,
+      "outsideWrites": 7,
+      "role": "code",
+      "testRunners": [
+        "node --test",
+        "pytest"
+      ],
+      "testedBy": 2,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "entry": "runCli",
+          "entryRule": 1,
+          "hash": "2d2e709abc639979477d37a266db8ef1c2d905aaa449cadde8eabb237bf0ac0c",
+          "importsFiles": [
+            "src/index.mjs"
+          ],
+          "path": "tests/node-cli.test.mjs",
+          "sequences": [],
+          "spawns": [
+            "bin/dogfood-jazz.mjs"
+          ],
+          "testFramework": "node --test"
+        },
+        {
+          "exports": [
+            "test_character_roster_off_mic_vs_lead_vocalist_recipes",
+            "test_crescent_city_minor_plagal_and_hammond_b3_chorale",
+            "test_factor_oracle_anti_loop_and_recall",
+            "test_five_seed_invariants_across_all_presets",
+            "test_full_7_section_themed_arrangements",
+            "test_kth_microtiming_equations_match_blueprint",
+            "test_mulberry32_matches_javascript_bit_exact",
+            "test_ribbon_eq_and_sub400ms_vad_lufs_parity",
+            "test_rotated_euclidean_claves",
+            "test_scale_aware_enclosure_avoids_major3rd_clash",
+            "test_schellenberg_reversal_bounds",
+            "test_viterbi_modal_quartals_and_bebop_rootless"
+          ],
+          "hash": "5c8ff331576ff87846da493e366e6b54e01556a45f1be2b0c23cd3271ef1ea23",
+          "importOrder": [
+            "src/jazz_improv/__init__.py",
+            "src/rhythm_dsp/vocal_prosody.py",
+            "src/rhythm_dsp/__init__.py"
+          ],
+          "importsFiles": [
+            "src/jazz_improv/__init__.py",
+            "src/rhythm_dsp/__init__.py",
+            "src/rhythm_dsp/vocal_prosody.py"
+          ],
+          "path": "tests/test_improv_invariants.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        }
+      ],
+      "globs": [
+        "tests/**"
+      ],
+      "importConfidence": "full",
+      "name": "tests",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "node --test",
+        "pytest"
+      ],
+      "testedBy": 0,
+      "unresolvedSites": 0
+    }
+  ],
+  "doors": [
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "node",
+          "programs": [
+            "npm"
+          ],
+          "step": "2"
+        },
+        {
+          "dir": "",
+          "job": "node",
+          "programs": [
+            "npm"
+          ],
+          "step": "Verify Node CLI, session manifests & character roster"
+        },
+        {
+          "dir": "",
+          "job": "node",
+          "programs": [
+            "npm",
+            "npx"
+          ],
+          "step": "Verify publishable npm tarball & security docs"
+        },
+        {
+          "dir": "",
+          "job": "python",
+          "programs": [
+            "uv"
+          ],
+          "step": "Install DSP & test dependencies"
+        },
+        {
+          "dir": "",
+          "job": "python",
+          "programs": [
+            ".venv/bin/python"
+          ],
+          "step": "Run 5-layer theory, PRNG parity, SMF-1 & prosody invariants"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/ci.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "node",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                },
+                {
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "${{ matrix.node-version }}"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "python",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "CI",
+      "permissions": [
+        "contents:read"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 2
+        },
+        {
+          "boundary": "src",
+          "depth": 1,
+          "enters": {
+            "file": "src/index.mjs",
+            "from": "tests/node-cli.test.mjs"
+          },
+          "files": 22
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "directory": true,
+          "job": "python",
+          "matched": true,
+          "path": "tests/",
+          "runKind": "executes",
+          "via": "pytest pyproject.toml"
+        },
+        {
+          "job": "node",
+          "path": "tests/node-cli.test.mjs",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 2,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "tests": [
+        {
+          "files": 1,
+          "job": "node",
+          "runner": "node --test",
+          "step": "Verify Node CLI, session manifests & character roster",
+          "through": [
+            "npm run verify"
+          ]
+        },
+        {
+          "config": "pyproject.toml",
+          "files": 2,
+          "job": "python",
+          "runner": "pytest",
+          "step": "Run 5-layer theory, PRNG parity, SMF-1 & prosody invariants"
+        }
+      ],
+      "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request"
+        },
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "unresolvedChecks": [
+        {
+          "job": "python",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Run 5-layer theory, PRNG parity, SMF-1 & prosody invariants",
+          "tool": "python pytest",
+          "why": "no setup-python step before it"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/setup-node",
+        "astral-sh/setup-uv"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "site",
+          "job": "build",
+          "programs": [
+            "npm"
+          ],
+          "step": "Install & audit site dependencies"
+        },
+        {
+          "dir": "site",
+          "job": "build",
+          "programs": [
+            "npm"
+          ],
+          "step": "Build landing page & Starlight handbook"
+        },
+        {
+          "dir": "",
+          "job": "deploy",
+          "programs": [
+            "curl",
+            "echo",
+            "sleep"
+          ],
+          "step": "Verify deployed site & Pagefind index return 200"
+        },
+        {
+          "dir": "",
+          "job": "a11y",
+          "programs": [
+            "cat",
+            "echo",
+            "npx",
+            "sleep"
+          ],
+          "step": "pa11y accessibility audit (WCAG2AA across landing & handbook)"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/pages.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "build",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "environment": {
+            "name": "github-pages"
+          },
+          "name": "deploy",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "a11y",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "0",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "Deploy site to GitHub Pages",
+      "permissions": [
+        "contents:read",
+        "id-token:write",
+        "pages:write"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "site",
+          "depth": 0,
+          "files": 5
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "job": "build",
+          "matched": true,
+          "path": "site/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "build",
+          "matched": true,
+          "path": "site/src/",
+          "runKind": "executes",
+          "via": "astro build"
+        }
+      ],
+      "runsCount": 2,
+      "secrets": [],
+      "sends": {
+        "deploysPages": true,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push",
+          "paths": [
+            ".github/workflows/pages.yml",
+            "site/**"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/deploy-pages",
+        "actions/setup-node",
+        "actions/upload-pages-artifact"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "echo",
+            "git"
+          ],
+          "step": "Check out release tag"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "echo",
+            "mkdir",
+            "npm",
+            "popd",
+            "pushd",
+            "sleep"
+          ],
+          "step": "Install exact-pinned npm@11.5.1 in isolated OIDC sandbox"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "echo",
+            "grep",
+            "head",
+            "node",
+            "sed"
+          ],
+          "step": "Verify tag matches package.json & pyproject.toml versions"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            ".venv/bin/python",
+            "npm",
+            "uv"
+          ],
+          "step": "Run full Node & Python pre-publish verification"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "awk",
+            "echo"
+          ],
+          "step": "Extract release notes from CHANGELOG.md"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "1",
+            "echo",
+            "node",
+            "npm"
+          ],
+          "step": "Publish @dogfood-lab/dogfood-jazz-sessions to npm via OIDC"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "cat",
+            "cd",
+            "mkdir",
+            "npm",
+            "rm",
+            "sha256sum"
+          ],
+          "step": "Pack tarball & compute SHA256SUMS"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "echo",
+            "gh"
+          ],
+          "step": "Create atomic GitHub Immutable Release"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/release.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "publish",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "2",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [
+        {
+          "job": "publish",
+          "path": "CHANGELOG.md"
+        },
+        {
+          "job": "publish",
+          "path": "package.json"
+        },
+        {
+          "job": "publish",
+          "path": "pyproject.toml"
+        }
+      ],
+      "name": "Release",
+      "permissions": [
+        "attestations:write",
+        "contents:write",
+        "id-token:write"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 2
+        },
+        {
+          "boundary": "src",
+          "depth": 1,
+          "enters": {
+            "file": "src/index.mjs",
+            "from": "tests/node-cli.test.mjs"
+          },
+          "files": 22
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "directory": true,
+          "job": "publish",
+          "matched": true,
+          "path": "tests/",
+          "runKind": "executes",
+          "via": "pytest pyproject.toml"
+        },
+        {
+          "job": "publish",
+          "path": "tests/node-cli.test.mjs",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 2,
+      "secrets": [
+        "GITHUB_TOKEN"
+      ],
+      "sends": {
+        "assets": [
+          "file:*.tgz",
+          "file:SHA256SUMS"
+        ],
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "packages": [
+          {
+            "dir": "",
+            "name": "@dogfood-lab/dogfood-jazz-sessions",
+            "registry": "npm"
+          }
+        ],
+        "publishes": true,
+        "publishesTo": [
+          "npm"
+        ],
+        "releases": true
+      },
+      "stages": [],
+      "tests": [
+        {
+          "files": 1,
+          "job": "publish",
+          "runner": "node --test",
+          "step": "Run full Node & Python pre-publish verification",
+          "through": [
+            "npm run verify"
+          ]
+        },
+        {
+          "config": "pyproject.toml",
+          "files": 2,
+          "job": "publish",
+          "runner": "pytest",
+          "step": "Run full Node & Python pre-publish verification"
+        }
+      ],
+      "triggers": [
+        {
+          "event": "push",
+          "tags": [
+            "v*.*.*"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "unresolvedChecks": [
+        {
+          "job": "publish",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Run full Node & Python pre-publish verification",
+          "tool": "python pytest",
+          "why": "no setup-python step before it"
+        }
+      ],
+      "uses": [
+        "actions/attest-build-provenance",
+        "actions/checkout",
+        "actions/setup-node",
+        "astral-sh/setup-uv"
+      ],
+      "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "entry": "src/index.d.ts",
+      "file": "package.json",
+      "kind": "package",
+      "landings": [],
+      "mentions": [],
+      "name": "@dogfood-lab/dogfood-jazz-sessions",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 2
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "src/index.d.ts",
+          "runKind": "executes"
+        },
+        {
+          "path": "src/index.mjs",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 2,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "package.json",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "dogfood-jazz",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "bin",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "src",
+          "depth": 1,
+          "enters": {
+            "file": "src/index.mjs",
+            "from": "bin/dogfood-jazz.mjs"
+          },
+          "files": 1
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "bin/dogfood-jazz.mjs",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "uses": [],
+      "usesWorkflowToken": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "bin",
+      "kind": "file",
+      "to": "src"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "src"
+    }
+  ],
+  "engine": "1.29.0",
+  "generatedFrom": {
+    "commit": "fd7d45d964d28069d7b19b852075389aed45d396",
+    "tracked": 109
+  },
+  "landings": [
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
+        }
+      ],
+      "target": "CHANGELOG.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "pyproject.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "README.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "package-lock.json",
+          "call": "literal",
+          "confidence": "text"
+        },
+        {
+          "by": "tests/node-cli.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "bin/dogfood-jazz.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
+        },
+        {
+          "by": "src/index.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
+        }
+      ],
+      "target": "pyproject.toml",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "src/index.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "src/index.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "src/rhythm_dsp/characters.py",
+          "call": "read_text",
+          "confidence": "ast"
+        }
+      ],
+      "target": "roster/characters.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "src/index.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "src/index.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "src/index.mjs",
+          "call": "readdirSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "sessions",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/001-late-night-modal-ballad/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/001-late-night-modal-ballad/mix_trio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/001-late-night-modal-ballad/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/001-late-night-modal-ballad/mix_trio_pad.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/001-late-night-modal-ballad/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/001-late-night-modal-ballad/modal_ballad_piano.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/001-late-night-modal-ballad/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/001-late-night-modal-ballad/modal_ballad_piano_bass.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/001-late-night-modal-ballad/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/001-late-night-modal-ballad/modal_ballad_quartet.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "README.md",
+          "call": "--out",
+          "confidence": "text"
+        },
+        {
+          "by": "site/src/content/docs/handbook/getting-started.md",
+          "call": "--out",
+          "confidence": "text"
+        }
+      ],
+      "target": "sessions/001-sodium-rain-on-fifth",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/001-sodium-rain-on-fifth/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/001-sodium-rain-on-fifth/001-sodium-rain-on-fifth_piano.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/001-sodium-rain-on-fifth/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/001-sodium-rain-on-fifth/001-sodium-rain-on-fifth_quartet.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/001-sodium-rain-on-fifth/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/001-sodium-rain-on-fifth/master_instrumental.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/001-sodium-rain-on-fifth/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/001-sodium-rain-on-fifth/master_studio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/001-sodium-rain-on-fifth/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/001-sodium-rain-on-fifth/master_unplugged_trio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/002-fifty-second-street-checkout/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/002-fifty-second-street-checkout/002-fifty-second-street-checkout_piano.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/002-fifty-second-street-checkout/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/002-fifty-second-street-checkout/002-fifty-second-street-checkout_quartet.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/002-fifty-second-street-checkout/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/002-fifty-second-street-checkout/master_instrumental.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/002-fifty-second-street-checkout/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/002-fifty-second-street-checkout/master_studio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/002-fifty-second-street-checkout/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/002-fifty-second-street-checkout/master_unplugged_trio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/003-salt-air-and-nylon/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/003-salt-air-and-nylon/003-salt-air-and-nylon_piano.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/003-salt-air-and-nylon/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/003-salt-air-and-nylon/003-salt-air-and-nylon_quartet.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/003-salt-air-and-nylon/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/003-salt-air-and-nylon/master_instrumental.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/003-salt-air-and-nylon/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/003-salt-air-and-nylon/master_studio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/003-salt-air-and-nylon/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/003-salt-air-and-nylon/master_unplugged_trio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/004-old-soul-new-orleans/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_piano.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/004-old-soul-new-orleans/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_quartet.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/004-old-soul-new-orleans/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/004-old-soul-new-orleans/master_instrumental.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/004-old-soul-new-orleans/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/004-old-soul-new-orleans/master_studio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/004-old-soul-new-orleans/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/004-old-soul-new-orleans/master_unplugged_trio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "site/astro.config.mjs",
+          "call": "content-collection",
+          "confidence": "ast"
+        }
+      ],
+      "target": "site/src/content/docs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "site/astro.config.mjs",
+          "call": "autogenerate",
+          "confidence": "ast"
+        }
+      ],
+      "target": "site/src/content/docs/handbook",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "bin/dogfood-jazz.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "src/dogfood_jazz_cli.py",
+      "writers": []
+    }
+  ],
+  "manifests": [
+    {
+      "name": "@dogfood-lab/dogfood-jazz-sessions",
+      "path": "package.json",
+      "role": "root",
+      "roleFrom": "the root manifest",
+      "version": "0.1.0"
+    },
+    {
+      "name": "site",
+      "path": "site/package.json",
+      "private": true,
+      "role": "installed",
+      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install & audit site dependencies: npm ci in site",
+      "version": "0.0.1"
+    }
+  ],
+  "overlaps": [],
+  "packageDependencies": [
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@astrojs/starlight",
+      "purl": "pkg:npm/%40astrojs/starlight",
+      "range": "^0.42.0",
+      "version": "0.42.11",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@mcptoolshop/site-theme",
+      "purl": "pkg:npm/%40mcptoolshop/site-theme",
+      "range": "^2.3.0",
+      "version": "2.3.0",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@tailwindcss/vite",
+      "purl": "pkg:npm/%40tailwindcss/vite",
+      "range": "^4.2.0",
+      "version": "4.3.5",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "astro",
+      "purl": "pkg:npm/astro",
+      "range": "^7.3.1",
+      "version": "7.5.1",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "tailwindcss",
+      "purl": "pkg:npm/tailwindcss",
+      "range": "^4.2.0",
+      "version": "4.3.5",
+      "versionFrom": "site/package-lock.json"
+    }
+  ],
+  "packageFacts": 1,
+  "packagesPublished": [
+    {
+      "doors": [
+        "Release"
+      ],
+      "how": "named by the publish",
+      "manifest": "package.json",
+      "name": "@dogfood-lab/dogfood-jazz-sessions",
+      "purl": "pkg:npm/%40dogfood-lab/dogfood-jazz-sessions",
+      "repository": "https://github.com/dogfood-lab/dogfood-jazz-sessions",
+      "version": "0.1.0"
+    }
+  ],
+  "submodules": [],
+  "symlinks": [],
+  "testFiles": 2,
+  "unassigned": []
+}

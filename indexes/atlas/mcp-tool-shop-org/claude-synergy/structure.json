@@ -9,15 +9,15 @@
       "externals": 0,
       "files": [
         {
-          "hash": "da470952f1acc37eea7c910b2ea3b9d5563c9d574b1969ecb64d435b3fa5d2c2",
+          "hash": "47b1c0d17e1b0ea3f2ba1f97781d4a80f51a0f3fc8d8722db34c004fd5e1dc9e",
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "58454fdd994a1bdc89f25836d2503f0602c9fe8f54bbc83e2123277100c3eba5",
+          "hash": "c3f1fdfe82835712a8adb224d965961ea1705b09fce252e80c7174d871aed35f",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "3baa72ea5de6e2156ce0b76708668510852bdcea5f3859c3a21facfd9e0ba666",
+          "hash": "b8365de126d81e2a70f09454dde34c022710113749f36da62a3b8f315fb2ea44",
           "path": ".github/workflows/release.yml"
         },
         {
@@ -25,11 +25,11 @@
           "path": ".github/workflows/scorecard.yml"
         },
         {
-          "hash": "43d45e5f8ee44a8df0561fa31b20239906869cd16bcb9dc2668de020b7417af5",
+          "hash": "dcc7d6def895ab8b73b66fef8a633d523231414be2e8a4ac337e05ae7478a501",
           "path": ".github/workflows/sync.yml"
         },
         {
-          "hash": "e813bdd527322d7fe73f19b1a20eb3146054ae40902cb6f0aa5cec8dbe8fe435",
+          "hash": "89fbf0142d50c8c0fea0237e2cf6ee7a07273388b200bf8d6be56feee1608a2a",
           "path": ".github/workflows/test.yml"
         }
       ],
@@ -13737,11 +13737,11 @@
           "path": ".polyglot-pins.json"
         },
         {
-          "hash": "b58c785e79b22b58f2c7c481617e54127ea3796e6027f1d52f94f2c245a92f86",
+          "hash": "45dc57fc80d86e3dbaf501b3eae809ef734b47c57d0f2447857558f7dfd3f99d",
           "path": "CHANGELOG.md"
         },
         {
-          "hash": "ae27092d41395c8cabe45c246e7b73713253faf3f95808d16d2a83fe8905e7bf",
+          "hash": "2c12aed0033108a4d33d9d4ff7c08b5dbf6d70833c766dac2d6846cf95a82938",
           "path": "CONTRIBUTING.md"
         },
         {
@@ -13777,7 +13777,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "2eac301ff9c9d212781f37e2fc2be536a6dbcf698e2be88b98f4207accac9298",
+          "hash": "86304f9515f0eda95bbf655b81370292da7f68cade8b45189bdf277d0f8f96a0",
           "path": "README.md"
         },
         {
@@ -13793,7 +13793,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "39f3b1c5d9df7ec75daa69993fde78054a2c76ccc372167b191f93efb9ed6d0b",
+          "hash": "3042feac24360037c8f65c9d1c1385c3b9596c7cb63d9e4fe42d920b3043b865",
           "path": "SECURITY.md"
         },
         {
@@ -13821,11 +13821,11 @@
           "path": "model-families.yaml"
         },
         {
-          "hash": "950a8766aad138ad3938e2bff528eb53fe7ba45ef5dc6ab0b450a50f4bed7f2f",
+          "hash": "0d10663f9deaeb4d8a1a787ae92f91986a216b2ed0a55ab35e981142064a7b83",
           "path": "package.json"
         },
         {
-          "hash": "6b1bf88dcbbe4235c642a5532d98db6c43400227e55addd609d8bc993afbc6b6",
+          "hash": "bff114ba1e54bd4946e3a88ba4a739f7ced7c3e2ab9152609dab950b21dfb3ba",
           "path": "pnpm-lock.yaml"
         },
         {
@@ -22281,7 +22281,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 52,
+      "testedBy": 53,
       "unresolvedSites": 0
     },
     {
@@ -22482,6 +22482,73 @@
         {
           "hash": "972b73ee6a5d23716517097cf302339cee3ae9cfbb858333a38a2788971cb735",
           "path": "test/fixtures/sample-products/test-sdk/releases/vertex-sdk-0.2.0.md"
+        },
+        {
+          "hash": "fe6b977c3b3504883dcbe01b9adfc3d8b7a4dd00b72aace0839e5a145d51bdaa",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/screen.ts",
+            "src/extract.ts",
+            "src/products-config.ts",
+            "src/workspace.ts",
+            "src/query.ts",
+            "src/relevance.ts",
+            "src/errors.ts",
+            "test/helpers/temp-db.ts"
+          ],
+          "importsFiles": [
+            "src/errors.ts",
+            "src/extract.ts",
+            "src/products-config.ts",
+            "src/query.ts",
+            "src/relevance.ts",
+            "src/screen.ts",
+            "src/workspace.ts",
+            "test/helpers/temp-db.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "test/fuzz/invariants.fuzz.test.ts",
+          "testFramework": "vitest"
         },
         {
           "exports": [
@@ -25258,28 +25325,38 @@
       "usesWorkflowToken": false
     },
     {
-      "checksCount": 0,
+      "checksCount": 1,
       "commands": [
         {
           "dir": "",
-          "job": "release",
+          "job": "publish-npm",
           "programs": [
-            "npm"
+            "sed"
           ],
-          "step": "Install pnpm"
+          "step": "Strip _authToken from npmrc so OIDC can exchange"
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "publish-npm",
+          "programs": [
+            "echo",
+            "node",
+            "npm"
+          ],
+          "step": "Verify bundled npm supports OIDC trusted publishing (>= 11.5.0)"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
           "programs": [
             "echo",
             "node"
           ],
-          "step": "Verify tag matches package.json version"
+          "step": "Resolve and verify release tag matches package.json version"
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "publish-npm",
           "programs": [
             "pnpm"
           ],
@@ -25287,7 +25364,23 @@
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "publish-npm",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "Dependency audit"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "Typecheck"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
           "programs": [
             "pnpm"
           ],
@@ -25295,7 +25388,7 @@
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "publish-npm",
           "programs": [
             "pnpm"
           ],
@@ -25303,39 +25396,48 @@
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "publish-npm",
           "programs": [
-            "echo",
+            "cd",
+            "ls",
             "mkdir",
-            "npm",
-            "popd",
-            "pushd"
+            "pnpm",
+            "sha256sum"
           ],
-          "step": "Install npm >=11.5 in sandbox for OIDC trusted-publishing auth"
+          "step": "Pack tarball and compute checksums"
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "publish-npm",
           "programs": [
-            "npm"
+            "cp",
+            "echo",
+            "ls"
           ],
-          "step": "npm pack dry-run (verify shape)"
+          "step": "Stage Sigstore bundle alongside tarball"
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "publish-npm",
           "programs": [
+            "1",
+            "echo",
             "npm"
           ],
           "step": "Publish to npm with provenance (OIDC trusted publisher)"
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "create-draft-release",
           "programs": [
-            "gh"
+            "1",
+            "echo",
+            "gh",
+            "mktemp",
+            "node",
+            "rm"
           ],
-          "step": "Create GitHub Release"
+          "step": "Create draft GitHub Release with signed assets"
         }
       ],
       "elsewhere": [],
@@ -25343,7 +25445,7 @@
       "jobs": [
         {
           "basis": "declared",
-          "name": "release",
+          "name": "publish-npm",
           "runsOn": [
             {
               "labels": [
@@ -25360,13 +25462,29 @@
             {
               "ranges": [
                 {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "26.14.0",
+                  "range": "26.14.0"
                 }
               ],
               "step": "Setup Node",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "26.14.0"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "create-draft-release",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
             }
           ]
         }
@@ -25374,12 +25492,18 @@
       "landings": [],
       "mentions": [
         {
-          "job": "release",
+          "job": "create-draft-release",
+          "path": "CHANGELOG.md"
+        },
+        {
+          "job": "publish-npm",
           "path": "package.json"
         }
       ],
       "name": "Release",
       "permissions": [
+        "attestations:write",
+        "contents:read",
         "contents:write",
         "id-token:write"
       ],
@@ -25393,7 +25517,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 58
+          "files": 59
         },
         {
           "boundary": "scripts",
@@ -25408,20 +25532,36 @@
       "readers": [],
       "runs": [
         {
+          "directory": true,
+          "job": "publish-npm",
+          "matched": true,
+          "path": "src/",
+          "runKind": "checks",
+          "via": "tsc tsconfig.json"
+        },
+        {
           "built": true,
-          "job": "release",
+          "job": "publish-npm",
           "path": "src/cli.ts",
           "runKind": "executes"
         },
         {
           "built": true,
-          "job": "release",
+          "job": "publish-npm",
           "path": "src/mcp-server.ts",
           "runKind": "executes"
         },
         {
           "directory": true,
-          "job": "release",
+          "job": "publish-npm",
+          "matched": true,
+          "path": "test/fuzz/",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "directory": true,
+          "job": "publish-npm",
           "matched": true,
           "path": "test/integration/",
           "runKind": "executes",
@@ -25429,7 +25569,7 @@
         },
         {
           "directory": true,
-          "job": "release",
+          "job": "publish-npm",
           "matched": true,
           "path": "test/regression/",
           "runKind": "executes",
@@ -25437,17 +25577,15 @@
         },
         {
           "directory": true,
-          "job": "release",
+          "job": "publish-npm",
           "matched": true,
           "path": "test/unit/",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 5,
-      "secrets": [
-        "GITHUB_TOKEN"
-      ],
+      "runsCount": 7,
+      "secrets": [],
       "sends": {
         "deploysPages": false,
         "dispatchesTo": [],
@@ -25471,8 +25609,8 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 50,
-          "job": "release",
+          "files": 51,
+          "job": "publish-npm",
           "runner": "vitest",
           "step": "Run tests",
           "through": [
@@ -25492,8 +25630,12 @@
         }
       ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
-        "actions/setup-node"
+        "actions/download-artifact",
+        "actions/setup-node",
+        "actions/upload-artifact",
+        "pnpm/action-setup"
       ],
       "usesWorkflowToken": true
     },
@@ -25569,14 +25711,6 @@
     {
       "checksCount": 0,
       "commands": [
-        {
-          "dir": "",
-          "job": "sync",
-          "programs": [
-            "npm"
-          ],
-          "step": "Install pnpm"
-        },
         {
           "dir": "",
           "job": "sync",
@@ -25695,7 +25829,7 @@
                   "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
-              "step": "1",
+              "step": "2",
               "uses": "actions/setup-node",
               "version": "22"
             }
@@ -25798,7 +25932,8 @@
         "actions/cache",
         "actions/checkout",
         "actions/setup-node",
-        "nick-fields/retry"
+        "nick-fields/retry",
+        "pnpm/action-setup"
       ],
       "usesWorkflowToken": true
     },
@@ -25812,14 +25947,6 @@
             "npx"
           ],
           "step": "Atlas check"
-        },
-        {
-          "dir": "",
-          "job": "test",
-          "programs": [
-            "npm"
-          ],
-          "step": "Install pnpm"
         },
         {
           "dir": "",
@@ -25844,6 +25971,14 @@
             "pnpm"
           ],
           "step": "Typecheck"
+        },
+        {
+          "dir": "",
+          "job": "test",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "Build"
         },
         {
           "dir": "",
@@ -25880,7 +26015,7 @@
                   "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
-              "step": "1",
+              "step": "2",
               "uses": "actions/setup-node",
               "version": "22"
             }
@@ -25920,7 +26055,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 58
+          "files": 59
         },
         {
           "boundary": "scripts",
@@ -25941,6 +26076,26 @@
           "path": "src/",
           "runKind": "checks",
           "via": "tsc tsconfig.json"
+        },
+        {
+          "built": true,
+          "job": "test",
+          "path": "src/cli.ts",
+          "runKind": "executes"
+        },
+        {
+          "built": true,
+          "job": "test",
+          "path": "src/mcp-server.ts",
+          "runKind": "executes"
+        },
+        {
+          "directory": true,
+          "job": "test",
+          "matched": true,
+          "path": "test/fuzz/",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
         },
         {
           "directory": true,
@@ -25967,7 +26122,7 @@
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 4,
+      "runsCount": 7,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -25984,7 +26139,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 50,
+          "files": 51,
           "job": "test",
           "runner": "vitest",
           "step": "Run tests with coverage",
@@ -26020,7 +26175,8 @@
         "actions/download-artifact",
         "actions/setup-node",
         "actions/upload-artifact",
-        "codecov/codecov-action"
+        "codecov/codecov-action",
+        "pnpm/action-setup"
       ],
       "usesWorkflowToken": false
     },
@@ -26182,10 +26338,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "2d00d3bee0aef4a635000943531450e901907e9b",
-    "tracked": 3610
+    "commit": "210cf9d717784e515c02f2dae44d6b84b9c6b558",
+    "tracked": 3611
   },
   "landings": [
     {
@@ -26198,6 +26354,16 @@
         }
       ],
       "target": ".github/workflows/sync.yml",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
+        }
+      ],
+      "target": "CHANGELOG.md",
       "writers": []
     },
     {
@@ -26442,6 +26608,12 @@
     },
     {
       "readers": [
+        {
+          "by": "test/fuzz/invariants.fuzz.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
         {
           "by": "test/unit/relevance.test.ts",
           "call": "literal",
@@ -26787,7 +26959,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.2.2"
+      "version": "2.2.3"
     },
     {
       "name": "site",
@@ -26944,6 +27116,16 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
       "name": "playwright",
       "purl": "pkg:npm/playwright",
       "range": "^1.65.1",
@@ -27052,12 +27234,12 @@
       "name": "@mcptoolshop/claude-synergy",
       "purl": "pkg:npm/%40mcptoolshop/claude-synergy",
       "repository": "https://github.com/mcp-tool-shop-org/claude-synergy",
-      "version": "2.2.2"
+      "version": "2.2.3"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 89,
+  "testFiles": 90,
   "testsLeftOut": [
     {
       "config": "vitest.config.ts",

@@ -43,16 +43,23 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 0,
+      "changed": 10,
       "moved": 0,
-      "parts": 0,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "Release Binaries no longer starts when a release is published.",
+        "subjects": [
+          ".github/workflows/release-binaries.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-07; no file changed.",
+        "sentence": "10 files changed content, across 4 parts.",
         "subjects": []
       }
     ],
@@ -60,7 +67,7 @@
       "commit": "712ede44f373bdffbd8dec9825fe9b41268209b0",
       "generatedAt": "2026-12-07T18:17:19.311Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
@@ -76,30 +83,15 @@
         "xrpl_lab"
       ],
       "relation": "none",
-      "shared": 6
-    },
-    {
-      "a": "xrpl_lab/api/routes.py",
-      "b": "xrpl_lab/state.py",
-      "either": 8,
-      "partLabels": [
-        "xrpl_lab",
-        "xrpl_lab"
-      ],
-      "parts": [
-        "xrpl_lab",
-        "xrpl_lab"
-      ],
-      "relation": "inside",
-      "shared": 5
+      "shared": 7
     }
   ],
   "changesTogetherNote": [
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "74550a2cd138da126dcfc1912cd8bcb30c0c88eb",
+  "commit": "4d6f05b25a2188789fe004de1f4f9ca6412f7ff7",
   "defaultBranch": "main",
   "derived": "10 parts, mostly Python (241 files), Astro (13), TypeScript (8), CSS (4), shell (3), JavaScript (2) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 4 parts. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run xrpl-lab.",
   "doors": [
@@ -240,12 +232,10 @@
       "runsCount": 0,
       "runsMore": 0,
       "sends": [
-        "creates a GitHub release",
         "builds xrpl_lab/__main__.py into binaries for linux-x64 and win-x64 and uploads them to the release"
       ],
       "stages": [],
       "triggers": [
-        "when a release is published",
         "on a `workflow_call` event",
         "or by hand"
       ]
@@ -394,9 +384,9 @@
       "to": "xrpl_lab"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T19:04:52.210Z",
+  "generatedAt": "2026-12-15T01:18:16.942Z",
   "limits": [
     "1 import could not be resolved: `tests/test_product_smoke.py` imports a path built at run time.",
     "3 writes and 6 reads use paths built at run time and are not named here.",

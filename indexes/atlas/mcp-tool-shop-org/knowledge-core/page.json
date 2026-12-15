@@ -19,9 +19,9 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 0,
+      "changed": 1,
       "moved": 0,
       "parts": 1,
       "removed": 0,
@@ -29,38 +29,32 @@
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 12 * * 2`), Tuesday at 12:41 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added, across 1 part.",
+        "sentence": "Nothing structural changed since 2026-12-08; 1 file changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "82bd2a986dc04d1fcd267d24c21678641a8d45b6",
-      "generatedAt": "2026-12-05T19:00:29.683Z"
+      "commit": "2d6416f7669522c64117e8a90811d20fac87f43c",
+      "generatedAt": "2026-12-08T15:37:22.794Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "2d6416f7669522c64117e8a90811d20fac87f43c",
+  "commit": "2a0febdd77746f3431c62e7a74d24f6ab9b52837",
   "defaultBranch": "main",
-  "derived": "6 parts, mostly TypeScript (17 files), CSS (2), Astro (1) and JavaScript (1). Work enters through 4 doors; the busiest is CI, which reaches 2 parts. It deploys a site to GitHub Pages.",
+  "derived": "6 parts, mostly TypeScript (18 files), CSS (2), Astro (1) and JavaScript (1). Work enters through 4 doors; the busiest is CI, which reaches 2 parts. It deploys a site to GitHub Pages.",
   "doors": [
     {
-      "checks": [
+      "builds": [
         "src/"
       ],
-      "checksCount": 1,
+      "checks": [],
+      "checksCount": 0,
       "checksMore": 0,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
@@ -76,7 +70,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 2
+          "files": 3
         }
       ],
       "runs": [
@@ -180,9 +174,9 @@
   "duplicatesLead": null,
   "duplicatesNote": [],
   "edges": [],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T18:52:05.318Z",
+  "generatedAt": "2026-12-15T01:03:27.725Z",
   "limits": [
     "6 reads go to a path their caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
@@ -200,18 +194,18 @@
   "readers": [],
   "repo": "mcp-tool-shop-org/knowledge-core",
   "sequences": [],
-  "startDoor": "package.json#@roleos/knowledge-core",
+  "startDoor": ".github/workflows/ci.yml",
   "startHere": [
+    ".github/workflows/ci.yml",
     "src/index.ts",
     "src/validate.ts",
     "src/types.ts"
   ],
-  "startReason": "This path follows @roleos/knowledge-core (the package's entry, not published from here) from its entry, since CI runs only tests and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 4,
+  "testFiles": 5,
   "testedBy": {
-    "src": 2
+    "src": 3
   },
   "testedCodeParts": 1,
   "unnamedWrites": 0,

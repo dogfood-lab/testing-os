@@ -1,19 +1,18 @@
 # blindpanel: how it works
 
-Mapped at 2026-12-07 from commit f540173 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 5577d98 by Atlas 1.29.0.
 
 ## What this is
 
-7 parts, mostly Python (15 files), CSS (1), HTML (1), JavaScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 3 parts. People run blindpanel, blindpanel-build-cosmos3, blindpanel-composition-divergence, blindpanel-leak-guard and blindpanel-unblind.
+8 parts, mostly Python (18 files), CSS (1), HTML (1), JavaScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 4 parts. People run blindpanel, blindpanel-build-cosmos3, blindpanel-composition-divergence, blindpanel-leak-guard and blindpanel-unblind.
 
-## What changed since 2026-12-05 (5601879)
+## What changed since 2026-12-08 (f540173)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 8 * * 4`), Thursday at 08:37 UTC; or by hand. It runs no file this map can see.
-- 1 file added, across 1 part.
+Nothing structural changed since 2026-12-08; 1 file changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push to main touching 8 paths; or by hand. Runs blindpanel/leak_guard.py, scripts/verify.sh and tests/; checks blindpanel/ and scripts/.
+1. **CI.** On a pull request; on a push to main touching 10 paths; or by hand. Runs blindpanel/leak_guard.py and tests/; checks blindpanel/, fuzz/ and scripts/.
 2. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 8 * * 4`), Thursday at 08:37 UTC; or by hand. Runs no file this map can see.
 3. **blindpanel** (a command people run). Runs blindpanel/server.py.
 4. **blindpanel-build-cosmos3** (a command people run). Runs blindpanel/cosmos3_study.py.
@@ -23,7 +22,7 @@ Mapped at 2026-12-07 from commit f540173 by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs blindpanel/leak_guard.py in blindpanel, scripts/verify.sh in scripts and tests/ in tests; it checks blindpanel/ in blindpanel and scripts/ in scripts.
+1. The workflow runs blindpanel/leak_guard.py in blindpanel and tests/ in tests; it checks blindpanel/ in blindpanel, fuzz/ in fuzz and scripts/ in scripts.
 2. It writes to docs/screenshots/block1-mock-clips-*-*x*.png, docs/screenshots/block2-card-mock-clips-*x*.png and docs/screenshots/mock_manifest.json.
 3. It uploads coverage to Codecov.
 
@@ -47,7 +46,8 @@ Mapped at 2026-12-07 from commit f540173 by Atlas 1.28.0.
 
 ## What breaks what
 
-- **blindpanel** is imported by 1 part (scripts), and by 1 more only from tests; it sits on the path of 6 doors.
+- **blindpanel** is imported by 2 parts (fuzz, scripts), and by 1 more only from tests; it sits on the path of 6 doors.
+- **fuzz** is imported only from tests, by 1 part (tests), and sits on the path of 1 door.
 
 ## What tends to change together
 

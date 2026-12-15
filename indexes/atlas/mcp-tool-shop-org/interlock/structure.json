@@ -21,7 +21,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "c7ffd0b8cdef37422255e512d8142c601c13a3d64f413844c048b052adc76f3d",
+          "hash": "26463f0318388cb2055adab29096c6117cefbb2c87c27bebd07fd14eb5a0991a",
           "path": ".github/workflows/release.yml"
         },
         {
@@ -584,7 +584,7 @@
           "path": ".python-version"
         },
         {
-          "hash": "b1a5e637227885e4dcad229f03cb0f8cb03281e4484f8a77f4b4815011db69cd",
+          "hash": "f984c0df804150af5e7e2ee01a66480e561be01d9bf6d4316577fa39c177d56c",
           "path": "CHANGELOG.md"
         },
         {
@@ -620,7 +620,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "fd28d74f992e6ce3e09c15d5a042b0a9f59f1114ee357ba1e4314d25ff66321c",
+          "hash": "0854b1e0a7ebb18048c7578eefbb229cf2e86557bc45190d8b6984b05d1ff2c1",
           "path": "README.md"
         },
         {
@@ -648,11 +648,11 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "82c3d233c58984224e6dd1c96d3b08da0e9acfd18a7c939d6608f8162a8c8eeb",
+          "hash": "e10ca38f89eac3e1bc9dc0cf8e306d49a45b850e6695062985d3b85b2da5c1bc",
           "path": "pyproject.toml"
         },
         {
-          "hash": "ec20964a2ecb0d4dced50dcba025af742a402cdc3d097900460fd7f3b2828e1d",
+          "hash": "4e30d35c3015931573c834d1c1f26922691cbb8a5455060ce95ac95d99a47591",
           "path": "uv.lock"
         },
         {
@@ -882,7 +882,7 @@
       "files": [
         {
           "constantOnly": true,
-          "hash": "a6a44af98fc4ae8b20dfe46bcb31c2656f35dfb8d8f4a28d7633b283b64e0486",
+          "hash": "4dd07004a0bdaa8e0b4e353bcbea4795fadbb4ec8359333dfe43baef11d8217b",
           "path": "src/interlock/__init__.py"
         },
         {
@@ -17393,11 +17393,13 @@
         },
         {
           "dir": "",
-          "job": "upload",
+          "job": "release",
           "programs": [
+            "1",
+            "echo",
             "gh"
           ],
-          "step": "Attach the wheel and the sdist"
+          "step": "Create and seal immutable GitHub Release"
         }
       ],
       "elsewhere": [],
@@ -17450,7 +17452,7 @@
         },
         {
           "basis": "declared",
-          "name": "upload",
+          "name": "release",
           "runsOn": [
             {
               "labels": [
@@ -17501,8 +17503,7 @@
       "secrets": [],
       "sends": {
         "assets": [
-          "file:dist/*.tar.gz",
-          "file:dist/*.whl"
+          "file:dist/*"
         ],
         "deploysPages": false,
         "dispatchesTo": [],
@@ -17513,14 +17514,14 @@
         "publishesTo": [
           "pypi"
         ],
-        "releases": false
+        "releases": true
       },
       "stages": [],
       "triggers": [
         {
-          "event": "release",
-          "types": [
-            "published"
+          "event": "push",
+          "tags": [
+            "v*"
           ]
         },
         {
@@ -17665,9 +17666,9 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "909c9561be6b2159ac746f37f713f1ee408255fe",
+    "commit": "110aa1e24dfc9eeea2eb13719a69bfc51350a00f",
     "tracked": 320
   },
   "landings": [
@@ -18811,7 +18812,7 @@
       "path": "site/src/content/docs/handbook/getting-started.md"
     },
     {
-      "hash": "997a10cbd33ab29bce7b258a83c5cec082c2d6c7c4555a291b71e1abbd4a9f11",
+      "hash": "a1cf84e26d74622d8d7a1f0f9c52bbfbb7d4569c93c98facc6a52d9f9acf62f5",
       "path": "site/src/content/docs/handbook/index.md"
     },
     {
@@ -18928,7 +18929,7 @@
     },
     {
       "constantOnly": true,
-      "hash": "846b5f2780a7a364b12562e607359657d1c6b3fc5f0407b48d5c53c6b07a6af6",
+      "hash": "64727034f09e1172c93bf564a649b461d79e3701bb243a5608af832a841849d9",
       "importNames": [
         {
           "form": "import",

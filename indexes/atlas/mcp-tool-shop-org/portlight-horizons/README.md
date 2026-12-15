@@ -1,22 +1,25 @@
 # portlight-horizons: how it works
 
-Mapped at 2026-12-07 from commit 7d88a8b by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit e69eda6 by Atlas 1.29.0.
 
 ## What this is
 
-9 parts, mostly GDScript (17 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 4 doors; CI and the game each reach 2 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run the game.
+9 parts, mostly GDScript (17 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 5 doors; CI and the game each reach 2 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run the game.
 
 ## What changed since 2026-12-06 (fc35e6b)
 
+- CI's pull request trigger no longer names `**/*.md` and `docs/**`.
+- CodeQL (.github/workflows/codeql.yml) is a new door. It starts on a pull request to main; on a push to main; on a schedule (`23 14 * * 1`), Monday at 14:23 UTC; or by hand. It runs no file this map can see.
 - OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 21 * * 3`), Wednesday at 21:23 UTC; or by hand. It runs no file this map can see.
-- 1 file added, across 1 part.
+- 5 files added and 5 changed content, across 3 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request except when only **/*.md or docs/** change; on a push to main except when only **/*.md or docs/** change; or by hand. Runs scripts/verify.sh, site/astro.config.mjs and site/src/.
+1. **CI.** On a pull request; on a push to main except when only **/*.md or docs/** change; or by hand. Runs scripts/verify.sh, site/astro.config.mjs and site/src/.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 21 * * 3`), Wednesday at 21:23 UTC; or by hand. Runs no file this map can see.
-4. **the game** (what Godot runs). Starts scenes/main_sea.tscn.
+3. **CodeQL.** On a pull request to main; on a push to main; on a schedule (`23 14 * * 1`), Monday at 14:23 UTC; or by hand. Runs no file this map can see.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 21 * * 3`), Wednesday at 21:23 UTC; or by hand. Runs no file this map can see.
+5. **the game** (what Godot runs). Starts scenes/main_sea.tscn.
 
 ## What happens through CI
 
@@ -29,6 +32,8 @@ CI writes nothing this map can see.
 ## The other doors
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**CodeQL** runs no file this map can see and scans code with CodeQL.
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 

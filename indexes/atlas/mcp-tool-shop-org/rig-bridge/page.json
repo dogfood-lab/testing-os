@@ -18,11 +18,11 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 4,
       "assigned": 0,
-      "changed": 5,
+      "changed": 13,
       "moved": 0,
-      "parts": 2,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
@@ -74,12 +74,20 @@
       },
       {
         "kind": "door",
-        "sentence": "And 1 more change to a door.",
+        "sentence": "And 2 more changes to doors.",
         "subjects": []
       },
       {
+        "kind": "landing",
+        "sentence": "site/ is now read by CONTRIBUTING.md.",
+        "subjects": [
+          "site/",
+          "CONTRIBUTING.md"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "2 files added and 5 changed content, across 2 parts.",
+        "sentence": "4 files added and 13 changed content, across 3 parts.",
         "subjects": []
       }
     ],
@@ -94,9 +102,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "90e05b79ed314f3bfbeefcbc56f98177f40e121d",
+  "commit": "291ded7557d73d4a869353355cece46da4469492",
   "defaultBranch": "main",
-  "derived": "6 parts, mostly TypeScript (48 files), CSS (2), Astro (1) and JavaScript (1). Work enters through 5 doors; Deploy site to GitHub Pages, ci, Release and rig-bridge each reach 1 part, and Deploy site to GitHub Pages is followed because it comes first by name. It publishes to npm. It deploys a site to GitHub Pages. People run rig-bridge.",
+  "derived": "6 parts, mostly TypeScript (49 files), CSS (2), Astro (1) and JavaScript (1). Work enters through 5 doors; Deploy site to GitHub Pages, ci, Release and rig-bridge each reach 1 part, and Deploy site to GitHub Pages is followed because it comes first by name. It publishes to npm. It deploys a site to GitHub Pages. People run rig-bridge.",
   "doors": [
     {
       "checks": [],
@@ -149,7 +157,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 46
+          "files": 47
         }
       ],
       "runs": [
@@ -186,7 +194,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 46
+          "files": 47
         }
       ],
       "runs": [
@@ -214,10 +222,11 @@
         "src/engine/threads.test.ts",
         "src/engine/validate-file.test.ts",
         "src/engine/verify-hash.test.ts",
+        "src/fuzz.test.ts",
         "src/smoke.test.ts"
       ],
-      "runsCount": 25,
-      "runsMore": 22,
+      "runsCount": 26,
+      "runsMore": 23,
       "sends": [
         "publishes to npm",
         "creates a GitHub release"
@@ -285,9 +294,9 @@
   "duplicatesLead": null,
   "duplicatesNote": [],
   "edges": [],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T18:58:16.170Z",
+  "generatedAt": "2026-12-15T01:10:15.720Z",
   "limits": [
     "9 writes and 46 reads go to a path their caller passes, not to this repository.",
     "2 commands are built at run time and not followed.",
@@ -337,9 +346,9 @@
   "startReason": "This path follows ci, since Deploy site to GitHub Pages runs no file that leads on into code this map can follow.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 24,
+  "testFiles": 25,
   "testedBy": {
-    "src": 24
+    "src": 25
   },
   "testedCodeParts": 1,
   "unnamedWrites": 0,

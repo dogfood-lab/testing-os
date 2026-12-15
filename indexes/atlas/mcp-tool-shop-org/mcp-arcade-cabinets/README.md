@@ -1,21 +1,22 @@
 # mcp-arcade-cabinets: how it works
 
-Mapped at 2026-12-07 from commit e7caa4d by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit ec80492 by Atlas 1.29.0.
 
 ## What this is
 
-16 parts, mostly TypeScript (186 files), JavaScript (25), Python (6), Astro (2), CSS (2) and HTML (1). Work enters through 7 doors; the busiest is CI, which reaches 12 parts. It publishes @mcptoolshop/ghost-on-the-menu (packages/launcher) and @mcptoolshop/vibe-typer (packages/launcher-vibe-typer) to npm. It deploys a site to GitHub Pages. People run ghost-on-the-menu and vibe-typer.
+16 parts, mostly TypeScript (189 files), JavaScript (25), Python (6), Astro (2), CSS (2) and HTML (1). Work enters through 7 doors; the busiest is CI, which reaches 12 parts. It publishes @mcptoolshop/ghost-on-the-menu (packages/launcher) and @mcptoolshop/vibe-typer (packages/launcher-vibe-typer) to npm. It deploys a site to GitHub Pages. People run ghost-on-the-menu and vibe-typer.
 
 ## What changed since 2026-12-05 (c072c59)
 
 - OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 8 * * 5`), Friday at 08:37 UTC; or by hand. It runs no file this map can see.
-- 1 file added and 17 changed content, across 11 parts.
+- fixtures/tapes/naive-ndjson.tape.json is now also read by packages/tape-core/test/fuzz.test.ts.
+- 6 files added and 24 changed content, across 11 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request touching 23 paths; on a push to main touching 23 paths; or by hand. Runs packages/launcher-vibe-typer/scripts/build.mjs, packages/launcher-vibe-typer/src/cli.ts, packages/launcher/scripts/build.mjs and 105 more; checks catalog/server.vibe.yaml, catalog/server.yaml, packages/compact/src/play.ts and 206 more; packs apps/cabinets/package.json, fixtures/tapes/, package.json and 77 more into an image.
-2. **Site.** On a pull request touching 15 paths; on a push to main touching 15 paths; or by hand. Runs apps/cabinets/src/, apps/cabinets/vite.config.ts, site/astro.config.mjs and 2 more. On main, it also runs scripts/play.mjs, apps/cabinets/test/, packages/cabinet-server/test/ and 54 more; checks packages/cabinet-server/src/index.ts, packages/cabinet-server/src/server-vibe.ts, packages/cabinet-server/src/server.ts and 208 more.
-3. **Publish.** When a release is published; or by hand. Runs packages/launcher-vibe-typer/scripts/build.mjs, packages/launcher/scripts/build.mjs, scripts/play.mjs and 102 more; checks package.json, packages/cabinet-server/src/index.ts, packages/cabinet-server/src/server-vibe.ts and 209 more.
+1. **CI.** On a pull request touching 23 paths; on a push to main touching 23 paths; or by hand. Runs packages/launcher-vibe-typer/scripts/build.mjs, packages/launcher-vibe-typer/src/cli.ts, packages/launcher/scripts/build.mjs and 108 more; checks catalog/server.vibe.yaml, catalog/server.yaml, packages/compact/src/play.ts and 209 more; packs apps/cabinets/package.json, fixtures/tapes/, package.json and 77 more into an image.
+2. **Site.** On a pull request touching 15 paths; on a push to main touching 15 paths; or by hand. Runs apps/cabinets/src/, apps/cabinets/vite.config.ts, site/astro.config.mjs and 2 more. On main, it also runs scripts/play.mjs, apps/cabinets/test/, packages/cabinet-server/test/ and 56 more; checks packages/cabinet-server/src/index.ts, packages/cabinet-server/src/server-vibe.ts, packages/cabinet-server/src/server.ts and 211 more.
+3. **Publish.** When a release is published; or by hand. Runs packages/launcher-vibe-typer/scripts/build.mjs, packages/launcher/scripts/build.mjs, scripts/play.mjs and 105 more; checks package.json, packages/cabinet-server/src/index.ts, packages/cabinet-server/src/server-vibe.ts and 212 more.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 8 * * 5`), Friday at 08:37 UTC; or by hand. Runs no file this map can see.
 5. **cabinet-server** (a command bundled into @mcptoolshop/ghost-on-the-menu). Runs packages/cabinet-server/src/server.ts.
 6. **vibe-typer** (a command people run). Runs packages/launcher-vibe-typer/src/cli.ts.
@@ -23,7 +24,7 @@ Mapped at 2026-12-07 from commit e7caa4d by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs packages/launcher/scripts/build.mjs, packages/launcher/src/cli.ts and packages/launcher/test/ in launcher, packages/launcher-vibe-typer/scripts/build.mjs, packages/launcher-vibe-typer/src/cli.ts and packages/launcher-vibe-typer/test/ in launcher-vibe-typer, scripts/play.mjs and scripts/test/ in scripts, packages/cabinet-server/test/ in cabinet-server, apps/cabinets/src/, apps/cabinets/test/ and apps/cabinets/vite.config.ts in cabinets, and 44 files in 5 more parts; it checks catalog/server.vibe.yaml and catalog/server.yaml in catalog, packages/compact/src/play.ts in compact, voice/worker.py in voice, apps/ in cabinets, eslint.config.js and vitest.config.ts in the repository root, and 164 files in 2 more places; it packs 29 files in cabinet-server, apps/cabinets/package.json in cabinets, packages/compact/package.json in compact, 15 files in ghost-on-the-menu, packages/launcher/package.json in launcher, and 30 files in 5 more parts into an image.
+1. The workflow runs packages/launcher/scripts/build.mjs, packages/launcher/src/cli.ts and packages/launcher/test/ in launcher, packages/launcher-vibe-typer/scripts/build.mjs, packages/launcher-vibe-typer/src/cli.ts and packages/launcher-vibe-typer/test/ in launcher-vibe-typer, scripts/play.mjs and scripts/test/ in scripts, packages/cabinet-server/test/ in cabinet-server, apps/cabinets/src/, apps/cabinets/test/ and apps/cabinets/vite.config.ts in cabinets, and 45 files in 5 more parts; it checks catalog/server.vibe.yaml and catalog/server.yaml in catalog, packages/compact/src/play.ts in compact, voice/worker.py in voice, apps/ in cabinets, eslint.config.js and vitest.config.ts in the repository root, and 167 files in 2 more places; it packs 29 files in cabinet-server, apps/cabinets/package.json in cabinets, packages/compact/package.json in compact, 15 files in ghost-on-the-menu, packages/launcher/package.json in launcher, and 30 files in 5 more parts into an image.
    1. Inside packages/launcher-vibe-typer/src/cli.ts, `main` does, in order: `core.ts` (launcher, 5 steps).
    2. Or, when `old`, `main` does `sayAll` (launcher) instead.
    3. Or, when `args.mode === 'version'`, `main` does `core.ts` (launcher, 3 steps) instead.
@@ -44,9 +45,9 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Site** runs apps/cabinets/src/, apps/cabinets/vite.config.ts, site/astro.config.mjs and 2 more, runs scripts/play.mjs, apps/cabinets/test/, packages/cabinet-server/test/ and 54 more and checks packages/cabinet-server/src/index.ts, packages/cabinet-server/src/server-vibe.ts, packages/cabinet-server/src/server.ts and 208 more on main, changes other repositories through the GitHub API, and deploys the site on main.
+**Site** runs apps/cabinets/src/, apps/cabinets/vite.config.ts, site/astro.config.mjs and 2 more, runs scripts/play.mjs, apps/cabinets/test/, packages/cabinet-server/test/ and 56 more and checks packages/cabinet-server/src/index.ts, packages/cabinet-server/src/server-vibe.ts, packages/cabinet-server/src/server.ts and 211 more on main, changes other repositories through the GitHub API, and deploys the site on main.
 
-**Publish** runs packages/launcher-vibe-typer/scripts/build.mjs, packages/launcher/scripts/build.mjs, scripts/play.mjs and 102 more, checks package.json, packages/cabinet-server/src/index.ts, packages/cabinet-server/src/server-vibe.ts and 209 more, changes other repositories through the GitHub API, and publishes @mcptoolshop/ghost-on-the-menu (packages/launcher) and @mcptoolshop/vibe-typer (packages/launcher-vibe-typer) to npm (on a run by hand, only with dry_run false).
+**Publish** runs packages/launcher-vibe-typer/scripts/build.mjs, packages/launcher/scripts/build.mjs, scripts/play.mjs and 105 more, checks package.json, packages/cabinet-server/src/index.ts, packages/cabinet-server/src/server-vibe.ts and 212 more, changes other repositories through the GitHub API, and publishes @mcptoolshop/ghost-on-the-menu (packages/launcher) and @mcptoolshop/vibe-typer (packages/launcher-vibe-typer) to npm (on a run by hand, only with dry_run false).
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
@@ -76,7 +77,7 @@ CI writes nothing this map can see.
 
 5 files changed together with their own tests, as expected.
 
-Window: 180 days; a pair counts from 10 shared commits, since 38 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do.
+Window: 180 days; a pair counts from 10 shared commits, since 39 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do.
 
 ## What no test touches
 

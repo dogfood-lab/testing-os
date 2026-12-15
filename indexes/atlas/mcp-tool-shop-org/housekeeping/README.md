@@ -1,22 +1,21 @@
 # housekeeping: how it works
 
-Mapped at 2026-12-07 from commit 714aa77 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 9034b1f by Atlas 1.29.0.
 
 ## What this is
 
 An operational-health warehouse for a GitHub organization: one sweep into SQLite, audited against written rules. (written by a person)
 
-6 parts, mostly JavaScript (48 files), CSS (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run hk and hk-mcp.
+6 parts, mostly JavaScript (50 files), CSS (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run hk and hk-mcp.
 
-## What changed since 2026-12-06 (a4d9f2a)
+## What changed since 2026-12-08 (714aa77)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 22 * * 6`), Saturday at 22:37 UTC; or by hand. It runs no file this map can see.
-- 1 file added, across 1 part.
+Nothing structural changed since 2026-12-08; 7 files changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request to main touching 6 paths; on a push to main touching 6 paths; or by hand. Runs test/.
-2. **Release.** When a release is published; or by hand. Runs test/.
+1. **CI.** On a pull request to main touching 7 paths; on a push to main touching 7 paths; or by hand. Runs test/actions-cost.test.mjs, test/atlas-cli.test.mjs, test/atlas-map.test.mjs and 29 more; checks eslint.config.mjs, src/ and test/.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs src/cli.mjs, test/actions-cost.test.mjs, test/atlas-cli.test.mjs and 30 more; checks eslint.config.mjs, src/ and test/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 22 * * 6`), Saturday at 22:37 UTC; or by hand. Runs no file this map can see.
 5. **hk** (a command people run). Runs src/cli.mjs.
@@ -24,8 +23,7 @@ An operational-health warehouse for a GitHub organization: one sweep into SQLite
 
 ## What happens through CI
 
-1. The workflow runs test/ in test.
-2. That reaches src (15 files).
+1. The workflow runs 32 files in test; it checks eslint.config.mjs in the repository root, src/ in src and test/ in test.
 
 ## Who reads the results
 
@@ -33,7 +31,7 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Release** runs test/, reaches src, and publishes to npm on a release event.
+**Release** runs src/cli.mjs, test/actions-cost.test.mjs, test/atlas-cli.test.mjs and 30 more, checks eslint.config.mjs, src/ and test/, publishes to npm, creates a GitHub release, and uploads release-assets/* and files named at run time to the release.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
@@ -46,13 +44,16 @@ CI writes nothing this map can see.
 ## What breaks what
 
 - **src** is imported only from tests, by 1 part (test), and sits on the path of 4 doors.
+- **the repository root** is imported by no other part and sits on the path of 2 doors.
 - **test** is imported by no other part and sits on the path of 2 doors.
 
 ## What tends to change together
 
-No two source files changed together often enough to name.
+- **src/load.mjs** and **src/workflow-risks.mjs** changed together in 4 of 7 commits, inside the src part.
 
-Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
+Confidence is low: fewer than 25 source files reach 10 revisions in the window.
+
+Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
@@ -78,7 +79,7 @@ People write .github/, the repository root, rules/ and site/; 3 writes with path
 
 src/cli.mjs → src/log.mjs → src/errors.mjs
 
-Read those in order to follow one run of hk end to end. This path follows hk (a command people run) from its entry, since CI runs only tests.
+Read those in order to follow one run of hk end to end. This path follows hk (a command people run) from its entry, since CI runs only tests and checks.
 
 ## What this map cannot see
 
@@ -87,6 +88,6 @@ Read those in order to follow one run of hk end to end. This path follows hk (a 
 - 2 reads go to the directory the command is run in (package-lock.json and rules/), not to this repository.
 - 1 write goes to a temporary directory, not to this repository.
 - 6 commands are built at run time and not followed, 1 of them in tests.
-- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
+- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

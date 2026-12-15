@@ -1,21 +1,24 @@
 # loadout-os: how it works
 
-Mapped at 2026-12-07 from commit 18b1f61 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 534ce4f by Atlas 1.29.0.
 
 ## What this is
 
-9 parts, mostly Markdown (236 files); code in TypeScript (91), CSS (8), JavaScript (7), Astro (4) and PowerShell (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It publishes @mcptoolshop/loadout-os to npm. It deploys a site to GitHub Pages. People run ai-loadout, claude-memories, claude-rules and loadout-os.
+9 parts, mostly Markdown (237 files); code in TypeScript (95), CSS (8), JavaScript (7), Astro (4) and PowerShell (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It publishes @mcptoolshop/loadout-os to npm. It deploys a site to GitHub Pages. People run ai-loadout, claude-memories, claude-rules and loadout-os.
 
 ## What changed since 2026-12-05 (8e9a4c5)
 
+- CI's pull request trigger no longer names `.github/workflows/**`, `apps/**`, `atlas/**`, `codecov.yml`, `package-lock.json`, `package.json`, `packages/**`, `site/**` and `tsconfig.base.json`.
+- CI now also runs packages/cli/src/tests/fuzz.test.ts.
 - Release now also starts by hand.
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 9 * * 6`), Saturday at 09:41 UTC; or by hand. It runs no file this map can see.
-- 1 file added and 4 changed content, across 2 parts.
+- And 2 more changes to doors.
+- site/ is now also read by CONTRIBUTING.md.
+- 7 files added and 16 changed content, across 6 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request touching 9 paths; on a push to main touching 9 paths; or by hand. Runs apps/hook/esbuild.config.mjs, packages/cli/src/tests/console.test.ts, packages/cli/src/tests/dispatch.test.ts and 35 more; builds packages/cli/src/, packages/kernel/src/, packages/memories/src/ and 17 more. On a push to main, it also runs site/astro.config.mjs and site/src/.
-2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs apps/hook/esbuild.config.mjs, packages/cli/esbuild.config.mjs, packages/cli/src/tests/console.test.ts and 36 more; builds packages/cli/src/, packages/kernel/src/, packages/memories/src/ and 17 more.
+1. **CI.** On a pull request; on a push to main touching 9 paths; or by hand. Runs apps/hook/esbuild.config.mjs, packages/cli/src/tests/console.test.ts, packages/cli/src/tests/dispatch.test.ts and 39 more; builds packages/cli/src/, packages/kernel/src/, packages/memories/src/ and 18 more. On a push to main, it also runs site/astro.config.mjs and site/src/.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs apps/hook/esbuild.config.mjs, packages/cli/esbuild.config.mjs, packages/cli/src/tests/console.test.ts and 40 more; builds packages/cli/src/, packages/kernel/src/, packages/memories/src/ and 18 more.
 3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 9 * * 6`), Saturday at 09:41 UTC; or by hand. Runs no file this map can see.
 4. **claude-memories** (a command people run). Runs packages/memories/src/cli.ts.
 5. **claude-rules** (a command people run). Runs packages/rules/src/cli.ts.
@@ -24,7 +27,7 @@ Mapped at 2026-12-07 from commit 18b1f61 by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs 11 files in cli, apps/hook/esbuild.config.mjs in hook, packages/kernel/src/tests/ in kernel, packages/memories/src/tests/ in memories, and packages/rules/src/tests/ in rules; it builds packages/cli/src/ in cli, packages/kernel/src/ in kernel, packages/memories/src/ in memories and packages/rules/src/ in rules.
+1. The workflow runs 12 files in cli, apps/hook/esbuild.config.mjs in hook, packages/kernel/src/tests/ in kernel, packages/memories/src/tests/ in memories, and packages/rules/src/tests/ in rules; it builds packages/cli/src/ in cli, packages/kernel/src/ in kernel, packages/memories/src/ in memories and packages/rules/src/ in rules.
 2. On a push to main, it also runs site/astro.config.mjs and site/src/.
 3. It writes to .claude/loadout/, which is not tracked.
 4. It uploads coverage to Codecov.
@@ -36,7 +39,7 @@ CI writes only to .claude/loadout/, which is not tracked.
 
 ## The other doors
 
-**Release** runs apps/hook/esbuild.config.mjs, packages/cli/esbuild.config.mjs, packages/cli/src/tests/console.test.ts and 36 more, builds packages/cli/src/, packages/kernel/src/, packages/memories/src/ and 17 more, writes to .claude/loadout/, which is not tracked, publishes @mcptoolshop/loadout-os to npm, and creates a GitHub release.
+**Release** runs apps/hook/esbuild.config.mjs, packages/cli/esbuild.config.mjs, packages/cli/src/tests/console.test.ts and 40 more, builds packages/cli/src/, packages/kernel/src/, packages/memories/src/ and 18 more, writes to .claude/loadout/, which is not tracked, uploads dist-tarballs/* and files named at run time to the release, and publishes @mcptoolshop/loadout-os to npm and creates a GitHub release (on a run by hand, only with dry_run false).
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
@@ -58,17 +61,17 @@ CI writes only to .claude/loadout/, which is not tracked.
 
 ## What tends to change together
 
-- **packages/cli/src/pretool-rules.ts** and **packages/cli/src/tests/pretool.test.ts** changed together in 6 of 7 commits, inside the cli part.
-- **packages/cli/src/cli.ts** and **packages/cli/src/doctor.ts** changed together in 6 of 9 commits, inside the cli part.
-- **packages/cli/src/doctor.ts** and **packages/cli/src/help.ts** changed together in 6 of 9 commits, inside the cli part.
-- **packages/cli/src/cli.ts** and **packages/cli/src/help.ts** changed together in 6 of 10 commits, inside the cli part.
-- **packages/cli/src/cli.ts** and **packages/cli/src/tests/doctor.test.ts** changed together in 6 of 10 commits, inside the cli part.
+- **packages/cli/src/doctor.ts** and **packages/cli/src/help.ts** changed together in 6 of 7 commits, inside the cli part.
+- **packages/cli/src/cli.ts** and **packages/cli/src/doctor.ts** changed together in 5 of 6 commits, inside the cli part.
+- **packages/cli/src/help.ts** and **packages/cli/src/tests/doctor.test.ts** changed together in 6 of 8 commits, inside the cli part.
+- **packages/cli/src/pretool-rules.ts** and **packages/cli/src/tests/pretool.test.ts** changed together in 6 of 8 commits, inside the cli part.
+- **packages/cli/src/cli.ts** and **packages/cli/src/help.ts** changed together in 5 of 7 commits, inside the cli part.
 
-6 files changed together with their own tests, as expected.
+2 files changed together with their own tests, as expected.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
-Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 

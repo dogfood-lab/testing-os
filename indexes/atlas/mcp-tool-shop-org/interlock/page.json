@@ -36,16 +36,30 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 8,
+      "changed": 13,
       "moved": 0,
-      "parts": 2,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "Release now also starts when a tag matching `v*` is pushed.",
+        "subjects": [
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release no longer starts when a release is published.",
+        "subjects": [
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-05; 8 files changed content.",
+        "sentence": "13 files changed content, across 3 parts.",
         "subjects": []
       }
     ],
@@ -53,13 +67,13 @@
       "commit": "a10fb4329e44a21da54d5defe1e130b86f75ebd4",
       "generatedAt": "2026-12-05T23:49:58.869Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
       "a": "site/src/site-config.ts",
       "b": "src/interlock/__init__.py",
-      "either": 18,
+      "either": 19,
       "partLabels": [
         null,
         "src"
@@ -69,7 +83,7 @@
         "src"
       ],
       "relation": "unassigned",
-      "shared": 14
+      "shared": 15
     },
     {
       "a": "src/switchyard/adapters/openvino.py",
@@ -138,7 +152,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 16 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "909c9561be6b2159ac746f37f713f1ee408255fe",
+  "commit": "110aa1e24dfc9eeea2eb13719a69bfc51350a00f",
   "defaultBranch": "main",
   "derived": "10 parts, mostly Python (125 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 5 doors; the busiest is CI, which reaches 3 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run interlock.",
   "doors": [
@@ -209,11 +223,12 @@
       "runsMore": 0,
       "sends": [
         "publishes to PyPI",
-        "uploads dist/*.tar.gz and dist/*.whl to the release"
+        "creates a GitHub release",
+        "uploads dist/* to the release"
       ],
       "stages": [],
       "triggers": [
-        "when a release is published",
+        "when a tag matching `v*` is pushed",
         "or by hand"
       ]
     },
@@ -302,9 +317,9 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T18:52:02.569Z",
+  "generatedAt": "2026-12-15T01:03:25.005Z",
   "limits": [
     "1 import site names a declared dependency that shares its name with a local module (openvino); it is read as the dependency, which is not in this repository.",
     "5 writes and 6 reads use paths built at run time and are not named here.",

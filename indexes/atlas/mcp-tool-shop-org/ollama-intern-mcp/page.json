@@ -49,97 +49,35 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 18,
+      "changed": 0,
       "moved": 0,
-      "parts": 5,
+      "parts": 0,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CodeQL's push trigger now also names `**/*.md` and `LICENSE`.",
-        "subjects": [
-          ".github/workflows/codeql.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`47 13 * * 0`), Sunday at 13:47 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added and 18 changed content, across 5 parts.",
+        "sentence": "Nothing structural changed since 2026-12-13; no file changed.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "98934282e2deed30b1f30ecb225962d24081a686",
-      "generatedAt": "2026-12-05T19:59:14.502Z"
+      "commit": "74265d094bc93301491fb51fa7e301dbb82e1540",
+      "generatedAt": "2026-12-13T21:22:43.496Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
-  "changesTogether": [
-    {
-      "a": "src/tools/packs/changePack.ts",
-      "b": "src/tools/packs/repoPack.ts",
-      "either": 5,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 5
-    },
-    {
-      "a": "src/tools/codeReview.ts",
-      "b": "src/tools/packs/changePack.ts",
-      "either": 7,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 4
-    },
-    {
-      "a": "src/tools/codeReview.ts",
-      "b": "src/tools/packs/repoPack.ts",
-      "either": 7,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 4
-    }
-  ],
+  "changesTogether": [],
   "changesTogetherNote": [
-    "1 file changed together with its own test, as expected.",
-    "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
     "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
-  "changesTogetherWithTests": 1,
-  "commit": "e433c507ecfb1f8d835781a1d372ad8d0229c4a5",
+  "changesTogetherWithTests": 0,
+  "commit": "e4325588614d14c2735af2b799a41048931b4202",
   "defaultBranch": "main",
-  "derived": "11 parts, mostly TypeScript (198 files), JavaScript (10), CSS (2), Python (2) and Astro (1). Work enters through 9 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.",
+  "derived": "11 parts, mostly TypeScript (203 files), JavaScript (10), CSS (2), Python (2) and Astro (1). Work enters through 9 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.",
   "doors": [
     {
       "builds": [
@@ -187,12 +125,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 93
+          "files": 95
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 102
+          "files": 105
         }
       ],
       "runs": [
@@ -204,6 +142,8 @@
         "tests/cloudClient.test.ts",
         "tests/cloudConfig.test.ts",
         "tests/cloudEscalation.test.ts",
+        "tests/colabProvider.test.ts",
+        "tests/compass.test.ts",
         "tests/corpus/",
         "tests/coverage.test.ts",
         "tests/doctorCloud.test.ts",
@@ -211,6 +151,7 @@
         "tests/envelope.test.ts",
         "tests/errorHintQuality.test.ts",
         "tests/evals/",
+        "tests/fuzz.test.ts",
         "tests/guardrails/",
         "tests/integration/",
         "tests/killTree.test.ts",
@@ -241,8 +182,8 @@
         "tests/tools/",
         "tests/version.test.ts"
       ],
-      "runsCount": 44,
-      "runsMore": 99,
+      "runsCount": 47,
+      "runsMore": 102,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -280,12 +221,12 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 102
+          "files": 105
         },
         {
           "boundary": "src",
           "depth": 1,
-          "files": 91
+          "files": 95
         }
       ],
       "runs": [
@@ -295,6 +236,8 @@
         "tests/cloudClient.test.ts",
         "tests/cloudConfig.test.ts",
         "tests/cloudEscalation.test.ts",
+        "tests/colabProvider.test.ts",
+        "tests/compass.test.ts",
         "tests/corpus/",
         "tests/coverage.test.ts",
         "tests/doctorCloud.test.ts",
@@ -302,6 +245,7 @@
         "tests/envelope.test.ts",
         "tests/errorHintQuality.test.ts",
         "tests/evals/",
+        "tests/fuzz.test.ts",
         "tests/guardrails/",
         "tests/integration/",
         "tests/killTree.test.ts",
@@ -332,8 +276,8 @@
         "tests/tools/",
         "tests/version.test.ts"
       ],
-      "runsCount": 42,
-      "runsMore": 97,
+      "runsCount": 45,
+      "runsMore": 100,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -369,12 +313,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 93
+          "files": 95
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 102
+          "files": 105
         }
       ],
       "runs": [
@@ -384,6 +328,8 @@
         "tests/cloudClient.test.ts",
         "tests/cloudConfig.test.ts",
         "tests/cloudEscalation.test.ts",
+        "tests/colabProvider.test.ts",
+        "tests/compass.test.ts",
         "tests/corpus/",
         "tests/coverage.test.ts",
         "tests/doctorCloud.test.ts",
@@ -391,6 +337,7 @@
         "tests/envelope.test.ts",
         "tests/errorHintQuality.test.ts",
         "tests/evals/",
+        "tests/fuzz.test.ts",
         "tests/guardrails/",
         "tests/integration/",
         "tests/killTree.test.ts",
@@ -421,8 +368,8 @@
         "tests/tools/",
         "tests/version.test.ts"
       ],
-      "runsCount": 42,
-      "runsMore": 97,
+      "runsCount": 45,
+      "runsMore": 100,
       "sends": [
         "creates a GitHub release on a tag push",
         "publishes to npm and a container image (on a run by hand, only with dry_run false)"
@@ -547,7 +494,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 92
+          "files": 94
         }
       ],
       "runs": [
@@ -573,7 +520,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 92
+          "files": 94
         }
       ],
       "runs": [
@@ -601,7 +548,7 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [
     {
       "block": true,
@@ -611,7 +558,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T18:54:30.869Z",
+  "generatedAt": "2026-12-15T01:06:05.288Z",
   "limits": [
     "1 import could not be resolved: `scripts/gen-tool-docs.mjs` imports a path built at run time.",
     "3 writes and 9 reads use paths built at run time and are not named here.",
@@ -686,11 +633,28 @@
       "phrase": "`main`",
       "steps": [
         {
-          "count": 3,
-          "name": null,
+          "name": "loadProfile",
           "part": "src",
           "partLabel": "src",
-          "phrase": "`profiles.ts`"
+          "phrase": "`loadProfile`"
+        },
+        {
+          "name": "loadCloudConfig",
+          "part": "src",
+          "partLabel": "src",
+          "phrase": "`loadCloudConfig`"
+        },
+        {
+          "name": "loadColabConfig",
+          "part": "src",
+          "partLabel": "src",
+          "phrase": "`loadColabConfig`"
+        },
+        {
+          "name": "detectEnvOverrides",
+          "part": "src",
+          "partLabel": "src",
+          "phrase": "`detectEnvOverrides`"
         },
         {
           "count": 3,
@@ -720,6 +684,7 @@
   "startBeside": [
     {
       "files": [
+        "src/colab.ts",
         "src/ollama.ts",
         "src/observability.ts",
         "src/prewarm.ts"
@@ -736,13 +701,13 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 102,
+  "testFiles": 105,
   "testedBy": {
     "bench": 0,
     "examples": 0,
     "scripts": 1,
     "smoke": 1,
-    "src": 98
+    "src": 101
   },
   "testedCodeParts": 5,
   "unnamedWrites": 3,

@@ -1,26 +1,25 @@
 # sprite-foundry-packs: how it works
 
-Mapped at 2026-12-07 from commit bd6a205 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 768a5a7 by Atlas 1.29.0.
 
 ## What this is
 
-19 parts, mostly images (6651 files); code in CSS (2), JavaScript (2), TypeScript (2), Astro (1) and Python (1). Work enters through 4 doors; CI and Deploy site to GitHub Pages each reach 1 part, and CI is followed because a pull request goes through it. It publishes one of the 14 packages under packages/ to npm, chosen by the tag. It deploys a site to GitHub Pages.
+21 parts, mostly images (6651 files); code in Python (4), JavaScript (3), CSS (2), TypeScript (2) and Astro (1). Work enters through 4 doors; the busiest is CI, which reaches 4 parts. It publishes a package to npm, chosen by the tag. It deploys a site to GitHub Pages.
 
-## What changed since 2026-12-05 (f3eca2b)
+## What changed since 2026-12-08 (bd6a205)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 6 * * 5`), Friday at 06:37 UTC; or by hand. It runs no file this map can see.
-- 1 file added, across 1 part.
+Nothing structural changed since 2026-12-08; 4 files changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push to main touching 9 paths; or by hand. Runs tooling/verify-all.mjs.
+1. **CI.** On a pull request; on a push to main touching 14 paths; or by hand. Runs tooling/verify-all.mjs, tooling/verify-all.test.mjs and tests/; checks fuzz/ and scripts/.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 6 * * 5`), Friday at 06:37 UTC; or by hand. Runs no file this map can see.
 4. **Release.** When a tag matching `*-v[0-9]*.[0-9]*.[0-9]*` is pushed; or by hand. Runs no file this map can see.
 
 ## What happens through CI
 
-1. The workflow runs tooling/verify-all.mjs in tooling.
+1. The workflow runs tests/ in tests and tooling/verify-all.mjs and tooling/verify-all.test.mjs in tooling; it checks fuzz/ in fuzz and scripts/ in scripts.
 
 ## Who reads the results
 
@@ -32,11 +31,11 @@ CI writes nothing this map can see.
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
-**Release** runs no file this map can see, publishes one of the 14 packages under packages/ to npm, chosen by the tag, and creates a GitHub release.
+**Release** runs no file this map can see, creates a GitHub release, uploads dist-tarballs/* and files named at run time to the release, and publishes a package to npm, chosen by the tag, (on a run by hand, only with dry_run false).
 
 ## What breaks what
 
-No part is imported by another part, and no part sits on the path of two doors.
+- **fuzz** is imported only from tests, by 1 part (tests), and sits on the path of 1 door.
 
 ## What tends to change together
 
@@ -46,7 +45,7 @@ Window: 180 days; a pair counts from 3 shared commits, since the window holds fe
 
 ## What no test touches
 
-No test files were found by name.
+- **scripts** is imported by no test.
 
 ## Written but never read
 
@@ -62,14 +61,18 @@ Nothing in this repository writes to a tracked place this map can see.
 
 ## Hand-authored
 
-People write .github/, packages/fantasy-heroes-48/, packages/fantasy-heroes-hd/, packages/fantasy-villains-48/, packages/fantasy-villains-hd/, packages/goblin-warband-48/, packages/goblin-warband-hd/, packages/monster-pack-48/, packages/pirate-raiders-3d-2/, packages/pirate-raiders-3d/, packages/pirate-raiders-48/, packages/pirate-raiders-hd/, packages/townsfolk-48/, packages/townsfolk-hd/, packages/undead-patrol-48/, the repository root and site/. Nothing in this repository writes to them.
+People write .github/, packages/fantasy-heroes-48/, packages/fantasy-heroes-hd/, packages/fantasy-villains-48/, packages/fantasy-villains-hd/, packages/goblin-warband-48/, packages/goblin-warband-hd/, packages/monster-pack-48/, packages/pirate-raiders-3d-2/, packages/pirate-raiders-3d/, packages/pirate-raiders-48/, packages/pirate-raiders-hd/, packages/townsfolk-48/, packages/townsfolk-hd/, packages/undead-patrol-48/, the repository root and site/; 1 write with a path built at run time may land here.
 
 ## Where to start
 
-CI reaches tooling (1 file), but no file it runs leads on into code this map can follow, so there is no path of files to read in order.
+.github/workflows/ci.yml → tooling/verify-all.mjs
+
+Read those in order to follow one pull request end to end.
 
 ## What this map cannot see
 
+- 4 imports could not be resolved: `fuzz/fuzz_sprite_packs.py` imports `gen_previews`, which is no module on its import path and no declared dependency, twice; `tests/test_fuzz_corpus.py` imports `gen_previews`, which is no module on its import path and no declared dependency; `tests/test_packs_and_scripts.py` imports `gen_previews`, which is no module on its import path and no declared dependency.
+- 1 write uses a path built at run time and is not named here.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

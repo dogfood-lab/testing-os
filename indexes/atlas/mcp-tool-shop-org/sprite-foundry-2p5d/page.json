@@ -45,8 +45,8 @@
       }
     ],
     "since": {
-      "commit": "199e49c59eb275d886ad26d3a661108369dd6566",
-      "generatedAt": "2026-12-07T18:17:30.673Z"
+      "commit": "b589e02fde69472f1d3f3bc234a79231e8c91013",
+      "generatedAt": "2026-12-07T20:32:44.023Z"
     },
     "unchanged": true
   },
@@ -55,14 +55,20 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "b589e02fde69472f1d3f3bc234a79231e8c91013",
+  "commit": "65077109f724c996756f6e97f074e44f04a5b04c",
   "defaultBranch": "main",
   "derived": "5 parts, mostly Python (11 files). Work enters through 4 doors; the busiest is CI, which reaches 3 parts.",
   "doors": [
     {
-      "checks": [],
-      "checksCount": 0,
-      "checksMore": 0,
+      "checks": [
+        "build2p5d.py",
+        "config.py",
+        "fuzz/",
+        "nvs.py",
+        "pipeline.py"
+      ],
+      "checksCount": 5,
+      "checksMore": 2,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [],
@@ -70,19 +76,19 @@
       "pushes": false,
       "reach": [
         {
-          "boundary": "tests",
-          "depth": 0,
-          "files": 2
-        },
-        {
           "boundary": "fuzz",
-          "depth": 1,
+          "depth": 0,
           "files": 5
         },
         {
           "boundary": "root",
-          "depth": 1,
+          "depth": 0,
           "files": 4
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 2
         }
       ],
       "runs": [
@@ -172,9 +178,9 @@
       "to": "root"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T19:01:15.789Z",
+  "generatedAt": "2026-12-15T01:13:41.395Z",
   "limits": [
     "1 write and 1 read use paths built at run time and are not named here.",
     "10 writes and 1 read go to a path their caller passes, not to this repository.",

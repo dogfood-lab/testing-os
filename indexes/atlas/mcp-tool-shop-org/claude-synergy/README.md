@@ -1,23 +1,19 @@
 # claude-synergy: how it works
 
-Mapped at 2026-12-07 from commit 2d00d3b by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 210cf9d by Atlas 1.29.0.
 
 ## What this is
 
-10 parts, mostly Markdown (3157 files); code in TypeScript (96), JavaScript (10), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.
+10 parts, mostly Markdown (3157 files); code in TypeScript (97), JavaScript (10), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.
 
-## What changed since 2026-12-05 (92abd93)
+## What changed since 2026-12-08 (2d00d3b)
 
-- Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`47 1 * * 3`), Wednesday at 01:47 UTC; or by hand. It runs no file this map can see.
-- Daily sync's schedule trigger now also names `0 12 * * 1` and no longer names `0 12 * * *`.
-- And 1 more change to a door.
-- 94 files added and 15 changed content, across 5 parts.
+Nothing structural changed since 2026-12-08; 3 files changed content.
 
 ## What comes in
 
-1. **Tests.** On a pull request to main; on a push to main except when only **.md, LICENSE or docs/** change; or by hand. Runs test/integration/, test/regression/ and test/unit/; checks src/.
-2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs test/integration/, test/regression/ and test/unit/; builds src/cli.ts and src/mcp-server.ts.
+1. **Tests.** On a pull request to main; on a push to main except when only **.md, LICENSE or docs/** change; or by hand. Runs test/fuzz/, test/integration/, test/regression/ and 42 more; builds src/cli.ts and src/mcp-server.ts; checks src/.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs test/fuzz/, test/integration/, test/regression/ and 42 more; builds src/cli.ts and src/mcp-server.ts; checks src/.
 3. **Daily sync.** On a schedule (`0 12 * * 1`), Monday at 12:00 UTC; or by hand. Runs scripts/check-stale-sync-pr.mjs and src/cli.ts; builds src/mcp-server.ts.
 4. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`47 1 * * 3`), Wednesday at 01:47 UTC; or by hand. Runs no file this map can see.
@@ -27,7 +23,7 @@ Mapped at 2026-12-07 from commit 2d00d3b by Atlas 1.28.0.
 
 ## What happens through Tests
 
-1. The workflow runs test/integration/, test/regression/ and test/unit/ in test; it checks src/ in src.
+1. The workflow runs 51 files in test; it builds src/cli.ts and src/mcp-server.ts in src; it checks src/ in src.
 2. That reaches scripts (1 file).
 3. It uploads coverage to Codecov.
 
@@ -37,7 +33,7 @@ Tests writes nothing in the files this map could read; 1 file could not be.
 
 ## The other doors
 
-**Release** runs test/integration/, test/regression/ and test/unit/, builds src/cli.ts and src/mcp-server.ts, reaches scripts, publishes to npm, and creates a GitHub release.
+**Release** runs test/fuzz/, test/integration/, test/regression/ and 42 more, builds src/cli.ts and src/mcp-server.ts, checks src/, reaches scripts, publishes to npm, and creates a GitHub release.
 
 **Daily sync** runs scripts/check-stale-sync-pr.mjs and src/cli.ts, builds src/mcp-server.ts, writes to LATEST.txt and PRODUCTS.txt, commits LATEST.txt, PRODUCTS.txt, SOURCES.md (written by people), URGENT_FINDINGS.md (written by people), data/ and products/ (written by people), then pushes to a branch for review, never to main, runs gh, and opens an issue.
 
@@ -104,9 +100,9 @@ People write .github/, products/, site/ and synergies/. The data in docs/ is wri
 
 ## Where to start
 
-src/mcp-server.ts → src/db.ts → src/ingest.ts → src/products-config.ts → src/errors.ts
+.github/workflows/test.yml → src/cli.ts → src/db.ts → src/ingest.ts → src/products-config.ts → src/errors.ts
 
-Read those in order to follow one run of claude-synergy-mcp end to end. This path follows claude-synergy-mcp (a command people run) from its entry, since Tests runs only tests and checks.
+Read those in order to follow one pull request end to end.
 
 Beside the path, src/ingest.ts also calls src/screen.ts and src/extract.ts.
 

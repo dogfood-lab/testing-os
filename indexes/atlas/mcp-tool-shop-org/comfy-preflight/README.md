@@ -1,19 +1,18 @@
 # comfy-preflight: how it works
 
-Mapped at 2026-12-07 from commit ccb2978 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 9258527 by Atlas 1.29.0.
 
 ## What this is
 
-8 parts, mostly Python (33 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run comfy-preflight.
+9 parts, mostly Python (35 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run comfy-preflight.
 
-## What changed since 2026-12-05 (cb1bced)
+## What changed since 2026-12-08 (ccb2978)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`7 19 * * 5`), Friday at 19:07 UTC; or by hand. It runs no file this map can see.
-- 1 file added and 8 changed content, across 5 parts.
+Nothing structural changed since 2026-12-08; 8 files changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request touching 10 paths; on a push touching 10 paths; or by hand. Runs verify.py and tests/; checks src/.
+1. **CI.** On a pull request touching 12 paths; on a push touching 12 paths; or by hand. Runs verify.py and tests/; checks src/.
 2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs verify.py and tests/; builds src/comfy_preflight/cli.py; checks src/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`7 19 * * 5`), Friday at 19:07 UTC; or by hand. Runs no file this map can see.
@@ -23,7 +22,8 @@ Mapped at 2026-12-07 from commit ccb2978 by Atlas 1.28.0.
 ## What happens through CI
 
 1. The workflow runs verify.py in the repository root and tests/ in tests; it checks src/ in src.
-2. It uploads coverage to Codecov.
+2. That reaches fuzz (1 file).
+3. It uploads coverage to Codecov.
 
 ## Who reads the results
 
@@ -31,7 +31,7 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Release** runs verify.py and tests/, checks src/, publishes to npm and PyPI, creates a GitHub release, and builds src/comfy_preflight/cli.py into binaries for Linux and Windows and uploads them to the release.
+**Release** runs verify.py and tests/, checks src/, reaches fuzz, publishes to npm and PyPI, creates a GitHub release, and builds src/comfy_preflight/cli.py into binaries for Linux and Windows and uploads them to the release.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
@@ -43,8 +43,9 @@ CI writes nothing this map can see.
 
 ## What breaks what
 
+- **src** is imported by 1 part (fuzz), and by 1 more only from tests; it sits on the path of 3 doors.
 - **tests** is run as a child process by 1 part (the repository root) and sits on the path of 2 doors.
-- **src** is imported only from tests, by 1 part (tests), and sits on the path of 3 doors.
+- **fuzz** is imported only from tests, by 1 part (tests), and sits on the path of 2 doors.
 - **the repository root** is imported by no other part and sits on the path of 2 doors.
 - **tests/fixtures/graphs/** is written by tools and read by .github, the repository root and tools, and by 1 test; a hand edit reaches every reader.
 

@@ -42,6 +42,24 @@
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
+        "importsOnly": [
+          "tests"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
         "importsOnly": []
       },
       "cohesion": null,
@@ -75,7 +93,9 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
-          "scenes"
+          "fuzz",
+          "scenes",
+          "tests"
         ]
       },
       "cohesion": null,
@@ -83,7 +103,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -101,19 +121,40 @@
       "name": "site",
       "qualifyingSourceCommits": 1,
       "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "tests",
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
     }
   ],
   "churn": {
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 8,
-        "lines": 116,
+        "commits": 1,
+        "lines": 19,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 9,
+        "lines": 167,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 1,
-        "lines": 50,
+        "commits": 2,
+        "lines": 61,
         "path": ".github/workflows/pages.yml"
       },
       {
@@ -122,14 +163,19 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 1,
-        "lines": 18,
+        "commits": 2,
+        "lines": 25,
         "path": ".gitignore"
       },
       {
         "commits": 1,
         "lines": 19,
         "path": "CHANGELOG.md"
+      },
+      {
+        "commits": 1,
+        "lines": 81,
+        "path": "CONTRIBUTING.md"
       },
       {
         "commits": 1,
@@ -162,8 +208,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 1,
-        "lines": 115,
+        "commits": 3,
+        "lines": 117,
         "path": "README.md"
       },
       {
@@ -182,8 +228,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 1,
-        "lines": 36,
+        "commits": 2,
+        "lines": 42,
         "path": "SECURITY.md"
       },
       {
@@ -577,34 +623,49 @@
         "path": "assets/characters/sera_vale/normal/right.png"
       },
       {
-        "commits": 4,
-        "lines": 168,
+        "commits": 5,
+        "lines": 220,
         "path": "atlas/README.md"
       },
       {
-        "commits": 2,
-        "lines": 52,
+        "commits": 3,
+        "lines": 60,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 4,
-        "lines": 373,
+        "commits": 5,
+        "lines": 632,
         "path": "atlas/page.json"
       },
       {
-        "commits": 4,
-        "lines": 464,
+        "commits": 5,
+        "lines": 541,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 4,
-        "lines": 4127,
+        "commits": 5,
+        "lines": 4742,
         "path": "atlas/structure.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/__init__.py"
+      },
+      {
+        "commits": 1,
+        "lines": 138,
+        "path": "fuzz/fuzz_star_freight_client.py"
       },
       {
         "commits": 1,
         "lines": 27,
         "path": "project.godot"
+      },
+      {
+        "commits": 1,
+        "lines": 28,
+        "path": "pyproject.toml"
       },
       {
         "commits": 1,
@@ -627,8 +688,8 @@
         "path": "scripts/engine_bridge.gd"
       },
       {
-        "commits": 1,
-        "lines": 79,
+        "commits": 2,
+        "lines": 316,
         "path": "scripts/import_packs.py"
       },
       {
@@ -718,6 +779,21 @@
       },
       {
         "commits": 1,
+        "lines": 46,
+        "path": "tests/test_fuzz_corpus.py"
+      },
+      {
+        "commits": 1,
+        "lines": 157,
+        "path": "tests/test_import_packs.py"
+      },
+      {
+        "commits": 1,
+        "lines": 687,
+        "path": "uv.lock"
+      },
+      {
+        "commits": 1,
         "lines": 88,
         "path": "verify.sh"
       }
@@ -727,9 +803,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-07T19:02:12.919Z",
+  "generatedAt": "2026-12-15T01:14:49.979Z",
   "generatedFrom": {
-    "commit": "b8c098525348de12e5a1696a0ed9ec4c8ecb35be"
+    "commit": "2d4198577b31567466d37968f911cd130a9e68d3"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -741,7 +817,7 @@
   },
   "pairs": [],
   "parameters": {
-    "appliedChangesetLimit": 30.75,
+    "appliedChangesetLimit": 32.75,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -750,16 +826,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-07T09:36:41-05:00",
-    "inScopeFiles": 123,
+    "headDate": "2026-12-08T11:02:47-05:00",
+    "inScopeFiles": 131,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 8,
+    "qualifyingCommits": 10,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:36:41.000Z",
+    "since": "2026-06-11T16:02:47.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

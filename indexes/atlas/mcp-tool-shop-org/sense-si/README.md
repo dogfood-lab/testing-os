@@ -1,25 +1,24 @@
 # sense-si: how it works
 
-Mapped at 2026-12-07 from commit 9980ba0 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 78ac3f6 by Atlas 1.29.0.
 
 ## What this is
 
-7 parts, mostly Python (29 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 3 doors; the busiest is CI, which reaches 4 parts. People run ai-eyes.
+9 parts, mostly Python (32 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 3 doors; the busiest is CI, which reaches 6 parts. People run ai-eyes.
 
-## What changed since 2026-12-05 (514d579)
+## What changed since 2026-12-08 (9980ba0)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 21 * * 5`), Friday at 21:41 UTC; or by hand. It runs no file this map can see.
-- 2 files added and 2 changed content, across 3 parts.
+Nothing structural changed since 2026-12-08; 1 file changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push to main touching 5 paths; or by hand. Runs tools/coverage_bar.py, packages/decisions/tests/, packages/ears/tests/ and 9 more.
+1. **CI.** On a pull request; on a push to main touching 8 paths; or by hand. Runs tools/coverage_bar.py, packages/decisions/tests/, packages/ears/tests/ and 10 more; checks fuzz/, packages/decisions/, packages/ears/ and 7 more.
 2. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 21 * * 5`), Friday at 21:41 UTC; or by hand. Runs no file this map can see.
 3. **ai-eyes** (a command people run). Runs packages/eyes/src/ai_eyes_mcp/server.py.
 
 ## What happens through CI
 
-1. The workflow runs packages/decisions/tests/ in decisions, packages/ears/tests/ in ears, packages/eyes/tests/ in eyes and tools/coverage_bar.py in tools.
+1. The workflow runs packages/decisions/tests/ in decisions, packages/ears/tests/ in ears, packages/eyes/tests/ in eyes, tests/ in tests and tools/coverage_bar.py in tools; it checks packages/decisions/ in decisions, packages/ears/ in ears, packages/eyes/src/ in eyes, fuzz/ in fuzz and tools/ in tools.
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -34,14 +33,17 @@ CI writes nothing this map can see.
 
 ## What breaks what
 
-- **decisions** is imported by 2 parts (ears, tools) and sits on the path of 1 door.
-- **ears** is imported by 1 part (tools) and sits on the path of 1 door.
-- **eyes** is imported by no other part and sits on the path of 2 doors.
+- **decisions** is imported by 3 parts (ears, fuzz, tools), and by 1 more only from tests; it sits on the path of 1 door.
+- **ears** is imported by 2 parts (fuzz, tools), and by 1 more only from tests; it sits on the path of 1 door.
+- **eyes** is imported by 1 part (fuzz), and by 1 more only from tests; it sits on the path of 2 doors.
 - **tools** is imported only from tests, by 2 parts (decisions, ears), and sits on the path of 1 door.
+- **fuzz** is imported only from tests, by 1 part (tests), and sits on the path of 1 door.
 
 ## What tends to change together
 
-No two source files changed together often enough to name.
+No two source files, other than a file and its own test, changed together often enough to name.
+
+1 file changed together with its own test, as expected.
 
 Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
@@ -80,7 +82,7 @@ People write .github/ and the repository root. Nothing in this repository writes
 
 packages/eyes/src/ai_eyes_mcp/server.py → packages/eyes/src/ai_eyes_mcp/engine.py
 
-Read those in order to follow one run of ai-eyes end to end. This path follows ai-eyes (a command people run) from its entry, since CI runs only tests and scripts that import no code here.
+Read those in order to follow one run of ai-eyes end to end. This path follows ai-eyes (a command people run) from its entry, since CI runs only tests, scripts that import no code here and checks.
 
 ## What this map cannot see
 

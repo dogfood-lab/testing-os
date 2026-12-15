@@ -1,26 +1,25 @@
 # knowledge-core: how it works
 
-Mapped at 2026-12-07 from commit 2d6416f by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 2a0febd by Atlas 1.29.0.
 
 ## What this is
 
-6 parts, mostly TypeScript (17 files), CSS (2), Astro (1) and JavaScript (1). Work enters through 4 doors; the busiest is CI, which reaches 2 parts. It deploys a site to GitHub Pages.
+6 parts, mostly TypeScript (18 files), CSS (2), Astro (1) and JavaScript (1). Work enters through 4 doors; the busiest is CI, which reaches 2 parts. It deploys a site to GitHub Pages.
 
-## What changed since 2026-12-05 (82bd2a9)
+## What changed since 2026-12-08 (2d6416f)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 12 * * 2`), Tuesday at 12:41 UTC; or by hand. It runs no file this map can see.
-- 1 file added, across 1 part.
+Nothing structural changed since 2026-12-08; 1 file changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push touching 10 paths; or by hand. Runs test/; checks src/.
+1. **CI.** On a pull request; on a push touching 10 paths; or by hand. Runs test/; builds src/.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 12 * * 2`), Tuesday at 12:41 UTC; or by hand. Runs no file this map can see.
 4. **@roleos/knowledge-core** (the package's entry, not published from here). Loads src/index.ts.
 
 ## What happens through CI
 
-1. The workflow runs test/ in test; it checks src/ in src.
+1. The workflow runs test/ in test; it builds src/ in src.
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -67,9 +66,9 @@ People write .github/, knowledge/, the repository root and site/. Nothing in thi
 
 ## Where to start
 
-src/index.ts → src/validate.ts → src/types.ts
+.github/workflows/ci.yml → src/index.ts → src/validate.ts → src/types.ts
 
-Read those in order to follow one import of @roleos/knowledge-core end to end. This path follows @roleos/knowledge-core (the package's entry, not published from here) from its entry, since CI runs only tests and checks.
+Read those in order to follow one pull request end to end.
 
 ## What this map cannot see
 

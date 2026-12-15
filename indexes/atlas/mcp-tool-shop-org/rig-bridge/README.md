@@ -1,24 +1,25 @@
 # rig-bridge: how it works
 
-Mapped at 2026-12-07 from commit 90e05b7 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 291ded7 by Atlas 1.29.0.
 
 ## What this is
 
-6 parts, mostly TypeScript (48 files), CSS (2), Astro (1) and JavaScript (1). Work enters through 5 doors; Deploy site to GitHub Pages, ci, Release and rig-bridge each reach 1 part, and Deploy site to GitHub Pages is followed because it comes first by name. It publishes to npm. It deploys a site to GitHub Pages. People run rig-bridge.
+6 parts, mostly TypeScript (49 files), CSS (2), Astro (1) and JavaScript (1). Work enters through 5 doors; Deploy site to GitHub Pages, ci, Release and rig-bridge each reach 1 part, and Deploy site to GitHub Pages is followed because it comes first by name. It publishes to npm. It deploys a site to GitHub Pages. People run rig-bridge.
 
 ## What changed since 2026-12-05 (bd82628)
 
 - ci's push trigger now also names `codecov.yml`.
 - ci no longer runs src/cli-e2e.test.ts, src/cli.test.ts, src/commands/close.test.ts and 21 more.
 - Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.
-- And 1 more change to a door.
-- 2 files added and 5 changed content, across 2 parts.
+- And 2 more changes to doors.
+- site/ is now read by CONTRIBUTING.md.
+- 4 files added and 13 changed content, across 3 parts.
 
 ## What comes in
 
 1. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 2. **ci.** On a pull request; on a push touching 12 paths; or by hand. Runs src/cli.ts; builds src/.
-3. **Release.** When a tag matching `v[0-9]+.[0-9]+.[0-9]+` or `v[0-9]+.[0-9]+.[0-9]+-*` is pushed; or by hand. Runs src/cli.ts, src/cli-e2e.test.ts, src/cli.test.ts and 22 more; builds src/.
+3. **Release.** When a tag matching `v[0-9]+.[0-9]+.[0-9]+` or `v[0-9]+.[0-9]+.[0-9]+-*` is pushed; or by hand. Runs src/cli.ts, src/cli-e2e.test.ts, src/cli.test.ts and 23 more; builds src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`7 9 * * 3`), Wednesday at 09:07 UTC; or by hand. Runs no file this map can see.
 5. **rig-bridge** (a command people run). Runs src/cli.ts.
 
@@ -35,7 +36,7 @@ Deploy site to GitHub Pages writes nothing this map can see.
 
 **ci** runs src/cli.ts, builds src/, runs git, and uploads coverage to Codecov.
 
-**Release** runs src/cli.ts, src/cli-e2e.test.ts, src/cli.test.ts and 22 more, builds src/, runs git, publishes to npm, and creates a GitHub release.
+**Release** runs src/cli.ts, src/cli-e2e.test.ts, src/cli.test.ts and 23 more, builds src/, runs git, publishes to npm, and creates a GitHub release.
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 

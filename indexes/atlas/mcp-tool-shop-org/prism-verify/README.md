@@ -1,20 +1,19 @@
 # prism-verify: how it works
 
-Mapped at 2026-12-07 from commit 4a46a2d by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 27088fd by Atlas 1.29.0.
 
 ## What this is
 
-18 parts, mostly Python (200 files), JavaScript (6), CSS (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 9 parts, and CI is followed because a pull request goes through it. It publishes to PyPI and @mcptoolshop/prism-verify to npm. It deploys a site to GitHub Pages. People run prism.
+19 parts, mostly Python (206 files), JavaScript (6), CSS (2), TypeScript (2) and Astro (1). Work enters through 6 doors; the busiest is CI, which reaches 10 parts. It publishes to PyPI and @mcptoolshop/prism-verify to npm. It deploys a site to GitHub Pages. People run prism.
 
-## What changed since 2026-12-05 (1683402)
+## What changed since 2026-12-09 (2ff7a81)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 5 * * 2`), Tuesday at 05:23 UTC; or by hand. It runs no file this map can see.
-- 1 file added and 8 changed content, across 6 parts.
+Nothing structural changed since 2026-12-09; no file changed.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push touching 9 paths; or by hand. Runs tests/; checks src/.
-2. **Release.** When a release is published; or by hand. Checks npm/bin/prism.js and src/prism/. On a run by hand with tag false, it also builds src/prism/__main__.py.
+1. **CI.** On a pull request; on a push touching 11 paths; or by hand. Runs tests/; checks fuzz/ and src/.
+2. **Release.** When a tag matching `v*` is pushed; when a release is published; or by hand. Runs src/prism/__main__.py; checks npm/bin/prism.js. On a release event or by hand, it also checks src/prism/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 5 * * 2`), Tuesday at 05:23 UTC; or by hand. Runs no file this map can see.
 5. **prism** (a command people run, from pyproject.toml). Runs src/prism/cli/main.py.
@@ -22,7 +21,7 @@ Mapped at 2026-12-07 from commit 4a46a2d by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs tests/ in tests; it checks src/ (8 parts).
+1. The workflow runs tests/ in tests; it checks fuzz/ in fuzz and src/ (8 parts).
 2. It writes to eval/corpus-familyab-v3/, which is not tracked.
 3. It uploads coverage to Codecov.
 
@@ -32,7 +31,7 @@ CI writes only to eval/corpus-familyab-v3/, which is not tracked.
 
 ## The other doors
 
-**Release** checks npm/bin/prism.js and src/prism/, publishes to PyPI and @mcptoolshop/prism-verify to npm, and builds src/prism/__main__.py into binaries for darwin-arm64, linux-x64 and win-x64 and uploads them to the release.
+**Release** runs src/prism/__main__.py, checks npm/bin/prism.js, checks src/prism/ on a release event or by hand, creates a GitHub release, publishes to PyPI on a release event or by hand, and publishes @mcptoolshop/prism-verify to npm on a release event.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
@@ -44,22 +43,20 @@ CI writes only to eval/corpus-familyab-v3/, which is not tracked.
 
 ## What breaks what
 
-- **core** is imported by 6 parts (cli, eval-harness, lenses, providers, receipts, servers), and by 1 more only from tests; it sits on the path of 3 doors.
+- **core** is imported by 7 parts (cli, eval-harness, fuzz, lenses, providers, receipts, servers), and by 1 more only from tests; it sits on the path of 3 doors.
 - **providers** is imported by 5 parts (cli, core, eval-harness, lenses, probes), and by 1 more only from tests; it sits on the path of 3 doors.
+- **receipts** is imported by 4 parts (cli, core, fuzz, servers), and by 1 more only from tests; it sits on the path of 3 doors.
 - **eval-harness** is imported by 3 parts (cli, core, eval), and by 1 more only from tests; it sits on the path of 3 doors.
-- **receipts** is imported by 3 parts (cli, core, servers), and by 1 more only from tests; it sits on the path of 3 doors.
-- **lenses** is imported by 1 part (core), and by 1 more only from tests; it sits on the path of 3 doors.
+- **lenses** is imported by 2 parts (core, fuzz), and by 1 more only from tests; it sits on the path of 3 doors.
+- **servers** is imported by 2 parts (cli, fuzz), and by 1 more only from tests; it sits on the path of 3 doors.
 - **probes** is imported by 1 part (cli), and by 1 more only from tests; it sits on the path of 3 doors.
-- **servers** is imported by 1 part (cli), and by 1 more only from tests; it sits on the path of 3 doors.
 - **cli** is imported only from tests, by 1 part (tests), and sits on the path of 3 doors.
 
 ## What tends to change together
 
-No two source files, other than a file and its own test, changed together often enough to name.
+No two source files changed together often enough to name.
 
-1 file changed together with its own test, as expected.
-
-Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
 
 ## What no test touches
 
@@ -116,6 +113,6 @@ Start at src/prism/cli/main.py, which leads on to src/prism/core/engine.py and s
 - 18 writes and 28 reads go to a path their caller passes, not to this repository.
 - 1 read goes to the directory the command is run in (eval/), not to this repository.
 - There is a Dockerfile at eval/docker/labeler.Dockerfile that no workflow runs; what deploys from it does so from outside this repository, and is not on this page.
-- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
+- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

@@ -1,27 +1,26 @@
 # mcp-arcade: how it works
 
-Mapped at 2026-12-07 from commit 8e214e0 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 66e05a0 by Atlas 1.29.0.
 
 ## What this is
 
-6 parts, mostly Python (40 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to PyPI. It deploys a site to GitHub Pages. People run mcp-arcade.
+7 parts, mostly Python (42 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 5 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to PyPI. It deploys a site to GitHub Pages. People run mcp-arcade.
 
-## What changed since 2026-12-05 (9b8a918)
+## What changed since 2026-12-08 (8e214e0)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 14 * * 0`), Sunday at 14:37 UTC; or by hand. It runs no file this map can see.
-- 1 file added and 4 changed content, across 2 parts.
+Nothing structural changed since 2026-12-08; 7 files changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request to main touching 9 paths; on a push to main touching 9 paths; or by hand. Runs src/mcp_arcade/cli.py and tests/; checks src/.
-2. **Release.** When a release is published; or by hand. Runs tests/; checks src/.
+1. **CI.** On a pull request to main touching 11 paths; on a push to main touching 11 paths; or by hand. Runs tests/; checks fuzz/ and src/.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs tests/; checks fuzz/ and src/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 14 * * 0`), Sunday at 14:37 UTC; or by hand. Runs no file this map can see.
 5. **mcp-arcade** (a command people run). Runs src/mcp_arcade/cli.py.
 
 ## What happens through CI
 
-1. The workflow runs src/mcp_arcade/cli.py in src and tests/ in tests; it checks src/ in src.
+1. The workflow runs tests/ in tests; it checks fuzz/ in fuzz and src/ in src.
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -30,7 +29,7 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Release** runs tests/, checks src/, publishes to PyPI, and uploads dist/* to the release on a release event.
+**Release** runs tests/, checks fuzz/ and src/, publishes to PyPI, creates a GitHub release, and uploads release-assets/* to the release.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
@@ -40,14 +39,15 @@ CI writes nothing this map can see.
 
 ## What breaks what
 
-- **src** is imported only from tests, by 1 part (tests), and sits on the path of 3 doors.
+- **src** is imported by 1 part (fuzz), and by 1 more only from tests; it sits on the path of 3 doors.
+- **fuzz** is imported only from tests, by 1 part (tests), and sits on the path of 2 doors.
 - **tests** is imported by no other part and sits on the path of 2 doors.
 
 ## What tends to change together
 
 - **src/mcp_arcade/atoms/poison.py** and **src/mcp_arcade/bout.py** changed together in 5 of 9 commits, inside the src part.
 
-1 file changed together with its own test, as expected.
+2 files changed together with their own tests, as expected.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
@@ -75,9 +75,9 @@ People write .github/, the repository root and site/. The data in docs/ is writt
 
 ## Where to start
 
-.github/workflows/ci.yml → src/mcp_arcade/cli.py → src/mcp_arcade/atoms/poison.py → src/mcp_arcade/agent.py → src/mcp_arcade/client.py → src/mcp_arcade/models.py
+src/mcp_arcade/cli.py → src/mcp_arcade/atoms/poison.py → src/mcp_arcade/agent.py → src/mcp_arcade/client.py → src/mcp_arcade/models.py
 
-Read those in order to follow one pull request end to end.
+Read those in order to follow one run of mcp-arcade end to end. This path follows mcp-arcade (a command people run) from its entry, since CI runs only tests and checks.
 
 ## What this map cannot see
 

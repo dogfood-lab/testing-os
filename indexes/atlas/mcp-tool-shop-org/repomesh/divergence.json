@@ -1,21 +1,21 @@
 {
   "repo": "mcp-tool-shop-org/repomesh",
   "generated_from": {
-    "commit_sha": "40ee6b68ab6bf46708d3df64bfa290f9a4029131"
+    "commit_sha": "ca0240566858e05fb7fea5cedc853f87ac08e176"
   },
-  "generated_at": "2026-12-07T18:57:56.580Z",
+  "generated_at": "2026-12-15T01:09:52.195Z",
   "shared_commit_floor": 3,
   "confidence": "low",
   "rows": [
     {
       "id": "mcp-tool-shop-org/repomesh|file-moved|ledger|ledger/scripts/validate-ledger.mjs",
       "rule": "file-moved",
-      "value": 0.75,
+      "value": 0.666667,
       "threshold": 0.5,
       "confidence": "low",
       "state": "open",
       "first_seen": "2026-10-26T12:31:59.249Z",
-      "last_seen": "2026-12-07T18:57:56.580Z",
+      "last_seen": "2026-12-15T01:09:52.195Z",
       "boundary": "ledger",
       "file": "ledger/scripts/validate-ledger.mjs",
       "partner_boundary": "repomesh-cli"
@@ -23,15 +23,15 @@
     {
       "id": "mcp-tool-shop-org/repomesh|file-moved|registry|registry/scripts/build-trust.mjs",
       "rule": "file-moved",
-      "value": 0.857143,
+      "value": 0.666667,
       "threshold": 0.5,
       "confidence": "low",
       "state": "open",
       "first_seen": "2026-10-26T12:31:59.249Z",
-      "last_seen": "2026-12-07T18:57:56.580Z",
+      "last_seen": "2026-12-15T01:09:52.195Z",
       "boundary": "registry",
       "file": "registry/scripts/build-trust.mjs",
-      "partner_boundary": "tools"
+      "partner_boundary": "ledger"
     },
     {
       "id": "mcp-tool-shop-org/repomesh|file-moved|repomesh-cli|packages/repomesh-cli/src/verify/key-window.mjs",
@@ -39,7 +39,7 @@
       "value": 1,
       "threshold": 0.5,
       "confidence": "low",
-      "state": "open",
+      "state": "cleared",
       "first_seen": "2026-10-26T12:31:59.249Z",
       "last_seen": "2026-12-07T18:57:56.580Z",
       "boundary": "repomesh-cli",
@@ -49,15 +49,15 @@
     {
       "id": "mcp-tool-shop-org/repomesh|file-moved|repomesh-cli|packages/repomesh-cli/src/verify/verify-release.mjs",
       "rule": "file-moved",
-      "value": 0.857143,
+      "value": 0.666667,
       "threshold": 0.5,
       "confidence": "low",
       "state": "open",
       "first_seen": "2026-10-26T12:31:59.249Z",
-      "last_seen": "2026-12-07T18:57:56.580Z",
+      "last_seen": "2026-12-15T01:09:52.195Z",
       "boundary": "repomesh-cli",
       "file": "packages/repomesh-cli/src/verify/verify-release.mjs",
-      "partner_boundary": "tools"
+      "partner_boundary": "ledger"
     },
     {
       "id": "mcp-tool-shop-org/repomesh|file-moved|tools|tools/verify-release.mjs",
@@ -65,7 +65,7 @@
       "value": 0.857143,
       "threshold": 0.5,
       "confidence": "low",
-      "state": "open",
+      "state": "cleared",
       "first_seen": "2026-10-26T12:31:59.249Z",
       "last_seen": "2026-12-07T18:57:56.580Z",
       "boundary": "tools",
@@ -78,7 +78,7 @@
       "value": 1,
       "threshold": 0.5,
       "confidence": "low",
-      "state": "open",
+      "state": "cleared",
       "first_seen": "2026-10-26T12:31:59.249Z",
       "last_seen": "2026-12-07T18:57:56.580Z",
       "boundary": "verifiers",
@@ -88,34 +88,34 @@
     {
       "id": "mcp-tool-shop-org/repomesh|leaks|ledger",
       "rule": "leaks",
-      "value": 2.125,
+      "value": 1.333334,
       "threshold": 0,
       "confidence": "low",
       "state": "open",
       "first_seen": "2026-10-26T12:31:59.249Z",
-      "last_seen": "2026-12-07T18:57:56.580Z",
+      "last_seen": "2026-12-15T01:09:52.195Z",
       "boundary": "ledger"
     },
     {
       "id": "mcp-tool-shop-org/repomesh|leaks|registry",
       "rule": "leaks",
-      "value": 2.357143,
+      "value": 1.333334,
       "threshold": 0,
       "confidence": "low",
       "state": "open",
       "first_seen": "2026-10-26T12:31:59.249Z",
-      "last_seen": "2026-12-07T18:57:56.580Z",
+      "last_seen": "2026-12-15T01:09:52.195Z",
       "boundary": "registry"
     },
     {
       "id": "mcp-tool-shop-org/repomesh|leaks|repomesh-cli",
       "rule": "leaks",
-      "value": 4.482143,
-      "threshold": 0.625,
+      "value": 1.333334,
+      "threshold": 0,
       "confidence": "low",
       "state": "open",
       "first_seen": "2026-10-26T12:31:59.249Z",
-      "last_seen": "2026-12-07T18:57:56.580Z",
+      "last_seen": "2026-12-15T01:09:52.195Z",
       "boundary": "repomesh-cli"
     },
     {
@@ -124,7 +124,7 @@
       "value": 3.339286,
       "threshold": 0,
       "confidence": "low",
-      "state": "open",
+      "state": "cleared",
       "first_seen": "2026-10-26T12:31:59.249Z",
       "last_seen": "2026-12-07T18:57:56.580Z",
       "boundary": "tools"
@@ -135,7 +135,7 @@
       "value": 2.125,
       "threshold": 0,
       "confidence": "low",
-      "state": "open",
+      "state": "cleared",
       "first_seen": "2026-10-26T12:31:59.249Z",
       "last_seen": "2026-12-07T18:57:56.580Z",
       "boundary": "verifiers"
@@ -143,12 +143,12 @@
     {
       "id": "mcp-tool-shop-org/repomesh|two-may-be-one|ledger|registry",
       "rule": "two-may-be-one",
-      "value": 0.75,
+      "value": 0.666667,
       "threshold": 0,
       "confidence": "low",
       "state": "open",
       "first_seen": "2026-10-26T12:31:59.249Z",
-      "last_seen": "2026-12-07T18:57:56.580Z",
+      "last_seen": "2026-12-15T01:09:52.195Z",
       "boundaries": [
         "ledger",
         "registry"
@@ -157,12 +157,12 @@
     {
       "id": "mcp-tool-shop-org/repomesh|two-may-be-one|ledger|repomesh-cli",
       "rule": "two-may-be-one",
-      "value": 0.75,
+      "value": 0.666667,
       "threshold": 0,
       "confidence": "low",
       "state": "open",
       "first_seen": "2026-10-26T12:31:59.249Z",
-      "last_seen": "2026-12-07T18:57:56.580Z",
+      "last_seen": "2026-12-15T01:09:52.195Z",
       "boundaries": [
         "ledger",
         "repomesh-cli"
@@ -174,7 +174,7 @@
       "value": 0.625,
       "threshold": 0,
       "confidence": "low",
-      "state": "open",
+      "state": "cleared",
       "first_seen": "2026-10-26T12:31:59.249Z",
       "last_seen": "2026-12-07T18:57:56.580Z",
       "boundaries": [
@@ -185,12 +185,12 @@
     {
       "id": "mcp-tool-shop-org/repomesh|two-may-be-one|registry|repomesh-cli",
       "rule": "two-may-be-one",
-      "value": 0.75,
+      "value": 0.666667,
       "threshold": 0,
       "confidence": "low",
       "state": "open",
       "first_seen": "2026-10-26T12:31:59.249Z",
-      "last_seen": "2026-12-07T18:57:56.580Z",
+      "last_seen": "2026-12-15T01:09:52.195Z",
       "boundaries": [
         "registry",
         "repomesh-cli"
@@ -202,7 +202,7 @@
       "value": 0.857143,
       "threshold": 0,
       "confidence": "low",
-      "state": "open",
+      "state": "cleared",
       "first_seen": "2026-10-26T12:31:59.249Z",
       "last_seen": "2026-12-07T18:57:56.580Z",
       "boundaries": [
@@ -216,7 +216,7 @@
       "value": 1.357143,
       "threshold": 0,
       "confidence": "low",
-      "state": "open",
+      "state": "cleared",
       "first_seen": "2026-10-26T12:31:59.249Z",
       "last_seen": "2026-12-07T18:57:56.580Z",
       "boundaries": [
@@ -230,7 +230,7 @@
       "value": 1.625,
       "threshold": 0,
       "confidence": "low",
-      "state": "open",
+      "state": "cleared",
       "first_seen": "2026-10-26T12:31:59.249Z",
       "last_seen": "2026-12-07T18:57:56.580Z",
       "boundaries": [
@@ -244,7 +244,7 @@
       "value": 0.5,
       "threshold": 0,
       "confidence": "low",
-      "state": "open",
+      "state": "cleared",
       "first_seen": "2026-10-26T12:31:59.249Z",
       "last_seen": "2026-12-07T18:57:56.580Z",
       "boundaries": [

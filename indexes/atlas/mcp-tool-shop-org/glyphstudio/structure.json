@@ -9,15 +9,19 @@
       "externals": 0,
       "files": [
         {
-          "hash": "e52b923d632aa111571792b4d17a3657679bb5fd16fe5a4f7f746c12d3f4368c",
+          "hash": "738ec49bd2462be6af6498bd76db60af6c1c4f325f09458ebe6d20d1af6ada2c",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "fbb122ab7a956a2c22586eca97063f210027e5282749023f842b07497ffb9eed",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "fd3657725ea17ac4d7b07427fbf7a3d94ab041433203df626251e5c2e7a8c415",
+          "hash": "f9eb37a9b19de20bc62be7ec952cb2c23cb5ebf26592e855b3665611ca840c90",
           "path": ".github/workflows/dogfood.yml"
         },
         {
-          "hash": "93dc62c74dfddae3a1dc3291b236a3e266cc0f9963100f2967357b3f3833b310",
+          "hash": "7c862ad377e76a6c8d0338544199719d04e837835a51d6dd1387e9b9e85c3096",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -46,7 +50,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "310a015ea9c5d11190f092bc69baccc1d144bee2a28c29715e7c5bcce55bbaec",
+          "hash": "6c044bb28d712205b1c9a367ad6321ce57b0032d9283ce0969aca5ae01182270",
           "path": "packages/api-contract/package.json"
         },
         {
@@ -280,15 +284,15 @@
           "path": "apps/desktop/index.html"
         },
         {
-          "hash": "50e2a90db748cc3c86377d916d2542748f76176e716e7502b86942a7682c8485",
+          "hash": "f002ed25168b2e33c12922d54e2de1edbecc07568e1a45296d8d0b8561df4d3d",
           "path": "apps/desktop/package.json"
         },
         {
-          "hash": "ab4c925189d793755af4f62d92a1fcac8fa14bf62741c42c3a3f274fcf4d5ae0",
+          "hash": "7b224f635d71e3a4f4b745a5f7ed1f3bae2f501b42879c158722b96501f70e3e",
           "path": "apps/desktop/src-tauri/Cargo.lock"
         },
         {
-          "hash": "197a8b64b102b1cc79fa9e1d154909f5d76e8e5f661a8621e3f4a4b3643a02f9",
+          "hash": "8122510f5539cf0f2303b8475007c405a5a71d0cb0c39ef5cb0a58100139b090",
           "path": "apps/desktop/src-tauri/Cargo.toml"
         },
         {
@@ -301,7 +305,7 @@
           "path": "apps/desktop/src-tauri/capabilities/default.json"
         },
         {
-          "hash": "130fb077e332ebf82c8d24872b04935639d63ee69774cbf4387792cebc24b3f6",
+          "hash": "56a77ef06b907feb9c7f0bec412b572206412ce4f665504c102957e2f3225278",
           "path": "apps/desktop/src-tauri/gen/schemas/acl-manifests.json"
         },
         {
@@ -309,11 +313,11 @@
           "path": "apps/desktop/src-tauri/gen/schemas/capabilities.json"
         },
         {
-          "hash": "0ae9e6bfe1bd2865bf0b2645dc5f55aff61c1d2c0294f2dde53e616d9e075ebe",
+          "hash": "134acbd8a529ccb3050283acf6175a6b5e7ca250c6d1193d7d985b9468e5d9db",
           "path": "apps/desktop/src-tauri/gen/schemas/desktop-schema.json"
         },
         {
-          "hash": "0ae9e6bfe1bd2865bf0b2645dc5f55aff61c1d2c0294f2dde53e616d9e075ebe",
+          "hash": "134acbd8a529ccb3050283acf6175a6b5e7ca250c6d1193d7d985b9468e5d9db",
           "path": "apps/desktop/src-tauri/gen/schemas/windows-schema.json"
         },
         {
@@ -335,6 +339,10 @@
         {
           "hash": "ba464fd33b1af2fbb845127c69bda78e934124dfce0de3367ad2ef68872125c5",
           "path": "apps/desktop/src-tauri/icons/icon.png"
+        },
+        {
+          "hash": "9c518949e2b2e8685e7797d56605bcead1043565d44d3d1e967b07cc0faf817c",
+          "path": "apps/desktop/src-tauri/osv-scanner.toml"
         },
         {
           "exports": [
@@ -511,11 +519,12 @@
             "remove_asset_catalog_entry",
             "upsert_asset_catalog_entry"
           ],
-          "hash": "f7dc5aef83a145016b4eda111646070f518d40387abe03584beff1c649fe1ee1",
+          "hash": "445f8adc544a6f948166ae9a9572e9ddf8850d223fa1887003fa26aefd4a2d1b",
           "importsFiles": [
             "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
-            "apps/desktop/src-tauri/src/errors.rs"
+            "apps/desktop/src-tauri/src/errors.rs",
+            "apps/desktop/src-tauri/src/time.rs"
           ],
           "path": "apps/desktop/src-tauri/src/commands/asset.rs"
         },
@@ -568,14 +577,15 @@
               "line": 932
             }
           ],
-          "hash": "d967fd55f23c420d89755bda0cf797d68bb881a6425b646aea8683aa482c674e",
+          "hash": "95956aa39c36ac7353a18a53852a0ec3766fe3b22d85591be3ec732f0017bc22",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
             "apps/desktop/src-tauri/src/errors.rs",
             "apps/desktop/src-tauri/src/persistence/project_io.rs",
             "apps/desktop/src-tauri/src/commands/export.rs",
-            "apps/desktop/src-tauri/src/engine/clip.rs"
+            "apps/desktop/src-tauri/src/engine/clip.rs",
+            "apps/desktop/src-tauri/src/time.rs"
           ],
           "importsFiles": [
             "apps/desktop/src-tauri/src/commands/export.rs",
@@ -583,7 +593,8 @@
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/clip.rs",
             "apps/desktop/src-tauri/src/errors.rs",
-            "apps/desktop/src-tauri/src/persistence/project_io.rs"
+            "apps/desktop/src-tauri/src/persistence/project_io.rs",
+            "apps/desktop/src-tauri/src/time.rs"
           ],
           "path": "apps/desktop/src-tauri/src/commands/bundle.rs"
         },
@@ -746,16 +757,18 @@
               "line": 1337
             }
           ],
-          "hash": "0655e4db1e7ed81e01abc40251f52961e94cf23ac2fb3a054d4282624ac5b571",
+          "hash": "58680cf4838960d8d0b886cfa6c64631173393992b227919c84ca9b3572c6dfa",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/errors.rs",
-            "apps/desktop/src-tauri/src/engine/clip.rs"
+            "apps/desktop/src-tauri/src/engine/clip.rs",
+            "apps/desktop/src-tauri/src/time.rs"
           ],
           "importsFiles": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/clip.rs",
-            "apps/desktop/src-tauri/src/errors.rs"
+            "apps/desktop/src-tauri/src/errors.rs",
+            "apps/desktop/src-tauri/src/time.rs"
           ],
           "path": "apps/desktop/src-tauri/src/commands/export.rs",
           "testsInside": true
@@ -949,7 +962,7 @@
               "line": 509
             }
           ],
-          "hash": "814ce0e5dff7116af7e5540e337776a253dc8f7f53e23556c4e9b306eeaa91dd",
+          "hash": "78e1885b5ae3b35002fa397ee0d6d8d51d60efece14fc17275760da8b5b90efc",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
@@ -959,6 +972,7 @@
             "apps/desktop/src-tauri/src/types/api.rs",
             "apps/desktop/src-tauri/src/types/domain.rs",
             "apps/desktop/src-tauri/src/commands/canvas.rs",
+            "apps/desktop/src-tauri/src/time.rs",
             "apps/desktop/src-tauri/src/commands/asset.rs",
             "apps/desktop/src-tauri/src/persistence/autosave.rs",
             "apps/desktop/src-tauri/src/persistence/recovery.rs"
@@ -973,6 +987,7 @@
             "apps/desktop/src-tauri/src/persistence/autosave.rs",
             "apps/desktop/src-tauri/src/persistence/project_io.rs",
             "apps/desktop/src-tauri/src/persistence/recovery.rs",
+            "apps/desktop/src-tauri/src/time.rs",
             "apps/desktop/src-tauri/src/types/api.rs",
             "apps/desktop/src-tauri/src/types/domain.rs"
           ],
@@ -1089,11 +1104,12 @@
               "line": 776
             }
           ],
-          "hash": "a2392bc51c3daff9538620a2a97ae5b719c74adb6f800acbb7fbcf70c8beb7ef",
+          "hash": "f638dbb8408a479f598f1a6a3d49673d192dd8037bbdb1c02c5b63b8b10778f9",
           "importsFiles": [
             "apps/desktop/src-tauri/src/engine/scene.rs",
             "apps/desktop/src-tauri/src/errors.rs",
-            "apps/desktop/src-tauri/src/persistence/scene_io.rs"
+            "apps/desktop/src-tauri/src/persistence/scene_io.rs",
+            "apps/desktop/src-tauri/src/time.rs"
           ],
           "path": "apps/desktop/src-tauri/src/commands/scene.rs"
         },
@@ -1552,10 +1568,16 @@
               "line": 1034
             }
           ],
-          "hash": "bb29ec691e833cf0f89d36bd5d84eb21e5fed0634743a09a71914061abd3a939",
-          "importsFiles": [
+          "hash": "f6c36e2dba052aed8b56a49f1339d24d84405468a38fd6ec889d7f0e64c7fe5d",
+          "importOrder": [
+            "apps/desktop/src-tauri/src/time.rs",
             "apps/desktop/src-tauri/src/engine/clip.rs",
             "apps/desktop/src-tauri/src/persistence/project_io.rs"
+          ],
+          "importsFiles": [
+            "apps/desktop/src-tauri/src/engine/clip.rs",
+            "apps/desktop/src-tauri/src/persistence/project_io.rs",
+            "apps/desktop/src-tauri/src/time.rs"
           ],
           "path": "apps/desktop/src-tauri/src/engine/scene.rs",
           "testsInside": true
@@ -1593,7 +1615,7 @@
           "exports": [
             "run"
           ],
-          "hash": "e95b7b9cded6fca33f1c11c215143783233834d979120f7b7d1ccf1e54fca85c",
+          "hash": "5e6498745b404f901e2ec9e0839c31d372014b6058f6acf40457239a023a5b32",
           "importsFiles": [
             "apps/desktop/src-tauri/src/commands/ai.rs",
             "apps/desktop/src-tauri/src/commands/analysis.rs",
@@ -1621,6 +1643,7 @@
             "apps/desktop/src-tauri/src/engine/selection.rs",
             "apps/desktop/src-tauri/src/errors.rs",
             "apps/desktop/src-tauri/src/persistence/mod.rs",
+            "apps/desktop/src-tauri/src/time.rs",
             "apps/desktop/src-tauri/src/types/mod.rs"
           ],
           "path": "apps/desktop/src-tauri/src/lib.rs",
@@ -1628,21 +1651,21 @@
             {
               "calls": [
                 {
-                  "line": 20,
+                  "line": 21,
                   "name": "ManagedCanvasState",
                   "target": {
                     "file": "apps/desktop/src-tauri/src/engine/canvas_state.rs"
                   }
                 },
                 {
-                  "line": 21,
+                  "line": 22,
                   "name": "ManagedProjectMeta",
                   "target": {
                     "file": "apps/desktop/src-tauri/src/engine/canvas_state.rs"
                   }
                 },
                 {
-                  "line": 22,
+                  "line": 23,
                   "name": "new",
                   "receiver": "SelectionState",
                   "target": {
@@ -1650,28 +1673,28 @@
                   }
                 },
                 {
-                  "line": 22,
+                  "line": 23,
                   "name": "ManagedSelectionState",
                   "target": {
                     "file": "apps/desktop/src-tauri/src/engine/selection.rs"
                   }
                 },
                 {
-                  "line": 23,
+                  "line": 24,
                   "name": "ManagedMotionState",
                   "target": {
                     "file": "apps/desktop/src-tauri/src/engine/motion.rs"
                   }
                 },
                 {
-                  "line": 27,
+                  "line": 28,
                   "name": "ManagedSandboxState",
                   "target": {
                     "file": "apps/desktop/src-tauri/src/engine/sandbox.rs"
                   }
                 },
                 {
-                  "line": 28,
+                  "line": 29,
                   "name": "ManagedSceneState",
                   "target": {
                     "file": "apps/desktop/src-tauri/src/engine/scene.rs"
@@ -1700,21 +1723,21 @@
                 {
                   "inner": [
                     {
-                      "line": 20,
+                      "line": 21,
                       "name": "ManagedCanvasState",
                       "target": {
                         "file": "apps/desktop/src-tauri/src/engine/canvas_state.rs"
                       }
                     },
                     {
-                      "line": 21,
+                      "line": 22,
                       "name": "ManagedProjectMeta",
                       "target": {
                         "file": "apps/desktop/src-tauri/src/engine/canvas_state.rs"
                       }
                     },
                     {
-                      "line": 22,
+                      "line": 23,
                       "name": "new",
                       "receiver": "SelectionState",
                       "target": {
@@ -1722,28 +1745,28 @@
                       }
                     },
                     {
-                      "line": 22,
+                      "line": 23,
                       "name": "ManagedSelectionState",
                       "target": {
                         "file": "apps/desktop/src-tauri/src/engine/selection.rs"
                       }
                     },
                     {
-                      "line": 23,
+                      "line": 24,
                       "name": "ManagedMotionState",
                       "target": {
                         "file": "apps/desktop/src-tauri/src/engine/motion.rs"
                       }
                     },
                     {
-                      "line": 27,
+                      "line": 28,
                       "name": "ManagedSandboxState",
                       "target": {
                         "file": "apps/desktop/src-tauri/src/engine/sandbox.rs"
                       }
                     },
                     {
-                      "line": 28,
+                      "line": 29,
                       "name": "ManagedSceneState",
                       "target": {
                         "file": "apps/desktop/src-tauri/src/engine/scene.rs"
@@ -1835,14 +1858,15 @@
               "line": 234
             }
           ],
-          "hash": "d455188c743d3a54262269e42f81afa53817dc6f3b8340f9faeb2a633be741db",
+          "hash": "ec9af062cc31cd5311bf5fb8f481b6f8dd1edda0a77a9e7b222ddaa2e4102620",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/types/domain.rs",
             "apps/desktop/src-tauri/src/engine/anchor.rs",
             "apps/desktop/src-tauri/src/engine/slice.rs",
             "apps/desktop/src-tauri/src/engine/clip.rs",
-            "apps/desktop/src-tauri/src/engine/pixel_buffer.rs"
+            "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
+            "apps/desktop/src-tauri/src/time.rs"
           ],
           "importsFiles": [
             "apps/desktop/src-tauri/src/engine/anchor.rs",
@@ -1850,6 +1874,7 @@
             "apps/desktop/src-tauri/src/engine/clip.rs",
             "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
             "apps/desktop/src-tauri/src/engine/slice.rs",
+            "apps/desktop/src-tauri/src/time.rs",
             "apps/desktop/src-tauri/src/types/domain.rs"
           ],
           "path": "apps/desktop/src-tauri/src/persistence/project_io.rs",
@@ -1895,6 +1920,15 @@
           "testsInside": true
         },
         {
+          "exports": [
+            "format_unix_rfc3339",
+            "utc_now_rfc3339"
+          ],
+          "hash": "da0ee96140466390e8386e167eb8f3a581ad3f0285e7808c5f74cb4609a617a4",
+          "path": "apps/desktop/src-tauri/src/time.rs",
+          "testsInside": true
+        },
+        {
           "hash": "0e20740e682c50bbd0b322bd051544a7fd85eb951bac5c6ec7f799d81a79cb43",
           "path": "apps/desktop/src-tauri/src/types/api.rs"
         },
@@ -1915,8 +1949,22 @@
           "path": "apps/desktop/src-tauri/src/types/mod.rs"
         },
         {
-          "hash": "484b2c9ee168813248fb4f647ae76787863ea68503ce6e97917d406b8d33b8d8",
+          "hash": "37f66a7736fdf0858ba5721b100a61484be14021c2f1ad82fd45fe9e1f0ddff7",
           "path": "apps/desktop/src-tauri/tauri.conf.json"
+        },
+        {
+          "hash": "952ef62289f13c391efda89cd4ce26a16577f6167aac8321050f166f68373943",
+          "importsFiles": [
+            "apps/desktop/src-tauri/src/engine/canvas_state.rs",
+            "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
+            "apps/desktop/src-tauri/src/engine/scene.rs",
+            "apps/desktop/src-tauri/src/persistence/project_io.rs",
+            "apps/desktop/src-tauri/src/persistence/scene_io.rs",
+            "apps/desktop/src-tauri/src/types/domain.rs"
+          ],
+          "library": "apps/desktop/src-tauri/src/lib.rs",
+          "path": "apps/desktop/src-tauri/tests/fuzz_corpus.rs",
+          "testsInside": true
         },
         {
           "exports": [
@@ -17238,9 +17286,10 @@
       "outsideWrites": 9,
       "role": "code",
       "testRunners": [
+        "cargo test",
         "vitest"
       ],
-      "testedBy": 78,
+      "testedBy": 80,
       "unresolvedSites": 0
     },
     {
@@ -18156,7 +18205,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "160ae00eda7e7dddcf259024119eb152c5e2a9a439347941c657b1b0de576e73",
+          "hash": "0d872e1e5f1cc03e819a098ed824f0671e12d09931a01da43db2766a3e5e4b4b",
           "path": "packages/domain/package.json"
         },
         {
@@ -18710,6 +18759,63 @@
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
       "entryPoints": [
+        "fuzz/fuzz_targets/fuzz_pixel_ops.rs",
+        "fuzz/fuzz_targets/fuzz_project_io.rs",
+        "fuzz/fuzz_targets/fuzz_scene_io.rs"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "dc13b1ef97a90f0431f8c1027456a0c5ae7a7d216ef262fb4d3d0ef08eea25f6",
+          "path": "fuzz/Cargo.toml"
+        },
+        {
+          "hash": "55d6173ff0192f3d354716dafbbde28530e52d32cc6f2d74fbe478195dca3afe",
+          "path": "fuzz/fuzz_targets/fuzz_pixel_ops.rs"
+        },
+        {
+          "hash": "b98af769f67ac8bb3556889e4209112c8876af09c018da47d4db5fcdd2a38b6f",
+          "path": "fuzz/fuzz_targets/fuzz_project_io.rs"
+        },
+        {
+          "hash": "ee59cbf93142e0e2fb21920d160381b0b7b95ac6573710c748c8a84667464c3d",
+          "path": "fuzz/fuzz_targets/fuzz_scene_io.rs"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "low",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "code",
+      "testedBy": 0,
+      "unresolvedNamed": [
+        {
+          "path": "fuzz/fuzz_targets/fuzz_pixel_ops.rs",
+          "specifier": "glyphstudio_lib::engine::canvas_state::CanvasState",
+          "why": "other"
+        },
+        {
+          "path": "fuzz/fuzz_targets/fuzz_pixel_ops.rs",
+          "specifier": "glyphstudio_lib::engine::pixel_buffer::Color",
+          "why": "other"
+        },
+        {
+          "path": "fuzz/fuzz_targets/fuzz_pixel_ops.rs",
+          "specifier": "glyphstudio_lib::engine::pixel_buffer::PixelBuffer",
+          "why": "other"
+        }
+      ],
+      "unresolvedSites": 6
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [
+        "packages/mcp-sprite-server/src/cli.ts",
         "packages/mcp-sprite-server/src/index.ts"
       ],
       "externals": 0,
@@ -18735,7 +18841,7 @@
           "path": "packages/mcp-sprite-server/README.ja.md"
         },
         {
-          "hash": "465846e365d3bd98739960aecdb6eedbec1f5f94a3eb3ddba1a261819e25925a",
+          "hash": "99484cda8abe61b44c56fe2cf5b377b2d7e3ec7d539afcf3d15ab79a6cf72f1b",
           "path": "packages/mcp-sprite-server/README.md"
         },
         {
@@ -18907,8 +19013,12 @@
           "path": "packages/mcp-sprite-server/fixtures/output/.gitignore"
         },
         {
-          "hash": "d010c40453c213b77bf613710a3b8817fcbf5a2b159f66803e7e9777520ce3d3",
+          "hash": "740176199116deb662ba464256c339584c3e9d678499343db16c6eedf315255b",
           "path": "packages/mcp-sprite-server/package.json"
+        },
+        {
+          "hash": "940002bff5bb1f6f7e038b7852c60b55f6b29edd8432cc832e1cd640dfbb3681",
+          "path": "packages/mcp-sprite-server/scripts/bundle.mjs"
         },
         {
           "hash": "bd54de4f7085867b99de15c299abeddc7d886d0fc3ebdc8797967998bfd0b151",
@@ -19721,11 +19831,87 @@
           "path": "packages/mcp-sprite-server/src/adapters/storeAdapter.ts"
         },
         {
-          "hash": "f480c4ab81f3157cd27112b88885fad712329dafc11d45216e913f7d43cb5dda",
+          "hash": "4505f6efcd3136b7b71f67d8854bb2f93425c763e4e8e49cfaf155d64284760f",
           "importNames": [
             {
               "form": "import",
-              "line": 7,
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "vi"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "Client"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/client/index.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "InMemoryTransport"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/inMemory.js",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/mcp-sprite-server/src/cli.ts",
+            "packages/mcp-sprite-server/src/version.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/mcp-sprite-server/package.json",
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+            },
+            {
+              "manifest": "packages/mcp-sprite-server/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/mcp-sprite-server/src/cli.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "entry": "runCli",
+          "entryRule": 1,
+          "exports": [
+            "isExecutedDirectly",
+            "parseCliArgs",
+            "runCli"
+          ],
+          "hash": "f8f0a6dcc393aa8c99a0f86e4835caffc1d5bbc70760bdc1401c2a472da87d1c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 10,
               "names": [
                 {
                   "name": "StdioServerTransport"
@@ -19734,10 +19920,25 @@
               "purl": "pkg:npm/%40modelcontextprotocol/sdk",
               "specifier": "@modelcontextprotocol/sdk/server/stdio.js",
               "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "Transport",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/shared/transport.js",
+              "typeOnly": true
             }
           ],
           "importsFiles": [
-            "packages/mcp-sprite-server/src/server.ts"
+            "packages/mcp-sprite-server/src/compass.ts",
+            "packages/mcp-sprite-server/src/server.ts",
+            "packages/mcp-sprite-server/src/version.ts"
           ],
           "packages": [
             {
@@ -19745,7 +19946,257 @@
               "purl": "pkg:npm/%40modelcontextprotocol/sdk"
             }
           ],
-          "path": "packages/mcp-sprite-server/src/cli.ts"
+          "path": "packages/mcp-sprite-server/src/cli.ts",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "branch": "argv[0] === 'compass'",
+                  "line": 40,
+                  "name": "runCompassCliArgs",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/compass.ts"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "parseCliArgs"
+            },
+            {
+              "calls": [
+                {
+                  "branch": "argv[0] === 'compass'",
+                  "line": 40,
+                  "name": "runCompassCliArgs",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/compass.ts"
+                  },
+                  "via": "parseCliArgs"
+                },
+                {
+                  "inner": [
+                    {
+                      "line": 51,
+                      "name": "registerSessionTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/sessionTools.ts"
+                      }
+                    },
+                    {
+                      "line": 52,
+                      "name": "registerDocumentTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/documentTools.ts"
+                      }
+                    },
+                    {
+                      "line": 53,
+                      "name": "registerFrameTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/frameTools.ts"
+                      }
+                    },
+                    {
+                      "line": 54,
+                      "name": "registerLayerTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/layerTools.ts"
+                      }
+                    },
+                    {
+                      "line": 55,
+                      "name": "registerPaletteTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/paletteTools.ts"
+                      }
+                    },
+                    {
+                      "line": 56,
+                      "name": "registerDrawingTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/drawingTools.ts"
+                      }
+                    },
+                    {
+                      "line": 57,
+                      "name": "registerSelectionTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/selectionTools.ts"
+                      }
+                    },
+                    {
+                      "line": 58,
+                      "name": "registerToolSettingsTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/toolSettingsTools.ts"
+                      }
+                    },
+                    {
+                      "line": 59,
+                      "name": "registerPlaybackTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/playbackTools.ts"
+                      }
+                    },
+                    {
+                      "line": 60,
+                      "name": "registerRenderTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/renderTools.ts"
+                      }
+                    },
+                    {
+                      "line": 61,
+                      "name": "registerHistoryTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/historyTools.ts"
+                      }
+                    },
+                    {
+                      "line": 62,
+                      "name": "registerAnalysisTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/analysisTools.ts"
+                      }
+                    }
+                  ],
+                  "innerTruncated": true,
+                  "line": 81,
+                  "name": "createGlyphStudioServer",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/server.ts"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "runCli"
+            }
+          ]
+        },
+        {
+          "hash": "bc691f0928f263017863e40b4452c832b10e7de955dcb75fc37ade5e4160f989",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/mcp-sprite-server/src/compass.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/mcp-sprite-server/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/mcp-sprite-server/src/compass.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "buildGlyphStudioCompassClientConfig",
+            "buildGlyphStudioCompassConfig",
+            "defaultLocalGlyphServerPath",
+            "runCompassCliArgs"
+          ],
+          "failurePaths": [
+            {
+              "in": "buildStudioBackendCatalog",
+              "kind": "throw",
+              "line": 185
+            },
+            {
+              "in": "buildStudioBackendCatalog",
+              "kind": "throw",
+              "line": 188
+            },
+            {
+              "in": "buildGlyphStudioCompassConfig",
+              "kind": "throw",
+              "line": 329
+            },
+            {
+              "in": "buildGlyphStudioCompassConfig",
+              "kind": "throw",
+              "line": 336
+            },
+            {
+              "in": "buildGlyphStudioCompassConfig",
+              "kind": "throw",
+              "line": 343
+            },
+            {
+              "in": "buildGlyphStudioCompassConfig",
+              "kind": "throw",
+              "line": 352
+            },
+            {
+              "in": "buildGlyphStudioCompassConfig",
+              "kind": "throw",
+              "line": 359
+            },
+            {
+              "in": "buildGlyphStudioCompassClientConfig",
+              "kind": "throw",
+              "line": 443
+            },
+            {
+              "in": "buildGlyphStudioCompassClientConfig",
+              "kind": "throw",
+              "line": 450
+            },
+            {
+              "in": "takeValue",
+              "kind": "throw",
+              "line": 562
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "throw",
+              "line": 600
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "throw",
+              "line": 618
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "throw",
+              "line": 625
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "catch",
+              "line": 654
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "throw",
+              "line": 662
+            }
+          ],
+          "hash": "8151722278a2a60f8ff5bec4a3bdf66d035004fc6462b16596049b1d2e7aaa6d",
+          "path": "packages/mcp-sprite-server/src/compass.ts"
         },
         {
           "hash": "5e0a9b30f25b30f98facde914c1844c3bb7eb0788be1778c31184e490c95e7b1",
@@ -19926,11 +20377,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "35705e3b922d7d1da3707c234b4e68dd9af64e63ca30ef75d6a71df69a764c96",
+          "hash": "f57b98cce956d8142738c449825ed747daf3d4e06153e45f037fccc6e3776911",
           "importNames": [
             {
               "form": "reexport",
-              "line": 13,
+              "line": 14,
               "names": [
                 {
                   "name": "SpriteBounds",
@@ -19959,10 +20410,12 @@
             "packages/mcp-sprite-server/src/session/sessionManager.ts",
             "packages/mcp-sprite-server/src/adapters/storeAdapter.ts",
             "packages/state/src/index.ts",
-            "packages/mcp-sprite-server/src/schemas/result.ts"
+            "packages/mcp-sprite-server/src/schemas/result.ts",
+            "packages/mcp-sprite-server/src/compass.ts"
           ],
           "importsFiles": [
             "packages/mcp-sprite-server/src/adapters/storeAdapter.ts",
+            "packages/mcp-sprite-server/src/compass.ts",
             "packages/mcp-sprite-server/src/schemas/result.ts",
             "packages/mcp-sprite-server/src/server.ts",
             "packages/mcp-sprite-server/src/session/sessionManager.ts",
@@ -20355,6 +20808,8 @@
           "testFramework": "vitest"
         },
         {
+          "entry": "createGlyphStudioServer",
+          "entryRule": 4,
           "exports": [
             "createGlyphStudioServer"
           ],
@@ -20372,28 +20827,6 @@
               "specifier": "@modelcontextprotocol/sdk/server/mcp.js",
               "typeOnly": false
             }
-          ],
-          "importOrder": [
-            "packages/mcp-sprite-server/src/version.ts",
-            "packages/mcp-sprite-server/src/session/sessionManager.ts",
-            "packages/mcp-sprite-server/src/tools/sessionTools.ts",
-            "packages/mcp-sprite-server/src/tools/documentTools.ts",
-            "packages/mcp-sprite-server/src/tools/frameTools.ts",
-            "packages/mcp-sprite-server/src/tools/layerTools.ts",
-            "packages/mcp-sprite-server/src/tools/paletteTools.ts",
-            "packages/mcp-sprite-server/src/tools/drawingTools.ts",
-            "packages/mcp-sprite-server/src/tools/selectionTools.ts",
-            "packages/mcp-sprite-server/src/tools/toolSettingsTools.ts",
-            "packages/mcp-sprite-server/src/tools/playbackTools.ts",
-            "packages/mcp-sprite-server/src/tools/renderTools.ts",
-            "packages/mcp-sprite-server/src/tools/historyTools.ts",
-            "packages/mcp-sprite-server/src/tools/analysisTools.ts",
-            "packages/mcp-sprite-server/src/tools/transformTools.ts",
-            "packages/mcp-sprite-server/src/resources/documentResource.ts",
-            "packages/mcp-sprite-server/src/resources/stateResource.ts",
-            "packages/mcp-sprite-server/src/resources/renderResource.ts",
-            "packages/mcp-sprite-server/src/resources/catalogResource.ts",
-            "packages/mcp-sprite-server/src/schemaCompat.ts"
           ],
           "importsFiles": [
             "packages/mcp-sprite-server/src/resources/catalogResource.ts",
@@ -20423,7 +20856,143 @@
               "purl": "pkg:npm/%40modelcontextprotocol/sdk"
             }
           ],
-          "path": "packages/mcp-sprite-server/src/server.ts"
+          "path": "packages/mcp-sprite-server/src/server.ts",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 51,
+                  "name": "registerSessionTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/sessionTools.ts"
+                  }
+                },
+                {
+                  "line": 52,
+                  "name": "registerDocumentTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/documentTools.ts"
+                  }
+                },
+                {
+                  "line": 53,
+                  "name": "registerFrameTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/frameTools.ts"
+                  }
+                },
+                {
+                  "line": 54,
+                  "name": "registerLayerTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/layerTools.ts"
+                  }
+                },
+                {
+                  "line": 55,
+                  "name": "registerPaletteTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/paletteTools.ts"
+                  }
+                },
+                {
+                  "line": 56,
+                  "name": "registerDrawingTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/drawingTools.ts"
+                  }
+                },
+                {
+                  "line": 57,
+                  "name": "registerSelectionTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/selectionTools.ts"
+                  }
+                },
+                {
+                  "line": 58,
+                  "name": "registerToolSettingsTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/toolSettingsTools.ts"
+                  }
+                },
+                {
+                  "line": 59,
+                  "name": "registerPlaybackTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/playbackTools.ts"
+                  }
+                },
+                {
+                  "line": 60,
+                  "name": "registerRenderTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/renderTools.ts"
+                  }
+                },
+                {
+                  "line": 61,
+                  "name": "registerHistoryTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/historyTools.ts"
+                  }
+                },
+                {
+                  "line": 62,
+                  "name": "registerAnalysisTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/analysisTools.ts"
+                  }
+                },
+                {
+                  "line": 63,
+                  "name": "registerTransformTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/transformTools.ts"
+                  }
+                },
+                {
+                  "line": 66,
+                  "name": "installInputSchemaContract",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/schemaCompat.ts"
+                  }
+                },
+                {
+                  "line": 69,
+                  "name": "registerResources",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/resources/documentResource.ts"
+                  }
+                },
+                {
+                  "line": 70,
+                  "name": "registerStateResource",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/resources/stateResource.ts"
+                  }
+                },
+                {
+                  "line": 71,
+                  "name": "registerRenderResources",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/resources/renderResource.ts"
+                  }
+                },
+                {
+                  "line": 72,
+                  "name": "registerCatalogResource",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/resources/catalogResource.ts"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "createGlyphStudioServer"
+            }
+          ]
         },
         {
           "hash": "32658bb66e78f0bd1a3d189dc851184f5e83f77cacddd93d28c0151e41cf1d18",
@@ -21966,7 +22535,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 25,
+      "testedBy": 27,
       "unresolvedSites": 0
     },
     {
@@ -21978,7 +22547,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "bdc4db638caf51fbd385ffccd711eb473314f81e69c09d9a06ac5d6fae68d19b",
+          "hash": "62cbed3d59099288394fbd8f2cd1d41dd1c3878194d04a4938fa202ec21d2d72",
           "path": ".gitignore"
         },
         {
@@ -21986,7 +22555,7 @@
           "path": ".prettierrc"
         },
         {
-          "hash": "8b7e3b3706f642a491d006dc740ed4ccb8c9ec1008a4e2882855ddd351c9531b",
+          "hash": "f763a15f131af5ac6fd6b8f27232e78442e71c8b4a385c23e4f130d652e5a3e5",
           "path": "CHANGELOG.md"
         },
         {
@@ -22014,7 +22583,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "59da85bb7185880e99e726dfb88a2a8931c63b1372f33c29012d40e0efbd34a6",
+          "hash": "0208ba5e5a27d578369c8a44536470892eaec2516dab331807ba9b363207eda1",
           "path": "README.md"
         },
         {
@@ -22058,7 +22627,7 @@
           "path": "llm-sync-drive.yaml"
         },
         {
-          "hash": "7676be9d9c38e0c470c3f6a8a08f66cf646520037c91010fbf4c03f31ea92cfb",
+          "hash": "d01538f57809ba65f874a3eacca5097d34305ba2679113cbed484aaa8126866d",
           "path": "package.json"
         },
         {
@@ -22435,11 +23004,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "86d64bac657408aaf6a723b8e7719d5a30403385837bb6c3b956bda6920fdc8f",
+          "hash": "9186604550ce8bf15278ff60db44dc33551b5a02fd2f28e21e5c46abfca492be",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "98e663c9c801ec146544f8bfd19e45a3c101aa1ee0bc1888c47aae6392f2c3f6",
+          "hash": "b70dd4a122f00452414fb55ee0b2db3af51686cdc93c757d629d87db965c67be",
           "path": "site/package.json"
         },
         {
@@ -22484,7 +23053,7 @@
           "path": "site/src/content/docs/handbook/architecture.md"
         },
         {
-          "hash": "4cda64234d694857c56bf079346dcb2ab817ef250b014d1cff7723bb8828280c",
+          "hash": "b3076367fa084e180ea0c520f7182dead7516cad2e17740d047e9a68ec0273f9",
           "path": "site/src/content/docs/handbook/beginners.md"
         },
         {
@@ -22671,7 +23240,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "c5e575ea9993b8095de2e7fdca304c39b9c93199f7e6ce175c63c4b7ba76b426",
+          "hash": "a9caff4682be945b42690c6d4e46dc25a0baa426caa619e32a4aef40b5bd24f6",
           "path": "packages/state/package.json"
         },
         {
@@ -32286,6 +32855,14 @@
             "pnpm"
           ],
           "step": "Test desktop"
+        },
+        {
+          "dir": "apps/desktop/src-tauri",
+          "job": "rust",
+          "programs": [
+            "cargo"
+          ],
+          "step": "Test Rust backend and fuzz corpus"
         }
       ],
       "elsewhere": [],
@@ -32314,7 +32891,7 @@
                   "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
-              "step": "2",
+              "step": "3",
               "uses": "actions/setup-node",
               "version": "22"
             }
@@ -32343,9 +32920,24 @@
                   "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
-              "step": "2",
+              "step": "3",
               "uses": "actions/setup-node",
               "version": "22"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "rust",
+          "runsOn": [
+            {
+              "labels": [
+                "windows-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "os": "win32"
+              }
             }
           ]
         },
@@ -32367,6 +32959,7 @@
         }
       ],
       "landings": [
+        "apps/desktop/src-tauri/gen/schemas",
         "packages/mcp-sprite-server/fixtures/golden"
       ],
       "mentions": [],
@@ -32380,7 +32973,7 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 154
+          "files": 175
         },
         {
           "boundary": "domain",
@@ -32390,7 +32983,7 @@
         {
           "boundary": "mcp-sprite-server",
           "depth": 0,
-          "files": 59
+          "files": 62
         },
         {
           "boundary": "state",
@@ -32429,6 +33022,133 @@
         }
       ],
       "runs": [
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/build.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/commands/export.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/anchor.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/canvas_state.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/clip.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/motion.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/sandbox.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/scene.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/secondary_motion.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/selection.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/persistence/autosave.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/persistence/project_io.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/persistence/recovery.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/persistence/scene_io.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/time.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "directory": true,
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/tests/",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
         {
           "directory": true,
           "job": "desktop",
@@ -32996,6 +33716,20 @@
           "job": "test",
           "matched": true,
           "path": "packages/mcp-sprite-server/src/adapters/storeAdapter.toolSettings.test.ts",
+          "runKind": "executes",
+          "via": "vitest"
+        },
+        {
+          "job": "test",
+          "matched": true,
+          "path": "packages/mcp-sprite-server/src/cli.test.ts",
+          "runKind": "executes",
+          "via": "vitest"
+        },
+        {
+          "job": "test",
+          "matched": true,
+          "path": "packages/mcp-sprite-server/src/compass.test.ts",
           "runKind": "executes",
           "via": "vitest"
         },
@@ -33693,79 +34427,10 @@
           "path": "packages/state/src/translationStore.test.ts",
           "runKind": "executes",
           "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/validationExportStore.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/vectorComparison.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/vectorHandoff.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/vectorMasterStore.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/vectorRasterize.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/vectorRegenerate.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/workflowHints.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/workflowRegression.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/workflowStore.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/workspaceStore.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
         }
       ],
-      "runsCount": 190,
+      "runsCount": 210,
+      "runsCut": true,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -33806,7 +34471,7 @@
         {
           "coverage": true,
           "dir": "packages/mcp-sprite-server",
-          "files": 25,
+          "files": 27,
           "job": "test",
           "junit": true,
           "runner": "vitest",
@@ -33825,6 +34490,13 @@
           "through": [
             "pnpm test (apps/desktop)"
           ]
+        },
+        {
+          "dir": "apps/desktop/src-tauri",
+          "files": 18,
+          "job": "rust",
+          "runner": "cargo test",
+          "step": "Test Rust backend and fuzz corpus"
         }
       ],
       "triggers": [
@@ -33844,6 +34516,7 @@
             "apps/desktop/**",
             "atlas/**",
             "codecov.yml",
+            "fuzz/**",
             "package.json",
             "packages/**",
             "pnpm-lock.yaml",
@@ -33857,11 +34530,14 @@
         }
       ],
       "uses": [
+        "Swatinem/rust-cache",
         "actions/checkout",
         "actions/download-artifact",
         "actions/setup-node",
         "actions/upload-artifact",
         "codecov/codecov-action",
+        "dtolnay/rust-toolchain",
+        "google/osv-scanner-action/osv-scanner-action",
         "pnpm/action-setup"
       ],
       "usesWorkflowToken": false
@@ -33914,7 +34590,9 @@
       "landings": [],
       "mentions": [],
       "name": "Dogfood",
-      "permissions": [],
+      "permissions": [
+        "contents:read"
+      ],
       "pushes": false,
       "reach": [],
       "readers": [],
@@ -34173,7 +34851,7 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 45
+          "files": 46
         }
       ],
       "readers": [],
@@ -34198,6 +34876,204 @@
       "stages": [],
       "triggers": [],
       "unshipped": true,
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "fuzz/Cargo.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "fuzz_pixel_ops",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "fuzz/fuzz_targets/fuzz_pixel_ops.rs",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "unshipped": true,
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "fuzz/Cargo.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "fuzz_project_io",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "fuzz/fuzz_targets/fuzz_project_io.rs",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "unshipped": true,
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "fuzz/Cargo.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "fuzz_scene_io",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "fuzz/fuzz_targets/fuzz_scene_io.rs",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "unshipped": true,
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "packages/mcp-sprite-server/package.json",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "glyphstudio-mcp",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "mcp-sprite-server",
+          "depth": 0,
+          "files": 27
+        },
+        {
+          "boundary": "domain",
+          "depth": 4,
+          "enters": {
+            "file": "packages/domain/src/index.ts",
+            "from": "packages/mcp-sprite-server/src/adapters/storeAdapter.ts"
+          },
+          "files": 28
+        },
+        {
+          "boundary": "state",
+          "depth": 4,
+          "enters": {
+            "file": "packages/state/src/index.ts",
+            "from": "packages/mcp-sprite-server/src/adapters/storeAdapter.ts"
+          },
+          "files": 79
+        },
+        {
+          "boundary": "api-contract",
+          "depth": 6,
+          "enters": {
+            "file": "packages/api-contract/src/index.ts",
+            "from": "packages/state/src/aiStore.ts"
+          },
+          "files": 4
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "packages/mcp-sprite-server/src/cli.ts",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
       "uses": [],
       "usesWorkflowToken": false
     }
@@ -34244,10 +35120,10 @@
       "to": "domain"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "20b3c5465e010770dd91e8872003f6a2f92b7213",
-    "tracked": 856
+    "commit": "80e21bdc7dda6bc2725e9a2bde889800a273d434",
+    "tracked": 868
   },
   "landings": [
     {
@@ -34264,6 +35140,17 @@
         }
       ],
       "target": "apps/desktop/src",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "apps/desktop/src-tauri",
       "writers": []
     },
     {
@@ -34797,6 +35684,39 @@
     {
       "readers": [
         {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "fuzz/fuzz_targets/fuzz_pixel_ops.rs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "fuzz/fuzz_targets/fuzz_project_io.rs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "fuzz/fuzz_targets/fuzz_scene_io.rs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "packages/mcp-sprite-server/examples/run-workflows.ts",
           "call": "literal",
           "confidence": "ast"
@@ -34874,6 +35794,11 @@
     },
     {
       "readers": [
+        {
+          "by": "packages/mcp-sprite-server/scripts/bundle.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
         {
           "by": "packages/mcp-sprite-server/src/version.ts",
           "call": "readFileSync",
@@ -35037,7 +35962,7 @@
       "private": true,
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.3"
+      "version": "1.1.0"
     },
     {
       "name": "glyphstudio",
@@ -35045,35 +35970,35 @@
       "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.0.3"
+      "version": "1.1.0"
     },
     {
       "name": "@glyphstudio/api-contract",
       "path": "packages/api-contract/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.3"
+      "version": "1.1.0"
     },
     {
       "name": "@glyphstudio/domain",
       "path": "packages/domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.3"
+      "version": "1.1.0"
     },
     {
       "name": "@glyphstudio/mcp-sprite-server",
       "path": "packages/mcp-sprite-server/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.3"
+      "version": "1.1.0"
     },
     {
       "name": "@glyphstudio/state",
       "path": "packages/state/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.3"
+      "version": "1.1.0"
     },
     {
       "name": "site",
@@ -35601,7 +36526,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 204,
+  "testFiles": 208,
   "unassigned": [],
   "workspaces": [
     "apps/desktop",

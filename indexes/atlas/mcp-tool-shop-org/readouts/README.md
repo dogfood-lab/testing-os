@@ -1,25 +1,24 @@
 # readouts: how it works
 
-Mapped at 2026-12-07 from commit aed6dda by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 8494b8e by Atlas 1.29.0.
 
 ## What this is
 
-20 parts, mostly Python (169 files), HTML (57), Rust (6), JavaScript (3), CSS (2), PowerShell (2), TypeScript (2) and Astro (1). Work enters through 3 doors; verify and Deploy site to GitHub Pages each reach 2 parts, and verify is followed because a pull request goes through it. It deploys a site to GitHub Pages.
+22 parts, mostly Python (173 files), HTML (57), Rust (6), JavaScript (3), CSS (2), PowerShell (2), TypeScript (2) and Astro (1). Work enters through 3 doors; the busiest is verify, which reaches 3 parts. It deploys a site to GitHub Pages.
 
-## What changed since 2026-12-05 (b16093d)
+## What changed since 2026-12-07 (aed6dda)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`7 3 * * 5`), Friday at 03:07 UTC; or by hand. It runs no file this map can see.
-- 1 file added, across 1 part.
+Nothing structural changed since 2026-12-07; 3 files changed content.
 
 ## What comes in
 
-1. **verify.** On a pull request touching 6 paths; on a push to main touching 6 paths; or by hand. Runs verify.py.
+1. **verify.** On a pull request touching 8 paths; on a push to main touching 8 paths; or by hand. Runs verify.py and tests/.
 2. **Deploy site to GitHub Pages.** On a push to main touching 3 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`7 3 * * 5`), Friday at 03:07 UTC; or by hand. Runs no file this map can see.
 
 ## What happens through verify
 
-1. The workflow runs verify.py in the repository root.
+1. The workflow runs verify.py in the repository root and tests/ in tests.
 2. That reaches shared (1 file).
 
 ## Who reads the results
@@ -35,7 +34,7 @@ verify writes nothing this map can see.
 ## What breaks what
 
 - **shared** is imported by 6 parts (blender-knowledge, godot-knowledge, the repository root, rust-knowledge, sprite-motion-knowledge, sprites-knowledge) and sits on the path of 1 door.
-- **the repository root** is imported by 1 part (the site) and sits on the path of 2 doors.
+- **the repository root** is imported by 2 parts (fuzz, the site), and by 1 more only from tests; it sits on the path of 2 doors.
 - **index.html** is written by shared and read by model-knowledge, tensor-engine-knowledge, training-knowledge and xrpl-knowledge; a hand edit reaches every reader.
 - **.claude/loadout/index.json** is written by shared and read by blender-knowledge, godot-knowledge, model-knowledge, the repository root, rust-knowledge, shared, sprite-motion-knowledge, sprites-knowledge, tensor-engine-knowledge, training-knowledge and xrpl-knowledge; a hand edit reaches every reader.
 
@@ -50,7 +49,6 @@ Window: 180 days; a pair counts from 3 shared commits, since the window holds fe
 - **oracle** is imported by no test.
 - **oracle-jam** is imported by no test.
 - **oracle-jam-strict** is imported by no test.
-- **shared** is imported by no test.
 - **tensor-engine-knowledge** is imported by no test.
 
 tensor-engine-knowledge/baselines/_triton_test.py runs in no workflow.
@@ -180,7 +178,7 @@ Read those in order to follow one pull request end to end.
 
 ## What this map cannot see
 
-- 16 imports could not be resolved: `rust-knowledge/waves/wave-03-si-rpg-engine/probes/globals_probe.rs` imports `wasmparser::ExternalKind`; `rust-knowledge/waves/wave-03-si-rpg-engine/probes/globals_probe.rs` imports `wasmparser::Operator`; `rust-knowledge/waves/wave-03-si-rpg-engine/probes/globals_probe.rs` imports `wasmparser::Parser`; and 13 more.
+- 28 imports could not be resolved: `fuzz/fuzz_render_and_gates.py` imports `gen_root_index`, which is no module on its import path and no declared dependency; `fuzz/fuzz_render_and_gates.py` imports `publish_public`, which is no module on its import path and no declared dependency; `fuzz/fuzz_render_and_gates.py` imports `sync_readme_table`, which is no module on its import path and no declared dependency; and 25 more.
 - 1 import site names a path outside this repository, so what it loads is not followed.
 - 31 writes and 22 reads use paths built at run time and are not named here.
 - 10 writes go to places this repository does not track, so they are not listed as generated.

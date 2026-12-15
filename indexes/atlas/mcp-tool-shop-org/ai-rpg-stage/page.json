@@ -57,6 +57,16 @@
         "tests"
       ],
       "kind": "part",
+      "name": "fuzz",
+      "partLabel": "fuzz"
+    },
+    {
+      "doors": 1,
+      "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
       "name": "tools",
       "partLabel": "tools"
     },
@@ -75,7 +85,7 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
       "changed": 1,
       "moved": 0,
@@ -85,32 +95,25 @@
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 11 * * 3`), Wednesday at 11:29 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added and 1 changed content, across 1 part.",
+        "sentence": "Nothing structural changed since 2026-12-08; 1 file changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "330dee6c0eab5058f93a06ba336a5df408e45d13",
-      "generatedAt": "2026-12-05T19:35:04.402Z"
+      "commit": "909f0e2c24bef1be77bf737227a2a1ec3caae8be",
+      "generatedAt": "2026-12-08T12:54:39.583Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "909f0e2c24bef1be77bf737227a2a1ec3caae8be",
+  "commit": "ee33c2f0e0650c98b20624593a6cabee88afbddb",
   "defaultBranch": "main",
-  "derived": "12 parts, mostly GDScript (43 files), Python (8), JavaScript (3), CSS (2), TypeScript (2), shell (2) and Astro (1). Work enters through 5 doors; the busiest is ci, which reaches 5 parts. It deploys a site to GitHub Pages. People run the game.",
+  "derived": "13 parts, mostly GDScript (43 files), Python (11), JavaScript (3), CSS (2), TypeScript (2), shell (2) and Astro (1). Work enters through 5 doors; the busiest is ci, which reaches 7 parts. It deploys a site to GitHub Pages. People run the game.",
   "doors": [
     {
       "checks": [],
@@ -125,12 +128,18 @@
       ],
       "held": [
         {
-          "checks": [],
-          "checksMore": 0,
+          "checks": [
+            "assets/",
+            "fuzz/",
+            "tools/iso_andon.py",
+            "tools/iso_make_proof_kit.py"
+          ],
+          "checksMore": 1,
           "lead": "on a push, or a pull request from a fork",
           "runs": [
             "tools/check_ci_log.sh",
-            "tools/headless.gd"
+            "tools/headless.gd",
+            "tests/"
           ],
           "runsMore": 0,
           "when": "on a push, or a pull request from a fork"
@@ -144,14 +153,24 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "assets",
+          "depth": 0,
+          "files": 6
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 2
+        },
+        {
           "boundary": "tests",
           "depth": 0,
-          "files": 17
+          "files": 18
         },
         {
           "boundary": "tools",
           "depth": 0,
-          "files": 4
+          "files": 6
         },
         {
           "boundary": "client",
@@ -175,8 +194,8 @@
       "sends": [],
       "stages": [],
       "triggers": [
-        "on a pull request touching 12 paths",
-        "on a push touching 12 paths",
+        "on a pull request touching 15 paths",
+        "on a push touching 15 paths",
         "or by hand"
       ]
     },
@@ -320,7 +339,7 @@
       "to": "stage"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [
     {
       "place": "assets/dimetric/MANIFEST.json",
@@ -341,12 +360,12 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T18:45:00.875Z",
+  "generatedAt": "2026-12-15T00:54:51.916Z",
   "limits": [
-    "1 import could not be resolved: `tools/sidecar_spawn.mjs` imports a path built at run time.",
+    "11 imports could not be resolved: `fuzz/fuzz_ai_rpg_stage.py` imports `andon_wav`, which is no module on its import path and no declared dependency; `fuzz/fuzz_ai_rpg_stage.py` imports `build_manifest`, which is no module on its import path and no declared dependency; `fuzz/fuzz_ai_rpg_stage.py` imports `diamond_clip`, which is no module on its import path and no declared dependency; and 8 more.",
     "3 writes and 12 reads use paths built at run time and are not named here.",
     "4 writes go to places this repository does not track, so they are not listed as generated.",
-    "5 writes and 3 reads go to a path their caller passes, not to this repository.",
+    "5 writes and 4 reads go to a path their caller passes, not to this repository.",
     "2 writes go to a temporary directory, not to this repository.",
     "2 commands are built at run time and not followed.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
@@ -360,13 +379,14 @@
     "docs": "docs",
     "entities": "entities",
     "fixtures": "fixtures",
+    "fuzz": "fuzz",
     "root": "the repository root",
     "site": "the site",
     "stage": "stage",
     "tests": "tests",
     "tools": "tools"
   },
-  "parts": 12,
+  "parts": 13,
   "readers": [
     {
       "readers": [
@@ -388,7 +408,7 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 33,
+  "testFiles": 34,
   "testedBy": {
     "assets": 0,
     "client": 17,
@@ -399,9 +419,9 @@
   "unnamedWrites": 3,
   "unread": [
     {
-      "place": "assets/dimetric/MANIFEST.json",
+      "place": "assets/felt/MANIFEST.json",
       "writers": [
-        "assets/dimetric/andon/build_manifest.py"
+        "assets/felt/synth_felt_pack.py"
       ]
     }
   ],

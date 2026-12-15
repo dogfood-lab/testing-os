@@ -1,15 +1,14 @@
 # LeaseGate-Lite: how it works
 
-Mapped at 2026-12-07 from commit c6229f8 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 21b4b0b by Atlas 1.29.0.
 
 ## What this is
 
-9 parts, mostly C# (28 files), PowerShell (8), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 3 doors; CI and Deploy site to GitHub Pages each reach 1 part, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages.
+9 parts, mostly C# (29 files), PowerShell (8), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 3 doors; CI and Deploy site to GitHub Pages each reach 1 part, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages.
 
-## What changed since 2026-12-05 (29fbfdb)
+## What changed since 2026-12-08 (c6229f8)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`19 14 * * 5`), Friday at 14:19 UTC; or by hand. It runs no file this map can see.
-- 1 file added and 4 changed content, across 3 parts.
+Nothing structural changed since 2026-12-08; 2 files changed content.
 
 ## What comes in
 

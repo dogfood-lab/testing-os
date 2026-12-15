@@ -99,7 +99,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 5,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     },
     {
@@ -115,7 +115,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 4,
+      "qualifyingSourceCommits": 5,
       "rebaseline": null
     }
   ],
@@ -388,28 +388,28 @@
         "path": ".claude/workflows/ship-feature.md"
       },
       {
-        "commits": 1,
-        "lines": 21,
+        "commits": 2,
+        "lines": 35,
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 15,
-        "lines": 365,
+        "commits": 16,
+        "lines": 379,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 2,
-        "lines": 174,
+        "commits": 4,
+        "lines": 229,
         "path": ".github/workflows/dogfood.yml"
       },
       {
-        "commits": 2,
-        "lines": 91,
+        "commits": 3,
+        "lines": 101,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 2,
-        "lines": 147,
+        "commits": 3,
+        "lines": 181,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -423,9 +423,14 @@
         "path": ".gitignore"
       },
       {
-        "commits": 4,
-        "lines": 142,
+        "commits": 5,
+        "lines": 148,
         "path": "CHANGELOG.md"
+      },
+      {
+        "commits": 1,
+        "lines": 45,
+        "path": "CONTRIBUTING.md"
       },
       {
         "commits": 1,
@@ -463,8 +468,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 3,
-        "lines": 229,
+        "commits": 5,
+        "lines": 231,
         "path": "README.md"
       },
       {
@@ -483,8 +488,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 1,
-        "lines": 41,
+        "commits": 2,
+        "lines": 54,
         "path": "SECURITY.md"
       },
       {
@@ -528,13 +533,13 @@
         "path": "docs/preview-runtime-spec.md"
       },
       {
-        "commits": 9,
-        "lines": 5846,
+        "commits": 11,
+        "lines": 5891,
         "path": "package-lock.json"
       },
       {
-        "commits": 6,
-        "lines": 82,
+        "commits": 8,
+        "lines": 85,
         "path": "package.json"
       },
       {
@@ -628,8 +633,8 @@
         "path": "src/budget-store.ts"
       },
       {
-        "commits": 1,
-        "lines": 177,
+        "commits": 2,
+        "lines": 218,
         "path": "src/budget.ts"
       },
       {
@@ -643,8 +648,8 @@
         "path": "src/defaults.ts"
       },
       {
-        "commits": 2,
-        "lines": 428,
+        "commits": 3,
+        "lines": 438,
         "path": "src/doctor.ts"
       },
       {
@@ -653,8 +658,8 @@
         "path": "src/errors.ts"
       },
       {
-        "commits": 1,
-        "lines": 266,
+        "commits": 2,
+        "lines": 285,
         "path": "src/fs-utils.ts"
       },
       {
@@ -688,13 +693,13 @@
         "path": "src/port-probe.ts"
       },
       {
-        "commits": 1,
-        "lines": 276,
+        "commits": 2,
+        "lines": 297,
         "path": "src/process-monitor.ts"
       },
       {
-        "commits": 1,
-        "lines": 243,
+        "commits": 2,
+        "lines": 281,
         "path": "src/project-classify.ts"
       },
       {
@@ -746,6 +751,11 @@
         "commits": 1,
         "lines": 61,
         "path": "tests/errors.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 323,
+        "path": "tests/guardian-fuzz.test.ts"
       },
       {
         "commits": 1,
@@ -838,9 +848,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-07T18:48:34.148Z",
+  "generatedAt": "2026-12-15T00:59:10.702Z",
   "generatedFrom": {
-    "commit": "163d57c26bcd88d6ba8bfa24c2cd27329881ade3"
+    "commit": "cadeff30bf2e846199b50e72d04a9aa2538474b9"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -851,34 +861,6 @@
     "namesLeftOutOmitted": 0
   },
   "pairs": [
-    {
-      "a": ".github/workflows/ci.yml",
-      "b": "atlas/README.md",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
-    },
-    {
-      "a": ".github/workflows/ci.yml",
-      "b": "atlas/page.json",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
-    },
-    {
-      "a": ".github/workflows/ci.yml",
-      "b": "atlas/statistics.json",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
-    },
-    {
-      "a": ".github/workflows/ci.yml",
-      "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
-    },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
@@ -924,13 +906,13 @@
     {
       "a": "package-lock.json",
       "b": "package.json",
-      "either": 7,
-      "shared": 5,
-      "strength": 0.714286
+      "either": 9,
+      "shared": 7,
+      "strength": 0.777778
     }
   ],
   "parameters": {
-    "appliedChangesetLimit": 35.5,
+    "appliedChangesetLimit": 36,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -939,16 +921,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-07T09:44:46-05:00",
-    "inScopeFiles": 142,
+    "headDate": "2026-12-09T13:37:45-05:00",
+    "inScopeFiles": 144,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 24,
+    "qualifyingCommits": 28,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:44:46.000Z",
+    "since": "2026-06-12T18:37:45.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

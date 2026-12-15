@@ -49,7 +49,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "bin",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     },
     {
@@ -66,6 +66,24 @@
       "highWater": null,
       "name": "docs",
       "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": [
+          "tests"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -97,7 +115,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     },
     {
@@ -107,6 +125,7 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
+          "fuzz",
           "tests",
           "tools"
         ]
@@ -116,7 +135,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 26,
+      "qualifyingSourceCommits": 23,
       "rebaseline": null
     },
     {
@@ -204,28 +223,33 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 18,
-        "lines": 363,
+        "commits": 1,
+        "lines": 25,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 23,
+        "lines": 614,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 1,
-        "lines": 50,
+        "commits": 7,
+        "lines": 320,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 4,
-        "lines": 204,
+        "commits": 8,
+        "lines": 357,
         "path": ".github/workflows/publish.yml"
       },
       {
-        "commits": 4,
-        "lines": 192,
+        "commits": 9,
+        "lines": 783,
         "path": ".github/workflows/release-binaries.yml"
       },
       {
-        "commits": 5,
-        "lines": 117,
+        "commits": 6,
+        "lines": 362,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -234,123 +258,128 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 3,
-        "lines": 22,
+        "commits": 8,
+        "lines": 122,
         "path": ".gitignore"
       },
       {
-        "commits": 6,
-        "lines": 97,
+        "commits": 12,
+        "lines": 437,
         "path": "CHANGELOG.md"
       },
       {
         "commits": 1,
-        "lines": 21,
+        "lines": 73,
+        "path": "CONTRIBUTING.md"
+      },
+      {
+        "commits": 6,
+        "lines": 126,
         "path": "LICENSE"
       },
       {
-        "commits": 2,
-        "lines": 371,
+        "commits": 7,
+        "lines": 1246,
         "path": "README.es.md"
       },
       {
-        "commits": 2,
-        "lines": 373,
+        "commits": 7,
+        "lines": 1248,
         "path": "README.fr.md"
       },
       {
-        "commits": 2,
-        "lines": 373,
+        "commits": 7,
+        "lines": 1248,
         "path": "README.hi.md"
       },
       {
-        "commits": 2,
-        "lines": 373,
+        "commits": 7,
+        "lines": 1248,
         "path": "README.it.md"
       },
       {
-        "commits": 2,
-        "lines": 377,
+        "commits": 7,
+        "lines": 1252,
         "path": "README.ja.md"
       },
       {
-        "commits": 2,
-        "lines": 371,
+        "commits": 9,
+        "lines": 1288,
         "path": "README.md"
       },
       {
-        "commits": 2,
-        "lines": 373,
+        "commits": 7,
+        "lines": 1248,
         "path": "README.pt-BR.md"
       },
       {
-        "commits": 2,
-        "lines": 379,
+        "commits": 7,
+        "lines": 1254,
         "path": "README.zh.md"
       },
       {
-        "commits": 1,
-        "lines": 43,
+        "commits": 6,
+        "lines": 258,
         "path": "SCORECARD.md"
       },
       {
-        "commits": 2,
-        "lines": 39,
+        "commits": 8,
+        "lines": 221,
         "path": "SECURITY.md"
       },
       {
-        "commits": 2,
-        "lines": 128,
+        "commits": 8,
+        "lines": 540,
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 1,
-        "lines": 328,
+        "commits": 6,
+        "lines": 1968,
         "path": "artifacts/balance/balance-report.json"
       },
       {
-        "commits": 1,
-        "lines": 52,
+        "commits": 6,
+        "lines": 312,
         "path": "artifacts/balance/balance-report.md"
       },
       {
-        "commits": 1,
-        "lines": 97,
+        "commits": 6,
+        "lines": 582,
         "path": "artifacts/stress/stress-report.json"
       },
       {
-        "commits": 1,
-        "lines": 18,
+        "commits": 6,
+        "lines": 108,
         "path": "artifacts/stress/stress-report.md"
       },
       {
-        "commits": 9,
-        "lines": 301,
+        "commits": 10,
+        "lines": 343,
         "path": "atlas/README.md"
       },
       {
-        "commits": 1,
-        "lines": 50,
+        "commits": 2,
+        "lines": 54,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 9,
-        "lines": 1096,
+        "commits": 10,
+        "lines": 1287,
         "path": "atlas/page.json"
       },
       {
-        "commits": 9,
-        "lines": 1967,
+        "commits": 10,
+        "lines": 2075,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 9,
-        "lines": 27382,
+        "commits": 10,
+        "lines": 28163,
         "path": "atlas/structure.json"
       },
       {
-        "commits": 1,
-        "lines": 13,
+        "commits": 2,
+        "lines": 17,
         "path": "bin/portlight.js"
       },
       {
@@ -359,143 +388,153 @@
         "path": "codecov.yml"
       },
       {
-        "commits": 2,
-        "lines": 171,
+        "commits": 7,
+        "lines": 571,
         "path": "docs/ALPHA_STATUS.md"
       },
       {
-        "commits": 1,
-        "lines": 145,
+        "commits": 6,
+        "lines": 870,
         "path": "docs/CAREER_PATHS.md"
       },
       {
-        "commits": 2,
-        "lines": 240,
+        "commits": 7,
+        "lines": 1375,
         "path": "docs/COMMANDS.md"
       },
       {
-        "commits": 1,
-        "lines": 160,
+        "commits": 6,
+        "lines": 960,
         "path": "docs/EXAMPLE_RUNS.md"
       },
       {
-        "commits": 1,
-        "lines": 143,
+        "commits": 6,
+        "lines": 858,
         "path": "docs/FIRST_VOYAGE.md"
       },
       {
-        "commits": 1,
-        "lines": 78,
+        "commits": 6,
+        "lines": 468,
         "path": "docs/KNOWN_ISSUES.md"
       },
       {
-        "commits": 1,
-        "lines": 284,
+        "commits": 6,
+        "lines": 1704,
         "path": "docs/PRINT_AND_PLAY_RULES.md"
       },
       {
-        "commits": 1,
-        "lines": 95,
+        "commits": 6,
+        "lines": 570,
         "path": "docs/RELEASE_NOTES_ALPHA.md"
       },
       {
-        "commits": 2,
-        "lines": 131,
+        "commits": 7,
+        "lines": 711,
         "path": "docs/START_HERE.md"
       },
       {
-        "commits": 1,
-        "lines": 130,
+        "commits": 6,
+        "lines": 780,
         "path": "docs/TABLETOP_DESIGN.md"
       },
       {
-        "commits": 1,
-        "lines": 54,
+        "commits": 6,
+        "lines": 324,
         "path": "docs/WHY_PORTLIGHT.md"
       },
       {
-        "commits": 1,
-        "lines": 1112,
+        "commits": 6,
+        "lines": 6672,
         "path": "docs/WORLD_HANDBOOK.md"
       },
       {
         "commits": 1,
-        "lines": 46,
-        "path": "llm-sync-drive.yaml"
+        "lines": 1,
+        "path": "fuzz/__init__.py"
       },
       {
         "commits": 1,
-        "lines": 29040,
-        "path": "llms.txt"
-      },
-      {
-        "commits": 1,
-        "lines": 44,
-        "path": "package.json"
+        "lines": 222,
+        "path": "fuzz/fuzz_portlight.py"
       },
       {
         "commits": 6,
-        "lines": 70,
+        "lines": 276,
+        "path": "llm-sync-drive.yaml"
+      },
+      {
+        "commits": 6,
+        "lines": 174240,
+        "path": "llms.txt"
+      },
+      {
+        "commits": 2,
+        "lines": 46,
+        "path": "package.json"
+      },
+      {
+        "commits": 12,
+        "lines": 295,
         "path": "pyproject.toml"
       },
       {
-        "commits": 2,
-        "lines": 34,
+        "commits": 7,
+        "lines": 179,
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 5,
-        "lines": 17212,
+        "commits": 10,
+        "lines": 56917,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 3,
-        "lines": 28,
+        "commits": 8,
+        "lines": 128,
         "path": "site/package.json"
       },
       {
-        "commits": 1,
-        "lines": 4,
+        "commits": 6,
+        "lines": 24,
         "path": "site/src/content.config.ts"
       },
       {
-        "commits": 2,
-        "lines": 80,
+        "commits": 7,
+        "lines": 450,
         "path": "site/src/content/docs/handbook/architecture.md"
       },
       {
-        "commits": 2,
-        "lines": 141,
+        "commits": 7,
+        "lines": 806,
         "path": "site/src/content/docs/handbook/beginners.md"
       },
       {
-        "commits": 2,
-        "lines": 60,
+        "commits": 7,
+        "lines": 350,
         "path": "site/src/content/docs/handbook/career-paths.md"
       },
       {
-        "commits": 2,
-        "lines": 152,
+        "commits": 7,
+        "lines": 852,
         "path": "site/src/content/docs/handbook/commands.md"
       },
       {
-        "commits": 2,
-        "lines": 86,
+        "commits": 7,
+        "lines": 456,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
-        "commits": 2,
-        "lines": 92,
+        "commits": 7,
+        "lines": 277,
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
-        "commits": 2,
-        "lines": 42,
+        "commits": 7,
+        "lines": 242,
         "path": "site/src/content/docs/handbook/privacy.md"
       },
       {
-        "commits": 1,
-        "lines": 87,
+        "commits": 6,
+        "lines": 522,
         "path": "site/src/content/docs/handbook/trading.md"
       },
       {
@@ -504,88 +543,88 @@
         "path": "site/src/content/docs/handbook/tui.md"
       },
       {
-        "commits": 1,
-        "lines": 33,
+        "commits": 6,
+        "lines": 198,
         "path": "site/src/pages/index.astro"
       },
       {
-        "commits": 2,
-        "lines": 90,
+        "commits": 8,
+        "lines": 352,
         "path": "site/src/site-config.ts"
       },
       {
-        "commits": 1,
-        "lines": 3,
+        "commits": 6,
+        "lines": 18,
         "path": "site/src/styles/global.css"
       },
       {
-        "commits": 1,
-        "lines": 11,
+        "commits": 6,
+        "lines": 66,
         "path": "site/src/styles/starlight-custom.css"
       },
       {
-        "commits": 1,
-        "lines": 5,
+        "commits": 6,
+        "lines": 30,
         "path": "site/tsconfig.json"
       },
       {
-        "commits": 1,
-        "lines": 9,
+        "commits": 6,
+        "lines": 54,
         "path": "src/portlight/__init__.py"
       },
       {
-        "commits": 1,
-        "lines": 5,
+        "commits": 6,
+        "lines": 30,
         "path": "src/portlight/__main__.py"
       },
       {
-        "commits": 1,
-        "lines": 1,
+        "commits": 6,
+        "lines": 6,
         "path": "src/portlight/app/__init__.py"
       },
       {
-        "commits": 17,
-        "lines": 4470,
+        "commits": 20,
+        "lines": 19875,
         "path": "src/portlight/app/cli.py"
       },
       {
-        "commits": 7,
-        "lines": 886,
+        "commits": 10,
+        "lines": 4655,
         "path": "src/portlight/app/combat_views.py"
       },
       {
-        "commits": 1,
-        "lines": 183,
+        "commits": 6,
+        "lines": 1098,
         "path": "src/portlight/app/formatting.py"
       },
       {
-        "commits": 16,
-        "lines": 2557,
+        "commits": 19,
+        "lines": 8259,
         "path": "src/portlight/app/session.py"
       },
       {
-        "commits": 1,
-        "lines": 1,
+        "commits": 6,
+        "lines": 6,
         "path": "src/portlight/app/tui/__init__.py"
       },
       {
-        "commits": 13,
-        "lines": 361,
+        "commits": 16,
+        "lines": 1080,
         "path": "src/portlight/app/tui/app.py"
       },
       {
-        "commits": 1,
-        "lines": 1,
+        "commits": 6,
+        "lines": 6,
         "path": "src/portlight/app/tui/screens/__init__.py"
       },
       {
-        "commits": 1,
-        "lines": 149,
+        "commits": 6,
+        "lines": 894,
         "path": "src/portlight/app/tui/screens/combat.py"
       },
       {
-        "commits": 15,
-        "lines": 1204,
+        "commits": 18,
+        "lines": 4960,
         "path": "src/portlight/app/tui/screens/dashboard.py"
       },
       {
@@ -594,458 +633,458 @@
         "path": "src/portlight/app/tui/screens/dock.py"
       },
       {
-        "commits": 15,
-        "lines": 1936,
+        "commits": 18,
+        "lines": 5325,
         "path": "src/portlight/app/tui/screens/encounter.py"
       },
       {
-        "commits": 3,
-        "lines": 307,
+        "commits": 6,
+        "lines": 1293,
         "path": "src/portlight/app/tui/screens/market.py"
       },
       {
-        "commits": 5,
-        "lines": 334,
+        "commits": 10,
+        "lines": 1374,
         "path": "src/portlight/app/tui/screens/routes.py"
       },
       {
-        "commits": 1,
-        "lines": 331,
+        "commits": 6,
+        "lines": 1986,
         "path": "src/portlight/app/tui/theme.py"
       },
       {
-        "commits": 6,
-        "lines": 2292,
+        "commits": 11,
+        "lines": 12922,
         "path": "src/portlight/app/views.py"
       },
       {
-        "commits": 1,
-        "lines": 1,
+        "commits": 6,
+        "lines": 6,
         "path": "src/portlight/balance/__init__.py"
       },
       {
-        "commits": 3,
-        "lines": 240,
+        "commits": 7,
+        "lines": 1010,
         "path": "src/portlight/balance/aggregates.py"
       },
       {
-        "commits": 3,
-        "lines": 308,
+        "commits": 7,
+        "lines": 1346,
         "path": "src/portlight/balance/collectors.py"
       },
       {
-        "commits": 1,
-        "lines": 915,
+        "commits": 6,
+        "lines": 5490,
         "path": "src/portlight/balance/policies.py"
       },
       {
-        "commits": 3,
-        "lines": 253,
+        "commits": 7,
+        "lines": 1452,
         "path": "src/portlight/balance/reporting.py"
       },
       {
-        "commits": 3,
-        "lines": 685,
+        "commits": 7,
+        "lines": 1644,
         "path": "src/portlight/balance/runner.py"
       },
       {
-        "commits": 1,
-        "lines": 77,
+        "commits": 6,
+        "lines": 462,
         "path": "src/portlight/balance/scenarios.py"
       },
       {
-        "commits": 1,
-        "lines": 202,
+        "commits": 6,
+        "lines": 1212,
         "path": "src/portlight/balance/types.py"
       },
       {
-        "commits": 1,
-        "lines": 1,
+        "commits": 6,
+        "lines": 6,
         "path": "src/portlight/content/__init__.py"
       },
       {
-        "commits": 1,
-        "lines": 107,
+        "commits": 6,
+        "lines": 642,
         "path": "src/portlight/content/armor.py"
       },
       {
-        "commits": 1,
-        "lines": 386,
+        "commits": 6,
+        "lines": 2316,
         "path": "src/portlight/content/campaign.py"
       },
       {
-        "commits": 1,
-        "lines": 303,
+        "commits": 6,
+        "lines": 1818,
         "path": "src/portlight/content/companions.py"
       },
       {
-        "commits": 1,
-        "lines": 468,
+        "commits": 6,
+        "lines": 2808,
         "path": "src/portlight/content/contracts.py"
       },
       {
-        "commits": 1,
-        "lines": 94,
+        "commits": 6,
+        "lines": 564,
         "path": "src/portlight/content/crew_roles.py"
       },
       {
-        "commits": 1,
-        "lines": 445,
+        "commits": 6,
+        "lines": 2670,
         "path": "src/portlight/content/cross_port_networks.py"
       },
       {
-        "commits": 1,
-        "lines": 657,
+        "commits": 6,
+        "lines": 3942,
         "path": "src/portlight/content/culture.py"
       },
       {
-        "commits": 1,
-        "lines": 494,
+        "commits": 6,
+        "lines": 2964,
         "path": "src/portlight/content/factions.py"
       },
       {
-        "commits": 1,
-        "lines": 393,
+        "commits": 6,
+        "lines": 2358,
         "path": "src/portlight/content/fighting_styles.py"
       },
       {
-        "commits": 1,
-        "lines": 45,
+        "commits": 6,
+        "lines": 270,
         "path": "src/portlight/content/goods.py"
       },
       {
-        "commits": 5,
-        "lines": 622,
+        "commits": 9,
+        "lines": 2828,
         "path": "src/portlight/content/infrastructure.py"
       },
       {
-        "commits": 1,
-        "lines": 157,
+        "commits": 6,
+        "lines": 942,
         "path": "src/portlight/content/injuries.py"
       },
       {
-        "commits": 1,
-        "lines": 192,
+        "commits": 6,
+        "lines": 1152,
         "path": "src/portlight/content/loot_tables.py"
       },
       {
-        "commits": 1,
-        "lines": 140,
+        "commits": 6,
+        "lines": 840,
         "path": "src/portlight/content/melee_weapons.py"
       },
       {
-        "commits": 1,
-        "lines": 213,
+        "commits": 6,
+        "lines": 1278,
         "path": "src/portlight/content/merchants.py"
       },
       {
-        "commits": 1,
-        "lines": 50,
+        "commits": 6,
+        "lines": 300,
         "path": "src/portlight/content/officer_names.py"
       },
       {
-        "commits": 1,
-        "lines": 4407,
+        "commits": 6,
+        "lines": 26442,
         "path": "src/portlight/content/port_institutions.py"
       },
       {
-        "commits": 1,
-        "lines": 797,
+        "commits": 6,
+        "lines": 4782,
         "path": "src/portlight/content/port_institutions_east.py"
       },
       {
-        "commits": 1,
-        "lines": 533,
+        "commits": 6,
+        "lines": 3198,
         "path": "src/portlight/content/port_politics.py"
       },
       {
-        "commits": 1,
-        "lines": 454,
+        "commits": 6,
+        "lines": 2724,
         "path": "src/portlight/content/ports.py"
       },
       {
-        "commits": 1,
-        "lines": 214,
+        "commits": 6,
+        "lines": 1284,
         "path": "src/portlight/content/ranged_weapons.py"
       },
       {
-        "commits": 3,
-        "lines": 165,
+        "commits": 7,
+        "lines": 740,
         "path": "src/portlight/content/routes.py"
       },
       {
-        "commits": 1,
-        "lines": 808,
+        "commits": 6,
+        "lines": 4848,
         "path": "src/portlight/content/sea_culture.py"
       },
       {
-        "commits": 1,
-        "lines": 306,
+        "commits": 6,
+        "lines": 1836,
         "path": "src/portlight/content/seasons.py"
       },
       {
-        "commits": 1,
-        "lines": 113,
+        "commits": 6,
+        "lines": 678,
         "path": "src/portlight/content/ships.py"
       },
       {
-        "commits": 1,
-        "lines": 155,
+        "commits": 6,
+        "lines": 930,
         "path": "src/portlight/content/skills.py"
       },
       {
-        "commits": 1,
-        "lines": 159,
+        "commits": 6,
+        "lines": 954,
         "path": "src/portlight/content/upgrades.py"
       },
       {
-        "commits": 1,
-        "lines": 89,
+        "commits": 6,
+        "lines": 534,
         "path": "src/portlight/content/world.py"
       },
       {
-        "commits": 1,
-        "lines": 1,
+        "commits": 6,
+        "lines": 6,
         "path": "src/portlight/engine/__init__.py"
       },
       {
-        "commits": 7,
-        "lines": 376,
+        "commits": 11,
+        "lines": 978,
         "path": "src/portlight/engine/bounty.py"
       },
       {
-        "commits": 1,
-        "lines": 1304,
+        "commits": 6,
+        "lines": 7824,
         "path": "src/portlight/engine/campaign.py"
       },
       {
-        "commits": 1,
-        "lines": 719,
+        "commits": 6,
+        "lines": 4314,
         "path": "src/portlight/engine/captain_identity.py"
       },
       {
-        "commits": 1,
-        "lines": 419,
+        "commits": 6,
+        "lines": 2514,
         "path": "src/portlight/engine/captain_memory.py"
       },
       {
-        "commits": 9,
-        "lines": 1945,
+        "commits": 13,
+        "lines": 6556,
         "path": "src/portlight/engine/combat.py"
       },
       {
-        "commits": 1,
-        "lines": 299,
+        "commits": 6,
+        "lines": 1794,
         "path": "src/portlight/engine/companion_engine.py"
       },
       {
-        "commits": 1,
-        "lines": 477,
+        "commits": 6,
+        "lines": 2862,
         "path": "src/portlight/engine/consequences.py"
       },
       {
-        "commits": 1,
-        "lines": 714,
+        "commits": 6,
+        "lines": 4284,
         "path": "src/portlight/engine/contracts.py"
       },
       {
-        "commits": 1,
-        "lines": 196,
+        "commits": 6,
+        "lines": 1176,
         "path": "src/portlight/engine/culture_engine.py"
       },
       {
-        "commits": 1,
-        "lines": 274,
+        "commits": 6,
+        "lines": 1644,
         "path": "src/portlight/engine/custom_captain.py"
       },
       {
-        "commits": 1,
-        "lines": 205,
+        "commits": 6,
+        "lines": 1230,
         "path": "src/portlight/engine/duel.py"
       },
       {
-        "commits": 3,
-        "lines": 643,
+        "commits": 7,
+        "lines": 2160,
         "path": "src/portlight/engine/economy.py"
       },
       {
-        "commits": 5,
-        "lines": 535,
+        "commits": 9,
+        "lines": 2742,
         "path": "src/portlight/engine/encounter.py"
       },
       {
-        "commits": 3,
-        "lines": 338,
+        "commits": 7,
+        "lines": 1340,
         "path": "src/portlight/engine/fleet.py"
       },
       {
-        "commits": 1,
-        "lines": 178,
+        "commits": 6,
+        "lines": 1068,
         "path": "src/portlight/engine/hunting.py"
       },
       {
-        "commits": 3,
-        "lines": 1493,
+        "commits": 7,
+        "lines": 7638,
         "path": "src/portlight/engine/infrastructure.py"
       },
       {
-        "commits": 1,
-        "lines": 185,
+        "commits": 6,
+        "lines": 1110,
         "path": "src/portlight/engine/injuries.py"
       },
       {
-        "commits": 1,
-        "lines": 138,
+        "commits": 6,
+        "lines": 828,
         "path": "src/portlight/engine/loot.py"
       },
       {
-        "commits": 3,
-        "lines": 146,
+        "commits": 8,
+        "lines": 856,
         "path": "src/portlight/engine/merchant.py"
       },
       {
-        "commits": 3,
-        "lines": 655,
+        "commits": 8,
+        "lines": 3920,
         "path": "src/portlight/engine/models.py"
       },
       {
-        "commits": 1,
-        "lines": 817,
+        "commits": 6,
+        "lines": 4902,
         "path": "src/portlight/engine/narrative.py"
       },
       {
-        "commits": 1,
-        "lines": 351,
+        "commits": 6,
+        "lines": 2106,
         "path": "src/portlight/engine/naval.py"
       },
       {
-        "commits": 1,
-        "lines": 222,
+        "commits": 6,
+        "lines": 1332,
         "path": "src/portlight/engine/port_arrival_engine.py"
       },
       {
-        "commits": 1,
-        "lines": 368,
+        "commits": 6,
+        "lines": 2208,
         "path": "src/portlight/engine/reputation.py"
       },
       {
-        "commits": 5,
-        "lines": 1598,
+        "commits": 11,
+        "lines": 9416,
         "path": "src/portlight/engine/save.py"
       },
       {
-        "commits": 3,
-        "lines": 517,
+        "commits": 8,
+        "lines": 2462,
         "path": "src/portlight/engine/sea_culture_engine.py"
       },
       {
-        "commits": 3,
-        "lines": 447,
+        "commits": 7,
+        "lines": 2052,
         "path": "src/portlight/engine/ship_stats.py"
       },
       {
-        "commits": 1,
-        "lines": 160,
+        "commits": 6,
+        "lines": 960,
         "path": "src/portlight/engine/skill_engine.py"
       },
       {
-        "commits": 1,
-        "lines": 65,
+        "commits": 6,
+        "lines": 390,
         "path": "src/portlight/engine/training.py"
       },
       {
-        "commits": 1,
-        "lines": 255,
+        "commits": 6,
+        "lines": 1530,
         "path": "src/portlight/engine/underworld.py"
       },
       {
-        "commits": 7,
-        "lines": 1024,
+        "commits": 12,
+        "lines": 5364,
         "path": "src/portlight/engine/voyage.py"
       },
       {
-        "commits": 1,
-        "lines": 275,
+        "commits": 6,
+        "lines": 1650,
         "path": "src/portlight/engine/weapon_provenance.py"
       },
       {
-        "commits": 1,
-        "lines": 327,
+        "commits": 6,
+        "lines": 1962,
         "path": "src/portlight/engine/weapon_quality.py"
       },
       {
-        "commits": 1,
-        "lines": 1,
+        "commits": 6,
+        "lines": 6,
         "path": "src/portlight/printandplay/__init__.py"
       },
       {
-        "commits": 1,
-        "lines": 147,
+        "commits": 6,
+        "lines": 882,
         "path": "src/portlight/printandplay/assets.py"
       },
       {
-        "commits": 1,
-        "lines": 228,
+        "commits": 6,
+        "lines": 1368,
         "path": "src/portlight/printandplay/board.py"
       },
       {
-        "commits": 1,
-        "lines": 403,
+        "commits": 6,
+        "lines": 2418,
         "path": "src/portlight/printandplay/cards.py"
       },
       {
-        "commits": 3,
-        "lines": 578,
+        "commits": 8,
+        "lines": 2308,
         "path": "src/portlight/printandplay/generator.py"
       },
       {
-        "commits": 5,
-        "lines": 390,
+        "commits": 10,
+        "lines": 1950,
         "path": "src/portlight/printandplay/rules.py"
       },
       {
-        "commits": 1,
-        "lines": 1,
+        "commits": 6,
+        "lines": 6,
         "path": "src/portlight/receipts/__init__.py"
       },
       {
-        "commits": 3,
-        "lines": 115,
+        "commits": 7,
+        "lines": 316,
         "path": "src/portlight/receipts/core.py"
       },
       {
-        "commits": 3,
-        "lines": 87,
+        "commits": 8,
+        "lines": 362,
         "path": "src/portlight/receipts/models.py"
       },
       {
-        "commits": 1,
-        "lines": 1,
+        "commits": 6,
+        "lines": 6,
         "path": "src/portlight/stress/__init__.py"
       },
       {
-        "commits": 5,
-        "lines": 505,
+        "commits": 9,
+        "lines": 2602,
         "path": "src/portlight/stress/invariants.py"
       },
       {
-        "commits": 1,
-        "lines": 98,
+        "commits": 6,
+        "lines": 588,
         "path": "src/portlight/stress/reporting.py"
       },
       {
-        "commits": 3,
-        "lines": 839,
+        "commits": 7,
+        "lines": 1576,
         "path": "src/portlight/stress/runner.py"
       },
       {
-        "commits": 1,
-        "lines": 148,
+        "commits": 6,
+        "lines": 888,
         "path": "src/portlight/stress/scenarios.py"
       },
       {
-        "commits": 1,
-        "lines": 78,
+        "commits": 6,
+        "lines": 468,
         "path": "src/portlight/stress/types.py"
       },
       {
@@ -1054,313 +1093,318 @@
         "path": "test/version.test.js"
       },
       {
-        "commits": 1,
+        "commits": 6,
         "lines": 0,
         "path": "tests/__init__.py"
       },
       {
-        "commits": 1,
+        "commits": 6,
         "lines": 0,
         "path": "tests/balance/__init__.py"
       },
       {
-        "commits": 1,
-        "lines": 104,
+        "commits": 6,
+        "lines": 624,
         "path": "tests/balance/test_captain_parity.py"
       },
       {
-        "commits": 1,
-        "lines": 79,
+        "commits": 6,
+        "lines": 474,
         "path": "tests/balance/test_finance_infra.py"
       },
       {
-        "commits": 1,
-        "lines": 130,
+        "commits": 6,
+        "lines": 780,
         "path": "tests/balance/test_scenarios.py"
       },
       {
-        "commits": 3,
-        "lines": 121,
+        "commits": 8,
+        "lines": 616,
         "path": "tests/balance/test_victory_paths.py"
       },
       {
-        "commits": 1,
+        "commits": 6,
         "lines": 0,
         "path": "tests/stress/__init__.py"
       },
       {
-        "commits": 1,
-        "lines": 227,
+        "commits": 6,
+        "lines": 1362,
         "path": "tests/stress/test_campaign_under_stress.py"
       },
       {
-        "commits": 3,
-        "lines": 474,
+        "commits": 8,
+        "lines": 2664,
         "path": "tests/stress/test_invariants.py"
       },
       {
-        "commits": 1,
-        "lines": 395,
+        "commits": 6,
+        "lines": 2370,
         "path": "tests/stress/test_save_load_crisis.py"
       },
       {
-        "commits": 1,
-        "lines": 133,
+        "commits": 6,
+        "lines": 798,
         "path": "tests/stress/test_scenarios.py"
       },
       {
-        "commits": 1,
-        "lines": 158,
+        "commits": 6,
+        "lines": 948,
         "path": "tests/test_armor.py"
       },
       {
-        "commits": 1,
-        "lines": 259,
+        "commits": 6,
+        "lines": 1554,
         "path": "tests/test_blacksmith_skill.py"
       },
       {
-        "commits": 4,
-        "lines": 195,
+        "commits": 9,
+        "lines": 735,
         "path": "tests/test_bounty.py"
       },
       {
-        "commits": 1,
-        "lines": 128,
+        "commits": 6,
+        "lines": 768,
         "path": "tests/test_breach.py"
       },
       {
-        "commits": 3,
-        "lines": 606,
+        "commits": 8,
+        "lines": 3416,
         "path": "tests/test_brokers_licenses.py"
       },
       {
-        "commits": 1,
-        "lines": 432,
+        "commits": 6,
+        "lines": 2592,
         "path": "tests/test_bugfixes.py"
       },
       {
-        "commits": 1,
-        "lines": 1280,
+        "commits": 6,
+        "lines": 7680,
         "path": "tests/test_campaign.py"
       },
       {
-        "commits": 1,
-        "lines": 358,
+        "commits": 6,
+        "lines": 2148,
         "path": "tests/test_captain_identity.py"
       },
       {
-        "commits": 1,
-        "lines": 329,
+        "commits": 6,
+        "lines": 1974,
         "path": "tests/test_captain_memory.py"
       },
       {
-        "commits": 1,
-        "lines": 196,
+        "commits": 6,
+        "lines": 1176,
         "path": "tests/test_captain_select.py"
       },
       {
-        "commits": 1,
-        "lines": 316,
+        "commits": 6,
+        "lines": 1896,
         "path": "tests/test_companions.py"
       },
       {
-        "commits": 1,
-        "lines": 208,
+        "commits": 6,
+        "lines": 1248,
         "path": "tests/test_consequences.py"
       },
       {
-        "commits": 1,
-        "lines": 754,
+        "commits": 6,
+        "lines": 4524,
         "path": "tests/test_contracts.py"
       },
       {
-        "commits": 1,
-        "lines": 92,
+        "commits": 6,
+        "lines": 552,
         "path": "tests/test_convoy.py"
       },
       {
-        "commits": 1,
-        "lines": 431,
+        "commits": 6,
+        "lines": 2586,
         "path": "tests/test_credit.py"
       },
       {
-        "commits": 1,
-        "lines": 329,
+        "commits": 6,
+        "lines": 1974,
         "path": "tests/test_crew_roles.py"
       },
       {
-        "commits": 1,
-        "lines": 117,
+        "commits": 6,
+        "lines": 702,
         "path": "tests/test_cross_port_networks.py"
       },
       {
-        "commits": 1,
-        "lines": 315,
+        "commits": 6,
+        "lines": 1890,
         "path": "tests/test_culture.py"
       },
       {
-        "commits": 1,
-        "lines": 284,
+        "commits": 6,
+        "lines": 1704,
         "path": "tests/test_custom_captain.py"
       },
       {
-        "commits": 2,
-        "lines": 344,
+        "commits": 7,
+        "lines": 2014,
         "path": "tests/test_depth.py"
       },
       {
-        "commits": 1,
-        "lines": 273,
+        "commits": 6,
+        "lines": 1638,
         "path": "tests/test_dogfood_fixes.py"
       },
       {
-        "commits": 1,
-        "lines": 311,
+        "commits": 6,
+        "lines": 1866,
         "path": "tests/test_economy.py"
       },
       {
-        "commits": 1,
-        "lines": 417,
+        "commits": 6,
+        "lines": 2502,
         "path": "tests/test_encounter_flow.py"
       },
       {
-        "commits": 1,
-        "lines": 197,
+        "commits": 6,
+        "lines": 1182,
         "path": "tests/test_faction_politics.py"
       },
       {
-        "commits": 1,
-        "lines": 256,
+        "commits": 6,
+        "lines": 1536,
         "path": "tests/test_fighting_styles.py"
       },
       {
-        "commits": 1,
-        "lines": 267,
+        "commits": 6,
+        "lines": 1602,
         "path": "tests/test_fleet.py"
       },
       {
         "commits": 1,
-        "lines": 130,
+        "lines": 263,
+        "path": "tests/test_fuzz_corpus.py"
+      },
+      {
+        "commits": 6,
+        "lines": 780,
         "path": "tests/test_hunting.py"
       },
       {
-        "commits": 1,
-        "lines": 516,
+        "commits": 6,
+        "lines": 3096,
         "path": "tests/test_infrastructure.py"
       },
       {
-        "commits": 1,
-        "lines": 274,
+        "commits": 6,
+        "lines": 1644,
         "path": "tests/test_injuries.py"
       },
       {
-        "commits": 1,
-        "lines": 459,
+        "commits": 6,
+        "lines": 2754,
         "path": "tests/test_insurance.py"
       },
       {
-        "commits": 1,
-        "lines": 181,
+        "commits": 6,
+        "lines": 1086,
         "path": "tests/test_loot.py"
       },
       {
-        "commits": 1,
-        "lines": 166,
+        "commits": 6,
+        "lines": 996,
         "path": "tests/test_melee_weapons.py"
       },
       {
-        "commits": 1,
-        "lines": 164,
+        "commits": 6,
+        "lines": 984,
         "path": "tests/test_merchants.py"
       },
       {
-        "commits": 1,
-        "lines": 457,
+        "commits": 6,
+        "lines": 2742,
         "path": "tests/test_naval_combat.py"
       },
       {
-        "commits": 1,
-        "lines": 638,
+        "commits": 6,
+        "lines": 3828,
         "path": "tests/test_personal_combat.py"
       },
       {
-        "commits": 1,
-        "lines": 376,
+        "commits": 6,
+        "lines": 2256,
         "path": "tests/test_pirate_ecosystem.py"
       },
       {
-        "commits": 1,
-        "lines": 139,
+        "commits": 6,
+        "lines": 834,
         "path": "tests/test_port_arrival_engine.py"
       },
       {
-        "commits": 1,
-        "lines": 255,
+        "commits": 6,
+        "lines": 1530,
         "path": "tests/test_port_institutions.py"
       },
       {
-        "commits": 1,
-        "lines": 170,
+        "commits": 6,
+        "lines": 1020,
         "path": "tests/test_port_politics.py"
       },
       {
-        "commits": 4,
-        "lines": 216,
+        "commits": 9,
+        "lines": 886,
         "path": "tests/test_printandplay.py"
       },
       {
-        "commits": 1,
-        "lines": 122,
+        "commits": 6,
+        "lines": 732,
         "path": "tests/test_ranged_weapons.py"
       },
       {
-        "commits": 3,
-        "lines": 155,
+        "commits": 8,
+        "lines": 580,
         "path": "tests/test_receipts.py"
       },
       {
-        "commits": 1,
-        "lines": 475,
+        "commits": 6,
+        "lines": 2850,
         "path": "tests/test_reputation.py"
       },
       {
-        "commits": 3,
-        "lines": 421,
+        "commits": 7,
+        "lines": 1226,
         "path": "tests/test_save.py"
       },
       {
-        "commits": 1,
-        "lines": 206,
+        "commits": 6,
+        "lines": 1236,
         "path": "tests/test_sea_culture.py"
       },
       {
-        "commits": 1,
-        "lines": 201,
+        "commits": 6,
+        "lines": 1206,
         "path": "tests/test_sea_culture_engine.py"
       },
       {
-        "commits": 1,
-        "lines": 167,
+        "commits": 6,
+        "lines": 1002,
         "path": "tests/test_seasons.py"
       },
       {
-        "commits": 3,
-        "lines": 391,
+        "commits": 8,
+        "lines": 2116,
         "path": "tests/test_session.py"
       },
       {
-        "commits": 1,
-        "lines": 152,
+        "commits": 6,
+        "lines": 912,
         "path": "tests/test_ship_capture.py"
       },
       {
-        "commits": 1,
-        "lines": 274,
+        "commits": 6,
+        "lines": 1644,
         "path": "tests/test_ship_stats.py"
       },
       {
-        "commits": 3,
-        "lines": 562,
+        "commits": 7,
+        "lines": 1458,
         "path": "tests/test_sparing_flow.py"
       },
       {
@@ -1369,8 +1413,8 @@
         "path": "tests/test_tui_contracts.py"
       },
       {
-        "commits": 5,
-        "lines": 530,
+        "commits": 10,
+        "lines": 2200,
         "path": "tests/test_tui_encounter.py"
       },
       {
@@ -1379,8 +1423,8 @@
         "path": "tests/test_tui_harbor.py"
       },
       {
-        "commits": 1,
-        "lines": 278,
+        "commits": 6,
+        "lines": 1668,
         "path": "tests/test_tui_integration.py"
       },
       {
@@ -1389,173 +1433,178 @@
         "path": "tests/test_tui_save_picker.py"
       },
       {
-        "commits": 3,
-        "lines": 252,
+        "commits": 8,
+        "lines": 1322,
         "path": "tests/test_tui_smoke.py"
       },
       {
-        "commits": 3,
-        "lines": 333,
+        "commits": 8,
+        "lines": 1863,
         "path": "tests/test_tui_voyage.py"
       },
       {
-        "commits": 1,
-        "lines": 200,
+        "commits": 6,
+        "lines": 1200,
         "path": "tests/test_upgrades.py"
       },
       {
-        "commits": 1,
-        "lines": 40,
+        "commits": 6,
+        "lines": 240,
         "path": "tests/test_version.py"
       },
       {
-        "commits": 5,
-        "lines": 532,
+        "commits": 10,
+        "lines": 1772,
         "path": "tests/test_views.py"
       },
       {
-        "commits": 1,
-        "lines": 299,
+        "commits": 6,
+        "lines": 1794,
         "path": "tests/test_voyage.py"
       },
       {
-        "commits": 1,
-        "lines": 182,
+        "commits": 6,
+        "lines": 1092,
         "path": "tests/test_voyage_culture.py"
       },
       {
-        "commits": 1,
-        "lines": 243,
+        "commits": 6,
+        "lines": 1458,
         "path": "tests/test_weapon_provenance.py"
       },
       {
-        "commits": 1,
-        "lines": 292,
+        "commits": 6,
+        "lines": 1752,
         "path": "tests/test_weapon_quality.py"
       },
       {
-        "commits": 1,
-        "lines": 86,
+        "commits": 6,
+        "lines": 516,
         "path": "tests/test_world.py"
       },
       {
-        "commits": 1,
-        "lines": 123,
+        "commits": 6,
+        "lines": 738,
         "path": "tools/run_balance.py"
       },
       {
-        "commits": 1,
-        "lines": 73,
+        "commits": 6,
+        "lines": 438,
         "path": "tools/run_stress.py"
       },
       {
-        "commits": 3,
-        "lines": 66,
+        "commits": 2,
+        "lines": 1226,
+        "path": "uv.lock"
+      },
+      {
+        "commits": 8,
+        "lines": 201,
         "path": "verify.sh"
       },
       {
-        "commits": 1,
-        "lines": 604,
+        "commits": 6,
+        "lines": 3624,
         "path": "world-map/portlight-world.json"
       },
       {
-        "commits": 1,
-        "lines": 402,
+        "commits": 6,
+        "lines": 2412,
         "path": "world/ports/al-manar.json"
       },
       {
-        "commits": 1,
-        "lines": 379,
+        "commits": 6,
+        "lines": 2274,
         "path": "world/ports/coral-throne.json"
       },
       {
-        "commits": 1,
-        "lines": 314,
+        "commits": 6,
+        "lines": 1884,
         "path": "world/ports/corsairs-rest.json"
       },
       {
-        "commits": 1,
-        "lines": 346,
+        "commits": 6,
+        "lines": 2076,
         "path": "world/ports/crosswind-isle.json"
       },
       {
-        "commits": 1,
-        "lines": 362,
+        "commits": 6,
+        "lines": 2172,
         "path": "world/ports/dragons-gate.json"
       },
       {
-        "commits": 1,
-        "lines": 326,
+        "commits": 6,
+        "lines": 1956,
         "path": "world/ports/ember-isle.json"
       },
       {
-        "commits": 1,
-        "lines": 192,
+        "commits": 6,
+        "lines": 1152,
         "path": "world/ports/iron-point.json"
       },
       {
-        "commits": 1,
-        "lines": 303,
+        "commits": 6,
+        "lines": 1818,
         "path": "world/ports/ironhaven.json"
       },
       {
-        "commits": 1,
-        "lines": 414,
+        "commits": 6,
+        "lines": 2484,
         "path": "world/ports/jade-port.json"
       },
       {
-        "commits": 1,
-        "lines": 375,
+        "commits": 6,
+        "lines": 2250,
         "path": "world/ports/monsoon-reach.json"
       },
       {
-        "commits": 1,
-        "lines": 192,
+        "commits": 6,
+        "lines": 1152,
         "path": "world/ports/palm-cove.json"
       },
       {
-        "commits": 1,
-        "lines": 246,
+        "commits": 6,
+        "lines": 1476,
         "path": "world/ports/pearl-shallows.json"
       },
       {
-        "commits": 1,
-        "lines": 411,
+        "commits": 6,
+        "lines": 2466,
         "path": "world/ports/porto-novo.json"
       },
       {
-        "commits": 1,
-        "lines": 368,
+        "commits": 6,
+        "lines": 2208,
         "path": "world/ports/silk-haven.json"
       },
       {
-        "commits": 1,
-        "lines": 308,
+        "commits": 6,
+        "lines": 1848,
         "path": "world/ports/silva-bay.json"
       },
       {
-        "commits": 1,
-        "lines": 360,
+        "commits": 6,
+        "lines": 2160,
         "path": "world/ports/spice-narrows.json"
       },
       {
-        "commits": 1,
-        "lines": 241,
+        "commits": 6,
+        "lines": 1446,
         "path": "world/ports/stormwall.json"
       },
       {
-        "commits": 1,
-        "lines": 273,
+        "commits": 6,
+        "lines": 1638,
         "path": "world/ports/sun-harbor.json"
       },
       {
-        "commits": 1,
-        "lines": 237,
+        "commits": 6,
+        "lines": 1422,
         "path": "world/ports/thornport.json"
       },
       {
-        "commits": 1,
-        "lines": 323,
+        "commits": 6,
+        "lines": 1938,
         "path": "world/ports/typhoon-anchorage.json"
       }
     ]
@@ -1564,9 +1613,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-07T18:54:48.967Z",
+  "generatedAt": "2026-12-15T01:06:28.716Z",
   "generatedFrom": {
-    "commit": "bd680f4e8461268fb1a5af2297da453bc9638ea1"
+    "commit": "e59c24bab6504e36e22599dd42600dfb3e07087c"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1581,99 +1630,92 @@
       "a": ".github/workflows/ci.yml",
       "b": "atlas/README.md",
       "either": 12,
-      "shared": 6,
-      "strength": 0.5
+      "shared": 7,
+      "strength": 0.583333
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/page.json",
       "either": 12,
-      "shared": 6,
-      "strength": 0.5
+      "shared": 7,
+      "strength": 0.583333
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/statistics.json",
       "either": 12,
-      "shared": 6,
-      "strength": 0.5
+      "shared": 7,
+      "strength": 0.583333
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/structure.json",
       "either": 12,
-      "shared": 6,
-      "strength": 0.5
+      "shared": 7,
+      "strength": 0.583333
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "src/portlight/app/cli.py",
       "b": "src/portlight/app/session.py",
-      "either": 10,
-      "shared": 7,
-      "strength": 0.7
+      "either": 9,
+      "shared": 6,
+      "strength": 0.666667
     },
     {
       "a": "src/portlight/app/cli.py",
       "b": "src/portlight/app/tui/screens/encounter.py",
-      "either": 10,
-      "shared": 6,
-      "strength": 0.6
-    },
-    {
-      "a": "src/portlight/app/session.py",
-      "b": "src/portlight/app/tui/screens/encounter.py",
-      "either": 10,
+      "either": 9,
       "shared": 5,
-      "strength": 0.5
+      "strength": 0.555556
     },
     {
       "a": "src/portlight/app/tui/app.py",
       "b": "src/portlight/app/tui/screens/dashboard.py",
-      "either": 8,
-      "shared": 5,
-      "strength": 0.625
+      "either": 7,
+      "shared": 4,
+      "strength": 0.571429
     }
   ],
   "parameters": {
@@ -1686,16 +1728,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-07T11:40:06-05:00",
-    "inScopeFiles": 270,
+    "headDate": "2026-12-08T23:17:00-05:00",
+    "inScopeFiles": 276,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 56,
+    "qualifyingCommits": 53,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T16:40:06.000Z",
+    "since": "2026-06-12T04:17:00.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

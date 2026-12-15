@@ -1,25 +1,27 @@
 # asset-forge: how it works
 
-Mapped at 2026-12-07 from commit 4ab68df by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 4074543 by Atlas 1.29.0.
 
 ## What this is
 
-7 parts, mostly Rust (32 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 3 doors; the busiest is CI, which reaches 4 parts.
+8 parts, mostly Rust (36 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 6 doors; CI, glb_export and spec_pipeline each reach 4 parts, and CI is followed because a pull request goes through it. curve_eval, glb_export and spec_pipeline are commands built from fuzz (nothing ships them).
 
-## What changed since 2026-12-05 (e357914)
+## What changed since 2026-12-08 (4ab68df)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 19 * * 1`), Monday at 19:23 UTC; or by hand. It runs no file this map can see.
-- 1 file added, across 1 part.
+Nothing structural changed since 2026-12-08; 1 file changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 8 paths; or by hand. Runs crates/ship-export/src/gltf.rs, crates/ship-hull/src/caps.rs, crates/ship-hull/src/curves.rs and 15 more; checks crates/ship-export/src/lib.rs, crates/ship-hull/src/lib.rs, crates/ship-schema/src/lib.rs and 1 more.
+1. **CI.** On a pull request to main; on a push to main touching 9 paths; or by hand. Runs crates/ship-export/src/gltf.rs, crates/ship-hull/src/caps.rs, crates/ship-hull/src/curves.rs and 16 more; checks crates/ship-export/examples/export_all.rs, crates/ship-export/src/lib.rs, crates/ship-hull/src/lib.rs and 2 more.
 2. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 19 * * 1`), Monday at 19:23 UTC; or by hand. Runs no file this map can see.
-3. **export_all** (a command people run with `cargo run --example export_all`). Runs crates/ship-export/examples/export_all.rs.
+3. **glb_export** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/glb_export.rs.
+4. **spec_pipeline** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/spec_pipeline.rs.
+5. **export_all** (a command people run with `cargo run --example export_all`). Runs crates/ship-export/examples/export_all.rs.
+6. **curve_eval** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/curve_eval.rs.
 
 ## What happens through CI
 
-1. The workflow runs crates/ship-export/src/gltf.rs in ship-export, 12 files in ship-hull, 4 files in ship-schema, and crates/ship-testkit/tests/ in ship-testkit; it checks crates/ship-export/src/lib.rs in ship-export, crates/ship-hull/src/lib.rs in ship-hull, crates/ship-schema/src/lib.rs in ship-schema and crates/ship-testkit/src/lib.rs in ship-testkit.
+1. The workflow runs crates/ship-export/src/gltf.rs in ship-export, 12 files in ship-hull, 4 files in ship-schema, and crates/ship-testkit/tests/ in ship-testkit; it checks crates/ship-export/examples/export_all.rs and crates/ship-export/src/lib.rs in ship-export, crates/ship-hull/src/lib.rs in ship-hull, crates/ship-schema/src/lib.rs in ship-schema, and crates/ship-testkit/src/lib.rs in ship-testkit.
 
 ## Who reads the results
 
@@ -29,13 +31,20 @@ CI writes nothing this map can see.
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
+**glb_export** (a command built from fuzz, which nothing ships) runs fuzz/fuzz_targets/glb_export.rs and reaches ship-export, ship-hull and ship-schema.
+
+**spec_pipeline** (a command built from fuzz, which nothing ships) runs fuzz/fuzz_targets/spec_pipeline.rs and reaches ship-export, ship-hull and ship-schema.
+
 **export_all** (a command people run with `cargo run --example export_all`) runs crates/ship-export/examples/export_all.rs, reaches ship-hull and ship-schema, and writes to output/, which is not tracked.
+
+**curve_eval** (a command built from fuzz, which nothing ships) runs fuzz/fuzz_targets/curve_eval.rs and reaches ship-hull.
 
 ## What breaks what
 
-- **ship-schema** is imported by 3 parts (ship-export, ship-hull, ship-testkit) and sits on the path of 2 doors.
-- **ship-hull** is imported by 2 parts (ship-export, ship-testkit) and sits on the path of 2 doors.
-- **ship-export** is imported only from tests, by 1 part (ship-testkit), and sits on the path of 2 doors.
+- **ship-schema** is imported by 4 parts (fuzz, ship-export, ship-hull, ship-testkit) and sits on the path of 4 doors.
+- **ship-hull** is imported by 3 parts (fuzz, ship-export, ship-testkit) and sits on the path of 5 doors.
+- **ship-export** is imported by 1 part (fuzz), and by 1 more only from tests; it sits on the path of 4 doors.
+- **fuzz** is imported by no other part and sits on the path of 3 doors.
 
 ## What tends to change together
 
@@ -45,7 +54,7 @@ Window: 180 days; a pair counts from 3 shared commits, since the window holds fe
 
 ## What no test touches
 
-Every code part is imported by at least one test.
+- **fuzz** is imported by no test.
 
 ## Written but never read
 
@@ -65,9 +74,9 @@ People write .github/, the repository root and site/. Nothing in this repository
 
 ## Where to start
 
-.github/workflows/ci.yml → crates/ship-testkit/tests/golden_family.rs → crates/ship-hull/src/generate.rs → crates/ship-schema/src/validate.rs → crates/ship-schema/src/defaults.rs → crates/ship-schema/src/spec.rs
+fuzz/fuzz_targets/glb_export.rs → crates/ship-hull/src/generate.rs → crates/ship-schema/src/validate.rs → crates/ship-schema/src/defaults.rs → crates/ship-schema/src/spec.rs
 
-Read those in order to follow one pull request end to end. This path starts at crates/ship-testkit/tests/golden_family.rs, the test CI runs that reaches the most parts, since CI runs only tests.
+Read those in order to follow one run of glb_export end to end. This path follows glb_export (a command built from fuzz, which nothing ships) from its entry, since CI runs only tests and checks.
 
 ## What this map cannot see
 

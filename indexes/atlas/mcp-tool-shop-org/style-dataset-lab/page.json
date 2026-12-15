@@ -75,25 +75,46 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 2,
       "assigned": 0,
-      "changed": 1,
+      "changed": 12,
       "moved": 0,
-      "parts": 2,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 1 * * 5`), Friday at 01:23 UTC; or by hand. It runs no file this map can see.",
+        "sentence": "CI now also runs tests/fuzz/.",
         "subjects": [
-          ".github/workflows/scorecard.yml"
+          ".github/workflows/ci.yml",
+          "tests/fuzz/"
         ]
       },
       {
+        "kind": "door",
+        "sentence": "Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.",
+        "subjects": [
+          ".github/workflows/pages.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Publish now also runs tests/fuzz/.",
+        "subjects": [
+          ".github/workflows/publish.yml",
+          "tests/fuzz/"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 1 more change to a door.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "1 file added and 1 changed content, across 2 parts.",
+        "sentence": "2 files added and 12 changed content, across 4 parts.",
         "subjects": []
       }
     ],
@@ -156,9 +177,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 5 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "aae78cd33c82f526a82a0237ec54c8f16115eb35",
+  "commit": "e43bcf25a910e3e3f6894292248cc3e383d91ca5",
   "defaultBranch": "main",
-  "derived": "13 parts, mostly JSON data (1793 files); code in JavaScript (248), Python (47), shell (8), Astro (3), CSS (2), HTML (2) and TypeScript (2). Work enters through 5 doors; CI and Publish each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run sdlab.",
+  "derived": "13 parts, mostly JSON data (1793 files); code in JavaScript (249), Python (47), shell (8), Astro (3), CSS (2), HTML (2) and TypeScript (2). Work enters through 5 doors; CI and Publish each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run sdlab.",
   "doors": [
     {
       "checks": [],
@@ -183,7 +204,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 122
+          "files": 123
         },
         {
           "boundary": "lib",
@@ -198,6 +219,7 @@
         "tests/colab/",
         "tests/canon-star-freight/",
         "tests/cli-scripts/",
+        "tests/fuzz/",
         "tests/lib-asset/asset-ingest.test.js",
         "tests/lib-asset/asset-masks.test.js",
         "tests/lib-asset/asset-source.test.js",
@@ -227,8 +249,8 @@
         "tests/lib-pipeline/",
         "tests/lib-runtime/"
       ],
-      "runsCount": 34,
-      "runsMore": 117,
+      "runsCount": 35,
+      "runsMore": 118,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -257,7 +279,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 105
+          "files": 106
         },
         {
           "boundary": "lib",
@@ -274,6 +296,7 @@
         "bin/sdlab.js",
         "tests/canon-star-freight/",
         "tests/cli-scripts/",
+        "tests/fuzz/",
         "tests/lib-asset/asset-ingest.test.js",
         "tests/lib-asset/asset-masks.test.js",
         "tests/lib-asset/asset-source.test.js",
@@ -303,8 +326,8 @@
         "tests/lib-pipeline/",
         "tests/lib-runtime/"
       ],
-      "runsCount": 31,
-      "runsMore": 74,
+      "runsCount": 32,
+      "runsMore": 75,
       "sends": [
         "publishes to npm"
       ],
@@ -337,10 +360,11 @@
       "runsCount": 2,
       "runsMore": 0,
       "sends": [
-        "deploys the site"
+        "deploys the site on a push to main or by hand"
       ],
       "stages": [],
       "triggers": [
+        "on a pull request to main touching 2 paths",
         "on a push to main touching 2 paths",
         "or by hand"
       ]
@@ -435,7 +459,7 @@
       "to": "scripts"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [
     {
       "place": "projects/ai-eye-test/outputs/synthetic/phase1/",
@@ -518,7 +542,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T19:02:58.407Z",
+  "generatedAt": "2026-12-15T01:15:51.458Z",
   "limits": [
     "5 imports could not be resolved: `bin/sdlab.js` imports a path built at run time; `lib/training-adapters.js` imports a path built at run time; `projects/salt-road/inputs/prompts/wave-runner.py` imports a path built at run time; and 2 more.",
     "43 writes and 73 reads use paths built at run time and are not named here.",
@@ -804,10 +828,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 129,
+  "testFiles": 130,
   "testedBy": {
     "bin": 11,
-    "lib": 98,
+    "lib": 99,
     "scripts": 29
   },
   "testedCodeParts": 3,

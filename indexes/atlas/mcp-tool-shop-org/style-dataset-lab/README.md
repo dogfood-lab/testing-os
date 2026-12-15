@@ -1,27 +1,30 @@
 # style-dataset-lab: how it works
 
-Mapped at 2026-12-07 from commit aae78cd by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit e43bcf2 by Atlas 1.29.0.
 
 ## What this is
 
-13 parts, mostly JSON data (1793 files); code in JavaScript (248), Python (47), shell (8), Astro (3), CSS (2), HTML (2) and TypeScript (2). Work enters through 5 doors; CI and Publish each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run sdlab.
+13 parts, mostly JSON data (1793 files); code in JavaScript (249), Python (47), shell (8), Astro (3), CSS (2), HTML (2) and TypeScript (2). Work enters through 5 doors; CI and Publish each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run sdlab.
 
 ## What changed since 2026-12-05 (4b53b12)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 1 * * 5`), Friday at 01:23 UTC; or by hand. It runs no file this map can see.
-- 1 file added and 1 changed content, across 2 parts.
+- CI now also runs tests/fuzz/.
+- Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.
+- Publish now also runs tests/fuzz/.
+- And 1 more change to a door.
+- 2 files added and 12 changed content, across 4 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push touching 16 paths; or by hand. Runs bin/sdlab.js, scripts/colab/preflight_resolve.sh, tests/checkpoint_eval/ and 117 more.
-2. **Publish.** When a release is published; or by hand. Runs bin/sdlab.js, tests/canon-star-freight/, tests/cli-scripts/ and 74 more.
-3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
+1. **CI.** On a pull request; on a push touching 16 paths; or by hand. Runs bin/sdlab.js, scripts/colab/preflight_resolve.sh, tests/checkpoint_eval/ and 118 more.
+2. **Publish.** When a release is published; or by hand. Runs bin/sdlab.js, tests/canon-star-freight/, tests/cli-scripts/ and 75 more.
+3. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 1 * * 5`), Friday at 01:23 UTC; or by hand. Runs no file this map can see.
 5. **sdlab** (a command people run). Runs bin/sdlab.js.
 
 ## What happens through CI
 
-1. The workflow runs bin/sdlab.js in bin, scripts/colab/preflight_resolve.sh in scripts, and 118 files in tests.
+1. The workflow runs bin/sdlab.js in bin, scripts/colab/preflight_resolve.sh in scripts, and 119 files in tests.
    1. Inside bin/sdlab.js, `main` does, in order: `enableDebug` (lib) and `setLogLevel`.
    2. Or, for an entry of `namespaces` where `command === head`, `main` does `findClosest` (lib) and `inputError` instead.
    3. Or, when `command === 'critique'`, `main` does `run` (scripts) instead.
@@ -47,9 +50,9 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Publish** runs bin/sdlab.js, tests/canon-star-freight/, tests/cli-scripts/ and 74 more, reaches lib and scripts, and publishes to npm.
+**Publish** runs bin/sdlab.js, tests/canon-star-freight/, tests/cli-scripts/ and 75 more, reaches lib and scripts, and publishes to npm.
 
-**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main or by hand.
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 

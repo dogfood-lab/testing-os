@@ -48,6 +48,22 @@
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
       "name": "godot",
       "qualifyingSourceCommits": 3,
       "rebaseline": null
@@ -70,9 +86,7 @@
     },
     {
       "breakage": {
-        "coChangesOnly": [
-          "tools"
-        ],
+        "coChangesOnly": [],
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
@@ -80,7 +94,7 @@
           "portlight-godot"
         ]
       },
-      "cohesion": 0.75,
+      "cohesion": 1,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
@@ -129,17 +143,18 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
+          "fuzz",
           "portlight-chart",
           "portlight-cli",
           "portlight-godot"
         ]
       },
-      "cohesion": 0.641638,
+      "cohesion": 0.843049,
       "cohesionDropped": false,
       "confidence": "full",
       "highWater": null,
       "name": "portlight-sim",
-      "qualifyingSourceCommits": 45,
+      "qualifyingSourceCommits": 46,
       "rebaseline": null
     },
     {
@@ -193,7 +208,6 @@
     {
       "breakage": {
         "coChangesOnly": [
-          "portlight-chart",
           "portlight-sim"
         ],
         "collapsed": false,
@@ -201,12 +215,12 @@
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": 0.333333,
+      "cohesion": 0.781818,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "tools",
-      "qualifyingSourceCommits": 28,
+      "qualifyingSourceCommits": 29,
       "rebaseline": null
     }
   ],
@@ -214,13 +228,18 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 59,
-        "lines": 1348,
+        "commits": 1,
+        "lines": 25,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 60,
+        "lines": 1365,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 2,
-        "lines": 61,
+        "commits": 3,
+        "lines": 67,
         "path": ".github/workflows/pages.yml"
       },
       {
@@ -229,8 +248,8 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 7,
-        "lines": 20,
+        "commits": 8,
+        "lines": 25,
         "path": ".gitignore"
       },
       {
@@ -239,8 +258,8 @@
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 3,
-        "lines": 25,
+        "commits": 4,
+        "lines": 79,
         "path": "CONTRIBUTING.md"
       },
       {
@@ -284,8 +303,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 39,
-        "lines": 673,
+        "commits": 41,
+        "lines": 675,
         "path": "README.md"
       },
       {
@@ -304,8 +323,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 7,
-        "lines": 88,
+        "commits": 8,
+        "lines": 118,
         "path": "SECURITY.md"
       },
       {
@@ -314,28 +333,28 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 17,
-        "lines": 523,
+        "commits": 18,
+        "lines": 569,
         "path": "atlas/README.md"
       },
       {
-        "commits": 3,
-        "lines": 92,
+        "commits": 4,
+        "lines": 96,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 17,
-        "lines": 2142,
+        "commits": 18,
+        "lines": 2323,
         "path": "atlas/page.json"
       },
       {
-        "commits": 17,
-        "lines": 15150,
+        "commits": 18,
+        "lines": 15266,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 17,
-        "lines": 38570,
+        "commits": 18,
+        "lines": 39471,
         "path": "atlas/structure.json"
       },
       {
@@ -559,8 +578,8 @@
         "path": "crates/portlight-sim/src/campaign.rs"
       },
       {
-        "commits": 3,
-        "lines": 1410,
+        "commits": 4,
+        "lines": 1416,
         "path": "crates/portlight-sim/src/combat.rs"
       },
       {
@@ -599,8 +618,8 @@
         "path": "crates/portlight-sim/src/custom_captain.rs"
       },
       {
-        "commits": 2,
-        "lines": 171,
+        "commits": 3,
+        "lines": 184,
         "path": "crates/portlight-sim/src/duel.rs"
       },
       {
@@ -669,8 +688,8 @@
         "path": "crates/portlight-sim/src/narrative.rs"
       },
       {
-        "commits": 6,
-        "lines": 986,
+        "commits": 7,
+        "lines": 1008,
         "path": "crates/portlight-sim/src/naval.rs"
       },
       {
@@ -772,6 +791,11 @@
         "commits": 1,
         "lines": 399,
         "path": "crates/portlight-sim/tests/contraband_probe.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 352,
+        "path": "crates/portlight-sim/tests/fuzz_corpus.rs"
       },
       {
         "commits": 2,
@@ -2012,6 +2036,16 @@
         "commits": 3,
         "lines": 0,
         "path": "docs/screenshots/storm-recap-sunk.png"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": "fuzz/Cargo.toml"
+      },
+      {
+        "commits": 1,
+        "lines": 90,
+        "path": "fuzz/fuzz_targets/fuzz_target_1.rs"
       },
       {
         "commits": 1,
@@ -4699,6 +4733,11 @@
         "path": "playtest/probe-bridge.mjs"
       },
       {
+        "commits": 1,
+        "lines": 15,
+        "path": "pyproject.toml"
+      },
+      {
         "commits": 2,
         "lines": 6,
         "path": "rust-toolchain.toml"
@@ -4799,13 +4838,13 @@
         "path": "site/tsconfig.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 210,
         "path": "tools/build_hf_art_dataset.py"
       },
       {
-        "commits": 8,
-        "lines": 1527,
+        "commits": 9,
+        "lines": 1595,
         "path": "tools/build_manifest_pb002.py"
       },
       {
@@ -4814,69 +4853,74 @@
         "path": "tools/export_windows.ps1"
       },
       {
-        "commits": 11,
-        "lines": 1068,
+        "commits": 12,
+        "lines": 1074,
         "path": "tools/extract_content.py"
       },
       {
-        "commits": 9,
-        "lines": 1094,
+        "commits": 10,
+        "lines": 1096,
         "path": "tools/parity/check.py"
       },
       {
-        "commits": 1,
-        "lines": 166,
+        "commits": 2,
+        "lines": 169,
         "path": "tools/parity/custom_captain_save.py"
       },
       {
-        "commits": 14,
-        "lines": 3705,
+        "commits": 15,
+        "lines": 3802,
         "path": "tools/parity/oracle.py"
       },
       {
-        "commits": 4,
-        "lines": 286,
+        "commits": 5,
+        "lines": 294,
         "path": "tools/parity/pin_tuned.py"
       },
       {
-        "commits": 2,
-        "lines": 128,
+        "commits": 3,
+        "lines": 129,
         "path": "tools/parity/roster_options.py"
       },
       {
-        "commits": 3,
-        "lines": 67,
+        "commits": 4,
+        "lines": 70,
         "path": "tools/parity/save_slot.py"
       },
       {
-        "commits": 1,
-        "lines": 123,
+        "commits": 2,
+        "lines": 124,
         "path": "tools/parity/save_slots.py"
       },
       {
-        "commits": 1,
-        "lines": 373,
+        "commits": 2,
+        "lines": 376,
         "path": "tools/parity/session_runner.py"
       },
       {
-        "commits": 9,
-        "lines": 774,
+        "commits": 10,
+        "lines": 808,
         "path": "tools/parity/test_check.py"
       },
       {
-        "commits": 2,
-        "lines": 310,
+        "commits": 3,
+        "lines": 311,
         "path": "tools/parity/victory_cases.py"
       },
       {
-        "commits": 1,
-        "lines": 119,
+        "commits": 2,
+        "lines": 131,
         "path": "tools/test_build_hf_art_dataset.py"
       },
       {
-        "commits": 6,
-        "lines": 1863,
+        "commits": 7,
+        "lines": 1910,
         "path": "tools/test_build_manifest_gates.py"
+      },
+      {
+        "commits": 1,
+        "lines": 108,
+        "path": "uv.lock"
       }
     ]
   },
@@ -4884,9 +4928,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-07T18:55:12.838Z",
+  "generatedAt": "2026-12-15T01:06:56.265Z",
   "generatedFrom": {
-    "commit": "4c2867024b28b854e6f38bc658cabddae8ec4c87"
+    "commit": "9a3d91aad22af38388074c5bbef656e9b5218fd7"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -4928,9 +4972,9 @@
     {
       "a": "SCORECARD.md",
       "b": "SECURITY.md",
-      "either": 7,
+      "either": 8,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.625
     },
     {
       "a": "SCORECARD.md",
@@ -4970,37 +5014,37 @@
     {
       "a": "SECURITY.md",
       "b": "SHIP_GATE.md",
-      "either": 7,
+      "either": 8,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.625
     },
     {
       "a": "SECURITY.md",
       "b": "site/src/content/docs/handbook/art.md",
-      "either": 9,
+      "either": 10,
       "shared": 6,
-      "strength": 0.666667
+      "strength": 0.6
     },
     {
       "a": "SECURITY.md",
       "b": "site/src/content/docs/handbook/index.md",
-      "either": 8,
+      "either": 9,
       "shared": 5,
-      "strength": 0.625
+      "strength": 0.555556
     },
     {
       "a": "SECURITY.md",
       "b": "site/src/content/docs/handbook/reference.md",
-      "either": 8,
+      "either": 9,
       "shared": 5,
-      "strength": 0.625
+      "strength": 0.555556
     },
     {
       "a": "SECURITY.md",
       "b": "site/src/site-config.ts",
-      "either": 8,
+      "either": 9,
       "shared": 6,
-      "strength": 0.75
+      "strength": 0.666667
     },
     {
       "a": "SHIP_GATE.md",
@@ -5033,43 +5077,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 15,
-      "shared": 15,
+      "either": 16,
+      "shared": 16,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 15,
-      "shared": 15,
+      "either": 16,
+      "shared": 16,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 15,
-      "shared": 15,
+      "either": 16,
+      "shared": 16,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 15,
-      "shared": 15,
+      "either": 16,
+      "shared": 16,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 15,
-      "shared": 15,
+      "either": 16,
+      "shared": 16,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 15,
-      "shared": 15,
+      "either": 16,
+      "shared": 16,
       "strength": 1
     },
     {
@@ -5115,13 +5159,6 @@
       "strength": 1
     },
     {
-      "a": "crates/portlight-chart/src/landing.rs",
-      "b": "tools/build_manifest_pb002.py",
-      "either": 8,
-      "shared": 4,
-      "strength": 0.5
-    },
-    {
       "a": "crates/portlight-chart/src/lib.rs",
       "b": "docs/screenshots/harbour-seam-z072.png",
       "either": 7,
@@ -5145,9 +5182,9 @@
     {
       "a": "crates/portlight-sim/data/content.json",
       "b": "tools/extract_content.py",
-      "either": 7,
+      "either": 8,
       "shared": 7,
-      "strength": 1
+      "strength": 0.875
     },
     {
       "a": "crates/portlight-sim/src/lib.rs",
@@ -5171,13 +5208,6 @@
       "strength": 0.666667
     },
     {
-      "a": "crates/portlight-sim/src/lib.rs",
-      "b": "tools/parity/oracle.py",
-      "either": 12,
-      "shared": 6,
-      "strength": 0.5
-    },
-    {
       "a": "crates/portlight-sim/src/model.rs",
       "b": "crates/portlight-sim/src/save.rs",
       "either": 12,
@@ -5192,25 +5222,11 @@
       "strength": 0.714286
     },
     {
-      "a": "crates/portlight-sim/src/model.rs",
-      "b": "tools/parity/oracle.py",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
-    },
-    {
       "a": "crates/portlight-sim/src/save.rs",
       "b": "crates/portlight-sim/tests/save_parity.rs",
       "either": 15,
       "shared": 8,
       "strength": 0.533333
-    },
-    {
-      "a": "crates/portlight-sim/src/snapshot.rs",
-      "b": "tools/parity/oracle.py",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
     },
     {
       "a": "crates/portlight-sim/tests/balance_bot.rs",
@@ -5227,11 +5243,11 @@
       "strength": 0.555556
     },
     {
-      "a": "crates/portlight-sim/tests/parity.rs",
-      "b": "tools/parity/test_check.py",
-      "either": 14,
-      "shared": 7,
-      "strength": 0.5
+      "a": "crates/portlight-sim/tests/tuned_overlay.rs",
+      "b": "tools/parity/pin_tuned.py",
+      "either": 6,
+      "shared": 4,
+      "strength": 0.666667
     },
     {
       "a": "docs/canon/README.md",
@@ -5430,13 +5446,6 @@
       "strength": 1
     },
     {
-      "a": "godot/assets/landing/MANIFEST.json",
-      "b": "tools/build_manifest_pb002.py",
-      "either": 8,
-      "shared": 4,
-      "strength": 0.5
-    },
-    {
       "a": "playtest/README.md",
       "b": "playtest/probe-bridge.mjs",
       "either": 11,
@@ -5488,6 +5497,13 @@
     {
       "a": "tools/build_manifest_pb002.py",
       "b": "tools/test_build_manifest_gates.py",
+      "either": 9,
+      "shared": 5,
+      "strength": 0.555556
+    },
+    {
+      "a": "tools/parity/check.py",
+      "b": "tools/parity/pin_tuned.py",
       "either": 8,
       "shared": 4,
       "strength": 0.5
@@ -5495,9 +5511,16 @@
     {
       "a": "tools/parity/check.py",
       "b": "tools/parity/test_check.py",
-      "either": 8,
-      "shared": 6,
-      "strength": 0.75
+      "either": 9,
+      "shared": 7,
+      "strength": 0.777778
+    },
+    {
+      "a": "tools/parity/pin_tuned.py",
+      "b": "tools/parity/test_check.py",
+      "either": 9,
+      "shared": 5,
+      "strength": 0.555556
     }
   ],
   "parameters": {
@@ -5510,16 +5533,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-07T11:40:05-05:00",
-    "inScopeFiles": 917,
+    "headDate": "2026-12-08T06:15:05-05:00",
+    "inScopeFiles": 923,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 136,
+    "qualifyingCommits": 138,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T16:40:05.000Z",
+    "since": "2026-06-11T11:15:05.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
@@ -5535,7 +5558,7 @@
     ],
     "sourceFileReach": 20,
     "sourceFileRise": 25,
-    "sourceFilesReachingStrongFloor": 15,
+    "sourceFilesReachingStrongFloor": 16,
     "strength": 0.5,
     "windowDays": 180
   },

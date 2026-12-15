@@ -9,11 +9,15 @@
       "externals": 0,
       "files": [
         {
-          "hash": "622779aa1915c91030cc81ff004583f5b0830642bd94265724b9394add910e42",
+          "hash": "35fbf9ece41eca99d7634974b82e72b6b5f7b158b5fda86d7f1c9ee97f97acc8",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "19f09506f9eaff7f386729635f9a942f73084799d19400db9c86da082a30b139",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "738ea8c5279884b9753ea04ef326381fa4406b751080b761e305c62cfc98e094",
+          "hash": "3c59602e37f6bd53b25a6f7c377036e407a4302d761f7f6e37cae6946eef00dd",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -955,6 +959,45 @@
       "name": "docs",
       "origin": "authored",
       "role": "data",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [
+        "fuzz/fuzz_targets/fuzz_target_1.rs"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "7b3d66fec58260d725d351bc72154e0b886401bd38b04fd0a71045e127f7a0f6",
+          "path": "fuzz/Cargo.toml"
+        },
+        {
+          "hash": "0ee1f2367a647223a35c0b8d6d8ac879b6c28271e40bf5177f26cda64df6ee42",
+          "importOrder": [
+            "crates/portlight-sim/src/custom_captain.rs",
+            "crates/portlight-sim/src/save.rs",
+            "crates/portlight-sim/src/lib.rs"
+          ],
+          "importsFiles": [
+            "crates/portlight-sim/src/custom_captain.rs",
+            "crates/portlight-sim/src/lib.rs",
+            "crates/portlight-sim/src/save.rs"
+          ],
+          "path": "fuzz/fuzz_targets/fuzz_target_1.rs"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "code",
       "testedBy": 0,
       "unresolvedSites": 0
     },
@@ -5197,7 +5240,7 @@
             "pick_opponent_action",
             "resolve_combat_round"
           ],
-          "hash": "e977bc56a85697c298102c052bb24d460b4d653e345211b44b1336d078357631",
+          "hash": "945c0dbbb8e7aff3dd222d306a6b0e92a260f851e7a7a01f3208bb56b1ad7773",
           "importOrder": [
             "crates/portlight-sim/src/content.rs",
             "crates/portlight-sim/src/pyrand.rs",
@@ -5414,7 +5457,7 @@
             "auto_stances",
             "resolve_duel"
           ],
-          "hash": "f2c0d8e0303760cbaa557842996ea94801a2a2b4e447f12993d72e72eb198d21",
+          "hash": "506e410095ed047319b5362202aa7ff0ba92e26f4a4221701391df81a2702b55",
           "importsFiles": [
             "crates/portlight-sim/src/pyrand.rs"
           ],
@@ -6110,7 +6153,7 @@
             "resolve_naval_round",
             "valid_actions"
           ],
-          "hash": "9d6671a948f5a4f3f4006c4783e36da39d2f49235d99aa14a9dbe6c84104fde5",
+          "hash": "da720e26233e8370d018dd62615cd4ca9052379521ae1a4019f6772611982394",
           "importsFiles": [
             "crates/portlight-sim/src/content.rs",
             "crates/portlight-sim/src/model.rs",
@@ -7484,6 +7527,26 @@
           "testsInside": true
         },
         {
+          "hash": "9382e55931c54cad56527014b2ac47cd4f62a0db109d37af1139e81574bf7eb5",
+          "importOrder": [
+            "crates/portlight-sim/src/custom_captain.rs",
+            "crates/portlight-sim/src/duel.rs",
+            "crates/portlight-sim/src/pyrand.rs",
+            "crates/portlight-sim/src/save.rs",
+            "crates/portlight-sim/src/lib.rs"
+          ],
+          "importsFiles": [
+            "crates/portlight-sim/src/custom_captain.rs",
+            "crates/portlight-sim/src/duel.rs",
+            "crates/portlight-sim/src/lib.rs",
+            "crates/portlight-sim/src/pyrand.rs",
+            "crates/portlight-sim/src/save.rs"
+          ],
+          "library": "crates/portlight-sim/src/lib.rs",
+          "path": "crates/portlight-sim/tests/fuzz_corpus.rs",
+          "testsInside": true
+        },
+        {
           "hash": "743b7e9edcde507da32fef8e5dc58f366facd4bbb42561ae4e689a67e8fc4709",
           "importOrder": [
             "crates/portlight-sim/src/content.rs",
@@ -7596,7 +7659,7 @@
       "testRunners": [
         "cargo test"
       ],
-      "testedBy": 42,
+      "testedBy": 43,
       "unresolvedNamed": [
         {
           "path": "crates/portlight-sim/src/memory.rs",
@@ -7620,7 +7683,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "ca76d8c97236651a368369861692547f41a5bfd6440e7b595a087752b3a2506d",
+          "hash": "60836c009975888e67b6e6055353c23c8fe8ab87c53801bdfb7b91cd41b96ff0",
           "path": ".gitignore"
         },
         {
@@ -7628,7 +7691,7 @@
           "path": "CHANGELOG.md"
         },
         {
-          "hash": "e084f989c2e38174b3dac65ef9e14e6f42621c4ba947e1c770e5748ed1f62d9b",
+          "hash": "7acb93669ee5ec488d9f94623f2c6a9f22143bd31e51688bfad994816a6b7a59",
           "path": "CONTRIBUTING.md"
         },
         {
@@ -7664,7 +7727,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "8677683774a2de8be055699ac12b335703f7fcc2ddd13c04f7cfcd2b8d836965",
+          "hash": "5227e87d6dcd980765c68c82f4d3d2c70ebfef71ec3be79daa024decc9653287",
           "path": "README.md"
         },
         {
@@ -7680,7 +7743,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "5ee2a519b4daf92bd0c4f331ab079e3df5421bec04f8aff56b06bc370539f2d9",
+          "hash": "18e03f6b356e17ee8e58f728fe3764b8dda56c316eb6c1600c12160aa89118eb",
           "path": "SECURITY.md"
         },
         {
@@ -7692,8 +7755,16 @@
           "path": "codecov.yml"
         },
         {
+          "hash": "aaa611cf1e29401b00d7bcf0a28b98e67ab6b92756ef036f53329069067e7673",
+          "path": "pyproject.toml"
+        },
+        {
           "hash": "7553618f800829444096beea3dce84c3d07585efda504c19adb6787369bbd9e8",
           "path": "rust-toolchain.toml"
+        },
+        {
+          "hash": "f3dccce41c17bab08ce3bd75b2b6770c51eeb1d48dc6b6d5e4232fce232c156d",
+          "path": "uv.lock"
         }
       ],
       "globs": [
@@ -8028,7 +8099,7 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 13,
+      "dynamicReads": 7,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 2,
@@ -8117,6 +8188,7 @@
             "parse_xy",
             "png_size",
             "read_file_bytes",
+            "read_file_text",
             "read_import",
             "reject_stub_keys",
             "require_no_fail_results",
@@ -8130,20 +8202,20 @@
             {
               "in": "png_size",
               "kind": "raise",
-              "line": 148
+              "line": 156
             },
             {
               "in": "srel",
               "kind": "raise",
-              "line": 158
+              "line": 166
             },
             {
               "in": "parse_json_object",
               "kind": "except",
-              "line": 225
+              "line": 242
             }
           ],
-          "hash": "36704880eb1dd33471ca5f3240cc7c5b59d7922e192b86b7c833edd18f03c137",
+          "hash": "824814dbe7b03fee65cdca71bcb44951492bbde18f4c723dcd5cbd843065fbff",
           "path": "tools/build_manifest_pb002.py"
         },
         {
@@ -8168,7 +8240,7 @@
               "line": 698
             }
           ],
-          "hash": "7d2b614e9f2eec3fc6693db4dc877c90a9e1ccc90c60e4a78d08347ce6f8bc96",
+          "hash": "ac03fab85a88ccf079addae370606df3371732a2e0bd897c13cc1de827ddc4aa",
           "path": "tools/extract_content.py"
         },
         {
@@ -8341,7 +8413,7 @@
               "line": 894
             }
           ],
-          "hash": "3ac952fda0d7229a1378e2577ae0b1ebfda28af53b3cbeb1b7b44dd96cd28a0f",
+          "hash": "a763480c998718e7f7ec373a33ba89d420b20ea2d1007d6a26f81d82f0f4be0a",
           "path": "tools/parity/check.py",
           "sequences": [
             {
@@ -8388,59 +8460,59 @@
             {
               "in": "write_save",
               "kind": "raise",
-              "line": 75
+              "line": 74
             },
             {
               "in": "porcelain",
               "kind": "raise",
-              "line": 90
+              "line": 89
             },
             {
               "in": "assert_loaded",
               "kind": "raise",
-              "line": 98
+              "line": 97
             },
             {
               "in": "assert_loaded",
               "kind": "raise",
-              "line": 101
+              "line": 100
             },
             {
               "in": "assert_loaded",
               "kind": "raise",
-              "line": 103
+              "line": 102
             },
             {
               "in": "assert_loaded",
               "kind": "raise",
-              "line": 105
+              "line": 104
             },
             {
               "in": "assert_loaded",
               "kind": "raise",
-              "line": 107
+              "line": 106
             },
             {
               "in": "assert_loaded",
               "kind": "raise",
-              "line": 109
+              "line": 108
             },
             {
               "in": "assert_loaded",
               "kind": "raise",
-              "line": 114
+              "line": 113
             },
             {
               "in": "assert_custom_differs",
               "kind": "raise",
-              "line": 123
+              "line": 122
             },
             {
               "kind": "raise",
-              "line": 166
+              "line": 165
             }
           ],
-          "hash": "9dd21dcd1e0d68f6f04aa053aa2ea3fba61b1aaefdea40d15470e66f70c98104",
+          "hash": "1cc2376c94bff33606048ad381afa49fca9bf417183bc5d1534e5fa06ece6c71",
           "path": "tools/parity/custom_captain_save.py",
           "sequences": []
         },
@@ -8562,477 +8634,472 @@
             {
               "in": "pricing_of",
               "kind": "except",
-              "line": 134
+              "line": 133
             },
             {
               "in": "do_buy",
               "kind": "raise",
-              "line": 271
+              "line": 270
             },
             {
               "in": "do_buy",
               "kind": "raise",
-              "line": 274
+              "line": 273
             },
             {
               "in": "do_sell",
               "kind": "raise",
-              "line": 285
+              "line": 284
             },
             {
               "in": "do_sell",
               "kind": "raise",
-              "line": 294
+              "line": 293
             },
             {
               "in": "parse_custom",
               "kind": "raise",
-              "line": 572
+              "line": 571
             },
             {
               "in": "parse_custom",
               "kind": "except",
+              "line": 575
+            },
+            {
+              "in": "parse_custom",
+              "kind": "raise",
               "line": 576
             },
             {
               "in": "parse_custom",
               "kind": "raise",
-              "line": 577
+              "line": 581
             },
             {
               "in": "parse_custom",
               "kind": "raise",
-              "line": 582
-            },
-            {
-              "in": "parse_custom",
-              "kind": "raise",
-              "line": 609
+              "line": 608
             },
             {
               "in": "_custom_points",
               "kind": "except",
+              "line": 615
+            },
+            {
+              "in": "_custom_points",
+              "kind": "raise",
               "line": 616
             },
             {
-              "in": "_custom_points",
-              "kind": "raise",
-              "line": 617
-            },
-            {
               "in": "dispatch",
               "kind": "raise",
-              "line": 624
+              "line": 623
             },
             {
               "in": "dispatch",
               "kind": "except",
+              "line": 626
+            },
+            {
+              "in": "dispatch",
+              "kind": "raise",
               "line": 627
             },
             {
               "in": "dispatch",
-              "kind": "raise",
-              "line": 628
+              "kind": "except",
+              "line": 631
             },
             {
               "in": "dispatch",
-              "kind": "except",
+              "kind": "raise",
               "line": 632
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 633
+              "line": 639
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 640
+              "line": 644
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 645
-            },
-            {
-              "in": "dispatch",
-              "kind": "raise",
-              "line": 648
+              "line": 647
             },
             {
               "in": "dispatch",
               "kind": "except",
+              "line": 650
+            },
+            {
+              "in": "dispatch",
+              "kind": "raise",
               "line": 651
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 652
-            },
-            {
-              "in": "dispatch",
-              "kind": "raise",
-              "line": 656
+              "line": 655
             },
             {
               "in": "dispatch",
               "kind": "except",
+              "line": 658
+            },
+            {
+              "in": "dispatch",
+              "kind": "raise",
               "line": 659
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 660
+              "line": 663
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 664
+              "line": 666
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 667
-            },
-            {
-              "in": "dispatch",
-              "kind": "raise",
-              "line": 707
+              "line": 709
             },
             {
               "in": "dispatch",
               "kind": "except",
-              "line": 710
+              "line": 712
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 711
+              "line": 713
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 716
+              "line": 718
             },
             {
               "in": "dispatch",
               "kind": "except",
-              "line": 719
+              "line": 721
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 720
+              "line": 722
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 724
+              "line": 726
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 728
+              "line": 730
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 735
+              "line": 737
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 741
+              "line": 743
             },
             {
               "in": "dispatch",
               "kind": "except",
-              "line": 744
+              "line": 746
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 745
+              "line": 747
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 749
+              "line": 751
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 756
+              "line": 758
             },
             {
               "in": "dispatch",
               "kind": "except",
-              "line": 759
+              "line": 761
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 760
+              "line": 762
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 764
+              "line": 766
             },
             {
               "in": "dispatch",
               "kind": "except",
-              "line": 767
+              "line": 769
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 768
+              "line": 770
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 773
+              "line": 775
             },
             {
               "in": "dispatch",
               "kind": "except",
-              "line": 776
+              "line": 778
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 777
+              "line": 779
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 781
+              "line": 783
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 785
+              "line": 787
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 789
+              "line": 791
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 794
+              "line": 796
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 798
+              "line": 800
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 802
+              "line": 804
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 806
+              "line": 808
             },
             {
               "in": "dispatch",
               "kind": "except",
-              "line": 809
+              "line": 811
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 810
+              "line": 812
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 814
+              "line": 816
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 818
+              "line": 820
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 822
+              "line": 824
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 826
+              "line": 828
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 830
+              "line": 832
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 834
+              "line": 836
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 838
+              "line": 840
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 842
+              "line": 844
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 846
+              "line": 848
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 850
+              "line": 852
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 854
+              "line": 856
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 858
+              "line": 860
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 862
+              "line": 864
             },
             {
               "in": "dispatch",
               "kind": "except",
-              "line": 867
+              "line": 869
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 868
+              "line": 870
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 872
+              "line": 874
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 877
+              "line": 879
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 881
+              "line": 883
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 885
+              "line": 887
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 889
+              "line": 891
             },
             {
               "in": "dispatch",
               "kind": "except",
-              "line": 892
+              "line": 894
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 893
+              "line": 895
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 898
+              "line": 900
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 902
+              "line": 904
             },
             {
               "in": "dispatch",
               "kind": "except",
-              "line": 905
+              "line": 907
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 906
+              "line": 908
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 910
+              "line": 912
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 914
+              "line": 916
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 920
+              "line": 922
             },
             {
               "in": "dispatch",
               "kind": "except",
-              "line": 923
+              "line": 925
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 924
+              "line": 926
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 928
+              "line": 930
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 932
+              "line": 934
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 935
+              "line": 937
             },
             {
               "in": "do_accept",
               "kind": "raise",
-              "line": 941
+              "line": 943
             },
             {
               "in": "do_complete",
               "kind": "raise",
-              "line": 984
-            },
-            {
-              "in": "do_complete",
-              "kind": "raise",
-              "line": 988
+              "line": 986
             },
             {
               "in": "do_complete",
@@ -9042,82 +9109,82 @@
             {
               "in": "do_complete",
               "kind": "raise",
-              "line": 993
+              "line": 992
+            },
+            {
+              "in": "do_complete",
+              "kind": "raise",
+              "line": 995
             },
             {
               "in": "parse_encounter_target",
               "kind": "except",
-              "line": 1015
+              "line": 1017
             },
             {
               "in": "parse_encounter_target",
               "kind": "raise",
-              "line": 1016
+              "line": 1018
             },
             {
               "in": "ensure_encounter",
               "kind": "raise",
-              "line": 1051
+              "line": 1053
             },
             {
               "in": "ensure_encounter",
               "kind": "raise",
-              "line": 1084
+              "line": 1086
             },
             {
               "in": "do_encounter",
               "kind": "raise",
-              "line": 1150
+              "line": 1152
             },
             {
               "in": "do_encounter",
               "kind": "raise",
-              "line": 1154
+              "line": 1156
             },
             {
               "in": "do_encounter",
               "kind": "raise",
-              "line": 1162
+              "line": 1164
             },
             {
               "in": "do_naval",
               "kind": "raise",
-              "line": 1215
+              "line": 1217
             },
             {
               "in": "do_naval",
               "kind": "raise",
-              "line": 1219
+              "line": 1221
             },
             {
               "in": "do_naval",
               "kind": "raise",
-              "line": 1225
+              "line": 1227
             },
             {
               "in": "do_board",
               "kind": "raise",
-              "line": 1308
+              "line": 1310
             },
             {
               "in": "do_fight",
               "kind": "raise",
-              "line": 1332
+              "line": 1334
             },
             {
               "in": "do_fight",
               "kind": "raise",
-              "line": 1340
+              "line": 1342
             },
             {
               "in": "do_capture",
               "kind": "raise",
-              "line": 1373
-            },
-            {
-              "in": "do_capture",
-              "kind": "raise",
-              "line": 1388
+              "line": 1375
             },
             {
               "in": "do_capture",
@@ -9127,77 +9194,67 @@
             {
               "in": "do_capture",
               "kind": "raise",
-              "line": 1398
+              "line": 1400
+            },
+            {
+              "in": "do_capture",
+              "kind": "raise",
+              "line": 1404
             },
             {
               "in": "do_spare",
               "kind": "raise",
-              "line": 1601
+              "line": 1610
             },
             {
               "in": "do_spare",
               "kind": "raise",
-              "line": 1603
+              "line": 1612
             },
             {
               "in": "do_spare",
               "kind": "raise",
-              "line": 1604
+              "line": 1613
             },
             {
               "in": "do_buy_ship",
               "kind": "raise",
-              "line": 1651
+              "line": 1660
             },
             {
               "in": "do_buy_ship",
               "kind": "raise",
-              "line": 1653
+              "line": 1662
             },
             {
               "in": "do_buy_ship",
               "kind": "raise",
-              "line": 1656
+              "line": 1665
             },
             {
               "in": "do_buy_ship",
               "kind": "raise",
-              "line": 1659
+              "line": 1668
             },
             {
               "in": "do_buy_ship",
               "kind": "raise",
-              "line": 1661
+              "line": 1670
             },
             {
               "in": "do_buy_ship",
               "kind": "raise",
-              "line": 1663
+              "line": 1672
             },
             {
               "in": "do_install_upgrade",
               "kind": "raise",
-              "line": 1684
+              "line": 1693
             },
             {
               "in": "do_install_upgrade",
               "kind": "raise",
-              "line": 1686
-            },
-            {
-              "in": "do_install_upgrade",
-              "kind": "raise",
-              "line": 1689
-            },
-            {
-              "in": "do_install_upgrade",
-              "kind": "raise",
-              "line": 1692
-            },
-            {
-              "in": "do_install_upgrade",
-              "kind": "raise",
-              "line": 1694
+              "line": 1695
             },
             {
               "in": "do_install_upgrade",
@@ -9205,29 +9262,39 @@
               "line": 1698
             },
             {
-              "in": "do_form_convoy",
+              "in": "do_install_upgrade",
+              "kind": "raise",
+              "line": 1701
+            },
+            {
+              "in": "do_install_upgrade",
+              "kind": "raise",
+              "line": 1703
+            },
+            {
+              "in": "do_install_upgrade",
               "kind": "raise",
               "line": 1707
             },
             {
-              "in": "do_repair",
+              "in": "do_form_convoy",
               "kind": "raise",
-              "line": 1730
+              "line": 1716
             },
             {
               "in": "do_repair",
               "kind": "raise",
-              "line": 1733
+              "line": 1739
             },
             {
               "in": "do_repair",
               "kind": "raise",
-              "line": 1736
+              "line": 1742
             },
             {
               "in": "do_repair",
               "kind": "raise",
-              "line": 1738
+              "line": 1745
             },
             {
               "in": "do_repair",
@@ -9235,184 +9302,179 @@
               "line": 1747
             },
             {
-              "in": "do_rename_ship",
+              "in": "do_repair",
               "kind": "raise",
-              "line": 1757
+              "line": 1756
             },
             {
               "in": "do_rename_ship",
               "kind": "raise",
-              "line": 1762
+              "line": 1766
             },
             {
               "in": "do_rename_ship",
               "kind": "raise",
-              "line": 1772
+              "line": 1771
+            },
+            {
+              "in": "do_rename_ship",
+              "kind": "raise",
+              "line": 1781
             },
             {
               "in": "do_dock_current_ship",
               "kind": "raise",
-              "line": 1782
+              "line": 1791
             },
             {
               "in": "do_dock_current_ship",
               "kind": "raise",
-              "line": 1785
+              "line": 1794
             },
             {
               "in": "do_board_fleet_ship",
               "kind": "raise",
-              "line": 1795
+              "line": 1804
             },
             {
               "in": "do_board_fleet_ship",
               "kind": "raise",
-              "line": 1798
+              "line": 1807
             },
             {
               "in": "do_sell_fleet_ship",
               "kind": "raise",
-              "line": 1808
+              "line": 1817
             },
             {
               "in": "do_sell_fleet_ship",
               "kind": "raise",
-              "line": 1810
+              "line": 1819
             },
             {
               "in": "do_sell_fleet_ship",
               "kind": "raise",
-              "line": 1813
+              "line": 1822
             },
             {
               "in": "do_fire",
               "kind": "raise",
-              "line": 1824
+              "line": 1833
             },
             {
               "in": "do_fire",
               "kind": "raise",
-              "line": 1827
+              "line": 1836
             },
             {
               "in": "do_fire",
               "kind": "except",
-              "line": 1830
+              "line": 1839
             },
             {
               "in": "do_fire",
               "kind": "raise",
-              "line": 1831
+              "line": 1840
             },
             {
               "in": "do_fire",
               "kind": "raise",
-              "line": 1834
+              "line": 1843
             },
             {
               "in": "do_abandon",
               "kind": "raise",
-              "line": 1855
+              "line": 1864
             },
             {
               "in": "do_transfer",
               "kind": "raise",
-              "line": 1872
+              "line": 1881
             },
             {
               "in": "do_transfer",
               "kind": "raise",
-              "line": 1875
+              "line": 1884
             },
             {
               "in": "do_gear",
               "kind": "raise",
-              "line": 1885
+              "line": 1894
             },
             {
               "in": "do_gear",
               "kind": "raise",
-              "line": 1888
+              "line": 1897
             },
             {
               "in": "do_gear",
-              "kind": "raise",
-              "line": 1899
-            },
-            {
-              "in": "do_maintain",
               "kind": "raise",
               "line": 1908
             },
             {
               "in": "do_maintain",
               "kind": "raise",
-              "line": 1914
+              "line": 1920
+            },
+            {
+              "in": "do_maintain",
+              "kind": "raise",
+              "line": 1926
             },
             {
               "in": "do_train",
               "kind": "raise",
-              "line": 1978
+              "line": 1990
             },
             {
               "in": "do_train",
               "kind": "raise",
-              "line": 1983
+              "line": 1995
             },
             {
               "in": "do_skill",
               "kind": "raise",
-              "line": 1999
+              "line": 2011
             },
             {
               "in": "do_skill",
               "kind": "raise",
-              "line": 2008
+              "line": 2020
             },
             {
               "in": "do_remember",
               "kind": "raise",
-              "line": 2061
+              "line": 2073
             },
             {
               "in": "do_recruit",
               "kind": "raise",
-              "line": 2160
+              "line": 2172
             },
             {
               "in": "do_recruit",
               "kind": "raise",
-              "line": 2170
+              "line": 2182
             },
             {
               "in": "do_hire",
               "kind": "raise",
-              "line": 2187
+              "line": 2202
             },
             {
               "in": "do_hire",
               "kind": "raise",
-              "line": 2190
+              "line": 2205
             },
             {
               "in": "do_hire",
               "kind": "raise",
-              "line": 2193
+              "line": 2208
             },
             {
               "in": "do_hire",
               "kind": "except",
-              "line": 2196
-            },
-            {
-              "in": "do_hire",
-              "kind": "raise",
-              "line": 2198
-            },
-            {
-              "in": "do_hire",
-              "kind": "raise",
-              "line": 2204
+              "line": 2211
             },
             {
               "in": "do_hire",
@@ -9420,184 +9482,179 @@
               "line": 2213
             },
             {
+              "in": "do_hire",
+              "kind": "raise",
+              "line": 2219
+            },
+            {
+              "in": "do_hire",
+              "kind": "raise",
+              "line": 2228
+            },
+            {
               "in": "do_hunt",
               "kind": "raise",
-              "line": 2241
+              "line": 2256
             },
             {
               "in": "do_bounty",
               "kind": "raise",
-              "line": 2316
+              "line": 2331
             },
             {
               "in": "do_bounty",
               "kind": "raise",
-              "line": 2322
+              "line": 2337
             },
             {
               "in": "do_bounty",
               "kind": "raise",
-              "line": 2325
+              "line": 2340
             },
             {
               "in": "do_bounty",
               "kind": "raise",
-              "line": 2330
+              "line": 2345
             },
             {
               "in": "do_bounty",
               "kind": "raise",
-              "line": 2333
+              "line": 2348
             },
             {
               "in": "do_bounty",
-              "kind": "raise",
-              "line": 2350
-            },
-            {
-              "in": "do_bounty",
-              "kind": "raise",
-              "line": 2353
-            },
-            {
-              "in": "do_bounty",
-              "kind": "raise",
-              "line": 2356
-            },
-            {
-              "in": "do_work",
               "kind": "raise",
               "line": 2365
             },
             {
-              "in": "do_provision",
+              "in": "do_bounty",
               "kind": "raise",
-              "line": 2374
+              "line": 2368
+            },
+            {
+              "in": "do_bounty",
+              "kind": "raise",
+              "line": 2371
+            },
+            {
+              "in": "do_work",
+              "kind": "raise",
+              "line": 2380
             },
             {
               "in": "do_provision",
               "kind": "raise",
-              "line": 2377
+              "line": 2389
             },
             {
               "in": "do_provision",
-              "kind": "raise",
-              "line": 2381
-            },
-            {
-              "in": "_apply_duel",
               "kind": "raise",
               "line": 2392
             },
             {
-              "in": "_apply_duel",
+              "in": "do_provision",
               "kind": "raise",
-              "line": 2399
+              "line": 2396
             },
             {
               "in": "_apply_duel",
               "kind": "raise",
-              "line": 2402
+              "line": 2407
+            },
+            {
+              "in": "_apply_duel",
+              "kind": "raise",
+              "line": 2414
+            },
+            {
+              "in": "_apply_duel",
+              "kind": "raise",
+              "line": 2417
             },
             {
               "in": "do_resolve_duel",
               "kind": "raise",
-              "line": 2464
+              "line": 2479
             },
             {
               "in": "_engine_result",
               "kind": "raise",
-              "line": 2797
+              "line": 2812
             },
             {
               "in": "do_buy_infrastructure",
               "kind": "raise",
-              "line": 2803
+              "line": 2818
             },
             {
               "in": "do_buy_infrastructure",
               "kind": "raise",
-              "line": 2809
+              "line": 2824
             },
             {
               "in": "do_buy_infrastructure",
               "kind": "raise",
-              "line": 2815
+              "line": 2830
             },
             {
               "in": "do_buy_infrastructure",
               "kind": "raise",
-              "line": 2822
+              "line": 2837
             },
             {
               "in": "do_lease_warehouse",
-              "kind": "raise",
-              "line": 2831
-            },
-            {
-              "in": "do_lease_warehouse",
-              "kind": "except",
-              "line": 2834
-            },
-            {
-              "in": "do_lease_warehouse",
-              "kind": "raise",
-              "line": 2835
-            },
-            {
-              "in": "do_lease_warehouse",
-              "kind": "raise",
-              "line": 2838
-            },
-            {
-              "in": "do_open_broker",
-              "kind": "except",
-              "line": 2845
-            },
-            {
-              "in": "do_open_broker",
               "kind": "raise",
               "line": 2846
             },
             {
+              "in": "do_lease_warehouse",
+              "kind": "except",
+              "line": 2849
+            },
+            {
+              "in": "do_lease_warehouse",
+              "kind": "raise",
+              "line": 2850
+            },
+            {
+              "in": "do_lease_warehouse",
+              "kind": "raise",
+              "line": 2853
+            },
+            {
+              "in": "do_open_broker",
+              "kind": "except",
+              "line": 2860
+            },
+            {
               "in": "do_open_broker",
               "kind": "raise",
-              "line": 2848
+              "line": 2861
+            },
+            {
+              "in": "do_open_broker",
+              "kind": "raise",
+              "line": 2863
             },
             {
               "in": "do_purchase_license",
               "kind": "raise",
-              "line": 2855
+              "line": 2870
             },
             {
               "in": "_dry_dock_ship",
               "kind": "raise",
-              "line": 2864
+              "line": 2879
             },
             {
               "in": "_dry_dock_ship",
               "kind": "raise",
-              "line": 2867
+              "line": 2882
             },
             {
               "in": "_dry_dock_ship",
               "kind": "raise",
-              "line": 2872
-            },
-            {
-              "in": "do_dry_dock",
-              "kind": "raise",
-              "line": 2884
-            },
-            {
-              "in": "do_dry_dock",
-              "kind": "raise",
-              "line": 2886
-            },
-            {
-              "in": "do_dry_dock",
-              "kind": "raise",
-              "line": 2896
+              "line": 2887
             },
             {
               "in": "do_dry_dock",
@@ -9605,96 +9662,111 @@
               "line": 2899
             },
             {
-              "in": "do_take_credit",
-              "kind": "except",
-              "line": 2910
+              "in": "do_dry_dock",
+              "kind": "raise",
+              "line": 2901
             },
             {
-              "in": "do_take_credit",
+              "in": "do_dry_dock",
               "kind": "raise",
               "line": 2911
             },
             {
-              "in": "do_take_credit",
+              "in": "do_dry_dock",
               "kind": "raise",
-              "line": 2913
+              "line": 2914
+            },
+            {
+              "in": "do_take_credit",
+              "kind": "except",
+              "line": 2925
             },
             {
               "in": "do_take_credit",
               "kind": "raise",
-              "line": 2923
+              "line": 2926
             },
             {
               "in": "do_take_credit",
               "kind": "raise",
-              "line": 2927
+              "line": 2928
             },
             {
               "in": "do_take_credit",
               "kind": "raise",
-              "line": 2929
+              "line": 2938
             },
             {
               "in": "do_take_credit",
               "kind": "raise",
-              "line": 2933
+              "line": 2942
+            },
+            {
+              "in": "do_take_credit",
+              "kind": "raise",
+              "line": 2944
+            },
+            {
+              "in": "do_take_credit",
+              "kind": "raise",
+              "line": 2948
             },
             {
               "in": "do_buy_insurance",
               "kind": "raise",
-              "line": 2939
+              "line": 2954
             },
             {
               "in": "do_deposit",
               "kind": "raise",
-              "line": 2959
+              "line": 2974
             },
             {
               "in": "do_withdraw",
               "kind": "raise",
-              "line": 2967
+              "line": 2982
             },
             {
               "in": "do_repay_credit",
               "kind": "raise",
-              "line": 2974
+              "line": 2989
             },
             {
               "in": "reprice_loaded",
               "kind": "except",
-              "line": 3379
-            },
-            {
-              "in": "do_save",
-              "kind": "raise",
-              "line": 3387
-            },
-            {
-              "in": "do_save",
-              "kind": "raise",
               "line": 3394
             },
             {
-              "in": "do_load",
+              "in": "do_save",
               "kind": "raise",
-              "line": 3416
+              "line": 3402
+            },
+            {
+              "in": "do_save",
+              "kind": "raise",
+              "line": 3409
             },
             {
               "in": "do_load",
               "kind": "raise",
-              "line": 3419
+              "line": 3431
+            },
+            {
+              "in": "do_load",
+              "kind": "raise",
+              "line": 3434
             },
             {
               "in": "execute_script",
               "kind": "except",
-              "line": 3456
+              "line": 3471
             },
             {
               "kind": "raise",
-              "line": 3509
+              "line": 3524
             }
           ],
-          "hash": "35bd8f3aa1a6c9250d404f48571cf8f3b495b4ec301d74d0ebe1e8f0358b95b9",
+          "hash": "2149764933c5769d3ae9a40991499af56a1e56039d2d800c276b64685fdd9e1a",
           "path": "tools/parity/oracle.py"
         },
         {
@@ -9728,7 +9800,7 @@
               "line": 276
             }
           ],
-          "hash": "ffa90b694cd995f3125f897419c429a343aaa8544230f8d1ece24383a99fe57b",
+          "hash": "df263b487b298385ce44ebe5b90d32aadbb08032c2cd3f463187a8e7b85ad9ab",
           "importsFiles": [
             "tools/parity/check.py"
           ],
@@ -9745,19 +9817,19 @@
             {
               "in": "payload",
               "kind": "raise",
-              "line": 50
+              "line": 49
             },
             {
               "in": "payload",
               "kind": "raise",
-              "line": 89
+              "line": 88
             },
             {
               "kind": "raise",
-              "line": 126
+              "line": 125
             }
           ],
-          "hash": "2afd2a24b780c19d91b9a0639f9eaeba6520cca99b13672542b22493aa65c1a5",
+          "hash": "449f80eb381bf00783654bd71df5c9b41f643d52105ff44364d751e8f333ebf9",
           "path": "tools/parity/roster_options.py",
           "sequences": []
         },
@@ -9770,14 +9842,14 @@
             {
               "in": "pricing_for",
               "kind": "except",
-              "line": 29
+              "line": 28
             },
             {
               "kind": "raise",
-              "line": 63
+              "line": 62
             }
           ],
-          "hash": "e08cf077a8014aff0f4204342ac7184a4a63e92b70df598600bf2e88c1873743",
+          "hash": "44b373f5157db8e35535c410c0ef62a18306c52901e13075fc8055b1a7278ded",
           "importsFiles": [
             "tools/parity/oracle.py"
           ],
@@ -9795,14 +9867,14 @@
             {
               "in": "listing",
               "kind": "except",
-              "line": 41
+              "line": 40
             },
             {
               "kind": "raise",
-              "line": 123
+              "line": 122
             }
           ],
-          "hash": "0b6c024e03148a3651a74db4ade27647f2d25e3b845852254050541f124e7007",
+          "hash": "71418d86d80545303383322b9db67dca9a8d0d2bdcd684d8ee4e7a6357b5809d",
           "path": "tools/parity/save_slots.py",
           "sequences": []
         },
@@ -9826,129 +9898,129 @@
             {
               "in": "parse_int",
               "kind": "except",
-              "line": 87
+              "line": 86
             },
             {
               "in": "parse_int",
               "kind": "raise",
-              "line": 88
+              "line": 87
             },
             {
               "in": "require",
               "kind": "raise",
-              "line": 93
+              "line": 92
             },
             {
               "in": "check_result",
               "kind": "raise",
-              "line": 98
+              "line": 97
             },
             {
               "in": "do_buy_infrastructure",
               "kind": "except",
-              "line": 124
+              "line": 123
             },
             {
               "in": "do_buy_infrastructure",
               "kind": "raise",
-              "line": 125
+              "line": 124
             },
             {
               "in": "do_buy_infrastructure",
               "kind": "except",
+              "line": 130
+            },
+            {
+              "in": "do_buy_infrastructure",
+              "kind": "raise",
               "line": 131
             },
             {
               "in": "do_buy_infrastructure",
               "kind": "raise",
-              "line": 132
+              "line": 133
             },
             {
               "in": "do_buy_infrastructure",
               "kind": "raise",
-              "line": 134
+              "line": 139
             },
             {
               "in": "do_buy_infrastructure",
               "kind": "raise",
-              "line": 140
-            },
-            {
-              "in": "do_buy_infrastructure",
-              "kind": "raise",
-              "line": 145
+              "line": 144
             },
             {
               "in": "do_take_credit",
               "kind": "except",
+              "line": 158
+            },
+            {
+              "in": "do_take_credit",
+              "kind": "raise",
               "line": 159
             },
             {
               "in": "do_take_credit",
               "kind": "raise",
-              "line": 160
+              "line": 161
             },
             {
               "in": "do_take_credit",
               "kind": "raise",
-              "line": 162
+              "line": 171
             },
             {
               "in": "do_take_credit",
               "kind": "raise",
-              "line": 172
-            },
-            {
-              "in": "do_take_credit",
-              "kind": "raise",
-              "line": 176
+              "line": 175
             },
             {
               "in": "do_buy_insurance",
               "kind": "raise",
-              "line": 185
+              "line": 184
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 195
+              "line": 194
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 276
+              "line": 275
             },
             {
               "in": "dispatch",
               "kind": "raise",
-              "line": 294
+              "line": 293
             },
             {
               "in": "run",
               "kind": "except",
+              "line": 312
+            },
+            {
+              "in": "run",
+              "kind": "raise",
               "line": 313
             },
             {
               "in": "run",
-              "kind": "raise",
-              "line": 314
-            },
-            {
-              "in": "run",
               "kind": "except",
-              "line": 315
+              "line": 314
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 362
+              "line": 361
             },
             {
               "kind": "raise",
-              "line": 373
+              "line": 372
             }
           ],
-          "hash": "c09931eb83601b43034c4a63201c803c75e6c9d875ac74f95c2aedc39b9f9f98",
+          "hash": "051974525a602d96815eb8df1e05dc3fc1e7d85034d4a1b62e418cc0aa062555",
           "importsFiles": [
             "tools/parity/oracle.py"
           ],
@@ -9961,7 +10033,7 @@
             "broker_paths",
             "report_failed"
           ],
-          "hash": "a84412a906867da523ebba5e837286cc2fd12e813ccc3afc1ed01c75650dbd7f",
+          "hash": "f231c7c0465a27ce546d78d25c514398cb6883a178d6b46e639f9307cf687e74",
           "importsFiles": [
             "tools/parity/check.py",
             "tools/parity/pin_tuned.py"
@@ -10030,10 +10102,10 @@
           "failurePaths": [
             {
               "kind": "raise",
-              "line": 308
+              "line": 307
             }
           ],
-          "hash": "5d9f073e5b4ac19c42f1af225f7305b9af953bf7cb926232ad7a9bcf0092457f",
+          "hash": "e7b11bc934c07d39d7f2bde4f6827f38863956f99241f73b046598d9c55db4d0",
           "path": "tools/parity/victory_cases.py",
           "sequences": []
         },
@@ -10044,7 +10116,7 @@
             "test_stage_copies_and_verifies_all_78_files",
             "test_stage_refuses_non_empty_dir"
           ],
-          "hash": "aba8fa3a0a6e25eb73cabc17d8b8ffbad83dfe02027b8175b33ae21b1be9fcfd",
+          "hash": "780c9ea005dc0f1f24882718789792934bce4ab685da769585a2774d4dfdc2ff",
           "importsFiles": [
             "tools/build_hf_art_dataset.py"
           ],
@@ -10119,7 +10191,7 @@
             "write_json",
             "write_text"
           ],
-          "hash": "0bc1fb470e1b810d628121a9de9ff0d829008260c4b1ccae8b468759c56fddc4",
+          "hash": "02fcbd55e2847a96956a27460db603b35816df229d30fa745b8c0e67e76fe83a",
           "importsFiles": [
             "tools/build_manifest_pb002.py"
           ],
@@ -10133,7 +10205,7 @@
             {
               "calls": [
                 {
-                  "line": 859,
+                  "line": 850,
                   "name": "mktemp",
                   "target": null
                 }
@@ -10146,7 +10218,7 @@
             {
               "calls": [
                 {
-                  "line": 1333,
+                  "line": 1330,
                   "name": "write_bytes",
                   "target": null
                 }
@@ -10159,7 +10231,7 @@
             {
               "calls": [
                 {
-                  "line": 1333,
+                  "line": 1330,
                   "name": "write_bytes",
                   "target": null,
                   "via": "_run_compare"
@@ -10173,7 +10245,7 @@
             {
               "calls": [
                 {
-                  "line": 1333,
+                  "line": 1330,
                   "name": "write_bytes",
                   "target": null,
                   "via": "_run_compare"
@@ -10214,6 +10286,7 @@
       "outsideWrites": 4,
       "role": "code",
       "testRunners": [
+        "pytest",
         "python"
       ],
       "testedBy": 3,
@@ -10222,7 +10295,7 @@
   ],
   "doors": [
     {
-      "checksCount": 6,
+      "checksCount": 7,
       "commands": [
         {
           "dir": "",
@@ -10276,17 +10349,25 @@
           "dir": "",
           "job": "test",
           "programs": [
-            "python3"
+            "uv"
           ],
-          "step": "Manifest gate fixtures"
+          "step": "Sync frozen Python dependencies"
         },
         {
           "dir": "",
           "job": "test",
           "programs": [
-            "python3"
+            "uv"
           ],
-          "step": "Parity allowlist"
+          "step": "Lint Python tools (ruff)"
+        },
+        {
+          "dir": "",
+          "job": "test",
+          "programs": [
+            "uv"
+          ],
+          "step": "Manifest gate, dataset, and parity allowlist tests"
         },
         {
           "dir": "",
@@ -10657,12 +10738,12 @@
         {
           "boundary": "portlight-sim",
           "depth": 0,
-          "files": 52
+          "files": 53
         },
         {
           "boundary": "tools",
           "depth": 0,
-          "files": 9
+          "files": 15
         }
       ],
       "readers": [
@@ -11521,6 +11602,12 @@
           "runKind": "executes"
         },
         {
+          "directory": true,
+          "job": "test",
+          "path": "tools/",
+          "runKind": "checks"
+        },
+        {
           "job": "oracle",
           "path": "tools/parity/check.py",
           "runKind": "executes"
@@ -11557,11 +11644,16 @@
         },
         {
           "job": "test",
+          "path": "tools/test_build_hf_art_dataset.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "test",
           "path": "tools/test_build_manifest_gates.py",
           "runKind": "executes"
         }
       ],
-      "runsCount": 76,
+      "runsCount": 78,
       "secrets": [
         "GITHUB_TOKEN"
       ],
@@ -11578,7 +11670,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 50,
+          "files": 51,
           "job": "test",
           "runner": "cargo test",
           "step": "Test"
@@ -11590,22 +11682,16 @@
           "step": "Shipped-rules goldens"
         },
         {
-          "files": 50,
+          "files": 51,
           "job": "test",
           "runner": "cargo test",
           "step": "Test (python-base, tuned overlay off)"
         },
         {
-          "files": 1,
+          "files": 3,
           "job": "test",
-          "runner": "python",
-          "step": "Manifest gate fixtures"
-        },
-        {
-          "files": 1,
-          "job": "test",
-          "runner": "python",
-          "step": "Parity allowlist"
+          "runner": "pytest",
+          "step": "Manifest gate, dataset, and parity allowlist tests"
         },
         {
           "files": 1,
@@ -11615,7 +11701,7 @@
         },
         {
           "coverage": true,
-          "files": 50,
+          "files": 51,
           "job": "coverage",
           "runner": "cargo test",
           "step": "Test with coverage"
@@ -11660,6 +11746,17 @@
           "event": "workflow_dispatch"
         }
       ],
+      "unresolvedChecks": [
+        {
+          "job": "test",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.12",
+          "rule": "D1-python",
+          "step": "Sync frozen Python dependencies",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        }
+      ],
       "untrackedLandings": [
         "portlight-newgame-smoke/",
         "portlight-playtest-saves/"
@@ -11670,6 +11767,7 @@
         "actions/setup-node",
         "actions/setup-python",
         "actions/upload-artifact",
+        "astral-sh/setup-uv",
         "codecov/codecov-action",
         "dtolnay/rust-toolchain",
         "rustsec/audit-check",
@@ -11992,6 +12090,58 @@
       "usesWorkflowToken": false
     },
     {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "fuzz/Cargo.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "fuzz_target_1",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "portlight-sim",
+          "depth": 1,
+          "enters": {
+            "file": "crates/portlight-sim/src/custom_captain.rs",
+            "from": "fuzz/fuzz_targets/fuzz_target_1.rs"
+          },
+          "files": 44
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "fuzz/fuzz_targets/fuzz_target_1.rs",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "unshipped": true,
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
       "app": "game",
       "checksCount": 0,
       "commands": [],
@@ -12037,6 +12187,11 @@
   ],
   "edges": [
     {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "portlight-sim"
+    },
+    {
       "from": "portlight-chart",
       "kind": "file",
       "to": "portlight-sim"
@@ -12057,10 +12212,10 @@
       "to": "portlight-sim"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "4c2867024b28b854e6f38bc658cabddae8ec4c87",
-    "tracked": 912
+    "commit": "9a3d91aad22af38388074c5bbef656e9b5218fd7",
+    "tracked": 918
   },
   "landings": [
     {
@@ -12227,6 +12382,11 @@
           "by": "crates/portlight-godot/Cargo.toml",
           "call": "configuration",
           "confidence": "config"
+        },
+        {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
         }
       ],
       "target": "crates/portlight-sim",
@@ -12267,6 +12427,17 @@
         }
       ],
       "target": "crates/portlight-sim/data/tuned_overlay.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "fuzz/fuzz_targets/fuzz_target_1.rs",
       "writers": []
     },
     {
@@ -13603,10 +13774,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 70,
-  "testsNotRun": [
-    "tools/test_build_hf_art_dataset.py"
-  ],
+  "testFiles": 71,
   "unassigned": [
     {
       "hash": "99613ac3501e5fb0c4b3ad965d47b55ef26e31cd82b7811b00e2f9dcbc3b6356",

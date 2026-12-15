@@ -1,10 +1,111 @@
 {
   "repo": "mcp-tool-shop-org/dataset-desk",
   "generated_from": {
-    "commit_sha": "0d1ec799f3cb45956a7544844a5fab5a14b17c13"
+    "commit_sha": "659a57b1fdd197a2bb1afe18c6d51ad007a80046"
   },
-  "generated_at": "2026-12-07T18:49:42.311Z",
+  "generated_at": "2026-12-15T01:00:34.622Z",
   "shared_commit_floor": 3,
   "confidence": "low",
-  "rows": []
+  "rows": [
+    {
+      "id": "mcp-tool-shop-org/dataset-desk|file-moved|dataset_desk|dataset_desk/__init__.py",
+      "rule": "file-moved",
+      "value": 0.625,
+      "threshold": 0.5,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-15T01:00:34.622Z",
+      "last_seen": "2026-12-15T01:00:34.622Z",
+      "boundary": "dataset_desk",
+      "file": "dataset_desk/__init__.py",
+      "partner_boundary": "site"
+    },
+    {
+      "id": "mcp-tool-shop-org/dataset-desk|file-moved|dataset_desk|dataset_desk/backends.py",
+      "rule": "file-moved",
+      "value": 0.666667,
+      "threshold": 0.5,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-15T01:00:34.622Z",
+      "last_seen": "2026-12-15T01:00:34.622Z",
+      "boundary": "dataset_desk",
+      "file": "dataset_desk/backends.py",
+      "partner_boundary": "tests"
+    },
+    {
+      "id": "mcp-tool-shop-org/dataset-desk|file-moved|site|site/src/site-config.ts",
+      "rule": "file-moved",
+      "value": 0.625,
+      "threshold": 0.5,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-15T01:00:34.622Z",
+      "last_seen": "2026-12-15T01:00:34.622Z",
+      "boundary": "site",
+      "file": "site/src/site-config.ts",
+      "partner_boundary": "dataset_desk"
+    },
+    {
+      "id": "mcp-tool-shop-org/dataset-desk|leaks|dataset_desk",
+      "rule": "leaks",
+      "value": 1.958334,
+      "threshold": 0,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-15T01:00:34.622Z",
+      "last_seen": "2026-12-15T01:00:34.622Z",
+      "boundary": "dataset_desk"
+    },
+    {
+      "id": "mcp-tool-shop-org/dataset-desk|leaks|site",
+      "rule": "leaks",
+      "value": 0.625,
+      "threshold": 0,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-15T01:00:34.622Z",
+      "last_seen": "2026-12-15T01:00:34.622Z",
+      "boundary": "site"
+    },
+    {
+      "id": "mcp-tool-shop-org/dataset-desk|leaks|tests",
+      "rule": "leaks",
+      "value": 1.333334,
+      "threshold": 1,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-15T01:00:34.622Z",
+      "last_seen": "2026-12-15T01:00:34.622Z",
+      "boundary": "tests"
+    },
+    {
+      "id": "mcp-tool-shop-org/dataset-desk|two-may-be-one|dataset_desk|site",
+      "rule": "two-may-be-one",
+      "value": 0.625,
+      "threshold": 0,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-15T01:00:34.622Z",
+      "last_seen": "2026-12-15T01:00:34.622Z",
+      "boundaries": [
+        "dataset_desk",
+        "site"
+      ]
+    },
+    {
+      "id": "mcp-tool-shop-org/dataset-desk|two-may-be-one|dataset_desk|tests",
+      "rule": "two-may-be-one",
+      "value": 1.333334,
+      "threshold": 0,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-15T01:00:34.622Z",
+      "last_seen": "2026-12-15T01:00:34.622Z",
+      "boundaries": [
+        "dataset_desk",
+        "tests"
+      ]
+    }
+  ]
 }

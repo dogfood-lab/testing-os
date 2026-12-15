@@ -1,22 +1,20 @@
 # ollama-intern-mcp: how it works
 
-Mapped at 2026-12-07 from commit e433c50 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit e432558 by Atlas 1.29.0.
 
 ## What this is
 
-11 parts, mostly TypeScript (198 files), JavaScript (10), CSS (2), Python (2) and Astro (1). Work enters through 9 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.
+11 parts, mostly TypeScript (203 files), JavaScript (10), CSS (2), Python (2) and Astro (1). Work enters through 9 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.
 
-## What changed since 2026-12-05 (9893428)
+## What changed since 2026-12-13 (74265d0)
 
-- CodeQL's push trigger now also names `**/*.md` and `LICENSE`.
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`47 13 * * 0`), Sunday at 13:47 UTC; or by hand. It runs no file this map can see.
-- 1 file added and 18 changed content, across 5 parts.
+Nothing structural changed since 2026-12-13; no file changed.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push to main touching 19 paths; or by hand. Runs scripts/gen-tool-docs.mjs, scripts/sync-doc-versions.mjs, src/index.ts and 99 more; builds src/; packs hermes.config.example.yaml, package-lock.json, package.json and 1 more into an image. When run by hand with run_generate true, it also runs scripts/cloud-smoke-generate.mjs.
-2. **Doc Drift.** On a pull request touching 12 paths; on a push to main touching 12 paths; or by hand. Runs scripts/sync-doc-versions.mjs, tests/cli.test.ts, tests/cloudCheck.test.ts and 97 more; checks HANDOFF.md, README.md and SHIP_GATE.md.
-3. **Release.** When a tag matching `v*.*.*` is pushed; or by hand. Runs src/index.ts, tests/cli.test.ts, tests/cloudCheck.test.ts and 97 more; builds src/; packs hermes.config.example.yaml, package-lock.json, package.json and 1 more into an image.
+1. **CI.** On a pull request; on a push to main touching 19 paths; or by hand. Runs scripts/gen-tool-docs.mjs, scripts/sync-doc-versions.mjs, src/index.ts and 102 more; builds src/; packs hermes.config.example.yaml, package-lock.json, package.json and 1 more into an image. When run by hand with run_generate true, it also runs scripts/cloud-smoke-generate.mjs.
+2. **Doc Drift.** On a pull request touching 12 paths; on a push to main touching 12 paths; or by hand. Runs scripts/sync-doc-versions.mjs, tests/cli.test.ts, tests/cloudCheck.test.ts and 100 more; checks HANDOFF.md, README.md and SHIP_GATE.md.
+3. **Release.** When a tag matching `v*.*.*` is pushed; or by hand. Runs src/index.ts, tests/cli.test.ts, tests/cloudCheck.test.ts and 100 more; builds src/; packs hermes.config.example.yaml, package-lock.json, package.json and 1 more into an image.
 4. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 5. **CodeQL.** On a pull request to main; on a push to main except when only **/*.md or LICENSE change; on a schedule (`0 9 * * 0`), Sunday at 09:00 UTC; or by hand. Runs no file this map can see.
 6. **Dependency Review.** On a pull request to main; or by hand. Runs no file this map can see.
@@ -26,8 +24,8 @@ Mapped at 2026-12-07 from commit e433c50 by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs scripts/gen-tool-docs.mjs and scripts/sync-doc-versions.mjs in scripts, src/index.ts in src, and 99 files in tests; it builds src/ in src; it packs 4 files in the repository root into an image.
-   1. Inside src/index.ts, `main` does, in order: `profiles.ts` (3 steps), `ollama.ts` (3 steps), `timestamp` and `runPrewarm`.
+1. The workflow runs scripts/gen-tool-docs.mjs and scripts/sync-doc-versions.mjs in scripts, src/index.ts in src, and 102 files in tests; it builds src/ in src; it packs 4 files in the repository root into an image.
+   1. Inside src/index.ts, `main` does, in order: `loadProfile`, `loadCloudConfig`, `loadColabConfig`, `detectEnvOverrides`, `ollama.ts` (3 steps), `timestamp` and `runPrewarm`.
    2. **`runPrewarm`** runs, in order: `resolveTier`, `resolveNumCtx` and `timestamp`.
 2. When run by hand with run_generate true, it also runs scripts/cloud-smoke-generate.mjs.
 3. It writes to site/src/content/docs/handbook/tools.md.
@@ -39,9 +37,9 @@ Mapped at 2026-12-07 from commit e433c50 by Atlas 1.28.0.
 
 ## The other doors
 
-**Doc Drift** runs scripts/sync-doc-versions.mjs, tests/cli.test.ts, tests/cloudCheck.test.ts and 97 more, checks HANDOFF.md, README.md and SHIP_GATE.md, and reaches src.
+**Doc Drift** runs scripts/sync-doc-versions.mjs, tests/cli.test.ts, tests/cloudCheck.test.ts and 100 more, checks HANDOFF.md, README.md and SHIP_GATE.md, and reaches src.
 
-**Release** runs src/index.ts, tests/cli.test.ts, tests/cloudCheck.test.ts and 97 more, builds src/, packs hermes.config.example.yaml, package-lock.json, package.json and 1 more into an image, creates a GitHub release on a tag push, and publishes to npm and a container image (on a run by hand, only with dry_run false).
+**Release** runs src/index.ts, tests/cli.test.ts, tests/cloudCheck.test.ts and 100 more, builds src/, packs hermes.config.example.yaml, package-lock.json, package.json and 1 more into an image, creates a GitHub release on a tag push, and publishes to npm and a container image (on a run by hand, only with dry_run false).
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
@@ -64,13 +62,7 @@ Mapped at 2026-12-07 from commit e433c50 by Atlas 1.28.0.
 
 ## What tends to change together
 
-- **src/tools/packs/changePack.ts** and **src/tools/packs/repoPack.ts** changed together in 5 of 5 commits, inside the src part.
-- **src/tools/codeReview.ts** and **src/tools/packs/changePack.ts** changed together in 4 of 7 commits, inside the src part.
-- **src/tools/codeReview.ts** and **src/tools/packs/repoPack.ts** changed together in 4 of 7 commits, inside the src part.
-
-1 file changed together with its own test, as expected.
-
-Confidence is low: fewer than 25 source files reach 10 revisions in the window.
+No two source files changed together often enough to name.
 
 Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do.
 
@@ -103,7 +95,7 @@ People write .github/, docs/, evals/ and the repository root; 3 writes with path
 
 Read those in order to follow one pull request end to end.
 
-Beside the path, src/index.ts also calls src/ollama.ts, src/observability.ts and src/prewarm.ts.
+Beside the path, src/index.ts also calls src/colab.ts, src/ollama.ts, src/observability.ts and src/prewarm.ts.
 
 ## What this map cannot see
 

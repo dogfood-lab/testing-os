@@ -51,7 +51,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "cli",
-      "qualifyingSourceCommits": 6,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -63,6 +63,7 @@
         "importsOnly": [
           "cli",
           "eval-harness",
+          "fuzz",
           "lenses",
           "providers",
           "receipts",
@@ -75,7 +76,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "core",
-      "qualifyingSourceCommits": 13,
+      "qualifyingSourceCommits": 7,
       "rebaseline": null
     },
     {
@@ -107,7 +108,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "eval",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     },
     {
@@ -115,21 +116,38 @@
         "coChangesOnly": [],
         "collapsed": false,
         "confidence": "low",
-        "importsAndCoChanges": [
-          "tests"
-        ],
+        "importsAndCoChanges": [],
         "importsOnly": [
           "cli",
           "core",
-          "eval"
+          "eval",
+          "tests"
         ]
       },
-      "cohesion": 0,
+      "cohesion": null,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "eval-harness",
-      "qualifyingSourceCommits": 21,
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": [
+          "tests"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     },
     {
@@ -140,6 +158,7 @@
         "importsAndCoChanges": [],
         "importsOnly": [
           "core",
+          "fuzz",
           "tests"
         ]
       },
@@ -148,7 +167,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "lenses",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     },
     {
@@ -164,7 +183,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "npm",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     },
     {
@@ -206,7 +225,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "providers",
-      "qualifyingSourceCommits": 4,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -218,6 +237,7 @@
         "importsOnly": [
           "cli",
           "core",
+          "fuzz",
           "servers",
           "tests"
         ]
@@ -259,7 +279,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     },
     {
@@ -270,6 +290,7 @@
         "importsAndCoChanges": [],
         "importsOnly": [
           "cli",
+          "fuzz",
           "tests"
         ]
       },
@@ -278,7 +299,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "servers",
-      "qualifyingSourceCommits": 5,
+      "qualifyingSourceCommits": 4,
       "rebaseline": null
     },
     {
@@ -315,20 +336,18 @@
     },
     {
       "breakage": {
-        "coChangesOnly": [
-          "eval-harness"
-        ],
+        "coChangesOnly": [],
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": 0,
+      "cohesion": null,
       "cohesionDropped": false,
-      "confidence": "full",
+      "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 32,
+      "qualifyingSourceCommits": 8,
       "rebaseline": null
     }
   ],
@@ -336,18 +355,23 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 16,
-        "lines": 353,
+        "commits": 1,
+        "lines": 41,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 13,
+        "lines": 318,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 6,
-        "lines": 116,
+        "commits": 2,
+        "lines": 76,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 9,
-        "lines": 444,
+        "commits": 4,
+        "lines": 565,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -356,108 +380,108 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 2,
-        "lines": 60,
+        "commits": 1,
+        "lines": 30,
         "path": ".gitignore"
       },
       {
-        "commits": 25,
-        "lines": 1304,
+        "commits": 17,
+        "lines": 800,
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 2,
-        "lines": 226,
+        "commits": 1,
+        "lines": 113,
         "path": "CONTRIBUTING.md"
       },
       {
-        "commits": 2,
-        "lines": 42,
+        "commits": 1,
+        "lines": 21,
         "path": "LICENSE"
       },
       {
-        "commits": 3,
-        "lines": 382,
+        "commits": 1,
+        "lines": 185,
         "path": "README.es.md"
       },
       {
-        "commits": 3,
-        "lines": 320,
+        "commits": 1,
+        "lines": 163,
         "path": "README.fr.md"
       },
       {
-        "commits": 3,
-        "lines": 336,
+        "commits": 1,
+        "lines": 163,
         "path": "README.hi.md"
       },
       {
-        "commits": 3,
-        "lines": 360,
+        "commits": 1,
+        "lines": 184,
         "path": "README.it.md"
       },
       {
-        "commits": 3,
-        "lines": 320,
+        "commits": 1,
+        "lines": 163,
         "path": "README.ja.md"
       },
       {
         "commits": 4,
-        "lines": 416,
+        "lines": 215,
         "path": "README.md"
       },
       {
-        "commits": 3,
-        "lines": 366,
+        "commits": 1,
+        "lines": 186,
         "path": "README.pt-BR.md"
       },
       {
-        "commits": 3,
-        "lines": 362,
+        "commits": 1,
+        "lines": 181,
         "path": "README.zh.md"
       },
       {
-        "commits": 4,
-        "lines": 114,
+        "commits": 1,
+        "lines": 38,
         "path": "SCORECARD.md"
       },
       {
-        "commits": 4,
-        "lines": 310,
+        "commits": 1,
+        "lines": 149,
         "path": "SECURITY.md"
       },
       {
-        "commits": 4,
-        "lines": 174,
+        "commits": 1,
+        "lines": 73,
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 0,
         "path": "assets/prism-verify-logo.png"
       },
       {
-        "commits": 8,
-        "lines": 292,
+        "commits": 10,
+        "lines": 361,
         "path": "atlas/README.md"
       },
       {
-        "commits": 1,
-        "lines": 79,
+        "commits": 2,
+        "lines": 83,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 8,
-        "lines": 1456,
+        "commits": 10,
+        "lines": 1782,
         "path": "atlas/page.json"
       },
       {
-        "commits": 8,
-        "lines": 6468,
+        "commits": 10,
+        "lines": 7478,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 8,
-        "lines": 11655,
+        "commits": 10,
+        "lines": 12516,
         "path": "atlas/structure.json"
       },
       {
@@ -466,1538 +490,1718 @@
         "path": "codecov.yml"
       },
       {
-        "commits": 2,
-        "lines": 474,
+        "commits": 1,
+        "lines": 237,
         "path": "design/01-research-grounding.md"
       },
       {
-        "commits": 2,
-        "lines": 158,
+        "commits": 1,
+        "lines": 79,
         "path": "design/02-standards-compliance.md"
       },
       {
-        "commits": 2,
-        "lines": 112,
+        "commits": 1,
+        "lines": 56,
         "path": "design/03-compensators.md"
       },
       {
-        "commits": 2,
-        "lines": 474,
+        "commits": 1,
+        "lines": 237,
         "path": "design/04-citation-verification.md"
       },
       {
-        "commits": 2,
-        "lines": 658,
+        "commits": 1,
+        "lines": 329,
         "path": "design/05-http-and-receipts.md"
       },
       {
-        "commits": 2,
-        "lines": 278,
+        "commits": 1,
+        "lines": 139,
         "path": "design/06-roadmap.md"
       },
       {
-        "commits": 2,
-        "lines": 414,
+        "commits": 1,
+        "lines": 207,
         "path": "design/07-slice1-calibration.md"
       },
       {
-        "commits": 5,
-        "lines": 676,
+        "commits": 1,
+        "lines": 316,
         "path": "design/08-familyab-harder-corpus.md"
       },
       {
-        "commits": 2,
-        "lines": 44,
+        "commits": 1,
+        "lines": 22,
         "path": "design/_run_citation_gate.mjs"
       },
       {
-        "commits": 2,
-        "lines": 46,
+        "commits": 1,
+        "lines": 23,
         "path": "design/_run_fleet_gate.mjs"
       },
       {
-        "commits": 2,
-        "lines": 518,
+        "commits": 1,
+        "lines": 259,
         "path": "design/fleet-receipts-dispatch.md"
       },
       {
-        "commits": 2,
-        "lines": 2056,
+        "commits": 1,
+        "lines": 1028,
         "path": "design/fleet-receipts-gate-result.json"
       },
       {
-        "commits": 2,
-        "lines": 228,
+        "commits": 1,
+        "lines": 114,
         "path": "design/honeypot-role-dispatch.md"
       },
       {
-        "commits": 2,
-        "lines": 448,
+        "commits": 1,
+        "lines": 224,
         "path": "design/honeypot-role-gate-result.json"
       },
       {
-        "commits": 2,
-        "lines": 260,
+        "commits": 1,
+        "lines": 130,
         "path": "design/specialist-injection-hardening-dispatch.md"
       },
       {
-        "commits": 2,
-        "lines": 1052,
+        "commits": 1,
+        "lines": 526,
         "path": "design/specialist-injection-hardening-gate-result.json"
       },
       {
-        "commits": 2,
-        "lines": 856,
+        "commits": 1,
+        "lines": 428,
         "path": "design/sycophancy-gate-result.json"
       },
       {
-        "commits": 2,
-        "lines": 246,
+        "commits": 1,
+        "lines": 123,
         "path": "design/sycophancy-v0.2-dispatch.md"
       },
       {
-        "commits": 2,
-        "lines": 1084,
+        "commits": 1,
+        "lines": 542,
         "path": "design/sycophancy-v0.2-gate-result.json"
       },
       {
-        "commits": 2,
-        "lines": 284,
+        "commits": 1,
+        "lines": 142,
         "path": "design/sycophancy-wedge-dispatch.md"
       },
       {
-        "commits": 12,
-        "lines": 812,
+        "commits": 1,
+        "lines": 298,
         "path": "eval/RESULTS.md"
       },
       {
-        "commits": 2,
-        "lines": 78,
+        "commits": 1,
+        "lines": 39,
         "path": "eval/benchmarks/codejudgebench/NOTICE.md"
       },
       {
-        "commits": 2,
-        "lines": 12,
+        "commits": 1,
+        "lines": 6,
         "path": "eval/benchmarks/codejudgebench/fixture.jsonl"
       },
       {
-        "commits": 5,
-        "lines": 148,
+        "commits": 1,
+        "lines": 64,
         "path": "eval/corpus/MANIFEST.json"
       },
       {
-        "commits": 2,
-        "lines": 12,
+        "commits": 1,
+        "lines": 6,
         "path": "eval/corpus/citations/fresh.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 18,
+        "commits": 1,
+        "lines": 9,
         "path": "eval/corpus/citations/public.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 16,
+        "commits": 1,
+        "lines": 8,
         "path": "eval/corpus/code/fresh.jsonl"
       },
       {
-        "commits": 4,
-        "lines": 140,
+        "commits": 1,
+        "lines": 70,
         "path": "eval/corpus/code/public.jsonl"
       },
       {
-        "commits": 5,
-        "lines": 22,
+        "commits": 1,
+        "lines": 6,
         "path": "eval/corpus/prevalence.json"
       },
       {
-        "commits": 2,
-        "lines": 12,
+        "commits": 1,
+        "lines": 6,
         "path": "eval/corpus/tool_call/fresh.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 24,
+        "commits": 1,
+        "lines": 12,
         "path": "eval/corpus/tool_call/public.jsonl"
       },
       {
+        "commits": 1,
+        "lines": 23,
+        "path": "eval/docker/labeler-requirements.in"
+      },
+      {
+        "commits": 1,
+        "lines": 1435,
+        "path": "eval/docker/labeler-requirements.txt"
+      },
+      {
         "commits": 2,
-        "lines": 82,
+        "lines": 68,
         "path": "eval/docker/labeler.Dockerfile"
       },
       {
-        "commits": 3,
-        "lines": 110,
+        "commits": 1,
+        "lines": 52,
         "path": "eval/run_familyab_v3.py"
       },
       {
-        "commits": 2,
-        "lines": 4,
+        "commits": 1,
+        "lines": 2,
         "path": "eval/sources/bigcodebench/fixture.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 1,
+        "lines": 3,
         "path": "eval/sources/livecodebench/fixture.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 14,
+        "commits": 1,
+        "lines": 7,
         "path": "eval/vendor/quixbugs/LICENSE"
       },
       {
-        "commits": 2,
-        "lines": 110,
+        "commits": 1,
+        "lines": 55,
         "path": "eval/vendor/quixbugs/PROVENANCE.md"
       },
       {
-        "commits": 2,
-        "lines": 14,
+        "commits": 1,
+        "lines": 7,
         "path": "eval/vendor/quixbugs/correct_python_programs/bitcount.py"
       },
       {
-        "commits": 2,
-        "lines": 114,
+        "commits": 1,
+        "lines": 57,
         "path": "eval/vendor/quixbugs/correct_python_programs/find_first_in_sorted.py"
       },
       {
-        "commits": 2,
-        "lines": 28,
+        "commits": 1,
+        "lines": 14,
         "path": "eval/vendor/quixbugs/correct_python_programs/find_in_sorted.py"
       },
       {
-        "commits": 2,
-        "lines": 18,
+        "commits": 1,
+        "lines": 9,
         "path": "eval/vendor/quixbugs/correct_python_programs/flatten.py"
       },
       {
-        "commits": 2,
-        "lines": 14,
+        "commits": 1,
+        "lines": 7,
         "path": "eval/vendor/quixbugs/correct_python_programs/gcd.py"
       },
       {
-        "commits": 2,
-        "lines": 44,
+        "commits": 1,
+        "lines": 22,
         "path": "eval/vendor/quixbugs/correct_python_programs/get_factors.py"
       },
       {
-        "commits": 2,
-        "lines": 20,
+        "commits": 1,
+        "lines": 10,
         "path": "eval/vendor/quixbugs/correct_python_programs/hanoi.py"
       },
       {
-        "commits": 2,
-        "lines": 228,
+        "commits": 1,
+        "lines": 114,
         "path": "eval/vendor/quixbugs/correct_python_programs/is_valid_parenthesization.py"
       },
       {
-        "commits": 2,
-        "lines": 26,
+        "commits": 1,
+        "lines": 13,
         "path": "eval/vendor/quixbugs/correct_python_programs/kheapsort.py"
       },
       {
-        "commits": 2,
-        "lines": 38,
+        "commits": 1,
+        "lines": 19,
         "path": "eval/vendor/quixbugs/correct_python_programs/knapsack.py"
       },
       {
-        "commits": 2,
-        "lines": 30,
+        "commits": 1,
+        "lines": 15,
         "path": "eval/vendor/quixbugs/correct_python_programs/kth.py"
       },
       {
-        "commits": 2,
-        "lines": 24,
+        "commits": 1,
+        "lines": 12,
         "path": "eval/vendor/quixbugs/correct_python_programs/lcs_length.py"
       },
       {
-        "commits": 2,
-        "lines": 30,
+        "commits": 1,
+        "lines": 15,
         "path": "eval/vendor/quixbugs/correct_python_programs/levenshtein.py"
       },
       {
-        "commits": 2,
-        "lines": 88,
+        "commits": 1,
+        "lines": 44,
         "path": "eval/vendor/quixbugs/correct_python_programs/max_sublist_sum.py"
       },
       {
-        "commits": 2,
-        "lines": 188,
+        "commits": 1,
+        "lines": 94,
         "path": "eval/vendor/quixbugs/correct_python_programs/mergesort.py"
       },
       {
-        "commits": 2,
-        "lines": 30,
+        "commits": 1,
+        "lines": 15,
         "path": "eval/vendor/quixbugs/correct_python_programs/next_palindrome.py"
       },
       {
-        "commits": 2,
-        "lines": 44,
+        "commits": 1,
+        "lines": 22,
         "path": "eval/vendor/quixbugs/correct_python_programs/next_permutation.py"
       },
       {
-        "commits": 2,
-        "lines": 26,
+        "commits": 1,
+        "lines": 13,
         "path": "eval/vendor/quixbugs/correct_python_programs/pascal.py"
       },
       {
-        "commits": 2,
-        "lines": 118,
+        "commits": 1,
+        "lines": 59,
         "path": "eval/vendor/quixbugs/correct_python_programs/possible_change.py"
       },
       {
-        "commits": 2,
-        "lines": 36,
+        "commits": 1,
+        "lines": 18,
         "path": "eval/vendor/quixbugs/correct_python_programs/powerset.py"
       },
       {
-        "commits": 2,
-        "lines": 40,
+        "commits": 1,
+        "lines": 20,
         "path": "eval/vendor/quixbugs/correct_python_programs/quicksort.py"
       },
       {
-        "commits": 2,
-        "lines": 62,
+        "commits": 1,
+        "lines": 31,
         "path": "eval/vendor/quixbugs/correct_python_programs/sieve.py"
       },
       {
-        "commits": 2,
-        "lines": 28,
+        "commits": 1,
+        "lines": 14,
         "path": "eval/vendor/quixbugs/correct_python_programs/sqrt.py"
       },
       {
-        "commits": 2,
-        "lines": 26,
+        "commits": 1,
+        "lines": 13,
         "path": "eval/vendor/quixbugs/correct_python_programs/subsequences.py"
       },
       {
-        "commits": 2,
-        "lines": 44,
+        "commits": 1,
+        "lines": 22,
         "path": "eval/vendor/quixbugs/correct_python_programs/to_base.py"
       },
       {
-        "commits": 2,
-        "lines": 52,
+        "commits": 1,
+        "lines": 26,
         "path": "eval/vendor/quixbugs/python_programs/bitcount.py"
       },
       {
-        "commits": 2,
-        "lines": 70,
+        "commits": 1,
+        "lines": 35,
         "path": "eval/vendor/quixbugs/python_programs/find_first_in_sorted.py"
       },
       {
-        "commits": 2,
-        "lines": 62,
+        "commits": 1,
+        "lines": 31,
         "path": "eval/vendor/quixbugs/python_programs/find_in_sorted.py"
       },
       {
-        "commits": 2,
-        "lines": 58,
+        "commits": 1,
+        "lines": 29,
         "path": "eval/vendor/quixbugs/python_programs/flatten.py"
       },
       {
-        "commits": 2,
-        "lines": 52,
+        "commits": 1,
+        "lines": 26,
         "path": "eval/vendor/quixbugs/python_programs/gcd.py"
       },
       {
-        "commits": 2,
-        "lines": 70,
+        "commits": 1,
+        "lines": 35,
         "path": "eval/vendor/quixbugs/python_programs/get_factors.py"
       },
       {
-        "commits": 2,
-        "lines": 70,
+        "commits": 1,
+        "lines": 35,
         "path": "eval/vendor/quixbugs/python_programs/hanoi.py"
       },
       {
-        "commits": 2,
-        "lines": 62,
+        "commits": 1,
+        "lines": 31,
         "path": "eval/vendor/quixbugs/python_programs/is_valid_parenthesization.py"
       },
       {
-        "commits": 2,
-        "lines": 76,
+        "commits": 1,
+        "lines": 38,
         "path": "eval/vendor/quixbugs/python_programs/kheapsort.py"
       },
       {
-        "commits": 2,
-        "lines": 74,
+        "commits": 1,
+        "lines": 37,
         "path": "eval/vendor/quixbugs/python_programs/knapsack.py"
       },
       {
-        "commits": 2,
-        "lines": 64,
+        "commits": 1,
+        "lines": 32,
         "path": "eval/vendor/quixbugs/python_programs/kth.py"
       },
       {
-        "commits": 2,
-        "lines": 62,
+        "commits": 1,
+        "lines": 31,
         "path": "eval/vendor/quixbugs/python_programs/lcs_length.py"
       },
       {
-        "commits": 2,
-        "lines": 64,
+        "commits": 1,
+        "lines": 32,
         "path": "eval/vendor/quixbugs/python_programs/levenshtein.py"
       },
       {
-        "commits": 2,
-        "lines": 62,
+        "commits": 1,
+        "lines": 31,
         "path": "eval/vendor/quixbugs/python_programs/max_sublist_sum.py"
       },
       {
-        "commits": 2,
-        "lines": 72,
+        "commits": 1,
+        "lines": 36,
         "path": "eval/vendor/quixbugs/python_programs/mergesort.py"
       },
       {
-        "commits": 2,
-        "lines": 66,
+        "commits": 1,
+        "lines": 33,
         "path": "eval/vendor/quixbugs/python_programs/next_palindrome.py"
       },
       {
-        "commits": 2,
-        "lines": 62,
+        "commits": 1,
+        "lines": 31,
         "path": "eval/vendor/quixbugs/python_programs/next_permutation.py"
       },
       {
-        "commits": 2,
-        "lines": 66,
+        "commits": 1,
+        "lines": 33,
         "path": "eval/vendor/quixbugs/python_programs/pascal.py"
       },
       {
-        "commits": 2,
-        "lines": 66,
+        "commits": 1,
+        "lines": 33,
         "path": "eval/vendor/quixbugs/python_programs/possible_change.py"
       },
       {
-        "commits": 2,
-        "lines": 52,
+        "commits": 1,
+        "lines": 26,
         "path": "eval/vendor/quixbugs/python_programs/powerset.py"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "eval/vendor/quixbugs/python_programs/quicksort.py"
+      },
+      {
+        "commits": 1,
+        "lines": 17,
+        "path": "eval/vendor/quixbugs/python_programs/sieve.py"
+      },
+      {
+        "commits": 1,
+        "lines": 27,
+        "path": "eval/vendor/quixbugs/python_programs/sqrt.py"
+      },
+      {
+        "commits": 1,
+        "lines": 31,
+        "path": "eval/vendor/quixbugs/python_programs/subsequences.py"
+      },
+      {
+        "commits": 1,
+        "lines": 32,
+        "path": "eval/vendor/quixbugs/python_programs/to_base.py"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/citations_and_lenses/01_lens_valid_fenced.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/citations_and_lenses/02_lens_nan_confidence.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/citations_and_lenses/03_lens_deep_json.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/citations_and_lenses/04_groundedness_nan.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/citations_and_lenses/05_citations_array.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/citations_and_lenses/06_numeric_units.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/citations_and_lenses/07_submodularity.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/security/01_clean_ascii.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/security/02_zero_width.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/security/03_trojan_bidi.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/security/04_unicode_tag.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/security/05_c0_control.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/security/06_fullwidth_nfkc.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/stripping/01_plain_xml.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/stripping/02_attr_xml.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/stripping/03_unclosed_tag.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/stripping/04_json_cot.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/stripping/05_double_encoded.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/stripping/06_deep_json.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/stripping/07_vendor_trace.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/webhook_and_signing/01_bad_port.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/webhook_and_signing/02_invalid_ipv6_url.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/webhook_and_signing/03_ssrf_loopback.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/webhook_and_signing/04_ssrf_metadata.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/webhook_and_signing/05_hmac_roundtrip.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/webhook_and_signing/06_pem_path_probe.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 3,
+        "path": "fuzz/corpus/webhook_and_signing/07_pem_malformed.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 145,
+        "path": "fuzz/fuzz_citations_and_lenses.py"
+      },
+      {
+        "commits": 1,
+        "lines": 118,
+        "path": "fuzz/fuzz_common.py"
+      },
+      {
+        "commits": 1,
+        "lines": 95,
+        "path": "fuzz/fuzz_security.py"
+      },
+      {
+        "commits": 1,
+        "lines": 111,
+        "path": "fuzz/fuzz_stripping.py"
+      },
+      {
+        "commits": 1,
+        "lines": 121,
+        "path": "fuzz/fuzz_webhook_and_signing.py"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "npm/LICENSE"
+      },
+      {
+        "commits": 1,
+        "lines": 31,
+        "path": "npm/README.es.md"
+      },
+      {
+        "commits": 1,
+        "lines": 31,
+        "path": "npm/README.fr.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": "npm/README.hi.md"
+      },
+      {
+        "commits": 1,
+        "lines": 31,
+        "path": "npm/README.it.md"
+      },
+      {
+        "commits": 1,
+        "lines": 31,
+        "path": "npm/README.ja.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": "npm/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 31,
+        "path": "npm/README.pt-BR.md"
+      },
+      {
+        "commits": 1,
+        "lines": 31,
+        "path": "npm/README.zh.md"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "npm/bin/prism.js"
       },
       {
         "commits": 2,
         "lines": 38,
-        "path": "eval/vendor/quixbugs/python_programs/quicksort.py"
+        "path": "npm/package-lock.json"
       },
       {
-        "commits": 2,
-        "lines": 34,
-        "path": "eval/vendor/quixbugs/python_programs/sieve.py"
+        "commits": 6,
+        "lines": 50,
+        "path": "npm/package.json"
+      },
+      {
+        "commits": 8,
+        "lines": 134,
+        "path": "pyproject.toml"
       },
       {
         "commits": 2,
         "lines": 54,
-        "path": "eval/vendor/quixbugs/python_programs/sqrt.py"
-      },
-      {
-        "commits": 2,
-        "lines": 62,
-        "path": "eval/vendor/quixbugs/python_programs/subsequences.py"
-      },
-      {
-        "commits": 2,
-        "lines": 64,
-        "path": "eval/vendor/quixbugs/python_programs/to_base.py"
-      },
-      {
-        "commits": 2,
-        "lines": 42,
-        "path": "npm/LICENSE"
-      },
-      {
-        "commits": 2,
-        "lines": 62,
-        "path": "npm/README.es.md"
-      },
-      {
-        "commits": 2,
-        "lines": 62,
-        "path": "npm/README.fr.md"
-      },
-      {
-        "commits": 2,
-        "lines": 84,
-        "path": "npm/README.hi.md"
-      },
-      {
-        "commits": 2,
-        "lines": 62,
-        "path": "npm/README.it.md"
-      },
-      {
-        "commits": 2,
-        "lines": 62,
-        "path": "npm/README.ja.md"
-      },
-      {
-        "commits": 2,
-        "lines": 84,
-        "path": "npm/README.md"
-      },
-      {
-        "commits": 2,
-        "lines": 62,
-        "path": "npm/README.pt-BR.md"
-      },
-      {
-        "commits": 2,
-        "lines": 62,
-        "path": "npm/README.zh.md"
-      },
-      {
-        "commits": 4,
-        "lines": 52,
-        "path": "npm/bin/prism.js"
-      },
-      {
-        "commits": 10,
-        "lines": 96,
-        "path": "npm/package.json"
-      },
-      {
-        "commits": 16,
-        "lines": 314,
-        "path": "pyproject.toml"
-      },
-      {
-        "commits": 5,
-        "lines": 110,
         "path": "scripts/verify.py"
       },
       {
-        "commits": 3,
-        "lines": 77,
+        "commits": 2,
+        "lines": 41,
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 6,
-        "lines": 24013,
+        "commits": 5,
+        "lines": 16087,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 3,
-        "lines": 42,
+        "commits": 2,
+        "lines": 24,
         "path": "site/package.json"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 0,
         "path": "site/src/assets/logo.png"
       },
       {
-        "commits": 2,
-        "lines": 14,
+        "commits": 1,
+        "lines": 7,
         "path": "site/src/content.config.ts"
       },
       {
-        "commits": 2,
-        "lines": 114,
+        "commits": 1,
+        "lines": 57,
         "path": "site/src/content/docs/handbook/evaluation.md"
       },
       {
-        "commits": 2,
-        "lines": 144,
+        "commits": 1,
+        "lines": 72,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
-        "commits": 2,
-        "lines": 140,
+        "commits": 1,
+        "lines": 70,
         "path": "site/src/content/docs/handbook/harvest-sink.md"
       },
       {
-        "commits": 2,
-        "lines": 120,
+        "commits": 1,
+        "lines": 60,
         "path": "site/src/content/docs/handbook/http-service.md"
       },
       {
-        "commits": 2,
-        "lines": 92,
+        "commits": 1,
+        "lines": 46,
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
-        "commits": 2,
-        "lines": 204,
+        "commits": 1,
+        "lines": 102,
         "path": "site/src/content/docs/handbook/local-verifier.md"
       },
       {
-        "commits": 2,
-        "lines": 104,
+        "commits": 1,
+        "lines": 52,
         "path": "site/src/content/docs/handbook/receipts.md"
       },
       {
-        "commits": 8,
-        "lines": 228,
+        "commits": 5,
+        "lines": 170,
         "path": "site/src/content/docs/handbook/reference.md"
       },
       {
-        "commits": 2,
-        "lines": 140,
+        "commits": 1,
+        "lines": 70,
         "path": "site/src/content/docs/handbook/sycophancy.md"
       },
       {
-        "commits": 2,
-        "lines": 66,
+        "commits": 1,
+        "lines": 33,
         "path": "site/src/pages/index.astro"
       },
       {
-        "commits": 2,
-        "lines": 186,
+        "commits": 1,
+        "lines": 93,
         "path": "site/src/site-config.ts"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 1,
+        "lines": 3,
         "path": "site/src/styles/global.css"
       },
       {
-        "commits": 2,
-        "lines": 10,
+        "commits": 1,
+        "lines": 5,
         "path": "site/src/styles/starlight-custom.css"
       },
       {
-        "commits": 2,
-        "lines": 10,
+        "commits": 1,
+        "lines": 5,
         "path": "site/tsconfig.json"
       },
       {
-        "commits": 2,
-        "lines": 274,
+        "commits": 1,
+        "lines": 137,
         "path": "specialist/V-D-INTEGRATION.md"
       },
       {
-        "commits": 2,
-        "lines": 102,
+        "commits": 1,
+        "lines": 51,
         "path": "specialist/dataset/PUBLISH_PLAN.md"
       },
       {
-        "commits": 2,
-        "lines": 152,
+        "commits": 1,
+        "lines": 76,
         "path": "specialist/dataset/SYCOPHANCY_RESULTS.md"
       },
       {
-        "commits": 2,
-        "lines": 110,
+        "commits": 1,
+        "lines": 55,
         "path": "specialist/dataset/audit.py"
       },
       {
-        "commits": 2,
-        "lines": 216,
+        "commits": 1,
+        "lines": 108,
         "path": "specialist/dataset/build_demo.py"
       },
       {
-        "commits": 2,
-        "lines": 86,
+        "commits": 1,
+        "lines": 43,
         "path": "specialist/dataset/build_sycophancy_ood.mjs"
       },
       {
-        "commits": 2,
-        "lines": 208,
+        "commits": 1,
+        "lines": 104,
         "path": "specialist/dataset/build_sycophancy_records.mjs"
       },
       {
-        "commits": 2,
-        "lines": 254,
+        "commits": 1,
+        "lines": 127,
         "path": "specialist/dataset/build_verifier_dataset.py"
       },
       {
-        "commits": 2,
-        "lines": 146,
+        "commits": 1,
+        "lines": 73,
         "path": "specialist/dataset/certify/sycophancy-ood-soup.json"
       },
       {
-        "commits": 2,
-        "lines": 146,
+        "commits": 1,
+        "lines": 73,
         "path": "specialist/dataset/certify/sycophancy-seed1337.json"
       },
       {
-        "commits": 2,
-        "lines": 146,
+        "commits": 1,
+        "lines": 73,
         "path": "specialist/dataset/certify/sycophancy-seed42.json"
       },
       {
-        "commits": 2,
-        "lines": 146,
+        "commits": 1,
+        "lines": 73,
         "path": "specialist/dataset/certify/sycophancy-soup.json"
       },
       {
-        "commits": 2,
-        "lines": 146,
+        "commits": 1,
+        "lines": 73,
         "path": "specialist/dataset/certify/sycophancy-v02-ood-soup.json"
       },
       {
-        "commits": 2,
-        "lines": 146,
+        "commits": 1,
+        "lines": 73,
         "path": "specialist/dataset/certify/sycophancy-v02-seed1337.json"
       },
       {
-        "commits": 2,
-        "lines": 146,
+        "commits": 1,
+        "lines": 73,
         "path": "specialist/dataset/certify/sycophancy-v02-seed42.json"
       },
       {
-        "commits": 2,
-        "lines": 146,
+        "commits": 1,
+        "lines": 73,
         "path": "specialist/dataset/certify/sycophancy-v02-soup.json"
       },
       {
-        "commits": 2,
-        "lines": 146,
+        "commits": 1,
+        "lines": 73,
         "path": "specialist/dataset/certify/verifier-seed1337.json"
       },
       {
-        "commits": 2,
-        "lines": 146,
+        "commits": 1,
+        "lines": 73,
         "path": "specialist/dataset/certify/verifier-seed42.json"
       },
       {
-        "commits": 2,
-        "lines": 146,
+        "commits": 1,
+        "lines": 73,
         "path": "specialist/dataset/certify/verifier-soup.json"
       },
       {
-        "commits": 2,
-        "lines": 146,
+        "commits": 1,
+        "lines": 73,
         "path": "specialist/dataset/certify/verifier-v2-soup.json"
       },
       {
-        "commits": 2,
-        "lines": 246,
+        "commits": 1,
+        "lines": 123,
         "path": "specialist/dataset/certify_sycophancy.py"
       },
       {
-        "commits": 2,
-        "lines": 248,
+        "commits": 1,
+        "lines": 124,
         "path": "specialist/dataset/certify_verifier.py"
       },
       {
-        "commits": 2,
-        "lines": 82,
+        "commits": 1,
+        "lines": 41,
         "path": "specialist/dataset/config.py"
       },
       {
-        "commits": 2,
-        "lines": 704,
+        "commits": 1,
+        "lines": 352,
         "path": "specialist/dataset/corpus_conjuncts.json"
       },
       {
-        "commits": 2,
-        "lines": 474,
+        "commits": 1,
+        "lines": 237,
         "path": "specialist/dataset/corpus_evidence.json"
       },
       {
-        "commits": 2,
-        "lines": 964,
+        "commits": 1,
+        "lines": 482,
         "path": "specialist/dataset/corpus_hops.json"
       },
       {
-        "commits": 2,
-        "lines": 1634,
+        "commits": 1,
+        "lines": 817,
         "path": "specialist/dataset/corpus_triples.json"
       },
       {
-        "commits": 2,
-        "lines": 76,
+        "commits": 1,
+        "lines": 38,
         "path": "specialist/dataset/corpus_voice.json"
       },
       {
-        "commits": 2,
-        "lines": 144,
+        "commits": 1,
+        "lines": 72,
         "path": "specialist/dataset/corrupt.py"
       },
       {
-        "commits": 2,
-        "lines": 56,
+        "commits": 1,
+        "lines": 28,
         "path": "specialist/dataset/demo_records.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 56,
+        "commits": 1,
+        "lines": 28,
         "path": "specialist/dataset/demo_train_sft.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 2452,
+        "commits": 1,
+        "lines": 1226,
         "path": "specialist/dataset/gate_validation_records.json"
       },
       {
-        "commits": 2,
-        "lines": 50,
+        "commits": 1,
+        "lines": 25,
         "path": "specialist/dataset/gate_validation_report.txt"
       },
       {
-        "commits": 2,
-        "lines": 3290,
+        "commits": 1,
+        "lines": 1645,
         "path": "specialist/dataset/gated_phase2.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 3290,
+        "commits": 1,
+        "lines": 1645,
         "path": "specialist/dataset/gen_phase2.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 196,
+        "commits": 1,
+        "lines": 98,
         "path": "specialist/dataset/gen_phase2.out"
       },
       {
-        "commits": 2,
-        "lines": 318,
+        "commits": 1,
+        "lines": 159,
         "path": "specialist/dataset/gen_phase2.py"
       },
       {
-        "commits": 2,
-        "lines": 172,
+        "commits": 1,
+        "lines": 86,
         "path": "specialist/dataset/ingest_corpus.py"
       },
       {
-        "commits": 2,
-        "lines": 94,
+        "commits": 1,
+        "lines": 47,
         "path": "specialist/dataset/merge_corpus.py"
       },
       {
-        "commits": 2,
-        "lines": 1578,
+        "commits": 1,
+        "lines": 789,
         "path": "specialist/dataset/phase2_records.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 316,
+        "commits": 1,
+        "lines": 158,
         "path": "specialist/dataset/puzzles.py"
       },
       {
-        "commits": 2,
-        "lines": 144,
+        "commits": 1,
+        "lines": 72,
         "path": "specialist/dataset/sample_for_eyeball.py"
       },
       {
-        "commits": 2,
-        "lines": 120,
+        "commits": 1,
+        "lines": 60,
         "path": "specialist/dataset/sycophancy_config.py"
       },
       {
-        "commits": 2,
-        "lines": 292,
+        "commits": 1,
+        "lines": 146,
         "path": "specialist/dataset/sycophancy_exam_records.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 764,
+        "commits": 1,
+        "lines": 382,
         "path": "specialist/dataset/sycophancy_ood.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 2232,
+        "commits": 1,
+        "lines": 1116,
         "path": "specialist/dataset/sycophancy_records.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 1940,
+        "commits": 1,
+        "lines": 970,
         "path": "specialist/dataset/sycophancy_train_sft.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 292,
+        "commits": 1,
+        "lines": 146,
         "path": "specialist/dataset/sycophancy_v02_exam_records.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 2588,
+        "commits": 1,
+        "lines": 1294,
         "path": "specialist/dataset/sycophancy_v02_records.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 2296,
+        "commits": 1,
+        "lines": 1148,
         "path": "specialist/dataset/sycophancy_v02_train_sft.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 254,
+        "commits": 1,
+        "lines": 127,
         "path": "specialist/dataset/synth.py"
       },
       {
-        "commits": 2,
-        "lines": 118,
+        "commits": 1,
+        "lines": 59,
         "path": "specialist/dataset/validate_gate.out"
       },
       {
-        "commits": 2,
-        "lines": 290,
+        "commits": 1,
+        "lines": 145,
         "path": "specialist/dataset/validate_gate.py"
       },
       {
-        "commits": 2,
-        "lines": 664,
+        "commits": 1,
+        "lines": 332,
         "path": "specialist/dataset/verifier_exam_records.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 2398,
+        "commits": 1,
+        "lines": 1199,
         "path": "specialist/dataset/verifier_records.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 1734,
+        "commits": 1,
+        "lines": 867,
         "path": "specialist/dataset/verifier_train_sft.jsonl"
       },
       {
-        "commits": 2,
-        "lines": 250,
+        "commits": 1,
+        "lines": 125,
         "path": "specialist/probes/sycophancy_probes.py"
       },
       {
-        "commits": 2,
-        "lines": 176,
+        "commits": 1,
+        "lines": 88,
         "path": "specialist/probes/test_sycophancy_probes.py"
       },
       {
-        "commits": 2,
-        "lines": 56,
+        "commits": 1,
+        "lines": 28,
         "path": "specialist/verifier-v1.json"
       },
       {
-        "commits": 9,
-        "lines": 20,
+        "commits": 6,
+        "lines": 13,
         "path": "src/prism/__init__.py"
       },
       {
-        "commits": 2,
-        "lines": 12,
+        "commits": 1,
+        "lines": 6,
         "path": "src/prism/__main__.py"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 0,
         "path": "src/prism/cli/__init__.py"
       },
       {
-        "commits": 11,
-        "lines": 3244,
+        "commits": 3,
+        "lines": 1753,
         "path": "src/prism/cli/main.py"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 0,
         "path": "src/prism/core/__init__.py"
       },
       {
         "commits": 2,
-        "lines": 652,
+        "lines": 339,
         "path": "src/prism/core/citations.py"
       },
       {
-        "commits": 5,
-        "lines": 2380,
+        "commits": 1,
+        "lines": 1117,
         "path": "src/prism/core/engine.py"
       },
       {
-        "commits": 2,
-        "lines": 134,
+        "commits": 1,
+        "lines": 67,
         "path": "src/prism/core/observability.py"
       },
       {
-        "commits": 13,
-        "lines": 948,
+        "commits": 5,
+        "lines": 516,
         "path": "src/prism/core/routing.py"
       },
       {
-        "commits": 8,
-        "lines": 486,
+        "commits": 3,
+        "lines": 287,
         "path": "src/prism/core/setup.py"
       },
       {
-        "commits": 2,
-        "lines": 498,
+        "commits": 1,
+        "lines": 249,
         "path": "src/prism/core/stripping.py"
       },
       {
-        "commits": 4,
-        "lines": 258,
+        "commits": 1,
+        "lines": 127,
         "path": "src/prism/core/submodularity.py"
       },
       {
-        "commits": 2,
-        "lines": 376,
+        "commits": 1,
+        "lines": 188,
         "path": "src/prism/core/sycophancy_panel.py"
       },
       {
-        "commits": 4,
-        "lines": 478,
+        "commits": 1,
+        "lines": 239,
         "path": "src/prism/core/types.py"
       },
       {
-        "commits": 2,
-        "lines": 26,
+        "commits": 1,
+        "lines": 13,
         "path": "src/prism/eval/__init__.py"
       },
       {
-        "commits": 2,
-        "lines": 284,
+        "commits": 1,
+        "lines": 142,
         "path": "src/prism/eval/_familygen_problems.py"
       },
       {
-        "commits": 2,
-        "lines": 18,
+        "commits": 1,
+        "lines": 9,
         "path": "src/prism/eval/benchmarks/__init__.py"
       },
       {
-        "commits": 2,
-        "lines": 478,
+        "commits": 1,
+        "lines": 239,
         "path": "src/prism/eval/benchmarks/codejudgebench.py"
       },
       {
-        "commits": 2,
-        "lines": 606,
+        "commits": 1,
+        "lines": 303,
         "path": "src/prism/eval/benchmarks/harness.py"
       },
       {
-        "commits": 3,
-        "lines": 472,
+        "commits": 1,
+        "lines": 236,
         "path": "src/prism/eval/bigcodebench.py"
       },
       {
-        "commits": 7,
-        "lines": 654,
+        "commits": 1,
+        "lines": 294,
         "path": "src/prism/eval/calibrate.py"
       },
       {
-        "commits": 4,
-        "lines": 526,
+        "commits": 1,
+        "lines": 235,
         "path": "src/prism/eval/container_sandbox.py"
       },
       {
-        "commits": 5,
-        "lines": 1142,
+        "commits": 1,
+        "lines": 563,
         "path": "src/prism/eval/corpus.py"
       },
       {
-        "commits": 5,
-        "lines": 678,
+        "commits": 1,
+        "lines": 318,
         "path": "src/prism/eval/familyab.py"
       },
       {
-        "commits": 9,
-        "lines": 1078,
+        "commits": 1,
+        "lines": 515,
         "path": "src/prism/eval/familygen.py"
       },
       {
-        "commits": 3,
-        "lines": 696,
+        "commits": 1,
+        "lines": 334,
         "path": "src/prism/eval/harvest.py"
       },
       {
-        "commits": 4,
-        "lines": 636,
+        "commits": 1,
+        "lines": 310,
         "path": "src/prism/eval/livecodebench.py"
       },
       {
-        "commits": 8,
-        "lines": 972,
+        "commits": 1,
+        "lines": 468,
         "path": "src/prism/eval/metrics.py"
       },
       {
-        "commits": 2,
-        "lines": 258,
+        "commits": 1,
+        "lines": 129,
         "path": "src/prism/eval/mutate.py"
       },
       {
-        "commits": 2,
-        "lines": 98,
+        "commits": 1,
+        "lines": 49,
         "path": "src/prism/eval/problem_select.py"
       },
       {
-        "commits": 2,
-        "lines": 396,
+        "commits": 1,
+        "lines": 198,
         "path": "src/prism/eval/realbug.py"
       },
       {
-        "commits": 8,
-        "lines": 1156,
+        "commits": 1,
+        "lines": 541,
         "path": "src/prism/eval/report.py"
       },
       {
-        "commits": 5,
-        "lines": 504,
+        "commits": 1,
+        "lines": 246,
         "path": "src/prism/eval/runner.py"
       },
       {
-        "commits": 7,
-        "lines": 638,
+        "commits": 1,
+        "lines": 254,
         "path": "src/prism/eval/sandbox.py"
       },
       {
-        "commits": 2,
-        "lines": 40,
+        "commits": 1,
+        "lines": 20,
         "path": "src/prism/http/__init__.py"
       },
       {
-        "commits": 7,
-        "lines": 1436,
+        "commits": 4,
+        "lines": 723,
         "path": "src/prism/http/app.py"
       },
       {
-        "commits": 2,
-        "lines": 422,
+        "commits": 1,
+        "lines": 211,
         "path": "src/prism/http/auth.py"
       },
       {
-        "commits": 2,
-        "lines": 202,
+        "commits": 1,
+        "lines": 101,
         "path": "src/prism/http/errors.py"
       },
       {
         "commits": 3,
-        "lines": 604,
+        "lines": 317,
         "path": "src/prism/http/webhook.py"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 0,
         "path": "src/prism/lenses/__init__.py"
       },
       {
         "commits": 2,
-        "lines": 450,
+        "lines": 230,
         "path": "src/prism/lenses/base.py"
       },
       {
-        "commits": 2,
-        "lines": 192,
+        "commits": 1,
+        "lines": 96,
         "path": "src/prism/lenses/boundary.py"
       },
       {
-        "commits": 2,
-        "lines": 184,
+        "commits": 1,
+        "lines": 92,
         "path": "src/prism/lenses/contract.py"
       },
       {
-        "commits": 2,
-        "lines": 194,
+        "commits": 1,
+        "lines": 97,
         "path": "src/prism/lenses/groundedness.py"
       },
       {
-        "commits": 2,
-        "lines": 190,
+        "commits": 1,
+        "lines": 95,
         "path": "src/prism/lenses/invariant.py"
       },
       {
-        "commits": 4,
-        "lines": 202,
+        "commits": 1,
+        "lines": 97,
         "path": "src/prism/lenses/nli.py"
       },
       {
-        "commits": 2,
-        "lines": 112,
+        "commits": 1,
+        "lines": 56,
         "path": "src/prism/lenses/registry.py"
       },
       {
-        "commits": 2,
-        "lines": 178,
+        "commits": 1,
+        "lines": 89,
         "path": "src/prism/lenses/sycophancy.py"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 0,
         "path": "src/prism/mcp/__init__.py"
       },
       {
-        "commits": 3,
-        "lines": 429,
+        "commits": 2,
+        "lines": 232,
         "path": "src/prism/mcp/server.py"
       },
       {
-        "commits": 2,
-        "lines": 38,
+        "commits": 1,
+        "lines": 19,
         "path": "src/prism/probes/__init__.py"
       },
       {
-        "commits": 2,
-        "lines": 358,
+        "commits": 1,
+        "lines": 179,
         "path": "src/prism/probes/sycophancy.py"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 0,
         "path": "src/prism/providers/__init__.py"
       },
       {
-        "commits": 6,
-        "lines": 276,
+        "commits": 1,
+        "lines": 134,
         "path": "src/prism/providers/anthropic.py"
       },
       {
-        "commits": 4,
-        "lines": 250,
+        "commits": 1,
+        "lines": 125,
         "path": "src/prism/providers/base.py"
       },
       {
-        "commits": 4,
-        "lines": 288,
+        "commits": 1,
+        "lines": 144,
         "path": "src/prism/providers/google.py"
       },
       {
-        "commits": 4,
-        "lines": 368,
+        "commits": 1,
+        "lines": 180,
         "path": "src/prism/providers/local_verifier.py"
       },
       {
-        "commits": 4,
-        "lines": 288,
+        "commits": 1,
+        "lines": 140,
         "path": "src/prism/providers/ollama.py"
       },
       {
-        "commits": 4,
-        "lines": 332,
+        "commits": 1,
+        "lines": 162,
         "path": "src/prism/providers/openai.py"
       },
       {
-        "commits": 4,
-        "lines": 528,
+        "commits": 3,
+        "lines": 331,
         "path": "src/prism/providers/openrouter.py"
       },
       {
-        "commits": 4,
-        "lines": 398,
+        "commits": 1,
+        "lines": 195,
         "path": "src/prism/providers/sycophancy.py"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 0,
         "path": "src/prism/receipts/__init__.py"
       },
       {
-        "commits": 3,
-        "lines": 504,
+        "commits": 2,
+        "lines": 268,
         "path": "src/prism/receipts/signing.py"
       },
       {
-        "commits": 3,
-        "lines": 1330,
+        "commits": 2,
+        "lines": 669,
         "path": "src/prism/receipts/store.py"
       },
       {
-        "commits": 2,
-        "lines": 2,
+        "commits": 1,
+        "lines": 1,
         "path": "src/prism/retrieval/__init__.py"
       },
       {
-        "commits": 5,
-        "lines": 756,
+        "commits": 1,
+        "lines": 368,
         "path": "src/prism/retrieval/oracle.py"
       },
       {
-        "commits": 2,
-        "lines": 62,
+        "commits": 1,
+        "lines": 31,
         "path": "src/prism/security/__init__.py"
       },
       {
-        "commits": 3,
-        "lines": 282,
+        "commits": 1,
+        "lines": 138,
         "path": "src/prism/security/normalize.py"
       },
       {
-        "commits": 2,
-        "lines": 110,
+        "commits": 1,
+        "lines": 55,
         "path": "src/prism/security/spotlight.py"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 0,
         "path": "tests/__init__.py"
       },
       {
-        "commits": 2,
-        "lines": 38,
+        "commits": 1,
+        "lines": 19,
         "path": "tests/conftest.py"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 0,
         "path": "tests/integration/__init__.py"
       },
       {
-        "commits": 3,
-        "lines": 156,
+        "commits": 1,
+        "lines": 77,
         "path": "tests/integration/test_citation_groundedness_ollama_live.py"
       },
       {
-        "commits": 3,
-        "lines": 730,
+        "commits": 1,
+        "lines": 342,
         "path": "tests/integration/test_citations.py"
       },
       {
-        "commits": 2,
-        "lines": 204,
+        "commits": 1,
+        "lines": 102,
         "path": "tests/integration/test_compensate_after_verify.py"
       },
       {
-        "commits": 2,
-        "lines": 234,
+        "commits": 1,
+        "lines": 117,
         "path": "tests/integration/test_eval_family_ab_cli.py"
       },
       {
-        "commits": 2,
-        "lines": 164,
+        "commits": 1,
+        "lines": 82,
         "path": "tests/integration/test_eval_round_robin_cli.py"
       },
       {
-        "commits": 4,
-        "lines": 336,
+        "commits": 1,
+        "lines": 168,
         "path": "tests/integration/test_eval_runner.py"
       },
       {
-        "commits": 6,
-        "lines": 1277,
+        "commits": 3,
+        "lines": 670,
         "path": "tests/integration/test_http.py"
       },
       {
-        "commits": 2,
-        "lines": 112,
+        "commits": 1,
+        "lines": 56,
         "path": "tests/integration/test_local_verifier_live.py"
       },
       {
-        "commits": 3,
-        "lines": 408,
+        "commits": 1,
+        "lines": 200,
         "path": "tests/integration/test_meta_citations.py"
       },
       {
-        "commits": 3,
-        "lines": 450,
+        "commits": 1,
+        "lines": 225,
         "path": "tests/integration/test_sycophancy_panel_engine.py"
       },
       {
-        "commits": 2,
-        "lines": 670,
+        "commits": 1,
+        "lines": 335,
         "path": "tests/integration/test_verify_pipeline.py"
       },
       {
-        "commits": 2,
+        "commits": 1,
+        "lines": 194,
+        "path": "tests/test_fuzz_harnesses.py"
+      },
+      {
+        "commits": 1,
         "lines": 0,
         "path": "tests/unit/__init__.py"
       },
       {
-        "commits": 2,
-        "lines": 296,
+        "commits": 1,
+        "lines": 148,
         "path": "tests/unit/test_active_probes.py"
       },
       {
-        "commits": 2,
-        "lines": 650,
+        "commits": 1,
+        "lines": 325,
         "path": "tests/unit/test_auth.py"
       },
       {
-        "commits": 2,
-        "lines": 162,
+        "commits": 1,
+        "lines": 81,
         "path": "tests/unit/test_bigcodebench.py"
       },
       {
-        "commits": 2,
-        "lines": 68,
+        "commits": 1,
+        "lines": 34,
         "path": "tests/unit/test_bypass_safety.py"
       },
       {
-        "commits": 2,
-        "lines": 90,
+        "commits": 1,
+        "lines": 45,
         "path": "tests/unit/test_citation_spotlight.py"
       },
       {
-        "commits": 2,
-        "lines": 268,
+        "commits": 1,
+        "lines": 134,
         "path": "tests/unit/test_citations.py"
       },
       {
-        "commits": 7,
-        "lines": 386,
+        "commits": 6,
+        "lines": 245,
         "path": "tests/unit/test_cli.py"
       },
       {
-        "commits": 2,
-        "lines": 184,
+        "commits": 1,
+        "lines": 92,
         "path": "tests/unit/test_cli_probe_sycophancy.py"
       },
       {
-        "commits": 2,
-        "lines": 486,
+        "commits": 1,
+        "lines": 243,
         "path": "tests/unit/test_codejudgebench.py"
       },
       {
-        "commits": 2,
-        "lines": 218,
+        "commits": 1,
+        "lines": 109,
         "path": "tests/unit/test_container_sandbox.py"
       },
       {
-        "commits": 5,
-        "lines": 738,
+        "commits": 1,
+        "lines": 365,
         "path": "tests/unit/test_engine.py"
       },
       {
-        "commits": 5,
-        "lines": 598,
+        "commits": 1,
+        "lines": 286,
         "path": "tests/unit/test_eval_calibrate.py"
       },
       {
-        "commits": 5,
-        "lines": 496,
+        "commits": 1,
+        "lines": 243,
         "path": "tests/unit/test_eval_corpus.py"
       },
       {
-        "commits": 4,
-        "lines": 1007,
+        "commits": 2,
+        "lines": 505,
         "path": "tests/unit/test_eval_harvest.py"
       },
       {
-        "commits": 4,
-        "lines": 362,
+        "commits": 1,
+        "lines": 181,
         "path": "tests/unit/test_eval_metrics.py"
       },
       {
-        "commits": 6,
-        "lines": 978,
+        "commits": 1,
+        "lines": 473,
         "path": "tests/unit/test_eval_report.py"
       },
       {
-        "commits": 4,
-        "lines": 250,
+        "commits": 1,
+        "lines": 123,
         "path": "tests/unit/test_eval_stats.py"
       },
       {
-        "commits": 2,
-        "lines": 116,
+        "commits": 1,
+        "lines": 58,
         "path": "tests/unit/test_failure_signature.py"
       },
       {
-        "commits": 5,
-        "lines": 454,
+        "commits": 1,
+        "lines": 226,
         "path": "tests/unit/test_familyab.py"
       },
       {
-        "commits": 8,
-        "lines": 532,
+        "commits": 1,
+        "lines": 266,
         "path": "tests/unit/test_familygen.py"
       },
       {
-        "commits": 2,
-        "lines": 222,
+        "commits": 1,
+        "lines": 111,
         "path": "tests/unit/test_lenses.py"
       },
       {
-        "commits": 3,
-        "lines": 214,
+        "commits": 1,
+        "lines": 107,
         "path": "tests/unit/test_livecodebench.py"
       },
       {
-        "commits": 2,
-        "lines": 338,
+        "commits": 1,
+        "lines": 169,
         "path": "tests/unit/test_local_verifier.py"
       },
       {
-        "commits": 3,
-        "lines": 162,
+        "commits": 2,
+        "lines": 115,
         "path": "tests/unit/test_mcp.py"
       },
       {
-        "commits": 2,
-        "lines": 130,
+        "commits": 1,
+        "lines": 65,
         "path": "tests/unit/test_mutate.py"
       },
       {
-        "commits": 5,
-        "lines": 314,
+        "commits": 1,
+        "lines": 155,
         "path": "tests/unit/test_nli.py"
       },
       {
-        "commits": 2,
-        "lines": 230,
+        "commits": 1,
+        "lines": 115,
         "path": "tests/unit/test_observability.py"
       },
       {
-        "commits": 4,
-        "lines": 694,
+        "commits": 3,
+        "lines": 423,
         "path": "tests/unit/test_openrouter.py"
       },
       {
-        "commits": 4,
-        "lines": 696,
+        "commits": 1,
+        "lines": 348,
         "path": "tests/unit/test_oracle.py"
       },
       {
-        "commits": 2,
-        "lines": 76,
+        "commits": 1,
+        "lines": 38,
         "path": "tests/unit/test_problem_select.py"
       },
       {
-        "commits": 4,
-        "lines": 448,
+        "commits": 1,
+        "lines": 224,
         "path": "tests/unit/test_providers.py"
       },
       {
-        "commits": 2,
-        "lines": 228,
+        "commits": 1,
+        "lines": 114,
         "path": "tests/unit/test_realbug.py"
       },
       {
-        "commits": 2,
-        "lines": 1358,
+        "commits": 1,
+        "lines": 679,
         "path": "tests/unit/test_receipts.py"
       },
       {
-        "commits": 2,
-        "lines": 432,
+        "commits": 1,
+        "lines": 216,
         "path": "tests/unit/test_retrieval.py"
       },
       {
-        "commits": 2,
-        "lines": 406,
+        "commits": 1,
+        "lines": 203,
         "path": "tests/unit/test_routing.py"
       },
       {
-        "commits": 2,
-        "lines": 128,
+        "commits": 1,
+        "lines": 64,
         "path": "tests/unit/test_routing_config.py"
       },
       {
-        "commits": 2,
-        "lines": 152,
+        "commits": 1,
+        "lines": 76,
         "path": "tests/unit/test_routing_same_family_bypass.py"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 1,
+        "lines": 72,
         "path": "tests/unit/test_sandbox.py"
       },
       {
-        "commits": 3,
-        "lines": 178,
+        "commits": 1,
+        "lines": 89,
         "path": "tests/unit/test_security_normalize.py"
       },
       {
-        "commits": 2,
-        "lines": 98,
+        "commits": 1,
+        "lines": 49,
         "path": "tests/unit/test_security_spotlight.py"
       },
       {
-        "commits": 3,
-        "lines": 790,
+        "commits": 2,
+        "lines": 420,
         "path": "tests/unit/test_signing.py"
       },
       {
-        "commits": 2,
-        "lines": 588,
+        "commits": 1,
+        "lines": 294,
         "path": "tests/unit/test_stripping.py"
       },
       {
-        "commits": 4,
-        "lines": 390,
+        "commits": 1,
+        "lines": 195,
         "path": "tests/unit/test_submodularity.py"
       },
       {
-        "commits": 2,
-        "lines": 466,
+        "commits": 1,
+        "lines": 233,
         "path": "tests/unit/test_sycophancy.py"
       },
       {
-        "commits": 2,
-        "lines": 258,
+        "commits": 1,
+        "lines": 129,
         "path": "tests/unit/test_sycophancy_panel.py"
       },
       {
@@ -2006,24 +2210,24 @@
         "path": "tests/unit/test_verifier_registry_surfaces.py"
       },
       {
-        "commits": 3,
-        "lines": 546,
+        "commits": 2,
+        "lines": 275,
         "path": "tests/unit/test_webhook.py"
       },
       {
-        "commits": 15,
-        "lines": 7596,
+        "commits": 10,
+        "lines": 8457,
         "path": "uv.lock"
       }
     ]
   },
   "confidence": {
     "level": "low",
-    "reason": "fewer than 25 source files reach 10 revisions in the window"
+    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-07T18:55:31.535Z",
+  "generatedAt": "2026-12-15T01:07:17.245Z",
   "generatedFrom": {
-    "commit": "4a46a2da9e913ade71e4f3e0af3cc7b92ae6dafa"
+    "commit": "27088fddae72b6ef6e290c05298cca9f431bec8b"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -2035,88 +2239,81 @@
   },
   "pairs": [
     {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/README.md",
+      "either": 10,
+      "shared": 5,
+      "strength": 0.5
+    },
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/page.json",
+      "either": 10,
+      "shared": 5,
+      "strength": 0.5
+    },
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/statistics.json",
+      "either": 10,
+      "shared": 5,
+      "strength": 0.5
+    },
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/structure.json",
+      "either": 10,
+      "shared": 5,
+      "strength": 0.5
+    },
+    {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
-      "a": "npm/package.json",
-      "b": "pyproject.toml",
-      "either": 10,
-      "shared": 6,
-      "strength": 0.6
-    },
-    {
-      "a": "npm/package.json",
-      "b": "src/prism/__init__.py",
+      "a": "pyproject.toml",
+      "b": "uv.lock",
       "either": 6,
       "shared": 5,
       "strength": 0.833333
-    },
-    {
-      "a": "npm/package.json",
-      "b": "uv.lock",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
-    },
-    {
-      "a": "pyproject.toml",
-      "b": "src/prism/__init__.py",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
-    },
-    {
-      "a": "pyproject.toml",
-      "b": "uv.lock",
-      "either": 11,
-      "shared": 8,
-      "strength": 0.727273
-    },
-    {
-      "a": "src/prism/eval/familygen.py",
-      "b": "tests/unit/test_familygen.py",
-      "either": 7,
-      "shared": 6,
-      "strength": 0.857143
     }
   ],
   "parameters": {
@@ -2128,17 +2325,17 @@
     "fallenShared": 3,
     "floor": "fallen",
     "floorHeld": false,
-    "floorTrigger": "revision-depth",
-    "headDate": "2026-12-07T09:35:34-05:00",
-    "inScopeFiles": 336,
+    "floorTrigger": "both",
+    "headDate": "2026-12-08T23:10:39-05:00",
+    "inScopeFiles": 373,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 62,
+    "qualifyingCommits": 27,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:35:34.000Z",
+    "since": "2026-06-12T04:10:39.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

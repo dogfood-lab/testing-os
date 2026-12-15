@@ -9,6 +9,7 @@
     {
       "doors": 1,
       "importedBy": [
+        "fuzz",
         "pipeline",
         "root"
       ],
@@ -21,7 +22,9 @@
     },
     {
       "doors": 1,
-      "importedBy": [],
+      "importedBy": [
+        "fuzz"
+      ],
       "importedByTests": [
         "tests"
       ],
@@ -31,13 +34,35 @@
       "spawnedBy": [
         "foundry"
       ]
+    },
+    {
+      "doors": 1,
+      "importedBy": [
+        "fuzz"
+      ],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "3d-prerender",
+      "partLabel": "3d-prerender"
+    },
+    {
+      "doors": 1,
+      "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "fuzz",
+      "partLabel": "fuzz"
     }
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 0,
+      "changed": 1,
       "moved": 0,
       "parts": 1,
       "removed": 0,
@@ -45,42 +70,43 @@
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`19 1 * * 6`), Saturday at 01:19 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added, across 1 part.",
+        "sentence": "Nothing structural changed since 2026-12-08; 1 file changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "3d94fda271cf6a289f2ae4335f14f9b31787272a",
-      "generatedAt": "2026-12-05T18:22:44.990Z"
+      "commit": "1d7349c5b7970ae2bbba871b6f28a29db758c160",
+      "generatedAt": "2026-12-08T12:53:51.655Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "1d7349c5b7970ae2bbba871b6f28a29db758c160",
+  "commit": "692fbe2a568ee7e6bf96a52ab2403c58b58deb56",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly Python (65 files), GDScript (4), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 4 parts. It deploys a site to GitHub Pages. People run the Godot project.",
+  "derived": "11 parts, mostly Python (67 files), GDScript (4), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run the Godot project.",
   "doors": [
     {
       "checks": [
+        "3d-prerender/texture_patch_region.py",
         "CHANGELOG.md",
         "LICENSE",
         "README.md",
-        "SECURITY.md"
+        "SECURITY.md",
+        "conftest.py",
+        "foundry/",
+        "fuzz/",
+        "pipeline/foundry_gen.py",
+        "pipeline/foundry_gen_morph.py",
+        "pipeline/foundry_ingest.py",
+        "pipeline/pixelate.py"
       ],
-      "checksCount": 4,
-      "checksMore": 1,
+      "checksCount": 12,
+      "checksMore": 14,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [
@@ -100,14 +126,24 @@
           "files": 6
         },
         {
-          "boundary": "root",
+          "boundary": "fuzz",
           "depth": 0,
-          "files": 5
+          "files": 1
         },
         {
           "boundary": "pipeline",
-          "depth": 1,
-          "files": 2
+          "depth": 0,
+          "files": 8
+        },
+        {
+          "boundary": "root",
+          "depth": 0,
+          "files": 6
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 10
         }
       ],
       "runs": [
@@ -115,15 +151,18 @@
         "foundry/__init__.py",
         "foundry/cli.py",
         "foundry/db.py",
-        "verify.sh"
+        "tests/",
+        "verify.sh",
+        "pipeline/test_hunyuan3d_shape.py",
+        "pipeline/test_hunyuan3d_texture.py"
       ],
-      "runsCount": 5,
-      "runsMore": 2,
+      "runsCount": 8,
+      "runsMore": 14,
       "sends": [],
       "stages": [],
       "triggers": [
         "on a pull request",
-        "on a push touching 11 paths",
+        "on a push touching 14 paths",
         "or by hand"
       ],
       "untracked": "bakeoff/ and game/godot/render-lab/assets/, which are not tracked"
@@ -246,12 +285,27 @@
   "duplicatesNote": [],
   "edges": [
     {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "3d-prerender"
+    },
+    {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "foundry"
+    },
+    {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "pipeline"
+    },
+    {
       "from": "pipeline",
       "fromTests": false,
       "to": "foundry"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [
     {
       "place": "game/godot/render-lab/scripts/auto_lab.gd",
@@ -266,7 +320,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T19:01:13.740Z",
+  "generatedAt": "2026-12-15T01:13:39.227Z",
   "limits": [
     "15 writes and 19 reads use paths built at run time and are not named here.",
     "26 writes go to places this repository does not track, so they are not listed as generated.",
@@ -280,6 +334,7 @@
     "3d-prerender": "3d-prerender",
     "chars": "chars",
     "foundry": "foundry",
+    "fuzz": "fuzz",
     "pipeline": "pipeline",
     "preflight": "preflight",
     "render-lab": "render-lab",
@@ -287,7 +342,7 @@
     "site": "the site",
     "tests": "tests"
   },
-  "parts": 10,
+  "parts": 11,
   "readers": [
     {
       "readers": [
@@ -307,11 +362,11 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 12,
+  "testFiles": 13,
   "testedBy": {
-    "3d-prerender": 1,
-    "foundry": 9,
-    "pipeline": 1,
+    "3d-prerender": 2,
+    "foundry": 10,
+    "pipeline": 2,
     "render-lab": 0
   },
   "testedCodeParts": 4,
@@ -333,8 +388,6 @@
       "testedBy": 0
     }
   ],
-  "untestedNote": [
-    "9 test files run in no workflow: tests/test_cli_parser.py, tests/test_db_helpers.py, tests/test_db_lineage.py and 6 more."
-  ],
+  "untestedNote": [],
   "written": 2
 }

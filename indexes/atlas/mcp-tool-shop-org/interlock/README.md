@@ -1,6 +1,6 @@
 # interlock: how it works
 
-Mapped at 2026-12-07 from commit 909c956 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 110aa1e by Atlas 1.29.0.
 
 ## What this is
 
@@ -10,12 +10,14 @@ interlock routes each job to a model, engine and device from a receipt-backed ta
 
 ## What changed since 2026-12-05 (a10fb43)
 
-Nothing structural changed since 2026-12-05; 8 files changed content.
+- Release now also starts when a tag matching `v*` is pushed.
+- Release no longer starts when a release is published.
+- 13 files changed content, across 3 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request to main; on a push to main touching 11 paths; or by hand. Runs src/interlock/cli.py, tests/fuzz_receipts.py, tests/test_desktop_names.py and 64 more.
-2. **Release.** When a release is published; or by hand. Checks src/interlock/.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Checks src/interlock/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`43 15 * * 1`), Monday at 15:43 UTC; or by hand. Runs no file this map can see.
 5. **interlock** (a command people run). Runs src/interlock/cli.py.
@@ -32,7 +34,7 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Release** checks src/interlock/, publishes to PyPI, and uploads dist/*.tar.gz and dist/*.whl to the release.
+**Release** checks src/interlock/, publishes to PyPI, creates a GitHub release, and uploads dist/* to the release.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
@@ -47,7 +49,7 @@ CI writes nothing this map can see.
 
 ## What tends to change together
 
-- **site/src/site-config.ts** and **src/interlock/__init__.py** changed together in 14 of 18 commits.
+- **site/src/site-config.ts** and **src/interlock/__init__.py** changed together in 15 of 19 commits.
 - **src/switchyard/adapters/openvino.py** and **tests/test_openvino_adapter.py** changed together in 17 of 24 commits.
 - **src/interlock/harness/fill.py** and **tests/test_e5_preflight.py** changed together in 5 of 9 commits, and the tests part imports the src part.
 - **tests/fake_ollama.py** and **tests/test_packaging.py** changed together in 5 of 9 commits, inside the tests part.

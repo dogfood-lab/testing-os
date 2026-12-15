@@ -1,9 +1,9 @@
 {
   "repo": "mcp-tool-shop-org/prism-verify",
   "generated_from": {
-    "commit_sha": "4a46a2da9e913ade71e4f3e0af3cc7b92ae6dafa"
+    "commit_sha": "27088fddae72b6ef6e290c05298cca9f431bec8b"
   },
-  "generated_at": "2026-12-07T18:55:31.535Z",
+  "generated_at": "2026-12-15T01:07:17.245Z",
   "shared_commit_floor": 3,
   "confidence": "low",
   "rows": [
@@ -13,7 +13,7 @@
       "value": 0.857143,
       "threshold": 0.5,
       "confidence": "low",
-      "state": "open",
+      "state": "cleared",
       "first_seen": "2026-09-25T10:05:23.140Z",
       "last_seen": "2026-12-07T18:55:31.535Z",
       "boundary": "eval-harness",
@@ -21,51 +21,12 @@
       "partner_boundary": "tests"
     },
     {
-      "id": "mcp-tool-shop-org/prism-verify|file-moved|receipts|src/prism/receipts/store.py",
-      "rule": "file-moved",
-      "value": 0.75,
-      "threshold": 0.5,
-      "confidence": "low",
-      "state": "cleared",
-      "first_seen": "2026-09-25T10:05:23.140Z",
-      "last_seen": "2026-11-16T15:19:50.750Z",
-      "boundary": "receipts",
-      "file": "src/prism/receipts/store.py",
-      "partner_boundary": "tests"
-    },
-    {
-      "id": "mcp-tool-shop-org/prism-verify|file-moved|servers|src/prism/http/app.py",
-      "rule": "file-moved",
-      "value": 0.75,
-      "threshold": 0.5,
-      "confidence": "low",
-      "state": "cleared",
-      "first_seen": "2026-09-25T10:05:23.140Z",
-      "last_seen": "2026-11-16T15:19:50.750Z",
-      "boundary": "servers",
-      "file": "src/prism/http/app.py",
-      "partner_boundary": "tests"
-    },
-    {
-      "id": "mcp-tool-shop-org/prism-verify|file-moved|tests|tests/integration/test_http.py",
-      "rule": "file-moved",
-      "value": 0.75,
-      "threshold": 0.5,
-      "confidence": "low",
-      "state": "cleared",
-      "first_seen": "2026-09-25T10:05:23.140Z",
-      "last_seen": "2026-11-16T15:19:50.750Z",
-      "boundary": "tests",
-      "file": "tests/integration/test_http.py",
-      "partner_boundary": "servers"
-    },
-    {
       "id": "mcp-tool-shop-org/prism-verify|file-moved|tests|tests/unit/test_familygen.py",
       "rule": "file-moved",
       "value": 0.857143,
       "threshold": 0.5,
       "confidence": "low",
-      "state": "open",
+      "state": "cleared",
       "first_seen": "2026-09-25T10:05:23.140Z",
       "last_seen": "2026-12-07T18:55:31.535Z",
       "boundary": "tests",
@@ -73,50 +34,15 @@
       "partner_boundary": "eval-harness"
     },
     {
-      "id": "mcp-tool-shop-org/prism-verify|file-moved|tests|tests/unit/test_receipts.py",
-      "rule": "file-moved",
-      "value": 0.75,
-      "threshold": 0.5,
-      "confidence": "low",
-      "state": "cleared",
-      "first_seen": "2026-09-25T10:05:23.140Z",
-      "last_seen": "2026-11-16T15:19:50.750Z",
-      "boundary": "tests",
-      "file": "tests/unit/test_receipts.py",
-      "partner_boundary": "receipts"
-    },
-    {
       "id": "mcp-tool-shop-org/prism-verify|leaks|eval-harness",
       "rule": "leaks",
       "value": 0.857143,
       "threshold": 0,
       "confidence": "low",
-      "state": "open",
+      "state": "cleared",
       "first_seen": "2026-09-25T10:05:23.140Z",
       "last_seen": "2026-12-07T18:55:31.535Z",
       "boundary": "eval-harness"
-    },
-    {
-      "id": "mcp-tool-shop-org/prism-verify|leaks|receipts",
-      "rule": "leaks",
-      "value": 0.75,
-      "threshold": 0,
-      "confidence": "low",
-      "state": "cleared",
-      "first_seen": "2026-09-25T10:05:23.140Z",
-      "last_seen": "2026-11-16T15:19:50.750Z",
-      "boundary": "receipts"
-    },
-    {
-      "id": "mcp-tool-shop-org/prism-verify|leaks|servers",
-      "rule": "leaks",
-      "value": 0.75,
-      "threshold": 0,
-      "confidence": "low",
-      "state": "cleared",
-      "first_seen": "2026-09-25T10:05:23.140Z",
-      "last_seen": "2026-11-16T15:19:50.750Z",
-      "boundary": "servers"
     },
     {
       "id": "mcp-tool-shop-org/prism-verify|leaks|tests",
@@ -124,7 +50,7 @@
       "value": 0.857143,
       "threshold": 0,
       "confidence": "low",
-      "state": "open",
+      "state": "cleared",
       "first_seen": "2026-09-25T10:05:23.140Z",
       "last_seen": "2026-12-07T18:55:31.535Z",
       "boundary": "tests"
@@ -135,39 +61,11 @@
       "value": 0.857143,
       "threshold": 0,
       "confidence": "low",
-      "state": "open",
+      "state": "cleared",
       "first_seen": "2026-09-25T10:05:23.140Z",
       "last_seen": "2026-12-07T18:55:31.535Z",
       "boundaries": [
         "eval-harness",
-        "tests"
-      ]
-    },
-    {
-      "id": "mcp-tool-shop-org/prism-verify|two-may-be-one|receipts|tests",
-      "rule": "two-may-be-one",
-      "value": 0.75,
-      "threshold": 0,
-      "confidence": "low",
-      "state": "cleared",
-      "first_seen": "2026-09-25T10:05:23.140Z",
-      "last_seen": "2026-11-16T15:19:50.750Z",
-      "boundaries": [
-        "receipts",
-        "tests"
-      ]
-    },
-    {
-      "id": "mcp-tool-shop-org/prism-verify|two-may-be-one|servers|tests",
-      "rule": "two-may-be-one",
-      "value": 0.75,
-      "threshold": 0,
-      "confidence": "low",
-      "state": "cleared",
-      "first_seen": "2026-09-25T10:05:23.140Z",
-      "last_seen": "2026-11-16T15:19:50.750Z",
-      "boundaries": [
-        "servers",
         "tests"
       ]
     }

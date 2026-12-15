@@ -1,18 +1,16 @@
 # session-record: how it works
 
-Mapped at 2026-12-07 from commit 8dbe38d by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit cc738a1 by Atlas 1.29.0.
 
 ## What this is
 
 A private Python package that stores a session as addresses a later turn can open. (written by a person)
 
-4 parts, mostly Python (12 files). Work enters through 3 doors; the busiest is CI, which reaches 2 parts. People run session-record.
+5 parts, mostly Python (14 files). Work enters through 3 doors; the busiest is CI, which reaches 3 parts. People run session-record.
 
-## What changed since 2026-12-05 (5b7b0ef)
+## What changed since 2026-12-08 (b79f44e)
 
-- CI's push trigger now also names `**/*.md` and `LICENSE`.
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`47 19 * * 1`), Monday at 19:47 UTC; or by hand. It runs no file this map can see.
-- 2 files added and 3 changed content, across 4 parts.
+Nothing structural changed since 2026-12-08; 1 file changed content.
 
 ## What comes in
 
@@ -23,7 +21,7 @@ A private Python package that stores a session as addresses a later turn can ope
 ## What happens through CI
 
 1. The workflow runs tests/ in tests.
-2. That reaches src (5 files).
+2. That reaches fuzz (1 file) and src (5 files).
 3. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -38,8 +36,9 @@ CI writes nothing this map can see.
 
 ## What breaks what
 
-- **src** is run as a child process by 1 part (the repository root) and sits on the path of 2 doors.
+- **src** is imported by 1 part (fuzz), and by 1 more only from tests, is run as a child process by 1 part (the repository root), and sits on the path of 2 doors.
 - **tests** is run as a child process by 1 part (the repository root) and sits on the path of 1 door.
+- **fuzz** is imported only from tests, by 1 part (tests), and sits on the path of 1 door.
 
 ## What tends to change together
 

@@ -1,30 +1,29 @@
 # role-set: how it works
 
-Mapped at 2026-12-07 from commit df16def by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit d8991cb by Atlas 1.29.0.
 
 ## What this is
 
 role-set plans every slot of a role-shaping batch, has a loopback model write only the writer's parts, and passes each item through aspire-si's gates. It never rents a pod. (written by a person)
 
-9 parts, mostly Python (126 files), shell (9), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and PowerShell (1). Work enters through 5 doors; the busiest is CI, which reaches 3 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run role-set.
+10 parts, mostly Python (129 files), shell (9), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and PowerShell (1). Work enters through 5 doors; the busiest is CI, which reaches 4 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run role-set.
 
-## What changed since 2026-12-05 (7351fed)
+## What changed since 2026-12-08 (df16def)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`13 5 * * 5`), Friday at 05:13 UTC; or by hand. It runs no file this map can see.
-- 1 file added, across 1 part.
+Nothing structural changed since 2026-12-08; 11 files changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push to main touching 12 paths; or by hand. Runs tests/.
+1. **CI.** On a pull request; on a push to main touching 13 paths; or by hand. Runs tests/.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-3. **Release.** When a release is published. Checks src/role_set/.
+3. **Release.** When a tag matching `v*` is pushed. Checks src/role_set/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`13 5 * * 5`), Friday at 05:13 UTC; or by hand. Runs no file this map can see.
 5. **role-set** (a command people run). Runs src/role_set/cli.py.
 
 ## What happens through CI
 
 1. The workflow runs tests/ in tests.
-2. That reaches scripts (15 files) and src (43 files).
+2. That reaches fuzz (1 file), scripts (15 files) and src (43 files).
 3. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -35,7 +34,7 @@ CI writes nothing this map can see.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
-**Release** checks src/role_set/, publishes to PyPI, and uploads dist/*.tar.gz and dist/*.whl to the release.
+**Release** checks src/role_set/, publishes to PyPI, creates a GitHub release, and uploads release-assets/* and files named at run time to the release.
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
@@ -43,15 +42,16 @@ CI writes nothing this map can see.
 
 ## What breaks what
 
-- **src** is imported by 1 part (scripts), and by 1 more only from tests; it sits on the path of 3 doors.
+- **src** is imported by 2 parts (fuzz, scripts), and by 1 more only from tests; it sits on the path of 3 doors.
 - **tests** is imported by 1 part (scripts) and sits on the path of 1 door.
+- **fuzz** is imported only from tests, by 1 part (tests), and sits on the path of 1 door.
 - **scripts** is imported only from tests, by 1 part (tests), and sits on the path of 1 door.
 - **roles/domains/naics-2022.json** is written by scripts and read by scripts and src; a hand edit reaches every reader.
 
 ## What tends to change together
 
 - **src/role_set/generate/build.py** and **src/role_set/generate/recipes.py** changed together in 6 of 11 commits, inside the src part.
-- **src/role_set/mock.py** and **tests/test_runner.py** changed together in 14 of 28 commits, and the tests part imports the src part.
+- **src/role_set/mock.py** and **tests/test_runner.py** changed together in 15 of 29 commits, and the tests part imports the src part.
 - **src/role_set/readout.py** and **tests/test_paid_run_data.py** changed together in 7 of 14 commits, and the tests part imports the src part.
 - **src/role_set/generate/recipes.py** and **tests/test_generate.py** changed together in 6 of 12 commits, and the tests part imports the src part.
 

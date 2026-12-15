@@ -1,6 +1,6 @@
 # xrpl-lab: how it works
 
-Mapped at 2026-12-07 from commit 74550a2 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 4d6f05b by Atlas 1.29.0.
 
 ## What this is
 
@@ -8,14 +8,15 @@ Mapped at 2026-12-07 from commit 74550a2 by Atlas 1.28.0.
 
 ## What changed since 2026-12-07 (712ede4)
 
-Nothing structural changed since 2026-12-07; no file changed.
+- Release Binaries no longer starts when a release is published.
+- 10 files changed content, across 4 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request; on a push touching 14 paths; or by hand. Runs tests/, site/src/lib/artifacts-panels.test.ts and site/src/lib/dashboard-ui.test.ts; checks xrpl_lab/.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **Release.** When a tag matching `v*` is pushed; or by hand. Builds xrpl_lab/__main__.py.
-4. **Release Binaries.** When a release is published; on a `workflow_call` event; or by hand. Builds xrpl_lab/__main__.py.
+4. **Release Binaries.** On a `workflow_call` event; or by hand. Builds xrpl_lab/__main__.py.
 5. **Smoke Test (Testnet).** By hand. Runs xrpl_lab/transport/xrpl_testnet.py.
 6. **Publish to PyPI.** When a tag matching `v*` is pushed; when a release is published; or by hand. Checks xrpl_lab/.
 7. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 15 * * 2`), Tuesday at 15:37 UTC; or by hand. Runs no file this map can see.
@@ -38,7 +39,7 @@ CI writes nothing this map can see.
 
 **Release** publishes to npm, creates a GitHub release, and builds xrpl_lab/__main__.py into binaries for linux-x64 and win-x64 and uploads them to the release.
 
-**Release Binaries** creates a GitHub release and builds xrpl_lab/__main__.py into binaries for linux-x64 and win-x64 and uploads them to the release.
+**Release Binaries** builds xrpl_lab/__main__.py into binaries for linux-x64 and win-x64 and uploads them to the release.
 
 **Smoke Test (Testnet)** runs xrpl_lab/transport/xrpl_testnet.py.
 
@@ -58,12 +59,11 @@ CI writes nothing this map can see.
 
 ## What tends to change together
 
-- **bin/xrpl-lab.js** and **xrpl_lab/__init__.py** changed together in 6 of 7 commits, though neither part imports the other.
-- **xrpl_lab/api/routes.py** and **xrpl_lab/state.py** changed together in 5 of 8 commits, inside the xrpl_lab part.
+- **bin/xrpl-lab.js** and **xrpl_lab/__init__.py** changed together in 7 of 7 commits, though neither part imports the other.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
-Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 

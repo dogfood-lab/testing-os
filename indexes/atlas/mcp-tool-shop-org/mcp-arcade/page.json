@@ -8,13 +8,25 @@
   "breaks": [
     {
       "doors": 3,
-      "importedBy": [],
+      "importedBy": [
+        "fuzz"
+      ],
       "importedByTests": [
         "tests"
       ],
       "kind": "part",
       "name": "src",
       "partLabel": "src"
+    },
+    {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "fuzz",
+      "partLabel": "fuzz"
     },
     {
       "doors": 2,
@@ -27,33 +39,26 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 4,
+      "changed": 7,
       "moved": 0,
-      "parts": 2,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 14 * * 0`), Sunday at 14:37 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added and 4 changed content, across 2 parts.",
+        "sentence": "Nothing structural changed since 2026-12-08; 7 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "9b8a918dd32dc08f64ab1689350f46f1bd12022b",
-      "generatedAt": "2026-12-05T18:45:26.893Z"
+      "commit": "8e214e036beea5f2e5051cbf9db738df0689874a",
+      "generatedAt": "2026-12-08T07:42:07.117Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
@@ -73,20 +78,21 @@
     }
   ],
   "changesTogetherNote": [
-    "1 file changed together with its own test, as expected.",
+    "2 files changed together with their own tests, as expected.",
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
-  "changesTogetherWithTests": 1,
-  "commit": "8e214e036beea5f2e5051cbf9db738df0689874a",
+  "changesTogetherWithTests": 2,
+  "commit": "66e05a02a7c2a895e1c3bd79005bf2e2603f26cd",
   "defaultBranch": "main",
-  "derived": "6 parts, mostly Python (40 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to PyPI. It deploys a site to GitHub Pages. People run mcp-arcade.",
+  "derived": "7 parts, mostly Python (42 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 5 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to PyPI. It deploys a site to GitHub Pages. People run mcp-arcade.",
   "doors": [
     {
       "checks": [
+        "fuzz/",
         "src/"
       ],
-      "checksCount": 1,
+      "checksCount": 2,
       "checksMore": 0,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
@@ -95,6 +101,11 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "src",
           "depth": 0,
           "files": 23
@@ -102,30 +113,30 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 17
+          "files": 18
         }
       ],
       "runs": [
-        "src/mcp_arcade/cli.py",
         "tests/"
       ],
-      "runsCount": 2,
+      "runsCount": 1,
       "runsMore": 0,
       "sends": [
         "uploads coverage to Codecov"
       ],
       "stages": [],
       "triggers": [
-        "on a pull request to main touching 9 paths",
-        "on a push to main touching 9 paths",
+        "on a pull request to main touching 11 paths",
+        "on a push to main touching 11 paths",
         "or by hand"
       ]
     },
     {
       "checks": [
+        "fuzz/",
         "src/"
       ],
-      "checksCount": 1,
+      "checksCount": 2,
       "checksMore": 0,
       "file": ".github/workflows/release.yml",
       "id": ".github/workflows/release.yml",
@@ -134,6 +145,11 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "src",
           "depth": 0,
           "files": 23
@@ -141,7 +157,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 17
+          "files": 18
         }
       ],
       "runs": [
@@ -151,11 +167,12 @@
       "runsMore": 0,
       "sends": [
         "publishes to PyPI",
-        "uploads dist/* to the release on a release event"
+        "creates a GitHub release",
+        "uploads release-assets/* to the release"
       ],
       "stages": [],
       "triggers": [
-        "when a release is published",
+        "when a tag matching `v*` is pushed",
         "or by hand"
       ]
     },
@@ -245,14 +262,24 @@
   "duplicatesNote": [],
   "edges": [
     {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "src"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "to": "fuzz"
+    },
+    {
       "from": "tests",
       "fromTests": true,
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T18:52:54.403Z",
+  "generatedAt": "2026-12-15T01:04:04.526Z",
   "limits": [
     "2 writes use paths built at run time and are not named here.",
     "5 writes and 7 reads go to a path their caller passes, not to this repository.",
@@ -262,29 +289,30 @@
   "partLabels": {
     ".github": ".github",
     "docs": "docs",
+    "fuzz": "fuzz",
     "root": "the repository root",
     "site": "the site",
     "src": "src",
     "tests": "tests"
   },
-  "parts": 6,
+  "parts": 7,
   "readers": [],
   "repo": "mcp-tool-shop-org/mcp-arcade",
   "sequences": [],
-  "startDoor": ".github/workflows/ci.yml",
+  "startDoor": "pyproject.toml#mcp-arcade",
   "startHere": [
-    ".github/workflows/ci.yml",
     "src/mcp_arcade/cli.py",
     "src/mcp_arcade/atoms/poison.py",
     "src/mcp_arcade/agent.py",
     "src/mcp_arcade/client.py",
     "src/mcp_arcade/models.py"
   ],
+  "startReason": "This path follows mcp-arcade (a command people run) from its entry, since CI runs only tests and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 21,
+  "testFiles": 22,
   "testedBy": {
-    "src": 14
+    "src": 15
   },
   "testedCodeParts": 1,
   "unnamedWrites": 2,

@@ -81,7 +81,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "bin",
-      "qualifyingSourceCommits": 10,
+      "qualifyingSourceCommits": 8,
       "rebaseline": null
     },
     {
@@ -185,22 +185,21 @@
         "coChangesOnly": [],
         "collapsed": false,
         "confidence": "low",
-        "importsAndCoChanges": [
-          "test"
-        ],
+        "importsAndCoChanges": [],
         "importsOnly": [
           ".claude",
           "bin",
           "dossier",
+          "test",
           "tools"
         ]
       },
-      "cohesion": 0,
+      "cohesion": null,
       "cohesionDropped": false,
-      "confidence": "full",
+      "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 30,
+      "qualifyingSourceCommits": 15,
       "rebaseline": null
     },
     {
@@ -221,20 +220,18 @@
     },
     {
       "breakage": {
-        "coChangesOnly": [
-          "src"
-        ],
+        "coChangesOnly": [],
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": 0,
+      "cohesion": null,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "test",
-      "qualifyingSourceCommits": 28,
+      "qualifyingSourceCommits": 11,
       "rebaseline": null
     },
     {
@@ -258,23 +255,398 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 2,
-        "lines": 12,
+        "commits": 1,
+        "lines": 82,
+        "path": ".claude/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": ".claude/agents/core/critic-reviewer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/core/orchestrator.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/core/product-strategist.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": ".claude/agents/design/brand-guardian.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": ".claude/agents/design/ui-designer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": ".claude/agents/engineering/backend-engineer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/engineering/dependency-auditor.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/engineering/frontend-developer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": ".claude/agents/engineering/performance-engineer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": ".claude/agents/engineering/refactor-engineer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": ".claude/agents/engineering/security-reviewer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 38,
+        "path": ".claude/agents/engineering/test-engineer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": ".claude/agents/growth/community-manager.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": ".claude/agents/growth/content-strategist.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": ".claude/agents/growth/launch-strategist.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": ".claude/agents/growth/support-triage-lead.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": ".claude/agents/marketing/launch-copywriter.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": ".claude/agents/product/feedback-synthesizer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": ".claude/agents/product/roadmap-prioritizer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": ".claude/agents/product/spec-writer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/research/competitive-analyst.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/research/trend-researcher.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": ".claude/agents/research/user-interview-synthesizer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/research/ux-researcher.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/treatment/coverage-auditor.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": ".claude/agents/treatment/deployment-verifier.md"
+      },
+      {
+        "commits": 1,
+        "lines": 48,
+        "path": ".claude/agents/treatment/docs-architect.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/treatment/metadata-curator.md"
+      },
+      {
+        "commits": 1,
+        "lines": 43,
+        "path": ".claude/agents/treatment/release-engineer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/treatment/repo-researcher.md"
+      },
+      {
+        "commits": 1,
+        "lines": 38,
+        "path": ".claude/agents/treatment/repo-translator.md"
+      },
+      {
+        "commits": 1,
+        "lines": 60,
+        "path": ".claude/context/brand-rules.md"
+      },
+      {
+        "commits": 1,
+        "lines": 58,
+        "path": ".claude/context/current-priorities.md"
+      },
+      {
+        "commits": 1,
+        "lines": 36,
+        "path": ".claude/context/product-brief.md"
+      },
+      {
+        "commits": 1,
+        "lines": 121,
+        "path": ".claude/context/repo-map.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": ".claude/examples/feature-packet.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": ".claude/examples/identity-packet.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": ".claude/examples/integration-packet.md"
+      },
+      {
+        "commits": 3,
+        "lines": 79,
         "path": ".claude/handbook.md"
       },
       {
-        "commits": 2,
-        "lines": 24,
-        "path": ".claude/workflows/full-treatment.md"
+        "commits": 1,
+        "lines": 28,
+        "path": ".claude/hooks/pre-tool-use.mjs"
       },
       {
-        "commits": 19,
-        "lines": 441,
-        "path": ".github/workflows/ci.yml"
+        "commits": 1,
+        "lines": 31,
+        "path": ".claude/packets/k1-execute-stub.md"
+      },
+      {
+        "commits": 1,
+        "lines": 23,
+        "path": ".claude/packets/k2-fix-excludewhen-test.md"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": ".claude/packets/k3-handbook-update.md"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": ".claude/packets/k4-game-dev-roles.md"
+      },
+      {
+        "commits": 1,
+        "lines": 20,
+        "path": ".claude/packets/k5-mixed-task.md"
+      },
+      {
+        "commits": 1,
+        "lines": 23,
+        "path": ".claude/packets/r1-2-readme-npm-fix.md"
+      },
+      {
+        "commits": 1,
+        "lines": 29,
+        "path": ".claude/packets/r1-artifacts-cmd.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": ".claude/packets/r1-impl-spec.md"
+      },
+      {
+        "commits": 1,
+        "lines": 17,
+        "path": ".claude/packets/r1-strategy-brief.md"
       },
       {
         "commits": 1,
         "lines": 15,
+        "path": ".claude/policy/done-definition.md"
+      },
+      {
+        "commits": 1,
+        "lines": 20,
+        "path": ".claude/policy/escalation-rules.md"
+      },
+      {
+        "commits": 1,
+        "lines": 241,
+        "path": ".claude/policy/routing-rules.md"
+      },
+      {
+        "commits": 1,
+        "lines": 174,
+        "path": ".claude/policy/tool-permissions.md"
+      },
+      {
+        "commits": 1,
+        "lines": 639,
+        "path": ".claude/role-os/tool-contracts.json"
+      },
+      {
+        "commits": 1,
+        "lines": 52,
+        "path": ".claude/schemas/handoff.md"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": ".claude/schemas/review-verdict.md"
+      },
+      {
+        "commits": 1,
+        "lines": 44,
+        "path": ".claude/schemas/task-packet.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": ".claude/settings.json"
+      },
+      {
+        "commits": 1,
+        "lines": 112,
+        "path": ".claude/trials/G1-results/report.md"
+      },
+      {
+        "commits": 1,
+        "lines": 105,
+        "path": ".claude/trials/G2-results/report.md"
+      },
+      {
+        "commits": 1,
+        "lines": 50,
+        "path": ".claude/trials/G3-results/report.md"
+      },
+      {
+        "commits": 1,
+        "lines": 32,
+        "path": ".claude/trials/G4-results/report.md"
+      },
+      {
+        "commits": 1,
+        "lines": 98,
+        "path": ".claude/trials/G5-G10-results/report.md"
+      },
+      {
+        "commits": 1,
+        "lines": 75,
+        "path": ".claude/trials/K-DOGFOOD.md"
+      },
+      {
+        "commits": 1,
+        "lines": 66,
+        "path": ".claude/trials/PACK-CALIBRATION-VERDICT.md"
+      },
+      {
+        "commits": 1,
+        "lines": 127,
+        "path": ".claude/trials/PACK-COMPARISON.md"
+      },
+      {
+        "commits": 1,
+        "lines": 57,
+        "path": ".claude/trials/PACK-PROOF.md"
+      },
+      {
+        "commits": 1,
+        "lines": 104,
+        "path": ".claude/trials/ROSTER-PROOF.md"
+      },
+      {
+        "commits": 1,
+        "lines": 57,
+        "path": ".claude/trials/trial-G1-product-cluster.md"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": ".claude/workflows/fix-bug.md"
+      },
+      {
+        "commits": 3,
+        "lines": 210,
+        "path": ".claude/workflows/full-treatment.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": ".claude/workflows/launch-update.md"
+      },
+      {
+        "commits": 1,
+        "lines": 75,
+        "path": ".claude/workflows/protect-bootstrap-truth.md"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": ".claude/workflows/ship-feature.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 21,
+        "lines": 498,
+        "path": ".github/workflows/ci.yml"
+      },
+      {
+        "commits": 2,
+        "lines": 64,
+        "path": ".github/workflows/pages.yml"
+      },
+      {
+        "commits": 3,
+        "lines": 67,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -284,72 +656,147 @@
       },
       {
         "commits": 2,
-        "lines": 2,
+        "lines": 29,
         "path": ".gitignore"
       },
       {
-        "commits": 1,
-        "lines": 9995,
+        "commits": 2,
+        "lines": 16846,
         "path": ".polyglot-cache.json"
       },
       {
         "commits": 1,
-        "lines": 40,
+        "lines": 89,
         "path": ".role-os/specialists.json"
       },
       {
-        "commits": 10,
-        "lines": 207,
+        "commits": 1,
+        "lines": 148,
+        "path": "AUDIT-ACTION-PLAN.md"
+      },
+      {
+        "commits": 1,
+        "lines": 69,
+        "path": "AUDIT-CRITIC-VERDICT.md"
+      },
+      {
+        "commits": 1,
+        "lines": 158,
+        "path": "AUDIT-PARCEL-brainstorm-system.md"
+      },
+      {
+        "commits": 1,
+        "lines": 130,
+        "path": "AUDIT-PARCEL-contracts-evidence.md"
+      },
+      {
+        "commits": 1,
+        "lines": 102,
+        "path": "AUDIT-PARCEL-mission-entry.md"
+      },
+      {
+        "commits": 1,
+        "lines": 144,
+        "path": "AUDIT-PARCEL-routing-roles.md"
+      },
+      {
+        "commits": 1,
+        "lines": 179,
+        "path": "AUDIT-PARCEL-run-engine.md"
+      },
+      {
+        "commits": 1,
+        "lines": 137,
+        "path": "AUDIT-PARCEL-session-scaffolding.md"
+      },
+      {
+        "commits": 1,
+        "lines": 179,
+        "path": "AUDIT-SEAM-boundaries.md"
+      },
+      {
+        "commits": 1,
+        "lines": 120,
+        "path": "AUDIT-SUMMARY.md"
+      },
+      {
+        "commits": 1,
+        "lines": 125,
+        "path": "AUDIT-TESTS-all-components.md"
+      },
+      {
+        "commits": 12,
+        "lines": 801,
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 2,
-        "lines": 484,
-        "path": "README.es.md"
+        "commits": 1,
+        "lines": 58,
+        "path": "CONTRIBUTING.md"
       },
       {
-        "commits": 2,
-        "lines": 556,
-        "path": "README.fr.md"
-      },
-      {
-        "commits": 2,
-        "lines": 506,
-        "path": "README.hi.md"
-      },
-      {
-        "commits": 2,
-        "lines": 518,
-        "path": "README.it.md"
-      },
-      {
-        "commits": 2,
-        "lines": 562,
-        "path": "README.ja.md"
+        "commits": 1,
+        "lines": 21,
+        "path": "LICENSE"
       },
       {
         "commits": 3,
-        "lines": 86,
+        "lines": 889,
+        "path": "README.es.md"
+      },
+      {
+        "commits": 3,
+        "lines": 961,
+        "path": "README.fr.md"
+      },
+      {
+        "commits": 3,
+        "lines": 911,
+        "path": "README.hi.md"
+      },
+      {
+        "commits": 3,
+        "lines": 923,
+        "path": "README.it.md"
+      },
+      {
+        "commits": 3,
+        "lines": 967,
+        "path": "README.ja.md"
+      },
+      {
+        "commits": 6,
+        "lines": 493,
         "path": "README.md"
       },
       {
-        "commits": 2,
-        "lines": 448,
+        "commits": 3,
+        "lines": 853,
         "path": "README.pt-BR.md"
       },
       {
-        "commits": 2,
-        "lines": 528,
+        "commits": 3,
+        "lines": 933,
         "path": "README.zh.md"
       },
       {
         "commits": 2,
-        "lines": 8,
+        "lines": 56,
+        "path": "SECURITY.md"
+      },
+      {
+        "commits": 3,
+        "lines": 88,
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 16,
-        "lines": 459,
+        "commits": 1,
+        "lines": 0,
+        "path": "assets/logo.png"
+      },
+      {
+        "commits": 17,
+        "lines": 486,
         "path": "atlas/README.md"
       },
       {
@@ -358,23 +805,28 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 16,
-        "lines": 1507,
+        "commits": 17,
+        "lines": 1901,
         "path": "atlas/page.json"
       },
       {
-        "commits": 16,
-        "lines": 13718,
+        "commits": 17,
+        "lines": 16212,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 16,
-        "lines": 19973,
+        "commits": 17,
+        "lines": 21742,
         "path": "atlas/structure.json"
       },
       {
-        "commits": 11,
-        "lines": 258,
+        "commits": 1,
+        "lines": 288,
+        "path": "audit-manifest.json"
+      },
+      {
+        "commits": 10,
+        "lines": 499,
         "path": "bin/roleos.mjs"
       },
       {
@@ -384,7 +836,7 @@
       },
       {
         "commits": 1,
-        "lines": 36,
+        "lines": 217,
         "path": "design/citation-verification-runner.md"
       },
       {
@@ -393,19 +845,29 @@
         "path": "design/s6.3-measurement-plan.md"
       },
       {
-        "commits": 2,
-        "lines": 157,
+        "commits": 1,
+        "lines": 139,
         "path": "design/specialist-drift-detection.md"
       },
       {
-        "commits": 3,
-        "lines": 120,
+        "commits": 1,
+        "lines": 110,
         "path": "design/specialist-training-programs.md"
       },
       {
-        "commits": 2,
-        "lines": 225,
+        "commits": 1,
+        "lines": 173,
         "path": "design/specialist-training-programs.verify-receipt.json"
+      },
+      {
+        "commits": 1,
+        "lines": 152,
+        "path": "design/specialists-layer.citation-receipt.json"
+      },
+      {
+        "commits": 1,
+        "lines": 140,
+        "path": "design/specialists-layer.md"
       },
       {
         "commits": 2,
@@ -413,14 +875,24 @@
         "path": "design/verify-claims-runner.md"
       },
       {
-        "commits": 7,
-        "lines": 219,
+        "commits": 5,
+        "lines": 194,
         "path": "dossier/SCHEMA.md"
       },
       {
-        "commits": 2,
-        "lines": 62,
+        "commits": 3,
+        "lines": 118,
         "path": "dossier/apply-tuning-fixes.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 224,
+        "path": "dossier/aptitude-model.json"
+      },
+      {
+        "commits": 1,
+        "lines": 2912,
+        "path": "dossier/aptitude-tuned.json"
       },
       {
         "commits": 2,
@@ -429,12 +901,12 @@
       },
       {
         "commits": 5,
-        "lines": 365,
+        "lines": 428,
         "path": "dossier/build-dossiers.mjs"
       },
       {
         "commits": 1,
-        "lines": 11,
+        "lines": 63,
         "path": "dossier/build-gallery.mjs"
       },
       {
@@ -444,382 +916,1042 @@
       },
       {
         "commits": 3,
-        "lines": 350,
+        "lines": 364,
         "path": "dossier/build-runtime.mjs"
       },
       {
         "commits": 3,
-        "lines": 1169,
+        "lines": 5521,
         "path": "dossier/data.js"
       },
       {
-        "commits": 6,
-        "lines": 106,
+        "commits": 5,
+        "lines": 338,
         "path": "dossier/dossier.html"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/audit-synthesizer.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/backend-engineer.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/brand-guardian.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/caption-auditor.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/community-manager.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/competitive-analyst.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/component-auditor.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/content-strategist.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/context-analyst.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/context-scout.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/contrarian-analyst.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/contrarian-scout.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/coverage-auditor.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/creative-leap-scout.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/critic-reviewer.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/dependency-auditor.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/deployment-verifier.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/docs-architect.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/feasibility-scout.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/feedback-synthesizer.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/frontend-developer.json"
       },
       {
         "commits": 3,
-        "lines": 22,
+        "lines": 61,
         "path": "dossier/examples/judge.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/launch-copywriter.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/launch-strategist.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/market-scout.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/mechanics-analyst.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/mechanics-scout.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/metadata-curator.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/moat-expander.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/monster-taxonomy-verifier.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/normalizer.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/orchestrator.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/performance-engineer.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/positioning-analyst.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/product-expander.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/product-strategist.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/quality-bar-scout.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/red-teamer.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/refactor-engineer.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/release-engineer.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/repo-researcher.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/repo-translator.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/roadmap-prioritizer.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/scenario-expander.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/seam-auditor.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/security-reviewer.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/spec-writer.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/support-triage-lead.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/swarm-backend-agent.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/swarm-bridge-agent.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/swarm-coordinator.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/swarm-frontend-agent.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/swarm-infra-agent.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/swarm-synthesizer.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/swarm-tests-agent.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/synthesizer.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/test-engineer.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/test-truth-auditor.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/trend-researcher.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/ui-designer.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/user-interview-synthesizer.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/user-value-analyst.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/user-value-scout.json"
       },
       {
         "commits": 3,
-        "lines": 17,
+        "lines": 73,
         "path": "dossier/examples/ux-researcher.json"
       },
       {
-        "commits": 2,
-        "lines": 12,
+        "commits": 3,
+        "lines": 44,
         "path": "dossier/optimize-portraits.py"
       },
       {
-        "commits": 2,
-        "lines": 28,
-        "path": "dossier/portraits/render.mjs"
-      },
-      {
-        "commits": 2,
-        "lines": 100,
-        "path": "dossier/portraits/write-prompt.mjs"
-      },
-      {
-        "commits": 4,
-        "lines": 44,
-        "path": "dossier/tune-aptitudes.mjs"
-      },
-      {
-        "commits": 3,
-        "lines": 12,
-        "path": "package-lock.json"
-      },
-      {
-        "commits": 5,
-        "lines": 14,
-        "path": "package.json"
-      },
-      {
-        "commits": 3,
-        "lines": 31,
-        "path": "site/astro.config.mjs"
-      },
-      {
-        "commits": 4,
-        "lines": 8404,
-        "path": "site/package-lock.json"
+        "commits": 1,
+        "lines": 206,
+        "path": "dossier/portraits/PORTRAIT-BRIEF.md"
       },
       {
         "commits": 1,
-        "lines": 6,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/audit-synthesizer.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/backend-engineer.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/brand-guardian.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/caption-auditor.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/community-manager.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/competitive-analyst.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/component-auditor.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/content-strategist.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/context-analyst.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/context-scout.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/contrarian-analyst.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/contrarian-scout.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/coverage-auditor.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/creative-leap-scout.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/critic-reviewer.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/dependency-auditor.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/deployment-verifier.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/docs-architect.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/feasibility-scout.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/feedback-synthesizer.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/frontend-developer.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/judge.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 52,
+        "path": "dossier/portraits/briefs/launch-copywriter.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/launch-strategist.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/market-scout.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/mechanics-analyst.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/mechanics-scout.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/metadata-curator.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 50,
+        "path": "dossier/portraits/briefs/moat-expander.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/monster-taxonomy-verifier.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/normalizer.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/orchestrator.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/performance-engineer.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/positioning-analyst.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/product-expander.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/product-strategist.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/quality-bar-scout.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/red-teamer.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/refactor-engineer.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/release-engineer.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/repo-researcher.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/repo-translator.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/roadmap-prioritizer.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 51,
+        "path": "dossier/portraits/briefs/scenario-expander.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/seam-auditor.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/security-reviewer.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/spec-writer.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/support-triage-lead.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/swarm-backend-agent.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/swarm-bridge-agent.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/swarm-coordinator.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/swarm-frontend-agent.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/swarm-infra-agent.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/swarm-synthesizer.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/swarm-tests-agent.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/synthesizer.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/test-engineer.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/test-truth-auditor.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/trend-researcher.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/ui-designer.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/user-interview-synthesizer.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/user-value-analyst.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/user-value-scout.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "dossier/portraits/briefs/ux-researcher.portrait.json"
+      },
+      {
+        "commits": 1,
+        "lines": 65,
+        "path": "dossier/portraits/house-style.json"
+      },
+      {
+        "commits": 3,
+        "lines": 182,
+        "path": "dossier/portraits/render.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 333,
+        "path": "dossier/portraits/roster.json"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/audit-synthesizer.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/backend-engineer.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/brand-guardian.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/caption-auditor.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/community-manager.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/competitive-analyst.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/component-auditor.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/content-strategist.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/context-analyst.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/context-scout.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/contrarian-analyst.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/contrarian-scout.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/coverage-auditor.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/creative-leap-scout.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/critic-reviewer.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/dependency-auditor.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/deployment-verifier.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/docs-architect.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/feasibility-scout.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/feedback-synthesizer.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/frontend-developer.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/judge.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/launch-copywriter.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/launch-strategist.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/market-scout.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/mechanics-analyst.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/mechanics-scout.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/metadata-curator.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/moat-expander.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/monster-taxonomy-verifier.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/normalizer.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/orchestrator.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/performance-engineer.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/positioning-analyst.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/product-expander.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/product-strategist.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/quality-bar-scout.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/red-teamer.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/refactor-engineer.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/release-engineer.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/repo-researcher.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/repo-translator.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/roadmap-prioritizer.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/scenario-expander.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/seam-auditor.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/security-reviewer.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/spec-writer.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/support-triage-lead.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/swarm-backend-agent.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/swarm-bridge-agent.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/swarm-coordinator.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/swarm-frontend-agent.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/swarm-infra-agent.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/swarm-synthesizer.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/swarm-tests-agent.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/synthesizer.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/test-engineer.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/test-truth-auditor.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/trend-researcher.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/ui-designer.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/user-interview-synthesizer.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/user-value-analyst.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/user-value-scout.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "dossier/portraits/web/ux-researcher.jpg"
+      },
+      {
+        "commits": 3,
+        "lines": 261,
+        "path": "dossier/portraits/write-prompt.mjs"
+      },
+      {
+        "commits": 5,
+        "lines": 143,
+        "path": "dossier/tune-aptitudes.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 351,
+        "path": "examples/golden-run.md"
+      },
+      {
+        "commits": 6,
+        "lines": 82,
+        "path": "package-lock.json"
+      },
+      {
+        "commits": 8,
+        "lines": 74,
+        "path": "package.json"
+      },
+      {
+        "commits": 4,
+        "lines": 60,
+        "path": "site/astro.config.mjs"
+      },
+      {
+        "commits": 5,
+        "lines": 16299,
+        "path": "site/package-lock.json"
+      },
+      {
+        "commits": 2,
+        "lines": 24,
         "path": "site/package.json"
       },
       {
@@ -838,8 +1970,13 @@
         "path": "site/public/robots.txt"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 4,
+        "path": "site/src/content.config.ts"
+      },
+      {
+        "commits": 3,
+        "lines": 161,
         "path": "site/src/content/docs/handbook/beginners.md"
       },
       {
@@ -849,12 +1986,17 @@
       },
       {
         "commits": 1,
-        "lines": 26,
+        "lines": 57,
         "path": "site/src/content/docs/handbook/crew-dossier.md"
       },
       {
-        "commits": 3,
-        "lines": 13,
+        "commits": 1,
+        "lines": 111,
+        "path": "site/src/content/docs/handbook/getting-started.md"
+      },
+      {
+        "commits": 4,
+        "lines": 83,
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
@@ -864,13 +2006,38 @@
       },
       {
         "commits": 1,
+        "lines": 167,
+        "path": "site/src/content/docs/handbook/missions.md"
+      },
+      {
+        "commits": 1,
         "lines": 94,
         "path": "site/src/content/docs/handbook/recipe-cards.md"
       },
       {
-        "commits": 3,
-        "lines": 52,
+        "commits": 4,
+        "lines": 310,
         "path": "site/src/content/docs/handbook/reference.md"
+      },
+      {
+        "commits": 1,
+        "lines": 255,
+        "path": "site/src/content/docs/handbook/role-spine.md"
+      },
+      {
+        "commits": 1,
+        "lines": 82,
+        "path": "site/src/content/docs/handbook/specialist-budget.md"
+      },
+      {
+        "commits": 1,
+        "lines": 209,
+        "path": "site/src/content/docs/handbook/team-packs.md"
+      },
+      {
+        "commits": 1,
+        "lines": 62,
+        "path": "site/src/content/docs/handbook/tool-call-oversight.md"
       },
       {
         "commits": 2,
@@ -878,29 +2045,64 @@
         "path": "site/src/pages/404.astro"
       },
       {
-        "commits": 2,
-        "lines": 34,
+        "commits": 3,
+        "lines": 67,
         "path": "site/src/pages/index.astro"
+      },
+      {
+        "commits": 2,
+        "lines": 55,
+        "path": "site/src/site-config.ts"
       },
       {
         "commits": 1,
         "lines": 3,
-        "path": "site/src/site-config.ts"
-      },
-      {
-        "commits": 2,
-        "lines": 44,
-        "path": "site/src/styles/starlight-custom.css"
-      },
-      {
-        "commits": 2,
-        "lines": 88,
-        "path": "src/artifacts.mjs"
+        "path": "site/src/styles/global.css"
       },
       {
         "commits": 3,
-        "lines": 368,
+        "lines": 60,
+        "path": "site/src/styles/starlight-custom.css"
+      },
+      {
+        "commits": 1,
+        "lines": 5,
+        "path": "site/tsconfig.json"
+      },
+      {
+        "commits": 1,
+        "lines": 697,
+        "path": "specs/brainstorm-mission-v0.1.md"
+      },
+      {
+        "commits": 1,
+        "lines": 180,
+        "path": "src/artifacts-cmd.mjs"
+      },
+      {
+        "commits": 4,
+        "lines": 805,
+        "path": "src/artifacts.mjs"
+      },
+      {
+        "commits": 4,
+        "lines": 769,
         "path": "src/audit-cmd.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 462,
+        "path": "src/brainstorm-render.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 823,
+        "path": "src/brainstorm-roles.mjs"
+      },
+      {
+        "commits": 2,
+        "lines": 784,
+        "path": "src/brainstorm.mjs"
       },
       {
         "commits": 1,
@@ -908,39 +2110,79 @@
         "path": "src/calibration-cmd.mjs"
       },
       {
-        "commits": 1,
-        "lines": 394,
+        "commits": 3,
+        "lines": 708,
         "path": "src/calibration.mjs"
       },
       {
         "commits": 2,
-        "lines": 48,
+        "lines": 324,
         "path": "src/citation-panel.mjs"
       },
       {
-        "commits": 10,
-        "lines": 354,
+        "commits": 1,
+        "lines": 499,
+        "path": "src/composite.mjs"
+      },
+      {
+        "commits": 2,
+        "lines": 219,
+        "path": "src/conflicts.mjs"
+      },
+      {
+        "commits": 2,
+        "lines": 330,
         "path": "src/crew-cmd.mjs"
       },
       {
-        "commits": 3,
-        "lines": 28,
+        "commits": 1,
+        "lines": 311,
+        "path": "src/decompose.mjs"
+      },
+      {
+        "commits": 4,
+        "lines": 295,
         "path": "src/dispatch.mjs"
       },
       {
         "commits": 1,
-        "lines": 62,
+        "lines": 120,
         "path": "src/dossier-block.mjs"
       },
       {
         "commits": 1,
-        "lines": 5,
+        "lines": 59,
+        "path": "src/entry-cmd.mjs"
+      },
+      {
+        "commits": 3,
+        "lines": 364,
         "path": "src/entry.mjs"
       },
       {
+        "commits": 1,
+        "lines": 288,
+        "path": "src/escalation.mjs"
+      },
+      {
         "commits": 2,
-        "lines": 368,
+        "lines": 326,
+        "path": "src/evidence.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 71,
+        "path": "src/fs-utils.mjs"
+      },
+      {
+        "commits": 3,
+        "lines": 1028,
         "path": "src/hooks.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 56,
+        "path": "src/init.mjs"
       },
       {
         "commits": 2,
@@ -948,24 +2190,79 @@
         "path": "src/jury-cmd.mjs"
       },
       {
-        "commits": 4,
-        "lines": 137,
+        "commits": 1,
+        "lines": 430,
+        "path": "src/knowledge/analyze-artifact-evidence.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 62,
+        "path": "src/knowledge/attach-bundle-to-evidence.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": "src/knowledge/attach-bundle-to-packet.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 91,
+        "path": "src/knowledge/fallback-policy.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "src/knowledge/index.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 215,
+        "path": "src/knowledge/render-knowledge-block.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 79,
+        "path": "src/knowledge/resolve-overlay.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 155,
+        "path": "src/knowledge/retrieve-for-dispatch.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 179,
+        "path": "src/mission-cmd.mjs"
+      },
+      {
+        "commits": 5,
+        "lines": 741,
         "path": "src/mission-run.mjs"
       },
       {
-        "commits": 3,
-        "lines": 14,
+        "commits": 4,
+        "lines": 669,
         "path": "src/mission.mjs"
       },
       {
         "commits": 1,
-        "lines": 2,
+        "lines": 144,
+        "path": "src/packet.mjs"
+      },
+      {
+        "commits": 2,
+        "lines": 145,
         "path": "src/packs-cmd.mjs"
       },
       {
-        "commits": 1,
-        "lines": 34,
+        "commits": 3,
+        "lines": 509,
         "path": "src/packs.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 76,
+        "path": "src/prompts.mjs"
       },
       {
         "commits": 2,
@@ -974,53 +2271,88 @@
       },
       {
         "commits": 1,
-        "lines": 3206,
-        "path": "src/role-dossiers.json"
+        "lines": 404,
+        "path": "src/replan.mjs"
       },
       {
         "commits": 1,
-        "lines": 9,
+        "lines": 115,
+        "path": "src/review.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 4034,
+        "path": "src/role-dossiers.json"
+      },
+      {
+        "commits": 3,
+        "lines": 814,
         "path": "src/route.mjs"
       },
       {
-        "commits": 5,
-        "lines": 57,
+        "commits": 6,
+        "lines": 464,
         "path": "src/run-cmd.mjs"
       },
       {
-        "commits": 6,
-        "lines": 91,
+        "commits": 7,
+        "lines": 1143,
         "path": "src/run.mjs"
       },
       {
+        "commits": 1,
+        "lines": 397,
+        "path": "src/session.mjs"
+      },
+      {
         "commits": 4,
-        "lines": 78,
+        "lines": 456,
         "path": "src/specialist-cmd.mjs"
       },
       {
-        "commits": 6,
-        "lines": 236,
+        "commits": 1,
+        "lines": 120,
+        "path": "src/specialist/budget-consult.mjs"
+      },
+      {
+        "commits": 8,
+        "lines": 381,
         "path": "src/specialist/capability-gate.mjs"
       },
       {
-        "commits": 2,
-        "lines": 52,
+        "commits": 1,
+        "lines": 131,
+        "path": "src/specialist/client.mjs"
+      },
+      {
+        "commits": 3,
+        "lines": 374,
         "path": "src/specialist/conformance-consult.mjs"
       },
       {
-        "commits": 6,
-        "lines": 387,
+        "commits": 5,
+        "lines": 627,
         "path": "src/specialist/dispatch.mjs"
       },
       {
         "commits": 2,
-        "lines": 339,
+        "lines": 355,
         "path": "src/specialist/drift.mjs"
       },
       {
-        "commits": 2,
-        "lines": 150,
+        "commits": 1,
+        "lines": 56,
+        "path": "src/specialist/events.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 144,
         "path": "src/specialist/field-log.mjs"
+      },
+      {
+        "commits": 2,
+        "lines": 230,
+        "path": "src/specialist/gate.mjs"
       },
       {
         "commits": 3,
@@ -1033,58 +2365,83 @@
         "path": "src/specialist/recipe-card.mjs"
       },
       {
-        "commits": 9,
-        "lines": 379,
+        "commits": 4,
+        "lines": 341,
         "path": "src/specialist/record.mjs"
       },
       {
-        "commits": 4,
-        "lines": 97,
+        "commits": 5,
+        "lines": 324,
         "path": "src/specialist/registry.mjs"
       },
       {
-        "commits": 2,
-        "lines": 146,
+        "commits": 3,
+        "lines": 278,
         "path": "src/specialist/shadow.mjs"
       },
       {
-        "commits": 2,
-        "lines": 56,
+        "commits": 3,
+        "lines": 249,
         "path": "src/specialist/state.mjs"
       },
       {
-        "commits": 6,
-        "lines": 379,
+        "commits": 1,
+        "lines": 333,
         "path": "src/specialist/training-programs.mjs"
       },
       {
-        "commits": 7,
-        "lines": 220,
-        "path": "src/swarm-cmd.mjs"
-      },
-      {
         "commits": 2,
-        "lines": 88,
-        "path": "src/swarm/build-gate.mjs"
+        "lines": 80,
+        "path": "src/state-machine.mjs"
       },
       {
         "commits": 1,
-        "lines": 325,
-        "path": "src/swarm/exit-condition.mjs"
+        "lines": 354,
+        "path": "src/status.mjs"
+      },
+      {
+        "commits": 8,
+        "lines": 686,
+        "path": "src/swarm-cmd.mjs"
+      },
+      {
+        "commits": 3,
+        "lines": 224,
+        "path": "src/swarm/build-gate.mjs"
       },
       {
         "commits": 2,
-        "lines": 82,
+        "lines": 237,
+        "path": "src/swarm/domain-detect.mjs"
+      },
+      {
+        "commits": 2,
+        "lines": 331,
+        "path": "src/swarm/exit-condition.mjs"
+      },
+      {
+        "commits": 3,
+        "lines": 257,
         "path": "src/swarm/persist-bridge.mjs"
       },
       {
         "commits": 1,
-        "lines": 40,
-        "path": "src/verify-citations-cmd.mjs"
+        "lines": 91,
+        "path": "src/tool-profiles.mjs"
       },
       {
         "commits": 1,
-        "lines": 16,
+        "lines": 252,
+        "path": "src/trial.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 192,
+        "path": "src/verify-citations-cmd.mjs"
+      },
+      {
+        "commits": 2,
+        "lines": 588,
         "path": "src/verify-citations.mjs"
       },
       {
@@ -1093,9 +2450,229 @@
         "path": "src/verify-claims-cmd.mjs"
       },
       {
-        "commits": 2,
-        "lines": 498,
+        "commits": 3,
+        "lines": 510,
         "path": "src/verify-claims.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 82,
+        "path": "starter-pack/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": "starter-pack/agents/core/critic-reviewer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "starter-pack/agents/core/orchestrator.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "starter-pack/agents/core/product-strategist.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": "starter-pack/agents/design/brand-guardian.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": "starter-pack/agents/design/ui-designer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 56,
+        "path": "starter-pack/agents/engineering/audit-synthesizer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": "starter-pack/agents/engineering/backend-engineer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 61,
+        "path": "starter-pack/agents/engineering/caption-auditor.md"
+      },
+      {
+        "commits": 1,
+        "lines": 46,
+        "path": "starter-pack/agents/engineering/component-auditor.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "starter-pack/agents/engineering/dependency-auditor.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "starter-pack/agents/engineering/frontend-developer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 62,
+        "path": "starter-pack/agents/engineering/monster-taxonomy-verifier.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": "starter-pack/agents/engineering/performance-engineer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 75,
+        "path": "starter-pack/agents/engineering/red-teamer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": "starter-pack/agents/engineering/refactor-engineer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 46,
+        "path": "starter-pack/agents/engineering/seam-auditor.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": "starter-pack/agents/engineering/security-reviewer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 38,
+        "path": "starter-pack/agents/engineering/test-engineer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 48,
+        "path": "starter-pack/agents/engineering/test-truth-auditor.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": "starter-pack/agents/growth/community-manager.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": "starter-pack/agents/growth/content-strategist.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": "starter-pack/agents/growth/launch-strategist.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": "starter-pack/agents/growth/support-triage-lead.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": "starter-pack/agents/marketing/launch-copywriter.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": "starter-pack/agents/product/feedback-synthesizer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "starter-pack/agents/product/information-architect.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": "starter-pack/agents/product/roadmap-prioritizer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": "starter-pack/agents/product/spec-writer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "starter-pack/agents/research/competitive-analyst.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "starter-pack/agents/research/trend-researcher.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": "starter-pack/agents/research/user-interview-synthesizer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "starter-pack/agents/research/ux-researcher.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "starter-pack/agents/treatment/coverage-auditor.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": "starter-pack/agents/treatment/deployment-verifier.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "starter-pack/agents/treatment/docs-architect.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "starter-pack/agents/treatment/metadata-curator.md"
+      },
+      {
+        "commits": 1,
+        "lines": 43,
+        "path": "starter-pack/agents/treatment/release-engineer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "starter-pack/agents/treatment/repo-researcher.md"
+      },
+      {
+        "commits": 1,
+        "lines": 38,
+        "path": "starter-pack/agents/treatment/repo-translator.md"
+      },
+      {
+        "commits": 1,
+        "lines": 52,
+        "path": "starter-pack/context/brand-rules.md"
+      },
+      {
+        "commits": 1,
+        "lines": 33,
+        "path": "starter-pack/context/current-priorities.md"
+      },
+      {
+        "commits": 1,
+        "lines": 47,
+        "path": "starter-pack/context/product-brief.md"
+      },
+      {
+        "commits": 1,
+        "lines": 45,
+        "path": "starter-pack/context/repo-map.md"
       },
       {
         "commits": 1,
@@ -1104,13 +2681,58 @@
       },
       {
         "commits": 1,
+        "lines": 39,
+        "path": "starter-pack/examples/feature-packet.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": "starter-pack/examples/identity-packet.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": "starter-pack/examples/integration-packet.md"
+      },
+      {
+        "commits": 1,
         "lines": 269,
         "path": "starter-pack/examples/jury-validation.json"
       },
       {
-        "commits": 2,
-        "lines": 12,
+        "commits": 3,
+        "lines": 79,
         "path": "starter-pack/handbook.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "starter-pack/policy/done-definition.md"
+      },
+      {
+        "commits": 1,
+        "lines": 20,
+        "path": "starter-pack/policy/escalation-rules.md"
+      },
+      {
+        "commits": 1,
+        "lines": 241,
+        "path": "starter-pack/policy/routing-rules.md"
+      },
+      {
+        "commits": 1,
+        "lines": 288,
+        "path": "starter-pack/policy/specialist-tier.md"
+      },
+      {
+        "commits": 1,
+        "lines": 174,
+        "path": "starter-pack/policy/tool-permissions.md"
+      },
+      {
+        "commits": 1,
+        "lines": 52,
+        "path": "starter-pack/schemas/handoff.md"
       },
       {
         "commits": 2,
@@ -1129,28 +2751,163 @@
       },
       {
         "commits": 1,
-        "lines": 1,
+        "lines": 26,
+        "path": "starter-pack/schemas/review-verdict.md"
+      },
+      {
+        "commits": 2,
+        "lines": 156,
         "path": "starter-pack/schemas/specialist.md"
       },
       {
         "commits": 1,
-        "lines": 29,
+        "lines": 44,
+        "path": "starter-pack/schemas/task-packet.md"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": "starter-pack/workflows/fix-bug.md"
+      },
+      {
+        "commits": 1,
+        "lines": 187,
+        "path": "starter-pack/workflows/full-treatment.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "starter-pack/workflows/launch-update.md"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": "starter-pack/workflows/ship-feature.md"
+      },
+      {
+        "commits": 1,
+        "lines": 154,
+        "path": "test/artifacts-cmd.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 331,
+        "path": "test/artifacts.test.mjs"
+      },
+      {
+        "commits": 2,
+        "lines": 175,
         "path": "test/audit-cmd.test.mjs"
       },
       {
         "commits": 1,
-        "lines": 112,
+        "lines": 212,
+        "path": "test/audit-p5.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 1121,
+        "path": "test/brainstorm-golden-run.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 409,
+        "path": "test/brainstorm-render.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 708,
+        "path": "test/brainstorm-roles.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 1035,
+        "path": "test/brainstorm.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 221,
+        "path": "test/calibration.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 156,
+        "path": "test/capability-gate.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 363,
         "path": "test/citation-panel.test.mjs"
       },
       {
-        "commits": 7,
-        "lines": 220,
+        "commits": 1,
+        "lines": 316,
+        "path": "test/cli.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 398,
+        "path": "test/composite.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 135,
+        "path": "test/conflicts.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 192,
         "path": "test/crew-cmd.test.mjs"
       },
       {
         "commits": 1,
-        "lines": 77,
+        "lines": 277,
+        "path": "test/decompose.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 333,
+        "path": "test/deep-audit-proof.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 302,
+        "path": "test/dispatch.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 100,
         "path": "test/dossier-prompt.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 219,
+        "path": "test/entry-trials.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 193,
+        "path": "test/entry.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 178,
+        "path": "test/escalation.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 350,
+        "path": "test/evidence.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 585,
+        "path": "test/fuzz.test.js"
+      },
+      {
+        "commits": 1,
+        "lines": 409,
+        "path": "test/hooks.test.mjs"
       },
       {
         "commits": 3,
@@ -1159,13 +2916,68 @@
       },
       {
         "commits": 1,
+        "lines": 654,
+        "path": "test/knowledge-eval.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 176,
+        "path": "test/knowledge-integration.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 142,
+        "path": "test/knowledge-mission.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 418,
+        "path": "test/knowledge-prompt.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 305,
+        "path": "test/knowledge.test.mjs"
+      },
+      {
+        "commits": 1,
         "lines": 996,
         "path": "test/learned-selection.test.mjs"
       },
       {
-        "commits": 2,
-        "lines": 140,
+        "commits": 3,
+        "lines": 213,
         "path": "test/live-tool-contracts.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 125,
+        "path": "test/mission-cmd.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 537,
+        "path": "test/mission-run.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 613,
+        "path": "test/mission-trials.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 198,
+        "path": "test/mission.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 215,
+        "path": "test/packs-cmd.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 261,
+        "path": "test/packs.test.mjs"
       },
       {
         "commits": 2,
@@ -1174,18 +2986,98 @@
       },
       {
         "commits": 1,
-        "lines": 10,
+        "lines": 95,
+        "path": "test/regression-capability-hook.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 74,
+        "path": "test/regression-citations.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 104,
+        "path": "test/regression-pack-steps.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 96,
+        "path": "test/regression-review-routing.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 169,
+        "path": "test/regression-specialist-quota.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 148,
+        "path": "test/regression-swarm-audit-cmd.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 325,
+        "path": "test/replan.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 381,
+        "path": "test/route.test.mjs"
+      },
+      {
+        "commits": 2,
+        "lines": 169,
         "path": "test/run-cmd.test.mjs"
       },
       {
         "commits": 1,
-        "lines": 71,
+        "lines": 351,
+        "path": "test/run-trials.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 650,
+        "path": "test/run.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 210,
+        "path": "test/session.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 183,
+        "path": "test/specialist-budget-consult.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 126,
+        "path": "test/specialist-client.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 374,
+        "path": "test/specialist-cmd.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 321,
+        "path": "test/specialist-conformance-consult.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 391,
         "path": "test/specialist-dispatch.test.mjs"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 255,
         "path": "test/specialist-drift.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 215,
+        "path": "test/specialist-e2e.test.mjs"
       },
       {
         "commits": 1,
@@ -1193,19 +3085,44 @@
         "path": "test/specialist-field-log.test.mjs"
       },
       {
-        "commits": 7,
-        "lines": 341,
+        "commits": 1,
+        "lines": 391,
+        "path": "test/specialist-gate.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 335,
         "path": "test/specialist-record.test.mjs"
       },
       {
-        "commits": 2,
-        "lines": 82,
+        "commits": 3,
+        "lines": 376,
         "path": "test/specialist-registry.test.mjs"
       },
       {
-        "commits": 5,
-        "lines": 278,
+        "commits": 1,
+        "lines": 185,
+        "path": "test/specialist-shadow.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 165,
+        "path": "test/specialist-state.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 262,
         "path": "test/specialist-training-programs.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 98,
+        "path": "test/swarm-build-gate.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 232,
+        "path": "test/swarm-domain-detect.test.mjs"
       },
       {
         "commits": 2,
@@ -1213,14 +3130,29 @@
         "path": "test/swarm-exit-condition.test.mjs"
       },
       {
-        "commits": 2,
-        "lines": 100,
+        "commits": 3,
+        "lines": 249,
         "path": "test/swarm-persist-bridge.test.mjs"
       },
       {
-        "commits": 2,
-        "lines": 108,
+        "commits": 1,
+        "lines": 371,
+        "path": "test/swarm.test.mjs"
+      },
+      {
+        "commits": 3,
+        "lines": 160,
         "path": "test/tool-constraints.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 143,
+        "path": "test/trial.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 304,
+        "path": "test/verify-citations.test.mjs"
       },
       {
         "commits": 2,
@@ -1228,28 +3160,38 @@
         "path": "test/verify-claims.test.mjs"
       },
       {
-        "commits": 2,
-        "lines": 28,
-        "path": "tools/conformance-dataset/audit.py"
+        "commits": 1,
+        "lines": 38,
+        "path": "test/version.test.mjs"
       },
       {
         "commits": 3,
-        "lines": 73,
-        "path": "tools/conformance-dataset/build_conformance_dataset.py"
+        "lines": 72,
+        "path": "tools/conformance-dataset/audit.py"
       },
       {
         "commits": 1,
-        "lines": 23,
+        "lines": 663,
+        "path": "tools/conformance-dataset/author_l4.py"
+      },
+      {
+        "commits": 4,
+        "lines": 170,
+        "path": "tools/conformance-dataset/build_conformance_dataset.py"
+      },
+      {
+        "commits": 2,
+        "lines": 92,
         "path": "tools/conformance-dataset/build_tool_constraints.mjs"
       },
       {
-        "commits": 2,
-        "lines": 16,
+        "commits": 3,
+        "lines": 89,
         "path": "tools/conformance-dataset/certify/conformance-soup-v0.2.json"
       },
       {
-        "commits": 2,
-        "lines": 16,
+        "commits": 3,
+        "lines": 89,
         "path": "tools/conformance-dataset/certify/conformance-soup.json"
       },
       {
@@ -1273,39 +3215,99 @@
         "path": "tools/conformance-dataset/certify/x-cat-conformance.json"
       },
       {
-        "commits": 3,
-        "lines": 112,
+        "commits": 4,
+        "lines": 233,
         "path": "tools/conformance-dataset/certify_conformance.py"
       },
       {
-        "commits": 3,
-        "lines": 6,
+        "commits": 4,
+        "lines": 60,
         "path": "tools/conformance-dataset/config.py"
       },
       {
         "commits": 1,
-        "lines": 25,
-        "path": "tools/conformance-dataset/dogfood_conformance.py"
-      },
-      {
-        "commits": 5,
-        "lines": 36,
-        "path": "tools/conformance-dataset/live-tools/RECEIPT.md"
-      },
-      {
-        "commits": 3,
-        "lines": 71,
-        "path": "tools/conformance-dataset/live-tools/build_live_contracts.mjs"
+        "lines": 59,
+        "path": "tools/conformance-dataset/conformance-v0.2.json"
       },
       {
         "commits": 1,
-        "lines": 2,
-        "path": "tools/conformance-dataset/live-tools/corpus.json"
+        "lines": 36,
+        "path": "tools/conformance-dataset/conformance-v0.3.json"
+      },
+      {
+        "commits": 1,
+        "lines": 32,
+        "path": "tools/conformance-dataset/conformance-v1.json"
+      },
+      {
+        "commits": 1,
+        "lines": 144,
+        "path": "tools/conformance-dataset/conformance_exam_records.jsonl"
+      },
+      {
+        "commits": 1,
+        "lines": 169,
+        "path": "tools/conformance-dataset/conformance_puzzles.py"
+      },
+      {
+        "commits": 1,
+        "lines": 898,
+        "path": "tools/conformance-dataset/conformance_records.jsonl"
+      },
+      {
+        "commits": 1,
+        "lines": 754,
+        "path": "tools/conformance-dataset/conformance_train_sft.jsonl"
+      },
+      {
+        "commits": 1,
+        "lines": 1967,
+        "path": "tools/conformance-dataset/corpus_l4.json"
+      },
+      {
+        "commits": 1,
+        "lines": 3961,
+        "path": "tools/conformance-dataset/corpus_tools.json"
       },
       {
         "commits": 2,
-        "lines": 50,
+        "lines": 156,
+        "path": "tools/conformance-dataset/dogfood_conformance.py"
+      },
+      {
+        "commits": 1,
+        "lines": 5470,
+        "path": "tools/conformance-dataset/effective_corpus.json"
+      },
+      {
+        "commits": 1,
+        "lines": 23,
+        "path": "tools/conformance-dataset/eyeball.py"
+      },
+      {
+        "commits": 6,
+        "lines": 124,
+        "path": "tools/conformance-dataset/live-tools/RECEIPT.md"
+      },
+      {
+        "commits": 4,
+        "lines": 184,
+        "path": "tools/conformance-dataset/live-tools/build_live_contracts.mjs"
+      },
+      {
+        "commits": 2,
+        "lines": 1437,
+        "path": "tools/conformance-dataset/live-tools/corpus.json"
+      },
+      {
+        "commits": 3,
+        "lines": 101,
         "path": "tools/conformance-dataset/live-tools/prep_inputs.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 264,
+        "path": "tools/conformance-dataset/live-tools/raw.json"
       },
       {
         "commits": 2,
@@ -1313,8 +3315,48 @@
         "path": "tools/conformance-dataset/live-tools/test_prep_inputs_empty.mjs"
       },
       {
-        "commits": 2,
-        "lines": 366,
+        "commits": 1,
+        "lines": 170,
+        "path": "tools/conformance-dataset/live-tools/tools.json"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "tools/conformance-dataset/measure_lengths.py"
+      },
+      {
+        "commits": 1,
+        "lines": 23,
+        "path": "tools/conformance-dataset/merge_corpus.py"
+      },
+      {
+        "commits": 1,
+        "lines": 1047,
+        "path": "tools/conformance-dataset/ood/constraints.json"
+      },
+      {
+        "commits": 1,
+        "lines": 207,
+        "path": "tools/conformance-dataset/ood/dogfood-v0.2.json"
+      },
+      {
+        "commits": 1,
+        "lines": 183,
+        "path": "tools/conformance-dataset/ood/dogfood-v1.json"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "tools/conformance-dataset/ood/fresh_cases.jsonl"
+      },
+      {
+        "commits": 1,
+        "lines": 1412,
+        "path": "tools/conformance-dataset/ood/tools_for_constraints.json"
+      },
+      {
+        "commits": 3,
+        "lines": 473,
         "path": "tools/conformance-dataset/ood_floor_eval.mjs"
       },
       {
@@ -1338,43 +3380,133 @@
         "path": "tools/conformance-dataset/test_ood_floor_gate.mjs"
       },
       {
-        "commits": 2,
-        "lines": 70,
-        "path": "tools/token-budget-dataset/harvester/build.py"
+        "commits": 1,
+        "lines": 1236,
+        "path": "tools/conformance-dataset/tool-constraints.json"
       },
       {
         "commits": 1,
-        "lines": 6,
+        "lines": 2990,
+        "path": "tools/conformance-dataset/tool_constraints_input.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1389,
+        "path": "tools/conformance-dataset/tool_constraints_raw.json"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": "tools/conformance-dataset/train_peaks.json"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": "tools/conformance-dataset/train_peaks_v0.2.json"
+      },
+      {
+        "commits": 1,
+        "lines": 91,
+        "path": "tools/conformance-dataset/validate_l4.py"
+      },
+      {
+        "commits": 1,
+        "lines": 262,
+        "path": "tools/token-budget-dataset/DESIGN.md"
+      },
+      {
+        "commits": 1,
+        "lines": 90,
+        "path": "tools/token-budget-dataset/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 100,
+        "path": "tools/token-budget-dataset/REVIEW_UI_PROMPT.md"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "tools/token-budget-dataset/harvester/__init__.py"
+      },
+      {
+        "commits": 3,
+        "lines": 186,
+        "path": "tools/token-budget-dataset/harvester/build.py"
+      },
+      {
+        "commits": 2,
+        "lines": 103,
         "path": "tools/token-budget-dataset/harvester/config.py"
       },
       {
-        "commits": 2,
-        "lines": 18,
+        "commits": 3,
+        "lines": 126,
         "path": "tools/token-budget-dataset/harvester/freeze.py"
       },
       {
-        "commits": 2,
-        "lines": 40,
+        "commits": 3,
+        "lines": 114,
         "path": "tools/token-budget-dataset/harvester/inspect_sample.py"
       },
       {
-        "commits": 4,
-        "lines": 156,
+        "commits": 1,
+        "lines": 135,
+        "path": "tools/token-budget-dataset/harvester/join.py"
+      },
+      {
+        "commits": 1,
+        "lines": 99,
+        "path": "tools/token-budget-dataset/harvester/label.py"
+      },
+      {
+        "commits": 1,
+        "lines": 48,
+        "path": "tools/token-budget-dataset/harvester/locate.py"
+      },
+      {
+        "commits": 1,
+        "lines": 125,
+        "path": "tools/token-budget-dataset/harvester/manifest.py"
+      },
+      {
+        "commits": 1,
+        "lines": 159,
+        "path": "tools/token-budget-dataset/harvester/parse_outcomes.py"
+      },
+      {
+        "commits": 5,
+        "lines": 433,
         "path": "tools/token-budget-dataset/harvester/parse_transcripts.py"
       },
       {
-        "commits": 2,
-        "lines": 14,
+        "commits": 3,
+        "lines": 291,
         "path": "tools/token-budget-dataset/harvester/puzzles.py"
       },
       {
-        "commits": 2,
-        "lines": 46,
+        "commits": 1,
+        "lines": 57,
+        "path": "tools/token-budget-dataset/harvester/schema.py"
+      },
+      {
+        "commits": 3,
+        "lines": 170,
         "path": "tools/token-budget-dataset/harvester/scrub.py"
       },
       {
-        "commits": 13,
-        "lines": 691,
+        "commits": 1,
+        "lines": 39,
+        "path": "tools/token-budget-dataset/harvester/split.py"
+      },
+      {
+        "commits": 1,
+        "lines": 986,
+        "path": "tools/token-budget-dataset/review-ui/index.html"
+      },
+      {
+        "commits": 14,
+        "lines": 947,
         "path": "tools/token-budget-dataset/test_harvester.py"
       }
     ]
@@ -1383,9 +3515,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-07T18:59:06.840Z",
+  "generatedAt": "2026-12-15T01:11:16.818Z",
   "generatedFrom": {
-    "commit": "ccb0f81bd98eeb4a445a19a2ca9c6ae782a0259a"
+    "commit": "6bf4a407103761a2a898dfe31a5f5bf122d9b510"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1399,93 +3531,93 @@
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/README.md",
-      "either": 16,
+      "either": 18,
       "shared": 10,
-      "strength": 0.625
+      "strength": 0.555556
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/page.json",
-      "either": 16,
+      "either": 18,
       "shared": 10,
-      "strength": 0.625
+      "strength": 0.555556
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/statistics.json",
-      "either": 16,
+      "either": 18,
       "shared": 10,
-      "strength": 0.625
+      "strength": 0.555556
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/structure.json",
-      "either": 16,
+      "either": 18,
       "shared": 10,
-      "strength": 0.625
+      "strength": 0.555556
     },
     {
       "a": "CHANGELOG.md",
       "b": "package.json",
-      "either": 10,
-      "shared": 5,
+      "either": 12,
+      "shared": 6,
+      "strength": 0.5
+    },
+    {
+      "a": "README.md",
+      "b": "package.json",
+      "either": 8,
+      "shared": 4,
       "strength": 0.5
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
-      "a": "src/specialist/record.mjs",
-      "b": "test/specialist-record.test.mjs",
-      "either": 10,
+      "a": "package-lock.json",
+      "b": "package.json",
+      "either": 7,
       "shared": 5,
-      "strength": 0.5
-    },
-    {
-      "a": "src/specialist/training-programs.mjs",
-      "b": "test/specialist-training-programs.test.mjs",
-      "either": 6,
-      "shared": 5,
-      "strength": 0.833333
+      "strength": 0.714286
     }
   ],
   "parameters": {
@@ -1498,16 +3630,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-07T09:35:34-05:00",
-    "inScopeFiles": 648,
+    "headDate": "2026-12-08T23:33:31-05:00",
+    "inScopeFiles": 651,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 79,
+    "qualifyingCommits": 57,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:35:34.000Z",
+    "since": "2026-06-12T04:33:31.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
@@ -1523,7 +3655,7 @@
     ],
     "sourceFileReach": 20,
     "sourceFileRise": 25,
-    "sourceFilesReachingStrongFloor": 2,
+    "sourceFilesReachingStrongFloor": 0,
     "strength": 0.5,
     "windowDays": 180
   },

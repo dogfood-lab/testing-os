@@ -32,25 +32,52 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 4,
       "assigned": 0,
-      "changed": 0,
+      "changed": 15,
       "moved": 0,
-      "parts": 1,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 13 * * 3`), Wednesday at 13:37 UTC; or by hand. It runs no file this map can see.",
+        "sentence": "CI's push trigger now also names `.github/workflows/**` and no longer names `.github/workflows/ci.yml`.",
         "subjects": [
-          ".github/workflows/scorecard.yml"
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release now also starts when a tag matching `v*` is pushed.",
+        "subjects": [
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release no longer starts when a release is published.",
+        "subjects": [
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 1 more change to a door.",
+        "subjects": []
+      },
+      {
+        "kind": "landing",
+        "sentence": "CHANGELOG.md is now read by .github/workflows/release.yml.",
+        "subjects": [
+          "CHANGELOG.md",
+          ".github/workflows/release.yml"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "1 file added, across 1 part.",
+        "sentence": "4 files added and 15 changed content, across 4 parts.",
         "subjects": []
       }
     ],
@@ -65,9 +92,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "6e1633beff73b8b8f4995cd7f136fa35a050b158",
+  "commit": "1504b798696b978c61f1c8f243cd4fa06e97ebe2",
   "defaultBranch": "main",
-  "derived": "11 parts, mostly TypeScript (144 files), shell (7), JavaScript (3), CSS (2), Astro (1) and HTML (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run taste.",
+  "derived": "11 parts, mostly TypeScript (145 files), shell (7), JavaScript (3), CSS (2), Astro (1) and HTML (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run taste.",
   "doors": [
     {
       "builds": [
@@ -90,7 +117,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 47
+          "files": 48
         }
       ],
       "runs": [
@@ -129,7 +156,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 47
+          "files": 48
         }
       ],
       "runs": [
@@ -138,11 +165,12 @@
       "runsCount": 1,
       "runsMore": 0,
       "sends": [
-        "publishes to npm"
+        "uploads dist-tarballs/* and files named at run time to the release",
+        "publishes to npm and creates a GitHub release (on a run by hand, only with dry_run false)"
       ],
       "stages": [],
       "triggers": [
-        "when a release is published",
+        "when a tag matching `v*` is pushed",
         "or by hand"
       ]
     },
@@ -237,9 +265,9 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T19:03:06.096Z",
+  "generatedAt": "2026-12-15T01:16:01.042Z",
   "limits": [
     "7 reads use paths built at run time and are not named here.",
     "15 writes and 70 reads go to a path their caller passes, not to this repository.",
@@ -276,9 +304,9 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 47,
+  "testFiles": 48,
   "testedBy": {
-    "src": 47
+    "src": 48
   },
   "testedCodeParts": 1,
   "unnamedWrites": 0,

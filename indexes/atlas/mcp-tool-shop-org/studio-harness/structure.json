@@ -9,7 +9,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "7226310f00890132e31c6a19f1581f9d9b5e463176fd9168e7d41fd38f2e1ee7",
+          "hash": "f7b8cdb4f2ffde45f2e0e9ddff14718a460d631de0a53cd1a7129b6d71a1f0c2",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "9a3e337f292102c66a61867628493ca3a6cbf194520138a4c58befb0f0a12b06",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -83,23 +87,67 @@
           "path": "CHANGELOG.md"
         },
         {
+          "hash": "f60ad993053355a7d5b1720c889b2f1925e82bacb963acce2be30ddc3635e1ca",
+          "path": "CONTRIBUTING.md"
+        },
+        {
           "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
           "path": "LICENSE"
         },
         {
-          "hash": "185b456d77afd1c3006b810dcdc4362052ed65edadf2e20e314d58f6d1fcd9f8",
+          "hash": "3ebd04ed6828c2be0e38f0b513fba6391f28944eb05f7a1cd20a2db917b213ee",
           "path": "README.md"
         },
         {
-          "hash": "8d4d800b015aeba364079f3aed6d210922fdda0821da606bf83604646a0b1165",
+          "hash": "b639b3c5c3b7e595b214acab3c9b8377a7f6b14abfac9e974b4691d77e1d868c",
           "path": "SECURITY.md"
         },
         {
-          "hash": "f7c962bc2b4d2ea2149725030258dad9e0f28e9fb9309a4e07533eebd74bdc36",
+          "hash": "4ec37eb815aaa7d5d6b2378defd0e7872f1fc9feefb42c719341688af119e7a3",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40eslint/js",
+              "specifier": "@eslint/js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/globals",
+              "specifier": "globals",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40eslint/js"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/globals"
+            }
+          ],
+          "path": "eslint.config.mjs"
+        },
+        {
+          "hash": "748a4e99e3c8809eda3bd9aa3b36b67186512cf4ffde2eec691ebe564575dfe4",
           "path": "package-lock.json"
         },
         {
-          "hash": "919d90f8d8c3c08bbbd62c4726ef5b5722c684a99cea4646c961a53fcc9b458f",
+          "hash": "568d9441ac160230215691129ef741eeb4ad3090c3825e66bb2860c939cbd7a9",
           "path": "package.json"
         },
         {
@@ -135,20 +183,20 @@
           ],
           "failurePaths": [
             {
-              "in": "views",
+              "in": "decodePercentView",
               "kind": "catch",
-              "line": 76
+              "line": 74
             },
             {
               "kind": "catch",
-              "line": 120
+              "line": 126
             },
             {
               "kind": "catch",
-              "line": 127
+              "line": 133
             }
           ],
-          "hash": "aee3a86457d8d8bf7f4c8889a5cbf79a9b60e2e66d17412bdaec04c584886b23",
+          "hash": "d3d56528577a460fec892d4eda7beeecbfea8c65d3d34d8a520a6718b5a41b5a",
           "path": "scripts/scan.mjs",
           "sequences": []
         }
@@ -163,7 +211,7 @@
       "testRunners": [
         "node --test"
       ],
-      "testedBy": 1,
+      "testedBy": 2,
       "unresolvedSites": 0
     },
     {
@@ -174,6 +222,34 @@
       "entryPoints": [],
       "externals": 0,
       "files": [
+        {
+          "hash": "43f10ea310ca052264589771717c057cb8e404167912e8854cd3422b9144c05a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "scripts/scan.mjs"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/fast-check"
+            }
+          ],
+          "path": "tests/unit/fuzz.property.test.js",
+          "testFramework": "node --test"
+        },
         {
           "hash": "7c99f6fdde340e9d9bb303bf049d58c7617725e62ef5ad6fb2ff240c3435d9ca",
           "importsFiles": [
@@ -199,7 +275,7 @@
   ],
   "doors": [
     {
-      "checksCount": 0,
+      "checksCount": 3,
       "commands": [
         {
           "dir": "",
@@ -223,7 +299,23 @@
           "programs": [
             "npm"
           ],
-          "step": "Unit tests"
+          "step": "Lint (zero warnings)"
+        },
+        {
+          "dir": "",
+          "job": "ci",
+          "programs": [
+            "npm"
+          ],
+          "step": "Unit and property fuzz tests"
+        },
+        {
+          "dir": "",
+          "job": "ci",
+          "programs": [
+            "npm"
+          ],
+          "step": "Dependency audit"
         },
         {
           "dir": "",
@@ -302,6 +394,11 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "root",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "scripts",
           "depth": 0,
           "files": 1
@@ -309,11 +406,26 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 1
+          "files": 2
         }
       ],
       "readers": [],
       "runs": [
+        {
+          "job": "ci",
+          "matched": true,
+          "path": "eslint.config.mjs",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
+        {
+          "directory": true,
+          "job": "ci",
+          "matched": true,
+          "path": "scripts/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
         {
           "job": "ci",
           "path": "scripts/scan.mjs",
@@ -324,10 +436,23 @@
           "job": "ci",
           "matched": true,
           "path": "tests/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
+        {
+          "job": "ci",
+          "matched": true,
+          "path": "tests/unit/fuzz.property.test.js",
+          "runKind": "executes"
+        },
+        {
+          "job": "ci",
+          "matched": true,
+          "path": "tests/unit/scan.test.mjs",
           "runKind": "executes"
         }
       ],
-      "runsCount": 2,
+      "runsCount": 6,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -342,10 +467,10 @@
       "stages": [],
       "tests": [
         {
-          "files": 1,
+          "files": 2,
           "job": "ci",
           "runner": "node --test",
-          "step": "Unit tests",
+          "step": "Unit and property fuzz tests",
           "through": [
             "npm test"
           ]
@@ -372,6 +497,7 @@
             ".github/workflows/**",
             "atlas/**",
             "capabilities.json",
+            "eslint.config.mjs",
             "fixtures/**",
             "harness/**",
             "package-lock.json",
@@ -471,10 +597,10 @@
       "to": "scripts"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "baf79605cd1bb8efeb43b24d6f5a01b16630e2cf",
-    "tracked": 17
+    "commit": "e306865e3529cf906c929aa0339e04c435462ea9",
+    "tracked": 21
   },
   "landings": [
     {
@@ -499,11 +625,52 @@
     }
   ],
   "overlaps": [],
-  "packageDependencies": [],
+  "packageDependencies": [
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@eslint/js",
+      "purl": "pkg:npm/%40eslint/js",
+      "range": "^10.0.1",
+      "version": "10.0.1",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "eslint",
+      "purl": "pkg:npm/eslint",
+      "range": "^10.16.0",
+      "version": "10.16.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "globals",
+      "purl": "pkg:npm/globals",
+      "range": "^17.15.0",
+      "version": "17.15.0",
+      "versionFrom": "package-lock.json"
+    }
+  ],
   "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 1,
+  "testFiles": 2,
   "unassigned": []
 }

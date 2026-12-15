@@ -20,9 +20,9 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 1,
+      "changed": 2,
       "moved": 0,
       "parts": 1,
       "removed": 0,
@@ -30,46 +30,25 @@
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 21 * * 5`), Friday at 21:41 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Verify's push trigger now also names `**/*.md` and `LICENSE`.",
-        "subjects": [
-          ".github/workflows/verify.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Verify now also starts by hand.",
-        "subjects": [
-          ".github/workflows/verify.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added and 1 changed content, across 1 part.",
+        "sentence": "Nothing structural changed since 2026-12-08; 2 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "ce75443a9ec45f2ca390f73d13d23683069115bf",
-      "generatedAt": "2026-12-05T18:45:40.704Z"
+      "commit": "880e0111bc3b759fececc75bdf44c5ad64055c36",
+      "generatedAt": "2026-12-08T22:09:02.591Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "880e0111bc3b759fececc75bdf44c5ad64055c36",
+  "commit": "41681b8a68c56aa333901b372747b387ac9cf18d",
   "defaultBranch": "main",
-  "derived": "7 parts, mostly JSON data (1166 files) and Markdown (430); code in HTML (174), JavaScript (8), CSS (2), TypeScript (2) and Astro (1). Work enters through 3 doors; the busiest is Verify, which reaches 2 parts. It deploys a site to GitHub Pages.",
+  "derived": "7 parts, mostly JSON data (1166 files) and Markdown (431); code in HTML (174), JavaScript (9), CSS (2), TypeScript (2) and Astro (1). Work enters through 3 doors; the busiest is Verify, which reaches 2 parts. It deploys a site to GitHub Pages.",
   "doors": [
     {
       "checks": [],
@@ -89,17 +68,18 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 4
+          "files": 5
         }
       ],
       "runs": [
         "scripts/verify-pack.mjs",
+        "tests/fuzz.test.js",
         "tests/manifest-schema.test.mjs",
         "tests/summarize-pack.test.mjs",
         "tests/verify-pack.test.mjs"
       ],
-      "runsCount": 4,
-      "runsMore": 1,
+      "runsCount": 5,
+      "runsMore": 2,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -169,12 +149,12 @@
   "duplicatesLead": null,
   "duplicatesNote": [],
   "edges": [],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T18:58:12.715Z",
+  "generatedAt": "2026-12-15T01:10:11.570Z",
   "limits": [
     "1 read uses a path built at run time and is not named here.",
-    "1 write and 9 reads go to a path their caller passes, not to this repository.",
+    "1 write and 11 reads go to a path their caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/verify.yml",
@@ -199,9 +179,9 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 7,
+  "testFiles": 8,
   "testedBy": {
-    "scripts": 3
+    "scripts": 4
   },
   "testedCodeParts": 1,
   "unnamedWrites": 0,

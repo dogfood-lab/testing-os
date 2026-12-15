@@ -1,6 +1,6 @@
 # offrig: how it works
 
-Mapped at 2026-12-07 from commit c6eb9aa by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 5f5735f by Atlas 1.29.0.
 
 ## What this is
 
@@ -10,7 +10,7 @@ Runs big models on RunPod and wires them into Zed through an SSH tunnel, so they
 
 ## What changed since 2026-12-07 (5c9b12a)
 
-Nothing structural changed since 2026-12-07; no file changed.
+Nothing structural changed since 2026-12-07; 4 files changed content.
 
 ## What comes in
 

@@ -32,7 +32,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "91fad6a8eecb39fbc1c6d6ebc6b46ffd787e62d94c23c64d1f15dccf7702a446",
+          "hash": "c9db3ba6a22ffb19273099e9adc86585c242ab4d89587db5a49c1dce4cb9bbf8",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "69a824248447c309429e739bced03e8a6a28bb40f62ba3607fb9acd290c6010e",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -40,7 +44,7 @@
           "path": ".github/workflows/scorecard.yml"
         },
         {
-          "hash": "aebebd7d64fca2ee683ad7d15ee74263c89c12d01fee19a81f4e9f6a09dfca80",
+          "hash": "524524c65c5ce19e627c40d1d87d1d719835f5ac6d06a90b4d41ecaea2d17d98",
           "path": ".github/workflows/verify.yml"
         }
       ],
@@ -684,6 +688,109 @@
       "role": "docs",
       "testedBy": 0,
       "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "280b988815963d395c15df6024715dd2cc107b9199f6d47a982c08ab850ee738",
+          "path": "fuzz/corpus/render_and_gates/html_escape.seed"
+        },
+        {
+          "hash": "e3a9cc759a34b402db225a84d1985c8f712d924dba6bf07a5052ba2bb5301e1e",
+          "path": "fuzz/corpus/render_and_gates/porcelain_fk.seed"
+        },
+        {
+          "hash": "ae2c46f110878b2c88320272b0657aa6a94895baca9dde82583a3a8246467f5d",
+          "path": "fuzz/corpus/render_and_gates/readme_table.seed"
+        },
+        {
+          "hash": "c0ddfb3e420d58ed3b0b12a646408d228f11d38b1b8442cdb8632ca2ff858d22",
+          "path": "fuzz/corpus/verdicts/adjudicate_mixed.seed"
+        },
+        {
+          "hash": "1d35b155e71eeb42380c8394720c0192e9a1e37addd226bd5097ec019a22e3c6",
+          "path": "fuzz/corpus/verdicts/corrections_redact.seed"
+        },
+        {
+          "hash": "7260bbc715f5dc2c488498118e39224c983887375a727673b03131a7849556d3",
+          "path": "fuzz/corpus/verdicts/lane_json.seed"
+        },
+        {
+          "exports": [
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 36
+            }
+          ],
+          "hash": "8cdf0e5b91fd8211ec9ebc07037fa8cda732842f44bb34bd9e5d001643a7ac87",
+          "path": "fuzz/fuzz_common.py"
+        },
+        {
+          "exports": [
+            "TestOneInput",
+            "check_render_and_gates"
+          ],
+          "hash": "a253541ea2942fc79c815a5ffb17377b288e5cf54b6f04c790f26e9f864b7339",
+          "importsFiles": [
+            "fuzz/fuzz_common.py",
+            "verify.py"
+          ],
+          "path": "fuzz/fuzz_render_and_gates.py"
+        },
+        {
+          "exports": [
+            "TestOneInput",
+            "check_verdicts"
+          ],
+          "failurePaths": [
+            {
+              "in": "_check_lane_parsers",
+              "kind": "except",
+              "line": 81
+            }
+          ],
+          "hash": "a45e824197dbb97f60d39d079659c3b4e5ffe02bcef43d179499fa0bd5d55950",
+          "importsFiles": [
+            "fuzz/fuzz_common.py"
+          ],
+          "path": "fuzz/fuzz_verdicts.py"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "test",
+      "testedBy": 0,
+      "unresolvedNamed": [
+        {
+          "path": "fuzz/fuzz_render_and_gates.py",
+          "specifier": "gen_root_index",
+          "why": "unplaced"
+        },
+        {
+          "path": "fuzz/fuzz_render_and_gates.py",
+          "specifier": "publish_public",
+          "why": "unplaced"
+        },
+        {
+          "path": "fuzz/fuzz_render_and_gates.py",
+          "specifier": "sync_readme_table",
+          "why": "unplaced"
+        }
+      ],
+      "unresolvedSites": 5
     },
     {
       "dynamicReads": 1,
@@ -1522,11 +1629,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "4961802057adf17a944a9c94e3dc384c9f3ffccf62068888ae428ad9b2b35c33",
+          "hash": "3d5f8e9341feeaf8e3561ebf7ee4361027d742f1dbba67d0cb1a7c6bee02b88f",
           "path": "rust-knowledge/oracle/Cargo.lock"
         },
         {
-          "hash": "24695b26400fbd6894d77fcaf4f817cb4aa815204a45ef0c32df01726a382458",
+          "hash": "a8349274f357d7733f12168a85ee9526882bdc1703350bf28188231ed801cbf7",
           "path": "rust-knowledge/oracle/Cargo.toml"
         },
         {
@@ -1560,7 +1667,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "6cffa0ddb62322324efbaf9330a43dd5fe10dd7b6fbc35da7a315e8b365d0655",
+          "hash": "a8321fffa8e111073f2175b3e7b08f9f8d9e27727374ff9bddef9402591f8928",
           "path": "rust-knowledge/oracle-jam/Cargo.lock"
         },
         {
@@ -1642,7 +1749,7 @@
           "path": ".gitignore"
         },
         {
-          "hash": "dd6cbaad5aa38dc1a030cf5274d845702e535f46cb202ecbe1f2f40fa98869af",
+          "hash": "9cee905fb26ea6e749461076bb0d53befa3294083f39523d1880d6d977608f58",
           "path": "CHANGELOG.md"
         },
         {
@@ -1678,7 +1785,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "8197721411bcfaaff86b265300c61b17855d23eda132ad0b64002701223243de",
+          "hash": "623cae96fb99a0d4468c99aefe11e08a60f65be99728f38ba9a2d1c11d586102",
           "path": "README.md"
         },
         {
@@ -1769,25 +1876,25 @@
             {
               "in": "check_dead_links",
               "kind": "except",
-              "line": 298
+              "line": 300
             },
             {
               "in": "check_verified_is_external",
               "kind": "except",
-              "line": 345
+              "line": 347
             },
             {
               "in": "check_verified_is_external",
               "kind": "except",
-              "line": 375
+              "line": 378
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 504
+              "line": 507
             }
           ],
-          "hash": "1934bc761f3e8fc6aaed9e351306c756c1d247a5a60b0f63c3170dc58466a194",
+          "hash": "bdcfd9a03b76887de8789ec48ad4ba8d034ed36a012469746a703154b34f2e05",
           "importsFiles": [
             "shared/verdicts.py"
           ],
@@ -1871,14 +1978,14 @@
                   "via": "entity_of"
                 },
                 {
-                  "line": 369,
+                  "line": 371,
                   "name": "Verdicts",
                   "target": {
                     "file": "shared/verdicts.py"
                   }
                 },
                 {
-                  "line": 378,
+                  "line": 381,
                   "name": "use_lane",
                   "receiver": "Verdicts",
                   "target": {
@@ -1886,14 +1993,14 @@
                   }
                 },
                 {
-                  "line": 379,
+                  "line": 382,
                   "name": "lane_items",
                   "target": {
                     "file": "shared/verdicts.py"
                   }
                 },
                 {
-                  "line": 385,
+                  "line": 388,
                   "name": "for_entry",
                   "receiver": "Verdicts",
                   "target": {
@@ -1940,7 +2047,10 @@
       ],
       "outsideReads": 1,
       "role": "docs",
-      "testedBy": 0,
+      "testRunners": [
+        "unittest"
+      ],
+      "testedBy": 1,
       "unresolvedSites": 0
     },
     {
@@ -3768,7 +3878,10 @@
       "outsideReads": 8,
       "outsideWrites": 5,
       "role": "code",
-      "testedBy": 0,
+      "testRunners": [
+        "unittest"
+      ],
+      "testedBy": 1,
       "unresolvedSites": 0
     },
     {
@@ -6562,6 +6675,54 @@
       "unresolvedSites": 7
     },
     {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "0271c04d1a09d7a2c99e0351ad4b5219eb90a96263d3076c50047238c96bebf5",
+          "importsFiles": [
+            "verify.py"
+          ],
+          "path": "tests/test_fuzz_harnesses.py",
+          "pytestStyle": true,
+          "testFramework": "unittest"
+        }
+      ],
+      "globs": [
+        "tests/**"
+      ],
+      "importConfidence": "low",
+      "name": "tests",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "unittest"
+      ],
+      "testedBy": 0,
+      "unresolvedNamed": [
+        {
+          "path": "tests/test_fuzz_harnesses.py",
+          "specifier": "fuzz_render_and_gates",
+          "why": "unplaced"
+        },
+        {
+          "path": "tests/test_fuzz_harnesses.py",
+          "specifier": "fuzz_verdicts",
+          "why": "unplaced"
+        },
+        {
+          "path": "tests/test_fuzz_harnesses.py",
+          "specifier": "gen_root_index",
+          "why": "unplaced"
+        }
+      ],
+      "unresolvedSites": 7
+    },
+    {
       "dynamicReads": 1,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
@@ -8319,7 +8480,23 @@
           "programs": [
             "python"
           ],
-          "step": "Verify the corpus"
+          "step": "Compile-check all Python files (strict warnings)"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "python"
+          ],
+          "step": "Verify the corpus (strict warnings)"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "python"
+          ],
+          "step": "Run fuzz harness regression tests (strict warnings)"
         }
       ],
       "elsewhere": [],
@@ -8380,6 +8557,11 @@
           "files": 1
         },
         {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "shared",
           "depth": 1,
           "enters": {
@@ -8392,12 +8574,20 @@
       "readers": [],
       "runs": [
         {
+          "directory": true,
+          "job": "verify",
+          "matched": true,
+          "path": "tests/",
+          "runKind": "executes",
+          "via": "unittest"
+        },
+        {
           "job": "verify",
           "path": "verify.py",
           "runKind": "executes"
         }
       ],
-      "runsCount": 1,
+      "runsCount": 2,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -8410,6 +8600,14 @@
         "releases": false
       },
       "stages": [],
+      "tests": [
+        {
+          "files": 1,
+          "job": "verify",
+          "runner": "unittest",
+          "step": "Run fuzz harness regression tests (strict warnings)"
+        }
+      ],
       "triggers": [
         {
           "event": "pull_request",
@@ -8419,7 +8617,9 @@
             "**/*.md",
             "**/*.py",
             ".github/workflows/verify.yml",
-            "atlas/**"
+            "atlas/**",
+            "fuzz/**",
+            "tests/**"
           ]
         },
         {
@@ -8433,7 +8633,9 @@
             "**/*.md",
             "**/*.py",
             ".github/workflows/verify.yml",
-            "atlas/**"
+            "atlas/**",
+            "fuzz/**",
+            "tests/**"
           ]
         },
         {
@@ -8453,6 +8655,11 @@
       "from": "blender-knowledge",
       "kind": "file",
       "to": "shared"
+    },
+    {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "root"
     },
     {
       "from": "godot-knowledge",
@@ -8483,12 +8690,18 @@
       "from": "sprites-knowledge",
       "kind": "file",
       "to": "shared"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "root"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "aed6dda3c6b1975294eeb1d782dea32b4c453ad0",
-    "tracked": 1258
+    "commit": "8494b8eae22816c2fe85b64f539e261b3a51938c",
+    "tracked": 1269
   },
   "landings": [
     {
@@ -9548,6 +9761,30 @@
         }
       ],
       "target": "docker-knowledge/waves/wave-03-pinned-memory/workflow-output.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_fuzz_harnesses.py",
+          "call": "glob",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "fuzz/corpus/render_and_gates",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_fuzz_harnesses.py",
+          "call": "glob",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "fuzz/corpus/verdicts",
       "writers": []
     },
     {
@@ -12599,6 +12836,18 @@
     {
       "readers": [
         {
+          "by": "tests/test_fuzz_harnesses.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "verify.py",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "vocology-knowledge/scripts/assemble_wave.py",
           "call": "glob.glob",
           "confidence": "ast"
@@ -13205,7 +13454,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 1,
+  "testFiles": 2,
   "testsNotRun": [
     "tensor-engine-knowledge/baselines/_triton_test.py"
   ],

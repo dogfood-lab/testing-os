@@ -1,41 +1,40 @@
 # mcp-stress-test: how it works
 
-Mapped at 2026-12-07 from commit d047d72 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 990c372 by Atlas 1.29.0.
 
 ## What this is
 
-6 parts, mostly Python (76 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 5 doors; the busiest is Publish, which reaches 3 parts. It publishes to PyPI and a container image. It deploys a site to GitHub Pages. People run mcp-stress.
+7 parts, mostly Python (80 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 6 doors; CI and Publish each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to PyPI and a container image. It deploys a site to GitHub Pages. People run mcp-stress.
 
-## What changed since 2026-12-05 (4d0d10a)
+## What changed since 2026-12-08 (d047d72)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`19 10 * * 4`), Thursday at 10:19 UTC; or by hand. It runs no file this map can see.
-- 1 file added and 5 changed content, across 2 parts.
+Nothing structural changed since 2026-12-08; 1 file removed and 7 changed content.
 
 ## What comes in
 
-1. **Publish.** When a release is published; or by hand. Runs src/mcp_stress_test/cli/__init__.py and tests/; checks src/mcp_stress_test/. On a run by hand with publish_docker true, it also packs README.md, pyproject.toml and src/ into an image.
-2. **CI.** On a pull request to main; on a push to main touching 9 paths; or by hand. Runs src/mcp_stress_test/cli/__init__.py and tests/; checks src/.
+1. **CI.** On a pull request to main; on a push to main touching 11 paths; or by hand. Runs tests/; checks fuzz/ and src/.
+2. **Publish.** When a tag matching `v*` is pushed; or by hand. Runs src/mcp_stress_test/cli/__init__.py and tests/; checks src/mcp_stress_test/. On a run by hand with publish_docker true, it also packs LICENSE, README.md, pyproject.toml and 66 more into an image.
 3. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`19 10 * * 4`), Thursday at 10:19 UTC; or by hand. Runs no file this map can see.
-5. **mcp-stress** (a command people run). Runs src/mcp_stress_test/cli/__init__.py.
+4. **CodeQL.** On a pull request to main; on a push to main except when only **/*.md or LICENSE change; on a schedule (`0 6 * * 1`), Monday at 06:00 UTC; or by hand. Runs no file this map can see.
+5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`19 10 * * 4`), Thursday at 10:19 UTC; or by hand. Runs no file this map can see.
+6. **mcp-stress** (a command people run). Runs src/mcp_stress_test/cli/__init__.py.
 
-## What happens through Publish
+## What happens through CI
 
-1. The workflow runs src/mcp_stress_test/cli/__init__.py in src and tests/ in tests; it checks src/mcp_stress_test/ in src.
-2. On a run by hand with publish_docker true, it also packs README.md, pyproject.toml and src/ into an image.
-3. It uploads dist/* to the release on a release event.
-4. It publishes a container image (on a run by hand, only with publish_docker true).
-5. It publishes to PyPI (on a run by hand, only with publish_pypi true).
+1. The workflow runs tests/ in tests; it checks fuzz/ in fuzz and src/ in src.
+2. It uploads coverage to Codecov.
 
 ## Who reads the results
 
-Publish writes nothing this map can see.
+CI writes nothing this map can see.
 
 ## The other doors
 
-**CI** runs src/mcp_stress_test/cli/__init__.py and tests/, checks src/, and uploads coverage to Codecov.
+**Publish** runs src/mcp_stress_test/cli/__init__.py and tests/, checks src/mcp_stress_test/, packs LICENSE, README.md, pyproject.toml and 66 more into an image (on a run by hand, only with publish_docker true), creates a GitHub release on a tag push, publishes a container image (on a run by hand, only with publish_docker true), and publishes to PyPI (on a run by hand, only with publish_pypi true).
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main.
+
+**CodeQL** runs no file this map can see and scans code with CodeQL.
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
@@ -43,14 +42,14 @@ Publish writes nothing this map can see.
 
 ## What breaks what
 
-- **src** is imported only from tests, by 1 part (tests), and sits on the path of 3 doors.
+- **src** is imported by 1 part (fuzz), and by 1 more only from tests; it sits on the path of 3 doors.
 - **tests** is imported by no other part and sits on the path of 2 doors.
 
 ## What tends to change together
 
 No two source files changed together often enough to name.
 
-Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
+Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
@@ -74,15 +73,15 @@ People write .github/, docs/ and the repository root; 3 writes with paths built 
 
 ## Where to start
 
-.github/workflows/ci.yml → src/mcp_stress_test/cli/__init__.py → src/mcp_stress_test/cli/main.py → src/mcp_stress_test/__init__.py → src/mcp_stress_test/models.py
+src/mcp_stress_test/cli/__init__.py → src/mcp_stress_test/cli/main.py → src/mcp_stress_test/__init__.py → src/mcp_stress_test/models.py
 
-Read those in order to follow one pull request end to end.
+Read those in order to follow one run of mcp-stress end to end. This path follows mcp-stress (a command people run) from its entry, since CI runs only tests and checks.
 
 ## What this map cannot see
 
-- 2 imports could not be resolved: `tests/test_operator_contract.py` imports a path built at run time, twice.
+- 3 imports could not be resolved: `tests/test_fuzz_corpus.py` imports a path built at run time; `tests/test_operator_contract.py` imports a path built at run time, twice.
 - 3 writes and 7 reads use paths built at run time and are not named here.
-- 12 writes and 22 reads go to a path their caller passes, not to this repository.
-- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
+- 12 writes and 23 reads go to a path their caller passes, not to this repository.
+- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

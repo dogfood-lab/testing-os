@@ -9,11 +9,15 @@
       "externals": 0,
       "files": [
         {
-          "hash": "8a58ad6115156ef232e1e0d0b7ca556fbd7b2e79fe668b1b9b316c1599222d34",
+          "hash": "bbf9909a1bb4797b193ff7b70b2d93c29eaff593c2f0b1c9f6aa46e804e8da6c",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "078c81c82bb737d88f7991c540c0e377993647bc8aef7e85daec2e8c8fa8029e",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "93dc62c74dfddae3a1dc3291b236a3e266cc0f9963100f2967357b3f3833b310",
+          "hash": "6c7554a9ecf1128ca4478eefba4762d0d213ab417999f1cf982872c04407d722",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -362,17 +366,84 @@
       "dynamicReads": 0,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 1,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "a9ebaa780d999e98ffb75a8d4c34c90f595b9ee5b0f7a44a20b6278106206fd4",
+          "noStatements": true,
+          "path": "fuzz/__init__.py"
+        },
+        {
+          "exports": [
+            "TestOneInput",
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 27
+            },
+            {
+              "in": "_exercise_in_memory",
+              "kind": "except",
+              "line": 72
+            },
+            {
+              "in": "_exercise_disk_parsers",
+              "kind": "except",
+              "line": 91
+            },
+            {
+              "in": "main",
+              "kind": "raise",
+              "line": 131
+            },
+            {
+              "kind": "raise",
+              "line": 138
+            }
+          ],
+          "hash": "85616157aa161e8dd0cec0cc6578e2dd7046f114fabb5a1f2f22cd7b94d91061",
+          "importsFiles": [
+            "scripts/import_packs.py"
+          ],
+          "path": "fuzz/fuzz_star_freight_client.py"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 1,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
       "entryPoints": [],
       "externals": 0,
       "files": [
         {
-          "hash": "a3f75419339165f7ca7cea4243e4d0aed270ed83e07ca76c0ea55a61975cd17e",
+          "hash": "11856610241fc0790ce5b7e089677ba3f4ec6d9007a9ec4ecb6632439942e88e",
           "path": ".gitignore"
         },
         {
           "hash": "6c2961083ddae71655fb212ec9cf1ce7645dea27fad470c44e8d7e548908753d",
           "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "4f90bc8d5eeab1a7e66c19c3f602fa6fde90d673f840063306d4386125722469",
+          "path": "CONTRIBUTING.md"
         },
         {
           "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
@@ -399,7 +470,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "1de5fa38a35cb1cacc64a625348323bbc9fd24d842c40608e9a98926611b4376",
+          "hash": "ef9ac87d0c898baa9a4a81a4488a490ae371ec09f901aff2778b37561e5ce224",
           "path": "README.md"
         },
         {
@@ -415,7 +486,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "23d418d965dd2d498b035e061960c75a4d188c7bdff1e2a6af11d0e5a312adef",
+          "hash": "225b1d3c521908ab4a21bd03b5363117a545146de80de4291f0bd857a6d4da62",
           "path": "SECURITY.md"
         },
         {
@@ -425,6 +496,14 @@
         {
           "hash": "cd42621c662ac78c08eb8ccae8fc3598e3cb3680f1d5e3a0e0c8adc51447be72",
           "path": "project.godot"
+        },
+        {
+          "hash": "3316900059d56f68381fc6131404e5071386a5449f41fdf8f64829465c90a2ec",
+          "path": "pyproject.toml"
+        },
+        {
+          "hash": "ca32eba4085bb5a0e940d27a8ebb8d74b36abce0ec7ae4e404eed5c26f714cff",
+          "path": "uv.lock"
         },
         {
           "hash": "69ad59fd0350d2b50c5cee4fbd117970f0dcd187a338d3760bb6fe5e7f07e1e1",
@@ -477,7 +556,7 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 5,
+      "dynamicReads": 6,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
@@ -511,9 +590,136 @@
           "exports": [
             "find_latest_run",
             "import_pack",
-            "main"
+            "load_and_validate_manifest",
+            "main",
+            "parse_subjects_arg",
+            "resolve_contained_dir",
+            "validate_manifest_data",
+            "validate_subject_slug",
+            "verify_pack_files"
           ],
-          "hash": "b555d15ac506f0b45c31cab58b28a0b2a495b776c16c56a2481c9523b2854310",
+          "failurePaths": [
+            {
+              "in": "validate_subject_slug",
+              "kind": "raise",
+              "line": 38
+            },
+            {
+              "in": "validate_subject_slug",
+              "kind": "raise",
+              "line": 41
+            },
+            {
+              "in": "parse_subjects_arg",
+              "kind": "raise",
+              "line": 48
+            },
+            {
+              "in": "parse_subjects_arg",
+              "kind": "raise",
+              "line": 51
+            },
+            {
+              "in": "resolve_contained_dir",
+              "kind": "raise",
+              "line": 68
+            },
+            {
+              "in": "_validate_manifest_relpath",
+              "kind": "raise",
+              "line": 75
+            },
+            {
+              "in": "_validate_manifest_relpath",
+              "kind": "raise",
+              "line": 77
+            },
+            {
+              "in": "_validate_manifest_relpath",
+              "kind": "raise",
+              "line": 79
+            },
+            {
+              "in": "_validate_manifest_relpath",
+              "kind": "raise",
+              "line": 82
+            },
+            {
+              "in": "validate_manifest_data",
+              "kind": "raise",
+              "line": 89
+            },
+            {
+              "in": "validate_manifest_data",
+              "kind": "raise",
+              "line": 93
+            },
+            {
+              "in": "validate_manifest_data",
+              "kind": "raise",
+              "line": 100
+            },
+            {
+              "in": "validate_manifest_data",
+              "kind": "raise",
+              "line": 106
+            },
+            {
+              "in": "validate_manifest_data",
+              "kind": "raise",
+              "line": 110
+            },
+            {
+              "in": "validate_manifest_data",
+              "kind": "raise",
+              "line": 115
+            },
+            {
+              "in": "load_and_validate_manifest",
+              "kind": "except",
+              "line": 124
+            },
+            {
+              "in": "load_and_validate_manifest",
+              "kind": "raise",
+              "line": 125
+            },
+            {
+              "in": "load_and_validate_manifest",
+              "kind": "except",
+              "line": 129
+            },
+            {
+              "in": "load_and_validate_manifest",
+              "kind": "raise",
+              "line": 130
+            },
+            {
+              "in": "verify_pack_files",
+              "kind": "raise",
+              "line": 143
+            },
+            {
+              "in": "verify_pack_files",
+              "kind": "raise",
+              "line": 146
+            },
+            {
+              "in": "main",
+              "kind": "except",
+              "line": 232
+            },
+            {
+              "in": "main",
+              "kind": "except",
+              "line": 240
+            },
+            {
+              "kind": "raise",
+              "line": 248
+            }
+          ],
+          "hash": "69a21080b32b12111fd0b3513d62f6574dab4352901eed51ded473ff8ddd9358",
           "path": "scripts/import_packs.py"
         },
         {
@@ -542,16 +748,19 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 2,
+          "reads": 3,
           "where": [
             "caller"
           ],
           "writes": 0
         }
       ],
-      "outsideReads": 2,
+      "outsideReads": 3,
       "role": "code",
-      "testedBy": 0,
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 2,
       "unresolvedSites": 0
     },
     {
@@ -839,12 +1048,119 @@
       "role": "site",
       "testedBy": 0,
       "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "exports": [
+            "test_fuzz_corpus_handles_vendored_manifests_and_mutations"
+          ],
+          "hash": "dcf9eac32f555f6218435e1ee77ac76cf3fce5b0bf252dd35d110c7eaaf39210",
+          "importsFiles": [
+            "fuzz/fuzz_star_freight_client.py"
+          ],
+          "path": "tests/test_fuzz_corpus.py",
+          "pytestStyle": true
+        },
+        {
+          "exports": [
+            "test_cli_main_returns_error_on_missing_source_or_bad_subjects",
+            "test_import_pack_selects_latest_run_and_preserves_existing_on_bad_manifest",
+            "test_parse_subjects_arg_deduplicates_and_rejects_empty",
+            "test_resolve_contained_dir_keeps_path_inside_root",
+            "test_validate_manifest_rejects_traversal_and_bad_digest",
+            "test_validate_subject_slug_rejects_traversal_and_invalid",
+            "test_vendored_character_packs_validate_and_match_hashes"
+          ],
+          "hash": "81f16729c67a8504f4ddc5f920ee6009f0ae6149ca88ad3391bd1cdec523c908",
+          "importsFiles": [
+            "scripts/import_packs.py"
+          ],
+          "path": "tests/test_import_packs.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        }
+      ],
+      "globs": [
+        "tests/**"
+      ],
+      "importConfidence": "full",
+      "name": "tests",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 0,
+      "unresolvedSites": 0
     }
   ],
   "doors": [
     {
-      "checksCount": 0,
+      "checksCount": 2,
       "commands": [
+        {
+          "dir": "",
+          "job": "validate",
+          "programs": [
+            "uv"
+          ],
+          "step": "Install Python dev dependencies"
+        },
+        {
+          "dir": "",
+          "job": "validate",
+          "programs": [
+            "uv"
+          ],
+          "step": "Ruff lint"
+        },
+        {
+          "dir": "",
+          "job": "validate",
+          "programs": [
+            "uv"
+          ],
+          "step": "Run Python unit and fuzz corpus tests"
+        },
+        {
+          "dir": "",
+          "job": "validate",
+          "programs": [
+            "uv"
+          ],
+          "step": "Python OSV vulnerability audit"
+        },
+        {
+          "dir": "site",
+          "job": "validate",
+          "programs": [
+            "npm"
+          ],
+          "step": "Install site dependencies"
+        },
+        {
+          "dir": "site",
+          "job": "validate",
+          "programs": [
+            "npm"
+          ],
+          "step": "Audit site dependencies"
+        },
+        {
+          "dir": "site",
+          "job": "validate",
+          "programs": [
+            "npm"
+          ],
+          "step": "Build site"
+        },
         {
           "dir": "",
           "job": "validate",
@@ -877,7 +1193,7 @@
           "programs": [
             "echo",
             "iconv",
-            "python3"
+            "uv"
           ],
           "step": "Check GDScript syntax"
         }
@@ -928,31 +1244,72 @@
         {
           "job": "validate",
           "path": "scenes/roster.tscn"
-        },
-        {
-          "job": "validate",
-          "path": "scripts/character_node.gd"
-        },
-        {
-          "job": "validate",
-          "path": "scripts/engine_bridge.gd"
-        },
-        {
-          "job": "validate",
-          "path": "scripts/pack_loader.gd"
-        },
-        {
-          "job": "validate",
-          "path": "scripts/roster_scene.gd"
         }
       ],
       "name": "CI",
-      "permissions": [],
+      "permissions": [
+        "contents:read"
+      ],
       "pushes": false,
-      "reach": [],
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 2
+        },
+        {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 5
+        },
+        {
+          "boundary": "site",
+          "depth": 0,
+          "files": 5
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 2
+        }
+      ],
       "readers": [],
-      "runs": [],
-      "runsCount": 0,
+      "runs": [
+        {
+          "directory": true,
+          "job": "validate",
+          "path": "fuzz/",
+          "runKind": "checks"
+        },
+        {
+          "directory": true,
+          "job": "validate",
+          "path": "scripts/",
+          "runKind": "checks"
+        },
+        {
+          "job": "validate",
+          "matched": true,
+          "path": "site/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "validate",
+          "matched": true,
+          "path": "site/src/",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "validate",
+          "path": "tests/",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 5,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -965,6 +1322,15 @@
         "releases": false
       },
       "stages": [],
+      "tests": [
+        {
+          "config": "pyproject.toml",
+          "files": 2,
+          "job": "validate",
+          "runner": "pytest",
+          "step": "Run Python unit and fuzz corpus tests"
+        }
+      ],
       "triggers": [
         {
           "event": "pull_request"
@@ -974,21 +1340,38 @@
           "paths": [
             ".github/workflows/**",
             "atlas/**",
+            "fuzz/**",
             "project.godot",
+            "pyproject.toml",
             "scenes/**",
             "scripts/**",
             "site/astro.config.mjs",
             "site/package-lock.json",
-            "site/package.json"
+            "site/package.json",
+            "site/src/**",
+            "tests/**",
+            "uv.lock"
           ]
         },
         {
           "event": "workflow_dispatch"
         }
       ],
+      "unresolvedChecks": [
+        {
+          "job": "validate",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Install Python dev dependencies",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        }
+      ],
       "uses": [
         "actions/checkout",
-        "actions/setup-node"
+        "actions/setup-node",
+        "astral-sh/setup-uv"
       ],
       "usesWorkflowToken": false
     },
@@ -1258,26 +1641,83 @@
   ],
   "edges": [
     {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "scripts"
+    },
+    {
       "from": "scenes",
+      "kind": "file",
+      "to": "scripts"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "fuzz"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
       "kind": "file",
       "to": "scripts"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "b8c098525348de12e5a1696a0ed9ec4c8ecb35be",
-    "tracked": 118
+    "commit": "2d4198577b31567466d37968f911cd130a9e68d3",
+    "tracked": 126
   },
   "landings": [
     {
       "readers": [
         {
-          "by": "scripts/import_packs.py",
-          "call": "read_text",
+          "by": "pyproject.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "README.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "fuzz/fuzz_star_freight_client.py",
+          "call": "literal",
           "confidence": "ast"
+        },
+        {
+          "by": "scripts/import_packs.py",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "tests/test_fuzz_corpus.py",
+          "call": "glob",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "tests/test_import_packs.py",
+          "call": "glob",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "assets/characters",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_fuzz_corpus.py",
+          "call": "read_bytes",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "assets/characters/*/manifest.json",
       "writers": []
     },
     {
@@ -2127,46 +2567,6 @@
     {
       "readers": [
         {
-          "by": ".github/workflows/ci.yml",
-          "confidence": "config"
-        }
-      ],
-      "target": "scripts/character_node.gd",
-      "writers": []
-    },
-    {
-      "readers": [
-        {
-          "by": ".github/workflows/ci.yml",
-          "confidence": "config"
-        }
-      ],
-      "target": "scripts/engine_bridge.gd",
-      "writers": []
-    },
-    {
-      "readers": [
-        {
-          "by": ".github/workflows/ci.yml",
-          "confidence": "config"
-        }
-      ],
-      "target": "scripts/pack_loader.gd",
-      "writers": []
-    },
-    {
-      "readers": [
-        {
-          "by": ".github/workflows/ci.yml",
-          "confidence": "config"
-        }
-      ],
-      "target": "scripts/roster_scene.gd",
-      "writers": []
-    },
-    {
-      "readers": [
-        {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
           "confidence": "ast"
@@ -2193,7 +2593,7 @@
       "path": "site/package.json",
       "private": true,
       "role": "installed",
-      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "roleFrom": "door CI, job validate, step Install site dependencies: npm ci in site",
       "version": "0.0.1"
     }
   ],
@@ -2254,6 +2654,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 0,
+  "testFiles": 2,
   "unassigned": []
 }

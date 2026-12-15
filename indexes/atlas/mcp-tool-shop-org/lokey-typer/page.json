@@ -65,39 +65,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 0,
+      "changed": 5,
       "moved": 0,
-      "parts": 1,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 12 * * 2`), Tuesday at 12:41 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added, across 1 part.",
+        "sentence": "Nothing structural changed since 2026-12-08; 5 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "aa0a2df3ec8969d3d037215050dcd4971ac9ece6",
-      "generatedAt": "2026-12-05T22:27:22.181Z"
+      "commit": "3dac5dc9ce645c69d48c6ac9010e425e24e4708e",
+      "generatedAt": "2026-12-08T18:53:02.702Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
       "a": "src/features/home/pages/HomePage.tsx",
       "b": "src/features/modes/pages/ModePage.tsx",
-      "either": 6,
+      "either": 7,
       "partLabels": [
         "src",
         "src"
@@ -108,6 +101,21 @@
       ],
       "relation": "inside",
       "shared": 5
+    },
+    {
+      "a": "src/features/daily/pages/DailySetPage.tsx",
+      "b": "src/features/run/pages/RunPage.tsx",
+      "either": 17,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 10
     },
     {
       "a": "tests/pages.test.tsx",
@@ -125,24 +133,9 @@
       "shared": 8
     },
     {
-      "a": "src/features/daily/pages/DailySetPage.tsx",
-      "b": "src/features/run/pages/RunPage.tsx",
-      "either": 16,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 9
-    },
-    {
       "a": "src/app/components/AudioSettingsPanel.tsx",
-      "b": "src/app/shell/AppShell.tsx",
-      "either": 11,
+      "b": "src/lib/storage.ts",
+      "either": 9,
       "partLabels": [
         "src",
         "src"
@@ -152,12 +145,12 @@
         "src"
       ],
       "relation": "inside",
-      "shared": 6
+      "shared": 5
     },
     {
       "a": "src/features/daily/pages/DailySetPage.tsx",
       "b": "src/features/typing/TypingSession.tsx",
-      "either": 18,
+      "either": 19,
       "partLabels": [
         "src",
         "src"
@@ -167,7 +160,7 @@
         "src"
       ],
       "relation": "inside",
-      "shared": 9
+      "shared": 10
     }
   ],
   "changesTogetherNote": [
@@ -175,9 +168,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 5 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "3dac5dc9ce645c69d48c6ac9010e425e24e4708e",
+  "commit": "fb0f539b85b2b65ab562e805a22161d7f843dd2f",
   "defaultBranch": "main",
-  "derived": "12 parts, mostly TypeScript (88 files), JavaScript (16), Python (9), C# (7), HTML (4) and CSS (3). Work enters through 4 doors; the busiest is CI, which reaches 6 parts. It publishes a container image. It deploys a site to GitHub Pages.",
+  "derived": "12 parts, mostly TypeScript (90 files), JavaScript (16), Python (9), C# (7), HTML (4) and CSS (3). Work enters through 4 doors; the busiest is CI, which reaches 6 parts. It publishes a container image. It deploys a site to GitHub Pages.",
   "doors": [
     {
       "builds": [
@@ -187,10 +180,20 @@
         "scripts/audio/check_bed_policy.py",
         "scripts/audio/check_loudness.py",
         "scripts/audio/check_spectrum.py",
-        "scripts/audio/requirements.txt"
+        "scripts/audio/requirements.txt",
+        "desktop/",
+        "eslint.config.js",
+        "postcss.config.js",
+        "scripts/generatePhase2Content.mjs",
+        "scripts/qaPhase3Novelty.mjs",
+        "scripts/qaPhase3RecommendationSanity.mjs",
+        "scripts/smokeRotation.mjs",
+        "site/",
+        "tailwind.config.js",
+        "tests/"
       ],
-      "checksCount": 4,
-      "checksMore": 1,
+      "checksCount": 14,
+      "checksMore": 44,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [],
@@ -200,22 +203,22 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 1
+          "files": 5
         },
         {
           "boundary": "root",
           "depth": 0,
-          "files": 1
+          "files": 4
         },
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 8
+          "files": 12
         },
         {
           "boundary": "site",
           "depth": 0,
-          "files": 2
+          "files": 3
         },
         {
           "boundary": "src",
@@ -225,7 +228,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 27
+          "files": 29
         }
       ],
       "runs": [
@@ -235,11 +238,38 @@
         "site/astro.config.mjs",
         "site/src/",
         "src/",
-        "tests/",
+        "tests/ambientCatalog.test.ts",
+        "tests/ambientPlayer.test.ts",
+        "tests/ambientVisibility.test.ts",
+        "tests/attackOffset.test.ts",
+        "tests/audio.test.ts",
+        "tests/catalog.test.ts",
+        "tests/coverageAudio.test.ts",
+        "tests/coverageGaps.test.ts",
+        "tests/dailySet.test.ts",
+        "tests/fuzz.test.ts",
+        "tests/icon.test.tsx",
+        "tests/keyboardPassage.test.ts",
+        "tests/libCoverage.test.ts",
+        "tests/logoPlate.test.ts",
+        "tests/loopJoin.test.ts",
+        "tests/pages.test.tsx",
+        "tests/passageShape.test.ts",
+        "tests/pickNextExercise.test.ts",
+        "tests/preferences.test.ts",
+        "tests/repeatPassage.test.ts",
+        "tests/skillModel.test.ts",
+        "tests/studyLibrary.test.ts",
+        "tests/studyPage.test.tsx",
+        "tests/studyStore.test.ts",
+        "tests/templateRender.test.ts",
+        "tests/typingEdit.test.ts",
+        "tests/typingMetrics.test.ts",
+        "tests/typingSession.test.tsx",
         "vite.config.ts"
       ],
-      "runsCount": 8,
-      "runsMore": 89,
+      "runsCount": 35,
+      "runsMore": 90,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -288,7 +318,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 27
+          "files": 28
         }
       ],
       "runs": [
@@ -298,11 +328,38 @@
         "site/astro.config.mjs",
         "site/src/",
         "src/",
-        "tests/",
+        "tests/ambientCatalog.test.ts",
+        "tests/ambientPlayer.test.ts",
+        "tests/ambientVisibility.test.ts",
+        "tests/attackOffset.test.ts",
+        "tests/audio.test.ts",
+        "tests/catalog.test.ts",
+        "tests/coverageAudio.test.ts",
+        "tests/coverageGaps.test.ts",
+        "tests/dailySet.test.ts",
+        "tests/fuzz.test.ts",
+        "tests/icon.test.tsx",
+        "tests/keyboardPassage.test.ts",
+        "tests/libCoverage.test.ts",
+        "tests/logoPlate.test.ts",
+        "tests/loopJoin.test.ts",
+        "tests/pages.test.tsx",
+        "tests/passageShape.test.ts",
+        "tests/pickNextExercise.test.ts",
+        "tests/preferences.test.ts",
+        "tests/repeatPassage.test.ts",
+        "tests/skillModel.test.ts",
+        "tests/studyLibrary.test.ts",
+        "tests/studyPage.test.tsx",
+        "tests/studyStore.test.ts",
+        "tests/templateRender.test.ts",
+        "tests/typingEdit.test.ts",
+        "tests/typingMetrics.test.ts",
+        "tests/typingSession.test.tsx",
         "vite.config.ts"
       ],
-      "runsCount": 8,
-      "runsMore": 89,
+      "runsCount": 35,
+      "runsMore": 90,
       "sends": [
         "deploys the site"
       ],
@@ -396,7 +453,7 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [
     {
       "place": "src/app/components/Icon.tsx",
@@ -447,9 +504,9 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T18:52:47.992Z",
+  "generatedAt": "2026-12-15T01:03:56.958Z",
   "limits": [
-    "79 imports could not be resolved: `desktop/LoKeyTyper/WebContent/assets/index-uLDiQ1uZ.js` imports a path built at run time; `src/app/App.tsx` imports `@app/components/Icon`, which is not declared; `src/app/App.tsx` imports `@app/shell`, which is not declared; and 76 more.",
+    "74 imports could not be resolved: `desktop/LoKeyTyper/WebContent/assets/index-uLDiQ1uZ.js` imports a path built at run time; `src/app/App.tsx` imports `@app/components/Icon`, which is not declared; `src/app/App.tsx` imports `@app/shell`, which is not declared; and 71 more.",
     "3 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
     "47 reads go to a path their caller passes, not to this repository.",
@@ -478,15 +535,19 @@
   "repo": "mcp-tool-shop-org/lokey-typer",
   "sequences": [],
   "startDoor": ".github/workflows/ci.yml",
-  "startHere": [],
-  "startNote": "CI runs no code this map can follow; it only checks code, so there is no path of files to read in order.",
+  "startHere": [
+    ".github/workflows/ci.yml",
+    "src/lib/ambient.ts",
+    "src/lib/ambient/ambientPlayerV3.ts",
+    "src/lib/audioContext.ts"
+  ],
   "summary": "LoKey Typer is a calm typing practice app: a browser client, a Windows shell for the Store package, and ambient audio that stays on the device.",
   "summaryFrom": "person",
-  "testFiles": 27,
+  "testFiles": 29,
   "testedBy": {
     "desktop": 0,
     "scripts": 0,
-    "src": 25
+    "src": 26
   },
   "testedCodeParts": 3,
   "unnamedWrites": 0,

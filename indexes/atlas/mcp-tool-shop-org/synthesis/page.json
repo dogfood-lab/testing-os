@@ -42,11 +42,11 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 2,
       "assigned": 0,
-      "changed": 8,
+      "changed": 17,
       "moved": 0,
-      "parts": 3,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
@@ -67,7 +67,7 @@
       },
       {
         "kind": "counts",
-        "sentence": "1 file added and 8 changed content, across 3 parts.",
+        "sentence": "2 files added and 17 changed content, across 5 parts.",
         "subjects": []
       }
     ],
@@ -80,23 +80,8 @@
   "changesTogether": [
     {
       "a": "src/report.ts",
-      "b": "src/runner.ts",
-      "either": 9,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 7
-    },
-    {
-      "a": "src/report.ts",
       "b": "src/types.ts",
-      "either": 14,
+      "either": 8,
       "partLabels": [
         "src",
         "src"
@@ -106,27 +91,12 @@
         "src"
       ],
       "relation": "inside",
-      "shared": 9
-    },
-    {
-      "a": "src/checks/performative.ts",
-      "b": "tests/checks.performative.test.ts",
-      "either": 10,
-      "partLabels": [
-        "src",
-        "tests"
-      ],
-      "parts": [
-        "src",
-        "tests"
-      ],
-      "relation": "b-imports-a",
       "shared": 6
     },
     {
-      "a": "src/runner.ts",
-      "b": "src/types.ts",
-      "either": 14,
+      "a": "src/report.ts",
+      "b": "src/runner.ts",
+      "either": 7,
       "partLabels": [
         "src",
         "src"
@@ -136,17 +106,17 @@
         "src"
       ],
       "relation": "inside",
-      "shared": 7
+      "shared": 4
     }
   ],
   "changesTogetherNote": [
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "f6c87344c5f99270af49a55f9d99a42eac1960c4",
+  "commit": "6c3c864784a606805fd9a1057382602c3d60e09e",
   "defaultBranch": "main",
-  "derived": "12 parts, mostly Markdown (83 files) and JSON data (16); code in TypeScript (36), JavaScript (6), Astro (3) and CSS (2). Work enters through 6 doors; CI and Release (npm via Trusted Publishing) each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run synthesis. People import @mcptoolshop/synthesis.",
+  "derived": "12 parts, mostly Markdown (83 files) and JSON data (16); code in TypeScript (37), JavaScript (6), Astro (3) and CSS (2). Work enters through 6 doors; CI and Release (npm via Trusted Publishing) each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run synthesis. People import @mcptoolshop/synthesis.",
   "doors": [
     {
       "builds": [
@@ -174,7 +144,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 16
+          "files": 17
         }
       ],
       "runs": [
@@ -184,7 +154,7 @@
         "tests/"
       ],
       "runsCount": 4,
-      "runsMore": 16,
+      "runsMore": 17,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -219,7 +189,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 16
+          "files": 17
         }
       ],
       "runs": [
@@ -361,7 +331,7 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [
     {
       "place": "src/checks/lexicons/concreteness.ts",
@@ -370,7 +340,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T19:03:02.013Z",
+  "generatedAt": "2026-12-15T01:15:56.019Z",
   "limits": [
     "1 import site names a path outside this repository, so what it loads is not followed.",
     "3 writes and 6 reads go to a path their caller passes, not to this repository.",
@@ -532,10 +502,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 18,
+  "testFiles": 19,
   "testedBy": {
     "scripts": 0,
-    "src": 14
+    "src": 15
   },
   "testedCodeParts": 2,
   "unnamedWrites": 0,

@@ -13,7 +13,8 @@
     {
       "doors": 5,
       "importedBy": [
-        "mcp-server"
+        "mcp-server",
+        "scripts"
       ],
       "importedByTests": [],
       "kind": "part",
@@ -21,9 +22,10 @@
       "partLabel": "core"
     },
     {
-      "doors": 3,
+      "doors": 4,
       "importedBy": [
-        "backend-python"
+        "backend-python",
+        "fuzz"
       ],
       "importedByTests": [
         "tests"
@@ -43,66 +45,51 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 0,
       "assigned": 0,
-      "changed": 9,
+      "changed": 0,
       "moved": 0,
-      "parts": 4,
+      "parts": 0,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs packages/mcp-server/tests/annotations.test.ts.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "packages/mcp-server/tests/annotations.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.",
-        "subjects": [
-          ".github/workflows/pages.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 7 * * 0`), Sunday at 07:37 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "2 files added and 9 changed content, across 4 parts.",
+        "sentence": "Nothing structural changed since 2026-12-14; no file changed.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "b52efb5d149c20a7fdd11a9b2ee8255df32e425b",
-      "generatedAt": "2026-12-05T18:18:34.117Z"
+      "commit": "7d681381cc0a09909174504b22991c461a9a375b",
+      "generatedAt": "2026-12-14T18:11:40.659Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "528d27a78fbb07b0b4c5d4d17a67ad238ef13e48",
+  "commit": "c42772c0a78d8aa17ec0faee420dc44fd784ca44",
   "defaultBranch": "main",
-  "derived": "14 parts, mostly Python (209 files), TypeScript (90), CSS (2), Astro (1) and JavaScript (1). Work enters through 10 doors; CI, Publish to GHCR, Publish to npm, @mcptoolshop/voice-soundboard-mcp and voice-soundboard-mcp each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
+  "derived": "15 parts, mostly Python (213 files), TypeScript (108), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 8 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
   "doors": [
     {
       "builds": [
         "packages/core/src/",
         "packages/mcp-server/src/"
       ],
-      "checks": [],
-      "checksCount": 0,
-      "checksMore": 0,
+      "checks": [
+        "fuzz/",
+        "packages/backend-python/",
+        "packages/mcp-server/backend-python/",
+        "tests/",
+        "tools/",
+        "voice_soundboard/"
+      ],
+      "checksCount": 6,
+      "checksMore": 208,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [],
@@ -110,38 +97,92 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "backend-python",
+          "depth": 0,
+          "files": 2
+        },
+        {
           "boundary": "core",
           "depth": 0,
-          "files": 57
+          "files": 70
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
         },
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 29
+          "files": 36
+        },
+        {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 55
+        },
+        {
+          "boundary": "tools",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "voice_soundboard",
+          "depth": 0,
+          "files": 152
         }
       ],
       "runs": [
+        "scripts/check-doc-drift.mjs",
+        "tests/registrum/",
+        "tests/test_audio_events.py",
+        "tests/test_compass.py",
+        "tests/test_compiler.py",
+        "tests/test_ducking.py",
+        "tests/test_engine.py",
+        "tests/test_event_timing.py",
+        "tests/test_formats.py",
+        "tests/test_fuzz_properties.py",
+        "tests/test_golden_timeline.py",
+        "tests/test_graph.py",
+        "tests/test_incremental.py",
+        "tests/test_integration.py",
+        "tests/test_quality.py",
+        "tests/test_streaming.py",
+        "tests/test_timeline_properties.py",
+        "tests/v31_hardening/test_conversation.py",
+        "tests/v31_hardening/test_graph_validation.py",
+        "tests/v31_hardening/test_presets.py",
+        "tests/v32_spatial/",
         "packages/core/tests/",
         "packages/mcp-server/tests/abuse.test.ts",
         "packages/mcp-server/tests/annotations.test.ts",
         "packages/mcp-server/tests/backend-http.test.ts",
+        "packages/mcp-server/tests/compass.test.ts",
         "packages/mcp-server/tests/dialogue-e2e.test.ts",
         "packages/mcp-server/tests/e2e.test.ts",
         "packages/mcp-server/tests/golden-contract.test.ts",
         "packages/mcp-server/tests/guardrails.test.ts",
+        "packages/mcp-server/tests/musical-prosody-e2e.test.ts",
+        "packages/mcp-server/tests/prosody-security-e2e.test.ts",
         "packages/mcp-server/tests/redact.test.ts",
         "packages/mcp-server/tests/retention.test.ts",
         "packages/mcp-server/tests/validation.test.ts"
       ],
-      "runsCount": 11,
-      "runsMore": 8,
+      "runsCount": 35,
+      "runsMore": 56,
       "sends": [
         "uploads coverage to Codecov"
       ],
       "stages": [],
       "triggers": [
         "on a pull request to main",
-        "on a push to main touching 7 paths",
+        "on a push to main touching 12 paths",
         "or by hand"
       ]
     },
@@ -157,6 +198,7 @@
         "LICENSE",
         "README.md",
         "pyproject.toml",
+        "uv.lock",
         "voice_soundboard/"
       ],
       "pushes": false,
@@ -164,12 +206,12 @@
         {
           "boundary": "root",
           "depth": 0,
-          "files": 3
+          "files": 4
         },
         {
           "boundary": "voice_soundboard",
           "depth": 0,
-          "files": 151
+          "files": 152
         }
       ],
       "runs": [
@@ -203,12 +245,12 @@
         {
           "boundary": "core",
           "depth": 0,
-          "files": 40
+          "files": 50
         },
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 17
+          "files": 19
         }
       ],
       "runs": [],
@@ -270,7 +312,7 @@
         {
           "boundary": "voice_soundboard",
           "depth": 0,
-          "files": 151
+          "files": 152
         }
       ],
       "runs": [],
@@ -322,12 +364,12 @@
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 16
+          "files": 18
         },
         {
           "boundary": "core",
           "depth": 2,
-          "files": 40
+          "files": 50
         }
       ],
       "runs": [
@@ -353,12 +395,12 @@
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 16
+          "files": 18
         },
         {
           "boundary": "core",
           "depth": 1,
-          "files": 40
+          "files": 50
         }
       ],
       "runs": [
@@ -384,7 +426,7 @@
         {
           "boundary": "core",
           "depth": 0,
-          "files": 40
+          "files": 50
         }
       ],
       "runs": [
@@ -410,7 +452,7 @@
         {
           "boundary": "voice_soundboard",
           "depth": 0,
-          "files": 25
+          "files": 26
         }
       ],
       "runs": [
@@ -449,16 +491,15 @@
       "to": "core"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T18:53:46.460Z",
+  "generatedAt": "2026-12-15T01:05:12.730Z",
   "limits": [
     "5 import sites name declared dependencies that share their names with local modules (elevenlabs and openai); they are read as the dependencies, which are not in this repository.",
     "16 imports could not be resolved: `voice_soundboard/accessibility/screen_readers/detection.py` imports a path built at run time; `voice_soundboard/engine/backends/azure.py` imports `azure.cognitiveservices.speech`, which is no module on its import path and no declared dependency, twice; and 13 more.",
-    "6 writes and 6 reads use paths built at run time and are not named here.",
-    "9 writes and 84 reads go to a path their caller passes, not to this repository.",
+    "11 writes and 9 reads use paths built at run time and are not named here.",
+    "20 writes and 90 reads go to a path their caller passes, not to this repository.",
     "3 writes go to a temporary directory, not to this repository.",
-    "1 write goes to the home directory (.cache/), not to this repository.",
     "1 command is built at run time and not followed.",
     "There is a fly.toml that no workflow runs; what deploys from it does so from outside this repository, and is not on this page.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
@@ -471,6 +512,7 @@
     "backend-python": "backend-python",
     "core": "core",
     "docs": "docs",
+    "fuzz": "fuzz",
     "mcp-server": "mcp-server",
     "root": "the repository root",
     "scripts": "scripts",
@@ -480,30 +522,94 @@
     "tools": "tools",
     "voice_soundboard": "voice_soundboard"
   },
-  "parts": 14,
+  "parts": 15,
   "readers": [],
   "repo": "mcp-tool-shop-org/mcp-voice-soundboard",
-  "sequences": [],
+  "sequences": [
+    {
+      "entry": "test_build_compass_config_validation_errors",
+      "file": "tests/test_compass.py",
+      "inner": [],
+      "part": "tests",
+      "partLabel": "tests",
+      "phrase": "`test_build_compass_config_validation_errors`",
+      "steps": [
+        {
+          "count": 8,
+          "name": null,
+          "part": "voice_soundboard",
+          "partLabel": "voice_soundboard",
+          "phrase": "`compass.py`"
+        }
+      ]
+    },
+    {
+      "entry": "make_graph",
+      "file": "tests/test_event_timing.py",
+      "inner": [],
+      "part": "tests",
+      "partLabel": "tests",
+      "phrase": "`make_graph`",
+      "steps": [
+        {
+          "name": "TokenEvent",
+          "part": "voice_soundboard",
+          "partLabel": "voice_soundboard",
+          "phrase": "`TokenEvent`"
+        },
+        {
+          "name": "from_voice",
+          "part": "voice_soundboard",
+          "partLabel": "voice_soundboard",
+          "phrase": "`from_voice`"
+        },
+        {
+          "name": "ControlGraph",
+          "part": "voice_soundboard",
+          "partLabel": "voice_soundboard",
+          "phrase": "`ControlGraph`"
+        }
+      ]
+    },
+    {
+      "entry": "test_fuzz_spatial_binaural_bounds",
+      "file": "tests/test_fuzz_properties.py",
+      "inner": [],
+      "part": "tests",
+      "partLabel": "tests",
+      "phrase": "`test_fuzz_spatial_binaural_bounds`",
+      "steps": [
+        {
+          "count": 6,
+          "name": null,
+          "part": "voice_soundboard",
+          "partLabel": "voice_soundboard",
+          "phrase": "`spatial.py`"
+        }
+      ]
+    }
+  ],
   "startDoor": ".github/workflows/ci.yml",
   "startHere": [
     ".github/workflows/ci.yml",
     "packages/core/src/index.ts",
     "packages/core/src/errors.ts",
     "packages/core/src/schemas.ts",
-    "packages/core/src/voices.ts"
+    "packages/core/src/prosody/musical-types.ts",
+    "packages/core/src/prosody/types.ts"
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 82,
+  "testFiles": 90,
   "testedBy": {
     "backend-python": 0,
-    "core": 23,
-    "mcp-server": 6,
+    "core": 29,
+    "mcp-server": 9,
     "tools": 0,
-    "voice_soundboard": 47
+    "voice_soundboard": 49
   },
   "testedCodeParts": 5,
-  "unnamedWrites": 6,
+  "unnamedWrites": 11,
   "unread": [],
   "unreadFiles": 0,
   "unreadNote": [],
@@ -519,8 +625,6 @@
       "testedBy": 0
     }
   ],
-  "untestedNote": [
-    "45 test files run in no workflow: tests/registrum/test_accessibility.py, tests/registrum/test_attestation.py, tests/registrum/test_latency.py and 42 more."
-  ],
+  "untestedNote": [],
   "written": 0
 }

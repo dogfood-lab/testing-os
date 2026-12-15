@@ -25,11 +25,11 @@
           "path": ".github/workflows/publish-pypi.yml"
         },
         {
-          "hash": "24d9e0f7527050061c0414ebcfc345a42c5cd2d6fa152c3af3551640cf712902",
+          "hash": "7a0ab3e38ad969c57901e64fa2bc5d46f7735dfd303f7d47b40223556cb6af75",
           "path": ".github/workflows/release-binaries.yml"
         },
         {
-          "hash": "6cd3364a3c3bc65fc1761be9d1d5f97165ddd5182aa2cb24b2f4413aca06f8f3",
+          "hash": "50eeb53fbb0e7b169d3ff5c7fc43a898657b831b311178810606eb6d24a40309",
           "path": ".github/workflows/release.yml"
         },
         {
@@ -62,7 +62,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "13ee306d8bf9e8ff5066e14369d879ae558648e2f8115f04d5caa2b0d72176b6",
+          "hash": "ab612c2e0805afc70b394718aad268d1be6b5242e04c54ca173a8cf2b8292044",
           "importNames": [
             {
               "form": "require",
@@ -10478,7 +10478,7 @@
           "path": ".gitignore"
         },
         {
-          "hash": "14ea716c7bc919c69610db9a31f38be73c8d6e3a24cf4c8d967baf8f21af88cb",
+          "hash": "22f58d72b1de5caa1e6d491902f1c5ebb37835fa53dd2b01f33b7f6cae62bf52",
           "path": "CHANGELOG.md"
         },
         {
@@ -10510,7 +10510,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "5bacfe99ca197e38722b3b4c247a0df843ea2edd4424f40addc52ae8c22335a0",
+          "hash": "0b2b47290568c9b6ab1dad404681d0c81dbefbf1c3e41ef38d3c03fee0aedf4b",
           "path": "README.md"
         },
         {
@@ -10534,19 +10534,19 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "8ad076b7b3afb24b1422d235d702d1666f5ff6594826a4150799e60ea4d3f33f",
+          "hash": "bf4e1bf886aa92d5078dafe994bf6fe1e14b3a58c011f02a5b59598ebf238abd",
           "path": "package-lock.json"
         },
         {
-          "hash": "34a65092da2883f90f9ac7376fde32e0e15bbba1a624eae0e0ccf0f0b7df4fd0",
+          "hash": "34f559210de21c0c0ffb329b30d44df135d014f7dcaa6b91e05dda569d2c467b",
           "path": "package.json"
         },
         {
-          "hash": "ace9708e5f00ce62f28c43e07b375a3aa1872733191067504c13006a8922d6b5",
+          "hash": "eed41971a67b48696342e59f4ef0e52065fbca607a04c25ce73c2abdbd7e4c12",
           "path": "pyproject.toml"
         },
         {
-          "hash": "873b9dbf16506b9908c813899511d625f6ca8be3365ce94022c8e40a5611c9d0",
+          "hash": "18414849fbe9b98801a6f800917b841c0234e7a6ce1209fe5ab2ad18217df125",
           "path": "uv.lock"
         },
         {
@@ -16212,7 +16212,7 @@
               "line": 7
             }
           ],
-          "hash": "3101fd87ed48ce403e52942617b1498b290177678f9e95746e1589780654be67",
+          "hash": "cb01ed8d8ac98b17091a1cf3784d07f9cfef0662fe0c7d8a81b4fbe6271fa0c4",
           "path": "xrpl_lab/__init__.py"
         },
         {
@@ -24542,6 +24542,15 @@
             "sha256sum"
           ],
           "step": "Generate checksums"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "echo",
+            "gh"
+          ],
+          "step": "Upload binaries and checksums to draft release"
         }
       ],
       "elsewhere": [],
@@ -24616,7 +24625,9 @@
         }
       ],
       "runsCount": 1,
-      "secrets": [],
+      "secrets": [
+        "GITHUB_TOKEN"
+      ],
       "sends": {
         "assets": [
           "binary:linux-x64",
@@ -24629,16 +24640,10 @@
         "opensPullRequests": false,
         "publishes": false,
         "publishesTo": [],
-        "releases": true
+        "releases": false
       },
       "stages": [],
       "triggers": [
-        {
-          "event": "release",
-          "types": [
-            "published"
-          ]
-        },
         {
           "event": "workflow_call"
         },
@@ -24662,27 +24667,24 @@
         "actions/checkout",
         "actions/download-artifact",
         "actions/upload-artifact",
-        "astral-sh/setup-uv",
-        "softprops/action-gh-release"
+        "astral-sh/setup-uv"
       ],
-      "usesWorkflowToken": false
+      "usesWorkflowToken": true
     },
     {
       "checksCount": 0,
       "commands": [
         {
           "dir": "",
-          "job": "release",
+          "job": "stage-release",
           "programs": [
-            "echo",
-            "node",
-            "npm"
+            "echo"
           ],
-          "step": "Require npm >= 11.5 for OIDC trusted-publishing auth"
+          "step": "Require version tag ref"
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "stage-release",
           "programs": [
             "echo",
             "node"
@@ -24691,7 +24693,7 @@
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "stage-release",
           "programs": [
             "echo",
             "python3"
@@ -24700,7 +24702,7 @@
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "stage-release",
           "programs": [
             "node"
           ],
@@ -24708,7 +24710,7 @@
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "stage-release",
           "programs": [
             "npm"
           ],
@@ -24716,7 +24718,7 @@
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "stage-release",
           "programs": [
             "npm"
           ],
@@ -24724,23 +24726,14 @@
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "stage-release",
           "programs": [
-            "npm"
-          ],
-          "step": "Publish to npm with provenance (OIDC trusted publisher)"
-        },
-        {
-          "dir": "",
-          "job": "release",
-          "programs": [
-            "1",
             "awk",
             "echo",
             "gh",
             "mktemp"
           ],
-          "step": "Create GitHub Release (idempotent)"
+          "step": "Stage draft GitHub Release (idempotent)"
         },
         {
           "dir": "",
@@ -24793,6 +24786,60 @@
             "sha256sum"
           ],
           "step": "Generate checksums"
+        },
+        {
+          "dir": "",
+          "job": "binaries/release",
+          "programs": [
+            "echo",
+            "gh"
+          ],
+          "step": "Upload binaries and checksums to draft release"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
+          "programs": [
+            "echo",
+            "node",
+            "npm"
+          ],
+          "step": "Require npm >= 11.5 for OIDC trusted-publishing auth"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
+          "programs": [
+            "npm"
+          ],
+          "step": "Install dependencies"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
+          "programs": [
+            "npm"
+          ],
+          "step": "npm pack dry-run (verify tarball shape)"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
+          "programs": [
+            "echo",
+            "gh",
+            "grep",
+            "node"
+          ],
+          "step": "Verify draft release assets and seal GitHub Release"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
+          "programs": [
+            "npm"
+          ],
+          "step": "Publish to npm with provenance (OIDC trusted publisher)"
         }
       ],
       "elsewhere": [],
@@ -24800,7 +24847,7 @@
       "jobs": [
         {
           "basis": "declared",
-          "name": "release",
+          "name": "stage-release",
           "runsOn": [
             {
               "labels": [
@@ -24878,24 +24925,53 @@
               }
             }
           ]
+        },
+        {
+          "basis": "declared",
+          "name": "publish-npm",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
+                }
+              ],
+              "step": "Setup Node",
+              "uses": "actions/setup-node",
+              "version": "24"
+            }
+          ]
         }
       ],
       "landings": [],
       "mentions": [
         {
-          "job": "release",
+          "job": "stage-release",
           "path": "CHANGELOG.md"
         },
         {
-          "job": "release",
+          "job": "stage-release",
           "path": "bin/xrpl-lab.js"
         },
         {
-          "job": "release",
+          "job": "stage-release",
           "path": "package.json"
         },
         {
-          "job": "release",
+          "job": "stage-release",
           "path": "pyproject.toml"
         }
       ],
@@ -24980,8 +25056,7 @@
         "actions/setup-node",
         "actions/setup-python",
         "actions/upload-artifact",
-        "astral-sh/setup-uv",
-        "softprops/action-gh-release"
+        "astral-sh/setup-uv"
       ],
       "usesWorkflowToken": true
     },
@@ -25280,9 +25355,9 @@
       "to": "xrpl_lab"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "74550a2cd138da126dcfc1912cd8bcb30c0c88eb",
+    "commit": "4d6f05b25a2188789fe004de1f4f9ca6412f7ff7",
     "tracked": 2894
   },
   "landings": [
@@ -26016,7 +26091,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.8.1"
+      "version": "2.8.3"
     },
     {
       "name": "site",
@@ -26121,7 +26196,7 @@
       "name": "@mcptoolshop/xrpl-lab",
       "purl": "pkg:npm/%40mcptoolshop/xrpl-lab",
       "repository": "https://github.com/mcp-tool-shop-org/xrpl-lab",
-      "version": "2.8.1"
+      "version": "2.8.3"
     }
   ],
   "submodules": [],

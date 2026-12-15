@@ -26,6 +26,24 @@
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
+        "importsOnly": [
+          "tests"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
         "importsOnly": []
       },
       "cohesion": null,
@@ -94,7 +112,9 @@
         "importsAndCoChanges": [
           "tests"
         ],
-        "importsOnly": []
+        "importsOnly": [
+          "fuzz"
+        ]
       },
       "cohesion": 0.600099,
       "cohesionDropped": false,
@@ -132,8 +152,13 @@
         "path": ".gitattributes"
       },
       {
-        "commits": 3,
-        "lines": 85,
+        "commits": 1,
+        "lines": 17,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 4,
+        "lines": 93,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -173,6 +198,11 @@
       },
       {
         "commits": 1,
+        "lines": 58,
+        "path": "CONTRIBUTING.md"
+      },
+      {
+        "commits": 1,
         "lines": 21,
         "path": "LICENSE"
       },
@@ -202,8 +232,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 3,
-        "lines": 132,
+        "commits": 5,
+        "lines": 136,
         "path": "README.md"
       },
       {
@@ -222,8 +252,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 1,
-        "lines": 40,
+        "commits": 2,
+        "lines": 42,
         "path": "SECURITY.md"
       },
       {
@@ -232,28 +262,28 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 5,
-        "lines": 139,
+        "commits": 7,
+        "lines": 184,
         "path": "atlas/README.md"
       },
       {
-        "commits": 1,
-        "lines": 30,
+        "commits": 2,
+        "lines": 34,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 5,
-        "lines": 425,
+        "commits": 7,
+        "lines": 636,
         "path": "atlas/page.json"
       },
       {
-        "commits": 5,
-        "lines": 1062,
+        "commits": 7,
+        "lines": 1249,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 5,
-        "lines": 11676,
+        "commits": 7,
+        "lines": 13994,
         "path": "atlas/structure.json"
       },
       {
@@ -262,13 +292,18 @@
         "path": "codecov.yml"
       },
       {
+        "commits": 1,
+        "lines": 181,
+        "path": "fuzz/fuzz_understanding_dataset_lab.py"
+      },
+      {
         "commits": 8,
         "lines": 188,
         "path": "prompts/writer_qwen3_6_35b.txt"
       },
       {
-        "commits": 2,
-        "lines": 30,
+        "commits": 3,
+        "lines": 37,
         "path": "pyproject.toml"
       },
       {
@@ -282,8 +317,8 @@
         "path": "scripts/colab/launch.sh"
       },
       {
-        "commits": 1,
-        "lines": 1934,
+        "commits": 2,
+        "lines": 1945,
         "path": "scripts/colab/vm_udlab.py"
       },
       {
@@ -372,13 +407,13 @@
         "path": "site/tsconfig.json"
       },
       {
-        "commits": 26,
-        "lines": 481,
+        "commits": 27,
+        "lines": 523,
         "path": "src/udlab_generator/__init__.py"
       },
       {
-        "commits": 21,
-        "lines": 2144,
+        "commits": 22,
+        "lines": 2179,
         "path": "src/udlab_generator/cli.py"
       },
       {
@@ -392,13 +427,13 @@
         "path": "src/udlab_generator/diversity.py"
       },
       {
-        "commits": 6,
-        "lines": 1412,
+        "commits": 7,
+        "lines": 1415,
         "path": "src/udlab_generator/keys.py"
       },
       {
-        "commits": 3,
-        "lines": 1222,
+        "commits": 4,
+        "lines": 1255,
         "path": "src/udlab_generator/probe.py"
       },
       {
@@ -407,18 +442,18 @@
         "path": "src/udlab_generator/py.typed"
       },
       {
-        "commits": 38,
-        "lines": 16447,
+        "commits": 39,
+        "lines": 16457,
         "path": "src/udlab_generator/render.py"
       },
       {
-        "commits": 1,
-        "lines": 1265,
+        "commits": 2,
+        "lines": 1270,
         "path": "src/udlab_generator/rewrite.py"
       },
       {
-        "commits": 19,
-        "lines": 1479,
+        "commits": 20,
+        "lines": 1694,
         "path": "src/udlab_generator/sealing.py"
       },
       {
@@ -492,8 +527,8 @@
         "path": "tests/fixtures/stage5/stage5_rewrite_fixtures.json"
       },
       {
-        "commits": 4,
-        "lines": 51132,
+        "commits": 5,
+        "lines": 51136,
         "path": "tests/fixtures/stage5/stage5_run_record_mock.json"
       },
       {
@@ -532,13 +567,18 @@
         "path": "tests/test_colab_launcher.py"
       },
       {
-        "commits": 1,
-        "lines": 675,
+        "commits": 2,
+        "lines": 684,
         "path": "tests/test_constraint_table.py"
       },
       {
-        "commits": 34,
-        "lines": 14271,
+        "commits": 1,
+        "lines": 157,
+        "path": "tests/test_fuzz_corpus.py"
+      },
+      {
+        "commits": 35,
+        "lines": 14290,
         "path": "tests/test_generator.py"
       },
       {
@@ -552,23 +592,23 @@
         "path": "tests/test_stage4_shape_fault.py"
       },
       {
-        "commits": 2,
-        "lines": 998,
+        "commits": 3,
+        "lines": 1008,
         "path": "tests/test_stage4_shape_plan.py"
       },
       {
-        "commits": 5,
-        "lines": 3516,
+        "commits": 6,
+        "lines": 3523,
         "path": "tests/test_stage5_pipeline.py"
       },
       {
-        "commits": 2,
-        "lines": 1463,
+        "commits": 3,
+        "lines": 1467,
         "path": "tests/test_stage5_rewrite.py"
       },
       {
-        "commits": 2,
-        "lines": 1130,
+        "commits": 3,
+        "lines": 1132,
         "path": "tests/test_stage5_sentence_index.py"
       },
       {
@@ -577,8 +617,8 @@
         "path": "tests/test_stage5_templates.py"
       },
       {
-        "commits": 2,
-        "lines": 164,
+        "commits": 3,
+        "lines": 191,
         "path": "uv.lock"
       },
       {
@@ -592,9 +632,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-07T19:03:54.325Z",
+  "generatedAt": "2026-12-15T01:17:06.861Z",
   "generatedFrom": {
-    "commit": "3a655b92af3229c0c8d5090f6d4f1642423e3364"
+    "commit": "c9921bee369b4f53338f0a19f0c434b5fc6bad09"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -605,6 +645,48 @@
     "namesLeftOutOmitted": 0
   },
   "pairs": [
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/page.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/statistics.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/statistics.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/statistics.json",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
     {
       "a": "src/udlab_generator/__init__.py",
       "b": "src/udlab_generator/cli.py",
@@ -660,10 +742,17 @@
       "either": 35,
       "shared": 18,
       "strength": 0.514286
+    },
+    {
+      "a": "tests/fixtures/stage5/stage5_run_record_mock.json",
+      "b": "tests/test_stage5_pipeline.py",
+      "either": 6,
+      "shared": 4,
+      "strength": 0.666667
     }
   ],
   "parameters": {
-    "appliedChangesetLimit": 23,
+    "appliedChangesetLimit": 24,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -672,16 +761,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-07T09:36:35-05:00",
-    "inScopeFiles": 92,
+    "headDate": "2026-12-09T13:47:47-05:00",
+    "inScopeFiles": 96,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 54,
+    "qualifyingCommits": 56,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:36:35.000Z",
+    "since": "2026-06-12T18:47:47.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

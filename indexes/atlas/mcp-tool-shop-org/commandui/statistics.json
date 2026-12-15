@@ -84,7 +84,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "desktop",
-      "qualifyingSourceCommits": 23,
+      "qualifyingSourceCommits": 25,
       "rebaseline": null
     },
     {
@@ -121,6 +121,22 @@
       "highWater": null,
       "name": "domain",
       "qualifyingSourceCommits": 6,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     },
     {
@@ -183,7 +199,8 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
-          "desktop"
+          "desktop",
+          "fuzz"
         ]
       },
       "cohesion": null,
@@ -204,7 +221,8 @@
         "importsAndCoChanges": [],
         "importsOnly": [
           "console",
-          "desktop"
+          "desktop",
+          "fuzz"
         ]
       },
       "cohesion": 0.302013,
@@ -228,7 +246,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 3,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     },
     {
@@ -576,18 +594,23 @@
         "path": ".claude/workflows/ship-feature.md"
       },
       {
+        "commits": 1,
+        "lines": 33,
+        "path": ".github/dependabot.yml"
+      },
+      {
         "commits": 22,
-        "lines": 344,
+        "lines": 368,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 5,
-        "lines": 88,
+        "commits": 6,
+        "lines": 93,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 8,
-        "lines": 190,
+        "commits": 9,
+        "lines": 325,
         "path": ".github/workflows/release-desktop.yml"
       },
       {
@@ -596,8 +619,8 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 4,
-        "lines": 16,
+        "commits": 5,
+        "lines": 18,
         "path": ".gitignore"
       },
       {
@@ -621,13 +644,18 @@
         "path": "1.0.2}/mcp-tool-shop.CommandUI.yaml"
       },
       {
-        "commits": 5,
-        "lines": 84,
+        "commits": 7,
+        "lines": 94,
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 4,
-        "lines": 5920,
+        "commits": 1,
+        "lines": 57,
+        "path": "CONTRIBUTING.md"
+      },
+      {
+        "commits": 7,
+        "lines": 9432,
         "path": "Cargo.lock"
       },
       {
@@ -666,8 +694,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 7,
-        "lines": 268,
+        "commits": 9,
+        "lines": 270,
         "path": "README.md"
       },
       {
@@ -696,8 +724,8 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 1,
-        "lines": 21,
+        "commits": 2,
+        "lines": 27,
         "path": "apps/console/Cargo.toml"
       },
       {
@@ -706,8 +734,8 @@
         "path": "apps/console/README.md"
       },
       {
-        "commits": 12,
-        "lines": 1550,
+        "commits": 13,
+        "lines": 1552,
         "path": "apps/console/src/app.rs"
       },
       {
@@ -726,8 +754,8 @@
         "path": "apps/console/src/main.rs"
       },
       {
-        "commits": 11,
-        "lines": 2132,
+        "commits": 12,
+        "lines": 2141,
         "path": "apps/console/src/model.rs"
       },
       {
@@ -741,8 +769,8 @@
         "path": "apps/console/src/stderr_guard.rs"
       },
       {
-        "commits": 11,
-        "lines": 2208,
+        "commits": 12,
+        "lines": 2216,
         "path": "apps/console/src/ui.rs"
       },
       {
@@ -756,8 +784,8 @@
         "path": "apps/desktop/index.html"
       },
       {
-        "commits": 6,
-        "lines": 57,
+        "commits": 8,
+        "lines": 65,
         "path": "apps/desktop/package.json"
       },
       {
@@ -766,18 +794,18 @@
         "path": "apps/desktop/playwright.config.ts"
       },
       {
-        "commits": 1,
-        "lines": 5556,
+        "commits": 2,
+        "lines": 11112,
         "path": "apps/desktop/src-tauri/Cargo.lock"
       },
       {
-        "commits": 4,
-        "lines": 27,
+        "commits": 7,
+        "lines": 36,
         "path": "apps/desktop/src-tauri/Cargo.toml"
       },
       {
-        "commits": 4,
-        "lines": 198,
+        "commits": 5,
+        "lines": 355,
         "path": "apps/desktop/src-tauri/build.rs"
       },
       {
@@ -786,8 +814,8 @@
         "path": "apps/desktop/src-tauri/capabilities/main-window.json"
       },
       {
-        "commits": 3,
-        "lines": 5,
+        "commits": 4,
+        "lines": 7,
         "path": "apps/desktop/src-tauri/gen/schemas/acl-manifests.json"
       },
       {
@@ -796,13 +824,13 @@
         "path": "apps/desktop/src-tauri/gen/schemas/capabilities.json"
       },
       {
-        "commits": 3,
-        "lines": 2544,
+        "commits": 4,
+        "lines": 2958,
         "path": "apps/desktop/src-tauri/gen/schemas/desktop-schema.json"
       },
       {
-        "commits": 3,
-        "lines": 2544,
+        "commits": 4,
+        "lines": 2958,
         "path": "apps/desktop/src-tauri/gen/schemas/windows-schema.json"
       },
       {
@@ -961,8 +989,8 @@
         "path": "apps/desktop/src-tauri/src/commands/history.rs"
       },
       {
-        "commits": 6,
-        "lines": 808,
+        "commits": 7,
+        "lines": 830,
         "path": "apps/desktop/src-tauri/src/commands/ipc_tests.rs"
       },
       {
@@ -1036,8 +1064,8 @@
         "path": "apps/desktop/src-tauri/src/main.rs"
       },
       {
-        "commits": 1,
-        "lines": 96,
+        "commits": 2,
+        "lines": 105,
         "path": "apps/desktop/src-tauri/src/navigation.rs"
       },
       {
@@ -1076,13 +1104,13 @@
         "path": "apps/desktop/src-tauri/src/types/mod.rs"
       },
       {
-        "commits": 5,
-        "lines": 63,
+        "commits": 7,
+        "lines": 67,
         "path": "apps/desktop/src-tauri/tauri.conf.json"
       },
       {
-        "commits": 1,
-        "lines": 14,
+        "commits": 2,
+        "lines": 28,
         "path": "apps/desktop/src-tauri/windows-test-manifest.xml"
       },
       {
@@ -1101,8 +1129,8 @@
         "path": "apps/desktop/src/app/AppShell.runtime.test.tsx"
       },
       {
-        "commits": 3,
-        "lines": 592,
+        "commits": 5,
+        "lines": 596,
         "path": "apps/desktop/src/app/AppShell.test.tsx"
       },
       {
@@ -1136,8 +1164,8 @@
         "path": "apps/desktop/src/app/sessionWatch.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 48,
+        "commits": 3,
+        "lines": 52,
         "path": "apps/desktop/src/app/sessionWatch.ts"
       },
       {
@@ -1651,28 +1679,28 @@
         "path": "apps/desktop/vite.config.ts"
       },
       {
-        "commits": 16,
-        "lines": 493,
+        "commits": 17,
+        "lines": 552,
         "path": "atlas/README.md"
       },
       {
-        "commits": 3,
-        "lines": 68,
+        "commits": 4,
+        "lines": 72,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 16,
-        "lines": 2542,
+        "commits": 17,
+        "lines": 2948,
         "path": "atlas/page.json"
       },
       {
-        "commits": 16,
-        "lines": 8759,
+        "commits": 17,
+        "lines": 10345,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 16,
-        "lines": 17005,
+        "commits": 17,
+        "lines": 17815,
         "path": "atlas/structure.json"
       },
       {
@@ -1681,8 +1709,8 @@
         "path": "codecov.yml"
       },
       {
-        "commits": 1,
-        "lines": 14,
+        "commits": 2,
+        "lines": 17,
         "path": "crates/runtime-core/Cargo.toml"
       },
       {
@@ -1691,13 +1719,13 @@
         "path": "crates/runtime-core/src/errors.rs"
       },
       {
-        "commits": 2,
-        "lines": 234,
+        "commits": 3,
+        "lines": 235,
         "path": "crates/runtime-core/src/events.rs"
       },
       {
-        "commits": 1,
-        "lines": 30,
+        "commits": 2,
+        "lines": 31,
         "path": "crates/runtime-core/src/lib.rs"
       },
       {
@@ -1706,8 +1734,8 @@
         "path": "crates/runtime-core/src/parity.rs"
       },
       {
-        "commits": 16,
-        "lines": 4227,
+        "commits": 17,
+        "lines": 4246,
         "path": "crates/runtime-core/src/pty.rs"
       },
       {
@@ -1716,28 +1744,33 @@
         "path": "crates/runtime-core/src/services/mod.rs"
       },
       {
-        "commits": 15,
-        "lines": 4472,
+        "commits": 16,
+        "lines": 4482,
         "path": "crates/runtime-core/src/services/session_service.rs"
       },
       {
-        "commits": 12,
-        "lines": 2001,
+        "commits": 13,
+        "lines": 2011,
         "path": "crates/runtime-core/src/services/terminal_service.rs"
       },
       {
-        "commits": 9,
-        "lines": 337,
+        "commits": 10,
+        "lines": 338,
         "path": "crates/runtime-core/src/session.rs"
       },
       {
-        "commits": 8,
-        "lines": 1499,
+        "commits": 1,
+        "lines": 74,
+        "path": "crates/runtime-core/src/time.rs"
+      },
+      {
+        "commits": 9,
+        "lines": 1503,
         "path": "crates/runtime-core/tests/live_shell.rs"
       },
       {
-        "commits": 1,
-        "lines": 11,
+        "commits": 2,
+        "lines": 14,
         "path": "crates/runtime-persistence/Cargo.toml"
       },
       {
@@ -1751,13 +1784,13 @@
         "path": "crates/runtime-persistence/src/history.rs"
       },
       {
-        "commits": 1,
-        "lines": 6,
+        "commits": 2,
+        "lines": 7,
         "path": "crates/runtime-persistence/src/lib.rs"
       },
       {
-        "commits": 4,
-        "lines": 455,
+        "commits": 5,
+        "lines": 457,
         "path": "crates/runtime-persistence/src/memory.rs"
       },
       {
@@ -1771,28 +1804,33 @@
         "path": "crates/runtime-persistence/src/settings.rs"
       },
       {
+        "commits": 1,
+        "lines": 58,
+        "path": "crates/runtime-persistence/src/time.rs"
+      },
+      {
         "commits": 4,
         "lines": 184,
         "path": "crates/runtime-persistence/src/workflow.rs"
       },
       {
-        "commits": 2,
-        "lines": 14,
+        "commits": 3,
+        "lines": 17,
         "path": "crates/runtime-planner/Cargo.toml"
       },
       {
-        "commits": 8,
-        "lines": 744,
+        "commits": 9,
+        "lines": 746,
         "path": "crates/runtime-planner/src/client.rs"
       },
       {
-        "commits": 3,
-        "lines": 225,
+        "commits": 4,
+        "lines": 226,
         "path": "crates/runtime-planner/src/lib.rs"
       },
       {
-        "commits": 3,
-        "lines": 297,
+        "commits": 4,
+        "lines": 299,
         "path": "crates/runtime-planner/src/mock.rs"
       },
       {
@@ -1801,24 +1839,34 @@
         "path": "crates/runtime-planner/src/parity.rs"
       },
       {
-        "commits": 1,
-        "lines": 162,
+        "commits": 2,
+        "lines": 164,
         "path": "crates/runtime-planner/src/prompt.rs"
       },
       {
-        "commits": 1,
-        "lines": 238,
+        "commits": 2,
+        "lines": 239,
         "path": "crates/runtime-planner/src/status.rs"
       },
       {
-        "commits": 3,
-        "lines": 146,
+        "commits": 1,
+        "lines": 58,
+        "path": "crates/runtime-planner/src/time.rs"
+      },
+      {
+        "commits": 4,
+        "lines": 149,
         "path": "crates/runtime-planner/src/types.rs"
       },
       {
-        "commits": 7,
-        "lines": 1021,
+        "commits": 8,
+        "lines": 1031,
         "path": "crates/runtime-planner/src/validate.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 152,
+        "path": "crates/runtime-planner/tests/fuzz_corpus.rs"
       },
       {
         "commits": 1,
@@ -2041,8 +2089,33 @@
         "path": "docs/store-listing.md"
       },
       {
-        "commits": 7,
-        "lines": 44,
+        "commits": 1,
+        "lines": 38,
+        "path": "fuzz/Cargo.toml"
+      },
+      {
+        "commits": 1,
+        "lines": 34,
+        "path": "fuzz/fuzz_targets/fuzz_persistence_io.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 37,
+        "path": "fuzz/fuzz_targets/fuzz_prompt_and_mock.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 68,
+        "path": "fuzz/fuzz_targets/fuzz_validate_plan.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "osv-scanner.toml"
+      },
+      {
+        "commits": 9,
+        "lines": 48,
         "path": "package.json"
       },
       {
@@ -2126,9 +2199,14 @@
         "path": "packages/api-contract/vitest.config.ts"
       },
       {
-        "commits": 3,
-        "lines": 22,
+        "commits": 4,
+        "lines": 23,
         "path": "packages/domain/package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 191,
+        "path": "packages/domain/src/fuzz.test.ts"
       },
       {
         "commits": 1,
@@ -2236,8 +2314,8 @@
         "path": "packaging/check-release-version.mjs"
       },
       {
-        "commits": 4,
-        "lines": 84,
+        "commits": 6,
+        "lines": 88,
         "path": "packaging/msix/AppxManifest.xml"
       },
       {
@@ -2456,8 +2534,8 @@
         "path": "packaging/pack-msix.ps1"
       },
       {
-        "commits": 7,
-        "lines": 3919,
+        "commits": 9,
+        "lines": 4043,
         "path": "pnpm-lock.yaml"
       },
       {
@@ -2466,18 +2544,18 @@
         "path": "pnpm-workspace.yaml"
       },
       {
-        "commits": 2,
-        "lines": 28,
+        "commits": 1,
+        "lines": 26,
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 5,
-        "lines": 15400,
+        "commits": 4,
+        "lines": 8062,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 2,
-        "lines": 24,
+        "commits": 1,
+        "lines": 18,
         "path": "site/package.json"
       },
       {
@@ -2686,9 +2764,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-07T18:49:26.337Z",
+  "generatedAt": "2026-12-15T01:00:14.794Z",
   "generatedFrom": {
-    "commit": "be282ca3ff94b1cf35be6a5a20bcb0fafe520f5e"
+    "commit": "0f6c71f7a7107943a27c0436a3a22f9f47570ec2"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -2699,6 +2777,13 @@
     "namesLeftOutOmitted": 0
   },
   "pairs": [
+    {
+      "a": "CHANGELOG.md",
+      "b": "package.json",
+      "either": 8,
+      "shared": 4,
+      "strength": 0.5
+    },
     {
       "a": "apps/console/src/app.rs",
       "b": "apps/console/src/input.rs",
@@ -2740,6 +2825,13 @@
       "either": 10,
       "shared": 9,
       "strength": 0.9
+    },
+    {
+      "a": "apps/desktop/package.json",
+      "b": "package.json",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
     },
     {
       "a": "apps/desktop/src/components/HistoryDrawer.tsx",
@@ -2856,9 +2948,9 @@
     {
       "a": "package.json",
       "b": "pnpm-lock.yaml",
-      "either": 6,
-      "shared": 4,
-      "strength": 0.666667
+      "either": 8,
+      "shared": 5,
+      "strength": 0.625
     }
   ],
   "parameters": {
@@ -2871,16 +2963,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-07T09:44:56-05:00",
-    "inScopeFiles": 471,
+    "headDate": "2026-12-09T14:20:55-05:00",
+    "inScopeFiles": 481,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 78,
+    "qualifyingCommits": 80,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:44:56.000Z",
+    "since": "2026-06-12T19:20:55.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

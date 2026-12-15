@@ -1,27 +1,28 @@
 # roll: how it works
 
-Mapped at 2026-12-07 from commit 2733273 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit f6fdd13 by Atlas 1.29.0.
 
 ## What this is
 
-8 parts, mostly TypeScript (58 files), Rust (24), CSS (2), Astro (1) and JavaScript (1). Work enters through 9 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run roll, roll-bridge and roll-mcp. People import @mcptoolshop/roll. roll is a command built from crates/roll-cli (nothing ships it).
+9 parts, mostly TypeScript (60 files), Rust (27), CSS (2), Astro (1) and JavaScript (1). Work enters through 11 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run roll, roll-bridge and roll-mcp. People import @mcptoolshop/roll. fuzz_parse_eval, fuzz_receipt_verify and roll are commands built from crates/roll-cli and fuzz (nothing ships them).
 
-## What changed since 2026-12-06 (a3af380)
+## What changed since 2026-12-08 (fd39785)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`53 13 * * 3`), Wednesday at 13:53 UTC; or by hand. It runs no file this map can see.
-- 1 file added and 2 changed content, across 2 parts.
+Nothing structural changed since 2026-12-08; 1 file added and 9 changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push touching 15 paths; or by hand. Runs crates/roll-cli/src/main.rs, src/bin.ts, crates/roll-cli/tests/ and 37 more; builds src/; checks crates/roll-cli/src/lib.rs and crates/roll-core/src/lib.rs.
+1. **CI.** On a pull request; on a push touching 15 paths; or by hand. Runs crates/roll-cli/src/main.rs, src/bin.ts, crates/roll-cli/tests/ and 40 more; builds src/; checks crates/roll-cli/src/lib.rs and crates/roll-core/src/lib.rs.
 2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs tests/; builds src/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`53 13 * * 3`), Wednesday at 13:53 UTC; or by hand. Runs no file this map can see.
-5. **roll** (a command built from crates/roll-cli, which nothing ships, from crates/roll-cli/Cargo.toml). Runs crates/roll-cli/src/main.rs.
-6. **@mcptoolshop/roll** (the package people import). Loads src/index.ts, src/bridge/handler.ts and src/tables/engine.ts.
-7. **roll** (a command people run, from package.json). Runs src/bin.ts.
-8. **roll-bridge** (a command people run). Runs src/bridge/server.ts.
-9. **roll-mcp** (a command people run). Runs src/mcp/server.ts.
+5. **fuzz_parse_eval** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_parse_eval.rs.
+6. **fuzz_receipt_verify** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_receipt_verify.rs.
+7. **roll** (a command built from crates/roll-cli, which nothing ships, from crates/roll-cli/Cargo.toml). Runs crates/roll-cli/src/main.rs.
+8. **@mcptoolshop/roll** (the package people import). Loads src/index.ts, src/bridge/handler.ts and src/tables/engine.ts.
+9. **roll** (a command people run, from package.json). Runs src/bin.ts.
+10. **roll-bridge** (a command people run). Runs src/bridge/server.ts.
+11. **roll-mcp** (a command people run). Runs src/mcp/server.ts.
 
 ## What happens through CI
 
@@ -34,11 +35,15 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Release** runs tests/, builds src/, publishes to npm, and creates a GitHub release.
+**Release** runs tests/, builds src/, uploads dist-tarballs/* and files named at run time to the release, and publishes to npm and creates a GitHub release (on a run by hand, only with dry_run false).
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
+
+**fuzz_parse_eval** (a command built from fuzz, which nothing ships) runs fuzz/fuzz_targets/fuzz_parse_eval.rs and reaches roll-core.
+
+**fuzz_receipt_verify** (a command built from fuzz, which nothing ships) runs fuzz/fuzz_targets/fuzz_receipt_verify.rs and reaches roll-core.
 
 **roll** (a command built from crates/roll-cli, which nothing ships, from crates/roll-cli/Cargo.toml) runs crates/roll-cli/src/main.rs and reaches roll-core.
 
@@ -52,18 +57,19 @@ CI writes nothing this map can see.
 
 ## What breaks what
 
-- **roll-core** is imported by 1 part (roll-cli) and sits on the path of 2 doors.
+- **roll-core** is imported by 2 parts (fuzz, roll-cli) and sits on the path of 4 doors.
 - **src** is imported only from tests, by 1 part (tests), and sits on the path of 6 doors.
+- **fuzz** is imported by no other part and sits on the path of 2 doors.
 - **roll-cli** is imported by no other part and sits on the path of 2 doors.
 - **tests** is imported by no other part and sits on the path of 2 doors.
 
 ## What tends to change together
 
-- **crates/roll-core/src/ast.rs** and **crates/roll-core/src/error.rs** changed together in 5 of 5 commits, inside the roll-core part.
+- **crates/roll-core/src/ast.rs** and **crates/roll-core/src/error.rs** changed together in 6 of 6 commits, inside the roll-core part.
 - **crates/roll-core/src/analyze.rs** and **crates/roll-core/tests/analyzer.rs** changed together in 7 of 8 commits, inside the roll-core part.
+- **crates/roll-core/src/lib.rs** and **crates/roll-core/tests/properties.rs** changed together in 7 of 8 commits, inside the roll-core part.
 - **src/bin.ts** and **src/mcp/server.ts** changed together in 7 of 8 commits, inside the src part.
-- **crates/roll-core/src/lib.rs** and **crates/roll-core/tests/properties.rs** changed together in 6 of 7 commits, inside the roll-core part.
-- **src/bridge/handler.ts** and **src/mcp/server.ts** changed together in 6 of 7 commits, inside the src part.
+- **crates/roll-core/src/ast.rs** and **crates/roll-core/tests/properties.rs** changed together in 6 of 7 commits, inside the roll-core part.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
@@ -71,7 +77,7 @@ Window: 180 days; a pair counts from 3 shared commits, since 0 source files reac
 
 ## What no test touches
 
-Every code part is imported by at least one test.
+- **fuzz** is imported by no test.
 
 ## Written but never read
 

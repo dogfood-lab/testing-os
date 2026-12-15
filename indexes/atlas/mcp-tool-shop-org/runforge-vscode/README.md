@@ -1,29 +1,27 @@
 # runforge-vscode: how it works
 
-Mapped at 2026-12-07 from commit 224d686 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit c532195 by Atlas 1.29.0.
 
 ## What this is
 
-10 parts, mostly TypeScript (90 files), Python (45), JavaScript (4), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.
+10 parts, mostly TypeScript (91 files), Python (47), JavaScript (4), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.
 
-## What changed since 2026-12-06 (a1d1584)
+## What changed since 2026-12-08 (224d686)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`13 13 * * 3`), Wednesday at 13:13 UTC; or by hand. It runs no file this map can see.
-- 1 file added and 5 changed content, across 2 parts.
+Nothing structural changed since 2026-12-08; 10 files changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 13 paths; or by hand. Runs test/browse-runs.test.ts, test/cancel-state-machine.test.ts, test/cancelled-marker-reader.test.ts and 50 more; builds test/extension-host/; checks src/extension.ts.
-2. **Build and Release.** When a tag matching `v*` is pushed; or by hand. Runs test/browse-runs.test.ts, test/cancel-state-machine.test.ts, test/cancelled-marker-reader.test.ts and 50 more; checks src/extension.ts.
+1. **CI.** On a pull request to main; on a push to main touching 15 paths; or by hand. Runs python/ml_runner/, test/browse-runs.test.ts, test/cancel-state-machine.test.ts and 52 more; builds test/extension-host/; checks src/extension.ts and src/.
+2. **Build and Release.** When a tag matching `v*` is pushed; or by hand. Runs test/browse-runs.test.ts, test/cancel-state-machine.test.ts, test/cancelled-marker-reader.test.ts and 51 more; checks src/extension.ts and src/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`13 13 * * 3`), Wednesday at 13:13 UTC; or by hand. Runs no file this map can see.
 5. **runforge** (the extension people install from the VS Code Marketplace). Loads src/extension.ts.
 
 ## What happens through CI
 
-1. The workflow runs 53 files in test; it builds test/extension-host/ in test; it checks src/extension.ts in src.
-2. That reaches python (18 files).
-3. It uploads coverage to Codecov.
+1. The workflow runs python/ml_runner/ in python and 54 files in test; it builds test/extension-host/ in test; it checks src/extension.ts and src/ in src.
+2. It uploads coverage to Codecov.
 
 ## Who reads the results
 
@@ -31,7 +29,7 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Build and Release** runs test/browse-runs.test.ts, test/cancel-state-machine.test.ts, test/cancelled-marker-reader.test.ts and 50 more, checks src/extension.ts, reaches python, creates a GitHub release and uploads SHA256SUMS.txt and files named at run time to the release on a tag push, and publishes to the VS Code Marketplace when run by hand.
+**Build and Release** runs test/browse-runs.test.ts, test/cancel-state-machine.test.ts, test/cancelled-marker-reader.test.ts and 51 more, checks src/extension.ts and src/, reaches python, creates a GitHub release on a tag push, and publishes to the VS Code Marketplace when run by hand.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
@@ -56,8 +54,6 @@ Window: 180 days; a pair counts from 3 shared commits, since 0 source files reac
 
 - **eslint-rules** is imported by no test.
 
-23 test files run in no workflow: python/ml_runner/test_artifact_inspect.py, python/ml_runner/test_cancellation_marker.py, python/ml_runner/test_csv_actionability.py and 20 more.
-
 ## Written but never read
 
 No place this map can see is written, so none goes unread.
@@ -76,11 +72,11 @@ People write .github/, docs/, the repository root and site/. The data in assets/
 
 ## Where to start
 
-src/extension.ts → src/runner/run-manager.ts → src/runner/python-runner.ts → src/types.ts
+.github/workflows/ci.yml → src/observability/browse-runs-command.ts → src/observability/fs-safe.ts → src/types.ts
 
-Read those in order to follow one activation of runforge end to end. This path follows runforge (the extension people install from the VS Code Marketplace) from its entry, since CI runs only tests and checks, and builds test/extension-host/.
+Read those in order to follow one pull request end to end.
 
-Beside the path, src/runner/run-manager.ts also calls src/runner/gpu-probe.ts, src/presets/registry.ts, src/workspace/run-folder.ts, src/workspace/index-manager.ts and 1 more file.
+Beside the path, src/observability/browse-runs-command.ts also calls src/observability/orphan-markers.ts, src/observability/render/run-summary.ts, src/observability/open-summary.ts, src/observability/render/diagnostics-summary.ts and 1 more file.
 
 ## What this map cannot see
 

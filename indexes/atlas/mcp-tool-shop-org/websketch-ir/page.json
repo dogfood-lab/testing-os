@@ -26,42 +26,35 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
       "changed": 0,
       "moved": 0,
-      "parts": 1,
+      "parts": 0,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 2 * * 6`), Saturday at 02:37 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added, across 1 part.",
+        "sentence": "Nothing structural changed since 2026-12-09; no file changed.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "dd8cb99bcd93e4fdf7206122a2a9c0c81690c9d6",
-      "generatedAt": "2026-12-05T18:24:26.129Z"
+      "commit": "a94c868efa837a8cb32f8e0478a4952628f7879e",
+      "generatedAt": "2026-12-09T00:32:36.897Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "e27c103963c18ffd29f51059225af0a7e91730ed",
+  "commit": "283c75c0a3e9cae0e94e972420c358c909952b0d",
   "defaultBranch": "main",
-  "derived": "6 parts, mostly TypeScript (46 files), CSS (2), JavaScript (2) and Astro (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People import @mcptoolshop/websketch-ir.",
+  "derived": "6 parts, mostly TypeScript (47 files), CSS (2), JavaScript (2) and Astro (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People import @mcptoolshop/websketch-ir.",
   "doors": [
     {
       "builds": [
@@ -84,7 +77,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 31
+          "files": 32
         }
       ],
       "runs": [
@@ -94,6 +87,7 @@
         "tests/errors.test.ts",
         "tests/feature-pass.test.ts",
         "tests/fingerprint.test.ts",
+        "tests/fuzz.property.test.ts",
         "tests/handlers.test.ts",
         "tests/hash-naming.test.ts",
         "tests/hash-unit.test.ts",
@@ -117,8 +111,8 @@
         "tests/validation.test.ts",
         "tests/version.test.ts"
       ],
-      "runsCount": 28,
-      "runsMore": 25,
+      "runsCount": 29,
+      "runsMore": 26,
       "sends": [
         "uploads coverage to Codecov",
         "scans for secrets with TruffleHog"
@@ -151,7 +145,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 31
+          "files": 32
         }
       ],
       "runs": [
@@ -161,6 +155,7 @@
         "tests/errors.test.ts",
         "tests/feature-pass.test.ts",
         "tests/fingerprint.test.ts",
+        "tests/fuzz.property.test.ts",
         "tests/handlers.test.ts",
         "tests/hash-naming.test.ts",
         "tests/hash-unit.test.ts",
@@ -184,8 +179,8 @@
         "tests/validation.test.ts",
         "tests/version.test.ts"
       ],
-      "runsCount": 28,
-      "runsMore": 25,
+      "runsCount": 29,
+      "runsMore": 26,
       "sends": [
         "publishes to npm",
         "creates a GitHub release"
@@ -291,9 +286,9 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T19:04:04.879Z",
+  "generatedAt": "2026-12-15T01:17:19.597Z",
   "limits": [
     "1 read goes to a path its caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
@@ -329,9 +324,9 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 33,
+  "testFiles": 34,
   "testedBy": {
-    "src": 31
+    "src": 32
   },
   "testedCodeParts": 1,
   "unnamedWrites": 0,

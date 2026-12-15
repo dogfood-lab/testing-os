@@ -42,7 +42,9 @@
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
-        "importsOnly": []
+        "importsOnly": [
+          "test"
+        ]
       },
       "cohesion": null,
       "cohesionDropped": false,
@@ -90,14 +92,16 @@
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
-        "importsOnly": []
+        "importsOnly": [
+          "test"
+        ]
       },
       "cohesion": null,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -113,7 +117,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "test",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     }
   ],
@@ -122,8 +126,18 @@
     "files": [
       {
         "commits": 1,
-        "lines": 24,
+        "lines": 31,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 2,
+        "lines": 37,
         "path": ".github/workflows/atlas.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 81,
+        "path": ".github/workflows/ci.yml"
       },
       {
         "commits": 1,
@@ -131,8 +145,8 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 1,
-        "lines": 11,
+        "commits": 2,
+        "lines": 13,
         "path": ".gitignore"
       },
       {
@@ -142,42 +156,47 @@
       },
       {
         "commits": 1,
+        "lines": 51,
+        "path": "CONTRIBUTING.md"
+      },
+      {
+        "commits": 1,
         "lines": 21,
         "path": "LICENSE"
       },
       {
-        "commits": 2,
-        "lines": 58,
+        "commits": 4,
+        "lines": 60,
         "path": "README.md"
       },
       {
-        "commits": 1,
-        "lines": 36,
+        "commits": 2,
+        "lines": 74,
         "path": "SECURITY.md"
       },
       {
-        "commits": 2,
-        "lines": 90,
+        "commits": 3,
+        "lines": 144,
         "path": "atlas/README.md"
       },
       {
-        "commits": 2,
-        "lines": 30,
+        "commits": 3,
+        "lines": 32,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 2,
-        "lines": 178,
+        "commits": 3,
+        "lines": 415,
         "path": "atlas/page.json"
       },
       {
-        "commits": 2,
-        "lines": 381,
+        "commits": 3,
+        "lines": 428,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 2,
-        "lines": 689,
+        "commits": 3,
+        "lines": 1942,
         "path": "atlas/structure.json"
       },
       {
@@ -186,48 +205,68 @@
         "path": "docs/design.md"
       },
       {
-        "commits": 4,
-        "lines": 1325,
+        "commits": 1,
+        "lines": 59,
+        "path": "fuzz/fuzz_jury.py"
+      },
+      {
+        "commits": 1,
+        "lines": 100,
+        "path": "fuzz/fuzz_placement.py"
+      },
+      {
+        "commits": 1,
+        "lines": 70,
+        "path": "fuzz/fuzz_posesolve.py"
+      },
+      {
+        "commits": 5,
+        "lines": 2549,
         "path": "package-lock.json"
       },
       {
-        "commits": 2,
-        "lines": 29,
+        "commits": 3,
+        "lines": 64,
         "path": "package.json"
       },
       {
-        "commits": 2,
-        "lines": 298,
+        "commits": 3,
+        "lines": 395,
         "path": "pipeline/apply_placement.py"
       },
       {
-        "commits": 1,
-        "lines": 60,
+        "commits": 2,
+        "lines": 187,
         "path": "pipeline/bones.py"
       },
       {
-        "commits": 1,
-        "lines": 88,
+        "commits": 2,
+        "lines": 240,
         "path": "pipeline/clean_skin.py"
       },
       {
-        "commits": 1,
-        "lines": 57,
+        "commits": 2,
+        "lines": 177,
         "path": "pipeline/decimate.py"
       },
       {
-        "commits": 1,
-        "lines": 69,
+        "commits": 2,
+        "lines": 229,
         "path": "pipeline/jury.py"
       },
       {
-        "commits": 1,
-        "lines": 97,
+        "commits": 2,
+        "lines": 313,
         "path": "pipeline/posesolve.py"
       },
       {
         "commits": 1,
-        "lines": 87,
+        "lines": 368,
+        "path": "pipeline/pure_helpers.py"
+      },
+      {
+        "commits": 2,
+        "lines": 264,
         "path": "pipeline/turntable.py"
       },
       {
@@ -266,13 +305,13 @@
         "path": "poses/strike.json"
       },
       {
-        "commits": 1,
-        "lines": 28,
+        "commits": 2,
+        "lines": 92,
         "path": "src/config.ts"
       },
       {
-        "commits": 2,
-        "lines": 259,
+        "commits": 3,
+        "lines": 500,
         "path": "src/index.ts"
       },
       {
@@ -282,13 +321,53 @@
       },
       {
         "commits": 1,
+        "lines": 538,
+        "path": "src/server.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 303,
+        "path": "src/validators.ts"
+      },
+      {
+        "commits": 1,
         "lines": 132,
         "path": "test/server.test.js"
+      },
+      {
+        "commits": 1,
+        "lines": 167,
+        "path": "tests/property.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 125,
+        "path": "tests/test_fuzz_corpus.py"
+      },
+      {
+        "commits": 1,
+        "lines": 212,
+        "path": "tests/test_pipeline.py"
+      },
+      {
+        "commits": 1,
+        "lines": 231,
+        "path": "tests/validators.test.ts"
       },
       {
         "commits": 2,
         "lines": 19,
         "path": "tsconfig.json"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "tsconfig.test.json"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "vitest.config.ts"
       }
     ]
   },
@@ -296,9 +375,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-07T19:02:01.205Z",
+  "generatedAt": "2026-12-15T01:14:35.460Z",
   "generatedFrom": {
-    "commit": "5e5e15bc2e319d19abcafb62fa2e66569d3cf3a5"
+    "commit": "7f41f000f4fef49a183262bf58de978ff0b160ff"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -310,7 +389,7 @@
   },
   "pairs": [],
   "parameters": {
-    "appliedChangesetLimit": 8.5,
+    "appliedChangesetLimit": 12.25,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -319,16 +398,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-07T09:36:20-05:00",
-    "inScopeFiles": 34,
+    "headDate": "2026-12-08T18:19:31-05:00",
+    "inScopeFiles": 49,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 7,
+    "qualifyingCommits": 9,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:36:20.000Z",
+    "since": "2026-06-11T23:19:31.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

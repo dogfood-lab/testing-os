@@ -1,20 +1,24 @@
 # taste-engine: how it works
 
-Mapped at 2026-12-07 from commit 6e1633b by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 1504b79 by Atlas 1.29.0.
 
 ## What this is
 
-11 parts, mostly TypeScript (144 files), shell (7), JavaScript (3), CSS (2), Astro (1) and HTML (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run taste.
+11 parts, mostly TypeScript (145 files), shell (7), JavaScript (3), CSS (2), Astro (1) and HTML (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run taste.
 
 ## What changed since 2026-12-05 (4bef1b0)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 13 * * 3`), Wednesday at 13:37 UTC; or by hand. It runs no file this map can see.
-- 1 file added, across 1 part.
+- CI's push trigger now also names `.github/workflows/**` and no longer names `.github/workflows/ci.yml`.
+- Release now also starts when a tag matching `v*` is pushed.
+- Release no longer starts when a release is published.
+- And 1 more change to a door.
+- CHANGELOG.md is now read by .github/workflows/release.yml.
+- 4 files added and 15 changed content, across 4 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs test/; builds src/.
-2. **Release.** When a release is published; or by hand. Runs test/; builds src/.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs test/; builds src/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 13 * * 3`), Wednesday at 13:37 UTC; or by hand. Runs no file this map can see.
 5. **taste** (a command people run). Runs src/cli/index.ts.
@@ -30,7 +34,7 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Release** runs test/, builds src/, and publishes to npm.
+**Release** runs test/, builds src/, uploads dist-tarballs/* and files named at run time to the release, and publishes to npm and creates a GitHub release (on a run by hand, only with dry_run false).
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 

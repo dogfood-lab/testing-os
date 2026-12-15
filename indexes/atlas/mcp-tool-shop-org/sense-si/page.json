@@ -38,9 +38,12 @@
       "doors": 1,
       "importedBy": [
         "ears",
+        "fuzz",
         "tools"
       ],
-      "importedByTests": [],
+      "importedByTests": [
+        "tests"
+      ],
       "kind": "part",
       "name": "decisions",
       "partLabel": "decisions"
@@ -48,17 +51,24 @@
     {
       "doors": 1,
       "importedBy": [
+        "fuzz",
         "tools"
       ],
-      "importedByTests": [],
+      "importedByTests": [
+        "tests"
+      ],
       "kind": "part",
       "name": "ears",
       "partLabel": "ears"
     },
     {
       "doors": 2,
-      "importedBy": [],
-      "importedByTests": [],
+      "importedBy": [
+        "fuzz"
+      ],
+      "importedByTests": [
+        "tests"
+      ],
       "kind": "part",
       "name": "eyes",
       "partLabel": "eyes"
@@ -73,51 +83,61 @@
       "kind": "part",
       "name": "tools",
       "partLabel": "tools"
+    },
+    {
+      "doors": 1,
+      "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "fuzz",
+      "partLabel": "fuzz"
     }
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 0,
       "assigned": 0,
-      "changed": 2,
+      "changed": 1,
       "moved": 0,
-      "parts": 3,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 21 * * 5`), Friday at 21:41 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "2 files added and 2 changed content, across 3 parts.",
+        "sentence": "Nothing structural changed since 2026-12-08; 1 file changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "514d579ee042b987303b7b1a2ca8d5f69120cada",
-      "generatedAt": "2026-12-05T19:24:03.332Z"
+      "commit": "9980ba08621de4b4f51bec9d8a1e2cedd9516d1d",
+      "generatedAt": "2026-12-08T11:36:22.256Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
+    "1 file changed together with its own test, as expected.",
     "Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
-  "changesTogetherWithTests": 0,
-  "commit": "9980ba08621de4b4f51bec9d8a1e2cedd9516d1d",
+  "changesTogetherWithTests": 1,
+  "commit": "78ac3f6b26ca11cb8310e7dfd93ed6f7a02254f7",
   "defaultBranch": "main",
-  "derived": "7 parts, mostly Python (29 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 3 doors; the busiest is CI, which reaches 4 parts. People run ai-eyes.",
+  "derived": "9 parts, mostly Python (32 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 3 doors; the busiest is CI, which reaches 6 parts. People run ai-eyes.",
   "doors": [
     {
-      "checks": [],
-      "checksCount": 0,
-      "checksMore": 0,
+      "checks": [
+        "fuzz/",
+        "packages/decisions/",
+        "packages/ears/",
+        "packages/eyes/src/",
+        "tools/"
+      ],
+      "checksCount": 5,
+      "checksMore": 7,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [],
@@ -132,12 +152,22 @@
         {
           "boundary": "ears",
           "depth": 0,
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "eyes",
           "depth": 0,
-          "files": 12
+          "files": 13
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 2
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 1
         },
         {
           "boundary": "tools",
@@ -149,17 +179,18 @@
         "tools/coverage_bar.py",
         "packages/decisions/tests/",
         "packages/ears/tests/",
-        "packages/eyes/tests/"
+        "packages/eyes/tests/",
+        "tests/"
       ],
-      "runsCount": 4,
-      "runsMore": 9,
+      "runsCount": 5,
+      "runsMore": 10,
       "sends": [
         "uploads coverage to Codecov"
       ],
       "stages": [],
       "triggers": [
         "on a pull request",
-        "on a push to main touching 5 paths",
+        "on a push to main touching 8 paths",
         "or by hand"
       ]
     },
@@ -233,6 +264,21 @@
       "to": "tools"
     },
     {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "decisions"
+    },
+    {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "ears"
+    },
+    {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "eyes"
+    },
+    {
       "from": "tools",
       "fromTests": false,
       "to": "decisions"
@@ -243,7 +289,7 @@
       "to": "ears"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [
     {
       "block": true,
@@ -265,7 +311,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T19:00:12.345Z",
+  "generatedAt": "2026-12-15T01:12:34.000Z",
   "limits": [
     "6 reads use paths built at run time and are not named here.",
     "3 writes and 11 reads go to a path their caller passes, not to this repository.",
@@ -278,10 +324,12 @@
     "docs": "docs",
     "ears": "ears",
     "eyes": "eyes",
+    "fuzz": "fuzz",
     "root": "the repository root",
+    "tests": "tests",
     "tools": "tools"
   },
-  "parts": 7,
+  "parts": 9,
   "readers": [],
   "repo": "mcp-tool-shop-org/sense-si",
   "sequences": [],
@@ -290,14 +338,14 @@
     "packages/eyes/src/ai_eyes_mcp/server.py",
     "packages/eyes/src/ai_eyes_mcp/engine.py"
   ],
-  "startReason": "This path follows ai-eyes (a command people run) from its entry, since CI runs only tests and scripts that import no code here.",
+  "startReason": "This path follows ai-eyes (a command people run) from its entry, since CI runs only tests, scripts that import no code here and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 34,
+  "testFiles": 35,
   "testedBy": {
-    "decisions": 5,
-    "ears": 4,
-    "eyes": 9,
+    "decisions": 6,
+    "ears": 5,
+    "eyes": 10,
     "tools": 3
   },
   "testedCodeParts": 4,

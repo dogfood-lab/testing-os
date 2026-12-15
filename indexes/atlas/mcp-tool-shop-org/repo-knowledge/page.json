@@ -38,39 +38,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 0,
       "assigned": 0,
-      "changed": 5,
+      "changed": 0,
       "moved": 0,
-      "parts": 4,
+      "parts": 0,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 20 * * 2`), Tuesday at 20:29 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "2 files added and 5 changed content, across 4 parts.",
+        "sentence": "Nothing structural changed since 2026-12-13; no file changed.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "bc6fa17110e31c9c1273419f697aba1d5d7aa240",
-      "generatedAt": "2026-12-05T19:23:12.255Z"
+      "commit": "12c13dc72280bc4ca0a0a8d5372e6cf02a703cc5",
+      "generatedAt": "2026-12-13T21:35:16.480Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
       "a": "src/mcp/server.ts",
       "b": "test/mcp-server.test.ts",
-      "either": 6,
+      "either": 7,
       "partLabels": [
         "src",
         "test"
@@ -84,23 +77,8 @@
     },
     {
       "a": "src/db/init.ts",
-      "b": "test/mcp-server.test.ts",
-      "either": 6,
-      "partLabels": [
-        "src",
-        "test"
-      ],
-      "parts": [
-        "src",
-        "test"
-      ],
-      "relation": "b-imports-a",
-      "shared": 4
-    },
-    {
-      "a": "src/db/init.ts",
       "b": "src/mcp/server.ts",
-      "either": 7,
+      "either": 8,
       "partLabels": [
         "src",
         "src"
@@ -110,12 +88,27 @@
         "src"
       ],
       "relation": "inside",
+      "shared": 5
+    },
+    {
+      "a": "src/db/init.ts",
+      "b": "test/mcp-server.test.ts",
+      "either": 7,
+      "partLabels": [
+        "src",
+        "test"
+      ],
+      "parts": [
+        "src",
+        "test"
+      ],
+      "relation": "b-imports-a",
       "shared": 4
     },
     {
       "a": "src/cli.ts",
       "b": "src/db/init.ts",
-      "either": 10,
+      "either": 12,
       "partLabels": [
         "src",
         "src"
@@ -125,22 +118,7 @@
         "src"
       ],
       "relation": "inside",
-      "shared": 5
-    },
-    {
-      "a": "src/cli.ts",
-      "b": "test/mcp-server.test.ts",
-      "either": 10,
-      "partLabels": [
-        "src",
-        "test"
-      ],
-      "parts": [
-        "src",
-        "test"
-      ],
-      "relation": "b-imports-a",
-      "shared": 5
+      "shared": 6
     }
   ],
   "changesTogetherNote": [
@@ -148,9 +126,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "6e2792ba8cbc80ac8bc1e7af5192df8b0a17ff27",
+  "commit": "9a9eea6feb2b8650d359abad2219c8eef92283d8",
   "defaultBranch": "main",
-  "derived": "11 parts, mostly Markdown (646 files); code in TypeScript (85), JavaScript (10), CSS (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run rk. People import @mcptoolshop/repo-knowledge.",
+  "derived": "11 parts, mostly Markdown (647 files); code in TypeScript (88), JavaScript (10), CSS (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run rk. People import @mcptoolshop/repo-knowledge.",
   "doors": [
     {
       "builds": [
@@ -177,12 +155,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 32
+          "files": 33
         },
         {
           "boundary": "test",
           "depth": 0,
-          "files": 49
+          "files": 51
         }
       ],
       "runs": [
@@ -227,12 +205,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 32
+          "files": 33
         },
         {
           "boundary": "test",
           "depth": 0,
-          "files": 49
+          "files": 51
         }
       ],
       "runs": [
@@ -242,9 +220,10 @@
         "test/"
       ],
       "runsCount": 4,
-      "runsMore": 49,
+      "runsMore": 51,
       "sends": [
-        "publishes to npm, creates a GitHub release, and uploads sbom.json to the release, on a tag push"
+        "uploads dist-tarballs/* and files named at run time to the release",
+        "publishes to npm and creates a GitHub release (on a run by hand, only with dry_run false)"
       ],
       "stages": [],
       "triggers": [
@@ -322,7 +301,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 32
+          "files": 33
         }
       ],
       "runs": [
@@ -353,7 +332,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 32
+          "files": 33
         }
       ],
       "runs": [
@@ -376,7 +355,7 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [
     {
       "place": "AUDIT-WORKLIST.md",
@@ -409,13 +388,13 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T18:57:47.159Z",
+  "generatedAt": "2026-12-15T01:09:41.461Z",
   "limits": [
-    "1 import could not be resolved: `src/mcp/server.ts` imports `zod`, which is not declared.",
+    "2 imports could not be resolved: `src/cli.ts` imports a path built at run time; `src/mcp/server.ts` imports `zod`, which is not declared.",
     "3 writes and 15 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
     "2 writes and 77 reads go to a path their caller passes, not to this repository.",
-    "4 writes and 13 reads go to the directory the command is run in (CHANGELOG.md, LICENSE, README.md and 5 more places), not to this repository.",
+    "4 writes and 14 reads go to the directory the command is run in (CHANGELOG.md, CONTRIBUTING.md, LICENSE and 6 more places), not to this repository.",
     "1 command is built at run time and not followed.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
@@ -446,10 +425,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 56,
+  "testFiles": 58,
   "testedBy": {
     "scripts": 0,
-    "src": 49
+    "src": 51
   },
   "testedCodeParts": 2,
   "unnamedWrites": 3,

@@ -62,11 +62,11 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 2,
       "assigned": 0,
-      "changed": 7,
+      "changed": 32,
       "moved": 0,
-      "parts": 2,
+      "parts": 6,
       "removed": 0,
       "unassigned": 0
     },
@@ -80,6 +80,14 @@
       },
       {
         "kind": "door",
+        "sentence": "ci now also runs test/fuzz.property.test.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "test/fuzz.property.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
         "sentence": "codeql's push trigger now also names `**/*.md` and `LICENSE`.",
         "subjects": [
           ".github/workflows/codeql.yml"
@@ -87,19 +95,12 @@
       },
       {
         "kind": "door",
-        "sentence": "pack-smoke's push trigger now also names `**/*.md` and `LICENSE`.",
-        "subjects": [
-          ".github/workflows/pack-smoke.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 2 more changes to doors.",
+        "sentence": "And 4 more changes to doors.",
         "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "1 file added and 7 changed content, across 2 parts.",
+        "sentence": "2 files added and 32 changed content, across 6 parts.",
         "subjects": []
       }
     ],
@@ -111,12 +112,12 @@
   },
   "changesTogether": [],
   "changesTogetherNote": [
-    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "f22229cbf86d914684ebb219586805f53aec81a7",
+  "commit": "a32551251e65860e6eb050760d90c843bb263731",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly JSON data (242 files); code in TypeScript (148), Python (5), JavaScript (4), CSS (2) and Astro (1). Work enters through 8 doors; ci and Release each reach 3 parts, and ci is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run bp. People import @mcptoolshop/backprop-trace.",
+  "derived": "10 parts, mostly JSON data (242 files); code in TypeScript (149), Python (5), JavaScript (4), CSS (2) and Astro (1). Work enters through 8 doors; ci and Release each reach 3 parts, and ci is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run bp. People import @mcptoolshop/backprop-trace.",
   "doors": [
     {
       "builds": [
@@ -147,7 +148,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 106
+          "files": 107
         }
       ],
       "runs": [
@@ -183,6 +184,7 @@
         "test/extract.test.ts",
         "test/format.policy.test.ts",
         "test/format.property.test.ts",
+        "test/fuzz.property.test.ts",
         "test/general-engine.test.ts",
         "test/hash.general-receipt.test.ts",
         "test/hash.test.ts",
@@ -192,157 +194,6 @@
         "test/import-pytorch-adam.test.ts",
         "test/import-pytorch-batched.test.ts",
         "test/import-pytorch-helper.test.ts",
-        "test/import-pytorch-momentum.test.ts",
-        "test/import-pytorch-multi-step.test.ts",
-        "test/import-pytorch.test.ts",
-        "test/import-tensorflow.test.ts",
-        "test/import.humanization.test.ts",
-        "test/import.sidecar-bounds.test.ts",
-        "test/iris.engine.test.ts",
-        "test/mazur.engine.test.ts",
-        "test/multi-step.test.ts",
-        "test/pack-install-smoke.presence.test.ts",
-        "test/parse.test.ts",
-        "test/per-neuron-bias.engine.test.ts",
-        "test/published-claims.test.ts",
-        "test/reconcile.bad-adam.test.ts",
-        "test/reconcile.bad-backprop-sum.test.ts",
-        "test/reconcile.bad-batch.test.ts",
-        "test/reconcile.bad-bias-gradient.test.ts",
-        "test/reconcile.bad-bias-mode-mismatch.test.ts",
-        "test/reconcile.bad-bias-params-after.test.ts",
-        "test/reconcile.bad-bias-provenance.test.ts",
-        "test/reconcile.bad-bias-sharing-mismatch.test.ts",
-        "test/reconcile.bad-bias-update-value.test.ts",
-        "test/reconcile.bad-bias-weight-after.test.ts",
-        "test/reconcile.bad-ce-per-output.test.ts",
-        "test/reconcile.bad-contribution.test.ts",
-        "test/reconcile.bad-dual-form.test.ts",
-        "test/reconcile.bad-external.test.ts",
-        "test/reconcile.bad-forward-unit-dropped.test.ts",
-        "test/reconcile.bad-gradient.cli.test.ts",
-        "test/reconcile.bad-gradient.test.ts",
-        "test/reconcile.bad-hidden-signal.test.ts",
-        "test/reconcile.bad-jax.test.ts",
-        "test/reconcile.bad-kind-vs-role.test.ts",
-        "test/reconcile.bad-loss-total.test.ts",
-        "test/reconcile.bad-momentum.test.ts",
-        "test/reconcile.bad-multi-step-external.test.ts",
-        "test/reconcile.bad-output-signal.test.ts",
-        "test/reconcile.bad-params-after.test.ts",
-        "test/reconcile.bad-per-sample-omission.test.ts",
-        "test/reconcile.bad-prob-bound.test.ts",
-        "test/reconcile.bad-provenance.test.ts",
-        "test/reconcile.bad-pytorch-helper.test.ts",
-        "test/reconcile.bad-softmax-sum.test.ts",
-        "test/reconcile.bad-tensorflow.test.ts",
-        "test/reconcile.bad-topology-size.test.ts",
-        "test/reconcile.bad-update-value.test.ts",
-        "test/reconcile.bad-weight-after.test.ts",
-        "test/reconcile.doctrine.test.ts",
-        "test/reconcile.good.cli.test.ts",
-        "test/reconcile.nan-poisoning.test.ts",
-        "test/reconcile.rule14-post-update.test.ts",
-        "test/runtime-format.test.ts",
-        "test/schema-emit-consistency.test.ts",
-        "test/schema-loader.test.ts",
-        "test/schema-tolerance-ceiling.test.ts",
-        "test/schema.input-schema.test.ts",
-        "test/sgd-coupled-l2.engine.test.ts",
-        "test/softmax-ce.engine.test.ts",
-        "test/topology.min-size.test.ts",
-        "test/topology.test.ts",
-        "test/validate.multi-version.test.ts",
-        "test/validate.test.ts",
-        "test/verify-engine.test.ts",
-        "test/xor.engine.test.ts"
-      ],
-      "runsCount": 105,
-      "runsMore": 102,
-      "sends": [
-        "uploads coverage to Codecov"
-      ],
-      "stages": [],
-      "triggers": [
-        "on a pull request to main",
-        "on a push to main except when only **/*.md or LICENSE change",
-        "or by hand"
-      ]
-    },
-    {
-      "builds": [
-        "src/"
-      ],
-      "checks": [
-        "test/"
-      ],
-      "checksCount": 1,
-      "checksMore": 0,
-      "file": ".github/workflows/release.yml",
-      "id": ".github/workflows/release.yml",
-      "landings": [],
-      "name": "Release",
-      "pushes": false,
-      "reach": [
-        {
-          "boundary": "scripts",
-          "depth": 0,
-          "files": 1
-        },
-        {
-          "boundary": "src",
-          "depth": 0,
-          "files": 22
-        },
-        {
-          "boundary": "test",
-          "depth": 0,
-          "files": 106
-        }
-      ],
-      "runs": [
-        "scripts/pack-install-smoke.mjs",
-        "test/activations.test.ts",
-        "test/bp.cli.help-version.test.ts",
-        "test/bp.color.test.ts",
-        "test/bp.examples-jax.cli.test.ts",
-        "test/bp.examples-pytorch.cli.test.ts",
-        "test/bp.generate-from-config.cli.test.ts",
-        "test/bp.generate-iris.cli.test.ts",
-        "test/bp.generate-mazur.cli.test.ts",
-        "test/bp.generate-xor.cli.test.ts",
-        "test/bp.help-consistency.cli.test.ts",
-        "test/bp.rule-coverage.cli.test.ts",
-        "test/bp.scaffold-topology.cli.test.ts",
-        "test/bp.stdin.test.ts",
-        "test/bp.unknown-flag.cli.test.ts",
-        "test/bp.validate-input.cli.test.ts",
-        "test/bp.validate.cli.test.ts",
-        "test/bp.verify-general.cli.test.ts",
-        "test/bp.verify-mazur.cli.test.ts",
-        "test/bp.verify-multi.cli.test.ts",
-        "test/cli.error-envelope.test.ts",
-        "test/cli.multi-step-import-pipe.test.ts",
-        "test/determinism.math-exp-canary.test.ts",
-        "test/emit-multi.test.ts",
-        "test/emit.optional-fields.test.ts",
-        "test/engine.invalid-input.test.ts",
-        "test/error-messages.test.ts",
-        "test/exports-drift.test.ts",
-        "test/extract.test.ts",
-        "test/format.policy.test.ts",
-        "test/format.property.test.ts",
-        "test/general-engine.test.ts",
-        "test/hash.general-receipt.test.ts",
-        "test/hash.test.ts",
-        "test/hero-classifier.engine.test.ts",
-        "test/hybrid-tolerance.test.ts",
-        "test/import-jax-helper.jax-e2e.test.ts",
-        "test/import-jax.test.ts",
-        "test/import-pytorch-adam.test.ts",
-        "test/import-pytorch-batched.test.ts",
-        "test/import-pytorch-helper.test.ts",
-        "test/import-pytorch-helper.torch-e2e.test.ts",
         "test/import-pytorch-momentum.test.ts",
         "test/import-pytorch-multi-step.test.ts",
         "test/import-pytorch.test.ts",
@@ -410,6 +261,158 @@
       ],
       "runsCount": 106,
       "runsMore": 103,
+      "sends": [
+        "uploads coverage to Codecov"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a pull request to main",
+        "on a push to main except when only **/*.md or LICENSE change",
+        "or by hand"
+      ]
+    },
+    {
+      "builds": [
+        "src/"
+      ],
+      "checks": [
+        "test/"
+      ],
+      "checksCount": 1,
+      "checksMore": 0,
+      "file": ".github/workflows/release.yml",
+      "id": ".github/workflows/release.yml",
+      "landings": [],
+      "name": "Release",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 22
+        },
+        {
+          "boundary": "test",
+          "depth": 0,
+          "files": 107
+        }
+      ],
+      "runs": [
+        "scripts/pack-install-smoke.mjs",
+        "test/activations.test.ts",
+        "test/bp.cli.help-version.test.ts",
+        "test/bp.color.test.ts",
+        "test/bp.examples-jax.cli.test.ts",
+        "test/bp.examples-pytorch.cli.test.ts",
+        "test/bp.generate-from-config.cli.test.ts",
+        "test/bp.generate-iris.cli.test.ts",
+        "test/bp.generate-mazur.cli.test.ts",
+        "test/bp.generate-xor.cli.test.ts",
+        "test/bp.help-consistency.cli.test.ts",
+        "test/bp.rule-coverage.cli.test.ts",
+        "test/bp.scaffold-topology.cli.test.ts",
+        "test/bp.stdin.test.ts",
+        "test/bp.unknown-flag.cli.test.ts",
+        "test/bp.validate-input.cli.test.ts",
+        "test/bp.validate.cli.test.ts",
+        "test/bp.verify-general.cli.test.ts",
+        "test/bp.verify-mazur.cli.test.ts",
+        "test/bp.verify-multi.cli.test.ts",
+        "test/cli.error-envelope.test.ts",
+        "test/cli.multi-step-import-pipe.test.ts",
+        "test/determinism.math-exp-canary.test.ts",
+        "test/emit-multi.test.ts",
+        "test/emit.optional-fields.test.ts",
+        "test/engine.invalid-input.test.ts",
+        "test/error-messages.test.ts",
+        "test/exports-drift.test.ts",
+        "test/extract.test.ts",
+        "test/format.policy.test.ts",
+        "test/format.property.test.ts",
+        "test/fuzz.property.test.ts",
+        "test/general-engine.test.ts",
+        "test/hash.general-receipt.test.ts",
+        "test/hash.test.ts",
+        "test/hero-classifier.engine.test.ts",
+        "test/hybrid-tolerance.test.ts",
+        "test/import-jax-helper.jax-e2e.test.ts",
+        "test/import-jax.test.ts",
+        "test/import-pytorch-adam.test.ts",
+        "test/import-pytorch-batched.test.ts",
+        "test/import-pytorch-helper.test.ts",
+        "test/import-pytorch-helper.torch-e2e.test.ts",
+        "test/import-pytorch-momentum.test.ts",
+        "test/import-pytorch-multi-step.test.ts",
+        "test/import-pytorch.test.ts",
+        "test/import-tensorflow.test.ts",
+        "test/import.humanization.test.ts",
+        "test/import.sidecar-bounds.test.ts",
+        "test/iris.engine.test.ts",
+        "test/mazur.engine.test.ts",
+        "test/multi-step.test.ts",
+        "test/pack-install-smoke.presence.test.ts",
+        "test/parse.test.ts",
+        "test/per-neuron-bias.engine.test.ts",
+        "test/published-claims.test.ts",
+        "test/reconcile.bad-adam.test.ts",
+        "test/reconcile.bad-backprop-sum.test.ts",
+        "test/reconcile.bad-batch.test.ts",
+        "test/reconcile.bad-bias-gradient.test.ts",
+        "test/reconcile.bad-bias-mode-mismatch.test.ts",
+        "test/reconcile.bad-bias-params-after.test.ts",
+        "test/reconcile.bad-bias-provenance.test.ts",
+        "test/reconcile.bad-bias-sharing-mismatch.test.ts",
+        "test/reconcile.bad-bias-update-value.test.ts",
+        "test/reconcile.bad-bias-weight-after.test.ts",
+        "test/reconcile.bad-ce-per-output.test.ts",
+        "test/reconcile.bad-contribution.test.ts",
+        "test/reconcile.bad-dual-form.test.ts",
+        "test/reconcile.bad-external.test.ts",
+        "test/reconcile.bad-forward-unit-dropped.test.ts",
+        "test/reconcile.bad-gradient.cli.test.ts",
+        "test/reconcile.bad-gradient.test.ts",
+        "test/reconcile.bad-hidden-signal.test.ts",
+        "test/reconcile.bad-jax.test.ts",
+        "test/reconcile.bad-kind-vs-role.test.ts",
+        "test/reconcile.bad-loss-total.test.ts",
+        "test/reconcile.bad-momentum.test.ts",
+        "test/reconcile.bad-multi-step-external.test.ts",
+        "test/reconcile.bad-output-signal.test.ts",
+        "test/reconcile.bad-params-after.test.ts",
+        "test/reconcile.bad-per-sample-omission.test.ts",
+        "test/reconcile.bad-prob-bound.test.ts",
+        "test/reconcile.bad-provenance.test.ts",
+        "test/reconcile.bad-pytorch-helper.test.ts",
+        "test/reconcile.bad-softmax-sum.test.ts",
+        "test/reconcile.bad-tensorflow.test.ts",
+        "test/reconcile.bad-topology-size.test.ts",
+        "test/reconcile.bad-update-value.test.ts",
+        "test/reconcile.bad-weight-after.test.ts",
+        "test/reconcile.doctrine.test.ts",
+        "test/reconcile.good.cli.test.ts",
+        "test/reconcile.nan-poisoning.test.ts",
+        "test/reconcile.rule14-post-update.test.ts",
+        "test/runtime-format.test.ts",
+        "test/schema-emit-consistency.test.ts",
+        "test/schema-loader.test.ts",
+        "test/schema-tolerance-ceiling.test.ts",
+        "test/schema.input-schema.test.ts",
+        "test/sgd-coupled-l2.engine.test.ts",
+        "test/softmax-ce.engine.test.ts",
+        "test/topology.min-size.test.ts",
+        "test/topology.test.ts",
+        "test/validate.multi-version.test.ts",
+        "test/validate.test.ts",
+        "test/verify-engine.test.ts",
+        "test/xor.engine.test.ts"
+      ],
+      "runsCount": 107,
+      "runsMore": 104,
       "sends": [
         "publishes to npm",
         "creates a GitHub release"
@@ -646,7 +649,7 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [
     {
       "place": "fixtures/bad/",
@@ -945,7 +948,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T18:47:25.110Z",
+  "generatedAt": "2026-12-15T00:57:46.483Z",
   "limits": [
     "1 import site names a declared dependency that shares its name with a local module (jax); it is read as the dependency, which is not in this repository.",
     "15 writes and 11 reads use paths built at run time and are not named here.",
@@ -953,7 +956,7 @@
     "10 reads go to the directory the command is run in (fixtures/ and scripts/), not to this repository.",
     "2 writes and 3 reads go to a temporary directory, not to this repository.",
     "21 commands are built at run time and not followed, 20 of them in tests.",
-    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
@@ -997,11 +1000,11 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 106,
+  "testFiles": 107,
   "testedBy": {
     "examples": 0,
     "scripts": 0,
-    "src": 99
+    "src": 100
   },
   "testedCodeParts": 3,
   "unnamedWrites": 15,

@@ -9,7 +9,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "49d7df19c07b93074b702dbe849dc2cf3f3e8c3c8141fa46d93c41017af8d736",
+          "hash": "0bf533ea4a66bf56ebf4dd850d3caf1222dafc5427b9a366d929b036de321d89",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "ed38272789587ba66d3fb2f9bb7e88c4e01061765066051c9c1862b6fcff622e",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -32,11 +36,70 @@
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
+      "entryPoints": [
+        "fuzz/fuzz_targets/curve_eval.rs",
+        "fuzz/fuzz_targets/glb_export.rs",
+        "fuzz/fuzz_targets/spec_pipeline.rs"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "57d163c57f7360c6cfb83122235b38ff649902f79da33900fd2a88e664d40aae",
+          "path": "fuzz/Cargo.toml"
+        },
+        {
+          "hash": "7cb3682ddfdd84c4358969a7bd59c94642b4f147d2cf0187132689ca92e4f0ac",
+          "importsFiles": [
+            "crates/ship-hull/src/curves.rs"
+          ],
+          "path": "fuzz/fuzz_targets/curve_eval.rs"
+        },
+        {
+          "hash": "e95f37e78c308664958faf12b2d7356b39bb970ee44e90e9b1f544a980c7f273",
+          "importOrder": [
+            "crates/ship-export/src/lib.rs",
+            "crates/ship-hull/src/generate.rs",
+            "crates/ship-schema/src/spec.rs",
+            "crates/ship-schema/src/lib.rs"
+          ],
+          "importsFiles": [
+            "crates/ship-export/src/lib.rs",
+            "crates/ship-hull/src/generate.rs",
+            "crates/ship-schema/src/lib.rs",
+            "crates/ship-schema/src/spec.rs"
+          ],
+          "path": "fuzz/fuzz_targets/glb_export.rs"
+        },
+        {
+          "hash": "0cfc0b6f1b7174c10d9fced4fae6cce08aeedbe28c680187c42a90c0e1f40068",
+          "importsFiles": [
+            "crates/ship-export/src/lib.rs",
+            "crates/ship-hull/src/generate.rs",
+            "crates/ship-schema/src/lib.rs"
+          ],
+          "path": "fuzz/fuzz_targets/spec_pipeline.rs"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "code",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
       "entryPoints": [],
       "externals": 0,
       "files": [
         {
-          "hash": "13c37f9e4d182c7f710f9ca5748c95ba52f41b616fd95e0c28f4fa2d7e4a7b81",
+          "hash": "6c7f9c771215c3fa3a70ca5cf63f2c85d6d3a241c2b5df1556eed960961f7bf1",
           "path": ".gitignore"
         },
         {
@@ -44,11 +107,15 @@
           "path": "CHANGELOG.md"
         },
         {
-          "hash": "f841ffcb69eebf76678427f8a60f7e4713e3f822433640ada20a44f7f27101a0",
+          "hash": "48ff19d2635aea8877a0eea16ef99136021dfff706e9709446348601282118db",
+          "path": "CONTRIBUTING.md"
+        },
+        {
+          "hash": "2bc855ccdbe877b64b3e70b244fb9439ade3761db3ff5a29f538657d508f2280",
           "path": "Cargo.lock"
         },
         {
-          "hash": "51eb31725d9976f7b5dfc841190719cf9bf791a7a02dcea9f18e1ff3bde69240",
+          "hash": "a2e09d0a733bcd236f1533f57169d1e048a013c69d84891e3c0677d0790f0303",
           "path": "Cargo.toml"
         },
         {
@@ -56,7 +123,7 @@
           "path": "LICENSE"
         },
         {
-          "hash": "6437cc1168bb255c5dd38c16c9557e03e209c53a387ebee53d6c4f32e915a2fa",
+          "hash": "1768ca840dedac98243db40f89dc969ad7baea52e982f7064208c171b4b817a5",
           "path": "README.md"
         },
         {
@@ -300,7 +367,7 @@
       "testRunners": [
         "cargo test"
       ],
-      "testedBy": 2,
+      "testedBy": 3,
       "unresolvedSites": 0
     },
     {
@@ -1049,7 +1116,7 @@
       "testRunners": [
         "cargo test"
       ],
-      "testedBy": 13,
+      "testedBy": 14,
       "unresolvedSites": 0
     },
     {
@@ -1097,7 +1164,7 @@
           "exports": [
             "migrate_to_current"
           ],
-          "hash": "b4b9628ad5a06e176f9b765375ea3246774ce63c91d9dbecf8b91acd31f286ab",
+          "hash": "6a9f142a65b7422679a9c8832e92ec87cbd892702e820e82271daf56d7cf58e4",
           "importOrder": [
             "crates/ship-schema/src/spec.rs",
             "crates/ship-schema/src/defaults.rs"
@@ -1114,7 +1181,7 @@
           "path": "crates/ship-schema/src/spec.rs"
         },
         {
-          "hash": "7b67b822fae3a55e120e73c330acffcf96ca2a3d68686e29570970e1040d4c7e",
+          "hash": "8bab55b9c6d8e9d5dbcc04df42a34b751bc0e3d818bc792fd220917bfb7ea313",
           "importOrder": [
             "crates/ship-schema/src/spec.rs",
             "crates/ship-schema/src/defaults.rs"
@@ -1161,7 +1228,7 @@
       "testRunners": [
         "cargo test"
       ],
-      "testedBy": 5,
+      "testedBy": 6,
       "unresolvedSites": 0
     },
     {
@@ -1221,7 +1288,26 @@
           "path": "crates/ship-testkit/src/metrics.rs"
         },
         {
-          "hash": "55d864fdafafb37e66e3cb467e66e5d94e945b619731bfab00cfcebdb1d4bbc1",
+          "hash": "ccc7d171136cbb36c543202c1a5964285ba64fa8d08f86d90fa20149fbb187e6",
+          "importOrder": [
+            "crates/ship-export/src/lib.rs",
+            "crates/ship-hull/src/curves.rs",
+            "crates/ship-hull/src/generate.rs",
+            "crates/ship-schema/src/spec.rs",
+            "crates/ship-schema/src/lib.rs"
+          ],
+          "importsFiles": [
+            "crates/ship-export/src/lib.rs",
+            "crates/ship-hull/src/curves.rs",
+            "crates/ship-hull/src/generate.rs",
+            "crates/ship-schema/src/lib.rs",
+            "crates/ship-schema/src/spec.rs"
+          ],
+          "path": "crates/ship-testkit/tests/fuzz_corpus.rs",
+          "testsInside": true
+        },
+        {
+          "hash": "04967e34fcdee930c9270bc5e6e994e1c69b575231d9fb5a6d4ac3d9840116ee",
           "importOrder": [
             "crates/ship-hull/src/generate.rs",
             "crates/ship-export/src/lib.rs",
@@ -1511,7 +1597,7 @@
   ],
   "doors": [
     {
-      "checksCount": 4,
+      "checksCount": 5,
       "commands": [
         {
           "dir": "",
@@ -1582,13 +1668,15 @@
       "landings": [],
       "mentions": [],
       "name": "CI",
-      "permissions": [],
+      "permissions": [
+        "contents:read"
+      ],
       "pushes": false,
       "reach": [
         {
           "boundary": "ship-export",
           "depth": 0,
-          "files": 4
+          "files": 5
         },
         {
           "boundary": "ship-hull",
@@ -1603,11 +1691,18 @@
         {
           "boundary": "ship-testkit",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "readers": [],
       "runs": [
+        {
+          "job": "build-and-test",
+          "matched": true,
+          "path": "crates/ship-export/examples/export_all.rs",
+          "runKind": "checks",
+          "via": "cargo check"
+        },
         {
           "job": "build-and-test",
           "matched": true,
@@ -1764,7 +1859,7 @@
           "via": "cargo test"
         }
       ],
-      "runsCount": 22,
+      "runsCount": 23,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -1779,7 +1874,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 18,
+          "files": 19,
           "job": "build-and-test",
           "runner": "cargo test",
           "step": "Test"
@@ -1803,6 +1898,7 @@
             "Cargo.toml",
             "atlas/**",
             "crates/**",
+            "fuzz/**",
             "site/astro.config.mjs",
             "site/package-lock.json",
             "site/package.json"
@@ -1952,9 +2048,216 @@
       ],
       "uses": [],
       "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "fuzz/Cargo.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "curve_eval",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "ship-hull",
+          "depth": 1,
+          "enters": {
+            "file": "crates/ship-hull/src/curves.rs",
+            "from": "fuzz/fuzz_targets/curve_eval.rs"
+          },
+          "files": 1
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "fuzz/fuzz_targets/curve_eval.rs",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "unshipped": true,
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "fuzz/Cargo.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "glb_export",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "ship-export",
+          "depth": 1,
+          "enters": {
+            "file": "crates/ship-export/src/lib.rs",
+            "from": "fuzz/fuzz_targets/glb_export.rs"
+          },
+          "files": 4
+        },
+        {
+          "boundary": "ship-hull",
+          "depth": 1,
+          "enters": {
+            "file": "crates/ship-hull/src/generate.rs",
+            "from": "fuzz/fuzz_targets/glb_export.rs"
+          },
+          "files": 14
+        },
+        {
+          "boundary": "ship-schema",
+          "depth": 1,
+          "enters": {
+            "file": "crates/ship-schema/src/spec.rs",
+            "from": "fuzz/fuzz_targets/glb_export.rs"
+          },
+          "files": 7
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "fuzz/fuzz_targets/glb_export.rs",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "unshipped": true,
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "fuzz/Cargo.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "spec_pipeline",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "ship-export",
+          "depth": 1,
+          "enters": {
+            "file": "crates/ship-export/src/lib.rs",
+            "from": "fuzz/fuzz_targets/spec_pipeline.rs"
+          },
+          "files": 4
+        },
+        {
+          "boundary": "ship-hull",
+          "depth": 1,
+          "enters": {
+            "file": "crates/ship-hull/src/generate.rs",
+            "from": "fuzz/fuzz_targets/spec_pipeline.rs"
+          },
+          "files": 14
+        },
+        {
+          "boundary": "ship-schema",
+          "depth": 1,
+          "enters": {
+            "file": "crates/ship-schema/src/lib.rs",
+            "from": "fuzz/fuzz_targets/spec_pipeline.rs"
+          },
+          "files": 7
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "fuzz/fuzz_targets/spec_pipeline.rs",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "unshipped": true,
+      "uses": [],
+      "usesWorkflowToken": false
     }
   ],
   "edges": [
+    {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "ship-export"
+    },
+    {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "ship-hull"
+    },
+    {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "ship-schema"
+    },
     {
       "from": "ship-export",
       "kind": "file",
@@ -1987,10 +2290,10 @@
       "to": "ship-schema"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "4ab68df7d8ca31708379fa8d6850f0d6e6a7d240",
-    "tracked": 57
+    "commit": "40745437cc546a155d5f802b8e2313138b51916a",
+    "tracked": 64
   },
   "landings": [
     {
@@ -2002,6 +2305,11 @@
         },
         {
           "by": "crates/ship-testkit/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
+        },
+        {
+          "by": "fuzz/Cargo.toml",
           "call": "configuration",
           "confidence": "config"
         }
@@ -2023,6 +2331,11 @@
         },
         {
           "by": "crates/ship-testkit/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
+        },
+        {
+          "by": "fuzz/Cargo.toml",
           "call": "configuration",
           "confidence": "config"
         }
@@ -2051,6 +2364,11 @@
           "by": "crates/ship-testkit/Cargo.toml",
           "call": "configuration",
           "confidence": "config"
+        },
+        {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
         }
       ],
       "target": "crates/ship-schema",
@@ -2065,6 +2383,39 @@
         }
       ],
       "target": "crates/ship-testkit",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "fuzz/fuzz_targets/curve_eval.rs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "fuzz/fuzz_targets/glb_export.rs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "fuzz/fuzz_targets/spec_pipeline.rs",
       "writers": []
     },
     {
@@ -2168,6 +2519,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 18,
+  "testFiles": 19,
   "unassigned": []
 }

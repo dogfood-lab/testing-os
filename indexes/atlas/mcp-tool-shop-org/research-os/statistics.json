@@ -132,7 +132,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 7,
+      "qualifyingSourceCommits": 9,
       "rebaseline": null
     },
     {
@@ -164,7 +164,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "test",
-      "qualifyingSourceCommits": 5,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     }
   ],
@@ -172,18 +172,18 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 3,
-        "lines": 44,
+        "commits": 4,
+        "lines": 50,
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 16,
-        "lines": 304,
+        "commits": 17,
+        "lines": 311,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 5,
-        "lines": 62,
+        "commits": 6,
+        "lines": 74,
         "path": ".github/workflows/pages.yml"
       },
       {
@@ -192,8 +192,8 @@
         "path": ".github/workflows/publish.yml"
       },
       {
-        "commits": 3,
-        "lines": 39,
+        "commits": 4,
+        "lines": 112,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -207,9 +207,14 @@
         "path": ".gitignore"
       },
       {
-        "commits": 9,
-        "lines": 1972,
+        "commits": 10,
+        "lines": 1984,
         "path": "CHANGELOG.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": "CONTRIBUTING.md"
       },
       {
         "commits": 1,
@@ -242,8 +247,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 3,
-        "lines": 509,
+        "commits": 5,
+        "lines": 511,
         "path": "README.md"
       },
       {
@@ -262,8 +267,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 1,
-        "lines": 46,
+        "commits": 2,
+        "lines": 57,
         "path": "SECURITY.md"
       },
       {
@@ -487,13 +492,13 @@
         "path": "examples/source-card-override.example.json"
       },
       {
-        "commits": 17,
-        "lines": 9765,
+        "commits": 19,
+        "lines": 9810,
         "path": "package-lock.json"
       },
       {
-        "commits": 12,
-        "lines": 115,
+        "commits": 14,
+        "lines": 118,
         "path": "package.json"
       },
       {
@@ -1057,8 +1062,8 @@
         "path": "src/gates/types.ts"
       },
       {
-        "commits": 5,
-        "lines": 47,
+        "commits": 6,
+        "lines": 49,
         "path": "src/index.ts"
       },
       {
@@ -1107,8 +1112,8 @@
         "path": "src/intake/index.ts"
       },
       {
-        "commits": 1,
-        "lines": 142,
+        "commits": 2,
+        "lines": 161,
         "path": "src/intake/scaffold.ts"
       },
       {
@@ -1407,8 +1412,8 @@
         "path": "src/sources/extractors/index.ts"
       },
       {
-        "commits": 1,
-        "lines": 150,
+        "commits": 2,
+        "lines": 159,
         "path": "src/sources/extractors/ollama-intern.ts"
       },
       {
@@ -1938,6 +1943,11 @@
       },
       {
         "commits": 1,
+        "lines": 197,
+        "path": "test/fuzz.test.ts"
+      },
+      {
+        "commits": 1,
         "lines": 222,
         "path": "test/gate-frame-excluded.test.ts"
       },
@@ -1997,8 +2007,8 @@
         "path": "test/indexer/build-malformed-resilience.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 162,
+        "commits": 2,
+        "lines": 175,
         "path": "test/intake.test.ts"
       },
       {
@@ -2307,8 +2317,8 @@
         "path": "test/sources-heuristic-source-type-host.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 189,
+        "commits": 2,
+        "lines": 196,
         "path": "test/sources-ollama-intern-extractor.test.ts"
       },
       {
@@ -2792,9 +2802,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-07T18:58:07.137Z",
+  "generatedAt": "2026-12-15T01:10:04.750Z",
   "generatedFrom": {
-    "commit": "c6234ee250b0d0b7c082439aee73668d95b5c50b"
+    "commit": "6e6ff7208c8036056281138a3b605f83a95d8356"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -2805,6 +2815,13 @@
     "namesLeftOutOmitted": 0
   },
   "pairs": [
+    {
+      "a": "CHANGELOG.md",
+      "b": "src/index.ts",
+      "either": 9,
+      "shared": 5,
+      "strength": 0.555556
+    },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
@@ -2850,9 +2867,9 @@
     {
       "a": "package-lock.json",
       "b": "package.json",
-      "either": 15,
-      "shared": 11,
-      "strength": 0.733333
+      "either": 17,
+      "shared": 13,
+      "strength": 0.764706
     }
   ],
   "parameters": {
@@ -2865,16 +2882,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-07T09:35:27-05:00",
-    "inScopeFiles": 521,
+    "headDate": "2026-12-08T23:35:04-05:00",
+    "inScopeFiles": 523,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 38,
+    "qualifyingCommits": 41,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:35:27.000Z",
+    "since": "2026-06-12T04:35:04.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

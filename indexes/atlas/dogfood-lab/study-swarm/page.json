@@ -31,30 +31,61 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 1,
+      "changed": 6,
       "moved": 0,
-      "parts": 1,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also runs tests/fuzz.test.mjs and tests/unit.test.mjs.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "tests/fuzz.test.mjs",
+          "tests/unit.test.mjs"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI no longer runs tests/.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "tests/"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release now also runs tests/fuzz.test.mjs and tests/unit.test.mjs.",
+        "subjects": [
+          ".github/workflows/release.yml",
+          "tests/fuzz.test.mjs",
+          "tests/unit.test.mjs"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 1 more change to a door.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-09-30; 1 file changed content.",
+        "sentence": "6 files changed content, across 2 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "ab907f069a04bc66c55783a0127c8a693963ebb9",
-      "generatedAt": "2026-09-30T20:06:30.539Z"
+      "commit": "69f06a1c23ee929b32cac9399f64faf0f667e705",
+      "generatedAt": "2026-12-08T23:10:36.614Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
       "a": "bin/study-swarm.mjs",
       "b": "scripts/smoke.mjs",
-      "either": 10,
+      "either": 8,
       "partLabels": [
         "bin",
         "scripts"
@@ -64,7 +95,7 @@
         "scripts"
       ],
       "relation": "none",
-      "shared": 8
+      "shared": 6
     }
   ],
   "changesTogetherNote": [
@@ -72,9 +103,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "f5a37fa55f11d1557d7f9a3e839273bbdfb2444b",
+  "commit": "8e7f935efc54729417136335e79e9c7c5f269a5b",
   "defaultBranch": "main",
-  "derived": "7 parts, in JavaScript (3 files), CSS (2 files), TypeScript (2 files) and Astro (1 file). Work enters through 4 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run study-swarm.",
+  "derived": "7 parts, in JavaScript (5 files), CSS (2 files), TypeScript (2 files) and Astro (1 file). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run study-swarm.",
   "doors": [
     {
       "checks": [],
@@ -99,15 +130,17 @@
       ],
       "runs": [
         "bin/study-swarm.mjs",
-        "scripts/smoke.mjs"
+        "scripts/smoke.mjs",
+        "tests/fuzz.test.mjs",
+        "tests/unit.test.mjs"
       ],
-      "runsCount": 2,
-      "runsMore": 0,
+      "runsCount": 4,
+      "runsMore": 1,
       "sends": [],
       "stages": [],
       "triggers": [
-        "on a pull request touching 7 paths",
-        "on a push to main touching 7 paths",
+        "on a pull request touching 9 paths",
+        "on a push to main touching 9 paths",
         "or by hand"
       ]
     },
@@ -134,10 +167,12 @@
       ],
       "runs": [
         "bin/study-swarm.mjs",
-        "scripts/smoke.mjs"
+        "scripts/smoke.mjs",
+        "tests/fuzz.test.mjs",
+        "tests/unit.test.mjs"
       ],
-      "runsCount": 2,
-      "runsMore": 0,
+      "runsCount": 4,
+      "runsMore": 1,
       "sends": [
         "publishes to npm"
       ],
@@ -181,6 +216,30 @@
       "checks": [],
       "checksCount": 0,
       "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a push to main",
+        "on a schedule (`30 1 * * 0`), Sunday at 01:30 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
       "file": "package.json",
       "id": "package.json#study-swarm",
       "kind": "command",
@@ -208,15 +267,16 @@
   "duplicatesLead": null,
   "duplicatesNote": [],
   "edges": [],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T18:42:52.036Z",
+  "generatedAt": "2026-12-15T00:52:18.706Z",
   "limits": [
     "6 writes and 31 reads use paths built at run time and are not named here.",
     "110 writes and 20 reads go to a temporary directory, not to this repository.",
     "1 write and 12 reads go to a path their caller passes, not to this repository.",
     "2 reads go to the directory the command is run in or a path their caller passes, not to this repository.",
     "2 reads go to the directory the command is run in, not to this repository.",
+    "2 files belong to no part: tests/fuzz.test.mjs and tests/unit.test.mjs.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -233,25 +293,30 @@
   "readers": [],
   "repo": "dogfood-lab/study-swarm",
   "sequences": [],
-  "startDoor": ".github/workflows/ci.yml",
+  "startDoor": "package.json#study-swarm",
   "startHere": [
-    ".github/workflows/ci.yml",
     "bin/study-swarm.mjs"
   ],
+  "startReason": "This path follows study-swarm (a command people run) from its entry, since CI runs only tests and scripts that import no code here.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 0,
+  "testFiles": 2,
   "testedBy": {
-    "bin": 0,
+    "bin": 2,
     "scripts": 0
   },
+  "testedCodeParts": 2,
   "unnamedWrites": 6,
   "unread": [],
   "unreadFiles": 0,
   "unreadNote": [],
-  "untested": [],
-  "untestedNote": [
-    "No test files were found by name."
+  "untested": [
+    {
+      "part": "scripts",
+      "partLabel": "scripts",
+      "testedBy": 0
+    }
   ],
+  "untestedNote": [],
   "written": 0
 }

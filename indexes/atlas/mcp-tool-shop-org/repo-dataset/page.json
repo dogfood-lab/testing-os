@@ -17,42 +17,35 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 0,
+      "changed": 5,
       "moved": 0,
-      "parts": 1,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`47 12 * * 4`), Thursday at 12:47 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added, across 1 part.",
+        "sentence": "Nothing structural changed since 2026-12-08; 5 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "588c86a9e262fd24c2e37861dccd200ce204a66c",
-      "generatedAt": "2026-12-05T18:21:44.908Z"
+      "commit": "f296bb6c11a6365289b5c0f3409e5646d8faa1fb",
+      "generatedAt": "2026-12-08T18:20:08.977Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "f296bb6c11a6365289b5c0f3409e5646d8faa1fb",
+  "commit": "bb19119e90322c1ea68be0191f8ffb52f0b53294",
   "defaultBranch": "main",
-  "derived": "5 parts, mostly TypeScript (78 files), CSS (2), Astro (1) and JavaScript (1). Work enters through 6 doors; CI, Deploy site to GitHub Pages, Publish, @mcptoolshop/repo-dataset and repo-dataset each reach 1 part, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run repo-dataset. People import @mcptoolshop/repo-dataset.",
+  "derived": "5 parts, mostly TypeScript (79 files), CSS (2), Astro (1) and JavaScript (1). Work enters through 6 doors; CI, Deploy site to GitHub Pages, Publish, @mcptoolshop/repo-dataset and repo-dataset each reach 1 part, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run repo-dataset. People import @mcptoolshop/repo-dataset.",
   "doors": [
     {
       "builds": [
@@ -70,7 +63,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 76
+          "files": 77
         }
       ],
       "runs": [
@@ -97,7 +90,7 @@
       "stages": [],
       "triggers": [
         "on a pull request",
-        "on a push touching 9 paths",
+        "on a push touching 10 paths",
         "or by hand"
       ]
     },
@@ -148,7 +141,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 76
+          "files": 77
         }
       ],
       "runs": [
@@ -260,15 +253,15 @@
   "duplicatesLead": null,
   "duplicatesNote": [],
   "edges": [],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T18:57:42.177Z",
+  "generatedAt": "2026-12-15T01:09:35.456Z",
   "limits": [
     "8 reads use paths built at run time and are not named here.",
     "9 writes and 12 reads go to a path their caller passes, not to this repository.",
     "5 reads go to the directory the command is run in (.github/, package-lock.json, package.json and 2 more places), not to this repository.",
     "1 command is built at run time and not followed.",
-    "19 test files under `src/tests/` are not run by CI and Publish on Linux, where the shell expands `**` as one directory level.",
+    "20 test files under `src/tests/` are not run by CI and Publish on Linux, where the shell expands `**` as one directory level.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -306,9 +299,9 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 49,
+  "testFiles": 50,
   "testedBy": {
-    "src": 32
+    "src": 33
   },
   "testedCodeParts": 1,
   "unnamedWrites": 0,

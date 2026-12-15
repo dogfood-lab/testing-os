@@ -9,23 +9,19 @@
       "externals": 0,
       "files": [
         {
-          "hash": "5539cfe6832846cb3ce10ed56c9d522ddc3fbe615f036797b68b011ca7d96e81",
-          "path": ".github/SECURITY.md"
-        },
-        {
-          "hash": "e27d081cd8ecd175784a4b0a736d03682eb9070ef746c28c73893458bab8c8d6",
+          "hash": "982dc294c624cbc8e42506ae98799689dc5752c09f9514d3d55760ffe9c3e944",
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "51a5c2e779c26f441d8c15e107e74b1b44f5254e8064a77436d9661f10d28af9",
+          "hash": "54fceeca34ab3a36c327ef42735a24693176aaa8b051f10cf8e20a3d8cbed672",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "186759944a5f149676ed74fa56af1ce15d77a355c81f2bf01149174c95598e75",
+          "hash": "a98c81d4bf4dc7f311bfbaaf8a5c43cb5422567f91f8584fcceb0fd1af377a86",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "9d7851cac1da338922b10b6e475d1206a1a7d7f069a439029cec5c3c0900b791",
+          "hash": "73e15726eaba4b6b970fc26bbe4a365bafd729bb237f18b432b19687e3f97e49",
           "path": ".github/workflows/release.yml"
         },
         {
@@ -57,7 +53,7 @@
       "externals": 1,
       "files": [
         {
-          "hash": "3a8d2ddc7d8e6f3e620c5c2cd31f00a68411f421a1a18bb52fdd81a487a0bad3",
+          "hash": "39ca3234a652820b5536ac600e864c2973e62dce3befa1978f0979ee18dd42a0",
           "importsFiles": [
             "aspire/config.py",
             "aspire/trainer.py"
@@ -112,48 +108,63 @@
             },
             {
               "in": "_read_prompts",
+              "kind": "raise",
+              "line": 102
+            },
+            {
+              "in": "_read_prompts",
               "kind": "except",
-              "line": 103
+              "line": 108
             },
             {
               "in": "_read_prompts",
               "kind": "raise",
-              "line": 104
+              "line": 109
             },
             {
               "in": "_read_prompts",
-              "kind": "raise",
+              "kind": "except",
               "line": 110
+            },
+            {
+              "in": "_read_prompts",
+              "kind": "raise",
+              "line": 111
+            },
+            {
+              "in": "_read_prompts",
+              "kind": "raise",
+              "line": 117
             },
             {
               "in": "version_callback",
               "kind": "raise",
-              "line": 121
+              "line": 128
             },
             {
               "in": "train",
               "kind": "raise",
-              "line": 176
+              "line": 183
             },
             {
               "in": "evaluate",
               "kind": "raise",
-              "line": 236
+              "line": 243
             },
             {
               "in": "_read_pairs",
               "kind": "raise",
-              "line": 272
+              "line": 279
+            },
+            {
+              "in": "_read_pairs",
+              "kind": "raise",
+              "line": 281
             },
             {
               "in": "_read_pairs",
               "kind": "except",
-              "line": 275
-            },
-            {
-              "in": "_read_pairs",
-              "kind": "raise",
-              "line": 276
+              "line": 287
             },
             {
               "in": "_read_pairs",
@@ -161,52 +172,67 @@
               "line": 288
             },
             {
+              "in": "_read_pairs",
+              "kind": "except",
+              "line": 289
+            },
+            {
+              "in": "_read_pairs",
+              "kind": "raise",
+              "line": 290
+            },
+            {
+              "in": "_read_pairs",
+              "kind": "raise",
+              "line": 302
+            },
+            {
               "in": "judge",
               "kind": "raise",
-              "line": 311
+              "line": 325
             },
             {
               "in": "judge",
               "kind": "raise",
-              "line": 316
+              "line": 330
             },
             {
               "in": "doctor",
               "kind": "except",
-              "line": 475
+              "line": 489
             },
             {
               "in": "doctor",
               "kind": "except",
-              "line": 484
+              "line": 498
             },
             {
               "in": "doctor",
               "kind": "except",
-              "line": 531
+              "line": 545
             },
             {
               "in": "doctor",
               "kind": "raise",
-              "line": 551
+              "line": 565
             },
             {
               "in": "diagnose",
               "kind": "except",
-              "line": 594
+              "line": 608
             },
             {
               "in": "diagnose",
               "kind": "except",
-              "line": 629
+              "line": 643
             },
             {
               "in": "diagnose",
               "kind": "raise",
-              "line": 664
+              "line": 678
             }
           ],
-          "hash": "c7210650e1d5f16bd0c7e336b42ad5139532a7a3b91b9558fdde366d967620b8",
+          "hash": "8e55c1a762c3b6e2840082de73934cc0930f49cf4e9a35fc43e3fb0281660819",
           "importOrder": [
             "aspire/__init__.py",
             "aspire/errors.py",
@@ -278,12 +304,25 @@
                   }
                 },
                 {
+                  "line": 101,
+                  "name": "is_dir",
+                  "target": null
+                },
+                {
+                  "branch": "path.is_dir()",
                   "line": 102,
+                  "name": "ConfigError",
+                  "target": {
+                    "file": "aspire/errors.py"
+                  }
+                },
+                {
+                  "line": 107,
                   "name": "read_text",
                   "target": null
                 },
                 {
-                  "line": 104,
+                  "line": 109,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -291,7 +330,7 @@
                 },
                 {
                   "branch": "not isinstance(prompts, list) or not all(isinstance(prompt,…",
-                  "line": 110,
+                  "line": 117,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -306,27 +345,27 @@
             {
               "calls": [
                 {
-                  "line": 175,
+                  "line": 182,
                   "name": "exists",
                   "target": null
                 },
                 {
                   "branch": "not config.exists()",
-                  "line": 176,
+                  "line": 183,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
                   }
                 },
                 {
-                  "line": 179,
+                  "line": 186,
                   "name": "from_yaml",
                   "target": {
                     "file": "aspire/config.py"
                   }
                 },
                 {
-                  "line": 181,
+                  "line": 188,
                   "name": "AspireConfig",
                   "target": {
                     "file": "aspire/config.py"
@@ -348,13 +387,28 @@
                   "via": "_read_prompts"
                 },
                 {
+                  "line": 101,
+                  "name": "is_dir",
+                  "target": null,
+                  "via": "_read_prompts"
+                },
+                {
+                  "branch": "path.is_dir()",
                   "line": 102,
+                  "name": "ConfigError",
+                  "target": {
+                    "file": "aspire/errors.py"
+                  },
+                  "via": "_read_prompts"
+                },
+                {
+                  "line": 107,
                   "name": "read_text",
                   "target": null,
                   "via": "_read_prompts"
                 },
                 {
-                  "line": 104,
+                  "line": 109,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -363,7 +417,7 @@
                 },
                 {
                   "branch": "not isinstance(prompts, list) or not all(isinstance(prompt,…",
-                  "line": 110,
+                  "line": 117,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -371,14 +425,14 @@
                   "via": "_read_prompts"
                 },
                 {
-                  "line": 212,
+                  "line": 219,
                   "name": "AspireTrainer",
                   "target": {
                     "file": "aspire/trainer.py"
                   }
                 },
                 {
-                  "line": 214,
+                  "line": 221,
                   "name": "train",
                   "receiver": "AspireTrainer",
                   "target": {
@@ -395,14 +449,14 @@
               "calls": [
                 {
                   "branch": "not config_path.exists()",
-                  "line": 236,
+                  "line": 243,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
                   }
                 },
                 {
-                  "line": 240,
+                  "line": 247,
                   "name": "from_yaml",
                   "target": {
                     "file": "aspire/config.py"
@@ -424,13 +478,28 @@
                   "via": "_read_prompts"
                 },
                 {
+                  "line": 101,
+                  "name": "is_dir",
+                  "target": null,
+                  "via": "_read_prompts"
+                },
+                {
+                  "branch": "path.is_dir()",
                   "line": 102,
+                  "name": "ConfigError",
+                  "target": {
+                    "file": "aspire/errors.py"
+                  },
+                  "via": "_read_prompts"
+                },
+                {
+                  "line": 107,
                   "name": "read_text",
                   "target": null,
                   "via": "_read_prompts"
                 },
                 {
-                  "line": 104,
+                  "line": 109,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -439,7 +508,7 @@
                 },
                 {
                   "branch": "not isinstance(prompts, list) or not all(isinstance(prompt,…",
-                  "line": 110,
+                  "line": 117,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -447,14 +516,14 @@
                   "via": "_read_prompts"
                 },
                 {
-                  "line": 247,
+                  "line": 254,
                   "name": "AspireTrainer",
                   "target": {
                     "file": "aspire/trainer.py"
                   }
                 },
                 {
-                  "line": 249,
+                  "line": 256,
                   "name": "load_checkpoint",
                   "receiver": "AspireTrainer",
                   "target": {
@@ -462,7 +531,7 @@
                   }
                 },
                 {
-                  "line": 252,
+                  "line": 259,
                   "name": "_evaluate",
                   "receiver": "AspireTrainer",
                   "target": {
@@ -478,25 +547,38 @@
             {
               "calls": [
                 {
-                  "line": 271,
+                  "line": 278,
                   "name": "exists",
                   "target": null
                 },
                 {
                   "branch": "not path.exists()",
-                  "line": 272,
+                  "line": 279,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
                   }
                 },
                 {
-                  "line": 274,
+                  "line": 280,
+                  "name": "is_dir",
+                  "target": null
+                },
+                {
+                  "branch": "path.is_dir()",
+                  "line": 281,
+                  "name": "ConfigError",
+                  "target": {
+                    "file": "aspire/errors.py"
+                  }
+                },
+                {
+                  "line": 286,
                   "name": "read_text",
                   "target": null
                 },
                 {
-                  "line": 276,
+                  "line": 288,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -504,7 +586,7 @@
                 },
                 {
                   "branch": "not ok or not data",
-                  "line": 288,
+                  "line": 302,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -520,21 +602,21 @@
               "calls": [
                 {
                   "branch": "prompt is not None or response is not None",
-                  "line": 311,
+                  "line": 325,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
                   }
                 },
                 {
-                  "line": 271,
+                  "line": 278,
                   "name": "exists",
                   "target": null,
                   "via": "_read_pairs"
                 },
                 {
                   "branch": "not path.exists()",
-                  "line": 272,
+                  "line": 279,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -542,21 +624,27 @@
                   "via": "_read_pairs"
                 },
                 {
-                  "line": 274,
+                  "line": 280,
+                  "name": "is_dir",
+                  "target": null,
+                  "via": "_read_pairs"
+                },
+                {
+                  "branch": "path.is_dir()",
+                  "line": 281,
+                  "name": "ConfigError",
+                  "target": {
+                    "file": "aspire/errors.py"
+                  },
+                  "via": "_read_pairs"
+                },
+                {
+                  "line": 286,
                   "name": "read_text",
                   "target": null,
                   "via": "_read_pairs"
                 },
                 {
-                  "line": 276,
-                  "name": "ConfigError",
-                  "target": {
-                    "file": "aspire/errors.py"
-                  },
-                  "via": "_read_pairs"
-                },
-                {
-                  "branch": "not ok or not data",
                   "line": 288,
                   "name": "ConfigError",
                   "target": {
@@ -565,14 +653,23 @@
                   "via": "_read_pairs"
                 },
                 {
-                  "line": 316,
+                  "branch": "not ok or not data",
+                  "line": 302,
+                  "name": "ConfigError",
+                  "target": {
+                    "file": "aspire/errors.py"
+                  },
+                  "via": "_read_pairs"
+                },
+                {
+                  "line": 330,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
                   }
                 },
                 {
-                  "line": 323,
+                  "line": 337,
                   "name": "from_checkpoint",
                   "target": {
                     "file": "aspire/judge.py"
@@ -587,21 +684,21 @@
             {
               "calls": [
                 {
-                  "line": 373,
+                  "line": 387,
                   "name": "get_teacher",
                   "target": {
                     "file": "aspire/teachers/registry.py"
                   }
                 },
                 {
-                  "line": 376,
+                  "line": 390,
                   "name": "DialogueGenerator",
                   "target": {
                     "file": "aspire/dialogue/generator.py"
                   }
                 },
                 {
-                  "line": 383,
+                  "line": 397,
                   "name": "generate_dialogue",
                   "receiver": "DialogueGenerator",
                   "target": {
@@ -617,7 +714,7 @@
             {
               "calls": [
                 {
-                  "line": 423,
+                  "line": 437,
                   "name": "list",
                   "target": {
                     "file": "aspire/teachers/registry.py"
@@ -632,14 +729,14 @@
             {
               "calls": [
                 {
-                  "line": 437,
+                  "line": 451,
                   "name": "AspireConfig",
                   "target": {
                     "file": "aspire/config.py"
                   }
                 },
                 {
-                  "line": 438,
+                  "line": 452,
                   "name": "to_yaml",
                   "receiver": "AspireConfig",
                   "target": {
@@ -655,7 +752,37 @@
           ]
         },
         {
-          "hash": "39b65222ef9405b2b16fcd5d3f1d26e7b29d80fa02cbe797941118688adb2d68",
+          "failurePaths": [
+            {
+              "in": "from_yaml",
+              "kind": "except",
+              "line": 212
+            },
+            {
+              "in": "from_yaml",
+              "kind": "raise",
+              "line": 213
+            },
+            {
+              "in": "from_yaml",
+              "kind": "except",
+              "line": 217
+            },
+            {
+              "in": "from_yaml",
+              "kind": "raise",
+              "line": 218
+            },
+            {
+              "in": "from_yaml",
+              "kind": "raise",
+              "line": 223
+            }
+          ],
+          "hash": "886384c9856772c0b78058f2e7b8f0890d2f312883a63758c2801c892101fb97",
+          "importsFiles": [
+            "aspire/errors.py"
+          ],
           "path": "aspire/config.py"
         },
         {
@@ -756,21 +883,41 @@
           "failurePaths": [
             {
               "in": "_evaluation_from_dict",
-              "kind": "except",
+              "kind": "raise",
+              "line": 33
+            },
+            {
+              "in": "_evaluation_from_dict",
+              "kind": "raise",
               "line": 36
+            },
+            {
+              "in": "_evaluation_from_dict",
+              "kind": "raise",
+              "line": 39
+            },
+            {
+              "in": "_evaluation_from_dict",
+              "kind": "except",
+              "line": 54
+            },
+            {
+              "in": "_dialogue_from_dict",
+              "kind": "raise",
+              "line": 76
             },
             {
               "in": "_load_from_cache",
               "kind": "except",
-              "line": 177
+              "line": 203
             },
             {
               "in": "iterate_cached",
               "kind": "except",
-              "line": 288
+              "line": 314
             }
           ],
-          "hash": "c50c2ebcb19241a792a745d9defeff11dae226d08227dfd51bf5b63c944b268b",
+          "hash": "66d80869b6018f8053fce3ce570becfd077dff0a232be5e805d8245b5fac6f39",
           "importsFiles": [
             "aspire/__init__.py",
             "aspire/dialogue/generator.py",
@@ -823,40 +970,75 @@
               "line": 105
             },
             {
+              "in": "__post_init__",
+              "kind": "raise",
+              "line": 107
+            },
+            {
+              "in": "__post_init__",
+              "kind": "raise",
+              "line": 109
+            },
+            {
               "in": "record_step",
               "kind": "raise",
-              "line": 176
+              "line": 180
+            },
+            {
+              "in": "record_step",
+              "kind": "raise",
+              "line": 182
+            },
+            {
+              "in": "record_step",
+              "kind": "raise",
+              "line": 184
             },
             {
               "in": "build",
               "kind": "raise",
-              "line": 200
+              "line": 210
             },
             {
               "in": "pool_hidden_states",
               "kind": "raise",
-              "line": 296
+              "line": 302
+            },
+            {
+              "in": "pool_hidden_states",
+              "kind": "raise",
+              "line": 308
+            },
+            {
+              "in": "_finite_score_map",
+              "kind": "raise",
+              "line": 323
+            },
+            {
+              "in": "_finite_score_map",
+              "kind": "raise",
+              "line": 326
             }
           ],
-          "hash": "67cfc59c2012c29b97797f07771f7d24611f25d25bbbd67f3e4c1d635a8b674d",
+          "hash": "0e013a0887ddf25248db389aa3d62cc5acc6bc3ba6531a0db916b71fba3bf6c8",
           "path": "aspire/geometry.py",
           "sequences": [
             {
               "calls": [
                 {
-                  "line": 309,
+                  "line": 333,
                   "name": "detach",
                   "target": null,
                   "via": "_to_numpy"
                 },
                 {
-                  "line": 311,
+                  "line": 335,
                   "name": "float",
                   "target": null,
                   "via": "_to_numpy"
                 },
                 {
-                  "line": 312,
+                  "line": 336,
                   "name": "cpu",
                   "target": null,
                   "via": "_to_numpy"
@@ -870,17 +1052,17 @@
             {
               "calls": [
                 {
-                  "line": 309,
+                  "line": 333,
                   "name": "detach",
                   "target": null
                 },
                 {
-                  "line": 311,
+                  "line": 335,
                   "name": "float",
                   "target": null
                 },
                 {
-                  "line": 312,
+                  "line": 336,
                   "name": "cpu",
                   "target": null
                 }
@@ -893,7 +1075,7 @@
             {
               "calls": [
                 {
-                  "line": 352,
+                  "line": 376,
                   "name": "mean",
                   "target": null
                 }
@@ -906,7 +1088,7 @@
             {
               "calls": [
                 {
-                  "line": 412,
+                  "line": 436,
                   "name": "mean",
                   "target": null
                 }
@@ -920,7 +1102,7 @@
               "calls": [
                 {
                   "branch": "scores.shape[1] == 1",
-                  "line": 422,
+                  "line": 446,
                   "name": "var",
                   "target": null
                 }
@@ -933,7 +1115,7 @@
             {
               "calls": [
                 {
-                  "line": 442,
+                  "line": 466,
                   "name": "mean",
                   "target": null
                 }
@@ -1337,40 +1519,60 @@
           "failurePaths": [
             {
               "kind": "except",
-              "line": 11
+              "line": 12
             },
             {
               "in": "reply_text",
               "kind": "raise",
-              "line": 52
+              "line": 53
             },
             {
               "in": "__init__",
               "kind": "raise",
-              "line": 85
+              "line": 86
             },
             {
               "in": "__init__",
               "kind": "raise",
-              "line": 93
+              "line": 94
+            },
+            {
+              "in": "challenge",
+              "kind": "raise",
+              "line": 163
             },
             {
               "in": "challenge",
               "kind": "except",
-              "line": 168
+              "line": 174
+            },
+            {
+              "in": "evaluate",
+              "kind": "raise",
+              "line": 246
+            },
+            {
+              "in": "evaluate",
+              "kind": "raise",
+              "line": 250
+            },
+            {
+              "in": "evaluate",
+              "kind": "raise",
+              "line": 253
             },
             {
               "in": "evaluate",
               "kind": "except",
-              "line": 251
+              "line": 275
             },
             {
               "in": "evaluate",
               "kind": "except",
-              "line": 263
+              "line": 293
             }
           ],
-          "hash": "52473d74ebc86c5f77aea29a506e747128245e86a49b525ab8ea81fd06728825",
+          "hash": "2af224004572427c86453d39ce4499d0ee470b81dfc52f57b41ce662dbf3674f",
           "importsFiles": [
             "aspire/errors.py",
             "aspire/teachers/base.py"
@@ -1409,20 +1611,20 @@
             {
               "in": "extract_json_object",
               "kind": "except",
-              "line": 50
+              "line": 51
             },
             {
               "in": "_clamp_score",
               "kind": "except",
-              "line": 65
+              "line": 68
             },
             {
               "in": "parse_evaluation",
               "kind": "except",
-              "line": 117
+              "line": 121
             }
           ],
-          "hash": "29c1d63f3561c00017be2bb73cab8da2b8a1cbe638fc26d665098845e424bb9c",
+          "hash": "6cd476577aae3212c5e9a12266dc599a1f09ae710f068866a18710ec55cf42b4",
           "importsFiles": [
             "aspire/teachers/base.py"
           ],
@@ -1432,35 +1634,55 @@
           "failurePaths": [
             {
               "kind": "except",
-              "line": 10
+              "line": 11
             },
             {
               "in": "__init__",
               "kind": "raise",
-              "line": 51
+              "line": 52
             },
             {
               "in": "__init__",
               "kind": "raise",
-              "line": 59
+              "line": 60
+            },
+            {
+              "in": "challenge",
+              "kind": "raise",
+              "line": 116
             },
             {
               "in": "challenge",
               "kind": "except",
-              "line": 120
+              "line": 126
+            },
+            {
+              "in": "evaluate",
+              "kind": "raise",
+              "line": 186
+            },
+            {
+              "in": "evaluate",
+              "kind": "raise",
+              "line": 190
+            },
+            {
+              "in": "evaluate",
+              "kind": "raise",
+              "line": 193
             },
             {
               "in": "evaluate",
               "kind": "except",
-              "line": 191
+              "line": 215
             },
             {
               "in": "evaluate",
               "kind": "except",
-              "line": 203
+              "line": 233
             }
           ],
-          "hash": "08c77207a21d4164eed1b023e06fe4f99fc9dbf8da865d311c7c54fb6dc9cb4d",
+          "hash": "65387190d757b2f41cf2e68105893d6b26f15c5a635bb8ee2110b8b52d5dc9c3",
           "importsFiles": [
             "aspire/errors.py",
             "aspire/teachers/base.py"
@@ -1824,7 +2046,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 50,
+      "testedBy": 51,
       "unresolvedNamed": [
         {
           "path": "aspire/cli.py",
@@ -2136,7 +2358,7 @@
           "path": "examples/pod-run/real-local-teacher.yaml"
         },
         {
-          "hash": "4d2182770bc35cde33701964eff86610d0883f50baa82cc85d7dbe6ddffdf59c",
+          "hash": "984c80dbacc5c1312910f0b68a089807d715d24091a6bf0a486a10fb90d45a06",
           "path": "examples/pod-run/setup.sh"
         },
         {
@@ -2558,39 +2780,39 @@
           "path": "examples/sft-experiment/pairwise_teacher.py"
         },
         {
-          "hash": "5408dcc64188568afec924b6b077baead125f4df8a6c3f2b2d3d4fecd18aa378",
+          "hash": "732ad6002211c547536f56b17f824657c51a422f64d6ffc8ac38c9db69f74769",
           "path": "examples/sft-experiment/pod/plan_a.sh"
         },
         {
-          "hash": "ee5598f2f0d96a90d7a475abf58617479706a089cec072b507b7761d724928f1",
+          "hash": "5bab68be10d96ce3ca142a61277ed25dc93c5ddc1e7f39c78f1cad3deda8d859",
           "path": "examples/sft-experiment/pod/plan_a2.sh"
         },
         {
-          "hash": "88ff8cc25f7758aa40eb7747824486c8dcb9655a307f6588d3c5f1796563c6a5",
+          "hash": "04ebac1a198e0ac65a4d59391bae940629cc07cce4a6e4f1c89bf392a8c8cea1",
           "path": "examples/sft-experiment/pod/plan_a3.sh"
         },
         {
-          "hash": "d2c54a37b64dc201201a63745504f85a31c800e72dfc42ea020da56030b987fa",
+          "hash": "83ce48782435d2c8a802370e15ea56d41a1c98bff080c4ae173a92df20aa0592",
           "path": "examples/sft-experiment/pod/plan_b.sh"
         },
         {
-          "hash": "925e4c2f1052e9afe3ff5582a22cb629197ac91f2588ae4e35d03abfd9fa2a5b",
+          "hash": "e148db518d1046127cc0c6337192eb677a6661aadb0f7840b8f04f99baaccf57",
           "path": "examples/sft-experiment/pod/plan_c.sh"
         },
         {
-          "hash": "9258ba393349122fc286a6f0b260dd6c384ea3f3b70b35572ae8be55fa9100a8",
+          "hash": "4d9c56a06a27ba58c0f1a7666a577dd228b055ffb2ed1a190619b0e6f4713dce",
           "path": "examples/sft-experiment/pod/plan_d.sh"
         },
         {
-          "hash": "f371e18f7fb3413500701f72f1eb26d6cc52bfcac1f0c86c02d4d394d4658383",
+          "hash": "ddbfc786d26f75e913668cc37f556b14acc9b3b61142a0cd028f5a015ee616d2",
           "path": "examples/sft-experiment/pod/plan_e.sh"
         },
         {
-          "hash": "36302c18722f0a2fe76cffb91f7e488b30748cff8e5419fbe394b82c8c65e8e4",
+          "hash": "fa7763dd4f2c2a124e5fca5be24c2a21c9de28aefbfb4c58132a813cb7f13145",
           "path": "examples/sft-experiment/pod/plan_f.sh"
         },
         {
-          "hash": "9d04efa30fd9dcc11477060de01b4a794a575d42e2a984c93d3d211dfaa15f10",
+          "hash": "6a0dbe60738ae0406fb54b4b0117897ae7e2d7aca1844737adcdce9cd5261f7b",
           "path": "examples/sft-experiment/pod/plan_g.sh"
         },
         {
@@ -5371,6 +5593,102 @@
       "unresolvedSites": 1
     },
     {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "exports": [
+            "TestOneInput",
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 14
+            },
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 76
+            },
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 86
+            },
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 93
+            },
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 100
+            },
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 105
+            },
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 109
+            },
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 120
+            },
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 124
+            },
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 137
+            },
+            {
+              "in": "main",
+              "kind": "raise",
+              "line": 145
+            }
+          ],
+          "hash": "00271fa987edc68038a2c04c9ea8bc510ed7e9dfce0f52274f2f042bbebc35cb",
+          "importsFiles": [
+            "aspire/cli.py",
+            "aspire/config.py",
+            "aspire/dialogue/manager.py",
+            "aspire/errors.py",
+            "aspire/geometry.py",
+            "aspire/teachers/local.py",
+            "integrations/code/analysis.py",
+            "integrations/code/config.py"
+          ],
+          "path": "fuzz/fuzz_aspire.py"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 1,
+      "unresolvedSites": 0
+    },
+    {
       "dynamicReads": 2,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
@@ -5421,55 +5739,55 @@
             {
               "in": "extract_code_features",
               "kind": "except",
-              "line": 254
+              "line": 259
             },
             {
               "in": "_check_tools",
               "kind": "except",
-              "line": 294
+              "line": 299
             },
             {
               "in": "_run_ruff",
               "kind": "except",
-              "line": 403
+              "line": 409
             },
             {
               "in": "_run_ruff",
               "kind": "except",
-              "line": 406
+              "line": 412
             },
             {
               "in": "_run_ruff",
               "kind": "except",
-              "line": 408
+              "line": 414
             },
             {
               "in": "_run_mypy",
               "kind": "except",
-              "line": 439
+              "line": 445
             },
             {
               "in": "_run_mypy",
               "kind": "except",
-              "line": 441
+              "line": 447
             },
             {
               "in": "_run_bandit",
               "kind": "except",
-              "line": 475
+              "line": 481
             },
             {
               "in": "_run_bandit",
               "kind": "except",
-              "line": 478
+              "line": 484
             },
             {
               "in": "_run_bandit",
               "kind": "except",
-              "line": 480
+              "line": 486
             }
           ],
-          "hash": "8766c4df2464a809fcaacf5d6a7d63defb3f3d35e6d5597a71677a58c073c267",
+          "hash": "4994310dffd223a2a605e457a1b87e287a1d372885b41a28016f0cee6452c86b",
           "importsFiles": [
             "integrations/code/config.py"
           ],
@@ -5587,46 +5905,61 @@
           "failurePaths": [
             {
               "in": "clone_repo",
-              "kind": "except",
-              "line": 164
+              "kind": "raise",
+              "line": 153
             },
             {
               "in": "clone_repo",
               "kind": "raise",
-              "line": 165
+              "line": 156
+            },
+            {
+              "in": "clone_repo",
+              "kind": "raise",
+              "line": 161
+            },
+            {
+              "in": "clone_repo",
+              "kind": "except",
+              "line": 176
+            },
+            {
+              "in": "clone_repo",
+              "kind": "raise",
+              "line": 177
             },
             {
               "in": "collect_files",
               "kind": "except",
-              "line": 223
+              "line": 235
             },
             {
               "in": "collect_from_quality_repos",
               "kind": "except",
-              "line": 253
+              "line": 265
             },
             {
               "in": "generate_training_pairs",
               "kind": "except",
-              "line": 287
+              "line": 299
             },
             {
               "in": "__getitem__",
               "kind": "raise",
-              "line": 398
+              "line": 410
             },
             {
               "in": "__iter__",
               "kind": "except",
-              "line": 439
+              "line": 451
             },
             {
               "in": "__iter__",
               "kind": "except",
-              "line": 460
+              "line": 472
             }
           ],
-          "hash": "111e4e3902892a604c20383d8e0b949150bfb1757be4caa17a958c5cdb1573e0",
+          "hash": "63f555e4895894b58534d52c0ce79d82a2c02c750b15328a01c02f86383364a4",
           "importOrder": [
             "integrations/code/config.py",
             "integrations/code/code_teacher.py",
@@ -5965,7 +6298,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 21,
+      "testedBy": 22,
       "unresolvedSites": 0
     },
     {
@@ -5989,7 +6322,7 @@
           "path": "ASPIRE-SPEC.md"
         },
         {
-          "hash": "6c6da7023fc64a3c993d40a15c76d590e021f0459959a25a8c452e89545c97db",
+          "hash": "2d7d72107829c8b20fe8ef7819ae3bd410a7300e765dfd7e966325fe84fef207",
           "path": "CHANGELOG.md"
         },
         {
@@ -5997,7 +6330,7 @@
           "path": "CODE_OF_CONDUCT.md"
         },
         {
-          "hash": "cb81ff383e4908068804cbc43dc33f36c5a5854c795fd9e6b8b4bd1f3ce35332",
+          "hash": "3a49785d3e6e3d93a3c60daaec993fde2805a534ad95749d6aca1e2a05055d4a",
           "path": "CONTRIBUTING.md"
         },
         {
@@ -6037,7 +6370,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "6f077286a590e9003885768cee1691a764b4e4dbfd765e92dde6a1841391e13b",
+          "hash": "8376409f1d79a252f85cd6f24481fb1e449e985d5d77a15a42b33cea0bc1bb84",
           "path": "README.md"
         },
         {
@@ -6053,7 +6386,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "fd11f0c90c996a270fd08bce514ec1f9778f902a9cd8a448a2457435f62c63ea",
+          "hash": "e1267d0320691095301ca1033626672fabbdec0f13d425e635a3e6d0b4a1b0cb",
           "path": "SECURITY.md"
         },
         {
@@ -6077,12 +6410,16 @@
           "path": "passport.json"
         },
         {
-          "hash": "963b43da30e716865e685b919375921ef6c8abe9cc4bb2442dc76730551ab25d",
+          "hash": "e407b1c580d46f7a7e96c015594edfb58db345750ddcbb8d98782335e79151d7",
           "path": "pyproject.toml"
         },
         {
           "hash": "922c8540bcee179b9d7c9f148a5b66ce0796d4c2e03299bf6bd348d37b362de9",
           "path": "requirements-dev.txt"
+        },
+        {
+          "hash": "6d6c6fffd7b855cabd1bdddd61b6409c4c1ed3b987a19593aa40007bd7faeba8",
+          "path": "uv.lock"
         }
       ],
       "globs": [
@@ -7196,6 +7533,24 @@
           "testFramework": "pytest"
         },
         {
+          "hash": "52cc6e20c9de2846f307bc44319830aca7acc5e8af21dfac074d8617db9ba059",
+          "importsFiles": [
+            "aspire/cli.py",
+            "aspire/config.py",
+            "aspire/dialogue/manager.py",
+            "aspire/errors.py",
+            "aspire/geometry.py",
+            "aspire/teachers/local.py",
+            "fuzz/fuzz_aspire.py",
+            "integrations/code/analysis.py",
+            "integrations/code/config.py",
+            "integrations/code/data.py"
+          ],
+          "path": "tests/test_fuzz_harnesses.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
           "exports": [
             "evaluation",
             "line_run",
@@ -7719,10 +8074,9 @@
           "dir": "",
           "job": "ci",
           "programs": [
-            "pip",
-            "python"
+            "uv"
           ],
-          "step": "Install dependencies"
+          "step": "Install locked dependencies"
         },
         {
           "dir": "",
@@ -7733,10 +8087,18 @@
           "step": "Atlas check"
         },
         {
+          "dir": "site",
+          "job": "ci",
+          "programs": [
+            "npm"
+          ],
+          "step": "Audit site npm dependencies"
+        },
+        {
           "dir": "",
           "job": "ci",
           "programs": [
-            "ruff"
+            "uv"
           ],
           "step": "Ruff check"
         },
@@ -7744,7 +8106,7 @@
           "dir": "",
           "job": "ci",
           "programs": [
-            "pyright"
+            "uv"
           ],
           "step": "Pyright"
         },
@@ -7752,7 +8114,15 @@
           "dir": "",
           "job": "ci",
           "programs": [
-            "pytest"
+            "uv"
+          ],
+          "step": "Run deterministic fuzz and property tests (warnings as errors)"
+        },
+        {
+          "dir": "",
+          "job": "ci",
+          "programs": [
+            "uv"
           ],
           "step": "Run tests with coverage"
         },
@@ -7760,7 +8130,7 @@
           "dir": "",
           "job": "ci",
           "programs": [
-            "python"
+            "uv"
           ],
           "step": "Geometry demo writes ScalarScope exports"
         },
@@ -7768,8 +8138,7 @@
           "dir": "",
           "job": "ci",
           "programs": [
-            "pip",
-            "python"
+            "uv"
           ],
           "step": "Build package"
         },
@@ -7777,8 +8146,7 @@
           "dir": "",
           "job": "ci",
           "programs": [
-            "pip",
-            "twine"
+            "uv"
           ],
           "step": "Check package"
         },
@@ -7786,18 +8154,17 @@
           "dir": "",
           "job": "dep-audit",
           "programs": [
-            "pip",
-            "python"
+            "uv"
           ],
-          "step": "Install the project with optional extras"
+          "step": "Install locked audit tool"
         },
         {
           "dir": "",
           "job": "dep-audit",
           "programs": [
-            "pip-audit"
+            "uv"
           ],
-          "step": "3"
+          "step": "Export locked closure and audit"
         }
       ],
       "elsewhere": [],
@@ -7841,7 +8208,7 @@
                   "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
-              "step": "3",
+              "step": "4",
               "uses": "actions/setup-node",
               "version": "22"
             }
@@ -7897,14 +8264,23 @@
           "files": 35
         },
         {
-          "boundary": "integrations",
+          "boundary": "fuzz",
           "depth": 0,
-          "files": 24
+          "files": 1
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 85
+          "files": 86
+        },
+        {
+          "boundary": "integrations",
+          "depth": 1,
+          "enters": {
+            "file": "integrations/code/analysis.py",
+            "from": "fuzz/fuzz_aspire.py"
+          },
+          "files": 16
         }
       ],
       "readers": [],
@@ -7923,18 +8299,22 @@
         {
           "directory": true,
           "job": "ci",
-          "path": "integrations/",
-          "runKind": "checks",
-          "via": "build pyproject.toml"
+          "path": "fuzz/",
+          "runKind": "checks"
         },
         {
           "directory": true,
           "job": "ci",
           "path": "tests/",
           "runKind": "executes"
+        },
+        {
+          "job": "ci",
+          "path": "tests/test_fuzz_harnesses.py",
+          "runKind": "executes"
         }
       ],
-      "runsCount": 4,
+      "runsCount": 5,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -7950,8 +8330,15 @@
       "tests": [
         {
           "config": "pyproject.toml",
+          "files": 1,
+          "job": "ci",
+          "runner": "pytest",
+          "step": "Run deterministic fuzz and property tests (warnings as errors)"
+        },
+        {
+          "config": "pyproject.toml",
           "coverage": true,
-          "files": 85,
+          "files": 86,
           "job": "ci",
           "runner": "pytest",
           "step": "Run tests with coverage"
@@ -7962,16 +8349,7 @@
           "branches": [
             "main"
           ],
-          "event": "pull_request",
-          "paths": [
-            ".github/workflows/**",
-            "aspire/**",
-            "atlas/**",
-            "examples/**",
-            "integrations/**",
-            "pyproject.toml",
-            "tests/**"
-          ]
+          "event": "pull_request"
         },
         {
           "branches": [
@@ -7983,9 +8361,12 @@
             "aspire/**",
             "atlas/**",
             "examples/**",
+            "fuzz/**",
             "integrations/**",
             "pyproject.toml",
-            "tests/**"
+            "site/package*.json",
+            "tests/**",
+            "uv.lock"
           ]
         },
         {
@@ -7996,6 +8377,7 @@
         "actions/checkout",
         "actions/setup-node",
         "actions/setup-python",
+        "astral-sh/setup-uv",
         "codecov/codecov-action"
       ],
       "usesWorkflowToken": false
@@ -8143,23 +8525,22 @@
       "usesWorkflowToken": false
     },
     {
-      "checksCount": 2,
+      "checksCount": 0,
       "commands": [
         {
           "dir": "",
           "job": "build",
           "programs": [
-            "pip",
-            "python"
+            "uv"
           ],
-          "step": "Install build tools"
+          "step": "Install locked build tools"
         },
         {
           "dir": "",
           "job": "build",
           "programs": [
             "echo",
-            "python"
+            "uv"
           ],
           "step": "Tag matches the package version"
         },
@@ -8167,7 +8548,7 @@
           "dir": "",
           "job": "build",
           "programs": [
-            "python"
+            "uv"
           ],
           "step": "Build package"
         },
@@ -8175,13 +8556,60 @@
           "dir": "",
           "job": "build",
           "programs": [
-            "twine"
+            "cd",
+            "sha256sum",
+            "uv"
           ],
           "step": "Check package"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "rm"
+          ],
+          "step": "Exclude checksum manifest from PyPI upload"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "gh"
+          ],
+          "step": "Create draft GitHub Release"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "gh"
+          ],
+          "step": "Upload assets and publish immutable release"
         }
       ],
       "elsewhere": [],
       "file": ".github/workflows/release.yml",
+      "gated": [
+        {
+          "jobs": [
+            "build",
+            "publish",
+            "release"
+          ],
+          "pushes": false,
+          "sends": [
+            "publishesTo:pypi",
+            "assets:file:dist/*",
+            "assets:files",
+            "releases"
+          ],
+          "stages": [],
+          "when": {
+            "event": "push",
+            "tags": true
+          }
+        }
+      ],
       "jobs": [
         {
           "basis": "declared",
@@ -8230,6 +8658,22 @@
               }
             }
           ]
+        },
+        {
+          "basis": "declared",
+          "name": "release",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
         }
       ],
       "landings": [],
@@ -8241,70 +8685,51 @@
       ],
       "name": "Release to PyPI",
       "permissions": [
+        "attestations:write",
         "contents:read",
+        "contents:write",
         "id-token:write"
       ],
       "pushes": false,
-      "reach": [
-        {
-          "boundary": "aspire",
-          "depth": 0,
-          "files": 36
-        },
-        {
-          "boundary": "integrations",
-          "depth": 0,
-          "files": 24
-        }
-      ],
+      "reach": [],
       "readers": [],
-      "runs": [
-        {
-          "directory": true,
-          "job": "build",
-          "path": "aspire/",
-          "runKind": "checks",
-          "via": "build pyproject.toml"
-        },
-        {
-          "directory": true,
-          "job": "build",
-          "path": "integrations/",
-          "runKind": "checks",
-          "via": "build pyproject.toml"
-        }
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [
+        "GITHUB_TOKEN"
       ],
-      "runsCount": 2,
-      "secrets": [],
       "sends": {
         "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
         "opensIssuesOnFailure": false,
         "opensPullRequests": false,
-        "publishes": true,
-        "publishesTo": [
-          "pypi"
-        ],
+        "publishes": false,
+        "publishesTo": [],
         "releases": false
       },
       "stages": [],
       "triggers": [
         {
-          "event": "release",
-          "types": [
-            "published"
+          "event": "push",
+          "tags": [
+            "v*"
           ]
+        },
+        {
+          "event": "workflow_dispatch"
         }
       ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
         "actions/download-artifact",
         "actions/setup-python",
         "actions/upload-artifact",
+        "astral-sh/setup-uv",
         "pypa/gh-action-pypi-publish"
       ],
-      "usesWorkflowToken": false
+      "usesWorkflowToken": true
     },
     {
       "checksCount": 0,
@@ -8425,6 +8850,16 @@
       "to": "aspire"
     },
     {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "aspire"
+    },
+    {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "integrations"
+    },
+    {
       "from": "tests",
       "fromTests": true,
       "kind": "file",
@@ -8440,13 +8875,19 @@
       "from": "tests",
       "fromTests": true,
       "kind": "file",
+      "to": "fuzz"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
       "to": "integrations"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "b5c460ff097c3338cb8bda2bafff592a6bec830f",
-    "tracked": 295
+    "commit": "cec0f994a19ad0c1f5deffefd8d7c81172eb8b47",
+    "tracked": 297
   },
   "landings": [
     {
@@ -8993,7 +9434,7 @@
       "path": "site/package.json",
       "private": true,
       "role": "installed",
-      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "roleFrom": "door CI, job ci, step Audit site npm dependencies: npm ci in site",
       "version": "0.0.1"
     }
   ],
@@ -9054,6 +9495,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 87,
+  "testFiles": 88,
   "unassigned": []
 }

@@ -59,6 +59,7 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
+          "fuzz",
           "root",
           "tests"
         ]
@@ -68,7 +69,25 @@
       "confidence": "low",
       "highWater": null,
       "name": "executor",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": [
+          "tests"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     },
     {
@@ -140,18 +159,23 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
+        "commits": 1,
+        "lines": 25,
+        "path": ".github/dependabot.yml"
+      },
+      {
         "commits": 9,
-        "lines": 116,
+        "lines": 168,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 1,
-        "lines": 50,
+        "commits": 2,
+        "lines": 73,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 1,
-        "lines": 78,
+        "commits": 4,
+        "lines": 184,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -160,18 +184,18 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 1,
-        "lines": 21,
+        "commits": 2,
+        "lines": 22,
         "path": ".gitignore"
       },
       {
-        "commits": 2,
-        "lines": 97,
+        "commits": 4,
+        "lines": 115,
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 1,
-        "lines": 120,
+        "commits": 2,
+        "lines": 123,
         "path": "CONTRIBUTING.md"
       },
       {
@@ -205,8 +229,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 1,
-        "lines": 130,
+        "commits": 3,
+        "lines": 132,
         "path": "README.md"
       },
       {
@@ -220,13 +244,13 @@
         "path": "README.zh.md"
       },
       {
-        "commits": 2,
-        "lines": 40,
+        "commits": 3,
+        "lines": 42,
         "path": "SCORECARD.md"
       },
       {
-        "commits": 1,
-        "lines": 71,
+        "commits": 2,
+        "lines": 77,
         "path": "SECURITY.md"
       },
       {
@@ -250,13 +274,13 @@
         "path": "app/data.js"
       },
       {
-        "commits": 2,
-        "lines": 2092,
+        "commits": 3,
+        "lines": 2194,
         "path": "app/dist/control-panel.html"
       },
       {
-        "commits": 1,
-        "lines": 546,
+        "commits": 2,
+        "lines": 570,
         "path": "app/engine.js"
       },
       {
@@ -335,33 +359,33 @@
         "path": "app/styles.css"
       },
       {
-        "commits": 2,
-        "lines": 589,
+        "commits": 3,
+        "lines": 667,
         "path": "app/ui.js"
       },
       {
-        "commits": 5,
-        "lines": 200,
+        "commits": 7,
+        "lines": 262,
         "path": "atlas/README.md"
       },
       {
-        "commits": 2,
-        "lines": 68,
+        "commits": 3,
+        "lines": 72,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 5,
-        "lines": 631,
+        "commits": 7,
+        "lines": 937,
         "path": "atlas/page.json"
       },
       {
-        "commits": 5,
-        "lines": 1405,
+        "commits": 7,
+        "lines": 2003,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 5,
-        "lines": 3928,
+        "commits": 7,
+        "lines": 4606,
         "path": "atlas/structure.json"
       },
       {
@@ -380,8 +404,8 @@
         "path": "executor/README.md"
       },
       {
-        "commits": 2,
-        "lines": 4,
+        "commits": 3,
+        "lines": 6,
         "path": "executor/__init__.py"
       },
       {
@@ -390,18 +414,18 @@
         "path": "executor/cli.py"
       },
       {
-        "commits": 1,
-        "lines": 311,
+        "commits": 2,
+        "lines": 356,
         "path": "executor/providers.py"
       },
       {
-        "commits": 1,
-        "lines": 465,
+        "commits": 2,
+        "lines": 475,
         "path": "executor/provision.py"
       },
       {
-        "commits": 1,
-        "lines": 88,
+        "commits": 2,
+        "lines": 144,
         "path": "executor/recipes.py"
       },
       {
@@ -416,6 +440,11 @@
       },
       {
         "commits": 1,
+        "lines": 106,
+        "path": "fuzz/fuzz_engine_room.py"
+      },
+      {
+        "commits": 1,
         "lines": 48,
         "path": "npm/README.md"
       },
@@ -425,13 +454,23 @@
         "path": "npm/bin/engine-room.mjs"
       },
       {
-        "commits": 2,
-        "lines": 27,
+        "commits": 3,
+        "lines": 29,
         "path": "npm/package.json"
       },
       {
         "commits": 2,
-        "lines": 18,
+        "lines": 59,
+        "path": "package-lock.json"
+      },
+      {
+        "commits": 2,
+        "lines": 14,
+        "path": "package.json"
+      },
+      {
+        "commits": 4,
+        "lines": 37,
         "path": "pyproject.toml"
       },
       {
@@ -525,14 +564,29 @@
         "path": "tests/_fixtures.py"
       },
       {
-        "commits": 1,
-        "lines": 395,
+        "commits": 2,
+        "lines": 398,
         "path": "tests/test_backend.py"
       },
       {
         "commits": 1,
-        "lines": 1262,
+        "lines": 106,
+        "path": "tests/test_fuzz_corpus.py"
+      },
+      {
+        "commits": 2,
+        "lines": 1264,
         "path": "tests/test_provision.py"
+      },
+      {
+        "commits": 1,
+        "lines": 137,
+        "path": "tests/test_ui_fuzz.js"
+      },
+      {
+        "commits": 2,
+        "lines": 141,
+        "path": "uv.lock"
       },
       {
         "commits": 1,
@@ -545,9 +599,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-07T18:49:55.482Z",
+  "generatedAt": "2026-12-15T01:00:50.857Z",
   "generatedFrom": {
-    "commit": "8563ffb95272419a95029d4a88155717f9deca16"
+    "commit": "8532d514e31e71859dba8aab295f1b649088b532"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -557,9 +611,52 @@
     "namesLeftOut": {},
     "namesLeftOutOmitted": 0
   },
-  "pairs": [],
+  "pairs": [
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/page.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/statistics.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/statistics.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/statistics.json",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    }
+  ],
   "parameters": {
-    "appliedChangesetLimit": 20,
+    "appliedChangesetLimit": 21.75,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -568,16 +665,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-07T09:35:55-05:00",
-    "inScopeFiles": 80,
+    "headDate": "2026-12-08T22:45:23-05:00",
+    "inScopeFiles": 87,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 10,
+    "qualifyingCommits": 12,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:35:55.000Z",
+    "since": "2026-06-12T03:45:23.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

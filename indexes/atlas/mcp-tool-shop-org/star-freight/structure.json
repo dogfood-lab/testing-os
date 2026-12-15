@@ -9,19 +9,23 @@
       "externals": 0,
       "files": [
         {
-          "hash": "eb312946c3c2e7ed2d398065bf0dec3ec1961f3b679f5fcb5bcf67a736bc0db2",
+          "hash": "bbf9909a1bb4797b193ff7b70b2d93c29eaff593c2f0b1c9f6aa46e804e8da6c",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "cc5d128f16c4ccf043305bd614272bf31a18eafa433e9a4a7be373d85054cb68",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "93dc62c74dfddae3a1dc3291b236a3e266cc0f9963100f2967357b3f3833b310",
+          "hash": "39d564092e6b947223c60751b2a98cb139762da0a7d51ef127bc857f2d3d39e7",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "b42db433d28ff26dc101ca03f9776ffdaa7b5fe4a111ffd2f9a2370331cc9f55",
+          "hash": "785eceb5cc62d2cbe187f91962f5132069bdcca180dd754cc87cca641c669c45",
           "path": ".github/workflows/publish.yml"
         },
         {
-          "hash": "e34352141962c165302d39500178003fbc7295468a14e574c7e722d87ea29c91",
+          "hash": "e438fdc40fb4dd9a74f5d31f00d6239bafa794e45eaf0f30f1733ffb5e562998",
           "path": ".github/workflows/release-binaries.yml"
         },
         {
@@ -231,7 +235,7 @@
             "run_pass_b",
             "run_pass_c"
           ],
-          "hash": "5e98530424ea20b4f4132a22f51089bc86486be844e5d2a1f1627224e202129d",
+          "hash": "0b3c9aeb9090f83cb5c3ee4e3bb9b6af36f81db1bec0bcc68e04dc1844266490",
           "importOrder": [
             "src/portlight/engine/playtest.py",
             "src/portlight/engine/dogfood_runner.py"
@@ -250,7 +254,7 @@
             "run_recovery_confirmation",
             "run_stress_confirmation"
           ],
-          "hash": "68c21bbd33d23aab27241167aa3bad181b6dc93439cad66135c0dc0d49b50eef",
+          "hash": "d4ef5e5d3ac5c7f3f0b6872f5a2952871db543fd8f9f8f0a07339461acfd5b03",
           "importOrder": [
             "src/portlight/engine/playtest.py",
             "src/portlight/engine/dogfood_runner.py"
@@ -336,6 +340,77 @@
       "dynamicReads": 0,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 1,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "exports": [
+            "TestOneInput",
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 30
+            },
+            {
+              "in": "Fuzz",
+              "kind": "raise",
+              "line": 42
+            },
+            {
+              "in": "_fuzz_save_file_loader",
+              "kind": "except",
+              "line": 101
+            },
+            {
+              "in": "_fuzz_save_dict_parser",
+              "kind": "except",
+              "line": 112
+            },
+            {
+              "in": "_fuzz_save_dict_parser",
+              "kind": "except",
+              "line": 117
+            },
+            {
+              "in": "_fuzz_dogfood_scenario",
+              "kind": "except",
+              "line": 153
+            }
+          ],
+          "hash": "0ac40661ef85fbc498397dab8cac47f4b673a60a32e75c57ab4c5c28d7785fe5",
+          "importsFiles": [
+            "src/portlight/app/session.py",
+            "src/portlight/engine/custom_captain.py",
+            "src/portlight/engine/dogfood_runner.py",
+            "src/portlight/engine/playtest.py",
+            "src/portlight/engine/save.py",
+            "src/portlight/receipts/core.py",
+            "src/portlight/receipts/models.py",
+            "src/portlight/rpc/server.py"
+          ],
+          "path": "fuzz/fuzz_star_freight.py"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 1,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
       "entryPoints": [],
       "externals": 0,
@@ -353,8 +428,12 @@
           "path": "BUILD_PLAN.md"
         },
         {
-          "hash": "130854041f264443b95a539a04ece5c7805c935563f7b0a6158842b93e304db8",
+          "hash": "38d0d4b98cd2feaed229a30d61d18f7b85d415036682fe7c2ab5683aa156476d",
           "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "26727070d11c83bc665375af0bf5241c413bf903205c62c7e30177050748cb6f",
+          "path": "CONTRIBUTING.md"
         },
         {
           "hash": "f57d9a101935e2b8cc53fd74fe4c752a6759f9bada68cd5665785ac3261f84de",
@@ -393,7 +472,7 @@
           "path": "README.ko.md"
         },
         {
-          "hash": "08d2ab4fad18b7086aaa45423e8a8896c395e72bd9046b025a6d2545ede48403",
+          "hash": "7213d9dedca5c47e1005499eb40084c40e15aa89e73027a66e5fdadf2ff4aeef",
           "path": "README.md"
         },
         {
@@ -409,7 +488,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "46861dbb0af891b92b71ec9e034259a5eac807c3f29e037fd8ef50bb4a6da2e8",
+          "hash": "1f4d95f4d9ab15223ee47b57e3bafa52e473e58fc17009164f867480a3625891",
           "path": "SECURITY.md"
         },
         {
@@ -429,8 +508,12 @@
           "path": "logo.png"
         },
         {
-          "hash": "874b33cb280a407ec1ddc46735d91f6eba96f0273bb04c0290d66b8bcd95d374",
+          "hash": "533a6d243a46f1c29d14276dc9e95ce420985f3b7e4a2044e9be93a3983c3320",
           "path": "pyproject.toml"
+        },
+        {
+          "hash": "98d1e2df3f5b02c0509bfdc611af37aaa2c5b5306284cddcc07bb10f79b8f4fd",
+          "path": "uv.lock"
         },
         {
           "hash": "17362cac9a99f8008c8862f21a3fcb482c4146dcdac08f75e49f7e725822126a",
@@ -5328,7 +5411,7 @@
             "routes_screen",
             "station_screen"
           ],
-          "hash": "1e1c8fbb2ac83ad44f4c5e1fc7502fa13996e11a2c3c9b799a91e702835ce9d7",
+          "hash": "407c5c2373c8c44b6708c829f6fe267c97b7ba285d6599aa7d175a00440fccfa",
           "importOrder": [
             "src/portlight/engine/sf_campaign.py",
             "src/portlight/engine/crew.py",
@@ -5392,7 +5475,7 @@
           "path": "src/portlight/app/tui/screens/combat.py"
         },
         {
-          "hash": "122dce4e771341a0c5ed8938292bf87dab5d062c39c1eba7b0d2d07addefe676",
+          "hash": "5cfb395006e6787ae0b6944a27a0a26bca14db5da2b9d1204c223d0c999c1234",
           "importOrder": [
             "src/portlight/app/session.py",
             "src/portlight/app/tui/theme.py",
@@ -6033,17 +6116,16 @@
             "create_varek",
             "validate_slice_content"
           ],
-          "hash": "26e447a7e8e862218252db2b9293af337ec6e9717a77cd7f2b939ed30586a188",
+          "hash": "d34f1f1d469ce4b68cd905f05a1adbc471d72e9ff2b7b8a15c12982eb3f5b995",
           "importsFiles": [
-            "src/portlight/engine/crew.py",
-            "src/portlight/engine/cultural_knowledge.py"
+            "src/portlight/engine/crew.py"
           ],
           "path": "src/portlight/content/star_freight.py",
           "sequences": [
             {
               "calls": [
                 {
-                  "line": 785,
+                  "line": 781,
                   "name": "CrewMember",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
@@ -6058,7 +6140,7 @@
             {
               "calls": [
                 {
-                  "line": 819,
+                  "line": 815,
                   "name": "CrewMember",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
@@ -6073,7 +6155,7 @@
             {
               "calls": [
                 {
-                  "line": 855,
+                  "line": 851,
                   "name": "CrewMember",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
@@ -6088,7 +6170,7 @@
             {
               "calls": [
                 {
-                  "line": 896,
+                  "line": 892,
                   "name": "CrewMember",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
@@ -6103,7 +6185,7 @@
             {
               "calls": [
                 {
-                  "line": 936,
+                  "line": 932,
                   "name": "CrewMember",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
@@ -6484,7 +6566,7 @@
             "ship_ability_available",
             "ship_ability_degraded"
           ],
-          "hash": "131bbb1e4e2f5fefb94d5da78bd5ce9cd1f9143b9ba45e818f8491759a149517",
+          "hash": "f0253591e828a1d738a35bc2d7f669d5e90b5be98ef716f61dba4b0dd2abd3fd",
           "path": "src/portlight/engine/crew.py"
         },
         {
@@ -6500,7 +6582,7 @@
             "veshan_debt_visible",
             "veshan_encounter_interaction"
           ],
-          "hash": "af82845a61cf7ac3bfd4f7633e43b98d12c78508120d785e5cb56efed5a81e3c",
+          "hash": "c90376e62ae72624c5749203815e4925cf853f1c9f4556f1bfd2cce4e2fa58e6",
           "importsFiles": [
             "src/portlight/engine/crew.py"
           ],
@@ -6601,7 +6683,74 @@
             "run_scenario",
             "run_wave"
           ],
-          "hash": "8087a42dc9d5e4c554f9e16ff7093841844ce505c0618f74419c83834f1616a9",
+          "failurePaths": [
+            {
+              "in": "_require_int",
+              "kind": "raise",
+              "line": 31
+            },
+            {
+              "in": "_require_number",
+              "kind": "raise",
+              "line": 39
+            },
+            {
+              "in": "load_scenario",
+              "kind": "raise",
+              "line": 48
+            },
+            {
+              "in": "apply_scenario_overrides",
+              "kind": "raise",
+              "line": 55
+            },
+            {
+              "in": "apply_scenario_overrides",
+              "kind": "raise",
+              "line": 59
+            },
+            {
+              "in": "apply_scenario_overrides",
+              "kind": "raise",
+              "line": 73
+            },
+            {
+              "in": "apply_scenario_overrides",
+              "kind": "raise",
+              "line": 81
+            },
+            {
+              "in": "apply_scenario_overrides",
+              "kind": "raise",
+              "line": 91
+            },
+            {
+              "in": "apply_scenario_overrides",
+              "kind": "raise",
+              "line": 94
+            },
+            {
+              "in": "apply_scenario_overrides",
+              "kind": "raise",
+              "line": 121
+            },
+            {
+              "in": "run_scenario",
+              "kind": "raise",
+              "line": 137
+            },
+            {
+              "in": "run_scenario",
+              "kind": "raise",
+              "line": 145
+            },
+            {
+              "in": "run_scenario",
+              "kind": "raise",
+              "line": 150
+            }
+          ],
+          "hash": "4768b637b248b707490be2c59264c30924545493a29c0a1d2e92685ddea73b93",
           "importOrder": [
             "src/portlight/engine/playtest.py",
             "src/portlight/engine/sf_campaign.py",
@@ -7192,7 +7341,7 @@
             "start_turn",
             "tile_at"
           ],
-          "hash": "f3b85fb9b5fa1b05fd8a5441495a85d86d11509b3aca26586fe9f62040d6e553",
+          "hash": "f96287dd0489cfd4491c70f76d47931abc808fe50552667237c0c438fd07f86a",
           "path": "src/portlight/engine/grid_combat.py"
         },
         {
@@ -7946,19 +8095,17 @@
             "pick_trade_action",
             "simulate_run"
           ],
-          "hash": "9a70b443c58d363c5a8d2e69c66d12980326ca26919cd67231722f502c760fcb",
+          "hash": "22bd35d4e7e5ce17ac2b24cb62415e94df780ba917107f999aabd458429b4120",
           "importOrder": [
             "src/portlight/engine/sf_campaign.py",
             "src/portlight/engine/crew.py",
             "src/portlight/engine/grid_combat.py",
-            "src/portlight/engine/investigation.py",
             "src/portlight/content/star_freight.py"
           ],
           "importsFiles": [
             "src/portlight/content/star_freight.py",
             "src/portlight/engine/crew.py",
             "src/portlight/engine/grid_combat.py",
-            "src/portlight/engine/investigation.py",
             "src/portlight/engine/sf_campaign.py"
           ],
           "path": "src/portlight/engine/playtest.py"
@@ -8048,42 +8195,77 @@
           ],
           "failurePaths": [
             {
-              "in": "migrate_save",
+              "in": "_as_dict",
               "kind": "raise",
-              "line": 304
+              "line": 88
+            },
+            {
+              "in": "_as_list",
+              "kind": "raise",
+              "line": 94
+            },
+            {
+              "in": "_as_int",
+              "kind": "raise",
+              "line": 100
             },
             {
               "in": "migrate_save",
               "kind": "raise",
-              "line": 315
+              "line": 336
+            },
+            {
+              "in": "migrate_save",
+              "kind": "raise",
+              "line": 338
+            },
+            {
+              "in": "migrate_save",
+              "kind": "raise",
+              "line": 342
+            },
+            {
+              "in": "migrate_save",
+              "kind": "raise",
+              "line": 353
+            },
+            {
+              "in": "_ship_from_dict",
+              "kind": "raise",
+              "line": 412
             },
             {
               "in": "_ship_from_dict",
               "kind": "except",
-              "line": 389
+              "line": 432
+            },
+            {
+              "in": "_captain_from_dict",
+              "kind": "raise",
+              "line": 663
             },
             {
               "in": "load_game",
               "kind": "except",
-              "line": 1412
+              "line": 1489
             },
             {
               "in": "load_game",
               "kind": "except",
-              "line": 1417
+              "line": 1494
             },
             {
               "in": "load_game",
               "kind": "raise",
-              "line": 1418
+              "line": 1495
             },
             {
               "in": "load_game",
               "kind": "except",
-              "line": 1419
+              "line": 1496
             }
           ],
-          "hash": "d7184953687ca2047419b65cfd7c06076feb4bcaf90458ebb1b40029de60a368",
+          "hash": "ec8111bbf53e0f0d6c9c7f53a7c0435ff4b629f6c91bed5f762d9f32a5809769",
           "importOrder": [
             "src/portlight/engine/models.py",
             "src/portlight/engine/contracts.py",
@@ -8156,7 +8338,7 @@
             "run_combat",
             "travel_to"
           ],
-          "hash": "e0afdcccaf99eba6110d6289f41c5a6a612fb7b7a514c868f4cd0df64215d9fa",
+          "hash": "130a1851a18b7f90eefce6e769ecb2547e0b50f2e17a43bb29c165e756a7bdae",
           "importsFiles": [
             "src/portlight/content/star_freight.py",
             "src/portlight/engine/crew.py",
@@ -8169,63 +8351,63 @@
             {
               "calls": [
                 {
-                  "line": 158,
+                  "line": 123,
                   "name": "get",
                   "target": {
                     "file": "src/portlight/content/star_freight.py"
                   }
                 },
                 {
-                  "line": 171,
+                  "line": 136,
                   "name": "Civilization",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
                   }
                 },
                 {
-                  "line": 172,
+                  "line": 137,
                   "name": "cultural_knowledge_level",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
                   }
                 },
                 {
-                  "line": 180,
+                  "line": 145,
                   "name": "active_crew",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
                   }
                 },
                 {
-                  "line": 178,
+                  "line": 143,
                   "name": "check_lead_sources",
                   "target": {
                     "file": "src/portlight/engine/investigation.py"
                   }
                 },
                 {
-                  "line": 185,
+                  "line": 150,
                   "name": "get_medical_cargo_fragments",
                   "target": {
                     "file": "src/portlight/engine/investigation.py"
                   }
                 },
                 {
-                  "line": 189,
+                  "line": 154,
                   "name": "discover_fragment",
                   "target": {
                     "file": "src/portlight/engine/investigation.py"
                   }
                 },
                 {
-                  "line": 195,
+                  "line": 160,
                   "name": "recover_day",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
                   }
                 },
                 {
-                  "line": 200,
+                  "line": 165,
                   "name": "check_delay_consequences",
                   "target": {
                     "file": "src/portlight/engine/investigation.py"
@@ -8240,63 +8422,63 @@
             {
               "calls": [
                 {
-                  "line": 210,
+                  "line": 175,
                   "name": "values",
                   "target": {
                     "file": "src/portlight/content/star_freight.py"
                   }
                 },
                 {
-                  "line": 229,
+                  "line": 194,
                   "name": "active_crew",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
                   }
                 },
                 {
-                  "line": 230,
+                  "line": 195,
                   "name": "daily_loyalty_tick",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
                   }
                 },
                 {
-                  "line": 233,
+                  "line": 198,
                   "name": "recover_day",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
                   }
                 },
                 {
-                  "line": 237,
+                  "line": 202,
                   "name": "calculate_crew_pay",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
                   }
                 },
                 {
-                  "line": 241,
+                  "line": 206,
                   "name": "apply_pay_result",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
                   }
                 },
                 {
-                  "line": 246,
+                  "line": 211,
                   "name": "check_departures",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
                   }
                 },
                 {
-                  "line": 259,
+                  "line": 224,
                   "name": "Civilization",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
                   }
                 },
                 {
-                  "line": 258,
+                  "line": 223,
                   "name": "cultural_encounter_options",
                   "target": {
                     "file": "src/portlight/engine/cultural_knowledge.py"
@@ -8311,56 +8493,56 @@
             {
               "calls": [
                 {
-                  "line": 297,
+                  "line": 262,
                   "name": "get",
                   "target": {
                     "file": "src/portlight/content/star_freight.py"
                   }
                 },
                 {
-                  "line": 304,
+                  "line": 269,
                   "name": "Civilization",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
                   }
                 },
                 {
-                  "line": 305,
+                  "line": 270,
                   "name": "cultural_trade_modifier",
                   "target": {
                     "file": "src/portlight/engine/cultural_knowledge.py"
                   }
                 },
                 {
-                  "line": 322,
+                  "line": 287,
                   "name": "cultural_access_check",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
                   }
                 },
                 {
-                  "line": 358,
+                  "line": 323,
                   "name": "active_crew",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
                   }
                 },
                 {
-                  "line": 356,
+                  "line": 321,
                   "name": "check_lead_sources",
                   "target": {
                     "file": "src/portlight/engine/investigation.py"
                   }
                 },
                 {
-                  "line": 361,
+                  "line": 326,
                   "name": "get_medical_cargo_fragments",
                   "target": {
                     "file": "src/portlight/engine/investigation.py"
                   }
                 },
                 {
-                  "line": 365,
+                  "line": 330,
                   "name": "discover_fragment",
                   "target": {
                     "file": "src/portlight/engine/investigation.py"
@@ -8375,166 +8557,166 @@
             {
               "calls": [
                 {
-                  "line": 377,
+                  "line": 342,
                   "name": "get",
                   "target": {
                     "file": "src/portlight/content/star_freight.py"
                   }
                 },
                 {
-                  "line": 380,
+                  "line": 345,
                   "name": "get_ship_abilities",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
                   }
                 },
                 {
-                  "line": 381,
+                  "line": 346,
                   "name": "CombatAbility",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 390,
+                  "line": 355,
                   "name": "Pos",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 389,
+                  "line": 354,
                   "name": "Combatant",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 397,
+                  "line": 362,
                   "name": "Pos",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 396,
+                  "line": 361,
                   "name": "Combatant",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 404,
+                  "line": 369,
                   "name": "init_combat",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 405,
+                  "line": 370,
                   "name": "start_turn",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 415,
+                  "line": 380,
                   "name": "action_retreat",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 418,
+                  "line": 383,
                   "name": "get_available_abilities",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 421,
+                  "line": 386,
                   "name": "action_ability",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 422,
+                  "line": 387,
                   "name": "get_valid_targets",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 424,
+                  "line": 389,
                   "name": "action_attack",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 426,
+                  "line": 391,
                   "name": "get_valid_moves",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 428,
+                  "line": 393,
                   "name": "Pos",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 428,
+                  "line": 393,
                   "name": "distance_to",
                   "target": null
                 },
                 {
-                  "line": 428,
+                  "line": 393,
                   "name": "action_move",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 430,
+                  "line": 395,
                   "name": "get_valid_targets",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 432,
+                  "line": 397,
                   "name": "action_attack",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 434,
+                  "line": 399,
                   "name": "action_defend",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 436,
+                  "line": 401,
                   "name": "enemy_act",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 437,
+                  "line": 402,
                   "name": "end_turn",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
                   }
                 },
                 {
-                  "line": 439,
+                  "line": 404,
                   "name": "resolve_combat",
                   "target": {
                     "file": "src/portlight/engine/grid_combat.py"
@@ -8550,21 +8732,21 @@
             {
               "calls": [
                 {
-                  "line": 482,
+                  "line": 447,
                   "name": "active_crew",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
                   }
                 },
                 {
-                  "line": 483,
+                  "line": 448,
                   "name": "fit_crew",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
                   }
                 },
                 {
-                  "line": 488,
+                  "line": 453,
                   "name": "calculate_crew_pay",
                   "target": {
                     "file": "src/portlight/engine/crew.py"
@@ -9134,7 +9316,7 @@
             "draw_station_card",
             "draw_vessel_card"
           ],
-          "hash": "dcf04104c20d16d5158aa98cc276a3b917b6c4d4c38573d83ed0369c7877ab83",
+          "hash": "5136c6c5dba9d32f31c1e1eb598e1d1c2a4677862a2b9d23eb80c0d711bd4141",
           "importsFiles": [
             "src/portlight/printandplay/assets.py"
           ],
@@ -9160,15 +9342,15 @@
             {
               "in": "generate",
               "kind": "except",
-              "line": 60
+              "line": 59
             },
             {
               "in": "generate",
               "kind": "except",
-              "line": 70
+              "line": 68
             }
           ],
-          "hash": "331d2f33cda67fe1a6ceea4bdfd37c31278ea132463d0675a211a214b407ae33",
+          "hash": "c230221129f5e3347a8dfef8f1b7efe525b93b8fc20df9670bb783b54bc85d14",
           "importsFiles": [
             "src/portlight/content/contracts.py",
             "src/portlight/content/goods.py",
@@ -9185,7 +9367,7 @@
             {
               "calls": [
                 {
-                  "line": 91,
+                  "line": 89,
                   "name": "MARGIN",
                   "passed": true,
                   "target": {
@@ -9193,52 +9375,52 @@
                   }
                 },
                 {
-                  "line": 94,
+                  "line": 92,
                   "name": "render_cover",
                   "target": {
                     "file": "src/portlight/printandplay/rules.py"
                   }
                 },
                 {
-                  "line": 97,
+                  "line": 95,
                   "name": "render_rules",
                   "target": {
                     "file": "src/portlight/printandplay/rules.py"
                   }
                 },
                 {
-                  "line": 100,
+                  "line": 98,
                   "name": "draw_board",
                   "target": {
                     "file": "src/portlight/printandplay/board.py"
                   }
                 },
                 {
-                  "line": 312,
+                  "line": 310,
                   "name": "get_y",
                   "target": null,
                   "via": "_add_section_header"
                 },
                 {
-                  "line": 313,
+                  "line": 311,
                   "name": "add_page",
                   "target": null,
                   "via": "_add_section_header"
                 },
                 {
-                  "line": 315,
+                  "line": 313,
                   "name": "ln",
                   "target": null,
                   "via": "_add_section_header"
                 },
                 {
-                  "line": 316,
+                  "line": 314,
                   "name": "set_font",
                   "target": null,
                   "via": "_add_section_header"
                 },
                 {
-                  "line": 316,
+                  "line": 314,
                   "name": "FONT_HEADING",
                   "passed": true,
                   "target": {
@@ -9247,102 +9429,102 @@
                   "via": "_add_section_header"
                 },
                 {
-                  "line": 317,
+                  "line": 315,
                   "name": "set_text_color",
                   "target": null,
                   "via": "_add_section_header"
                 },
                 {
-                  "line": 318,
+                  "line": 316,
                   "name": "cell",
                   "target": null,
                   "via": "_add_section_header"
                 },
                 {
-                  "line": 319,
+                  "line": 317,
                   "name": "ln",
                   "target": null,
                   "via": "_add_section_header"
                 },
                 {
-                  "line": 105,
+                  "line": 103,
                   "name": "items",
                   "target": {
                     "file": "src/portlight/printandplay/assets.py"
                   }
                 },
                 {
-                  "line": 108,
+                  "line": 106,
                   "name": "draw_captain_card",
                   "target": {
                     "file": "src/portlight/printandplay/cards.py"
                   }
                 },
                 {
-                  "line": 128,
+                  "line": 126,
                   "name": "items",
                   "target": {
                     "file": "src/portlight/printandplay/assets.py"
                   }
                 },
                 {
-                  "line": 136,
+                  "line": 134,
                   "name": "draw_vessel_card",
                   "target": {
                     "file": "src/portlight/printandplay/cards.py"
                   }
                 },
                 {
-                  "line": 179,
+                  "line": 177,
                   "name": "tabletop_price",
                   "target": {
                     "file": "src/portlight/printandplay/assets.py"
                   }
                 },
                 {
-                  "line": 174,
+                  "line": 172,
                   "name": "draw_goods_card",
                   "target": {
                     "file": "src/portlight/printandplay/cards.py"
                   }
                 },
                 {
-                  "line": 202,
+                  "line": 200,
                   "name": "draw_contract_card",
                   "target": {
                     "file": "src/portlight/printandplay/cards.py"
                   }
                 },
                 {
-                  "line": 228,
+                  "line": 226,
                   "name": "draw_pressure_card",
                   "target": {
                     "file": "src/portlight/printandplay/cards.py"
                   }
                 },
                 {
-                  "line": 245,
+                  "line": 243,
                   "name": "draw_quarter_card",
                   "target": {
                     "file": "src/portlight/printandplay/cards.py"
                   }
                 },
                 {
-                  "line": 286,
+                  "line": 284,
                   "name": "draw_station_card",
                   "target": {
                     "file": "src/portlight/printandplay/cards.py"
                   }
                 },
                 {
-                  "line": 298,
+                  "line": 296,
                   "name": "render_player_aid",
                   "target": {
                     "file": "src/portlight/printandplay/rules.py"
                   }
                 },
                 {
-                  "line": 301,
+                  "line": 299,
                   "name": "render_score_tracks",
                   "target": {
                     "file": "src/portlight/printandplay/rules.py"
@@ -9357,27 +9539,27 @@
             {
               "calls": [
                 {
-                  "line": 312,
+                  "line": 310,
                   "name": "get_y",
                   "target": null
                 },
                 {
-                  "line": 313,
+                  "line": 311,
                   "name": "add_page",
                   "target": null
                 },
                 {
-                  "line": 315,
+                  "line": 313,
                   "name": "ln",
                   "target": null
                 },
                 {
-                  "line": 316,
+                  "line": 314,
                   "name": "set_font",
                   "target": null
                 },
                 {
-                  "line": 316,
+                  "line": 314,
                   "name": "FONT_HEADING",
                   "passed": true,
                   "target": {
@@ -9385,17 +9567,17 @@
                   }
                 },
                 {
-                  "line": 317,
+                  "line": 315,
                   "name": "set_text_color",
                   "target": null
                 },
                 {
-                  "line": 318,
+                  "line": 316,
                   "name": "cell",
                   "target": null
                 },
                 {
-                  "line": 319,
+                  "line": 317,
                   "name": "ln",
                   "target": null
                 }
@@ -9455,7 +9637,44 @@
             "campaign_summary",
             "crew_member_to_dict"
           ],
-          "hash": "741620899062eef89df10b08fd27bde3f2173dfdae6f49a7f86a8bc6e6c60e00",
+          "failurePaths": [
+            {
+              "in": "from_json",
+              "kind": "raise",
+              "line": 29
+            },
+            {
+              "in": "from_json",
+              "kind": "raise",
+              "line": 32
+            },
+            {
+              "in": "from_json",
+              "kind": "raise",
+              "line": 35
+            },
+            {
+              "in": "from_json",
+              "kind": "raise",
+              "line": 39
+            },
+            {
+              "in": "from_json",
+              "kind": "raise",
+              "line": 41
+            },
+            {
+              "in": "from_json",
+              "kind": "raise",
+              "line": 46
+            },
+            {
+              "in": "from_json",
+              "kind": "raise",
+              "line": 49
+            }
+          ],
+          "hash": "072fbecd57a1897e150febb39b413c68d2b537af0ab998e6f3f92c37e89944f2",
           "path": "src/portlight/rpc/protocol.py"
         },
         {
@@ -9471,7 +9690,7 @@
               "line": 145
             }
           ],
-          "hash": "4750667e01287e037ffe19aaee8ef23446abd9ed120c196d9eadcaf0a367570b",
+          "hash": "7357d78bb21a5f02adbbc4ccebce89a9417ead5dfb7e4c6e3131becaea68f09c",
           "importOrder": [
             "src/portlight/rpc/protocol.py",
             "src/portlight/__init__.py"
@@ -9607,7 +9826,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 85,
+      "testedBy": 86,
       "unresolvedNamed": [
         {
           "path": "src/portlight/app/tui/screens/encounter.py",
@@ -9694,7 +9913,7 @@
           "path": "tests/rpc/__init__.py"
         },
         {
-          "hash": "76c724640578d1b9c580b811fe1eaaf56e66dd6e6ec577aa9423b443edc9bd92",
+          "hash": "79d19aebc4768f6449a91c64d0b8b4556a76d35f1ad510d04e72dbaa2a929d42",
           "importOrder": [
             "src/portlight/rpc/protocol.py",
             "src/portlight/content/star_freight.py",
@@ -9708,11 +9927,10 @@
             "src/portlight/rpc/protocol.py"
           ],
           "path": "tests/rpc/test_protocol.py",
-          "pytestStyle": true,
-          "testFramework": "pytest"
+          "pytestStyle": true
         },
         {
-          "hash": "ac934ffdca0f5d5bbd4bdd122a3e6c09036348f740eedb4e7e26e4efc2262ffe",
+          "hash": "9c7618fb108184e58542bcd070865f02452ffe42d04a67ebfe4e1f270f75b6f7",
           "importOrder": [
             "src/portlight/rpc/server.py",
             "src/portlight/rpc/protocol.py",
@@ -9724,8 +9942,7 @@
             "src/portlight/rpc/server.py"
           ],
           "path": "tests/rpc/test_server.py",
-          "pytestStyle": true,
-          "testFramework": "pytest"
+          "pytestStyle": true
         },
         {
           "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -9971,7 +10188,7 @@
             "get_divergence",
             "get_runs"
           ],
-          "hash": "09f17a44a825271ed978fc6aa807ad6ad3e9a95dc4ba61b39f99e663bed30418",
+          "hash": "ab5235a826c1f339203b8c09825e51bc0fb910c341c32d730d1f53b8040ca5c2",
           "importOrder": [
             "src/portlight/engine/playtest.py",
             "src/portlight/engine/crew.py",
@@ -10118,7 +10335,7 @@
             "make_dax",
             "make_roster_with_dax"
           ],
-          "hash": "40a2399532ce38f802c1f3c2c9ec30b898fad1609a3ef971744bae3d552392db",
+          "hash": "30bad41f2339f454d938b8221eeff8d896fdd81f9967f12f481cd72b37335af3",
           "importsFiles": [
             "src/portlight/engine/crew.py"
           ],
@@ -10165,7 +10382,7 @@
             "roster_with_keth",
             "roster_with_veshan"
           ],
-          "hash": "29b86527b09fa6ca94b218fc885823088fb4d0368b9df741e35bdfab24b23959",
+          "hash": "570e531de9cf6e9eaf4227de85ce4a044d27da2b491632156f1115c612f9bd81",
           "importsFiles": [
             "src/portlight/engine/crew.py",
             "src/portlight/engine/cultural_knowledge.py"
@@ -10245,7 +10462,7 @@
           "pytestStyle": true
         },
         {
-          "hash": "b78a2880649dcbeb1fad90f1bbb2116d66b92aca15658bb94c32c3f58824a4db",
+          "hash": "086c3dfbd406fa0eace35dde17b3af404c458be6f62b95798ea65c9a8aa023f1",
           "importsFiles": [
             "src/portlight/engine/dogfood_runner.py"
           ],
@@ -10329,12 +10546,35 @@
         },
         {
           "exports": [
+            "test_fuzz_deterministic_pseudo_random_bytes",
+            "test_fuzz_malformed_dogfood_scenarios_refuse_cleanly",
+            "test_fuzz_malformed_jsonrpc_requests_never_crash_dispatch",
+            "test_fuzz_malformed_save_payloads_return_none_without_attribute_error",
+            "test_fuzz_save_slot_sanitization_blocks_path_traversal",
+            "test_fuzz_valid_seed_corpus"
+          ],
+          "hash": "d39bc11fc461bff877210e1c5aa6454dedfd8c0dcb5c389ecba3117452640ab1",
+          "importsFiles": [
+            "fuzz/fuzz_star_freight.py",
+            "src/portlight/content/world.py",
+            "src/portlight/engine/dogfood_runner.py",
+            "src/portlight/engine/playtest.py",
+            "src/portlight/engine/save.py",
+            "src/portlight/rpc/protocol.py",
+            "src/portlight/rpc/server.py"
+          ],
+          "path": "tests/test_fuzz_corpus.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
             "make_enemy_ship",
             "make_player_ship",
             "make_repair_ability",
             "make_volley_ability"
           ],
-          "hash": "4021d79c73608b1674f3cbeeec2df304ceb9df883f88439e42c8461c6809ba79",
+          "hash": "679373f78b4cf54ed220c88ced3785ab4e728e89f39c6062536a4046c7a7d3f1",
           "importsFiles": [
             "src/portlight/engine/grid_combat.py"
           ],
@@ -10437,7 +10677,7 @@
             "make_fragment",
             "make_state_with_thread"
           ],
-          "hash": "9b5081e473cbacc39e791af28d1a45c8bd0512e778b1132219fd6a72431acc50",
+          "hash": "45ac9a65af9fc70207d60403da9a48a9d2604fb7fbaf722287a21e13a577c8a1",
           "importsFiles": [
             "src/portlight/engine/investigation.py"
           ],
@@ -10613,7 +10853,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "3effb3c4747871cd761022eded500554b41721980ed1668f0278036d2bf7a761",
+          "hash": "c99ae477ec3283a9383b73a90d913f712793245f58bc702841082566481fc083",
           "importOrder": [
             "src/portlight/engine/sf_campaign.py",
             "src/portlight/engine/playtest.py",
@@ -10866,7 +11106,7 @@
           "exports": [
             "wc_risk"
           ],
-          "hash": "fc01d323983394e9542c4b502834e9f7729fb03eb3445d466336e4a46fb1878f",
+          "hash": "788dff91e7fb038f78176f6a1e28c1eee55f3dbda44a90e9277fa1f2feb8872a",
           "importsFiles": [
             "src/portlight/content/star_freight.py",
             "src/portlight/engine/crew.py",
@@ -10988,7 +11228,7 @@
             "fresh_state",
             "render_to_string"
           ],
-          "hash": "eacd1a4a04934c4c5a4ab67cef18a3b2cd47490067fe11919743880a4ba78ba9",
+          "hash": "b3ff73143e2fb61857ee7ca423a55d40e5222972bdc2cea25e905d5331966c05",
           "importOrder": [
             "src/portlight/app/sf_views.py",
             "src/portlight/engine/sf_campaign.py",
@@ -11069,19 +11309,17 @@
           "exports": [
             "fresh_campaign"
           ],
-          "hash": "3a1fb6bb22810f9869b0aef48c680571daa8ba5ab3b2f87eb8cbd5bf7f0b1e95",
+          "hash": "58c37827390c8c7c3adcd37d21616b47b30b7af0bed06e7e286b10f574200b8f",
           "importOrder": [
             "src/portlight/engine/sf_campaign.py",
             "src/portlight/engine/crew.py",
             "src/portlight/engine/grid_combat.py",
-            "src/portlight/engine/investigation.py",
             "src/portlight/content/star_freight.py"
           ],
           "importsFiles": [
             "src/portlight/content/star_freight.py",
             "src/portlight/engine/crew.py",
             "src/portlight/engine/grid_combat.py",
-            "src/portlight/engine/investigation.py",
             "src/portlight/engine/sf_campaign.py"
           ],
           "path": "tests/test_vertical_slice.py",
@@ -11301,7 +11539,7 @@
   ],
   "doors": [
     {
-      "checksCount": 0,
+      "checksCount": 3,
       "commands": [
         {
           "dir": "",
@@ -11315,32 +11553,55 @@
           "dir": "",
           "job": "test",
           "programs": [
-            "pip",
-            "python"
+            "uv"
           ],
-          "step": "Install dependencies"
+          "step": "Install locked dependencies"
         },
         {
           "dir": "",
           "job": "test",
           "programs": [
-            "python"
+            "uv"
           ],
-          "step": "Run tests"
+          "step": "Ruff lint"
         },
         {
           "dir": "",
           "job": "test",
           "programs": [
-            "python"
+            "uv"
           ],
-          "step": "Run tests with coverage (3.12 only)"
+          "step": "Dependency audit (Python OSV)"
+        },
+        {
+          "dir": "site",
+          "job": "test",
+          "programs": [
+            "npm"
+          ],
+          "step": "Dependency audit (site npm)"
         },
         {
           "dir": "",
           "job": "test",
           "programs": [
-            "python"
+            "uv"
+          ],
+          "step": "Run tests (strict warnings)"
+        },
+        {
+          "dir": "",
+          "job": "test",
+          "programs": [
+            "uv"
+          ],
+          "step": "Run tests with coverage (3.12 only, strict warnings)"
+        },
+        {
+          "dir": "",
+          "job": "test",
+          "programs": [
+            "uv"
           ],
           "step": "Maritime term guard"
         }
@@ -11367,26 +11628,11 @@
             {
               "ranges": [
                 {
-                  "from": "3.11",
-                  "range": ">=3.11.0 <3.12.0-0"
-                },
-                {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
-              ],
-              "step": "Set up Python ${{ matrix.python-version }}",
-              "uses": "actions/setup-python",
-              "version": "${{ matrix.python-version }}"
-            },
-            {
-              "ranges": [
-                {
                   "from": "22",
                   "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
-              "step": "Set up Node for the Atlas check",
+              "step": "Set up Node for Atlas and site audit",
               "uses": "actions/setup-node",
               "version": "22"
             }
@@ -11419,22 +11665,46 @@
       "pushes": false,
       "reach": [
         {
-          "boundary": "tests",
+          "boundary": "dogfood",
           "depth": 0,
-          "files": 89
+          "files": 3
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
         },
         {
           "boundary": "src",
-          "depth": 1,
-          "enters": {
-            "file": "src/portlight/balance/aggregates.py",
-            "from": "tests/balance/test_captain_parity.py"
-          },
-          "files": 104
+          "depth": 0,
+          "files": 115
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 90
         }
       ],
       "readers": [],
       "runs": [
+        {
+          "directory": true,
+          "job": "test",
+          "path": "dogfood/",
+          "runKind": "checks"
+        },
+        {
+          "directory": true,
+          "job": "test",
+          "path": "fuzz/",
+          "runKind": "checks"
+        },
+        {
+          "directory": true,
+          "job": "test",
+          "path": "src/",
+          "runKind": "checks"
+        },
         {
           "directory": true,
           "job": "test",
@@ -11447,7 +11717,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 2,
+      "runsCount": 5,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -11463,19 +11733,19 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 89,
+          "files": 90,
           "job": "test",
           "runner": "pytest",
-          "step": "Run tests"
+          "step": "Run tests (strict warnings)"
         },
         {
           "config": "pyproject.toml",
           "coverage": true,
-          "files": 89,
+          "files": 90,
           "job": "test",
           "junit": true,
           "runner": "pytest",
-          "step": "Run tests with coverage (3.12 only)"
+          "step": "Run tests with coverage (3.12 only, strict warnings)"
         },
         {
           "config": "pyproject.toml",
@@ -11493,26 +11763,41 @@
           "event": "push",
           "paths": [
             ".github/workflows/**",
+            "CONTRIBUTING.md",
             "atlas/**",
             "codecov.yml",
+            "dogfood/**",
+            "fuzz/**",
             "pyproject.toml",
             "site/astro.config.mjs",
             "site/package-lock.json",
             "site/package.json",
             "src/**",
-            "tests/**"
+            "tests/**",
+            "uv.lock"
           ]
         },
         {
           "event": "workflow_dispatch"
         }
       ],
+      "unresolvedChecks": [
+        {
+          "job": "test",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Install locked dependencies",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        }
+      ],
       "uses": [
         "actions/checkout",
         "actions/download-artifact",
         "actions/setup-node",
-        "actions/setup-python",
         "actions/upload-artifact",
+        "astral-sh/setup-uv",
         "codecov/codecov-action"
       ],
       "usesWorkflowToken": false
@@ -11664,24 +11949,85 @@
       "commands": [
         {
           "dir": "",
-          "job": "publish",
+          "job": "build",
           "programs": [
-            "python"
+            "echo",
+            "uv"
           ],
-          "step": "Install build tools"
+          "step": "Verify pyproject.toml version matches release tag"
         },
         {
           "dir": "",
-          "job": "publish",
+          "job": "build",
           "programs": [
-            "python"
+            "uv"
           ],
           "step": "Build wheel + sdist"
+        },
+        {
+          "dir": "",
+          "job": "build",
+          "programs": [
+            "basename",
+            "cosign",
+            "mkdir"
+          ],
+          "step": "Sign distributions with Cosign (keyless OIDC)"
+        },
+        {
+          "dir": "",
+          "job": "build",
+          "programs": [
+            "cp"
+          ],
+          "step": "Capture provenance bundle"
+        },
+        {
+          "dir": "",
+          "job": "finalize-draft-release",
+          "programs": [
+            "echo",
+            "gh"
+          ],
+          "step": "Stage draft GitHub Release and publish immutably"
         }
       ],
       "elsewhere": [],
       "file": ".github/workflows/publish.yml",
+      "gated": [
+        {
+          "jobs": [
+            "finalize-draft-release"
+          ],
+          "pushes": false,
+          "sends": [
+            "assets:file:release-assets/*",
+            "assets:files",
+            "releases"
+          ],
+          "stages": [],
+          "when": {
+            "event": "workflow_dispatch"
+          }
+        }
+      ],
       "jobs": [
+        {
+          "basis": "declared",
+          "name": "build",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        },
         {
           "basis": "declared",
           "environment": {
@@ -11699,26 +12045,37 @@
                 "os": "linux"
               }
             }
-          ],
-          "setup": [
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "finalize-draft-release",
+          "runsOn": [
             {
-              "ranges": [
-                {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
+              "labels": [
+                "ubuntu-latest"
               ],
-              "step": "Set up Python",
-              "uses": "actions/setup-python",
-              "version": "3.12"
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
             }
           ]
         }
       ],
       "landings": [],
-      "mentions": [],
+      "mentions": [
+        {
+          "job": "build",
+          "path": "pyproject.toml"
+        }
+      ],
       "name": "Publish to PyPI",
       "permissions": [
+        "attestations:write",
+        "contents:read",
+        "contents:write",
         "id-token:write"
       ],
       "pushes": false,
@@ -11733,7 +12090,7 @@
       "runs": [
         {
           "directory": true,
-          "job": "publish",
+          "job": "build",
           "path": "src/portlight/",
           "runKind": "checks",
           "via": "build pyproject.toml"
@@ -11756,6 +12113,12 @@
       "stages": [],
       "triggers": [
         {
+          "event": "push",
+          "tags": [
+            "v*"
+          ]
+        },
+        {
           "event": "release",
           "types": [
             "published"
@@ -11766,11 +12129,15 @@
         }
       ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
-        "actions/setup-python",
-        "pypa/gh-action-pypi-publish"
+        "actions/download-artifact",
+        "actions/upload-artifact",
+        "astral-sh/setup-uv",
+        "pypa/gh-action-pypi-publish",
+        "sigstore/cosign-installer"
       ],
-      "usesWorkflowToken": false
+      "usesWorkflowToken": true
     },
     {
       "checksCount": 0,
@@ -11779,9 +12146,9 @@
           "dir": "",
           "job": "build",
           "programs": [
-            "uv"
+            "echo"
           ],
-          "step": "2"
+          "step": "Validate release tag"
         },
         {
           "dir": "",
@@ -11789,20 +12156,22 @@
           "programs": [
             "uv"
           ],
-          "step": "3"
+          "step": "Sync locked dependencies and PyInstaller"
         },
         {
           "dir": "",
           "job": "build",
           "programs": [
+            "echo",
             "uv"
           ],
-          "step": "Install dependencies + PyInstaller"
+          "step": "Verify pyproject.toml version matches release tag"
         },
         {
           "dir": "",
           "job": "build",
           "programs": [
+            "chmod",
             "echo",
             "mv",
             "uv"
@@ -11813,11 +12182,39 @@
           "dir": "",
           "job": "release",
           "programs": [
+            "uv"
+          ],
+          "step": "Build wheel + sdist into release assets"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
             "cat",
             "cd",
             "sha256sum"
           ],
           "step": "Generate checksums"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "basename",
+            "cosign",
+            "mkdir"
+          ],
+          "step": "Sign release artifacts with Cosign (keyless OIDC)"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "cp",
+            "echo",
+            "gh"
+          ],
+          "step": "Stage draft GitHub Release and publish immutably"
         }
       ],
       "elsewhere": [],
@@ -11875,35 +12272,30 @@
         }
       ],
       "landings": [],
-      "mentions": [],
+      "mentions": [
+        {
+          "job": "build",
+          "path": "pyproject.toml"
+        }
+      ],
       "name": "Release Binaries",
       "permissions": [
-        "contents:write"
+        "attestations:write",
+        "contents:read",
+        "contents:write",
+        "id-token:write"
       ],
       "pushes": false,
-      "reach": [
-        {
-          "boundary": "src",
-          "depth": 0,
-          "files": 90
-        }
-      ],
+      "reach": [],
       "readers": [],
-      "runs": [
-        {
-          "built": true,
-          "job": "build",
-          "path": "src/portlight/__main__.py",
-          "runKind": "executes"
-        }
-      ],
-      "runsCount": 1,
+      "runs": [],
+      "runsCount": 0,
       "secrets": [],
       "sends": {
         "assets": [
-          "binary:darwin-arm64",
-          "binary:linux-x64",
-          "binary:win-x64"
+          "file:release-assets/*",
+          "file:sigs/*",
+          "files"
         ],
         "deploysPages": false,
         "dispatchesTo": [],
@@ -11912,14 +12304,14 @@
         "opensPullRequests": false,
         "publishes": false,
         "publishesTo": [],
-        "releases": false
+        "releases": true
       },
       "stages": [],
       "triggers": [
         {
-          "event": "release",
-          "types": [
-            "published"
+          "event": "push",
+          "tags": [
+            "v*"
           ]
         },
         {
@@ -11932,19 +12324,20 @@
           "manifest": "pyproject.toml",
           "requires": ">=3.11",
           "rule": "D1-python",
-          "step": "Install dependencies + PyInstaller",
-          "tool": "uv pip",
+          "step": "Sync locked dependencies and PyInstaller",
+          "tool": "uv sync",
           "why": "no setup-python step before it"
         }
       ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
         "actions/download-artifact",
         "actions/upload-artifact",
         "astral-sh/setup-uv",
-        "softprops/action-gh-release"
+        "sigstore/cosign-installer"
       ],
-      "usesWorkflowToken": false
+      "usesWorkflowToken": true
     },
     {
       "checksCount": 0,
@@ -12065,16 +12458,27 @@
       "to": "src"
     },
     {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "src"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "fuzz"
+    },
+    {
       "from": "tests",
       "fromTests": true,
       "kind": "file",
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "b9a386f78185d64387b0ec45690c870514c5d61c",
-    "tracked": 323
+    "commit": "8d6a9d3977e7bd25aad698826f6934eae0b6de98",
+    "tracked": 328
   },
   "landings": [
     {
@@ -12221,6 +12625,14 @@
     {
       "readers": [
         {
+          "by": ".github/workflows/publish.yml",
+          "confidence": "config"
+        },
+        {
+          "by": ".github/workflows/release-binaries.yml",
+          "confidence": "config"
+        },
+        {
           "by": "tests/test_version.py",
           "call": "read_text",
           "confidence": "ast",
@@ -12266,6 +12678,17 @@
     {
       "readers": [
         {
+          "by": "CONTRIBUTING.md",
+          "call": "--ignore",
+          "confidence": "text"
+        }
+      ],
+      "target": "tests/test_tui_voyage_legacy.py",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "tests/test_campaign.py",
           "call": "get",
           "confidence": "ast",
@@ -12282,7 +12705,7 @@
       "path": "site/package.json",
       "private": true,
       "role": "installed",
-      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "roleFrom": "door CI, job test, step Dependency audit (site npm): npm ci in site",
       "version": "0.0.1"
     }
   ],
@@ -12343,6 +12766,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 89,
+  "testFiles": 90,
   "unassigned": []
 }

@@ -1,20 +1,27 @@
 # shipcheck: how it works
 
-Mapped at 2026-12-07 from commit dfcb382 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 8f65a18 by Atlas 1.29.0.
 
 ## What this is
 
-10 parts, mostly Markdown (79 files); code in JavaScript (5), CSS (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run shipcheck.
+10 parts, mostly Markdown (80 files); code in JavaScript (6), CSS (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run shipcheck.
 
 ## What changed since 2026-12-05 (cb693ae)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`7 1 * * 6`), Saturday at 01:07 UTC; or by hand. It runs no file this map can see.
-- 1 file added, across 1 part.
+- CI's pull request trigger now also names `main`.
+- CI now also runs test/front-door.test.mjs, test/fuzz.test.js, test/shipcheck.test.mjs and 1 more.
+- CI no longer runs test/.
+- And 5 more changes to doors.
+- .github/dependabot.yml is now read by test/shipcheck.test.mjs.
+- CHANGELOG.md is now also read by .github/workflows/release.yml.
+- LICENSE is now also read by test/fuzz.test.js.
+- And 6 more new writers and readers of places.
+- 4 files added and 11 changed content, across 4 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push to main touching 13 paths; or by hand. Runs bin/shipcheck.mjs and test/.
-2. **Release.** When a release is published; or by hand. Runs bin/shipcheck.mjs and test/.
+1. **CI.** On a pull request to main; on a push to main touching 13 paths; or by hand. Runs bin/shipcheck.mjs, test/front-door.test.mjs, test/fuzz.test.js and 2 more.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs bin/shipcheck.mjs, test/front-door.test.mjs, test/fuzz.test.js and 2 more.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **repomesh-broadcast.** When a release is published. Checks package.json.
 5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`7 1 * * 6`), Saturday at 01:07 UTC; or by hand. Runs no file this map can see.
@@ -22,7 +29,7 @@ Mapped at 2026-12-07 from commit dfcb382 by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs bin/shipcheck.mjs in bin and test/ in test.
+1. The workflow runs bin/shipcheck.mjs in bin and 4 files in test.
 2. It runs git.
 3. It uploads coverage to Codecov.
 4. It sends a dispatch to dogfood-lab/testing-os on main.
@@ -33,7 +40,7 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Release** runs bin/shipcheck.mjs and test/, runs git, and publishes to npm.
+**Release** runs bin/shipcheck.mjs, test/front-door.test.mjs, test/fuzz.test.js and 2 more, runs git, uploads dist-tarballs/* and files named at run time to the release, and publishes to npm and creates a GitHub release (on a run by hand, only with dry_run false).
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
@@ -52,7 +59,7 @@ CI writes nothing this map can see.
 
 No two source files changed together often enough to name.
 
-Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
+Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
@@ -84,6 +91,7 @@ Start at bin/shipcheck.mjs to follow one run of shipcheck end to end. This path 
 - 4 writes and 31 reads go to the directory the command is run in, not to this repository.
 - 18 reads go to a path their caller passes, not to this repository.
 - 1 read goes to the directory the command is run in or a path its caller passes, not to this repository.
-- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
+- 1 command is built at run time and not followed.
+- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

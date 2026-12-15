@@ -9,15 +9,19 @@
       "externals": 0,
       "files": [
         {
-          "hash": "f8fd9b6448e599c761af5debe2236df01a87c6ce4c87f272d31eb103385f8b26",
+          "hash": "1462a9734d8797be6081fbe6ae8da7455fa3f676b3ec1cbbe62a31d7c382039f",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "22846c20c019f69177b8603380505b80aeeac888d242527aa5af0ec2cac79644",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "93dc62c74dfddae3a1dc3291b236a3e266cc0f9963100f2967357b3f3833b310",
+          "hash": "594041a055f4faca27ad5d2354960aae148cab0663a596aeab7c608b3fe389ba",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "65832682098f2cf5571783a939d7c2e4837cf48691397231e7898cf34938e644",
+          "hash": "ad4a6dc6febd1e49b932f2c0b5fc93fd7fbbf6d3436ba577c6163ba8f2e74692",
           "path": ".github/workflows/release.yml"
         },
         {
@@ -986,8 +990,12 @@
           "path": ".npmignore"
         },
         {
-          "hash": "ad86118eb2396d4e0af4892bf6bcb6af1709f6c3480dfae017480e5ab5ffcd34",
+          "hash": "63f12e73df6fc5a443029df369b085d45561be77a30db7f6a3c22c79e5522dd5",
           "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "a9a643c258a9e9e38cc24cfe4299c43e7148cd6c324a6ba7cf2c1cbd8fe2ba7d",
+          "path": "CONTRIBUTING.md"
         },
         {
           "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
@@ -1014,7 +1022,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "b1979dda062e592ca602b6cd4d6f0af923499f26874dfd4ac3f6c4f72fe59563",
+          "hash": "a18c8fb92ff25974e986e31cebbbb60a8c4f5d899ea44407d1d71dcc77f3259d",
           "path": "README.md"
         },
         {
@@ -1030,7 +1038,7 @@
           "path": "ROADMAP.md"
         },
         {
-          "hash": "209c1b0385a4c854a65c5b513257a581f9d2e27a1b60d428210f06de79c5cf81",
+          "hash": "27f439eacc28ea1c006fb1dd6df999b752daa28c7dd63ed1d94f874f2a00e3bf",
           "path": "SECURITY.md"
         },
         {
@@ -1042,11 +1050,11 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "ef65301c58977649e8ca91f99e1d0845c1cf81c453946186a7d400782430dd3a",
+          "hash": "1fa7bdf73a183d9a141bd48860fa34ae3cfb11f0725b044457a60d240d6bf670",
           "path": "package-lock.json"
         },
         {
-          "hash": "fa838bcb4e32c0f19e5ce5603722be30df3300fc710707e1e718d86e5167bff7",
+          "hash": "38319fba331dfe2ee93b5e5a616c8e88c91c00eb00c32bc6890f7c57a8d64981",
           "path": "package.json"
         },
         {
@@ -16638,7 +16646,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 124,
+      "testedBy": 125,
       "unresolvedNamed": [
         {
           "path": "src/character/packs.test.ts",
@@ -16741,6 +16749,115 @@
         {
           "hash": "6f571ab482c7d388ef116bcb109e336d6f422ab6078b689ae670c2ca7ebbfd23",
           "path": "test/fixtures/saves/v2-current.json"
+        },
+        {
+          "hash": "141848812040341afaa14adac5bf18c21eca13f44b22a1b73615b8a10cf75c42",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "ResolvedEvent",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40ai-rpg-engine/core",
+              "specifier": "@ai-rpg-engine/core",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "PlayerRumor",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40ai-rpg-engine/modules",
+              "specifier": "@ai-rpg-engine/modules",
+              "typeOnly": true
+            }
+          ],
+          "importOrder": [
+            "src/cli/path-guard.ts",
+            "src/cli/engine-state-validator.ts",
+            "src/cli/slash-completer.ts",
+            "src/cli/world-flag.ts",
+            "src/character/packs.ts",
+            "src/game/unknown-command.ts",
+            "src/session/migrate.ts",
+            "src/session/session.ts",
+            "src/game/game-state.ts",
+            "src/runtime/presentation-state.ts",
+            "src/game/token-tracker.ts",
+            "src/game/tuning.ts"
+          ],
+          "importsFiles": [
+            "src/character/packs.ts",
+            "src/cli/engine-state-validator.ts",
+            "src/cli/path-guard.ts",
+            "src/cli/slash-completer.ts",
+            "src/cli/world-flag.ts",
+            "src/game/game-state.ts",
+            "src/game/token-tracker.ts",
+            "src/game/tuning.ts",
+            "src/game/unknown-command.ts",
+            "src/runtime/presentation-state.ts",
+            "src/session/migrate.ts",
+            "src/session/session.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40ai-rpg-engine/core"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40ai-rpg-engine/modules"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "test/fuzz/invariants.fuzz.test.ts",
+          "testFramework": "vitest"
         },
         {
           "hash": "6849d24fba82ed461fa3eea8ac5fd2f83983e4b322239fea73b8ad867e992d16",
@@ -19582,7 +19699,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 43
+          "files": 44
         }
       ],
       "readers": [],
@@ -20221,6 +20338,14 @@
           "via": "vitest vitest.config.ts"
         },
         {
+          "directory": true,
+          "job": "build-and-test",
+          "matched": true,
+          "path": "test/fuzz/",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
           "job": "build-and-test",
           "matched": true,
           "path": "test/helpers/bin-cli-harness.test.ts",
@@ -20250,7 +20375,7 @@
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 94,
+      "runsCount": 95,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -20267,7 +20392,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 121,
+          "files": 122,
           "job": "build-and-test",
           "runner": "vitest",
           "step": "4",
@@ -20456,19 +20581,25 @@
       "usesWorkflowToken": false
     },
     {
-      "checksCount": 0,
+      "checksCount": 1,
       "commands": [
         {
           "dir": "",
           "job": "release",
           "programs": [
-            "echo",
-            "mkdir",
-            "npm",
-            "popd",
-            "pushd"
+            "sed"
           ],
-          "step": "Install npm >=11.5 in sandbox for OIDC trusted-publishing auth"
+          "step": "Strip _authToken from npmrc so OIDC can exchange"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "echo",
+            "node",
+            "npm"
+          ],
+          "step": "Verify bundled npm supports OIDC trusted publishing (>= 11.5.0)"
         },
         {
           "dir": "",
@@ -20501,7 +20632,15 @@
           "programs": [
             "npm"
           ],
-          "step": "Run tests"
+          "step": "Dependency audit"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "npm"
+          ],
+          "step": "Verify (typecheck + tests + fuzz + coverage)"
         },
         {
           "dir": "",
@@ -20523,6 +20662,8 @@
           "dir": "",
           "job": "release",
           "programs": [
+            "1",
+            "echo",
             "npm"
           ],
           "step": "Publish to npm with provenance (OIDC trusted publisher)"
@@ -20531,18 +20672,26 @@
           "dir": "",
           "job": "release",
           "programs": [
-            "awk",
-            "echo"
+            "ls",
+            "mkdir",
+            "npm"
           ],
-          "step": "Extract CHANGELOG section for release notes"
+          "step": "Pack release tarball"
         },
         {
           "dir": "",
           "job": "release",
           "programs": [
-            "gh"
+            "1",
+            "cp",
+            "echo",
+            "gh",
+            "ls",
+            "mktemp",
+            "node",
+            "rm"
           ],
-          "step": "Create GitHub Release"
+          "step": "Stage Sigstore bundle and create draft GitHub Release"
         }
       ],
       "elsewhere": [],
@@ -20567,13 +20716,13 @@
             {
               "ranges": [
                 {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "26.14.0",
+                  "range": "26.14.0"
                 }
               ],
               "step": "Setup Node",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "26.14.0"
             }
           ]
         }
@@ -20589,10 +20738,15 @@
         {
           "job": "release",
           "path": "package.json"
+        },
+        {
+          "job": "release",
+          "path": "tsconfig.test.json"
         }
       ],
       "name": "Release",
       "permissions": [
+        "attestations:write",
         "contents:write",
         "id-token:write"
       ],
@@ -20606,7 +20760,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 43
+          "files": 44
         },
         {
           "boundary": "scripts",
@@ -20634,607 +20788,623 @@
           "matched": true,
           "path": "src/action-interpreter.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/bin-defenses.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/character/builder.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/character/chronicle-renderer.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/character/packs.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/character/presence.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/character/prompts.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/character/recap-delta.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/character/recap.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/character/session-recap.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/character/sheet.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/character/world-delta.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/claude-client.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/boot-zone-entry.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/claude-client-deprecated.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/colors.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/error-presenter.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/exit-autosave.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/path-guard.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/presentation-renderer.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/resume-path.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/save-input-builder.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/save-listing.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/save-selection.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/slash-completer.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/spinner.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/stream-presenter.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/terminal-ui-audit.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/unhandled-rejection.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/usage.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/world-flag.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/cli/world-truth-seed-runner.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/companion/companion-bridge.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/dialogue/dialogue-mind.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/dialogue/npc-context.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/display/announcement-channel.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/display/archive-browser.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/display/contextual-suggestions.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/display/director-renderer.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/display/help-system.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/display/play-renderer-divider.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/display/play-renderer.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/display/status-compact.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/display/turn-divider.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/foundry/world-gen.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/game.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/game/asks.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/game/condition.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/game/debug-logger.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/game/faction-cognition-guards.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/game/game-narration.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/game/game-presenter.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/game/game-state.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/game/hint-ledger.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/game/hostile-turn.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/game/leverage-view.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/game/reputation-view.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/game/rumor-mirror.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/game/token-tracker.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/game/unknown-command.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/llm/claude-adapter.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/narrator/finale-narrator.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/narrator/narrator.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/narrator/scene-context-perf.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/narrator/scene-context.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/npc/agency.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/npc/ambient-dialogue.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/npc/presence.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/prompts/dialogue-npc.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/prompts/finale-prompt.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/prompts/interpret-action.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/prompts/narrate-scene.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/prompts/world-gen.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/runtime/audio-bridge.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/runtime/hooks.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/runtime/immersion-runtime.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/runtime/presentation-state.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/runtime/voice-caster.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/session/chronicle-export.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/session/chronicle.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/session/history.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/session/migrate.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/session/save-atomic.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/session/session-backup-integrity.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/session/session.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "src/turn-loop.test.ts",
           "runKind": "executes",
-          "via": "vitest vitest.config.ts"
+          "via": "tsc tsconfig.test.json"
+        },
+        {
+          "directory": true,
+          "job": "release",
+          "matched": true,
+          "path": "test/",
+          "runKind": "checks",
+          "via": "tsc tsconfig.test.json"
         },
         {
           "job": "release",
           "matched": true,
           "path": "test/check-critical-coverage.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "directory": true,
+          "job": "release",
+          "matched": true,
+          "path": "test/fuzz/",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
         },
@@ -21268,10 +21438,8 @@
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 92,
-      "secrets": [
-        "GITHUB_TOKEN"
-      ],
+      "runsCount": 94,
+      "secrets": [],
       "sends": {
         "deploysPages": false,
         "dispatchesTo": [],
@@ -21295,12 +21463,14 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 121,
+          "coverage": true,
+          "files": 122,
           "job": "release",
           "runner": "vitest",
-          "step": "Run tests",
+          "step": "Verify (typecheck + tests + fuzz + coverage)",
           "through": [
-            "npm test"
+            "npm run verify",
+            "npm run test:coverage"
           ]
         }
       ],
@@ -21316,6 +21486,7 @@
         }
       ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
         "actions/setup-node"
       ],
@@ -21496,10 +21667,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "b7ad9113e930427dfef6379c1e6faa05954f2e38",
-    "tracked": 498
+    "commit": "5bbac17560cd9c7013f2cd58ed5805fee763c682",
+    "tracked": 501
   },
   "landings": [
     {
@@ -22845,6 +23016,10 @@
         {
           "by": ".github/workflows/ci.yml",
           "confidence": "config"
+        },
+        {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
         }
       ],
       "target": "tsconfig.test.json",
@@ -22857,7 +23032,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.0.1"
+      "version": "2.0.2"
     },
     {
       "name": "site",
@@ -23146,8 +23321,18 @@
       "manifest": "package.json",
       "name": "esbuild",
       "purl": "pkg:npm/esbuild",
-      "range": "^0.27.3",
-      "version": "0.27.7",
+      "range": "^0.28.2",
+      "version": "0.28.2",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
       "versionFrom": "package-lock.json"
     },
     {
@@ -23232,11 +23417,11 @@
       "name": "@mcptoolshop/claude-rpg",
       "purl": "pkg:npm/%40mcptoolshop/claude-rpg",
       "repository": "https://github.com/mcp-tool-shop-org/claude-rpg",
-      "version": "2.0.1"
+      "version": "2.0.2"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 140,
+  "testFiles": 141,
   "unassigned": []
 }

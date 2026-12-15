@@ -9,6 +9,7 @@
     {
       "doors": 2,
       "importedBy": [
+        "fuzz",
         "root"
       ],
       "importedByTests": [
@@ -28,35 +29,46 @@
       "kind": "part",
       "name": "npm",
       "partLabel": "npm"
+    },
+    {
+      "doors": 1,
+      "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "fuzz",
+      "partLabel": "fuzz"
     }
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 0,
+      "changed": 2,
       "moved": 0,
-      "parts": 1,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 16 * * 1`), Monday at 16:29 UTC; or by hand. It runs no file this map can see.",
+        "kind": "landing",
+        "sentence": "npm/npm/dist is now written by .github/workflows/release.yml.",
         "subjects": [
-          ".github/workflows/scorecard.yml"
+          "npm/npm/dist",
+          ".github/workflows/release.yml"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "1 file added, across 1 part.",
+        "sentence": "2 files changed content, across 2 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "889584f9466b8b5008a6c5fde4fdef51cdcb3393",
-      "generatedAt": "2026-12-05T18:16:21.001Z"
+      "commit": "8d0a39a84a72ef9942a7aa129a143fa1f7f7feef",
+      "generatedAt": "2026-12-09T03:39:30.853Z"
     },
     "unchanged": false
   },
@@ -65,13 +77,16 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "8563ffb95272419a95029d4a88155717f9deca16",
+  "commit": "8532d514e31e71859dba8aab295f1b649088b532",
   "defaultBranch": "main",
-  "derived": "8 parts, in Python (12 files), JavaScript (7 files), CSS (3 files), HTML (2 files), TypeScript (2 files) and Astro (1 file). Work enters through 6 doors; the busiest is CI, which reaches 2 parts. It publishes @mcptoolshop/engine-room to npm. It deploys a site to GitHub Pages. People run engine-room and er.",
+  "derived": "9 parts, in Python (14 files), JavaScript (8 files), CSS (3 files), HTML (2 files), TypeScript (2 files) and Astro (1 file). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes @mcptoolshop/engine-room to npm. It deploys a site to GitHub Pages. People run engine-room and er.",
   "doors": [
     {
-      "checks": [],
-      "checksCount": 0,
+      "checks": [
+        "executor/",
+        "fuzz/"
+      ],
+      "checksCount": 2,
       "checksMore": 0,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
@@ -80,26 +95,39 @@
       "pushes": false,
       "reach": [
         {
-          "boundary": "tests",
+          "boundary": "executor",
           "depth": 0,
-          "files": 4
+          "files": 7
         },
         {
-          "boundary": "executor",
-          "depth": 1,
-          "files": 7
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "root",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 6
         }
       ],
       "runs": [
+        "executor/cli.py",
+        "tests/test_ui_fuzz.js",
+        "verify.py",
         "tests/"
       ],
-      "runsCount": 1,
-      "runsMore": 0,
+      "runsCount": 4,
+      "runsMore": 6,
       "sends": [],
       "stages": [],
       "triggers": [
         "on a pull request",
-        "on a push touching 8 paths",
+        "on a push touching 13 paths",
         "or by hand"
       ]
     },
@@ -156,14 +184,14 @@
       "runsCount": 0,
       "runsMore": 0,
       "sends": [
-        "publishes @mcptoolshop/engine-room to npm",
-        "creates a GitHub release on a tag push"
+        "publishes @mcptoolshop/engine-room to npm, creates a GitHub release, and uploads dist/* to the release, on a tag push"
       ],
       "stages": [],
       "triggers": [
         "when a tag matching `v*` is pushed",
         "or by hand"
-      ]
+      ],
+      "untracked": "npm/npm/dist, which is not tracked"
     },
     {
       "checks": [],
@@ -244,8 +272,14 @@
   "duplicates": [],
   "duplicatesLead": null,
   "duplicatesNote": [],
-  "edges": [],
-  "engine": "1.28.0",
+  "edges": [
+    {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "executor"
+    }
+  ],
+  "engine": "1.29.0",
   "generated": [
     {
       "place": "app/dist/control-panel.html",
@@ -260,10 +294,11 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T18:49:55.482Z",
+  "generatedAt": "2026-12-15T01:00:50.857Z",
   "limits": [
     "1 import could not be resolved: `verify.py` imports a path built at run time.",
     "2 writes use paths built at run time and are not named here.",
+    "1 write goes to places this repository does not track, so it is not listed as generated.",
     "13 writes and 5 reads go to a path their caller passes, not to this repository.",
     "1 command is built at run time and not followed.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
@@ -274,39 +309,34 @@
     "app": "app",
     "design": "design",
     "executor": "executor",
+    "fuzz": "fuzz",
     "npm": "npm",
     "root": "the repository root",
     "site": "the site",
     "tests": "tests"
   },
-  "parts": 8,
+  "parts": 9,
   "readers": [],
   "repo": "mcp-tool-shop-org/engine-room",
   "sequences": [],
-  "startDoor": "pyproject.toml#er",
+  "startDoor": ".github/workflows/ci.yml",
   "startHere": [
+    ".github/workflows/ci.yml",
     "executor/cli.py",
     "executor/resolve.py",
     "executor/recipes.py"
   ],
-  "startReason": "This path follows er (a command people run) from its entry, since CI runs only tests.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 4,
+  "testFiles": 6,
   "testedBy": {
     "app": 0,
-    "executor": 3,
+    "executor": 4,
     "npm": 0
   },
   "testedCodeParts": 3,
   "unnamedWrites": 2,
   "unread": [
-    {
-      "place": "app/dist/control-panel.html",
-      "writers": [
-        "app/build.mjs"
-      ]
-    },
     {
       "place": "app/screenshots/*-catalog-dark.png",
       "writers": [
@@ -328,8 +358,6 @@
       "testedBy": 0
     }
   ],
-  "untestedNote": [
-    "verify.py runs in no workflow."
-  ],
+  "untestedNote": [],
   "written": 2
 }

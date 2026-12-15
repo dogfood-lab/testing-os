@@ -1,6 +1,6 @@
 # watchdog: how it works
 
-Mapped at 2026-12-07 from commit 991d958 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit c9acfea by Atlas 1.29.0.
 
 ## What this is
 
@@ -9,7 +9,8 @@ Mapped at 2026-12-07 from commit 991d958 by Atlas 1.28.0.
 ## What changed since 2026-12-05 (45b5c6d)
 
 - OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 1 * * 0`), Sunday at 01:41 UTC; or by hand. It runs no file this map can see.
-- 1 file added, across 1 part.
+- site/ is now read by CONTRIBUTING.md.
+- 3 files added and 13 changed content, across 4 parts.
 
 ## What comes in
 

@@ -1,20 +1,19 @@
 # repo-knowledge: how it works
 
-Mapped at 2026-12-07 from commit 6e2792b by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 9a9eea6 by Atlas 1.29.0.
 
 ## What this is
 
-11 parts, mostly Markdown (646 files); code in TypeScript (85), JavaScript (10), CSS (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run rk. People import @mcptoolshop/repo-knowledge.
+11 parts, mostly Markdown (647 files); code in TypeScript (88), JavaScript (10), CSS (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run rk. People import @mcptoolshop/repo-knowledge.
 
-## What changed since 2026-12-05 (bc6fa17)
+## What changed since 2026-12-13 (12c13dc)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 20 * * 2`), Tuesday at 20:29 UTC; or by hand. It runs no file this map can see.
-- 2 files added and 5 changed content, across 4 parts.
+Nothing structural changed since 2026-12-13; no file changed.
 
 ## What comes in
 
 1. **CI.** On a pull request; on a push to main touching 15 paths; or by hand. Runs scripts/postbuild.js and test/; builds src/cli.ts, src/index.ts and src/mcp/server.ts; checks src/.
-2. **Release.** When a tag matching `v*.*.*` is pushed; or by hand. Runs scripts/gen-audit-report.mjs, scripts/gen-worklist.mjs, scripts/postbuild.js and 49 more; builds src/cli.ts, src/index.ts and src/mcp/server.ts; checks src/.
+2. **Release.** When a tag matching `v*.*.*` is pushed; or by hand. Runs scripts/gen-audit-report.mjs, scripts/gen-worklist.mjs, scripts/postbuild.js and 51 more; builds src/cli.ts, src/index.ts and src/mcp/server.ts; checks src/.
 3. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 20 * * 2`), Tuesday at 20:29 UTC; or by hand. Runs no file this map can see.
 5. **@mcptoolshop/repo-knowledge** (the package people import). Loads src/index.ts and src/mcp/server.ts.
@@ -32,7 +31,7 @@ CI writes only to dist/, which is not tracked.
 
 ## The other doors
 
-**Release** runs scripts/gen-audit-report.mjs, scripts/gen-worklist.mjs, scripts/postbuild.js and 49 more, builds src/cli.ts, src/index.ts and src/mcp/server.ts, checks src/, writes to dist/, which is not tracked, and publishes to npm, creates a GitHub release, and uploads sbom.json to the release, on a tag push.
+**Release** runs scripts/gen-audit-report.mjs, scripts/gen-worklist.mjs, scripts/postbuild.js and 51 more, builds src/cli.ts, src/index.ts and src/mcp/server.ts, checks src/, writes to dist/, which is not tracked, uploads dist-tarballs/* and files named at run time to the release, and publishes to npm and creates a GitHub release (on a run by hand, only with dry_run false).
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main or by hand.
 
@@ -50,11 +49,10 @@ CI writes only to dist/, which is not tracked.
 
 ## What tends to change together
 
-- **src/mcp/server.ts** and **test/mcp-server.test.ts** changed together in 5 of 6 commits, and the test part imports the src part.
-- **src/db/init.ts** and **test/mcp-server.test.ts** changed together in 4 of 6 commits, and the test part imports the src part.
-- **src/db/init.ts** and **src/mcp/server.ts** changed together in 4 of 7 commits, inside the src part.
-- **src/cli.ts** and **src/db/init.ts** changed together in 5 of 10 commits, inside the src part.
-- **src/cli.ts** and **test/mcp-server.test.ts** changed together in 5 of 10 commits, and the test part imports the src part.
+- **src/mcp/server.ts** and **test/mcp-server.test.ts** changed together in 5 of 7 commits, and the test part imports the src part.
+- **src/db/init.ts** and **src/mcp/server.ts** changed together in 5 of 8 commits, inside the src part.
+- **src/db/init.ts** and **test/mcp-server.test.ts** changed together in 4 of 7 commits, and the test part imports the src part.
+- **src/cli.ts** and **src/db/init.ts** changed together in 6 of 12 commits, inside the src part.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
@@ -96,11 +94,11 @@ Read those in order to follow one pull request end to end.
 
 ## What this map cannot see
 
-- 1 import could not be resolved: `src/mcp/server.ts` imports `zod`, which is not declared.
+- 2 imports could not be resolved: `src/cli.ts` imports a path built at run time; `src/mcp/server.ts` imports `zod`, which is not declared.
 - 3 writes and 15 reads use paths built at run time and are not named here.
 - 1 write goes to places this repository does not track, so it is not listed as generated.
 - 2 writes and 77 reads go to a path their caller passes, not to this repository.
-- 4 writes and 13 reads go to the directory the command is run in (CHANGELOG.md, LICENSE, README.md and 5 more places), not to this repository.
+- 4 writes and 14 reads go to the directory the command is run in (CHANGELOG.md, CONTRIBUTING.md, LICENSE and 6 more places), not to this repository.
 - 1 command is built at run time and not followed.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 

@@ -18,9 +18,9 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 0,
+      "changed": 1,
       "moved": 0,
       "parts": 1,
       "removed": 0,
@@ -28,36 +28,33 @@
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 9 * * 6`), Saturday at 09:41 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added, across 1 part.",
+        "sentence": "Nothing structural changed since 2026-12-08; 1 file changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "f80547d2eb36628fd4140205fec846bd1ba10b47",
-      "generatedAt": "2026-12-05T18:23:12.659Z"
+      "commit": "011d1ad9b1e30f38e8253c48ac3b630b256cdf50",
+      "generatedAt": "2026-12-08T15:12:12.757Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "baf79605cd1bb8efeb43b24d6f5a01b16630e2cf",
+  "commit": "e306865e3529cf906c929aa0339e04c435462ea9",
   "defaultBranch": "main",
-  "derived": "5 parts, mostly JavaScript (2 files). Work enters through 2 doors; the busiest is CI, which reaches 2 parts.",
+  "derived": "5 parts, mostly JavaScript (4 files). Work enters through 2 doors; the busiest is CI, which reaches 3 parts.",
   "doors": [
     {
-      "checks": [],
-      "checksCount": 0,
+      "checks": [
+        "eslint.config.mjs",
+        "scripts/",
+        "tests/"
+      ],
+      "checksCount": 3,
       "checksMore": 0,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
@@ -69,6 +66,11 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "root",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "scripts",
           "depth": 0,
           "files": 1
@@ -76,20 +78,21 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 1
+          "files": 2
         }
       ],
       "runs": [
         "scripts/scan.mjs",
-        "tests/"
+        "tests/unit/fuzz.property.test.js",
+        "tests/unit/scan.test.mjs"
       ],
-      "runsCount": 2,
+      "runsCount": 3,
       "runsMore": 0,
       "sends": [],
       "stages": [],
       "triggers": [
         "on a pull request to main",
-        "on a push to main touching 10 paths",
+        "on a push to main touching 11 paths",
         "or by hand"
       ]
     },
@@ -121,9 +124,9 @@
   "duplicatesLead": null,
   "duplicatesNote": [],
   "edges": [],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T19:02:22.575Z",
+  "generatedAt": "2026-12-15T01:15:04.965Z",
   "limits": [
     "1 read uses a path built at run time and is not named here.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
@@ -147,9 +150,9 @@
   ],
   "summary": "Integration harness for Attestia, Cognate, RepoMesh and interlock, tested together at pinned commits.",
   "summaryFrom": "person",
-  "testFiles": 1,
+  "testFiles": 2,
   "testedBy": {
-    "scripts": 1
+    "scripts": 2
   },
   "testedCodeParts": 1,
   "unnamedWrites": 0,

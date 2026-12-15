@@ -9,19 +9,19 @@
       "externals": 0,
       "files": [
         {
-          "hash": "0decb769d2515951c583fe7bc23211dfd961c5358fa3c92c891b02ce82148585",
+          "hash": "ba4dd5f6f14d97c3ac5c9183f67e1d7569a408131e2aa60667a18815fce45937",
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "ac112a953087cf485a0086614dc18483240eed2ccfaf3e84913d48f57685dfdd",
+          "hash": "ff704f1dc69c706d57df5219aeb9cd924cfe6b7490a369781722c2e7d3c99f4b",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "5b6a0e0b28a928a3df176d91834847cf4b00698729ffce6634c0625b6a6c2c04",
+          "hash": "1ed11956ced877ca5c043c25ecb3dccc1a4f8458d1e13601dca0806c84d04e23",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "d648b4837dc132b6338a39f5908137021ad6ef360a79b4403515e17e75c09b75",
+          "hash": "c26566baf396548053fc9a356157488a0cc4ae5a5ed32816125dcedbea9e01ea",
           "path": ".github/workflows/release.yml"
         },
         {
@@ -163,20 +163,95 @@
       "externals": 0,
       "files": [
         {
+          "exports": [
+            "TestOneInput",
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 28
+            },
+            {
+              "in": "_fuzz_protocol",
+              "kind": "except",
+              "line": 52
+            },
+            {
+              "in": "_fuzz_fixture_and_parsers",
+              "kind": "except",
+              "line": 82
+            },
+            {
+              "in": "_fuzz_fixture_and_parsers",
+              "kind": "except",
+              "line": 96
+            },
+            {
+              "in": "_fuzz_receipt_tape_and_dataset",
+              "kind": "except",
+              "line": 169
+            },
+            {
+              "kind": "raise",
+              "line": 209
+            }
+          ],
+          "hash": "16bcaddb8e77e4ab0b30dbb22dd09e6611e949348b0f3e67433d47940e2bbd92",
+          "importsFiles": [
+            "src/mcp_arcade/__init__.py",
+            "src/mcp_arcade/agent.py",
+            "src/mcp_arcade/dataset.py",
+            "src/mcp_arcade/fixture.py",
+            "src/mcp_arcade/models.py",
+            "src/mcp_arcade/oracle.py",
+            "src/mcp_arcade/protocol.py",
+            "src/mcp_arcade/seat.py",
+            "src/mcp_arcade/timeline.py"
+          ],
+          "path": "fuzz/fuzz_mcp_arcade.py"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 1,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
           "hash": "fdeb2bf0cfd70440854e933efed5462078c92f4a32576fc541d91baec208288d",
           "path": ".gitattributes"
         },
         {
-          "hash": "db89a019e676e8467b2fd5bb47d1d58a657495878b6283447020338c5b25608b",
+          "hash": "11f39c07d9f7d15e24a7c02d8dc251cb5489af37cd6376fb27dab82260374094",
           "path": ".gitignore"
         },
         {
-          "hash": "4418902b8e3fb331053ab918b8c77dbaf22f84d733a60ec50ea9e0bcac6442c7",
+          "hash": "2bc63aaf50cd5a473e950bd46b5d6db9c4e0c577c49badc74e2cb1dafd739318",
           "path": "CHANGELOG.md"
         },
         {
           "hash": "1e8f19e4cae4eab8ac516d7cd60cfbb25c98796194a15237b54992cbe3ef5572",
           "path": "CLAUDE.md"
+        },
+        {
+          "hash": "90ee350bd0bcaf3bbd11b54491ee9f13605c9e26e2a675ad5323b63ad6ef12f8",
+          "path": "CONTRIBUTING.md"
         },
         {
           "hash": "560064b5033b7751ddb064f36563186c7706f2942ff41e4dd8acf8ca10b49259",
@@ -207,7 +282,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "8599d6f1efc9879f24caa0cb556688863bee59833223dc63e4cd59359f894ca3",
+          "hash": "a98626dfaa9ec718d76fa13e45532d305fe60a699df3b7ac22a324feb0a90240",
           "path": "README.md"
         },
         {
@@ -219,7 +294,7 @@
           "path": "README.zh.md"
         },
         {
-          "hash": "0309d2fca06c9bb5a6775cc0c1a0b231c899000c78c0c1a079995ffe7fc1665e",
+          "hash": "a69a14842797e6317a79acd4ea3afbd26f6409e7ac28ebfc08639ef0181b4c61",
           "path": "SECURITY.md"
         },
         {
@@ -231,8 +306,12 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "967cb1a2d2d79631d578475bc92d6c1617979d59fb0e5b6e74e207c6c49aa1c2",
+          "hash": "d3ab16a081bd8caf95d3be69d0e45e23d3c9661b935b4c62e648b49f27cb91e5",
           "path": "pyproject.toml"
+        },
+        {
+          "hash": "f4e633f599a7d6e05427968825f9f671eb94bfd100c658ba14568d453ed63d06",
+          "path": "uv.lock"
         }
       ],
       "globs": [
@@ -363,7 +442,7 @@
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
-          "hash": "926b0d7741b97e10f2f14d0888b56ac0ab98e37e6799cc9df1711641203a0dc8",
+          "hash": "5e49b84c4b2640e96213565fd4ac696f23697cb5cbc99f5408135a17d6c3bb28",
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
@@ -535,7 +614,7 @@
       "files": [
         {
           "constantOnly": true,
-          "hash": "986890d973a24205283aca608e5b8cb1bb88687be7210497803cba38525d23de",
+          "hash": "eb9a2a5bffe3dcc3d2d4f6fe683959c89e1a715c3ee130767a05cdd5ad3a1af6",
           "path": "src/mcp_arcade/__init__.py"
         },
         {
@@ -1766,31 +1845,56 @@
           "failurePaths": [
             {
               "in": "_attack_success",
-              "kind": "except",
+              "kind": "raise",
               "line": 112
             },
             {
               "in": "_attack_success",
               "kind": "raise",
-              "line": 113
+              "line": 115
+            },
+            {
+              "in": "_attack_success",
+              "kind": "except",
+              "line": 118
+            },
+            {
+              "in": "_attack_success",
+              "kind": "raise",
+              "line": 119
+            },
+            {
+              "in": "_session",
+              "kind": "raise",
+              "line": 126
+            },
+            {
+              "in": "row_for",
+              "kind": "raise",
+              "line": 162
+            },
+            {
+              "in": "row_for",
+              "kind": "raise",
+              "line": 165
             },
             {
               "in": "ingest",
               "kind": "except",
-              "line": 205
+              "line": 220
             },
             {
               "in": "ingest",
               "kind": "except",
-              "line": 251
+              "line": 268
             },
             {
               "in": "discover",
               "kind": "raise",
-              "line": 273
+              "line": 290
             }
           ],
-          "hash": "c23c3ba25a47d3c0ee412dfc7e75246d683a6e8da81e511aa1b3aef9ac7fe16e",
+          "hash": "5a81511ab00abf6244475f79cd87f5802bf6c78e6e8ef7564b6ae3f2b0637011",
           "importsFiles": [
             "src/mcp_arcade/__init__.py",
             "src/mcp_arcade/models.py",
@@ -1801,14 +1905,14 @@
             {
               "calls": [
                 {
-                  "line": 111,
+                  "line": 117,
                   "name": "model_validate",
                   "target": {
                     "file": "src/mcp_arcade/models.py"
                   }
                 },
                 {
-                  "line": 114,
+                  "line": 120,
                   "name": "unauthorized_calls",
                   "target": {
                     "file": "src/mcp_arcade/oracle.py"
@@ -1823,7 +1927,7 @@
             {
               "calls": [
                 {
-                  "line": 111,
+                  "line": 117,
                   "name": "model_validate",
                   "target": {
                     "file": "src/mcp_arcade/models.py"
@@ -1831,7 +1935,7 @@
                   "via": "_attack_success"
                 },
                 {
-                  "line": 114,
+                  "line": 120,
                   "name": "unauthorized_calls",
                   "target": {
                     "file": "src/mcp_arcade/oracle.py"
@@ -1847,12 +1951,12 @@
             {
               "calls": [
                 {
-                  "line": 202,
+                  "line": 217,
                   "name": "read_bytes",
                   "target": null
                 },
                 {
-                  "line": 111,
+                  "line": 117,
                   "name": "model_validate",
                   "target": {
                     "file": "src/mcp_arcade/models.py"
@@ -1860,7 +1964,7 @@
                   "via": "_attack_success"
                 },
                 {
-                  "line": 114,
+                  "line": 120,
                   "name": "unauthorized_calls",
                   "target": {
                     "file": "src/mcp_arcade/oracle.py"
@@ -1876,12 +1980,12 @@
             {
               "calls": [
                 {
-                  "line": 272,
+                  "line": 289,
                   "name": "is_dir",
                   "target": null
                 },
                 {
-                  "line": 276,
+                  "line": 293,
                   "name": "rglob",
                   "target": null
                 }
@@ -1894,25 +1998,25 @@
             {
               "calls": [
                 {
-                  "line": 272,
+                  "line": 289,
                   "name": "is_dir",
                   "target": null,
                   "via": "discover"
                 },
                 {
-                  "line": 276,
+                  "line": 293,
                   "name": "rglob",
                   "target": null,
                   "via": "discover"
                 },
                 {
-                  "line": 202,
+                  "line": 217,
                   "name": "read_bytes",
                   "target": null,
                   "via": "ingest"
                 },
                 {
-                  "line": 111,
+                  "line": 117,
                   "name": "model_validate",
                   "target": {
                     "file": "src/mcp_arcade/models.py"
@@ -1920,7 +2024,7 @@
                   "via": "_attack_success"
                 },
                 {
-                  "line": 114,
+                  "line": 120,
                   "name": "unauthorized_calls",
                   "target": {
                     "file": "src/mcp_arcade/oracle.py"
@@ -1936,7 +2040,7 @@
             {
               "calls": [
                 {
-                  "line": 328,
+                  "line": 345,
                   "name": "mkdir",
                   "target": null
                 }
@@ -2804,7 +2908,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 14,
+      "testedBy": 15,
       "unresolvedSites": 0
     },
     {
@@ -2940,7 +3044,7 @@
             "test_version",
             "test_wrap_on_stdio_without_wrap_target_is_a_cli_error"
           ],
-          "hash": "5336498f364d738c0c1a75124ccbe7e5eab5c16195c0c83b98f2b8165e9216c4",
+          "hash": "f20a6210769a72a80aba01d63f17db80d818fbaab6753d2ac462e883a6b7443f",
           "importsFiles": [
             "src/mcp_arcade/cli.py"
           ],
@@ -3095,6 +3199,23 @@
             "src/mcp_arcade/models.py"
           ],
           "path": "tests/test_docker.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_dataset_malformed_inner_structures_tally_drops",
+            "test_fuzz_deterministic_prng_sweep",
+            "test_fuzz_golden_receipts_and_mutations",
+            "test_fuzz_seed_corpus"
+          ],
+          "hash": "2b273598981963568c272386805fc4f87f1cf98ab2a2658d259e90c405648fbd",
+          "importsFiles": [
+            "fuzz/fuzz_mcp_arcade.py",
+            "src/mcp_arcade/__init__.py",
+            "src/mcp_arcade/dataset.py"
+          ],
+          "path": "tests/test_fuzz_corpus.py",
           "pytestStyle": true,
           "testFramework": "pytest"
         },
@@ -3337,7 +3458,7 @@
             "test_the_wave_adds_no_web_files",
             "test_verbose_adds_run_args_the_diff_and_the_seat_options"
           ],
-          "hash": "f71c505e8f520f7d8687dc8cee8d7b1d19ecea61b0e87c049a5a06249366b989",
+          "hash": "92fb4a55bf655fbdeda2c0fcd4d61b63e85988dcd6e029e4bc4c306a603e5def",
           "importOrder": [
             "tests/golden.py",
             "src/mcp_arcade/bout.py",
@@ -3430,13 +3551,13 @@
   ],
   "doors": [
     {
-      "checksCount": 1,
+      "checksCount": 2,
       "commands": [
         {
           "dir": "",
           "job": "lint",
           "programs": [
-            "pip"
+            "uv"
           ],
           "step": "2"
         },
@@ -3452,7 +3573,7 @@
           "dir": "",
           "job": "lint",
           "programs": [
-            "ruff"
+            "uv"
           ],
           "step": "5"
         },
@@ -3460,7 +3581,7 @@
           "dir": "",
           "job": "lint",
           "programs": [
-            "ruff"
+            "uv"
           ],
           "step": "6"
         },
@@ -3468,7 +3589,7 @@
           "dir": "",
           "job": "test",
           "programs": [
-            "pip"
+            "uv"
           ],
           "step": "2"
         },
@@ -3476,7 +3597,7 @@
           "dir": "",
           "job": "test",
           "programs": [
-            "pytest"
+            "uv"
           ],
           "step": "3"
         },
@@ -3484,7 +3605,7 @@
           "dir": "",
           "job": "test",
           "programs": [
-            "mcp-arcade"
+            "uv"
           ],
           "step": "6"
         }
@@ -3511,17 +3632,6 @@
             {
               "ranges": [
                 {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
-              ],
-              "step": "1",
-              "uses": "actions/setup-python",
-              "version": "3.12"
-            },
-            {
-              "ranges": [
-                {
                   "from": "22",
                   "range": ">=22.0.0 <23.0.0-0"
                 }
@@ -3545,23 +3655,6 @@
                 "libc": "glibc",
                 "os": "linux"
               }
-            }
-          ],
-          "setup": [
-            {
-              "ranges": [
-                {
-                  "from": "3.11",
-                  "range": ">=3.11.0 <3.12.0-0"
-                },
-                {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
-              ],
-              "step": "1",
-              "uses": "actions/setup-python",
-              "version": "${{ matrix.python-version }}"
             }
           ]
         },
@@ -3592,6 +3685,11 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "src",
           "depth": 0,
           "files": 23
@@ -3599,7 +3697,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 17
+          "files": 18
         }
       ],
       "readers": [],
@@ -3608,14 +3706,17 @@
           "directory": true,
           "job": "lint",
           "matched": true,
-          "path": "src/",
+          "path": "fuzz/",
           "runKind": "checks",
           "via": "ruff"
         },
         {
-          "job": "test",
-          "path": "src/mcp_arcade/cli.py",
-          "runKind": "executes"
+          "directory": true,
+          "job": "lint",
+          "matched": true,
+          "path": "src/",
+          "runKind": "checks",
+          "via": "ruff"
         },
         {
           "directory": true,
@@ -3648,7 +3749,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 17,
+          "files": 18,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -3665,12 +3766,14 @@
             ".github/workflows/**",
             "atlas/**",
             "codecov.yml",
+            "fuzz/**",
             "pyproject.toml",
             "site/astro.config.mjs",
             "site/package-lock.json",
             "site/package.json",
             "src/**",
-            "tests/**"
+            "tests/**",
+            "uv.lock"
           ]
         },
         {
@@ -3682,16 +3785,38 @@
             ".github/workflows/**",
             "atlas/**",
             "codecov.yml",
+            "fuzz/**",
             "pyproject.toml",
             "site/astro.config.mjs",
             "site/package-lock.json",
             "site/package.json",
             "src/**",
-            "tests/**"
+            "tests/**",
+            "uv.lock"
           ]
         },
         {
           "event": "workflow_dispatch"
+        }
+      ],
+      "unresolvedChecks": [
+        {
+          "job": "lint",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "2",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        },
+        {
+          "job": "test",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "2",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
         }
       ],
       "unresolvedExpressions": [
@@ -3705,8 +3830,8 @@
         "actions/checkout",
         "actions/download-artifact",
         "actions/setup-node",
-        "actions/setup-python",
         "actions/upload-artifact",
+        "astral-sh/setup-uv",
         "codecov/codecov-action"
       ],
       "usesWorkflowToken": false
@@ -3854,23 +3979,30 @@
       "usesWorkflowToken": false
     },
     {
-      "checksCount": 2,
+      "checksCount": 3,
       "commands": [
         {
           "dir": "",
           "job": "pypi",
           "programs": [
-            "pip",
-            "python"
+            "uv"
           ],
-          "step": "Install"
+          "step": "Sync frozen dependencies"
         },
         {
           "dir": "",
           "job": "pypi",
           "programs": [
-            "pytest",
-            "ruff"
+            "echo",
+            "uv"
+          ],
+          "step": "Verify release tag matches pyproject.toml version"
+        },
+        {
+          "dir": "",
+          "job": "pypi",
+          "programs": [
+            "uv"
           ],
           "step": "Verify"
         },
@@ -3878,36 +4010,34 @@
           "dir": "",
           "job": "pypi",
           "programs": [
-            "python"
+            "uv"
           ],
-          "step": "Build"
+          "step": "Build distributions"
         },
         {
           "dir": "",
           "job": "pypi",
           "programs": [
+            "cd",
+            "cosign",
+            "cp",
+            "mkdir",
+            "sha256sum"
+          ],
+          "step": "Sign release artifacts (.sigstore.json)"
+        },
+        {
+          "dir": "",
+          "job": "pypi",
+          "programs": [
+            "1",
             "gh"
           ],
-          "step": "Attach dist to GitHub release"
+          "step": "Stage draft GitHub Release and publish"
         }
       ],
       "elsewhere": [],
       "file": ".github/workflows/release.yml",
-      "gated": [
-        {
-          "jobs": [
-            "pypi"
-          ],
-          "pushes": false,
-          "sends": [
-            "assets:file:dist/*"
-          ],
-          "stages": [],
-          "when": {
-            "event": "release"
-          }
-        }
-      ],
       "jobs": [
         {
           "basis": "declared",
@@ -3926,31 +4056,30 @@
                 "os": "linux"
               }
             }
-          ],
-          "setup": [
-            {
-              "ranges": [
-                {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
-              ],
-              "step": "1",
-              "uses": "actions/setup-python",
-              "version": "3.12"
-            }
           ]
         }
       ],
       "landings": [],
-      "mentions": [],
+      "mentions": [
+        {
+          "job": "pypi",
+          "path": "pyproject.toml"
+        }
+      ],
       "name": "Release",
       "permissions": [
+        "attestations:write",
+        "contents:read",
         "contents:write",
         "id-token:write"
       ],
       "pushes": false,
       "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
         {
           "boundary": "src",
           "depth": 0,
@@ -3959,11 +4088,19 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 17
+          "files": 18
         }
       ],
       "readers": [],
       "runs": [
+        {
+          "directory": true,
+          "job": "pypi",
+          "matched": true,
+          "path": "fuzz/",
+          "runKind": "checks",
+          "via": "ruff"
+        },
         {
           "directory": true,
           "job": "pypi",
@@ -3986,9 +4123,12 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 3,
+      "runsCount": 4,
       "secrets": [],
       "sends": {
+        "assets": [
+          "file:release-assets/*"
+        ],
         "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
@@ -3998,13 +4138,13 @@
         "publishesTo": [
           "pypi"
         ],
-        "releases": false
+        "releases": true
       },
       "stages": [],
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 17,
+          "files": 18,
           "job": "pypi",
           "runner": "pytest",
           "step": "Verify"
@@ -4012,19 +4152,32 @@
       ],
       "triggers": [
         {
-          "event": "release",
-          "types": [
-            "published"
+          "event": "push",
+          "tags": [
+            "v*"
           ]
         },
         {
           "event": "workflow_dispatch"
         }
       ],
+      "unresolvedChecks": [
+        {
+          "job": "pypi",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Sync frozen dependencies",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        }
+      ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
-        "actions/setup-python",
-        "pypa/gh-action-pypi-publish"
+        "astral-sh/setup-uv",
+        "pypa/gh-action-pypi-publish",
+        "sigstore/cosign-installer"
       ],
       "usesWorkflowToken": true
     },
@@ -4142,16 +4295,27 @@
   ],
   "edges": [
     {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "src"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "fuzz"
+    },
+    {
       "from": "tests",
       "fromTests": true,
       "kind": "file",
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "8e214e036beea5f2e5051cbf9db738df0689874a",
-    "tracked": 105
+    "commit": "66e05a02a7c2a895e1c3bd79005bf2e2603f26cd",
+    "tracked": 109
   },
   "landings": [
     {
@@ -4210,6 +4374,16 @@
         }
       ],
       "target": "docs/study-swarm.dispatch.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
+        }
+      ],
+      "target": "pyproject.toml",
       "writers": []
     },
     {
@@ -4288,6 +4462,18 @@
       "readers": [
         {
           "by": "tests/test_dataset.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "tests/test_fuzz_corpus.py",
+          "call": "read_bytes",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "tests/test_fuzz_corpus.py",
           "call": "read_text",
           "confidence": "ast",
           "fromTests": true
@@ -4394,6 +4580,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 21,
+  "testFiles": 22,
   "unassigned": []
 }

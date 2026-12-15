@@ -1,20 +1,19 @@
 # prompt-craft: how it works
 
-Mapped at 2026-12-07 from commit 5f21094 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 887b807 by Atlas 1.29.0.
 
 ## What this is
 
-8 parts, mostly Python (112 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 6 doors; the busiest is release, which reaches 5 parts. It publishes to PyPI and @mcptoolshop/prompt-crafter to npm. It deploys a site to GitHub Pages. People run pcraft.
+9 parts, mostly Python (115 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 6 doors; the busiest is release, which reaches 6 parts. It publishes to PyPI and @mcptoolshop/prompt-crafter to npm. It deploys a site to GitHub Pages. People run pcraft.
 
-## What changed since 2026-12-05 (d7785ca)
+## What changed since 2026-12-09 (c3a42d5)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 10 * * 2`), Tuesday at 10:41 UTC; or by hand. It runs no file this map can see.
-- 1 file added, across 1 part.
+Nothing structural changed since 2026-12-09; no file changed.
 
 ## What comes in
 
-1. **release.** When a release is published; or by hand. Runs tests/ and verify.py; checks src/. On a run by hand with dry_run false, it also runs npm/bin/pcraft.mjs.
-2. **ci.** On a pull request touching 10 paths; on a push touching 10 paths; or by hand. Runs tests/ and verify.py; checks src/.
+1. **release.** When a release is published; or by hand. Runs tests/ and verify.py; checks fuzz/ and src/. On a run by hand with dry_run false, it also runs npm/bin/pcraft.mjs.
+2. **ci.** On a pull request touching 12 paths; on a push touching 12 paths; or by hand. Runs tests/ and verify.py; checks fuzz/ and src/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 10 * * 2`), Tuesday at 10:41 UTC; or by hand. Runs no file this map can see.
 5. **pcraft** (a command people run, from pyproject.toml). Runs src/pcraft/cli/__init__.py.
@@ -22,10 +21,11 @@ Mapped at 2026-12-07 from commit 5f21094 by Atlas 1.28.0.
 
 ## What happens through release
 
-1. The workflow runs verify.py in the repository root and tests/ in tests; it checks src/ in src.
+1. The workflow runs verify.py in the repository root and tests/ in tests; it checks fuzz/ in fuzz and src/ in src.
 2. On a run by hand with dry_run false, it also runs npm/bin/pcraft.mjs.
 3. That reaches scripts (3 files).
-4. It publishes to PyPI and @mcptoolshop/prompt-crafter to npm (on a run by hand, only with dry_run false).
+4. It uploads release-assets/* and files named at run time to the release.
+5. It publishes to PyPI and @mcptoolshop/prompt-crafter to npm, and creates a GitHub release, (on a run by hand, only with dry_run false).
 
 ## Who reads the results
 
@@ -33,7 +33,7 @@ release writes nothing this map can see.
 
 ## The other doors
 
-**ci** runs tests/ and verify.py, checks src/, reaches scripts, and uploads coverage to Codecov.
+**ci** runs tests/ and verify.py, checks fuzz/ and src/, reaches scripts, and uploads coverage to Codecov.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
@@ -45,19 +45,20 @@ release writes nothing this map can see.
 
 ## What breaks what
 
+- **src** is imported by 2 parts (fuzz, scripts), and by 1 more only from tests; it sits on the path of 3 doors.
 - **scripts** is imported by 1 part (src), and by 1 more only from tests; it sits on the path of 3 doors.
-- **src** is imported by 1 part (scripts), and by 1 more only from tests; it sits on the path of 3 doors.
 - **tests** is run as a child process by 2 parts (the repository root, scripts) and sits on the path of 2 doors.
+- **fuzz** is imported only from tests, by 1 part (tests), and sits on the path of 2 doors.
 - **the repository root** is imported only from tests, by 1 part (tests), and sits on the path of 2 doors.
 - **npm** is imported by no other part and sits on the path of 2 doors.
 
 ## What tends to change together
 
-- **src/pcraft/core/receipt/asset_record.py** and **tests/test_receipt_replay.py** changed together in 5 of 6 commits, and the tests part imports the src part.
-- **tests/test_verify_legs.py** and **verify.py** changed together in 7 of 9 commits, and the tests part imports the repository root.
 - **src/pcraft/core/gate/checkpoint.py** and **tests/test_feat_checkpoint.py** changed together in 5 of 7 commits, and the tests part imports the src part.
-- **src/pcraft/core/contract/loader.py** and **tests/test_amend_contract.py** changed together in 8 of 12 commits, and the tests part imports the src part.
+- **src/pcraft/core/receipt/asset_record.py** and **tests/test_receipt_replay.py** changed together in 5 of 7 commits, and the tests part imports the src part.
+- **tests/test_verify_legs.py** and **verify.py** changed together in 7 of 10 commits, and the tests part imports the repository root.
 - **src/pcraft/core/loop/orchestrate.py** and **tests/test_amend_loop.py** changed together in 8 of 12 commits, and the tests part imports the src part.
+- **src/pcraft/core/gate/exit_contract.py** and **tests/test_gate_exit.py** changed together in 5 of 8 commits, and the tests part imports the src part.
 
 1 file changed together with its own test, as expected.
 

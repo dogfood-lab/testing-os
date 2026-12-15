@@ -26,42 +26,35 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 9,
+      "changed": 13,
       "moved": 0,
-      "parts": 3,
+      "parts": 6,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 7 * * 5`), Friday at 07:37 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added and 9 changed content, across 3 parts.",
+        "sentence": "Nothing structural changed since 2026-12-08; 13 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "1476e6801a8140e65c3ed9e2ac9764c4a81f4914",
-      "generatedAt": "2026-12-05T18:30:12.032Z"
+      "commit": "bd516c113abb7ca3ed375a346253551ff143cfb0",
+      "generatedAt": "2026-12-08T08:58:12.556Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "bd516c113abb7ca3ed375a346253551ff143cfb0",
+  "commit": "77258342ea6659e5bdc2e4d5ca6879be451ae1b3",
   "defaultBranch": "main",
-  "derived": "13 parts, mostly C# (293 files), PowerShell (9), shell (3), CSS (2), TypeScript (2), Astro (1), HTML (1), JavaScript (1) and Python (1). Work enters through 7 doors; Publish to NuGet and Signed Release each reach 2 parts, and Publish to NuGet is followed because it comes first by name. It deploys a site to GitHub Pages.",
+  "derived": "13 parts, mostly C# (294 files), PowerShell (9), shell (3), CSS (2), TypeScript (2), Astro (1), HTML (1), JavaScript (1) and Python (1). Work enters through 7 doors; Publish to NuGet and Signed Release each reach 2 parts, and Publish to NuGet is followed because it comes first by name. It deploys a site to GitHub Pages.",
   "doors": [
     {
       "builds": [
@@ -127,7 +120,7 @@
       "runsCount": 0,
       "runsMore": 0,
       "sends": [
-        "creates a GitHub release and uploads artifacts/*.msix, artifacts/checksums-*.txt and artifacts/signature-info-*.json to the release, on a tag push"
+        "creates a GitHub release and uploads artifacts/*.msix, artifacts/*.sigstore.json, artifacts/checksums-*.txt and artifacts/signature-info-*.json to the release, on a tag push"
       ],
       "stages": [],
       "triggers": [
@@ -147,13 +140,15 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 1
+          "files": 3
         }
       ],
       "runs": [
-        "tests/InControl.Core.Tests/InControl.Core.Tests.csproj"
+        "tests/InControl.Core.Tests/InControl.Core.Tests.csproj",
+        "tests/InControl.Inference.Tests/InControl.Inference.Tests.csproj",
+        "tests/InControl.Services.Tests/InControl.Services.Tests.csproj"
       ],
-      "runsCount": 1,
+      "runsCount": 3,
       "runsMore": 0,
       "sends": [
         "uploads coverage to Codecov"
@@ -247,11 +242,12 @@
       "runsCount": 0,
       "runsMore": 0,
       "sends": [
-        "uploads files to the release"
+        "creates a GitHub release",
+        "uploads dist/* and files named at run time to the release"
       ],
       "stages": [],
       "triggers": [
-        "when a release is published",
+        "on a release event",
         "or by hand"
       ]
     },
@@ -283,7 +279,7 @@
   "duplicatesLead": null,
   "duplicatesNote": [],
   "edges": [],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [
     {
       "place": "assets/icon-mark.png",
@@ -298,7 +294,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T18:51:41.966Z",
+  "generatedAt": "2026-12-15T01:02:59.400Z",
   "limits": [
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
@@ -327,7 +323,7 @@
   "startNote": "CI runs no code this map can follow, so there is no path of files to read in order.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 116,
+  "testFiles": 117,
   "testedBy": {
     "scripts": 0
   },

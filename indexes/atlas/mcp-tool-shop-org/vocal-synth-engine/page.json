@@ -42,21 +42,27 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 8,
       "assigned": 0,
-      "changed": 13,
+      "changed": 46,
       "moved": 0,
       "parts": 6,
-      "removed": 0,
+      "removed": 1,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI now also runs tests/mcp-server-annotations.test.ts.",
+        "sentence": "CI now also runs tests/engine-synthesis.test.ts, tests/jam-ws-integration.test.ts, tests/mcp-server-annotations.test.ts and 4 more.",
         "subjects": [
           ".github/workflows/ci.yml",
-          "tests/mcp-server-annotations.test.ts"
+          "tests/engine-synthesis.test.ts",
+          "tests/jam-ws-integration.test.ts",
+          "tests/mcp-server-annotations.test.ts",
+          "tests/mcp-server-tools.test.ts",
+          "tests/phonemize-g2p.test.ts",
+          "tests/server-edge-branches.test.ts",
+          "tests/server-routes-services.test.ts"
         ]
       },
       {
@@ -68,20 +74,34 @@
       },
       {
         "kind": "door",
-        "sentence": "Release now also runs tests/mcp-server-annotations.test.ts.",
+        "sentence": "Release now also runs tests/engine-synthesis.test.ts, tests/jam-ws-integration.test.ts, tests/mcp-server-annotations.test.ts and 4 more.",
         "subjects": [
           ".github/workflows/release.yml",
-          "tests/mcp-server-annotations.test.ts"
+          "tests/engine-synthesis.test.ts",
+          "tests/jam-ws-integration.test.ts",
+          "tests/mcp-server-annotations.test.ts",
+          "tests/mcp-server-tools.test.ts",
+          "tests/phonemize-g2p.test.ts",
+          "tests/server-edge-branches.test.ts",
+          "tests/server-routes-services.test.ts"
         ]
       },
       {
         "kind": "door",
-        "sentence": "And 1 more change to a door.",
+        "sentence": "And 2 more changes to doors.",
         "subjects": []
       },
       {
+        "kind": "landing",
+        "sentence": "README.md is now read by tests/version-alignment.test.ts.",
+        "subjects": [
+          "README.md",
+          "tests/version-alignment.test.ts"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "2 files added and 13 changed content, across 6 parts.",
+        "sentence": "8 files added, 1 removed and 46 changed content, across 6 parts.",
         "subjects": []
       }
     ],
@@ -96,9 +116,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "d210388418d3eed6c590c34e74c844f254708a8c",
+  "commit": "ca5c17be9e08b968226c06fd03ed33bbcdbdcfff",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly TypeScript (101 files), JavaScript (3), Astro (2), CSS (2), shell (2), HTML (1) and Python (1). Work enters through 16 doors; the busiest is CI, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run vocal-synth-engine-mcp, vse-analyze, vse-build-preset, vse-compare, vse-gen-vowel-wav, vse-inspect, vse-phonemize, vse-play-score, vse-resynth and vse-score-from-midi. People import @mcptoolshop/vocal-synth-engine.",
+  "derived": "10 parts, mostly TypeScript (107 files), JavaScript (3), Astro (2), CSS (2), shell (2), HTML (1) and Python (1). Work enters through 16 doors; the busiest is CI, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run vocal-synth-engine-mcp, vse-analyze, vse-build-preset, vse-compare, vse-gen-vowel-wav, vse-inspect, vse-phonemize, vse-play-score, vse-resynth and vse-score-from-midi. People import @mcptoolshop/vocal-synth-engine.",
   "doors": [
     {
       "builds": [
@@ -147,7 +167,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 20
+          "files": 26
         }
       ],
       "runs": [
@@ -159,23 +179,29 @@
         "tests/curves.test.ts",
         "tests/engine-determinism.test.ts",
         "tests/engine-medium.test.ts",
+        "tests/engine-synthesis.test.ts",
         "tests/envelope.test.ts",
         "tests/fft.test.ts",
         "tests/jam-session.test.ts",
+        "tests/jam-ws-integration.test.ts",
         "tests/mcp-server-annotations.test.ts",
+        "tests/mcp-server-tools.test.ts",
+        "tests/phonemize-g2p.test.ts",
         "tests/pitch.test.ts",
         "tests/preset-integrity.test.ts",
         "tests/property-based.test.ts",
         "tests/score-fixtures.test.ts",
         "tests/server-auth.test.ts",
+        "tests/server-edge-branches.test.ts",
         "tests/server-medium.test.ts",
         "tests/server-pathtraversal.test.ts",
+        "tests/server-routes-services.test.ts",
         "tests/server-validation.test.ts",
         "tests/version-alignment.test.ts",
         "tests/ws-schema-fuzz.test.ts"
       ],
-      "runsCount": 22,
-      "runsMore": 19,
+      "runsCount": 28,
+      "runsMore": 25,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -213,7 +239,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 20
+          "files": 26
         }
       ],
       "runs": [
@@ -223,23 +249,29 @@
         "tests/curves.test.ts",
         "tests/engine-determinism.test.ts",
         "tests/engine-medium.test.ts",
+        "tests/engine-synthesis.test.ts",
         "tests/envelope.test.ts",
         "tests/fft.test.ts",
         "tests/jam-session.test.ts",
+        "tests/jam-ws-integration.test.ts",
         "tests/mcp-server-annotations.test.ts",
+        "tests/mcp-server-tools.test.ts",
+        "tests/phonemize-g2p.test.ts",
         "tests/pitch.test.ts",
         "tests/preset-integrity.test.ts",
         "tests/property-based.test.ts",
         "tests/score-fixtures.test.ts",
         "tests/server-auth.test.ts",
+        "tests/server-edge-branches.test.ts",
         "tests/server-medium.test.ts",
         "tests/server-pathtraversal.test.ts",
+        "tests/server-routes-services.test.ts",
         "tests/server-validation.test.ts",
         "tests/version-alignment.test.ts",
         "tests/ws-schema-fuzz.test.ts"
       ],
-      "runsCount": 20,
-      "runsMore": 17,
+      "runsCount": 26,
+      "runsMore": 23,
       "sends": [
         "publishes to npm",
         "creates a GitHub release"
@@ -375,14 +407,15 @@
         "src/engine/consonantProfiles.ts",
         "src/engine/curves.ts",
         "src/engine/renderer.ts",
+        "src/phonemize/index.ts",
         "src/preset/loader.ts",
         "src/preset/schema.ts",
         "src/server/index.prod.ts",
         "src/types/score.ts",
         "src/types/scoreSchema.ts"
       ],
-      "runsCount": 11,
-      "runsMore": 8,
+      "runsCount": 12,
+      "runsMore": 9,
       "sends": [],
       "stages": [],
       "triggers": []
@@ -666,7 +699,7 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [
     {
       "place": "ref/ah_sustain.wav",
@@ -682,10 +715,10 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T19:04:00.020Z",
+  "generatedAt": "2026-12-15T01:17:13.724Z",
   "limits": [
     "4 reads use paths built at run time and are not named here.",
-    "28 writes and 33 reads go to the directory the command is run in (.vscockpit/, assets/, calib/ and 2 more places) or a path their caller passes, not to this repository.",
+    "28 writes and 34 reads go to the directory the command is run in (.vscockpit/, assets/, calib/ and 2 more places) or a path their caller passes, not to this repository.",
     "7 writes and 21 reads go to a path their caller passes, not to this repository.",
     "4 writes and 1 read go to the directory the command is run in, not to this repository.",
     "cockpit calls src over HTTP at 11 routes, a link no import shows: the map draws it, and no door's reach follows it.",
@@ -723,11 +756,11 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 24,
+  "testFiles": 30,
   "testedBy": {
     "cockpit": 0,
     "scripts": 0,
-    "src": 18
+    "src": 25
   },
   "testedCodeParts": 3,
   "unnamedWrites": 0,

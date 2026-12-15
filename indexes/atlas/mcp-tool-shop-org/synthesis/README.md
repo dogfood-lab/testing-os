@@ -1,20 +1,20 @@
 # synthesis: how it works
 
-Mapped at 2026-12-07 from commit f6c8734 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 6c3c864 by Atlas 1.29.0.
 
 ## What this is
 
-12 parts, mostly Markdown (83 files) and JSON data (16); code in TypeScript (36), JavaScript (6), Astro (3) and CSS (2). Work enters through 6 doors; CI and Release (npm via Trusted Publishing) each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run synthesis. People import @mcptoolshop/synthesis.
+12 parts, mostly Markdown (83 files) and JSON data (16); code in TypeScript (37), JavaScript (6), Astro (3) and CSS (2). Work enters through 6 doors; CI and Release (npm via Trusted Publishing) each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run synthesis. People import @mcptoolshop/synthesis.
 
 ## What changed since 2026-12-05 (12484eb)
 
 - Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.
 - OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 10 * * 1`), Monday at 10:29 UTC; or by hand. It runs no file this map can see.
-- 1 file added and 8 changed content, across 3 parts.
+- 2 files added and 17 changed content, across 5 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 13 paths; or by hand. Runs scripts/check-report-schema.mjs, scripts/eval-planted.mjs, src/index.ts and 16 more; builds src/.
+1. **CI.** On a pull request to main; on a push to main touching 13 paths; or by hand. Runs scripts/check-report-schema.mjs, scripts/eval-planted.mjs, src/index.ts and 17 more; builds src/.
 2. **Release (npm via Trusted Publishing).** When a release is published; or by hand. Runs scripts/check-report-schema.mjs, src/index.ts and tests/; builds src/.
 3. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 10 * * 1`), Monday at 10:29 UTC; or by hand. Runs no file this map can see.
@@ -53,14 +53,12 @@ CI writes nothing this map can see.
 
 ## What tends to change together
 
-- **src/report.ts** and **src/runner.ts** changed together in 7 of 9 commits, inside the src part.
-- **src/report.ts** and **src/types.ts** changed together in 9 of 14 commits, inside the src part.
-- **src/checks/performative.ts** and **tests/checks.performative.test.ts** changed together in 6 of 10 commits, and the tests part imports the src part.
-- **src/runner.ts** and **src/types.ts** changed together in 7 of 14 commits, inside the src part.
+- **src/report.ts** and **src/types.ts** changed together in 6 of 8 commits, inside the src part.
+- **src/report.ts** and **src/runner.ts** changed together in 4 of 7 commits, inside the src part.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
-Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 

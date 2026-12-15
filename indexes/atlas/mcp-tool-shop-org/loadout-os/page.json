@@ -60,15 +60,30 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 7,
       "assigned": 0,
-      "changed": 4,
+      "changed": 16,
       "moved": 0,
-      "parts": 2,
+      "parts": 6,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
+      {
+        "kind": "door",
+        "sentence": "CI's pull request trigger no longer names `.github/workflows/**`, `apps/**`, `atlas/**`, `codecov.yml`, `package-lock.json`, `package.json`, `packages/**`, `site/**` and `tsconfig.base.json`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also runs packages/cli/src/tests/fuzz.test.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "packages/cli/src/tests/fuzz.test.ts"
+        ]
+      },
       {
         "kind": "door",
         "sentence": "Release now also starts by hand.",
@@ -78,14 +93,20 @@
       },
       {
         "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 9 * * 6`), Saturday at 09:41 UTC; or by hand. It runs no file this map can see.",
+        "sentence": "And 2 more changes to doors.",
+        "subjects": []
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/ is now also read by CONTRIBUTING.md.",
         "subjects": [
-          ".github/workflows/scorecard.yml"
+          "site/",
+          "CONTRIBUTING.md"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "1 file added and 4 changed content, across 2 parts.",
+        "sentence": "7 files added and 16 changed content, across 6 parts.",
         "subjects": []
       }
     ],
@@ -97,8 +118,8 @@
   },
   "changesTogether": [
     {
-      "a": "packages/cli/src/pretool-rules.ts",
-      "b": "packages/cli/src/tests/pretool.test.ts",
+      "a": "packages/cli/src/doctor.ts",
+      "b": "packages/cli/src/help.ts",
       "either": 7,
       "partLabels": [
         "cli",
@@ -114,7 +135,7 @@
     {
       "a": "packages/cli/src/cli.ts",
       "b": "packages/cli/src/doctor.ts",
-      "either": 9,
+      "either": 6,
       "partLabels": [
         "cli",
         "cli"
@@ -124,42 +145,12 @@
         "cli"
       ],
       "relation": "inside",
-      "shared": 6
+      "shared": 5
     },
     {
-      "a": "packages/cli/src/doctor.ts",
-      "b": "packages/cli/src/help.ts",
-      "either": 9,
-      "partLabels": [
-        "cli",
-        "cli"
-      ],
-      "parts": [
-        "cli",
-        "cli"
-      ],
-      "relation": "inside",
-      "shared": 6
-    },
-    {
-      "a": "packages/cli/src/cli.ts",
-      "b": "packages/cli/src/help.ts",
-      "either": 10,
-      "partLabels": [
-        "cli",
-        "cli"
-      ],
-      "parts": [
-        "cli",
-        "cli"
-      ],
-      "relation": "inside",
-      "shared": 6
-    },
-    {
-      "a": "packages/cli/src/cli.ts",
+      "a": "packages/cli/src/help.ts",
       "b": "packages/cli/src/tests/doctor.test.ts",
-      "either": 10,
+      "either": 8,
       "partLabels": [
         "cli",
         "cli"
@@ -170,17 +161,47 @@
       ],
       "relation": "inside",
       "shared": 6
+    },
+    {
+      "a": "packages/cli/src/pretool-rules.ts",
+      "b": "packages/cli/src/tests/pretool.test.ts",
+      "either": 8,
+      "partLabels": [
+        "cli",
+        "cli"
+      ],
+      "parts": [
+        "cli",
+        "cli"
+      ],
+      "relation": "inside",
+      "shared": 6
+    },
+    {
+      "a": "packages/cli/src/cli.ts",
+      "b": "packages/cli/src/help.ts",
+      "either": 7,
+      "partLabels": [
+        "cli",
+        "cli"
+      ],
+      "parts": [
+        "cli",
+        "cli"
+      ],
+      "relation": "inside",
+      "shared": 5
     }
   ],
   "changesTogetherNote": [
-    "6 files changed together with their own tests, as expected.",
+    "2 files changed together with their own tests, as expected.",
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
-  "changesTogetherWithTests": 6,
-  "commit": "18b1f614a047274f2e63f6e8c83bd1b23739e27e",
+  "changesTogetherWithTests": 2,
+  "commit": "534ce4fd100634aa2d60d849ffe2c56436f1cb6f",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly Markdown (236 files); code in TypeScript (91), CSS (8), JavaScript (7), Astro (4) and PowerShell (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It publishes @mcptoolshop/loadout-os to npm. It deploys a site to GitHub Pages. People run ai-loadout, claude-memories, claude-rules and loadout-os.",
+  "derived": "9 parts, mostly Markdown (237 files); code in TypeScript (95), CSS (8), JavaScript (7), Astro (4) and PowerShell (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It publishes @mcptoolshop/loadout-os to npm. It deploys a site to GitHub Pages. People run ai-loadout, claude-memories, claude-rules and loadout-os.",
   "doors": [
     {
       "builds": [
@@ -214,7 +235,7 @@
         {
           "boundary": "cli",
           "depth": 0,
-          "files": 23
+          "files": 24
         },
         {
           "boundary": "hook",
@@ -224,17 +245,17 @@
         {
           "boundary": "kernel",
           "depth": 0,
-          "files": 23
+          "files": 24
         },
         {
           "boundary": "memories",
           "depth": 0,
-          "files": 20
+          "files": 21
         },
         {
           "boundary": "rules",
           "depth": 0,
-          "files": 17
+          "files": 18
         },
         {
           "boundary": "site",
@@ -247,6 +268,7 @@
         "packages/cli/src/tests/console.test.ts",
         "packages/cli/src/tests/dispatch.test.ts",
         "packages/cli/src/tests/doctor.test.ts",
+        "packages/cli/src/tests/fuzz.test.ts",
         "packages/cli/src/tests/help.test.ts",
         "packages/cli/src/tests/hook.test.ts",
         "packages/cli/src/tests/pretool.test.ts",
@@ -259,15 +281,15 @@
         "packages/memories/src/tests/",
         "packages/rules/src/tests/"
       ],
-      "runsCount": 15,
-      "runsMore": 35,
+      "runsCount": 16,
+      "runsMore": 39,
       "sends": [
         "uploads coverage to Codecov",
         "deploys the site on a push to main"
       ],
       "stages": [],
       "triggers": [
-        "on a pull request touching 9 paths",
+        "on a pull request",
         "on a push to main touching 9 paths",
         "or by hand"
       ],
@@ -292,7 +314,7 @@
         {
           "boundary": "cli",
           "depth": 0,
-          "files": 24
+          "files": 25
         },
         {
           "boundary": "hook",
@@ -302,17 +324,17 @@
         {
           "boundary": "kernel",
           "depth": 0,
-          "files": 23
+          "files": 24
         },
         {
           "boundary": "memories",
           "depth": 0,
-          "files": 20
+          "files": 21
         },
         {
           "boundary": "rules",
           "depth": 0,
-          "files": 17
+          "files": 18
         }
       ],
       "runs": [
@@ -321,6 +343,7 @@
         "packages/cli/src/tests/console.test.ts",
         "packages/cli/src/tests/dispatch.test.ts",
         "packages/cli/src/tests/doctor.test.ts",
+        "packages/cli/src/tests/fuzz.test.ts",
         "packages/cli/src/tests/help.test.ts",
         "packages/cli/src/tests/hook.test.ts",
         "packages/cli/src/tests/pretool.test.ts",
@@ -333,11 +356,11 @@
         "packages/memories/src/tests/",
         "packages/rules/src/tests/"
       ],
-      "runsCount": 16,
-      "runsMore": 36,
+      "runsCount": 17,
+      "runsMore": 40,
       "sends": [
-        "publishes @mcptoolshop/loadout-os to npm",
-        "creates a GitHub release"
+        "uploads dist-tarballs/* and files named at run time to the release",
+        "publishes @mcptoolshop/loadout-os to npm and creates a GitHub release (on a run by hand, only with dry_run false)"
       ],
       "stages": [],
       "triggers": [
@@ -590,9 +613,9 @@
       "to": "kernel"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T18:52:12.016Z",
+  "generatedAt": "2026-12-15T01:03:35.127Z",
   "limits": [
     "6 writes and 31 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
@@ -634,9 +657,9 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 48,
+  "testFiles": 52,
   "testedBy": {
-    "cli": 13,
+    "cli": 14,
     "hook": 0,
     "site": 0
   },

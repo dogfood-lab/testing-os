@@ -96,6 +96,22 @@
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
       "name": "godot-knowledge",
       "qualifyingSourceCommits": 0,
       "rebaseline": null
@@ -171,7 +187,9 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
-          "site"
+          "fuzz",
+          "site",
+          "tests"
         ]
       },
       "cohesion": null,
@@ -179,7 +197,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "root",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -297,6 +315,22 @@
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
+      "name": "tests",
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
       "name": "training-knowledge",
       "qualifyingSourceCommits": 0,
       "rebaseline": null
@@ -344,7 +378,12 @@
       },
       {
         "commits": 1,
-        "lines": 58,
+        "lines": 44,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 2,
+        "lines": 80,
         "path": ".github/workflows/pages.yml"
       },
       {
@@ -353,8 +392,8 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 5,
-        "lines": 68,
+        "commits": 7,
+        "lines": 109,
         "path": ".github/workflows/verify.yml"
       },
       {
@@ -363,8 +402,8 @@
         "path": ".gitignore"
       },
       {
-        "commits": 9,
-        "lines": 155,
+        "commits": 10,
+        "lines": 165,
         "path": "CHANGELOG.md"
       },
       {
@@ -408,8 +447,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 9,
-        "lines": 158,
+        "commits": 11,
+        "lines": 160,
         "path": "README.md"
       },
       {
@@ -523,28 +562,28 @@
         "path": "agent-tooling-knowledge/waves/wave-01-rnd-agent-harness-reprobes/verification.md"
       },
       {
-        "commits": 22,
-        "lines": 507,
+        "commits": 23,
+        "lines": 538,
         "path": "atlas/README.md"
       },
       {
-        "commits": 2,
-        "lines": 178,
+        "commits": 3,
+        "lines": 186,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 22,
-        "lines": 2261,
+        "commits": 23,
+        "lines": 2418,
         "path": "atlas/page.json"
       },
       {
-        "commits": 22,
-        "lines": 16028,
+        "commits": 23,
+        "lines": 16125,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 22,
-        "lines": 25791,
+        "commits": 23,
+        "lines": 26135,
         "path": "atlas/structure.json"
       },
       {
@@ -1046,6 +1085,51 @@
         "commits": 1,
         "lines": 102,
         "path": "docs/unverified/xrpl.md"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/render_and_gates/html_escape.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "fuzz/corpus/render_and_gates/porcelain_fk.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 3,
+        "path": "fuzz/corpus/render_and_gates/readme_table.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/verdicts/adjudicate_mixed.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/verdicts/corrections_redact.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/verdicts/lane_json.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 99,
+        "path": "fuzz/fuzz_common.py"
+      },
+      {
+        "commits": 1,
+        "lines": 139,
+        "path": "fuzz/fuzz_render_and_gates.py"
+      },
+      {
+        "commits": 1,
+        "lines": 168,
+        "path": "fuzz/fuzz_verdicts.py"
       },
       {
         "commits": 3,
@@ -2218,8 +2302,8 @@
         "path": "rust-knowledge/oracle-jam-strict/src/lib.rs"
       },
       {
-        "commits": 1,
-        "lines": 1511,
+        "commits": 2,
+        "lines": 1515,
         "path": "rust-knowledge/oracle-jam/Cargo.lock"
       },
       {
@@ -2238,13 +2322,13 @@
         "path": "rust-knowledge/oracle-jam/src/lib.rs"
       },
       {
-        "commits": 1,
-        "lines": 947,
+        "commits": 2,
+        "lines": 963,
         "path": "rust-knowledge/oracle/Cargo.lock"
       },
       {
-        "commits": 1,
-        "lines": 34,
+        "commits": 2,
+        "lines": 42,
         "path": "rust-knowledge/oracle/Cargo.toml"
       },
       {
@@ -5228,6 +5312,11 @@
         "path": "tensor-engine-knowledge/waves/wave-21-rnd-nvidia-pair-and-cuda-tile/verification.md"
       },
       {
+        "commits": 1,
+        "lines": 113,
+        "path": "tests/test_fuzz_harnesses.py"
+      },
+      {
         "commits": 6,
         "lines": 2233,
         "path": "training-knowledge/.claude/loadout/index.json"
@@ -5728,8 +5817,8 @@
         "path": "training-knowledge/waves/wave-20-rnd-judge-recipes-and-natural-errors/verification.md"
       },
       {
-        "commits": 2,
-        "lines": 550,
+        "commits": 3,
+        "lines": 561,
         "path": "verify.py"
       },
       {
@@ -6658,9 +6747,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-07T18:55:57.309Z",
+  "generatedAt": "2026-12-15T01:07:47.768Z",
   "generatedFrom": {
-    "commit": "aed6dda3c6b1975294eeb1d782dea32b4c453ad0"
+    "commit": "8494b8eae22816c2fe85b64f539e261b3a51938c"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -6674,43 +6763,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
@@ -6745,16 +6834,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-07T09:36:14-05:00",
-    "inScopeFiles": 1263,
+    "headDate": "2026-12-07T16:52:12-05:00",
+    "inScopeFiles": 1274,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 23,
+    "qualifyingCommits": 25,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:36:14.000Z",
+    "since": "2026-06-10T21:52:12.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

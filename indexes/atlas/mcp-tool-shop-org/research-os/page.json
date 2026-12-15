@@ -31,15 +31,31 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 3,
       "assigned": 0,
-      "changed": 8,
+      "changed": 17,
       "moved": 0,
-      "parts": 4,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
+      {
+        "kind": "door",
+        "sentence": "CI now also runs test/fuzz.test.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "test/fuzz.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release now also runs test/fuzz.test.ts.",
+        "subjects": [
+          ".github/workflows/release.yml",
+          "test/fuzz.test.ts"
+        ]
+      },
       {
         "kind": "door",
         "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`13 9 * * 3`), Wednesday at 09:13 UTC; or by hand. It runs no file this map can see.",
@@ -49,7 +65,7 @@
       },
       {
         "kind": "counts",
-        "sentence": "1 file added and 8 changed content, across 4 parts.",
+        "sentence": "3 files added and 17 changed content, across 5 parts.",
         "subjects": []
       }
     ],
@@ -64,9 +80,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "c6234ee250b0d0b7c082439aee73668d95b5c50b",
+  "commit": "6e6ff7208c8036056281138a3b605f83a95d8356",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly TypeScript (426 files), JavaScript (7), CSS (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run research-os. People import @mcptoolshop/research-os.",
+  "derived": "10 parts, mostly TypeScript (427 files), JavaScript (7), CSS (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run research-os. People import @mcptoolshop/research-os.",
   "doors": [
     {
       "builds": [
@@ -96,7 +112,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 224
+          "files": 225
         }
       ],
       "runs": [
@@ -150,6 +166,7 @@
         "test/freeze-reason-codes.test.ts",
         "test/freeze-run.test.ts",
         "test/freeze-unaccepted-citation.test.ts",
+        "test/fuzz.test.ts",
         "test/gate-frame-excluded.test.ts",
         "test/gates-checks.test.ts",
         "test/gates-effective-publisher.test.ts",
@@ -251,8 +268,8 @@
         "test/util-html-text.test.ts",
         "test/util-progress.test.ts"
       ],
-      "runsCount": 150,
-      "runsMore": 220,
+      "runsCount": 151,
+      "runsMore": 221,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -291,7 +308,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 224
+          "files": 225
         }
       ],
       "runs": [
@@ -345,6 +362,7 @@
         "test/freeze-reason-codes.test.ts",
         "test/freeze-run.test.ts",
         "test/freeze-unaccepted-citation.test.ts",
+        "test/fuzz.test.ts",
         "test/gate-frame-excluded.test.ts",
         "test/gates-checks.test.ts",
         "test/gates-effective-publisher.test.ts",
@@ -446,8 +464,8 @@
         "test/util-html-text.test.ts",
         "test/util-progress.test.ts"
       ],
-      "runsCount": 150,
-      "runsMore": 220,
+      "runsCount": 151,
+      "runsMore": 221,
       "sends": [
         "publishes to npm",
         "creates a GitHub release on a tag push or by hand"
@@ -576,7 +594,7 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [
     {
       "into": true,
@@ -586,7 +604,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T18:58:07.137Z",
+  "generatedAt": "2026-12-15T01:10:04.750Z",
   "limits": [
     "1 import could not be resolved: `src/indexer/sync.ts` loads `@mcptoolshop/repo-knowledge` when it is installed, which is not declared.",
     "12 writes and 7 reads use paths built at run time and are not named here.",
@@ -623,10 +641,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 224,
+  "testFiles": 225,
   "testedBy": {
     "scripts": 0,
-    "src": 220
+    "src": 221
   },
   "testedCodeParts": 2,
   "unnamedWrites": 12,

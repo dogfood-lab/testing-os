@@ -9,11 +9,19 @@
       "externals": 0,
       "files": [
         {
-          "hash": "96bb73ffbd930d1673db06fe10c64a2c6d9c0af494b01ddf191c3ec91b954b5c",
+          "hash": "e106219a5200e9cd64dfd0ecd31c1495c30934c102ace564399660629218ec3a",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "f603ca5361e2ba3dc0c32747734d19250496f16a7da751ccdd080879a5dfbdef",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "fe1db5f18ca42c6e2363f0860db9c117b03a6bff39b375189f7c9d2f1882b4a1",
+          "hash": "d0b71aa2aa2719029dc2a22fec17bec3073910db48d5afc8f8988ba97f16260e",
+          "path": ".github/workflows/codeql.yml"
+        },
+        {
+          "hash": "2f558dbcf31ca1ca2bb90c6f3ef0fcb35a52dd853afeb8fd68b47b6d4ec6e70c",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -39,6 +47,10 @@
       "entryPoints": [],
       "externals": 0,
       "files": [
+        {
+          "hash": "db63b07f98b0d70d828a94d044276f6376fa436098e509e5256672d9a53b753d",
+          "path": "assets/art/LICENSE"
+        },
         {
           "hash": "21114b6bcf0c1039d1f2e4b8d50775eaddab9c619a1324b619dc31224dd17efe",
           "path": "assets/art/interiors/customs.png"
@@ -1301,7 +1313,11 @@
           "path": "CHANGELOG.md"
         },
         {
-          "hash": "4143bbe3569718da13b589c0f6f48227c87c3c9b51ffb7255b940762e71b4b93",
+          "hash": "f0929f05f81d06222beb0b2e59c868c9092543835d1db8bcfb748122b40848ce",
+          "path": "CONTRIBUTING.md"
+        },
+        {
+          "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
           "path": "LICENSE"
         },
         {
@@ -1325,7 +1341,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "4130cd9598a926e7fdd7a8e1f527ce72e8c6d4e47a1ffd6cf50280531d3a44a3",
+          "hash": "bafc2a7cc1c917eb446535e46fdbb1cc0886b5d2b3822d99ab085677ea1062b2",
           "path": "README.md"
         },
         {
@@ -1341,7 +1357,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "713c84c4d80c98f0ce5c88868b646318264d266d1d4fccb342bc015fa8d55a29",
+          "hash": "fe4c91b7cffe2a3e406ba73b7d5ed0a92477340c4a65bb24cbf2ecc3a7e7a8ce",
           "path": "SECURITY.md"
         },
         {
@@ -3298,7 +3314,9 @@
           "job": "verify-godot",
           "programs": [
             "curl",
+            "echo",
             "godot",
+            "sha256sum",
             "sudo",
             "unzip"
           ],
@@ -3449,11 +3467,7 @@
       "stages": [],
       "triggers": [
         {
-          "event": "pull_request",
-          "paths-ignore": [
-            "**/*.md",
-            "docs/**"
-          ]
+          "event": "pull_request"
         },
         {
           "branches": [
@@ -3472,6 +3486,83 @@
       "uses": [
         "actions/checkout",
         "actions/setup-node"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/codeql.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analyze",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-24.04"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "CodeQL",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request"
+        },
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push"
+        },
+        {
+          "cron": "23 14 * * 1",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "github/codeql-action/analyze",
+        "github/codeql-action/autobuild",
+        "github/codeql-action/init"
       ],
       "usesWorkflowToken": false
     },
@@ -3839,10 +3930,10 @@
       "to": "scripts"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "7d88a8b70b5e7ab44582b6d1a74423597d2383e5",
-    "tracked": 380
+    "commit": "e69eda69d9770dd9550396e974ec798549091e2d",
+    "tracked": 384
   },
   "landings": [
     {

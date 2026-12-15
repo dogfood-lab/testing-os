@@ -48,7 +48,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "a64d370d5ff7ebe13c01eff8b71cfc607ced013d817c67243b786bc118ddf770",
+          "hash": "f18e584237157dec2fa6379bf63904c15ec39f82cf3a796f067f5629be577401",
           "path": ".github/workflows/release.yml"
         },
         {
@@ -61,6 +61,29 @@
       ],
       "importConfidence": "full",
       "name": ".github",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "87f7bb60945f436cd71815d33d893bb1e7df6f79ff5fce687d15976d29c01a29",
+          "path": ".well-known/m8ven-publisher.txt"
+        }
+      ],
+      "globs": [
+        ".well-known/**"
+      ],
+      "importConfidence": "full",
+      "name": ".well-known",
       "origin": "authored",
       "role": "config",
       "testedBy": 0,
@@ -114,11 +137,11 @@
           "path": "docs/c0-alignment/README.md"
         },
         {
-          "hash": "cfdee46707ca678b0716edbcb7c4ca263bb24ebc05ddabd43e53b37b28cff442",
+          "hash": "ee5db167323e258a89e645039ddfa27d25d1e5ccfc06b3eb426e18c7dc0c169f",
           "path": "docs/c0-alignment/export-table.json"
         },
         {
-          "hash": "6c4b35e01e5c58d06651c95002fd9b2d4a566c71733f920f24b5b76deb35d654",
+          "hash": "e1745bf35d8f3dbd471d8d67a2d589a9247383c4140d9ae17f01b9e973f67754",
           "path": "docs/c0-alignment/export-table.md"
         },
         {
@@ -126,7 +149,7 @@
           "path": "docs/c0-alignment/fixture-manifest.json"
         },
         {
-          "hash": "a73d0498f6eb1f95d06dbcfdcb036edc9ad3563f20bcdbd5ee846e8c3e8576db",
+          "hash": "879e892cbe73ffab48342e4e13e4d4dc3dbbc3bd5f2a48198c101048ab899779",
           "path": "docs/c0-alignment/fixture-pack.json"
         },
         {
@@ -1601,7 +1624,7 @@
           "path": "packages/editor/logo.png"
         },
         {
-          "hash": "3d36b7be1065e50f7aaaf569503467b447fa6fd72bea6e8c57b97c195f586660",
+          "hash": "768e83f987616671f11c41c849fb8991549055ebf8b35a7f7ec6f5dedce7892f",
           "path": "packages/editor/package.json"
         },
         {
@@ -17207,7 +17230,7 @@
           "path": "packages/export-ai-rpg/logo.png"
         },
         {
-          "hash": "8610ae66845f4b05de169803d8f1266c3bce1d9377047bc9c646ede45ab65b55",
+          "hash": "6a81c63799c6928a8b250f39ca25568f736537e5bbd437569baf0b5ebc61b64a",
           "path": "packages/export-ai-rpg/package.json"
         },
         {
@@ -23641,7 +23664,7 @@
           "path": "packages/export-godot/logo.png"
         },
         {
-          "hash": "7cabf624772f4d56fc29ea0c8338f7f7aaf5654f34ff2eb86e1b39e375e6ec45",
+          "hash": "1fc64b2b7a8338fa45958d387a485402ad7aeaa65ff9dbe65a6b364a39808a87",
           "path": "packages/export-godot/package.json"
         },
         {
@@ -27200,7 +27223,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 51,
+      "testedBy": 52,
       "unresolvedSites": 0
     },
     {
@@ -27227,7 +27250,7 @@
           "path": "packages/export-unreal/logo.png"
         },
         {
-          "hash": "b651cc0c0d00644a25f490d099bbc60e5dc399e8ae7182a6743f55c7ab8523ff",
+          "hash": "cd795c1256d9efabf09676c90ffabe47d9452d43107a1e5c8584183966a7e764",
           "path": "packages/export-unreal/package.json"
         },
         {
@@ -27889,7 +27912,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "d9c36819dfe99f9a3ea3052e8289bfe88eda84e766ab4abfcff188c14a17d8f0",
+          "hash": "a52a58dde811b2f6370ad0b10ace77f5e1c416b45491b1af76c9498b0cf89a87",
           "importNames": [
             {
               "form": "import",
@@ -28232,13 +28255,8 @@
                   "branch": "diffDirs !== undefined",
                   "inner": [
                     {
-                      "line": 55,
-                      "name": "charCodeAt",
-                      "target": null,
-                      "via": "stripUtf8Bom"
-                    },
-                    {
-                      "line": 317,
+                      "branch": "typeof prev !== 'string' || typeof next !== 'string'",
+                      "line": 442,
                       "name": "parseSemVer",
                       "target": {
                         "file": "packages/export-unreal/src/migrations.ts"
@@ -28246,7 +28264,8 @@
                       "via": "evaluateFormatCompatibility"
                     },
                     {
-                      "line": 320,
+                      "branch": "typeof prev !== 'string' || typeof next !== 'string'",
+                      "line": 445,
                       "name": "migrateUnrealPack",
                       "target": {
                         "file": "packages/export-unreal/src/migrations.ts"
@@ -28254,7 +28273,8 @@
                       "via": "evaluateFormatCompatibility"
                     },
                     {
-                      "line": 320,
+                      "branch": "typeof prev !== 'string' || typeof next !== 'string'",
+                      "line": 445,
                       "name": "UNREAL_PACK_FORMAT_VERSION",
                       "passed": true,
                       "target": {
@@ -28263,7 +28283,8 @@
                       "via": "evaluateFormatCompatibility"
                     },
                     {
-                      "line": 321,
+                      "branch": "typeof prev !== 'string' || typeof next !== 'string'",
+                      "line": 446,
                       "name": "migrateUnrealPack",
                       "target": {
                         "file": "packages/export-unreal/src/migrations.ts"
@@ -28271,7 +28292,8 @@
                       "via": "evaluateFormatCompatibility"
                     },
                     {
-                      "line": 321,
+                      "branch": "typeof prev !== 'string' || typeof next !== 'string'",
+                      "line": 446,
                       "name": "UNREAL_PACK_FORMAT_VERSION",
                       "passed": true,
                       "target": {
@@ -28280,7 +28302,8 @@
                       "via": "evaluateFormatCompatibility"
                     },
                     {
-                      "line": 322,
+                      "branch": "typeof prev !== 'string' || typeof next !== 'string'",
+                      "line": 447,
                       "name": "isMigrationError",
                       "target": {
                         "file": "packages/export-unreal/src/migrations.ts"
@@ -28288,7 +28311,8 @@
                       "via": "evaluateFormatCompatibility"
                     },
                     {
-                      "line": 336,
+                      "branch": "typeof prev !== 'string' || typeof next !== 'string'",
+                      "line": 461,
                       "name": "compareSemVer",
                       "target": {
                         "file": "packages/export-unreal/src/migrations.ts"
@@ -28296,8 +28320,8 @@
                       "via": "evaluateFormatCompatibility"
                     },
                     {
-                      "branch": "cmp.cmp < 0",
-                      "line": 366,
+                      "branch": "typeof prev !== 'string' || typeof next !== 'string'",
+                      "line": 491,
                       "name": "migrateUnrealPack",
                       "target": {
                         "file": "packages/export-unreal/src/migrations.ts"
@@ -28305,13 +28329,19 @@
                       "via": "evaluateFormatCompatibility"
                     },
                     {
-                      "branch": "cmp.cmp < 0",
-                      "line": 367,
+                      "branch": "typeof prev !== 'string' || typeof next !== 'string'",
+                      "line": 492,
                       "name": "isMigrationError",
                       "target": {
                         "file": "packages/export-unreal/src/migrations.ts"
                       },
                       "via": "evaluateFormatCompatibility"
+                    },
+                    {
+                      "line": 55,
+                      "name": "charCodeAt",
+                      "target": null,
+                      "via": "stripUtf8Bom"
                     }
                   ],
                   "line": 644,
@@ -29077,6 +29107,7 @@
           "entry": "diffPacks",
           "entryRule": 4,
           "exports": [
+            "diffPackObjects",
             "diffPacks",
             "formatDiff"
           ],
@@ -29114,15 +29145,15 @@
             {
               "in": "diffPacks",
               "kind": "catch",
-              "line": 216
+              "line": 341
             },
             {
               "in": "diffPacks",
               "kind": "catch",
-              "line": 230
+              "line": 355
             }
           ],
-          "hash": "dde3422cdb3193c05ed1615a0b02bda4942b1e28155804b5c0aee547220c4b32",
+          "hash": "10eacbbbf91d1f98ed9a02a3485b896387299bdfc555e6ffd7f8074fd2539453",
           "importsFiles": [
             "packages/export-unreal/src/export.ts",
             "packages/export-unreal/src/migrations.ts"
@@ -29173,13 +29204,7 @@
             {
               "calls": [
                 {
-                  "line": 55,
-                  "name": "charCodeAt",
-                  "target": null,
-                  "via": "stripUtf8Bom"
-                },
-                {
-                  "line": 317,
+                  "line": 442,
                   "name": "parseSemVer",
                   "target": {
                     "file": "packages/export-unreal/src/migrations.ts"
@@ -29187,7 +29212,7 @@
                   "via": "evaluateFormatCompatibility"
                 },
                 {
-                  "line": 320,
+                  "line": 445,
                   "name": "migrateUnrealPack",
                   "target": {
                     "file": "packages/export-unreal/src/migrations.ts"
@@ -29195,7 +29220,7 @@
                   "via": "evaluateFormatCompatibility"
                 },
                 {
-                  "line": 320,
+                  "line": 445,
                   "name": "UNREAL_PACK_FORMAT_VERSION",
                   "passed": true,
                   "target": {
@@ -29204,7 +29229,7 @@
                   "via": "evaluateFormatCompatibility"
                 },
                 {
-                  "line": 321,
+                  "line": 446,
                   "name": "migrateUnrealPack",
                   "target": {
                     "file": "packages/export-unreal/src/migrations.ts"
@@ -29212,7 +29237,7 @@
                   "via": "evaluateFormatCompatibility"
                 },
                 {
-                  "line": 321,
+                  "line": 446,
                   "name": "UNREAL_PACK_FORMAT_VERSION",
                   "passed": true,
                   "target": {
@@ -29221,7 +29246,7 @@
                   "via": "evaluateFormatCompatibility"
                 },
                 {
-                  "line": 322,
+                  "line": 447,
                   "name": "isMigrationError",
                   "target": {
                     "file": "packages/export-unreal/src/migrations.ts"
@@ -29229,7 +29254,7 @@
                   "via": "evaluateFormatCompatibility"
                 },
                 {
-                  "line": 336,
+                  "line": 461,
                   "name": "compareSemVer",
                   "target": {
                     "file": "packages/export-unreal/src/migrations.ts"
@@ -29238,7 +29263,7 @@
                 },
                 {
                   "branch": "cmp.cmp < 0",
-                  "line": 366,
+                  "line": 491,
                   "name": "migrateUnrealPack",
                   "target": {
                     "file": "packages/export-unreal/src/migrations.ts"
@@ -29247,7 +29272,7 @@
                 },
                 {
                   "branch": "cmp.cmp < 0",
-                  "line": 367,
+                  "line": 492,
                   "name": "isMigrationError",
                   "target": {
                     "file": "packages/export-unreal/src/migrations.ts"
@@ -29258,26 +29283,123 @@
               "exported": true,
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
+              "name": "diffPackObjects"
+            },
+            {
+              "calls": [
+                {
+                  "branch": "typeof prev !== 'string' || typeof next !== 'string'",
+                  "line": 442,
+                  "name": "parseSemVer",
+                  "target": {
+                    "file": "packages/export-unreal/src/migrations.ts"
+                  },
+                  "via": "evaluateFormatCompatibility"
+                },
+                {
+                  "branch": "typeof prev !== 'string' || typeof next !== 'string'",
+                  "line": 445,
+                  "name": "migrateUnrealPack",
+                  "target": {
+                    "file": "packages/export-unreal/src/migrations.ts"
+                  },
+                  "via": "evaluateFormatCompatibility"
+                },
+                {
+                  "branch": "typeof prev !== 'string' || typeof next !== 'string'",
+                  "line": 445,
+                  "name": "UNREAL_PACK_FORMAT_VERSION",
+                  "passed": true,
+                  "target": {
+                    "file": "packages/export-unreal/src/export.ts"
+                  },
+                  "via": "evaluateFormatCompatibility"
+                },
+                {
+                  "branch": "typeof prev !== 'string' || typeof next !== 'string'",
+                  "line": 446,
+                  "name": "migrateUnrealPack",
+                  "target": {
+                    "file": "packages/export-unreal/src/migrations.ts"
+                  },
+                  "via": "evaluateFormatCompatibility"
+                },
+                {
+                  "branch": "typeof prev !== 'string' || typeof next !== 'string'",
+                  "line": 446,
+                  "name": "UNREAL_PACK_FORMAT_VERSION",
+                  "passed": true,
+                  "target": {
+                    "file": "packages/export-unreal/src/export.ts"
+                  },
+                  "via": "evaluateFormatCompatibility"
+                },
+                {
+                  "branch": "typeof prev !== 'string' || typeof next !== 'string'",
+                  "line": 447,
+                  "name": "isMigrationError",
+                  "target": {
+                    "file": "packages/export-unreal/src/migrations.ts"
+                  },
+                  "via": "evaluateFormatCompatibility"
+                },
+                {
+                  "branch": "typeof prev !== 'string' || typeof next !== 'string'",
+                  "line": 461,
+                  "name": "compareSemVer",
+                  "target": {
+                    "file": "packages/export-unreal/src/migrations.ts"
+                  },
+                  "via": "evaluateFormatCompatibility"
+                },
+                {
+                  "branch": "typeof prev !== 'string' || typeof next !== 'string'",
+                  "line": 491,
+                  "name": "migrateUnrealPack",
+                  "target": {
+                    "file": "packages/export-unreal/src/migrations.ts"
+                  },
+                  "via": "evaluateFormatCompatibility"
+                },
+                {
+                  "branch": "typeof prev !== 'string' || typeof next !== 'string'",
+                  "line": 492,
+                  "name": "isMigrationError",
+                  "target": {
+                    "file": "packages/export-unreal/src/migrations.ts"
+                  },
+                  "via": "evaluateFormatCompatibility"
+                },
+                {
+                  "line": 55,
+                  "name": "charCodeAt",
+                  "target": null,
+                  "via": "stripUtf8Bom"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
               "name": "diffPacks"
             },
             {
               "calls": [
                 {
-                  "line": 317,
+                  "line": 442,
                   "name": "parseSemVer",
                   "target": {
                     "file": "packages/export-unreal/src/migrations.ts"
                   }
                 },
                 {
-                  "line": 320,
+                  "line": 445,
                   "name": "migrateUnrealPack",
                   "target": {
                     "file": "packages/export-unreal/src/migrations.ts"
                   }
                 },
                 {
-                  "line": 320,
+                  "line": 445,
                   "name": "UNREAL_PACK_FORMAT_VERSION",
                   "passed": true,
                   "target": {
@@ -29285,14 +29407,14 @@
                   }
                 },
                 {
-                  "line": 321,
+                  "line": 446,
                   "name": "migrateUnrealPack",
                   "target": {
                     "file": "packages/export-unreal/src/migrations.ts"
                   }
                 },
                 {
-                  "line": 321,
+                  "line": 446,
                   "name": "UNREAL_PACK_FORMAT_VERSION",
                   "passed": true,
                   "target": {
@@ -29300,14 +29422,14 @@
                   }
                 },
                 {
-                  "line": 322,
+                  "line": 447,
                   "name": "isMigrationError",
                   "target": {
                     "file": "packages/export-unreal/src/migrations.ts"
                   }
                 },
                 {
-                  "line": 336,
+                  "line": 461,
                   "name": "compareSemVer",
                   "target": {
                     "file": "packages/export-unreal/src/migrations.ts"
@@ -29315,7 +29437,7 @@
                 },
                 {
                   "branch": "cmp.cmp < 0",
-                  "line": 366,
+                  "line": 491,
                   "name": "migrateUnrealPack",
                   "target": {
                     "file": "packages/export-unreal/src/migrations.ts"
@@ -29323,7 +29445,7 @@
                 },
                 {
                   "branch": "cmp.cmp < 0",
-                  "line": 367,
+                  "line": 492,
                   "name": "isMigrationError",
                   "target": {
                     "file": "packages/export-unreal/src/migrations.ts"
@@ -30234,7 +30356,773 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 42,
+      "testedBy": 43,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [
+        "packages/mcp/src/cli.ts",
+        "packages/mcp/src/index.ts"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
+          "path": "packages/mcp/LICENSE"
+        },
+        {
+          "hash": "2786ca18261578d92d82b88caed2693296d352d016f8810ed501711bbd59e5ce",
+          "path": "packages/mcp/README.md"
+        },
+        {
+          "hash": "5e9eab4ffd6cd2058cf10a63e73f8decd08f379ca2875d0823010c216531849e",
+          "path": "packages/mcp/package.json"
+        },
+        {
+          "hash": "b71814e4136e8ae72ecae2812e0b27dd1f1b9db4143c291a6c6987b89fabfcf4",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/mcp/src/index.ts"
+          ],
+          "names": [
+            "packages/mcp/src/compass.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/mcp/src/__tests__/compass.test.ts",
+          "spawns": [
+            "packages/mcp/src/cli.ts"
+          ],
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "14f17b5615e22701443f1ce984dc8c92f0366b1ba5308d35d9618a7f61d637d1",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "afterAll"
+                },
+                {
+                  "name": "beforeAll"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "Client"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/client/index.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "StdioClientTransport"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/client/stdio.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "InMemoryTransport"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/inMemory.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "SCHEMA_VERSION"
+                }
+              ],
+              "purl": "pkg:npm/%40world-forge/schema",
+              "specifier": "@world-forge/schema",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "GODOT_PACK_FORMAT_VERSION"
+                }
+              ],
+              "purl": "pkg:npm/%40world-forge/export-godot",
+              "specifier": "@world-forge/export-godot",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 13,
+              "names": [
+                {
+                  "name": "UNREAL_PACK_FORMAT_VERSION"
+                }
+              ],
+              "purl": "pkg:npm/%40world-forge/export-unreal",
+              "specifier": "@world-forge/export-unreal",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/schema/src/index.ts",
+            "packages/export-godot/src/index.ts",
+            "packages/export-unreal/src/index.ts",
+            "packages/mcp/src/index.ts"
+          ],
+          "importsFiles": [
+            "packages/export-godot/src/index.ts",
+            "packages/export-unreal/src/index.ts",
+            "packages/mcp/src/index.ts",
+            "packages/schema/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/mcp/package.json",
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+            },
+            {
+              "manifest": "packages/mcp/package.json",
+              "purl": "pkg:npm/%40world-forge/export-godot"
+            },
+            {
+              "manifest": "packages/mcp/package.json",
+              "purl": "pkg:npm/%40world-forge/export-unreal"
+            },
+            {
+              "manifest": "packages/mcp/package.json",
+              "purl": "pkg:npm/%40world-forge/schema"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/mcp/src/__tests__/mcp-server.test.ts",
+          "spawns": [
+            "packages/mcp/src/cli.ts"
+          ],
+          "testFramework": "vitest"
+        },
+        {
+          "entry": "runCli",
+          "entryRule": 1,
+          "exports": [
+            "parseCliArgs",
+            "runCli"
+          ],
+          "failurePaths": [
+            {
+              "in": "closeServer",
+              "kind": "catch",
+              "line": 97
+            },
+            {
+              "in": "isExecutedDirectly",
+              "kind": "catch",
+              "line": 124
+            }
+          ],
+          "hash": "dac2c613731cad70c9a8d426de6a4b56858d3a14c4e0b00493918e9b93378cee",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "StdioServerTransport"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/server/stdio.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "Transport",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/shared/transport.js",
+              "typeOnly": true
+            }
+          ],
+          "importsFiles": [
+            "packages/mcp/src/compass.ts",
+            "packages/mcp/src/server.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/mcp/package.json",
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+            }
+          ],
+          "path": "packages/mcp/src/cli.ts",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "branch": "argv[0] === 'compass'",
+                  "line": 50,
+                  "name": "runCompassCliArgs",
+                  "target": {
+                    "file": "packages/mcp/src/compass.ts"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "parseCliArgs"
+            },
+            {
+              "calls": [
+                {
+                  "branch": "argv[0] === 'compass'",
+                  "line": 50,
+                  "name": "runCompassCliArgs",
+                  "target": {
+                    "file": "packages/mcp/src/compass.ts"
+                  },
+                  "via": "parseCliArgs"
+                },
+                {
+                  "inner": [
+                    {
+                      "line": 697,
+                      "name": "STARTER_MODE_INPUTS",
+                      "passed": true,
+                      "target": {
+                        "file": "packages/mcp/src/starter-world.ts"
+                      }
+                    },
+                    {
+                      "line": 705,
+                      "name": "join",
+                      "target": {
+                        "file": "packages/schema/src/index.ts"
+                      }
+                    }
+                  ],
+                  "line": 91,
+                  "name": "createWorldForgeMcpServer",
+                  "target": {
+                    "file": "packages/mcp/src/server.ts"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "runCli"
+            }
+          ]
+        },
+        {
+          "exports": [
+            "buildWorldForgeCompassClientConfig",
+            "buildWorldForgeCompassConfig",
+            "runCompassCliArgs"
+          ],
+          "failurePaths": [
+            {
+              "in": "buildWorldForgeCompassConfig",
+              "kind": "throw",
+              "line": 246
+            },
+            {
+              "in": "buildWorldForgeCompassConfig",
+              "kind": "throw",
+              "line": 253
+            },
+            {
+              "in": "buildWorldForgeCompassConfig",
+              "kind": "throw",
+              "line": 260
+            },
+            {
+              "in": "buildWorldForgeCompassConfig",
+              "kind": "throw",
+              "line": 269
+            },
+            {
+              "in": "buildWorldForgeCompassConfig",
+              "kind": "throw",
+              "line": 276
+            },
+            {
+              "in": "buildWorldForgeCompassClientConfig",
+              "kind": "throw",
+              "line": 357
+            },
+            {
+              "in": "buildWorldForgeCompassClientConfig",
+              "kind": "throw",
+              "line": 364
+            },
+            {
+              "in": "takeValue",
+              "kind": "throw",
+              "line": 468
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "throw",
+              "line": 505
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "throw",
+              "line": 523
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "catch",
+              "line": 555
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "throw",
+              "line": 563
+            }
+          ],
+          "hash": "0679762da5fb96d845e5d72aac879347f540f8b0a6fb61057e2a45b37d6912ce",
+          "path": "packages/mcp/src/compass.ts"
+        },
+        {
+          "hash": "db2d6d55c9f47c35382969c2159a9700c2acef4a27fc5b5cb941d8b6be2fbfae",
+          "importOrder": [
+            "packages/mcp/src/server.ts",
+            "packages/mcp/src/starter-world.ts",
+            "packages/mcp/src/cli.ts",
+            "packages/mcp/src/compass.ts"
+          ],
+          "importsFiles": [
+            "packages/mcp/src/cli.ts",
+            "packages/mcp/src/compass.ts",
+            "packages/mcp/src/server.ts",
+            "packages/mcp/src/starter-world.ts"
+          ],
+          "path": "packages/mcp/src/index.ts",
+          "reexportsOnly": true
+        },
+        {
+          "entry": "inspectWorldProject",
+          "entryRule": 4,
+          "exports": [
+            "buildAiRpgFileMap",
+            "buildGodotFileMap",
+            "buildUnrealFileMap",
+            "createWorldForgeMcpServer",
+            "inspectWorldProject",
+            "listExportTargets"
+          ],
+          "hash": "52884e1e8f78442033246fd229810bfcf684f64b3c0fdae50a4099f6d4c2dd79",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "McpServer"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/server/mcp.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "z"
+                }
+              ],
+              "purl": "pkg:npm/zod",
+              "specifier": "zod",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "advisoryValidation"
+                },
+                {
+                  "name": "AUTHORING_MODES"
+                },
+                {
+                  "name": "buildReviewSnapshot"
+                },
+                {
+                  "name": "isValidGenre"
+                },
+                {
+                  "name": "presentationAdvisories"
+                },
+                {
+                  "name": "SCHEMA_VERSION"
+                },
+                {
+                  "name": "stampProjectSchemaVersion"
+                },
+                {
+                  "name": "VALID_GENRES"
+                },
+                {
+                  "name": "validateProject"
+                },
+                {
+                  "name": "WorldProject",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40world-forge/schema",
+              "specifier": "@world-forge/schema",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 17,
+              "names": [
+                {
+                  "name": "checkAiRpgExportReadiness"
+                },
+                {
+                  "name": "exportToEngine"
+                },
+                {
+                  "name": "ExportResult",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40world-forge/export-ai-rpg",
+              "specifier": "@world-forge/export-ai-rpg",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 22,
+              "names": [
+                {
+                  "name": "buildProjectGodot"
+                },
+                {
+                  "name": "exportToGodot"
+                },
+                {
+                  "name": "GODOT_PACK_FORMAT_VERSION"
+                },
+                {
+                  "name": "PLAYER_MOVE_SCRIPT"
+                },
+                {
+                  "name": "WORLD_RUNTIME_SCRIPT"
+                },
+                {
+                  "name": "GodotExportResult",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40world-forge/export-godot",
+              "specifier": "@world-forge/export-godot",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 30,
+              "names": [
+                {
+                  "name": "exportToUnreal"
+                },
+                {
+                  "name": "isMigrationError"
+                },
+                {
+                  "name": "migrateUnrealPack"
+                },
+                {
+                  "name": "UNREAL_PACK_FORMAT_VERSION"
+                },
+                {
+                  "name": "UnrealContentPack",
+                  "type": true
+                },
+                {
+                  "name": "UnrealExportResult",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40world-forge/export-unreal",
+              "specifier": "@world-forge/export-unreal",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 38,
+              "names": [
+                {
+                  "name": "diffPacks"
+                },
+                {
+                  "name": "formatDiff"
+                }
+              ],
+              "purl": "pkg:npm/%40world-forge/export-unreal",
+              "specifier": "@world-forge/export-unreal/diff",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/export-ai-rpg/src/index.ts",
+            "packages/export-godot/src/index.ts",
+            "packages/export-unreal/src/diff.ts",
+            "packages/export-unreal/src/index.ts",
+            "packages/mcp/src/starter-world.ts",
+            "packages/schema/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/mcp/package.json",
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+            },
+            {
+              "manifest": "packages/mcp/package.json",
+              "purl": "pkg:npm/%40world-forge/export-ai-rpg"
+            },
+            {
+              "manifest": "packages/mcp/package.json",
+              "purl": "pkg:npm/%40world-forge/export-godot"
+            },
+            {
+              "manifest": "packages/mcp/package.json",
+              "purl": "pkg:npm/%40world-forge/export-unreal"
+            },
+            {
+              "manifest": "packages/mcp/package.json",
+              "purl": "pkg:npm/%40world-forge/schema"
+            },
+            {
+              "manifest": "packages/mcp/package.json",
+              "purl": "pkg:npm/zod"
+            }
+          ],
+          "path": "packages/mcp/src/server.ts",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 128,
+                  "name": "buildProjectGodot",
+                  "target": {
+                    "file": "packages/export-godot/src/index.ts"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "buildGodotFileMap"
+            },
+            {
+              "calls": [
+                {
+                  "line": 303,
+                  "name": "buildReviewSnapshot",
+                  "target": {
+                    "file": "packages/schema/src/index.ts"
+                  }
+                },
+                {
+                  "line": 304,
+                  "name": "checkAiRpgExportReadiness",
+                  "target": {
+                    "file": "packages/export-ai-rpg/src/index.ts"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "inspectWorldProject"
+            },
+            {
+              "calls": [
+                {
+                  "line": 697,
+                  "name": "STARTER_MODE_INPUTS",
+                  "passed": true,
+                  "target": {
+                    "file": "packages/mcp/src/starter-world.ts"
+                  }
+                },
+                {
+                  "line": 705,
+                  "name": "join",
+                  "target": {
+                    "file": "packages/schema/src/index.ts"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "createWorldForgeMcpServer"
+            }
+          ]
+        },
+        {
+          "exports": [
+            "createStarterWorld",
+            "normalizeStarterMode"
+          ],
+          "failurePaths": [
+            {
+              "in": "createStarterWorld",
+              "kind": "throw",
+              "line": 411
+            }
+          ],
+          "hash": "560741d643627ac23aa6ae8375d8f07227c779f86bb4f4c9f6d71f9ea87d2561",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "createEmptyProject"
+                },
+                {
+                  "name": "isValidGenre"
+                },
+                {
+                  "name": "MODE_GRID_DEFAULTS"
+                },
+                {
+                  "name": "SCHEMA_VERSION"
+                },
+                {
+                  "name": "AuthoringMode",
+                  "type": true
+                },
+                {
+                  "name": "ConnectionKind",
+                  "type": true
+                },
+                {
+                  "name": "FlavorGenre",
+                  "type": true
+                },
+                {
+                  "name": "WorldProject",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40world-forge/schema",
+              "specifier": "@world-forge/schema",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/schema/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/mcp/package.json",
+              "purl": "pkg:npm/%40world-forge/schema"
+            }
+          ],
+          "path": "packages/mcp/src/starter-world.ts"
+        },
+        {
+          "hash": "04e99c82d3f3e7f8bf3746ee90eacf248a51c6809bfab8f1b0ecd24ea31798fa",
+          "path": "packages/mcp/tsconfig.json"
+        }
+      ],
+      "frameworks": [
+        "mcp"
+      ],
+      "globs": [
+        "packages/mcp/**"
+      ],
+      "importConfidence": "full",
+      "name": "mcp",
+      "origin": "authored",
+      "role": "code",
+      "testRunners": [
+        "vitest"
+      ],
+      "testedBy": 5,
       "unresolvedSites": 0
     },
     {
@@ -30260,7 +31148,7 @@
           "path": "packages/renderer-2d/logo.png"
         },
         {
-          "hash": "6b1e8ed4a05f1691670ffcaef9cde649db35942365dbd2a6e70aba9376f01259",
+          "hash": "8330bc0cbd6ca6e4ba1ea76be89f1c2acff56eb98e060e60d0eb519f459d1ce3",
           "path": "packages/renderer-2d/package.json"
         },
         {
@@ -31481,7 +32369,7 @@
           "path": "AUDIT_PASS_2026-04-30.md"
         },
         {
-          "hash": "4d0dea42c82bf5d60fa6429c02e0adc6168e8795948ee5cdb09092a1de209ac1",
+          "hash": "3b53a1e206431f4458ccb428ddca0f6483bd08dd27f78fe6b6f201149a09ef2b",
           "path": "CHANGELOG.md"
         },
         {
@@ -31513,7 +32401,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "aaf1a1e85d84dba9ef3c0f4e8dba160420e7337bde077044799fe6914f9fc802",
+          "hash": "ebcbd37d7e6b2f45804e67d8d9de48e61c689f456da67d3690ddf8140f301079",
           "path": "README.md"
         },
         {
@@ -31549,11 +32437,11 @@
           "path": "multitask.md"
         },
         {
-          "hash": "49e9f5acc8476aa5c1be0a782edeb006c2775b2f35dfcd30e69977ad2ad5ed98",
+          "hash": "84c62d80598ef1a137cbbf3134e62954a593e9b783c208a84eb7888aa054f465",
           "path": "package-lock.json"
         },
         {
-          "hash": "a79ee5a88e690b95bd150c315613b868b738e7820a62d5bcd2df35c69aab159e",
+          "hash": "fd78790c29881aa25238f2a76a954311237291354db76dcc0a7024ae0294c47d",
           "path": "package.json"
         },
         {
@@ -31581,6 +32469,10 @@
           "path": "playwright.config.ts"
         },
         {
+          "hash": "dd2439f82036493a732c3347afb375d6c819852eb1b6e2356bd7870a56b3df63",
+          "path": "server.json"
+        },
+        {
           "hash": "4fc7811f2cd25f5f1bcbaa94a3b499d3a7b1d8027a359f8d77265334a94d23eb",
           "path": "tsconfig.base.json"
         },
@@ -31589,7 +32481,7 @@
           "path": "tsconfig.dogfood.json"
         },
         {
-          "hash": "a3a797ec4069f7e24681f0f1d1d37ff3b440268d32c7e566e042544c4c69d261",
+          "hash": "c794e7b30bc717e6e31ba45ce4d232eb226026e06f51f598dd592d12387a6bb8",
           "path": "tsconfig.json"
         },
         {
@@ -31667,7 +32559,7 @@
           "path": "packages/schema/logo.png"
         },
         {
-          "hash": "0507bf3bf99fdc4372d536007d33438c5805abc9444cdb60e33017d8e17fb0df",
+          "hash": "9da9fff2c9785697ad70e3872d458c983a092932792a1cd98ae792cfac528998",
           "path": "packages/schema/package.json"
         },
         {
@@ -32265,6 +33157,56 @@
             }
           ],
           "path": "packages/schema/src/__tests__/review.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "2715abbafc5b16a67d96c0db05d9762905742f6491026962e0da714c9658134c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/schema/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/schema/src/__tests__/schema-fuzz.test.ts",
           "testFramework": "vitest"
         },
         {
@@ -33301,7 +34243,7 @@
             "stampProjectSchemaVersion",
             "validateProject"
           ],
-          "hash": "c64b2c8668af82383ca48638dd7e8c0f6e2d862508eaa198adeb6db6838bbe6d",
+          "hash": "1a918981e2af21fabfa78135d8ec1b13decf2087d296dd9edbe659b3a7eca385",
           "importOrder": [
             "packages/schema/src/project.ts",
             "packages/schema/src/spatial.ts",
@@ -33364,7 +34306,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 220,
+      "testedBy": 222,
       "unresolvedSites": 0
     },
     {
@@ -33669,7 +34611,7 @@
           "path": "site/src/content/docs/handbook/accessibility.md"
         },
         {
-          "hash": "9ad016f43bc50c3129f7c87b1a089e59c5659a0526a21655b339ccaf8a98bea9",
+          "hash": "90e5b882f54a87f1b4e3f8606746575e393d80ba9b20990429410ed79d40c1d9",
           "path": "site/src/content/docs/handbook/architecture.md"
         },
         {
@@ -33693,11 +34635,11 @@
           "path": "site/src/content/docs/handbook/export.md"
         },
         {
-          "hash": "400a27bc6e1d3a78148251cfa2f3a61f09535c17c4bcd60b8559d079df4d35b0",
+          "hash": "a3ae69b31d4c7cf5107cff2fea5659f4b9c118ac03dccc011d78e9afac8ab9ab",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
-          "hash": "65560152a6fe750c5d6ab3fa365d5d848697c1fd6fa0a37ff88a70bf76a2dc27",
+          "hash": "b058c9ae5dad40b218de86b572d71f603e2c629425519493457445c63677cd05",
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
@@ -33709,7 +34651,7 @@
           "path": "site/src/content/docs/handbook/schema.md"
         },
         {
-          "hash": "b249609b76e1d9b65c757fb5a6dc792c58ee35cfe9e2dcb72cbd326e15e87286",
+          "hash": "e8c91bac2076b44c1293222322d1cf961d0edbcd1d27662bcc68af5ad62714e1",
           "path": "site/src/content/docs/handbook/security.md"
         },
         {
@@ -33826,7 +34768,7 @@
           "path": "site/src/pages/index.astro"
         },
         {
-          "hash": "c1f742ff939568e8e56d129772ad04606e3fc97913b20e7ff397041e238a76c9",
+          "hash": "3caad790232f69ef215a522cea9ff5eaf9d3b3d86d2bac2636498419d7eb2c0b",
           "importNames": [
             {
               "form": "import",
@@ -33876,7 +34818,7 @@
   ],
   "doors": [
     {
-      "checksCount": 17,
+      "checksCount": 18,
       "commands": [
         {
           "dir": "",
@@ -34202,6 +35144,11 @@
           "files": 38
         },
         {
+          "boundary": "mcp",
+          "depth": 0,
+          "files": 7
+        },
+        {
           "boundary": "renderer-2d",
           "depth": 0,
           "files": 22
@@ -34209,7 +35156,7 @@
         {
           "boundary": "schema",
           "depth": 0,
-          "files": 59
+          "files": 60
         },
         {
           "boundary": "scripts",
@@ -34758,6 +35705,38 @@
           "directory": true,
           "job": "build-and-test",
           "matched": true,
+          "path": "packages/mcp/src/",
+          "runKind": "checks",
+          "via": "tsc tsconfig.json"
+        },
+        {
+          "directory": true,
+          "job": "e2e",
+          "matched": true,
+          "path": "packages/mcp/src/",
+          "runKind": "checks",
+          "via": "tsc tsconfig.json"
+        },
+        {
+          "directory": true,
+          "job": "site-build",
+          "matched": true,
+          "path": "packages/mcp/src/",
+          "runKind": "checks",
+          "via": "tsc tsconfig.json"
+        },
+        {
+          "directory": true,
+          "job": "build-and-test",
+          "matched": true,
+          "path": "packages/mcp/src/__tests__/",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "directory": true,
+          "job": "build-and-test",
+          "matched": true,
           "path": "packages/renderer-2d/src/",
           "runKind": "checks",
           "via": "tsc packages/editor/tsconfig.json"
@@ -34898,6 +35877,13 @@
           "job": "build-and-test",
           "matched": true,
           "path": "packages/schema/src/__tests__/review.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "build-and-test",
+          "matched": true,
+          "path": "packages/schema/src/__tests__/schema-fuzz.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
         },
@@ -35051,7 +36037,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 99,
+      "runsCount": 102,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -35067,7 +36053,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 265,
+          "files": 268,
           "job": "build-and-test",
           "runner": "vitest",
           "step": "6",
@@ -35078,7 +36064,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 265,
+          "files": 268,
           "job": "build-and-test",
           "junit": true,
           "runner": "vitest",
@@ -35119,7 +36105,7 @@
       "usesWorkflowToken": false
     },
     {
-      "checksCount": 5,
+      "checksCount": 6,
       "commands": [
         {
           "dir": "",
@@ -35285,6 +36271,11 @@
           "files": 38
         },
         {
+          "boundary": "mcp",
+          "depth": 0,
+          "files": 7
+        },
+        {
           "boundary": "renderer-2d",
           "depth": 0,
           "files": 22
@@ -35292,7 +36283,7 @@
         {
           "boundary": "schema",
           "depth": 0,
-          "files": 59
+          "files": 60
         },
         {
           "boundary": "site",
@@ -35370,6 +36361,19 @@
           "directory": true,
           "job": "build",
           "matched": true,
+          "path": "packages/mcp/src/",
+          "runKind": "checks",
+          "via": "tsc tsconfig.json",
+          "when": {
+            "branches": [
+              "main"
+            ]
+          }
+        },
+        {
+          "directory": true,
+          "job": "build",
+          "matched": true,
           "path": "packages/renderer-2d/src/",
           "runKind": "checks",
           "via": "tsc packages/editor/tsconfig.json",
@@ -35418,7 +36422,7 @@
           }
         }
       ],
-      "runsCount": 9,
+      "runsCount": 10,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -35463,7 +36467,7 @@
       "usesWorkflowToken": false
     },
     {
-      "checksCount": 17,
+      "checksCount": 18,
       "commands": [
         {
           "dir": "",
@@ -35478,12 +36482,10 @@
           "job": "publish",
           "programs": [
             "echo",
-            "mkdir",
-            "npm",
-            "popd",
-            "pushd"
+            "node",
+            "npm"
           ],
-          "step": "Install npm 11.6.2 in sandbox for OIDC trusted-publishing auth"
+          "step": "Verify bundled npm supports OIDC trusted publishing (>= 11.5.0)"
         },
         {
           "dir": "",
@@ -35546,7 +36548,15 @@
           "dir": "",
           "job": "publish",
           "programs": [
-            "npx"
+            "node"
+          ],
+          "step": "Pack contents (SHIP_GATE D)"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "./node_modules/.bin/playwright"
           ],
           "step": "Install Playwright Chromium"
         },
@@ -35639,6 +36649,24 @@
           "step": "Publish if not already on the registry"
         },
         {
+          "dir": "packages/mcp",
+          "job": "publish",
+          "programs": [
+            "1",
+            "cat",
+            "echo",
+            "grep",
+            "mktemp",
+            "node",
+            "npm",
+            "provenance_url",
+            "rm",
+            "seq",
+            "sleep"
+          ],
+          "step": "Publish if not already on the registry"
+        },
+        {
           "dir": "packages/renderer-2d",
           "job": "publish",
           "programs": [
@@ -35679,12 +36707,26 @@
           "job": "publish",
           "programs": [
             "cd",
-            "gh",
             "ls",
             "mkdir",
             "npm"
           ],
-          "step": "Pack tarballs and attach to GitHub Release"
+          "step": "Pack all 7 workspace tarballs"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "1",
+            "cp",
+            "echo",
+            "gh",
+            "ls",
+            "mktemp",
+            "node",
+            "rm"
+          ],
+          "step": "Stage Sigstore bundle and create draft GitHub Release"
         }
       ],
       "elsewhere": [],
@@ -35709,13 +36751,13 @@
             {
               "ranges": [
                 {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
                 }
               ],
               "step": "1",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "24"
             }
           ]
         }
@@ -35727,6 +36769,10 @@
         "docs/c0-alignment/fixture-pack.json"
       ],
       "mentions": [
+        {
+          "job": "publish",
+          "path": "CHANGELOG.md"
+        },
         {
           "job": "publish",
           "path": "package.json"
@@ -35746,6 +36792,10 @@
         {
           "job": "publish",
           "path": "packages/export-unreal/package.json"
+        },
+        {
+          "job": "publish",
+          "path": "packages/mcp/package.json"
         },
         {
           "job": "publish",
@@ -35799,6 +36849,11 @@
           "files": 38
         },
         {
+          "boundary": "mcp",
+          "depth": 0,
+          "files": 7
+        },
+        {
           "boundary": "renderer-2d",
           "depth": 0,
           "files": 22
@@ -35806,12 +36861,12 @@
         {
           "boundary": "schema",
           "depth": 0,
-          "files": 59
+          "files": 60
         },
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 1
+          "files": 2
         },
         {
           "boundary": "root",
@@ -36272,6 +37327,22 @@
           "directory": true,
           "job": "publish",
           "matched": true,
+          "path": "packages/mcp/src/",
+          "runKind": "checks",
+          "via": "tsc tsconfig.json"
+        },
+        {
+          "directory": true,
+          "job": "publish",
+          "matched": true,
+          "path": "packages/mcp/src/__tests__/",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "directory": true,
+          "job": "publish",
+          "matched": true,
           "path": "packages/renderer-2d/src/",
           "runKind": "checks",
           "via": "tsc packages/editor/tsconfig.json"
@@ -36380,6 +37451,13 @@
           "job": "publish",
           "matched": true,
           "path": "packages/schema/src/__tests__/review.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
+          "path": "packages/schema/src/__tests__/schema-fuzz.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
         },
@@ -36504,16 +37582,18 @@
         },
         {
           "job": "publish",
+          "path": "scripts/check-pack.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "publish",
           "path": "scripts/sync-version.mjs",
           "runKind": "executes"
         }
       ],
-      "runsCount": 96,
+      "runsCount": 100,
       "secrets": [],
       "sends": {
-        "assets": [
-          "file:dist-tarballs/*.tgz"
-        ],
         "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
@@ -36541,6 +37621,11 @@
             "registry": "npm"
           },
           {
+            "dir": "packages/mcp",
+            "name": "@world-forge/mcp",
+            "registry": "npm"
+          },
+          {
             "dir": "packages/renderer-2d",
             "name": "@world-forge/renderer-2d",
             "registry": "npm"
@@ -36555,13 +37640,13 @@
         "publishesTo": [
           "npm"
         ],
-        "releases": false
+        "releases": true
       },
       "stages": [],
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 265,
+          "files": 268,
           "job": "publish",
           "runner": "vitest",
           "step": "Test",
@@ -36580,10 +37665,13 @@
       ],
       "triggers": [
         {
-          "event": "release",
-          "types": [
-            "published"
+          "event": "push",
+          "tags": [
+            "v*"
           ]
+        },
+        {
+          "event": "workflow_dispatch"
         }
       ],
       "uses": [
@@ -37034,6 +38122,163 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "entry": "packages/mcp/src/index.ts",
+      "file": "packages/mcp/package.json",
+      "kind": "package",
+      "landings": [],
+      "mentions": [],
+      "name": "@world-forge/mcp",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "mcp",
+          "depth": 0,
+          "files": 5
+        },
+        {
+          "boundary": "export-ai-rpg",
+          "depth": 2,
+          "enters": {
+            "file": "packages/export-ai-rpg/src/index.ts",
+            "from": "packages/mcp/src/server.ts"
+          },
+          "files": 33
+        },
+        {
+          "boundary": "export-godot",
+          "depth": 2,
+          "enters": {
+            "file": "packages/export-godot/src/index.ts",
+            "from": "packages/mcp/src/server.ts"
+          },
+          "files": 28
+        },
+        {
+          "boundary": "export-unreal",
+          "depth": 2,
+          "enters": {
+            "file": "packages/export-unreal/src/index.ts",
+            "from": "packages/mcp/src/server.ts"
+          },
+          "files": 21
+        },
+        {
+          "boundary": "schema",
+          "depth": 2,
+          "enters": {
+            "file": "packages/schema/src/index.ts",
+            "from": "packages/mcp/src/server.ts"
+          },
+          "files": 25
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "packages/mcp/src/index.ts",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "packages/mcp/package.json",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "world-forge-mcp",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "mcp",
+          "depth": 0,
+          "files": 4
+        },
+        {
+          "boundary": "export-ai-rpg",
+          "depth": 2,
+          "enters": {
+            "file": "packages/export-ai-rpg/src/index.ts",
+            "from": "packages/mcp/src/server.ts"
+          },
+          "files": 33
+        },
+        {
+          "boundary": "export-godot",
+          "depth": 2,
+          "enters": {
+            "file": "packages/export-godot/src/index.ts",
+            "from": "packages/mcp/src/server.ts"
+          },
+          "files": 28
+        },
+        {
+          "boundary": "export-unreal",
+          "depth": 2,
+          "enters": {
+            "file": "packages/export-unreal/src/index.ts",
+            "from": "packages/mcp/src/server.ts"
+          },
+          "files": 21
+        },
+        {
+          "boundary": "schema",
+          "depth": 2,
+          "enters": {
+            "file": "packages/schema/src/index.ts",
+            "from": "packages/mcp/src/server.ts"
+          },
+          "files": 25
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "packages/mcp/src/cli.ts",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "entry": "packages/renderer-2d/src/index.ts",
       "file": "packages/renderer-2d/package.json",
       "kind": "package",
@@ -37194,15 +38439,35 @@
       "to": "schema"
     },
     {
+      "from": "mcp",
+      "kind": "file",
+      "to": "export-ai-rpg"
+    },
+    {
+      "from": "mcp",
+      "kind": "file",
+      "to": "export-godot"
+    },
+    {
+      "from": "mcp",
+      "kind": "file",
+      "to": "export-unreal"
+    },
+    {
+      "from": "mcp",
+      "kind": "file",
+      "to": "schema"
+    },
+    {
       "from": "renderer-2d",
       "kind": "file",
       "to": "schema"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "c5772ae390020e6de0b5f3e31adbd56065744fb0",
-    "tracked": 715
+    "commit": "f505383fbeaa8d7c3c40ddd1575b48c156c54577",
+    "tracked": 729
   },
   "landings": [
     {
@@ -37219,6 +38484,10 @@
     },
     {
       "readers": [
+        {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
+        },
         {
           "by": "packages/schema/src/__tests__/version.test.ts",
           "call": "readFileSync",
@@ -39071,6 +40340,67 @@
           "confidence": "text"
         },
         {
+          "by": "packages/mcp/src/__tests__/mcp-server.test.ts",
+          "call": "existsSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "packages/mcp/src/__tests__/mcp-server.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "server.json",
+          "call": "literal",
+          "confidence": "text"
+        },
+        {
+          "by": "tsconfig.json",
+          "call": "literal",
+          "confidence": "text"
+        }
+      ],
+      "target": "packages/mcp",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
+        },
+        {
+          "by": "packages/mcp/src/__tests__/mcp-server.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/mcp/package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/mcp/src/__tests__/compass.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/mcp/src/compass.ts",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "package-lock.json",
+          "call": "literal",
+          "confidence": "text"
+        },
+        {
           "by": "tsconfig.json",
           "call": "literal",
           "confidence": "text"
@@ -39244,6 +40574,18 @@
     {
       "readers": [
         {
+          "by": "packages/mcp/src/__tests__/mcp-server.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "server.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
           "confidence": "ast"
@@ -39330,49 +40672,56 @@
       "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "5.1.0"
+      "version": "5.3.0"
     },
     {
       "name": "@world-forge/editor",
       "path": "packages/editor/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "5.1.0"
+      "version": "5.3.0"
     },
     {
       "name": "@world-forge/export-ai-rpg",
       "path": "packages/export-ai-rpg/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "5.1.0"
+      "version": "5.3.0"
     },
     {
       "name": "@world-forge/export-godot",
       "path": "packages/export-godot/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "5.1.0"
+      "version": "5.3.0"
     },
     {
       "name": "@world-forge/export-unreal",
       "path": "packages/export-unreal/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "5.1.0"
+      "version": "5.3.0"
+    },
+    {
+      "name": "@world-forge/mcp",
+      "path": "packages/mcp/package.json",
+      "role": "member",
+      "roleFrom": "workspaces in package.json",
+      "version": "5.3.0"
     },
     {
       "name": "@world-forge/renderer-2d",
       "path": "packages/renderer-2d/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "5.1.0"
+      "version": "5.3.0"
     },
     {
       "name": "@world-forge/schema",
       "path": "packages/schema/package.json",
       "role": "member",
       "roleFrom": "workspaces in package.json",
-      "version": "5.1.0"
+      "version": "5.3.0"
     },
     {
       "name": "site",
@@ -39413,6 +40762,16 @@
       "purl": "pkg:npm/%40vitest/coverage-v8",
       "range": "^4.1.12",
       "version": "4.1.12",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
       "versionFrom": "package-lock.json"
     },
     {
@@ -39685,6 +41044,70 @@
     },
     {
       "field": "dependencies",
+      "kind": "registry",
+      "manifest": "packages/mcp/package.json",
+      "name": "@modelcontextprotocol/sdk",
+      "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+      "range": "^1.32.2",
+      "version": "1.32.2",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "kindFrom": "the lockfile links it from the tree",
+      "manifest": "packages/mcp/package.json",
+      "name": "@world-forge/export-ai-rpg",
+      "purl": "pkg:npm/%40world-forge/export-ai-rpg",
+      "range": "*",
+      "unknown": "package-lock.json links @world-forge/export-ai-rpg from packages/export-ai-rpg",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "kindFrom": "the lockfile links it from the tree",
+      "manifest": "packages/mcp/package.json",
+      "name": "@world-forge/export-godot",
+      "purl": "pkg:npm/%40world-forge/export-godot",
+      "range": "*",
+      "unknown": "package-lock.json links @world-forge/export-godot from packages/export-godot",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "kindFrom": "the lockfile links it from the tree",
+      "manifest": "packages/mcp/package.json",
+      "name": "@world-forge/export-unreal",
+      "purl": "pkg:npm/%40world-forge/export-unreal",
+      "range": "*",
+      "unknown": "package-lock.json links @world-forge/export-unreal from packages/export-unreal",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "kindFrom": "the lockfile links it from the tree",
+      "manifest": "packages/mcp/package.json",
+      "name": "@world-forge/schema",
+      "purl": "pkg:npm/%40world-forge/schema",
+      "range": "*",
+      "unknown": "package-lock.json links @world-forge/schema from packages/schema",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "packages/mcp/package.json",
+      "name": "zod",
+      "purl": "pkg:npm/zod",
+      "range": "^4.6.7",
+      "version": "4.6.7",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "dependencies",
       "kind": "workspace",
       "kindFrom": "the lockfile links it from the tree",
       "manifest": "packages/renderer-2d/package.json",
@@ -39766,7 +41189,7 @@
       "name": "@world-forge/editor",
       "purl": "pkg:npm/%40world-forge/editor",
       "repository": "https://github.com/mcp-tool-shop-org/world-forge",
-      "version": "5.1.0"
+      "version": "5.3.0"
     },
     {
       "doors": [
@@ -39777,7 +41200,7 @@
       "name": "@world-forge/export-ai-rpg",
       "purl": "pkg:npm/%40world-forge/export-ai-rpg",
       "repository": "https://github.com/mcp-tool-shop-org/world-forge",
-      "version": "5.1.0"
+      "version": "5.3.0"
     },
     {
       "doors": [
@@ -39788,7 +41211,7 @@
       "name": "@world-forge/export-godot",
       "purl": "pkg:npm/%40world-forge/export-godot",
       "repository": "https://github.com/mcp-tool-shop-org/world-forge",
-      "version": "5.1.0"
+      "version": "5.3.0"
     },
     {
       "doors": [
@@ -39799,7 +41222,18 @@
       "name": "@world-forge/export-unreal",
       "purl": "pkg:npm/%40world-forge/export-unreal",
       "repository": "https://github.com/mcp-tool-shop-org/world-forge",
-      "version": "5.1.0"
+      "version": "5.3.0"
+    },
+    {
+      "doors": [
+        "Release"
+      ],
+      "how": "named by the publish",
+      "manifest": "packages/mcp/package.json",
+      "name": "@world-forge/mcp",
+      "purl": "pkg:npm/%40world-forge/mcp",
+      "repository": "https://github.com/mcp-tool-shop-org/world-forge",
+      "version": "5.3.0"
     },
     {
       "doors": [
@@ -39810,7 +41244,7 @@
       "name": "@world-forge/renderer-2d",
       "purl": "pkg:npm/%40world-forge/renderer-2d",
       "repository": "https://github.com/mcp-tool-shop-org/world-forge",
-      "version": "5.1.0"
+      "version": "5.3.0"
     },
     {
       "doors": [
@@ -39821,18 +41255,19 @@
       "name": "@world-forge/schema",
       "purl": "pkg:npm/%40world-forge/schema",
       "repository": "https://github.com/mcp-tool-shop-org/world-forge",
-      "version": "5.1.0"
+      "version": "5.3.0"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 282,
+  "testFiles": 285,
   "unassigned": [],
   "workspaces": [
     "packages/editor",
     "packages/export-ai-rpg",
     "packages/export-godot",
     "packages/export-unreal",
+    "packages/mcp",
     "packages/renderer-2d",
     "packages/schema"
   ]

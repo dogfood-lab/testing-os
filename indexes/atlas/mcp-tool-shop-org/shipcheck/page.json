@@ -30,25 +30,78 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 4,
       "assigned": 0,
-      "changed": 0,
+      "changed": 11,
       "moved": 0,
-      "parts": 1,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`7 1 * * 6`), Saturday at 01:07 UTC; or by hand. It runs no file this map can see.",
+        "sentence": "CI's pull request trigger now also names `main`.",
         "subjects": [
-          ".github/workflows/scorecard.yml"
+          ".github/workflows/ci.yml"
         ]
       },
       {
+        "kind": "door",
+        "sentence": "CI now also runs test/front-door.test.mjs, test/fuzz.test.js, test/shipcheck.test.mjs and 1 more.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "test/front-door.test.mjs",
+          "test/fuzz.test.js",
+          "test/shipcheck.test.mjs",
+          "test/version.test.mjs"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI no longer runs test/.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "test/"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 5 more changes to doors.",
+        "subjects": []
+      },
+      {
+        "kind": "landing",
+        "sentence": ".github/dependabot.yml is now read by test/shipcheck.test.mjs.",
+        "subjects": [
+          ".github/dependabot.yml",
+          "test/shipcheck.test.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "CHANGELOG.md is now also read by .github/workflows/release.yml.",
+        "subjects": [
+          "CHANGELOG.md",
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "LICENSE is now also read by test/fuzz.test.js.",
+        "subjects": [
+          "LICENSE",
+          "test/fuzz.test.js"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 6 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "1 file added, across 1 part.",
+        "sentence": "4 files added and 11 changed content, across 4 parts.",
         "subjects": []
       }
     ],
@@ -60,12 +113,12 @@
   },
   "changesTogether": [],
   "changesTogetherNote": [
-    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
+    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "dfcb382e083abd439d018f3ed3d467650374f89f",
+  "commit": "8f65a1812fe0b4924bcf0c40216580986b9d0f10",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly Markdown (79 files); code in JavaScript (5), CSS (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run shipcheck.",
+  "derived": "10 parts, mostly Markdown (80 files); code in JavaScript (6), CSS (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run shipcheck.",
   "doors": [
     {
       "checks": [],
@@ -88,22 +141,25 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 3
+          "files": 4
         }
       ],
       "runs": [
         "bin/shipcheck.mjs",
-        "test/"
+        "test/front-door.test.mjs",
+        "test/fuzz.test.js",
+        "test/shipcheck.test.mjs",
+        "test/version.test.mjs"
       ],
-      "runsCount": 2,
-      "runsMore": 0,
+      "runsCount": 5,
+      "runsMore": 2,
       "sends": [
         "uploads coverage to Codecov",
         "sends a dispatch to dogfood-lab/testing-os on main"
       ],
       "stages": [],
       "triggers": [
-        "on a pull request",
+        "on a pull request to main",
         "on a push to main touching 13 paths",
         "or by hand"
       ]
@@ -129,21 +185,25 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 3
+          "files": 4
         }
       ],
       "runs": [
         "bin/shipcheck.mjs",
-        "test/"
+        "test/front-door.test.mjs",
+        "test/fuzz.test.js",
+        "test/shipcheck.test.mjs",
+        "test/version.test.mjs"
       ],
-      "runsCount": 2,
-      "runsMore": 0,
+      "runsCount": 5,
+      "runsMore": 2,
       "sends": [
-        "publishes to npm"
+        "uploads dist-tarballs/* and files named at run time to the release",
+        "publishes to npm and creates a GitHub release (on a run by hand, only with dry_run false)"
       ],
       "stages": [],
       "triggers": [
-        "when a release is published",
+        "when a tag matching `v*` is pushed",
         "or by hand"
       ]
     },
@@ -272,15 +332,16 @@
       "to": "bin"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T19:00:21.471Z",
+  "generatedAt": "2026-12-15T01:12:44.500Z",
   "limits": [
     "2 reads use paths built at run time and are not named here.",
     "4 writes and 31 reads go to the directory the command is run in, not to this repository.",
     "18 reads go to a path their caller passes, not to this repository.",
     "1 read goes to the directory the command is run in or a path its caller passes, not to this repository.",
-    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
+    "1 command is built at run time and not followed.",
+    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
@@ -306,9 +367,9 @@
   "startReason": "This path follows shipcheck (a command people run) from its entry, since CI runs only tests and scripts that import no code here.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 3,
+  "testFiles": 4,
   "testedBy": {
-    "bin": 3,
+    "bin": 4,
     "site": 0
   },
   "testedCodeParts": 2,

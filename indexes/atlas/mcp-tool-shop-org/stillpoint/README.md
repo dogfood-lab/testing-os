@@ -1,26 +1,25 @@
 # stillpoint: how it works
 
-Mapped at 2026-12-07 from commit 105ce95 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit a940c54 by Atlas 1.29.0.
 
 ## What this is
 
-7 parts, mostly TypeScript (26 files), CSS (3), JavaScript (3), Rust (2), Astro (1), HTML (1) and PowerShell (1). Work enters through 4 doors; the busiest is CI, which reaches 2 parts. It deploys a site to GitHub Pages. stillpoint is a desktop app built from apps/desktop/src-tauri (nothing ships it).
+7 parts, mostly TypeScript (27 files), CSS (3), JavaScript (3), Rust (2), Astro (1), HTML (1) and PowerShell (1). Work enters through 4 doors; the busiest is CI, which reaches 2 parts. It deploys a site to GitHub Pages. stillpoint is a desktop app built from apps/desktop/src-tauri (nothing ships it).
 
-## What changed since 2026-12-05 (74a73b8)
+## What changed since 2026-12-07 (105ce95)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 7 * * 1`), Monday at 07:23 UTC; or by hand. It runs no file this map can see.
-- 1 file added and 9 changed content, across 6 parts.
+Nothing structural changed since 2026-12-07; 1 file changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push to main touching 8 paths; or by hand. Runs packages/server/src/routes/api.test.ts, packages/server/src/routes/events.test.ts, packages/ui/src/ and 1 more.
+1. **CI.** On a pull request; on a push to main touching 8 paths; or by hand. Runs packages/server/src/__tests__/domain-fuzz.test.ts, packages/server/src/routes/api.test.ts, packages/server/src/routes/events.test.ts and 9 more.
 2. **Deploy site to GitHub Pages.** On a pull request touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 7 * * 1`), Monday at 07:23 UTC; or by hand. Runs no file this map can see.
 4. **stillpoint** (a desktop app built from apps/desktop/src-tauri, which nothing ships). Runs apps/desktop/src-tauri/src/main.rs.
 
 ## What happens through CI
 
-1. The workflow runs packages/server/src/routes/api.test.ts and packages/server/src/routes/events.test.ts in server and packages/ui/src/ and packages/ui/vite.config.ts in ui.
+1. The workflow runs packages/server/src/__tests__/domain-fuzz.test.ts, packages/server/src/routes/api.test.ts and packages/server/src/routes/events.test.ts in server and packages/ui/src/ and packages/ui/vite.config.ts in ui.
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -72,11 +71,9 @@ People write .github/, the repository root and site/. Nothing in this repository
 
 ## Where to start
 
-.github/workflows/ci.yml → packages/server/src/server.ts → packages/server/src/routes/api.ts → packages/server/src/preset-store.ts → packages/server/src/state.ts
+.github/workflows/ci.yml → packages/server/src/preset-store.ts → packages/server/src/state.ts
 
 Read those in order to follow one pull request end to end.
-
-Beside the path, packages/server/src/server.ts also calls packages/server/src/routes/events.ts.
 
 ## What this map cannot see
 

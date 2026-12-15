@@ -26,14 +26,17 @@
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
-        "importsOnly": []
+        "importsOnly": [
+          "fuzz",
+          "tests"
+        ]
       },
       "cohesion": null,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "3d-prerender",
-      "qualifyingSourceCommits": 6,
+      "qualifyingSourceCommits": 7,
       "rebaseline": null
     },
     {
@@ -59,6 +62,7 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
+          "fuzz",
           "pipeline",
           "root",
           "tests"
@@ -69,7 +73,25 @@
       "confidence": "low",
       "highWater": null,
       "name": "foundry",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": [
+          "tests"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -80,6 +102,7 @@
         "importsAndCoChanges": [],
         "importsOnly": [
           "foundry",
+          "fuzz",
           "tests"
         ]
       },
@@ -88,7 +111,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "pipeline",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -168,7 +191,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     }
   ],
@@ -176,13 +199,18 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 12,
-        "lines": 151,
+        "commits": 1,
+        "lines": 19,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 13,
+        "lines": 192,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 1,
-        "lines": 50,
+        "commits": 2,
+        "lines": 61,
         "path": ".github/workflows/pages.yml"
       },
       {
@@ -191,8 +219,8 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 1,
-        "lines": 50,
+        "commits": 2,
+        "lines": 53,
         "path": ".gitignore"
       },
       {
@@ -271,8 +299,8 @@
         "path": "3d-prerender/test_texture_patch_region.py"
       },
       {
-        "commits": 1,
-        "lines": 166,
+        "commits": 2,
+        "lines": 181,
         "path": "3d-prerender/texture_patch_region.py"
       },
       {
@@ -294,6 +322,11 @@
         "commits": 1,
         "lines": 69,
         "path": "CHANGELOG.md"
+      },
+      {
+        "commits": 1,
+        "lines": 56,
+        "path": "CONTRIBUTING.md"
       },
       {
         "commits": 1,
@@ -341,8 +374,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 3,
-        "lines": 195,
+        "commits": 5,
+        "lines": 197,
         "path": "README.md"
       },
       {
@@ -361,8 +394,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 1,
-        "lines": 36,
+        "commits": 2,
+        "lines": 42,
         "path": "SECURITY.md"
       },
       {
@@ -376,28 +409,28 @@
         "path": "STYLE-LAB-HANDOFF.md"
       },
       {
-        "commits": 7,
-        "lines": 205,
+        "commits": 8,
+        "lines": 252,
         "path": "atlas/README.md"
       },
       {
-        "commits": 1,
-        "lines": 44,
+        "commits": 2,
+        "lines": 48,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 7,
-        "lines": 671,
+        "commits": 8,
+        "lines": 916,
         "path": "atlas/page.json"
       },
       {
-        "commits": 7,
-        "lines": 3878,
+        "commits": 8,
+        "lines": 4013,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 7,
-        "lines": 6752,
+        "commits": 8,
+        "lines": 7386,
         "path": "atlas/structure.json"
       },
       {
@@ -411,18 +444,18 @@
         "path": "foundry/__init__.py"
       },
       {
-        "commits": 1,
-        "lines": 562,
+        "commits": 2,
+        "lines": 564,
         "path": "foundry/boards.py"
       },
       {
-        "commits": 1,
-        "lines": 2322,
+        "commits": 2,
+        "lines": 2373,
         "path": "foundry/cli.py"
       },
       {
-        "commits": 1,
-        "lines": 416,
+        "commits": 2,
+        "lines": 475,
         "path": "foundry/db.py"
       },
       {
@@ -434,6 +467,11 @@
         "commits": 1,
         "lines": 314,
         "path": "foundry/mechanical.py"
+      },
+      {
+        "commits": 1,
+        "lines": 343,
+        "path": "fuzz/fuzz_sprite_foundry.py"
       },
       {
         "commits": 1,
@@ -861,8 +899,8 @@
         "path": "pipeline/foundry_finish.py"
       },
       {
-        "commits": 1,
-        "lines": 546,
+        "commits": 2,
+        "lines": 550,
         "path": "pipeline/foundry_gen.py"
       },
       {
@@ -871,8 +909,8 @@
         "path": "pipeline/foundry_gen_iterative.py"
       },
       {
-        "commits": 1,
-        "lines": 698,
+        "commits": 2,
+        "lines": 704,
         "path": "pipeline/foundry_gen_morph.py"
       },
       {
@@ -886,8 +924,8 @@
         "path": "pipeline/foundry_gen_zero123.py"
       },
       {
-        "commits": 1,
-        "lines": 362,
+        "commits": 2,
+        "lines": 372,
         "path": "pipeline/foundry_ingest.py"
       },
       {
@@ -956,8 +994,8 @@
         "path": "pipeline/morph_refs/gen_wide_squat_depth.py"
       },
       {
-        "commits": 1,
-        "lines": 87,
+        "commits": 2,
+        "lines": 116,
         "path": "pipeline/pixelate.py"
       },
       {
@@ -1096,6 +1134,11 @@
         "path": "preflight/subject-sheet.md"
       },
       {
+        "commits": 1,
+        "lines": 29,
+        "path": "pyproject.toml"
+      },
+      {
         "commits": 2,
         "lines": 30,
         "path": "site/astro.config.mjs"
@@ -1181,8 +1224,8 @@
         "path": "tests/test_db_helpers.py"
       },
       {
-        "commits": 1,
-        "lines": 67,
+        "commits": 2,
+        "lines": 68,
         "path": "tests/test_db_lineage.py"
       },
       {
@@ -1207,6 +1250,11 @@
       },
       {
         "commits": 1,
+        "lines": 112,
+        "path": "tests/test_fuzz_corpus.py"
+      },
+      {
+        "commits": 1,
         "lines": 346,
         "path": "tests/test_ingest.py"
       },
@@ -1214,6 +1262,11 @@
         "commits": 1,
         "lines": 182,
         "path": "tests/test_mechanical.py"
+      },
+      {
+        "commits": 1,
+        "lines": 641,
+        "path": "uv.lock"
       },
       {
         "commits": 2,
@@ -1226,9 +1279,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-07T19:01:13.740Z",
+  "generatedAt": "2026-12-15T01:13:39.227Z",
   "generatedFrom": {
-    "commit": "1d7349c5b7970ae2bbba871b6f28a29db758c160"
+    "commit": "692fbe2a568ee7e6bf96a52ab2403c58b58deb56"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1242,71 +1295,71 @@
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/README.md",
-      "either": 9,
-      "shared": 5,
-      "strength": 0.555556
+      "either": 10,
+      "shared": 6,
+      "strength": 0.6
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/page.json",
-      "either": 9,
-      "shared": 5,
-      "strength": 0.555556
+      "either": 10,
+      "shared": 6,
+      "strength": 0.6
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/statistics.json",
-      "either": 9,
-      "shared": 5,
-      "strength": 0.555556
+      "either": 10,
+      "shared": 6,
+      "strength": 0.6
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/structure.json",
-      "either": 9,
-      "shared": 5,
-      "strength": 0.555556
+      "either": 10,
+      "shared": 6,
+      "strength": 0.6
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
     }
   ],
@@ -1320,16 +1373,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-07T09:36:19-05:00",
-    "inScopeFiles": 209,
+    "headDate": "2026-12-08T08:12:06-05:00",
+    "inScopeFiles": 215,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 21,
+    "qualifyingCommits": 23,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:36:19.000Z",
+    "since": "2026-06-11T13:12:06.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

@@ -9,10 +9,6 @@
       "externals": 0,
       "files": [
         {
-          "hash": "266de2eaac9606709df6317cf74ee9f7dc38db64c2b543bb8c505829132f0926",
-          "path": ".github/CODEOWNERS"
-        },
-        {
           "hash": "deeeec961e006ff6253c0958ef0a42dd268e276dae990d6dd3f324667ea51dec",
           "path": ".github/ISSUE_TEMPLATE/bug_report.md"
         },
@@ -25,19 +21,23 @@
           "path": ".github/PULL_REQUEST_TEMPLATE.md"
         },
         {
+          "hash": "1462a9734d8797be6081fbe6ae8da7455fa3f676b3ec1cbbe62a31d7c382039f",
+          "path": ".github/dependabot.yml"
+        },
+        {
           "hash": "5eb6eba7a047cc70a98dd42f548954a62096a0c419bdde14dfc710271dd2b87f",
           "path": ".github/websketch-logo.png"
         },
         {
-          "hash": "d8cbc2700145fb61be03ecae9d9d0c55dcdc463a670aaf374bd4fabcf85d6911",
+          "hash": "b7143c464043d13c7c0666fd62ccc7ee3add63fae3c5b27153d43c6dac567fda",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "83a45323d3cb1b34b9f141fc52e9d5bf610fd4f46e431e761080e2c15e9a0b8c",
+          "hash": "1250a532c945316d4d4106e263296ba2a34ff4b26cab02cae2babd7dc8360703",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "bb0048f7299522a8749863b25ef70101866cf4587c09aec891e555d772dd9b18",
+          "hash": "7ce13962141097d91addb293d0c26ee2bd331d1e1b2f14c8fa9d91bcd99c3211",
           "path": ".github/workflows/release.yml"
         },
         {
@@ -97,7 +97,7 @@
           "path": ".gitignore"
         },
         {
-          "hash": "f4684b537315331c738d8c98359faefd73ea74d0fb2d17d7e76272043c6384d2",
+          "hash": "1a668efec5a74ab43cfe260e141c95466ac6aae0eec717aeb25e16b187b3b322",
           "path": "CHANGELOG.md"
         },
         {
@@ -105,7 +105,7 @@
           "path": "CODE_OF_CONDUCT.md"
         },
         {
-          "hash": "82b4ef137090b3ba088f5df012f1a1500eb20ac19d3c1c37ba525730800da5db",
+          "hash": "aec9a6d89aea743b3433d200969202b5c39c7ef3faef97741e51e5b497789a78",
           "path": "CONTRIBUTING.md"
         },
         {
@@ -137,7 +137,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "cfb1edb54e1c7be00597418ae834b685713d3a1ede6157dab9bb7ac4f5fe1cc2",
+          "hash": "c5f3130a574059d84affc321e3f9ef539660fd0834e500132338f0f417e32d4a",
           "path": "README.md"
         },
         {
@@ -153,7 +153,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "4b26ffeb49ac9bb44549eaabae74b45ba0b046521ac0f163c8d62ceb4b24d81d",
+          "hash": "060c0de17fc6ce7a823510cf138e2e1e9d41803245cf3bfd5cc0b082e2861437",
           "path": "SECURITY.md"
         },
         {
@@ -209,11 +209,11 @@
           "path": "logo.png"
         },
         {
-          "hash": "0ca2b6a65cd7693e5133206841ff21a5fd02f4848e1796875ebc238bbf63f595",
+          "hash": "e288200c52f8dfbdfc66fbe4aed090823e693c7c2ba6269fd26b831387440572",
           "path": "package-lock.json"
         },
         {
-          "hash": "9644aa2ef50ccd69aa464599b38ab5688888f3a9517367979364911cd4dbe2f9",
+          "hash": "01fc8dff56546b3f3156a07fa7114b71f337a648e2ca235efadab67b436a2c5e",
           "path": "package.json"
         },
         {
@@ -486,7 +486,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "0bed25b1ac50015533e6dd582ef15ca82cd66fc9608b7bdf0373d02295f409ed",
+          "hash": "66207d8eb9349134585b3c2ef167d6b3e67f37bb426350f7952171c79cdd4bcd",
           "importNames": [
             {
               "form": "import",
@@ -818,7 +818,7 @@
             "queryWithin",
             "walkNodes"
           ],
-          "hash": "e66bb145d976dc429b86cf84214e2bcc0f47350b00ae7d8a7ae1559e7cd54019",
+          "hash": "16932733121853a951158bf448eb68678248a3ecf8f158dc60f03b699f6ea13d",
           "path": "src/grammar.ts"
         },
         {
@@ -953,7 +953,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 31,
+      "testedBy": 32,
       "unresolvedSites": 0
     },
     {
@@ -1263,6 +1263,61 @@
             "tests/fixtures/index.ts"
           ],
           "path": "tests/fixtures/realistic.ts"
+        },
+        {
+          "hash": "411dd2722af020ab6e319f842d2916e52d9a9caa24e3b5c62c46a823b1936af9",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/index.ts",
+            "src/codegen/index.ts"
+          ],
+          "importsFiles": [
+            "src/codegen/index.ts",
+            "src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "tests/fuzz.property.test.ts",
+          "testFramework": "vitest"
         },
         {
           "hash": "61fca21bd099fe9241bb889def1eb4ac5e649ae24b9e3bb1b722632ea5b6cce2",
@@ -2210,7 +2265,7 @@
           "programs": [
             "npm"
           ],
-          "step": "Install dependencies"
+          "step": "Install root dependencies (lockfile-pinned, no lifecycle scripts)"
         },
         {
           "dir": "",
@@ -2218,7 +2273,23 @@
           "programs": [
             "npm"
           ],
-          "step": "Run npm audit"
+          "step": "Run root npm audit"
+        },
+        {
+          "dir": "site",
+          "job": "audit",
+          "programs": [
+            "npm"
+          ],
+          "step": "Install site dependencies (lockfile-pinned, no lifecycle scripts)"
+        },
+        {
+          "dir": "site",
+          "job": "audit",
+          "programs": [
+            "npm"
+          ],
+          "step": "Run site npm audit"
         }
       ],
       "elsewhere": [],
@@ -2365,7 +2436,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 31
+          "files": 32
         }
       ],
       "readers": [],
@@ -2427,6 +2498,13 @@
           "job": "test",
           "matched": true,
           "path": "tests/fingerprint.test.ts",
+          "runKind": "executes",
+          "via": "vitest"
+        },
+        {
+          "job": "test",
+          "matched": true,
+          "path": "tests/fuzz.property.test.ts",
           "runKind": "executes",
           "via": "vitest"
         },
@@ -2585,7 +2663,7 @@
           "via": "vitest"
         }
       ],
-      "runsCount": 29,
+      "runsCount": 30,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -2600,7 +2678,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 28,
+          "files": 29,
           "job": "test",
           "junit": true,
           "runner": "vitest",
@@ -2611,7 +2689,7 @@
         },
         {
           "coverage": true,
-          "files": 28,
+          "files": 29,
           "job": "test",
           "runner": "vitest",
           "step": "Test coverage",
@@ -2644,15 +2722,6 @@
         },
         {
           "event": "workflow_dispatch"
-        }
-      ],
-      "unresolvedChecks": [
-        {
-          "job": "audit",
-          "lock": "package-lock.json",
-          "rule": "D2",
-          "step": "Install dependencies",
-          "why": "npm install may add a missing binding at install time; only npm ci installs the lock as written"
         }
       ],
       "uses": [
@@ -2851,19 +2920,19 @@
           "dir": "",
           "job": "release",
           "programs": [
-            "1",
-            "echo",
-            "npm"
+            "sed"
           ],
-          "step": "Install npm >= 11.5.1 (required for OIDC trusted publishing)"
+          "step": "Strip _authToken from npmrc so OIDC can exchange"
         },
         {
           "dir": "",
           "job": "release",
           "programs": [
+            "echo",
+            "node",
             "npm"
           ],
-          "step": "Show npm version"
+          "step": "Verify bundled npm supports OIDC trusted publishing (>= 11.5.0)"
         },
         {
           "dir": "",
@@ -2896,7 +2965,7 @@
           "programs": [
             "npm"
           ],
-          "step": "Build"
+          "step": "Dependency audit"
         },
         {
           "dir": "",
@@ -2904,7 +2973,7 @@
           "programs": [
             "npm"
           ],
-          "step": "Test"
+          "step": "Validate (clean + typecheck + lint + build + test + fuzz)"
         },
         {
           "dir": "",
@@ -2912,7 +2981,7 @@
           "programs": [
             "npm"
           ],
-          "step": "Publish to npm (OIDC trusted publishing + provenance)"
+          "step": "npm pack dry-run (verify shape)"
         },
         {
           "dir": "",
@@ -2920,9 +2989,34 @@
           "programs": [
             "1",
             "echo",
-            "gh"
+            "npm"
           ],
-          "step": "Create GitHub Release"
+          "step": "Publish to npm with provenance (OIDC trusted publisher)"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "ls",
+            "mkdir",
+            "npm"
+          ],
+          "step": "Pack release tarball"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "1",
+            "cp",
+            "echo",
+            "gh",
+            "ls",
+            "mktemp",
+            "node",
+            "rm"
+          ],
+          "step": "Stage Sigstore bundle and create draft GitHub Release"
         }
       ],
       "elsewhere": [],
@@ -2947,13 +3041,13 @@
             {
               "ranges": [
                 {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "26.14.0",
+                  "range": "26.14.0"
                 }
               ],
               "step": "Setup Node.js",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "26.14.0"
             }
           ]
         }
@@ -2962,11 +3056,16 @@
       "mentions": [
         {
           "job": "release",
+          "path": "CHANGELOG.md"
+        },
+        {
+          "job": "release",
           "path": "package.json"
         }
       ],
       "name": "Release",
       "permissions": [
+        "attestations:write",
         "contents:write",
         "id-token:write"
       ],
@@ -2980,7 +3079,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 31
+          "files": 32
         }
       ],
       "readers": [],
@@ -2992,7 +3091,7 @@
           "matched": true,
           "path": "src/",
           "runKind": "executes",
-          "via": "tsc tsconfig.json"
+          "via": "eslint eslint.config.mjs"
         },
         {
           "job": "release",
@@ -3033,6 +3132,13 @@
           "job": "release",
           "matched": true,
           "path": "tests/fingerprint.test.ts",
+          "runKind": "executes",
+          "via": "vitest"
+        },
+        {
+          "job": "release",
+          "matched": true,
+          "path": "tests/fuzz.property.test.ts",
           "runKind": "executes",
           "via": "vitest"
         },
@@ -3191,10 +3297,8 @@
           "via": "vitest"
         }
       ],
-      "runsCount": 29,
-      "secrets": [
-        "GITHUB_TOKEN"
-      ],
+      "runsCount": 30,
+      "secrets": [],
       "sends": {
         "deploysPages": false,
         "dispatchesTo": [],
@@ -3217,11 +3321,12 @@
       "stages": [],
       "tests": [
         {
-          "files": 28,
+          "files": 29,
           "job": "release",
           "runner": "vitest",
-          "step": "Test",
+          "step": "Validate (clean + typecheck + lint + build + test + fuzz)",
           "through": [
+            "npm run validate",
             "npm run test:run"
           ]
         }
@@ -3237,14 +3342,8 @@
           "event": "workflow_dispatch"
         }
       ],
-      "unresolvedExpressions": [
-        {
-          "adds": "words",
-          "job": "release",
-          "step": "Verify tag matches package.json version"
-        }
-      ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
         "actions/setup-node"
       ],
@@ -3383,14 +3482,18 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "e27c103963c18ffd29f51059225af0a7e91730ed",
-    "tracked": 98
+    "commit": "283c75c0a3e9cae0e94e972420c358c909952b0d",
+    "tracked": 99
   },
   "landings": [
     {
       "readers": [
+        {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
+        },
         {
           "by": "tests/version.test.ts",
           "call": "readFileSync",
@@ -3474,14 +3577,14 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.3.1"
+      "version": "2.3.2"
     },
     {
       "name": "site",
       "path": "site/package.json",
       "private": true,
       "role": "installed",
-      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "roleFrom": "door CI, job audit, step Install site dependencies (lockfile-pinned, no lifecycle scripts): npm ci in site",
       "version": "0.0.1"
     }
   ],
@@ -3545,6 +3648,16 @@
       "purl": "pkg:npm/eslint",
       "range": "^9.39.3",
       "version": "9.39.3",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
       "versionFrom": "package-lock.json"
     },
     {
@@ -3649,11 +3762,11 @@
       "name": "@mcptoolshop/websketch-ir",
       "purl": "pkg:npm/%40mcptoolshop/websketch-ir",
       "repository": "https://github.com/mcp-tool-shop-org/websketch-ir",
-      "version": "2.3.1"
+      "version": "2.3.2"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 33,
+  "testFiles": 34,
   "unassigned": []
 }

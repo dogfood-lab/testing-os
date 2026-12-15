@@ -1,6 +1,6 @@
 # chips: how it works
 
-Mapped at 2026-12-07 from commit 89ef393 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 89ef393 by Atlas 1.29.0.
 
 ## What this is
 

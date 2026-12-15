@@ -22,12 +22,34 @@
     },
     {
       "breakage": {
+        "coChangesOnly": [
+          "site"
+        ],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [
+          "tests"
+        ],
+        "importsOnly": [
+          "fuzz",
+          "scripts"
+        ]
+      },
+      "cohesion": 0,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "dataset_desk",
+      "qualifyingSourceCommits": 16,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
         "coChangesOnly": [],
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
-          "scripts",
           "tests"
         ]
       },
@@ -35,8 +57,8 @@
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
-      "name": "dataset_desk",
-      "qualifyingSourceCommits": 9,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -68,39 +90,43 @@
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     },
     {
       "breakage": {
-        "coChangesOnly": [],
+        "coChangesOnly": [
+          "dataset_desk"
+        ],
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": null,
+      "cohesion": 0,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 4,
+      "qualifyingSourceCommits": 7,
       "rebaseline": null
     },
     {
       "breakage": {
-        "coChangesOnly": [],
+        "coChangesOnly": [
+          "dataset_desk"
+        ],
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": null,
+      "cohesion": 0.428571,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 8,
+      "qualifyingSourceCommits": 12,
       "rebaseline": null
     }
   ],
@@ -113,18 +139,23 @@
         "path": ".gitattributes"
       },
       {
-        "commits": 3,
-        "lines": 86,
+        "commits": 1,
+        "lines": 17,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 5,
+        "lines": 137,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 1,
-        "lines": 50,
+        "commits": 2,
+        "lines": 62,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 2,
-        "lines": 133,
+        "commits": 3,
+        "lines": 241,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -143,9 +174,14 @@
         "path": ".polyglot-pins.json"
       },
       {
-        "commits": 15,
-        "lines": 445,
+        "commits": 17,
+        "lines": 510,
         "path": "CHANGELOG.md"
+      },
+      {
+        "commits": 1,
+        "lines": 58,
+        "path": "CONTRIBUTING.md"
       },
       {
         "commits": 1,
@@ -178,8 +214,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 10,
-        "lines": 289,
+        "commits": 15,
+        "lines": 300,
         "path": "README.md"
       },
       {
@@ -198,8 +234,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 1,
-        "lines": 41,
+        "commits": 2,
+        "lines": 52,
         "path": "SECURITY.md"
       },
       {
@@ -208,38 +244,38 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 14,
-        "lines": 235,
+        "commits": 15,
+        "lines": 274,
         "path": "atlas/README.md"
       },
       {
-        "commits": 2,
-        "lines": 26,
+        "commits": 3,
+        "lines": 30,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 14,
-        "lines": 693,
+        "commits": 15,
+        "lines": 894,
         "path": "atlas/page.json"
       },
       {
-        "commits": 14,
-        "lines": 2198,
+        "commits": 15,
+        "lines": 2657,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 15,
-        "lines": 14051,
+        "commits": 16,
+        "lines": 14923,
         "path": "atlas/structure.json"
       },
       {
-        "commits": 1,
-        "lines": 12,
+        "commits": 2,
+        "lines": 13,
         "path": "codecov.yml"
       },
       {
-        "commits": 8,
-        "lines": 17,
+        "commits": 10,
+        "lines": 21,
         "path": "dataset_desk/__init__.py"
       },
       {
@@ -253,18 +289,23 @@
         "path": "dataset_desk/backends.py"
       },
       {
-        "commits": 6,
-        "lines": 2946,
-        "path": "dataset_desk/description_gate.py"
-      },
-      {
-        "commits": 13,
-        "lines": 5843,
-        "path": "dataset_desk/desk.py"
+        "commits": 1,
+        "lines": 453,
+        "path": "dataset_desk/colab.py"
       },
       {
         "commits": 7,
-        "lines": 72,
+        "lines": 3276,
+        "path": "dataset_desk/description_gate.py"
+      },
+      {
+        "commits": 15,
+        "lines": 6072,
+        "path": "dataset_desk/desk.py"
+      },
+      {
+        "commits": 8,
+        "lines": 74,
         "path": "dataset_desk/errors.py"
       },
       {
@@ -278,8 +319,13 @@
         "path": "dataset_desk/stopwords.txt"
       },
       {
-        "commits": 8,
-        "lines": 73,
+        "commits": 1,
+        "lines": 207,
+        "path": "fuzz/fuzz_dataset_desk.py"
+      },
+      {
+        "commits": 11,
+        "lines": 92,
         "path": "pyproject.toml"
       },
       {
@@ -373,8 +419,8 @@
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
-        "commits": 8,
-        "lines": 80,
+        "commits": 10,
+        "lines": 84,
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
@@ -398,8 +444,8 @@
         "path": "site/src/pages/index.astro"
       },
       {
-        "commits": 8,
-        "lines": 137,
+        "commits": 10,
+        "lines": 141,
         "path": "site/src/site-config.ts"
       },
       {
@@ -418,8 +464,8 @@
         "path": "site/tsconfig.json"
       },
       {
-        "commits": 2,
-        "lines": 1348,
+        "commits": 3,
+        "lines": 1358,
         "path": "tests/fake_colab_desk.py"
       },
       {
@@ -438,6 +484,11 @@
         "path": "tests/test_cli.py"
       },
       {
+        "commits": 1,
+        "lines": 286,
+        "path": "tests/test_colab.py"
+      },
+      {
         "commits": 2,
         "lines": 2731,
         "path": "tests/test_colab_draft_lane.py"
@@ -446,6 +497,11 @@
         "commits": 8,
         "lines": 2611,
         "path": "tests/test_desk.py"
+      },
+      {
+        "commits": 1,
+        "lines": 169,
+        "path": "tests/test_fuzz_corpus.py"
       },
       {
         "commits": 3,
@@ -463,8 +519,8 @@
         "path": "tests/test_training_captions.py"
       },
       {
-        "commits": 9,
-        "lines": 2058,
+        "commits": 12,
+        "lines": 2966,
         "path": "uv.lock"
       },
       {
@@ -476,11 +532,11 @@
   },
   "confidence": {
     "level": "low",
-    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
+    "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-07T18:49:42.311Z",
+  "generatedAt": "2026-12-15T01:00:34.622Z",
   "generatedFrom": {
-    "commit": "0d1ec799f3cb45956a7544844a5fab5a14b17c13"
+    "commit": "659a57b1fdd197a2bb1afe18c6d51ad007a80046"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -492,50 +548,414 @@
   },
   "pairs": [
     {
+      "a": "README.es.md",
+      "b": "README.fr.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.es.md",
+      "b": "README.hi.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.es.md",
+      "b": "README.it.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.es.md",
+      "b": "README.ja.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.es.md",
+      "b": "README.pt-BR.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.es.md",
+      "b": "README.zh.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.es.md",
+      "b": "site/src/content/docs/handbook/index.md",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "README.es.md",
+      "b": "site/src/site-config.ts",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "README.fr.md",
+      "b": "README.hi.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.fr.md",
+      "b": "README.it.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.fr.md",
+      "b": "README.ja.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.fr.md",
+      "b": "README.pt-BR.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.fr.md",
+      "b": "README.zh.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.fr.md",
+      "b": "site/src/content/docs/handbook/index.md",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "README.fr.md",
+      "b": "site/src/site-config.ts",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "README.hi.md",
+      "b": "README.it.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.hi.md",
+      "b": "README.ja.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.hi.md",
+      "b": "README.pt-BR.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.hi.md",
+      "b": "README.zh.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.hi.md",
+      "b": "site/src/content/docs/handbook/index.md",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "README.hi.md",
+      "b": "site/src/site-config.ts",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "README.it.md",
+      "b": "README.ja.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.it.md",
+      "b": "README.pt-BR.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.it.md",
+      "b": "README.zh.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.it.md",
+      "b": "site/src/content/docs/handbook/index.md",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "README.it.md",
+      "b": "site/src/site-config.ts",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "README.ja.md",
+      "b": "README.pt-BR.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.ja.md",
+      "b": "README.zh.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.ja.md",
+      "b": "site/src/content/docs/handbook/index.md",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "README.ja.md",
+      "b": "site/src/site-config.ts",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "README.md",
+      "b": "dataset_desk/__init__.py",
+      "either": 11,
+      "shared": 6,
+      "strength": 0.545455
+    },
+    {
+      "a": "README.md",
+      "b": "pyproject.toml",
+      "either": 11,
+      "shared": 7,
+      "strength": 0.636364
+    },
+    {
+      "a": "README.md",
+      "b": "site/src/content/docs/handbook/index.md",
+      "either": 12,
+      "shared": 6,
+      "strength": 0.5
+    },
+    {
+      "a": "README.md",
+      "b": "site/src/site-config.ts",
+      "either": 12,
+      "shared": 6,
+      "strength": 0.5
+    },
+    {
+      "a": "README.pt-BR.md",
+      "b": "README.zh.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "README.pt-BR.md",
+      "b": "site/src/content/docs/handbook/index.md",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "README.pt-BR.md",
+      "b": "site/src/site-config.ts",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "README.zh.md",
+      "b": "site/src/content/docs/handbook/index.md",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "README.zh.md",
+      "b": "site/src/site-config.ts",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 8,
-      "shared": 8,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 8,
-      "shared": 8,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 9,
-      "shared": 8,
-      "strength": 0.888889
+      "either": 12,
+      "shared": 11,
+      "strength": 0.916667
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 8,
-      "shared": 8,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 9,
-      "shared": 8,
-      "strength": 0.888889
+      "either": 12,
+      "shared": 11,
+      "strength": 0.916667
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
+      "either": 12,
+      "shared": 11,
+      "strength": 0.916667
+    },
+    {
+      "a": "dataset_desk/__init__.py",
+      "b": "pyproject.toml",
+      "either": 7,
+      "shared": 6,
+      "strength": 0.857143
+    },
+    {
+      "a": "dataset_desk/__init__.py",
+      "b": "site/src/content/docs/handbook/index.md",
+      "either": 8,
+      "shared": 5,
+      "strength": 0.625
+    },
+    {
+      "a": "dataset_desk/__init__.py",
+      "b": "site/src/site-config.ts",
+      "either": 8,
+      "shared": 5,
+      "strength": 0.625
+    },
+    {
+      "a": "dataset_desk/__init__.py",
+      "b": "uv.lock",
       "either": 9,
-      "shared": 8,
-      "strength": 0.888889
+      "shared": 5,
+      "strength": 0.555556
+    },
+    {
+      "a": "dataset_desk/backends.py",
+      "b": "tests/test_backends.py",
+      "either": 6,
+      "shared": 4,
+      "strength": 0.666667
+    },
+    {
+      "a": "dataset_desk/backends.py",
+      "b": "tests/test_desk.py",
+      "either": 6,
+      "shared": 4,
+      "strength": 0.666667
+    },
+    {
+      "a": "pyproject.toml",
+      "b": "site/src/content/docs/handbook/index.md",
+      "either": 9,
+      "shared": 5,
+      "strength": 0.555556
+    },
+    {
+      "a": "pyproject.toml",
+      "b": "site/src/site-config.ts",
+      "either": 9,
+      "shared": 5,
+      "strength": 0.555556
+    },
+    {
+      "a": "pyproject.toml",
+      "b": "uv.lock",
+      "either": 9,
+      "shared": 6,
+      "strength": 0.666667
+    },
+    {
+      "a": "site/src/content/docs/handbook/index.md",
+      "b": "site/src/site-config.ts",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "site/src/content/docs/handbook/index.md",
+      "b": "uv.lock",
+      "either": 10,
+      "shared": 5,
+      "strength": 0.5
+    },
+    {
+      "a": "site/src/site-config.ts",
+      "b": "uv.lock",
+      "either": 10,
+      "shared": 5,
+      "strength": 0.5
+    },
+    {
+      "a": "tests/test_backends.py",
+      "b": "tests/test_desk.py",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
     }
   ],
   "parameters": {
-    "appliedChangesetLimit": 18.25,
+    "appliedChangesetLimit": 19.75,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -543,17 +963,17 @@
     "fallenShared": 3,
     "floor": "fallen",
     "floorHeld": false,
-    "floorTrigger": "both",
-    "headDate": "2026-12-07T09:36:02-05:00",
-    "inScopeFiles": 73,
+    "floorTrigger": "revision-depth",
+    "headDate": "2026-12-11T13:48:19-05:00",
+    "inScopeFiles": 79,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 21,
+    "qualifyingCommits": 30,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:36:02.000Z",
+    "since": "2026-06-14T18:48:19.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
@@ -569,7 +989,7 @@
     ],
     "sourceFileReach": 20,
     "sourceFileRise": 25,
-    "sourceFilesReachingStrongFloor": 0,
+    "sourceFilesReachingStrongFloor": 1,
     "strength": 0.5,
     "windowDays": 180
   },

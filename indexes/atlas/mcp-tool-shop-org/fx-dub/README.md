@@ -1,20 +1,19 @@
 # fx-dub: how it works
 
-Mapped at 2026-12-07 from commit 80db4bd by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit dcdb5dd by Atlas 1.29.0.
 
 ## What this is
 
-9 parts, mostly Python (22 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 6 doors; ci and release each reach 3 parts, and ci is followed because a pull request goes through it. It publishes to PyPI. It deploys a site to GitHub Pages. People run fxdub-dialogue and fxdub-receipt.
+10 parts, mostly Python (24 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 6 doors; ci and release each reach 3 parts, and ci is followed because a pull request goes through it. It publishes to PyPI. It deploys a site to GitHub Pages. People run fxdub-dialogue and fxdub-receipt.
 
-## What changed since 2026-12-05 (8ce8ec9)
+## What changed since 2026-12-08 (80db4bd)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`19 20 * * 1`), Monday at 20:19 UTC; or by hand. It runs no file this map can see.
-- 1 file added, across 1 part.
+Nothing structural changed since 2026-12-08; 6 files changed content.
 
 ## What comes in
 
-1. **ci.** On a pull request touching 13 paths; on a push to main touching 13 paths; or by hand. Runs verify.sh and tests/.
-2. **release.** When a release is published; or by hand. Runs verify.sh and tests/.
+1. **ci.** On a pull request touching 15 paths; on a push to main touching 15 paths; or by hand. Runs verify.sh and tests/.
+2. **release.** When a tag matching `v*` is pushed; or by hand. Runs verify.sh and tests/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`19 20 * * 1`), Monday at 20:19 UTC; or by hand. Runs no file this map can see.
 5. **fxdub-dialogue** (a command people run). Runs tools/dialogue_receipt.py.
@@ -32,7 +31,7 @@ Mapped at 2026-12-07 from commit 80db4bd by Atlas 1.28.0.
 
 ## The other doors
 
-**release** runs verify.sh and tests/, reaches tools, writes to kb/fxdub.db, publishes to PyPI, and uploads dist/* and files named at run time to the release on a release event.
+**release** runs verify.sh and tests/, reaches tools, writes to kb/fxdub.db, publishes to PyPI, creates a GitHub release, and uploads dist/* and files named at run time to the release.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
@@ -44,7 +43,7 @@ Mapped at 2026-12-07 from commit 80db4bd by Atlas 1.28.0.
 
 ## What breaks what
 
-- **tools** is imported only from tests, by 1 part (tests), and sits on the path of 4 doors.
+- **tools** is imported by 1 part (fuzz), and by 1 more only from tests; it sits on the path of 4 doors.
 - **the repository root** is imported by no other part and sits on the path of 2 doors.
 - **tests** is imported by no other part and sits on the path of 2 doors.
 
@@ -74,7 +73,7 @@ No two parts export a helper that looks alike.
 
 ## Hand-authored
 
-People write .github/, docs/, the repository root, runs/ and site/. Nothing in this repository writes to them. The data in workflows/ is written by no code this map names.
+People write .github/, docs/, the repository root, runs/ and site/. The data in workflows/ is written by no code this map names; 1 write with a path built at run time may land here.
 
 ## Where to start
 
@@ -82,8 +81,9 @@ Start at tools/dialogue_receipt.py to follow one run of fxdub-dialogue end to en
 
 ## What this map cannot see
 
-- 1 import could not be resolved: `tools/dialogue_receipt.py` imports `verify`, which is no module on its import path and no declared dependency.
-- 2 writes and 6 reads go to a path their caller passes, not to this repository.
+- 8 imports could not be resolved: `tests/test_fuzz_corpus.py` imports `audition_receipt`, which is no module on its import path and no declared dependency; `tests/test_fuzz_corpus.py` imports `dialogue_receipt`, which is no module on its import path and no declared dependency; `tests/test_fuzz_corpus.py` imports `flac_info`, which is no module on its import path and no declared dependency; and 5 more.
+- 1 write and 1 read use paths built at run time and are not named here.
+- 2 writes and 5 reads go to a path their caller passes, not to this repository.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

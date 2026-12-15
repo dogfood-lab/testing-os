@@ -1,10 +1,49 @@
 {
   "repo": "mcp-tool-shop-org/runforge",
   "generated_from": {
-    "commit_sha": "140f587989ac5e8ed7193e420de860bf7026331a"
+    "commit_sha": "0e295813257207cc0d393b88682df8749bdcbd8e"
   },
-  "generated_at": "2026-12-07T18:59:53.598Z",
+  "generated_at": "2026-12-15T01:12:14.348Z",
   "shared_commit_floor": 3,
   "confidence": "low",
-  "rows": []
+  "rows": [
+    {
+      "id": "mcp-tool-shop-org/runforge|file-moved|runforge|crates/runforge/src/instrument.rs",
+      "rule": "file-moved",
+      "value": 0.5,
+      "threshold": 0.5,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-15T01:12:14.348Z",
+      "last_seen": "2026-12-15T01:12:14.348Z",
+      "boundary": "runforge",
+      "file": "crates/runforge/src/instrument.rs",
+      "partner_boundary": "runforge-core"
+    },
+    {
+      "id": "mcp-tool-shop-org/runforge|leaks|runforge",
+      "rule": "leaks",
+      "value": 0.5,
+      "threshold": 0,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-15T01:12:14.348Z",
+      "last_seen": "2026-12-15T01:12:14.348Z",
+      "boundary": "runforge"
+    },
+    {
+      "id": "mcp-tool-shop-org/runforge|two-may-be-one|runforge|runforge-core",
+      "rule": "two-may-be-one",
+      "value": 0.5,
+      "threshold": 0,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-15T01:12:14.348Z",
+      "last_seen": "2026-12-15T01:12:14.348Z",
+      "boundaries": [
+        "runforge",
+        "runforge-core"
+      ]
+    }
+  ]
 }

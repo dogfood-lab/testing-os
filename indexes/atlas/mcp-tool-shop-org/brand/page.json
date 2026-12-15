@@ -10,8 +10,8 @@
   ],
   "authoredWritten": [
     {
-      "byPeople": 62,
-      "commits": 63,
+      "byPeople": 66,
+      "commits": 67,
       "place": "manifest.json",
       "writers": [
         ".github/workflows/sync.yml"
@@ -32,6 +32,14 @@
       "partLabel": "src"
     },
     {
+      "doors": 4,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "scripts",
+      "partLabel": "scripts"
+    },
+    {
       "doors": 3,
       "importedBy": [],
       "importedByTests": [
@@ -40,14 +48,6 @@
       "kind": "part",
       "name": "site",
       "partLabel": "the site"
-    },
-    {
-      "doors": 2,
-      "importedBy": [],
-      "importedByTests": [],
-      "kind": "part",
-      "name": "scripts",
-      "partLabel": "scripts"
     },
     {
       "doors": 2,
@@ -72,48 +72,26 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 0,
       "assigned": 0,
-      "changed": 13,
+      "changed": 0,
       "moved": 0,
-      "parts": 4,
+      "parts": 0,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`47 18 * * 5`), Friday at 18:47 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Sync org logos's schedule trigger now also names `0 6 * * 1` and no longer names `0 6 * * *`.",
-        "subjects": [
-          ".github/workflows/sync.yml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "logos/scalarscope/readme.png is now read by manifest.json.",
-        "subjects": [
-          "logos/scalarscope/readme.png",
-          "manifest.json"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "2 files added and 13 changed content, across 4 parts.",
+        "sentence": "Nothing structural changed since 2026-12-14; no file changed.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "d0436e24205bc71300bbbcb561d50bc052d15827",
-      "generatedAt": "2026-12-05T18:44:36.968Z"
+      "commit": "dd9f2a96264905bd65dd496b628c3c9eb5df7205",
+      "generatedAt": "2026-12-14T18:56:34.177Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
@@ -121,9 +99,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 2,
-  "commit": "32037ab45427e98a65c6cb0b354ae6f9e3041c60",
+  "commit": "26d8047ace9b110453a24f773a1f30d409da08ee",
   "defaultBranch": "main",
-  "derived": "11 parts, mostly images (282 files) and Markdown (60); code in TypeScript (40), JavaScript (8), Astro (2), CSS (2) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run brand.",
+  "derived": "11 parts, mostly images (284 files) and Markdown (61); code in TypeScript (43), JavaScript (8), Astro (2), CSS (2) and shell (1). Work enters through 6 doors; CI and Release each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run brand.",
   "doors": [
     {
       "builds": [
@@ -149,12 +127,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 17
+          "files": 18
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 20
+          "files": 22
         },
         {
           "boundary": "site",
@@ -169,6 +147,7 @@
         "tests/add-model.test.ts",
         "tests/audit.test.ts",
         "tests/exit-codes.test.ts",
+        "tests/fuzz.test.ts",
         "tests/history.test.ts",
         "tests/json-output.test.ts",
         "tests/manifest-cmd.test.ts",
@@ -181,19 +160,20 @@
         "tests/readme-parser.test.ts",
         "tests/remove-swap-failure.test.ts",
         "tests/remove.test.ts",
+        "tests/scripts.test.ts",
         "tests/stats.test.ts",
         "tests/sync.test.ts",
         "tests/verify.test.ts"
       ],
-      "runsCount": 21,
-      "runsMore": 18,
+      "runsCount": 23,
+      "runsMore": 20,
       "sends": [
         "uploads coverage to Codecov"
       ],
       "stages": [],
       "triggers": [
         "on a pull request",
-        "on a push touching 17 paths",
+        "on a push touching 18 paths",
         "or by hand"
       ]
     },
@@ -208,17 +188,25 @@
       "id": ".github/workflows/release.yml",
       "landings": [],
       "name": "Release",
+      "programs": [
+        "git"
+      ],
       "pushes": false,
       "reach": [
         {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "src",
           "depth": 0,
-          "files": 17
+          "files": 18
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 20
+          "files": 22
         },
         {
           "boundary": "site",
@@ -227,10 +215,13 @@
         }
       ],
       "runs": [
+        "scripts/check-audit-allowlist.mjs",
+        "src/cli.ts",
         "tests/add-gallery.test.ts",
         "tests/add-model.test.ts",
         "tests/audit.test.ts",
         "tests/exit-codes.test.ts",
+        "tests/fuzz.test.ts",
         "tests/history.test.ts",
         "tests/json-output.test.ts",
         "tests/manifest-cmd.test.ts",
@@ -243,15 +234,16 @@
         "tests/readme-parser.test.ts",
         "tests/remove-swap-failure.test.ts",
         "tests/remove.test.ts",
+        "tests/scripts.test.ts",
         "tests/stats.test.ts",
         "tests/sync.test.ts",
         "tests/verify.test.ts"
       ],
-      "runsCount": 19,
-      "runsMore": 16,
+      "runsCount": 23,
+      "runsMore": 20,
       "sends": [
-        "publishes to npm",
-        "creates a GitHub release"
+        "uploads dist-tarballs/* and files named at run time to the release",
+        "publishes to npm and creates a GitHub release (on a run by hand, only with dry_run false)"
       ],
       "stages": [],
       "triggers": [
@@ -273,6 +265,11 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "site",
           "depth": 0,
           "files": 8
@@ -280,24 +277,26 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 17
+          "files": 18
         }
       ],
       "runs": [
+        "scripts/check-audit-allowlist.mjs",
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 2,
+      "runsCount": 3,
       "runsMore": 0,
       "sends": [
         "deploys the site on a push to main or by hand"
       ],
       "stages": [],
       "triggers": [
-        "on a pull request touching 8 paths",
-        "on a push to main touching 8 paths",
+        "on a pull request touching 10 paths",
+        "on a push to main touching 10 paths",
         "or by hand"
-      ]
+      ],
+      "untracked": "site/audit-report.json, which is not tracked"
     },
     {
       "builds": [
@@ -326,7 +325,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 17
+          "files": 18
         }
       ],
       "runs": [
@@ -391,7 +390,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 17
+          "files": 18
         }
       ],
       "runs": [
@@ -424,12 +423,13 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T18:48:28.175Z",
+  "generatedAt": "2026-12-15T00:59:03.334Z",
   "limits": [
     "6 reads use paths built at run time and are not named here.",
-    "24 writes and 66 reads go to a path their caller passes, not to this repository.",
+    "1 write goes to places this repository does not track, so it is not listed as generated.",
+    "22 writes and 65 reads go to a path their caller passes, not to this repository.",
     "8 reads go to the directory the command is run in (README.md, logos/ and manifest.json), not to this repository.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
@@ -451,6 +451,9 @@
   "readers": [],
   "repo": "mcp-tool-shop-org/brand",
   "sequences": [],
+  "spawnTested": [
+    "scripts"
+  ],
   "startDoor": ".github/workflows/ci.yml",
   "startHere": [
     ".github/workflows/ci.yml",
@@ -460,23 +463,19 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 59,
+  "testFiles": 61,
   "testedBy": {
-    "scripts": 0,
-    "src": 18
+    "scripts": 1,
+    "src": 19
   },
   "testedCodeParts": 2,
   "unnamedWrites": 0,
   "unread": [],
   "unreadFiles": 0,
   "unreadNote": [],
-  "untested": [
-    {
-      "part": "scripts",
-      "partLabel": "scripts",
-      "testedBy": 0
-    }
+  "untested": [],
+  "untestedNote": [
+    "scripts is touched by tests only through a spawn: a test runs its files as a child process."
   ],
-  "untestedNote": [],
   "written": 1
 }

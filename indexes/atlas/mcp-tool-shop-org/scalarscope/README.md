@@ -1,6 +1,6 @@
 # scalarscope: how it works
 
-Mapped at 2026-12-07 from commit e528b5a by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit c59dfd4 by Atlas 1.29.0.
 
 ## What this is
 
@@ -10,7 +10,7 @@ A review of two machine-learning runs. The app is the Rust program in rust/, pac
 
 ## What changed since 2026-12-07 (0bccea3)
 
-Nothing structural changed since 2026-12-07; no file changed.
+Nothing structural changed since 2026-12-07; 15 files changed content.
 
 ## What comes in
 
@@ -67,8 +67,8 @@ packaging and src hold only C# and PowerShell files, which this map does not rea
 ## What tends to change together
 
 - **rust/src/open.rs** and **rust/tests/review_tests.rs** changed together in 10 of 14 commits, inside the rust part.
-- **rust/src/ui.rs** and **rust/src/ui_tests.rs** changed together in 19 of 31 commits, inside the rust part.
-- **rust/src/review.rs** and **rust/src/ui.rs** changed together in 18 of 30 commits, inside the rust part.
+- **rust/src/ui.rs** and **rust/src/ui_tests.rs** changed together in 19 of 32 commits, inside the rust part.
+- **rust/src/review.rs** and **rust/src/ui.rs** changed together in 18 of 31 commits, inside the rust part.
 - **rust/src/review.rs** and **rust/tests/review_tests.rs** changed together in 11 of 22 commits, inside the rust part.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.

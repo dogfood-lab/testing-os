@@ -10,6 +10,7 @@
     {
       "doors": 3,
       "importedBy": [
+        "fuzz",
         "scripts"
       ],
       "importedByTests": [
@@ -36,6 +37,16 @@
         "tests"
       ],
       "kind": "part",
+      "name": "fuzz",
+      "partLabel": "fuzz"
+    },
+    {
+      "doors": 1,
+      "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
       "name": "scripts",
       "partLabel": "scripts"
     },
@@ -53,33 +64,26 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 0,
+      "changed": 11,
       "moved": 0,
-      "parts": 1,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`13 5 * * 5`), Friday at 05:13 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added, across 1 part.",
+        "sentence": "Nothing structural changed since 2026-12-08; 11 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "7351feda94b95f8cf4d5364c5507d9ee33b1b4c5",
-      "generatedAt": "2026-12-05T19:36:12.894Z"
+      "commit": "df16def54b27c3b941dfa6758f6951a0e82031b8",
+      "generatedAt": "2026-12-08T11:37:50.513Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
@@ -100,7 +104,7 @@
     {
       "a": "src/role_set/mock.py",
       "b": "tests/test_runner.py",
-      "either": 28,
+      "either": 29,
       "partLabels": [
         "src",
         "tests"
@@ -110,7 +114,7 @@
         "tests"
       ],
       "relation": "b-imports-a",
-      "shared": 14
+      "shared": 15
     },
     {
       "a": "src/role_set/readout.py",
@@ -149,9 +153,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 23 source files reach 10 revisions and the floor had fallen; it rises back to 10 when 25 do."
   ],
   "changesTogetherWithTests": 5,
-  "commit": "df16def54b27c3b941dfa6758f6951a0e82031b8",
+  "commit": "d8991cb46186450054ff528ed2ff39baef34f895",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly Python (126 files), shell (9), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and PowerShell (1). Work enters through 5 doors; the busiest is CI, which reaches 3 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run role-set.",
+  "derived": "10 parts, mostly Python (129 files), shell (9), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and PowerShell (1). Work enters through 5 doors; the busiest is CI, which reaches 4 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run role-set.",
   "doors": [
     {
       "checks": [],
@@ -166,7 +170,12 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 56
+          "files": 57
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 1,
+          "files": 1
         },
         {
           "boundary": "scripts",
@@ -190,7 +199,7 @@
       "stages": [],
       "triggers": [
         "on a pull request",
-        "on a push to main touching 12 paths",
+        "on a push to main touching 13 paths",
         "or by hand"
       ]
     },
@@ -248,11 +257,12 @@
       "runsMore": 0,
       "sends": [
         "publishes to PyPI",
-        "uploads dist/*.tar.gz and dist/*.whl to the release"
+        "creates a GitHub release",
+        "uploads release-assets/* and files named at run time to the release"
       ],
       "stages": [],
       "triggers": [
-        "when a release is published"
+        "when a tag matching `v*` is pushed"
       ]
     },
     {
@@ -310,6 +320,11 @@
   "duplicatesNote": [],
   "edges": [
     {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "src"
+    },
+    {
       "from": "scripts",
       "fromTests": false,
       "to": "src"
@@ -322,6 +337,11 @@
     {
       "from": "tests",
       "fromTests": true,
+      "to": "fuzz"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
       "to": "scripts"
     },
     {
@@ -330,7 +350,7 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [
     {
       "fromRoot": true,
@@ -373,7 +393,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T18:59:46.917Z",
+  "generatedAt": "2026-12-15T01:12:06.274Z",
   "limits": [
     "8 imports could not be resolved: `scripts/batchdrift/replay.py` imports `pin_window`, which is no module on its import path and no declared dependency, twice; `scripts/colab/pin_window.py` imports `replay`, which is no module on its import path and no declared dependency; `tests/test_batchdrift.py` imports `build_requests60`, which is no module on its import path and no declared dependency; and 4 more.",
     "9 writes and 33 reads use paths built at run time and are not named here.",
@@ -387,6 +407,7 @@
     ".github": ".github",
     "assets": "assets",
     "docs": "docs",
+    "fuzz": "fuzz",
     "roles": "roles",
     "root": "the repository root",
     "scripts": "scripts",
@@ -394,7 +415,7 @@
     "src": "src",
     "tests": "tests"
   },
-  "parts": 9,
+  "parts": 10,
   "readers": [],
   "repo": "mcp-tool-shop-org/role-set",
   "sequences": [],
@@ -407,10 +428,10 @@
   "startReason": "This path follows role-set (a command people run) from its entry, since CI runs only tests.",
   "summary": "role-set plans every slot of a role-shaping batch, has a loopback model write only the writer's parts, and passes each item through aspire-si's gates. It never rents a pod.",
   "summaryFrom": "person",
-  "testFiles": 76,
+  "testFiles": 77,
   "testedBy": {
     "scripts": 14,
-    "src": 54
+    "src": 55
   },
   "testedCodeParts": 2,
   "unnamedWrites": 9,

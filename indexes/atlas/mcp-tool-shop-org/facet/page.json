@@ -9,7 +9,9 @@
   "breaks": [
     {
       "doors": 4,
-      "importedBy": [],
+      "importedBy": [
+        "fuzz"
+      ],
       "importedByTests": [
         "tests"
       ],
@@ -22,31 +24,24 @@
     "fileCounts": {
       "added": 1,
       "assigned": 0,
-      "changed": 0,
+      "changed": 10,
       "moved": 0,
-      "parts": 1,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 9 * * 5`), Friday at 09:41 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added, across 1 part.",
+        "sentence": "Nothing structural changed since 2026-12-08; 1 file added and 10 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "873b9b5d3da46a593733eb3a22b3296a953c5f5e",
-      "generatedAt": "2026-12-06T12:14:08.302Z"
+      "commit": "d834510d4bb258cd6f409a791b8091c8ecc2e90a",
+      "generatedAt": "2026-12-08T09:46:43.202Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
@@ -67,7 +62,7 @@
     {
       "a": "bin/facet.js",
       "b": "tools/record_mcp.py",
-      "either": 17,
+      "either": 18,
       "partLabels": [
         "bin",
         "tools"
@@ -77,7 +72,7 @@
         "tools"
       ],
       "relation": "none",
-      "shared": 11
+      "shared": 12
     },
     {
       "a": "tests/test_t41_instrument_census.py",
@@ -130,13 +125,17 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 10 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "8ea9331791eebbb1f8a585295a278e36f75e9e5a",
+  "commit": "703e1069cd821d3a50f66218266e92f948bf08bf",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly Markdown (490 files); code in Python (292), CSS (2), JavaScript (2), TypeScript (2), Astro (1), PowerShell (1) and shell (1). Work enters through 7 doors; the busiest is ci, which reaches 2 parts. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run facet, facet-index and facet-mcp.",
+  "derived": "11 parts, mostly Markdown (492 files); code in Python (294), CSS (2), JavaScript (2), TypeScript (2), Astro (1), PowerShell (1) and shell (1). Work enters through 7 doors; the busiest is ci, which reaches 4 parts. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run facet, facet-index and facet-mcp.",
   "doors": [
     {
-      "checks": [],
-      "checksCount": 0,
+      "checks": [
+        "docs/",
+        "fuzz/",
+        "tools/"
+      ],
+      "checksCount": 3,
       "checksMore": 0,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
@@ -145,14 +144,24 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "docs",
+          "depth": 0,
+          "files": 2
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "tests",
           "depth": 0,
-          "files": 102
+          "files": 103
         },
         {
           "boundary": "tools",
-          "depth": 1,
-          "files": 30
+          "depth": 0,
+          "files": 188
         }
       ],
       "runs": [
@@ -163,7 +172,8 @@
       "sends": [],
       "stages": [],
       "triggers": [
-        "on a push touching 10 paths",
+        "on a pull request",
+        "on a push to main touching 14 paths",
         "or by hand"
       ]
     },
@@ -218,10 +228,9 @@
         }
       ],
       "runs": [
-        "tools/facet_index.py",
         "tools/record_mcp.py"
       ],
-      "runsCount": 2,
+      "runsCount": 1,
       "runsMore": 0,
       "sends": [
         "publishes to npm and PyPI",
@@ -339,7 +348,7 @@
   "duplicatesLead": null,
   "duplicatesNote": [],
   "edges": [],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [
     {
       "fromRoot": true,
@@ -368,12 +377,12 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T18:51:10.188Z",
+  "generatedAt": "2026-12-15T01:02:22.233Z",
   "limits": [
-    "6 imports could not be resolved: `tests/conftest.py` imports a path built at run time; `tests/test_t25_mask_geometry.py` imports a path built at run time; `tests/test_t27_packaging_shape.py` imports a path built at run time; and 3 more.",
-    "91 writes and 56 reads use paths built at run time and are not named here.",
+    "7 imports could not be resolved: `tests/conftest.py` imports a path built at run time; `tests/test_fuzz_corpus.py` imports `fuzz_facet`, which is no module on its import path and no declared dependency; `tests/test_t25_mask_geometry.py` imports a path built at run time; and 4 more.",
+    "92 writes and 56 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
-    "455 writes and 135 reads go to a path their caller passes, not to this repository.",
+    "456 writes and 135 reads go to a path their caller passes, not to this repository.",
     "6 writes and 12 reads go to the directory the command is run in or a path their caller passes, not to this repository.",
     "2 reads go to the directory the command is run in (docs/ and tools/), not to this repository.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
@@ -385,13 +394,14 @@
     "bin": "bin",
     "canon": "canon",
     "docs": "docs",
+    "fuzz": "fuzz",
     "profiles": "profiles",
     "root": "the repository root",
     "site": "site",
     "tests": "tests",
     "tools": "tools"
   },
-  "parts": 10,
+  "parts": 11,
   "readers": [],
   "repo": "mcp-tool-shop-org/facet",
   "sequences": [],
@@ -400,16 +410,16 @@
     "tools/record_mcp.py",
     "tools/facet_index.py"
   ],
-  "startReason": "This path follows facet-mcp (a command people run) from its entry, since ci runs only tests.",
+  "startReason": "This path follows facet-mcp (a command people run) from its entry, since ci runs only tests and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 133,
+  "testFiles": 134,
   "testedBy": {
     "bin": 0,
-    "tools": 55
+    "tools": 56
   },
   "testedCodeParts": 2,
-  "unnamedWrites": 91,
+  "unnamedWrites": 92,
   "unread": [
     {
       "place": "docs/brand/four-accepted-assets.png",

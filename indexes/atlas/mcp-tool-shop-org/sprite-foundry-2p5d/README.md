@@ -1,26 +1,25 @@
 # sprite-foundry-2p5d: how it works
 
-Mapped at 2026-12-07 from commit b589e02 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 6507710 by Atlas 1.29.0.
 
 ## What this is
 
 5 parts, mostly Python (11 files). Work enters through 4 doors; the busiest is CI, which reaches 3 parts.
 
-## What changed since 2026-12-07 (199e49c)
+## What changed since 2026-12-07 (b589e02)
 
 Nothing structural changed since 2026-12-07; no file changed.
 
 ## What comes in
 
-1. **CI.** On a pull request to main except when only **/*.md changes; on a push to main except when only **/*.md changes; or by hand. Runs tests/.
+1. **CI.** On a pull request to main except when only **/*.md changes; on a push to main except when only **/*.md changes; or by hand. Runs tests/; checks build2p5d.py, config.py, fuzz/ and 2 more.
 2. **Atlas.** On a pull request to main except when only **/*.md changes; on a push to main except when only **/*.md changes; or by hand. Runs no file this map can see.
 3. **Fuzz.** By hand. Runs no file this map can see.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`53 6 * * 0`), Sunday at 06:53 UTC; or by hand. Runs no file this map can see.
 
 ## What happens through CI
 
-1. The workflow runs tests/ in tests.
-2. That reaches fuzz (5 files) and the repository root (4 files).
+1. The workflow runs tests/ in tests; it checks fuzz/ in fuzz and 4 files in the repository root.
 
 ## Who reads the results
 

@@ -39,9 +39,12 @@
     {
       "doors": 2,
       "importedBy": [
+        "fuzz",
         "site"
       ],
-      "importedByTests": [],
+      "importedByTests": [
+        "tests"
+      ],
       "kind": "part",
       "name": "root",
       "partLabel": "the repository root"
@@ -82,42 +85,35 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 0,
+      "changed": 3,
       "moved": 0,
-      "parts": 1,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`7 3 * * 5`), Friday at 03:07 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added, across 1 part.",
+        "sentence": "Nothing structural changed since 2026-12-07; 3 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "b16093d2da8994fe5ab8ed47fa41c1faff98f185",
-      "generatedAt": "2026-12-05T18:19:41.341Z"
+      "commit": "aed6dda3c6b1975294eeb1d782dea32b4c453ad0",
+      "generatedAt": "2026-12-07T20:50:02.856Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "aed6dda3c6b1975294eeb1d782dea32b4c453ad0",
+  "commit": "8494b8eae22816c2fe85b64f539e261b3a51938c",
   "defaultBranch": "main",
-  "derived": "20 parts, mostly Python (169 files), HTML (57), Rust (6), JavaScript (3), CSS (2), PowerShell (2), TypeScript (2) and Astro (1). Work enters through 3 doors; verify and Deploy site to GitHub Pages each reach 2 parts, and verify is followed because a pull request goes through it. It deploys a site to GitHub Pages.",
+  "derived": "22 parts, mostly Python (173 files), HTML (57), Rust (6), JavaScript (3), CSS (2), PowerShell (2), TypeScript (2) and Astro (1). Work enters through 3 doors; the busiest is verify, which reaches 3 parts. It deploys a site to GitHub Pages.",
   "doors": [
     {
       "checks": [],
@@ -135,21 +131,27 @@
           "files": 1
         },
         {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "shared",
           "depth": 1,
           "files": 1
         }
       ],
       "runs": [
-        "verify.py"
+        "verify.py",
+        "tests/"
       ],
-      "runsCount": 1,
+      "runsCount": 2,
       "runsMore": 0,
       "sends": [],
       "stages": [],
       "triggers": [
-        "on a pull request touching 6 paths",
-        "on a push to main touching 6 paths",
+        "on a pull request touching 8 paths",
+        "on a push to main touching 8 paths",
         "or by hand"
       ]
     },
@@ -371,7 +373,7 @@
       "to": "shared"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [
     {
       "place": ".claude/",
@@ -878,9 +880,9 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T18:55:57.309Z",
+  "generatedAt": "2026-12-15T01:07:47.768Z",
   "limits": [
-    "16 imports could not be resolved: `rust-knowledge/waves/wave-03-si-rpg-engine/probes/globals_probe.rs` imports `wasmparser::ExternalKind`; `rust-knowledge/waves/wave-03-si-rpg-engine/probes/globals_probe.rs` imports `wasmparser::Operator`; `rust-knowledge/waves/wave-03-si-rpg-engine/probes/globals_probe.rs` imports `wasmparser::Parser`; and 13 more.",
+    "28 imports could not be resolved: `fuzz/fuzz_render_and_gates.py` imports `gen_root_index`, which is no module on its import path and no declared dependency; `fuzz/fuzz_render_and_gates.py` imports `publish_public`, which is no module on its import path and no declared dependency; `fuzz/fuzz_render_and_gates.py` imports `sync_readme_table`, which is no module on its import path and no declared dependency; and 25 more.",
     "1 import site names a path outside this repository, so what it loads is not followed.",
     "31 writes and 22 reads use paths built at run time and are not named here.",
     "10 writes go to places this repository does not track, so they are not listed as generated.",
@@ -898,6 +900,7 @@
     "blender-knowledge": "blender-knowledge",
     "docker-knowledge": "docker-knowledge",
     "docs": "docs",
+    "fuzz": "fuzz",
     "godot-knowledge": "godot-knowledge",
     "model-knowledge": "model-knowledge",
     "oracle": "oracle",
@@ -910,11 +913,12 @@
     "sprite-motion-knowledge": "sprite-motion-knowledge",
     "sprites-knowledge": "sprites-knowledge",
     "tensor-engine-knowledge": "tensor-engine-knowledge",
+    "tests": "tests",
     "training-knowledge": "training-knowledge",
     "vocology-knowledge": "vocology-knowledge",
     "xrpl-knowledge": "xrpl-knowledge"
   },
-  "parts": 20,
+  "parts": 22,
   "readers": [],
   "repo": "mcp-tool-shop-org/readouts",
   "sequences": [],
@@ -926,12 +930,12 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 1,
+  "testFiles": 2,
   "testedBy": {
     "oracle": 0,
     "oracle-jam": 0,
     "oracle-jam-strict": 0,
-    "shared": 0,
+    "shared": 1,
     "tensor-engine-knowledge": 0
   },
   "testedCodeParts": 5,
@@ -1005,11 +1009,6 @@
     {
       "part": "oracle-jam-strict",
       "partLabel": "oracle-jam-strict",
-      "testedBy": 0
-    },
-    {
-      "part": "shared",
-      "partLabel": "shared",
       "testedBy": 0
     },
     {

@@ -1,20 +1,19 @@
 # sovereign: how it works
 
-Mapped at 2026-12-07 from commit 910a469 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 55ae836 by Atlas 1.29.0.
 
 ## What this is
 
-8 parts, mostly JavaScript (52 files), HTML (39), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 3 parts. It publishes to npm. It deploys a site to GitHub Pages. People run sovereign. People import @mcptoolshop/sovereign.
+8 parts, mostly JavaScript (54 files), HTML (39), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 6 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run sovereign. People import @mcptoolshop/sovereign.
 
-## What changed since 2026-12-05 (2ebabc0)
+## What changed since 2026-12-09 (ca6ec07)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 10 * * 4`), Thursday at 10:29 UTC; or by hand. It runs no file this map can see.
-- 1 file added and 8 changed content, across 3 parts.
+Nothing structural changed since 2026-12-09; no file changed.
 
 ## What comes in
 
-1. **CI.** On a pull request to main touching 8 paths; on a push to main touching 8 paths; or by hand. Runs bin/sovereign.js, test/determinism.test.mjs, test/playability.test.mjs and 1 more.
-2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs test/determinism.test.mjs, test/playability.test.mjs and test/smoke.test.mjs.
+1. **CI.** On a pull request to main touching 9 paths; on a push to main touching 9 paths; or by hand. Runs bin/sovereign.js, test/determinism.test.mjs, test/fuzz.test.js and 2 more.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs test/determinism.test.mjs, test/fuzz.test.js, test/playability.test.mjs and 1 more.
 3. **Deploy GitHub Pages.** On a push to main except when only **/*.md, .gitignore or LICENSE change; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 10 * * 4`), Thursday at 10:29 UTC; or by hand. Runs no file this map can see.
 5. **@mcptoolshop/sovereign** (the package people import). Loads bin/sovereign.js.
@@ -22,7 +21,7 @@ Mapped at 2026-12-07 from commit 910a469 by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs bin/sovereign.js in bin and test/determinism.test.mjs, test/playability.test.mjs and test/smoke.test.mjs in test.
+1. The workflow runs bin/sovereign.js in bin and 4 files in test.
 2. That reaches tools (1 file).
 3. It uploads coverage to Codecov.
 
@@ -32,7 +31,7 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Release** runs test/determinism.test.mjs, test/playability.test.mjs and test/smoke.test.mjs, reaches tools, publishes to npm, and creates a GitHub release.
+**Release** runs test/determinism.test.mjs, test/fuzz.test.js, test/playability.test.mjs and 1 more, reaches bin and tools, publishes to npm, uploads release-assets/* and files named at run time to the release, and creates a GitHub release (on a run by hand, only with dry_run false).
 
 **Deploy GitHub Pages** runs site/astro.config.mjs and site/src/, writes to site/dist, which is not tracked, and deploys the site.
 
@@ -44,7 +43,7 @@ CI writes nothing this map can see.
 
 ## What breaks what
 
-- **bin** is imported by no other part and sits on the path of 3 doors.
+- **bin** is imported only from tests, by 1 part (test), and sits on the path of 4 doors.
 - **tools** is imported only from tests, by 1 part (test), and sits on the path of 2 doors.
 - **test** is imported by no other part and sits on the path of 2 doors.
 
@@ -52,13 +51,11 @@ CI writes nothing this map can see.
 
 No two source files changed together often enough to name.
 
-Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
+Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
-Every code part is touched by at least one test.
-
-bin is touched by tests only through a spawn: a test runs its files as a child process.
+Every code part is imported by at least one test.
 
 verify.sh runs in no workflow.
 
@@ -80,7 +77,9 @@ People write .github/, experiments/, release/, the repository root and site/; 10
 
 ## Where to start
 
-Start at bin/sovereign.js to follow one run of sovereign end to end. This path follows sovereign (a command people run) from its entry, since CI runs only tests and scripts that import no code here.
+.github/workflows/ci.yml → bin/sovereign.js → bin/cli-args.js
+
+Read those in order to follow one pull request end to end.
 
 ## What this map cannot see
 
@@ -88,6 +87,6 @@ Start at bin/sovereign.js to follow one run of sovereign end to end. This path f
 - 1 write goes to places this repository does not track, so it is not listed as generated.
 - 1 read goes to a path its caller passes, not to this repository.
 - 1 command is built at run time and not followed.
-- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
+- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

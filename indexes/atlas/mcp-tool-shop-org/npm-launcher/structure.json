@@ -9,19 +9,23 @@
       "externals": 0,
       "files": [
         {
-          "hash": "222fb310c451ba36141c1ca99a7d65e77a363020fc7b0539a1e643cdedfd22bb",
+          "hash": "3a7250de00611da853fde8b2269f300f030a3a12d912ba648a39857d47b1a273",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "72d62667043e6ec09b6e1f4ad4a0c54dbd9c0b0f17b22988462ad34cf7f66cd1",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "fd0815a312ec2eb7af64d25a2391a25bb0fa28fb167fda9dc11fddd4720922bc",
+          "hash": "aa5cffe3b8e2d12c87ff4ee3db9cd02dbc619bba833bf26a793bbcbd414a9cbe",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "92f7628dbd7056072965e78b06dd2b9041792b544ea7ab2cb1571dc1c6307c36",
+          "hash": "24dbe8befd8e4dbe943602ea285feaf3e4365df0251589b59e5df77ad612e47d",
           "path": ".github/workflows/publish-wrapper.yml"
         },
         {
-          "hash": "f4d1fcce61fa552a1ed789220b8e38ca730aa8765ba517d712c69f0e56753c07",
+          "hash": "72192ce714890ac0d7d398d3d2688ba532fdd4cf6b16209abb4d6b641b934cb5",
           "path": ".github/workflows/release.yml"
         },
         {
@@ -137,7 +141,7 @@
               "line": 72
             }
           ],
-          "hash": "b1b8136f7a45797638a95d6ca3719f0e527a24bfdae4cfb4ec397583809cf1b5",
+          "hash": "c5bcab079e24fc03e7ba2215c26bf7bb0d88dff25376bc28c161f4ebb7f7e136",
           "importsFiles": [
             "src/index.js"
           ],
@@ -154,8 +158,31 @@
       "testRunners": [
         "node --test"
       ],
-      "testedBy": 1,
+      "testedBy": 2,
       "testedThroughSpawn": true,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "86b7384929d6c16ab06c6b605a633ad9d53abd2401d3333010a718e041e70759",
+          "path": "examples/ci/release-binaries.yml"
+        }
+      ],
+      "globs": [
+        "examples/ci/**"
+      ],
+      "importConfidence": "full",
+      "name": "ci-example",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
       "unresolvedSites": 0
     },
     {
@@ -171,8 +198,12 @@
           "path": ".gitignore"
         },
         {
-          "hash": "baae3ca0bbf3be65de8cd189dcad22d182313d321bee93a1e51c3f3a1f81f32e",
+          "hash": "87644b1fedfe44b827b998a10252954f585113c77d59494047199882bf1677bb",
           "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "57683d0aaf63c68c3ee7fdfbde8cef583cc77b93a817d2bd27f63291ab0ae2b9",
+          "path": "CONTRIBUTING.md"
         },
         {
           "hash": "eb4d87e8ad095f9c0cfc1c8bd13910b695bd39bd5e5972064f8b5027df6a3bdc",
@@ -199,7 +230,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "6d4f6d6d11ec7c15d7973267fd3a767a92493000f8ca05f7433b2aa93e0feaef",
+          "hash": "2c3a65c28f55b34c8e5980ef13630aa9d0cb987fd3d7f0e80f2791486788459a",
           "path": "README.md"
         },
         {
@@ -215,7 +246,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "607f978be8abfd34fcb33a32547c739db084fcded1e9dc990d7e9799da879abf",
+          "hash": "28d7510fd9551951db4c64530f14cebf48db09887e34a97067a324025705de1d",
           "path": "SECURITY.md"
         },
         {
@@ -227,7 +258,51 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "3880cdb9dd381535e313658fc925ea786cef7d53c6dc02714233569531fd9172",
+          "hash": "f51536ca185a2b320110a5fe5d65743e00bd6b046766986cf4d77e8d605b26f3",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40eslint/js",
+              "specifier": "@eslint/js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/globals",
+              "specifier": "globals",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40eslint/js"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/globals"
+            }
+          ],
+          "path": "eslint.config.mjs"
+        },
+        {
+          "hash": "afc1533f95e5feca43e67aa6dfc90d0fbbb511e6f8cd0ec05f7d63481ddf605b",
+          "path": "package-lock.json"
+        },
+        {
+          "hash": "998a7f8ff674180b77c2347ac5584f80511b67824a3fa573f87fea026c1796c8",
           "path": "package.json"
         }
       ],
@@ -596,39 +671,209 @@
       "externals": 0,
       "files": [
         {
+          "entry": "toolCacheRoot",
+          "entryRule": 4,
           "exports": [
             "defaultCacheDir",
             "ensureDir",
-            "toolCacheDir"
-          ],
-          "hash": "96c0121812b157eaf2c18cdeeb3afface28e7ffd677ab2266b0c1cba5543b666",
-          "path": "src/cache.js"
-        },
-        {
-          "exports": [
-            "downloadToFile",
-            "get",
-            "releaseAssetUrl"
+            "toolCacheDir",
+            "toolCacheRoot"
           ],
           "failurePaths": [
             {
-              "in": "downloadToFile",
+              "in": "assertWithinBase",
+              "kind": "throw",
+              "line": 25
+            }
+          ],
+          "hash": "0639717c503c948ef8e228c1f6cd533ab7462018998fb193b3d852e2313a452d",
+          "importsFiles": [
+            "src/config.js"
+          ],
+          "path": "src/cache.js",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 31,
+                  "name": "assertSafeSegment",
+                  "target": {
+                    "file": "src/config.js"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "toolCacheRoot"
+            },
+            {
+              "calls": [
+                {
+                  "line": 37,
+                  "name": "assertSafeSegment",
+                  "target": {
+                    "file": "src/config.js"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "toolCacheDir"
+            }
+          ]
+        },
+        {
+          "exports": [
+            "assertSafeSegment",
+            "parseLaunchConfig",
+            "validateConfig"
+          ],
+          "failurePaths": [
+            {
+              "in": "assertSafeSegment",
+              "kind": "throw",
+              "line": 10
+            },
+            {
+              "in": "assertSafeSegment",
+              "kind": "throw",
+              "line": 13
+            },
+            {
+              "in": "assertSafeSegment",
+              "kind": "throw",
+              "line": 16
+            },
+            {
+              "in": "assertSafeSegment",
+              "kind": "throw",
+              "line": 20
+            },
+            {
+              "in": "assertSafeSegment",
+              "kind": "throw",
+              "line": 23
+            },
+            {
+              "in": "assertSafeSegment",
+              "kind": "throw",
+              "line": 33
+            },
+            {
+              "in": "validateConfig",
+              "kind": "throw",
+              "line": 43
+            },
+            {
+              "in": "validateConfig",
+              "kind": "throw",
+              "line": 51
+            },
+            {
+              "in": "validateConfig",
+              "kind": "throw",
+              "line": 67
+            },
+            {
+              "in": "parseLaunchConfig",
+              "kind": "throw",
+              "line": 80
+            },
+            {
+              "in": "parseLaunchConfig",
               "kind": "catch",
-              "line": 96
+              "line": 85
+            },
+            {
+              "in": "parseLaunchConfig",
+              "kind": "throw",
+              "line": 86
+            }
+          ],
+          "hash": "6b2efef04a48340b2662829f8625a9debfd4a7aeb563929608d8bd1b3ad50097",
+          "path": "src/config.js"
+        },
+        {
+          "entry": "releaseAssetUrl",
+          "entryRule": 4,
+          "exports": [
+            "downloadToFile",
+            "get",
+            "nextRedirectUrl",
+            "releaseAssetUrl",
+            "resolveHttpsUrl"
+          ],
+          "failurePaths": [
+            {
+              "in": "resolveHttpsUrl",
+              "kind": "throw",
+              "line": 18
+            },
+            {
+              "in": "nextRedirectUrl",
+              "kind": "throw",
+              "line": 31
+            },
+            {
+              "in": "get",
+              "kind": "catch",
+              "line": 45
+            },
+            {
+              "in": "get",
+              "kind": "catch",
+              "line": 58
             },
             {
               "in": "downloadToFile",
               "kind": "catch",
-              "line": 102
+              "line": 92
             },
             {
               "in": "downloadToFile",
               "kind": "catch",
               "line": 106
+            },
+            {
+              "in": "downloadToFile",
+              "kind": "catch",
+              "line": 134
+            },
+            {
+              "in": "downloadToFile",
+              "kind": "catch",
+              "line": 140
+            },
+            {
+              "in": "downloadToFile",
+              "kind": "catch",
+              "line": 144
             }
           ],
-          "hash": "399a3fd0bf883da4897ddfb260a2f8d017a54fd87260bffa0a1b0d9d694cf491",
-          "path": "src/github.js"
+          "hash": "16c660b12b790bf8ead0b9d642509b7bc633f67a6bdd4d54b3cdfd5b9fa486ba",
+          "importsFiles": [
+            "src/config.js"
+          ],
+          "path": "src/github.js",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 154,
+                  "name": "assertSafeSegment",
+                  "target": {
+                    "file": "src/config.js"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "releaseAssetUrl"
+            }
+          ]
         },
         {
           "entry": "launch",
@@ -645,32 +890,33 @@
             {
               "in": "ensureBinary",
               "kind": "throw",
-              "line": 72
+              "line": 74
             },
             {
               "in": "ensureBinary",
               "kind": "throw",
-              "line": 87
+              "line": 89
             },
             {
               "in": "ensureBinary",
               "kind": "catch",
-              "line": 104
-            },
-            {
-              "in": "ensureBinary",
-              "kind": "catch",
-              "line": 105
-            },
-            {
-              "in": "ensureBinary",
-              "kind": "throw",
               "line": 106
+            },
+            {
+              "in": "ensureBinary",
+              "kind": "catch",
+              "line": 107
+            },
+            {
+              "in": "ensureBinary",
+              "kind": "throw",
+              "line": 108
             }
           ],
-          "hash": "5bea73e9fdbe2ee448d5517ccc66e2b956ba8b825df1699587dddd82be343f05",
+          "hash": "39cc2b31ce73c6166da8cb4358c85339b7cd8fecb8d7878818704cbc6df36f2c",
           "importsFiles": [
             "src/cache.js",
+            "src/config.js",
             "src/github.js",
             "src/lock.js",
             "src/log.js",
@@ -683,105 +929,112 @@
             {
               "calls": [
                 {
-                  "line": 41,
+                  "line": 42,
+                  "name": "validateConfig",
+                  "target": {
+                    "file": "src/config.js"
+                  }
+                },
+                {
+                  "line": 43,
                   "name": "setQuiet",
                   "target": {
                     "file": "src/log.js"
                   }
                 },
                 {
-                  "line": 43,
+                  "line": 45,
                   "name": "resolveTarget",
                   "target": {
                     "file": "src/platform.js"
                   }
                 },
                 {
-                  "line": 48,
+                  "line": 50,
                   "name": "toolCacheDir",
                   "target": {
                     "file": "src/cache.js"
                   }
                 },
                 {
-                  "line": 49,
+                  "line": 51,
                   "name": "ensureDir",
                   "target": {
                     "file": "src/cache.js"
                   }
                 },
                 {
-                  "line": 59,
+                  "line": 61,
                   "name": "acquireLock",
                   "target": {
                     "file": "src/lock.js"
                   }
                 },
                 {
-                  "line": 67,
+                  "line": 69,
                   "name": "releaseAssetUrl",
                   "target": {
                     "file": "src/github.js"
                   }
                 },
                 {
-                  "line": 68,
+                  "line": 70,
                   "name": "info",
                   "target": {
                     "file": "src/log.js"
                   }
                 },
                 {
-                  "line": 70,
+                  "line": 72,
                   "name": "get",
                   "target": {
                     "file": "src/github.js"
                   }
                 },
                 {
-                  "line": 80,
+                  "line": 82,
                   "name": "parseChecksumsTxt",
                   "target": {
                     "file": "src/verify.js"
                   }
                 },
                 {
-                  "line": 96,
+                  "line": 98,
                   "name": "releaseAssetUrl",
                   "target": {
                     "file": "src/github.js"
                   }
                 },
                 {
-                  "line": 97,
+                  "line": 99,
                   "name": "info",
                   "target": {
                     "file": "src/log.js"
                   }
                 },
                 {
-                  "line": 98,
+                  "line": 100,
                   "name": "downloadToFile",
                   "target": {
                     "file": "src/github.js"
                   }
                 },
                 {
-                  "line": 101,
+                  "line": 103,
                   "name": "info",
                   "target": {
                     "file": "src/log.js"
                   }
                 },
                 {
-                  "line": 103,
+                  "line": 105,
                   "name": "verifySha256",
                   "target": {
                     "file": "src/verify.js"
                   }
                 },
                 {
-                  "line": 114,
+                  "line": 116,
                   "name": "info",
                   "target": {
                     "file": "src/log.js"
@@ -796,7 +1049,15 @@
             {
               "calls": [
                 {
-                  "line": 41,
+                  "line": 42,
+                  "name": "validateConfig",
+                  "target": {
+                    "file": "src/config.js"
+                  },
+                  "via": "ensureBinary"
+                },
+                {
+                  "line": 43,
                   "name": "setQuiet",
                   "target": {
                     "file": "src/log.js"
@@ -804,7 +1065,7 @@
                   "via": "ensureBinary"
                 },
                 {
-                  "line": 43,
+                  "line": 45,
                   "name": "resolveTarget",
                   "target": {
                     "file": "src/platform.js"
@@ -812,7 +1073,16 @@
                   "via": "ensureBinary"
                 },
                 {
-                  "line": 48,
+                  "inner": [
+                    {
+                      "line": 37,
+                      "name": "assertSafeSegment",
+                      "target": {
+                        "file": "src/config.js"
+                      }
+                    }
+                  ],
+                  "line": 50,
                   "name": "toolCacheDir",
                   "target": {
                     "file": "src/cache.js"
@@ -820,7 +1090,7 @@
                   "via": "ensureBinary"
                 },
                 {
-                  "line": 49,
+                  "line": 51,
                   "name": "ensureDir",
                   "target": {
                     "file": "src/cache.js"
@@ -828,7 +1098,16 @@
                   "via": "ensureBinary"
                 },
                 {
-                  "line": 59,
+                  "inner": [
+                    {
+                      "line": 17,
+                      "name": "assertSafeSegment",
+                      "target": {
+                        "file": "src/config.js"
+                      }
+                    }
+                  ],
+                  "line": 61,
                   "name": "acquireLock",
                   "target": {
                     "file": "src/lock.js"
@@ -836,7 +1115,16 @@
                   "via": "ensureBinary"
                 },
                 {
-                  "line": 67,
+                  "inner": [
+                    {
+                      "line": 154,
+                      "name": "assertSafeSegment",
+                      "target": {
+                        "file": "src/config.js"
+                      }
+                    }
+                  ],
+                  "line": 69,
                   "name": "releaseAssetUrl",
                   "target": {
                     "file": "src/github.js"
@@ -844,7 +1132,7 @@
                   "via": "ensureBinary"
                 },
                 {
-                  "line": 68,
+                  "line": 70,
                   "name": "info",
                   "target": {
                     "file": "src/log.js"
@@ -852,7 +1140,7 @@
                   "via": "ensureBinary"
                 },
                 {
-                  "line": 70,
+                  "line": 72,
                   "name": "get",
                   "target": {
                     "file": "src/github.js"
@@ -860,7 +1148,7 @@
                   "via": "ensureBinary"
                 },
                 {
-                  "line": 80,
+                  "line": 82,
                   "name": "parseChecksumsTxt",
                   "target": {
                     "file": "src/verify.js"
@@ -868,7 +1156,16 @@
                   "via": "ensureBinary"
                 },
                 {
-                  "line": 96,
+                  "inner": [
+                    {
+                      "line": 154,
+                      "name": "assertSafeSegment",
+                      "target": {
+                        "file": "src/config.js"
+                      }
+                    }
+                  ],
+                  "line": 98,
                   "name": "releaseAssetUrl",
                   "target": {
                     "file": "src/github.js"
@@ -876,7 +1173,7 @@
                   "via": "ensureBinary"
                 },
                 {
-                  "line": 97,
+                  "line": 99,
                   "name": "info",
                   "target": {
                     "file": "src/log.js"
@@ -884,7 +1181,7 @@
                   "via": "ensureBinary"
                 },
                 {
-                  "line": 98,
+                  "line": 100,
                   "name": "downloadToFile",
                   "target": {
                     "file": "src/github.js"
@@ -892,7 +1189,7 @@
                   "via": "ensureBinary"
                 },
                 {
-                  "line": 101,
+                  "line": 103,
                   "name": "info",
                   "target": {
                     "file": "src/log.js"
@@ -900,7 +1197,7 @@
                   "via": "ensureBinary"
                 },
                 {
-                  "line": 103,
+                  "line": 105,
                   "name": "verifySha256",
                   "target": {
                     "file": "src/verify.js"
@@ -908,7 +1205,7 @@
                   "via": "ensureBinary"
                 },
                 {
-                  "line": 114,
+                  "line": 116,
                   "name": "info",
                   "target": {
                     "file": "src/log.js"
@@ -916,7 +1213,7 @@
                   "via": "ensureBinary"
                 },
                 {
-                  "line": 127,
+                  "line": 129,
                   "name": "runBinary",
                   "target": {
                     "file": "src/run.js"
@@ -931,14 +1228,21 @@
             {
               "calls": [
                 {
-                  "line": 137,
+                  "line": 138,
                   "name": "toolCacheDir",
                   "target": {
                     "file": "src/cache.js"
                   }
                 },
                 {
-                  "line": 139,
+                  "line": 140,
+                  "name": "toolCacheRoot",
+                  "target": {
+                    "file": "src/cache.js"
+                  }
+                },
+                {
+                  "line": 142,
                   "name": "defaultCacheDir",
                   "target": {
                     "file": "src/cache.js"
@@ -961,6 +1265,13 @@
                 },
                 {
                   "line": 154,
+                  "name": "toolCacheRoot",
+                  "target": {
+                    "file": "src/cache.js"
+                  }
+                },
+                {
+                  "line": 156,
                   "name": "defaultCacheDir",
                   "target": {
                     "file": "src/cache.js"
@@ -975,6 +1286,8 @@
           ]
         },
         {
+          "entry": "acquireLock",
+          "entryRule": 4,
           "exports": [
             "acquireLock"
           ],
@@ -982,36 +1295,56 @@
             {
               "in": "acquireLock",
               "kind": "catch",
-              "line": 28
-            },
-            {
-              "in": "acquireLock",
-              "kind": "catch",
               "line": 30
             },
             {
               "in": "acquireLock",
-              "kind": "throw",
-              "line": 31
-            },
-            {
-              "in": "acquireLock",
               "kind": "catch",
-              "line": 38
-            },
-            {
-              "in": "acquireLock",
-              "kind": "catch",
-              "line": 41
+              "line": 32
             },
             {
               "in": "acquireLock",
               "kind": "throw",
-              "line": 48
+              "line": 33
+            },
+            {
+              "in": "acquireLock",
+              "kind": "catch",
+              "line": 40
+            },
+            {
+              "in": "acquireLock",
+              "kind": "catch",
+              "line": 43
+            },
+            {
+              "in": "acquireLock",
+              "kind": "throw",
+              "line": 50
             }
           ],
-          "hash": "b93e37e6bd6d5056458f3e37019afefc5245474c828e26afc697deb3751e656e",
-          "path": "src/lock.js"
+          "hash": "816208cc1e727d9a2d5b08aa45592f48cffa63fddbccae476d76f41492effb8a",
+          "importsFiles": [
+            "src/config.js"
+          ],
+          "path": "src/lock.js",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 17,
+                  "name": "assertSafeSegment",
+                  "target": {
+                    "file": "src/config.js"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "acquireLock"
+            }
+          ]
         },
         {
           "exports": [
@@ -1061,10 +1394,15 @@
             {
               "in": "verifySha256",
               "kind": "throw",
-              "line": 42
+              "line": 53
+            },
+            {
+              "in": "verifySha256",
+              "kind": "throw",
+              "line": 57
             }
           ],
-          "hash": "939b2bc6ea4a3f97e22c256cf1dddfe88db1582cdff8f4cb5800dfbad4bc7aaa",
+          "hash": "df68dfbb2e51b9b64c7a9f82f0e0193c86f1f355f350203751b7a2ecf6534995",
           "path": "src/verify.js"
         }
       ],
@@ -1076,20 +1414,20 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 5,
+          "reads": 3,
           "where": [
             "caller"
           ],
           "writes": 4
         }
       ],
-      "outsideReads": 5,
+      "outsideReads": 3,
       "outsideWrites": 4,
       "role": "code",
       "testRunners": [
         "node --test"
       ],
-      "testedBy": 1,
+      "testedBy": 2,
       "unresolvedSites": 0
     },
     {
@@ -1101,17 +1439,63 @@
       "externals": 0,
       "files": [
         {
-          "hash": "21ffeb176a2862be962e153b1c16fe54f9b90b558d3b098137d9eb6593c1d447",
+          "hash": "cbdd76ecb0c088222596350f4c4491d8c898df44344070bfa90e2860f33580f7",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/config.js",
+            "src/cache.js",
+            "src/verify.js",
+            "src/github.js",
+            "src/lock.js",
+            "src/index.js"
+          ],
+          "importsFiles": [
+            "src/cache.js",
+            "src/config.js",
+            "src/github.js",
+            "src/index.js",
+            "src/lock.js",
+            "src/verify.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/fast-check"
+            }
+          ],
+          "path": "test/fuzz/fuzz.property.test.js",
+          "spawns": [
+            "bin/mcptoolshop-launch.js"
+          ],
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a",
+          "path": "test/fuzz/package.json"
+        },
+        {
+          "hash": "5cb5500691bad30b3acc79004b895ef3b47b6f41914267c588181f694630c672",
           "importOrder": [
             "src/verify.js",
             "src/platform.js",
             "src/cache.js",
-            "src/lock.js",
-            "src/github.js"
+            "src/lock.js"
           ],
           "importsFiles": [
             "src/cache.js",
-            "src/github.js",
             "src/lock.js",
             "src/platform.js",
             "src/verify.js"
@@ -1257,8 +1641,16 @@
   ],
   "doors": [
     {
-      "checksCount": 0,
+      "checksCount": 5,
       "commands": [
+        {
+          "dir": "",
+          "job": "test",
+          "programs": [
+            "npm"
+          ],
+          "step": "Install dependencies"
+        },
         {
           "dir": "",
           "job": "test",
@@ -1273,7 +1665,15 @@
           "programs": [
             "npm"
           ],
-          "step": "3"
+          "step": "Lint (zero warnings)"
+        },
+        {
+          "dir": "",
+          "job": "test",
+          "programs": [
+            "npm"
+          ],
+          "step": "5"
         },
         {
           "dir": "",
@@ -1289,7 +1689,7 @@
           "programs": [
             "node"
           ],
-          "step": "7"
+          "step": "9"
         },
         {
           "dir": "",
@@ -1297,7 +1697,31 @@
           "programs": [
             "node"
           ],
-          "step": "8"
+          "step": "10"
+        },
+        {
+          "dir": "",
+          "job": "audit",
+          "programs": [
+            "npm"
+          ],
+          "step": "Audit root dependencies"
+        },
+        {
+          "dir": "site",
+          "job": "audit",
+          "programs": [
+            "npm"
+          ],
+          "step": "Audit site dependencies"
+        },
+        {
+          "dir": "examples/backpropagate",
+          "job": "audit",
+          "programs": [
+            "npm"
+          ],
+          "step": "Audit backpropagate example dependencies"
         }
       ],
       "elsewhere": [],
@@ -1338,6 +1762,35 @@
         },
         {
           "basis": "declared",
+          "name": "audit",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
           "name": "codecov",
           "runsOn": [
             {
@@ -1363,41 +1816,107 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "backpropagate",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "bin",
           "depth": 0,
           "files": 1
         },
         {
-          "boundary": "test",
+          "boundary": "root",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "sovereignty",
           "depth": 0,
           "files": 1
         },
         {
           "boundary": "src",
-          "depth": 1,
-          "enters": {
-            "file": "src/index.js",
-            "from": "bin/mcptoolshop-launch.js"
-          },
-          "files": 8
+          "depth": 0,
+          "files": 9
+        },
+        {
+          "boundary": "test",
+          "depth": 0,
+          "files": 2
+        },
+        {
+          "boundary": "xrpl-camp",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "xrpl-lab",
+          "depth": 0,
+          "files": 1
         }
       ],
       "readers": [],
       "runs": [
+        {
+          "directory": true,
+          "job": "test",
+          "matched": true,
+          "path": "bin/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
         {
           "job": "test",
           "path": "bin/mcptoolshop-launch.js",
           "runKind": "executes"
         },
         {
+          "job": "test",
+          "matched": true,
+          "path": "eslint.config.mjs",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
+        {
+          "directory": true,
+          "job": "test",
+          "matched": true,
+          "path": "examples/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
+        {
+          "directory": true,
+          "job": "test",
+          "matched": true,
+          "path": "src/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
+        {
           "directory": true,
           "job": "test",
           "matched": true,
           "path": "test/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
+        {
+          "directory": true,
+          "job": "test",
+          "matched": true,
+          "path": "test/fuzz/",
+          "runKind": "executes"
+        },
+        {
+          "job": "test",
+          "matched": true,
+          "path": "test/launcher.test.js",
           "runKind": "executes"
         }
       ],
-      "runsCount": 2,
+      "runsCount": 8,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -1413,11 +1932,11 @@
       "tests": [
         {
           "coverage": true,
-          "files": 1,
+          "files": 2,
           "job": "test",
           "junit": true,
           "runner": "node --test",
-          "step": "3",
+          "step": "5",
           "through": [
             "npm test"
           ]
@@ -1425,27 +1944,24 @@
       ],
       "triggers": [
         {
-          "event": "pull_request",
-          "paths": [
-            ".github/workflows/**",
-            "atlas/**",
-            "bin/**",
-            "codecov.yml",
-            "package.json",
-            "site/astro.config.mjs",
-            "site/package-lock.json",
-            "site/package.json",
-            "src/**",
-            "test/**"
-          ]
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request"
         },
         {
+          "branches": [
+            "main"
+          ],
           "event": "push",
           "paths": [
             ".github/workflows/**",
             "atlas/**",
             "bin/**",
             "codecov.yml",
+            "eslint.config.mjs",
+            "examples/**",
+            "package-lock.json",
             "package.json",
             "site/astro.config.mjs",
             "site/package-lock.json",
@@ -1780,23 +2296,21 @@
       "usesWorkflowToken": false
     },
     {
-      "checksCount": 0,
+      "checksCount": 5,
       "commands": [
         {
           "dir": "",
-          "job": "release",
+          "job": "build",
           "programs": [
             "echo",
-            "mkdir",
-            "npm",
-            "popd",
-            "pushd"
+            "node",
+            "npm"
           ],
-          "step": "Install npm >=11.5 in a sandbox for OIDC trusted-publishing auth"
+          "step": "Verify bundled npm supports OIDC trusted publishing (>= 11.5.0)"
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "build",
           "programs": [
             "echo"
           ],
@@ -1804,7 +2318,7 @@
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "build",
           "programs": [
             "echo",
             "node"
@@ -1813,24 +2327,39 @@
         },
         {
           "dir": "",
-          "job": "release",
-          "programs": [
-            "echo",
-            "npm"
-          ],
-          "step": "Install dependencies (lockfile-aware)"
-        },
-        {
-          "dir": "",
-          "job": "release",
+          "job": "build",
           "programs": [
             "npm"
           ],
-          "step": "Verify (repo's own contract — test suite)"
+          "step": "Install dependencies (locked)"
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "build",
+          "programs": [
+            "npm"
+          ],
+          "step": "Dependency audit"
+        },
+        {
+          "dir": "",
+          "job": "build",
+          "programs": [
+            "npm"
+          ],
+          "step": "Lint (zero warnings)"
+        },
+        {
+          "dir": "",
+          "job": "build",
+          "programs": [
+            "npm"
+          ],
+          "step": "Verify (repo contract — unit + fuzz test suite)"
+        },
+        {
+          "dir": "",
+          "job": "build",
           "programs": [
             "npm"
           ],
@@ -1838,28 +2367,77 @@
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "build",
           "programs": [
+            "ls",
+            "mkdir",
+            "npm"
+          ],
+          "step": "Pack release tarball"
+        },
+        {
+          "dir": "",
+          "job": "build",
+          "programs": [
+            "node"
+          ],
+          "step": "Extract CHANGELOG section for release notes"
+        },
+        {
+          "dir": "",
+          "job": "stage-draft",
+          "programs": [
+            "cat",
+            "popd",
+            "pushd",
+            "sha256sum"
+          ],
+          "step": "Generate SHA-256 checksums"
+        },
+        {
+          "dir": "",
+          "job": "stage-draft",
+          "programs": [
+            "cosign",
+            "ls"
+          ],
+          "step": "Sign release artifacts (.sigstore.json)"
+        },
+        {
+          "dir": "",
+          "job": "stage-draft",
+          "programs": [
+            "1",
+            "echo",
+            "gh"
+          ],
+          "step": "Stage signed assets onto draft GitHub Release"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
+          "programs": [
+            "sed"
+          ],
+          "step": "Strip _authToken from npmrc so OIDC can exchange"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
+          "programs": [
+            "1",
+            "echo",
             "npm"
           ],
           "step": "Publish to npm with provenance (OIDC trusted publisher, no token)"
         },
         {
           "dir": "",
-          "job": "release",
-          "programs": [
-            "awk",
-            "echo"
-          ],
-          "step": "Extract CHANGELOG section for the release notes"
-        },
-        {
-          "dir": "",
-          "job": "release",
+          "job": "publish-release",
           "programs": [
             "gh"
           ],
-          "step": "Create GitHub Release"
+          "step": "Publish immutable GitHub Release"
         }
       ],
       "elsewhere": [],
@@ -1867,7 +2445,7 @@
       "jobs": [
         {
           "basis": "declared",
-          "name": "release",
+          "name": "build",
           "runsOn": [
             {
               "labels": [
@@ -1884,13 +2462,74 @@
             {
               "ranges": [
                 {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "26.14.0",
+                  "range": "26.14.0"
                 }
               ],
               "step": "1",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "26.14.0"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "stage-draft",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "publish-npm",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "26.14.0",
+                  "range": "26.14.0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "26.14.0"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "publish-release",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
             }
           ]
         }
@@ -1898,51 +2537,128 @@
       "landings": [],
       "mentions": [
         {
-          "job": "release",
+          "job": "build",
           "path": "CHANGELOG.md"
         },
         {
-          "job": "release",
+          "job": "build",
           "path": "package.json"
         }
       ],
       "name": "Release",
       "permissions": [
+        "attestations:write",
+        "contents:read",
         "contents:write",
         "id-token:write"
       ],
       "pushes": false,
       "reach": [
         {
-          "boundary": "test",
+          "boundary": "backpropagate",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "bin",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "root",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "sovereignty",
           "depth": 0,
           "files": 1
         },
         {
           "boundary": "src",
-          "depth": 1,
-          "enters": {
-            "file": "src/verify.js",
-            "from": "test/launcher.test.js"
-          },
-          "files": 5
+          "depth": 0,
+          "files": 9
+        },
+        {
+          "boundary": "test",
+          "depth": 0,
+          "files": 2
+        },
+        {
+          "boundary": "xrpl-camp",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "xrpl-lab",
+          "depth": 0,
+          "files": 1
         }
       ],
       "readers": [],
       "runs": [
         {
           "directory": true,
-          "job": "release",
+          "job": "build",
+          "matched": true,
+          "path": "bin/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
+        {
+          "job": "build",
+          "matched": true,
+          "path": "eslint.config.mjs",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
+        {
+          "directory": true,
+          "job": "build",
+          "matched": true,
+          "path": "examples/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
+        {
+          "directory": true,
+          "job": "build",
+          "matched": true,
+          "path": "src/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
+        {
+          "directory": true,
+          "job": "build",
           "matched": true,
           "path": "test/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
+        {
+          "directory": true,
+          "job": "build",
+          "matched": true,
+          "path": "test/fuzz/",
+          "runKind": "executes"
+        },
+        {
+          "job": "build",
+          "matched": true,
+          "path": "test/launcher.test.js",
           "runKind": "executes"
         }
       ],
-      "runsCount": 1,
+      "runsCount": 7,
       "secrets": [
         "GITHUB_TOKEN"
       ],
       "sends": {
+        "assets": [
+          "file:release-assets/*",
+          "files"
+        ],
         "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
@@ -1964,12 +2680,13 @@
       "stages": [],
       "tests": [
         {
-          "files": 1,
-          "job": "release",
+          "files": 2,
+          "job": "build",
           "runner": "node --test",
-          "step": "Verify (repo's own contract — test suite)",
+          "step": "Verify (repo contract — unit + fuzz test suite)",
           "through": [
-            "npm run verify"
+            "npm run verify",
+            "npm test"
           ]
         }
       ],
@@ -1984,16 +2701,13 @@
           "event": "workflow_dispatch"
         }
       ],
-      "unresolvedExpressions": [
-        {
-          "adds": "words",
-          "job": "release",
-          "step": "Verify tag matches package.json version"
-        }
-      ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
-        "actions/setup-node"
+        "actions/download-artifact",
+        "actions/setup-node",
+        "actions/upload-artifact",
+        "sigstore/cosign-installer"
       ],
       "usesWorkflowToken": true
     },
@@ -2250,7 +2964,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 8
+          "files": 9
         }
       ],
       "readers": [],
@@ -2301,7 +3015,7 @@
             "file": "src/index.js",
             "from": "bin/mcptoolshop-launch.js"
           },
-          "files": 8
+          "files": 9
         }
       ],
       "readers": [],
@@ -2342,10 +3056,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "4be849e83fe040f3a84fee7c42d499d2627b3fd6",
-    "tracked": 65
+    "commit": "fb8385c78613fa1937e0d419ada939227f0298ee",
+    "tracked": 72
   },
   "landings": [
     {
@@ -2366,6 +3080,17 @@
           "confidence": "text"
         },
         {
+          "by": "package-lock.json",
+          "call": "literal",
+          "confidence": "text"
+        },
+        {
+          "by": "test/fuzz/fuzz.property.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "test/launcher.test.js",
           "call": "literal",
           "confidence": "ast",
@@ -2373,6 +3098,17 @@
         }
       ],
       "target": "bin/mcptoolshop-launch.js",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "eslint.config.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "eslint.config.mjs",
       "writers": []
     },
     {
@@ -2537,8 +3273,8 @@
     {
       "name": "@mcptoolshop/backpropagate",
       "path": "examples/backpropagate/package.json",
-      "role": "other",
-      "roleFrom": "no workspace lists it and no install step Atlas reads runs in its directory",
+      "role": "installed",
+      "roleFrom": "door CI, job audit, step Audit backpropagate example dependencies: npm ci in examples/backpropagate",
       "version": "1.0.5"
     },
     {
@@ -2567,15 +3303,20 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.2.0"
+      "version": "1.2.1"
     },
     {
       "name": "site",
       "path": "site/package.json",
       "private": true,
       "role": "installed",
-      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "roleFrom": "door CI, job audit, step Audit site dependencies: npm ci in site",
       "version": "0.0.1"
+    },
+    {
+      "path": "test/fuzz/package.json",
+      "role": "other",
+      "roleFrom": "no workspace lists it and no install step Atlas reads runs in its directory"
     }
   ],
   "overlaps": [],
@@ -2597,7 +3338,7 @@
       "name": "@mcptoolshop/npm-launcher",
       "purl": "pkg:npm/%40mcptoolshop/npm-launcher",
       "range": "^1.0.0",
-      "unknown": "no lockfile",
+      "unknown": "package-lock.json does not install examples/sovereignty",
       "version": null
     },
     {
@@ -2607,7 +3348,7 @@
       "name": "@mcptoolshop/npm-launcher",
       "purl": "pkg:npm/%40mcptoolshop/npm-launcher",
       "range": "^1.0.0",
-      "unknown": "no lockfile",
+      "unknown": "package-lock.json does not install examples/xrpl-camp",
       "version": null
     },
     {
@@ -2617,8 +3358,48 @@
       "name": "@mcptoolshop/npm-launcher",
       "purl": "pkg:npm/%40mcptoolshop/npm-launcher",
       "range": "^1.0.0",
-      "unknown": "no lockfile",
+      "unknown": "package-lock.json does not install examples/xrpl-lab",
       "version": null
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@eslint/js",
+      "purl": "pkg:npm/%40eslint/js",
+      "range": "^10.0.1",
+      "version": "10.0.1",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "eslint",
+      "purl": "pkg:npm/eslint",
+      "range": "^10.16.0",
+      "version": "10.16.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "globals",
+      "purl": "pkg:npm/globals",
+      "range": "^17.15.0",
+      "version": "17.15.0",
+      "versionFrom": "package-lock.json"
     },
     {
       "field": "dependencies",
@@ -2726,16 +3507,11 @@
       "name": "@mcptoolshop/npm-launcher",
       "purl": "pkg:npm/%40mcptoolshop/npm-launcher",
       "repository": "https://github.com/mcp-tool-shop-org/npm-launcher",
-      "version": "1.2.0"
+      "version": "1.2.1"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 2,
-  "unassigned": [
-    {
-      "hash": "86b7384929d6c16ab06c6b605a633ad9d53abd2401d3333010a718e041e70759",
-      "path": "examples/ci/release-binaries.yml"
-    }
-  ]
+  "testFiles": 4,
+  "unassigned": []
 }

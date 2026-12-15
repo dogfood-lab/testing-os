@@ -10,8 +10,9 @@
   ],
   "breaks": [
     {
-      "doors": 2,
+      "doors": 5,
       "importedBy": [
+        "fuzz",
         "runforge"
       ],
       "importedByTests": [],
@@ -20,14 +21,23 @@
       "partLabel": "runforge-core"
     },
     {
-      "doors": 2,
+      "doors": 5,
       "importedBy": [
+        "fuzz",
         "runforge-core"
       ],
       "importedByTests": [],
       "kind": "part",
       "name": "workbench",
       "partLabel": "workbench"
+    },
+    {
+      "doors": 3,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "fuzz",
+      "partLabel": "fuzz"
     },
     {
       "doors": 2,
@@ -40,39 +50,47 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
       "changed": 1,
       "moved": 0,
-      "parts": 2,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 17 * * 2`), Tuesday at 17:29 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added and 1 changed content, across 2 parts.",
+        "sentence": "Nothing structural changed since 2026-12-07; 1 file changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "8b6dfb728b970160822e4db49c7e7e393974060a",
-      "generatedAt": "2026-12-05T20:03:40.190Z"
+      "commit": "140f587989ac5e8ed7193e420de860bf7026331a",
+      "generatedAt": "2026-12-07T20:55:33.325Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
       "a": "crates/runforge-core/src/bench.rs",
       "b": "crates/runforge-core/tests/bench.rs",
       "either": 7,
+      "partLabels": [
+        "runforge-core",
+        "runforge-core"
+      ],
+      "parts": [
+        "runforge-core",
+        "runforge-core"
+      ],
+      "relation": "inside",
+      "shared": 6
+    },
+    {
+      "a": "crates/runforge-core/src/lib.rs",
+      "b": "crates/runforge-core/src/report.rs",
+      "either": 10,
       "partLabels": [
         "runforge-core",
         "runforge-core"
@@ -101,23 +119,8 @@
     },
     {
       "a": "crates/runforge-core/src/lib.rs",
-      "b": "crates/runforge-core/src/report.rs",
-      "either": 9,
-      "partLabels": [
-        "runforge-core",
-        "runforge-core"
-      ],
-      "parts": [
-        "runforge-core",
-        "runforge-core"
-      ],
-      "relation": "inside",
-      "shared": 5
-    },
-    {
-      "a": "crates/runforge-core/src/lib.rs",
       "b": "crates/runforge-core/src/session.rs",
-      "either": 11,
+      "either": 12,
       "partLabels": [
         "runforge-core",
         "runforge-core"
@@ -131,28 +134,28 @@
     },
     {
       "a": "crates/runforge-core/src/lib.rs",
-      "b": "crates/runforge-core/tests/bench.rs",
-      "either": 10,
+      "b": "crates/runforge/src/instrument.rs",
+      "either": 12,
       "partLabels": [
         "runforge-core",
-        "runforge-core"
+        "runforge"
       ],
       "parts": [
         "runforge-core",
-        "runforge-core"
+        "runforge"
       ],
-      "relation": "inside",
-      "shared": 5
+      "relation": "b-imports-a",
+      "shared": 6
     }
   ],
   "changesTogetherNote": [
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "140f587989ac5e8ed7193e420de860bf7026331a",
+  "commit": "0e295813257207cc0d393b88682df8749bdcbd8e",
   "defaultBranch": "main",
-  "derived": "11 parts, mostly Rust (35 files), CSS (2), PowerShell (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 4 doors; CI and runforge each reach 3 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. runforge is a command built from crates/runforge (nothing ships it).",
+  "derived": "12 parts, mostly Rust (40 files), CSS (2), PowerShell (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 7 doors; CI, formula_expr, history_json, runforge and wording_fence each reach 3 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. formula_expr, history_json, runforge and wording_fence are commands built from crates/runforge and fuzz (nothing ships them).",
   "doors": [
     {
       "checks": [
@@ -175,12 +178,12 @@
         {
           "boundary": "runforge-core",
           "depth": 0,
-          "files": 18
+          "files": 19
         },
         {
           "boundary": "workbench",
           "depth": 0,
-          "files": 10
+          "files": 11
         }
       ],
       "runs": [
@@ -203,14 +206,14 @@
         "crates/workbench/tests/"
       ],
       "runsCount": 17,
-      "runsMore": 18,
+      "runsMore": 20,
       "sends": [
         "uploads coverage to Codecov"
       ],
       "stages": [],
       "triggers": [
-        "on a pull request touching 6 paths",
-        "on a push to main touching 6 paths",
+        "on a pull request touching 8 paths",
+        "on a push to main touching 8 paths",
         "or by hand"
       ]
     },
@@ -269,6 +272,82 @@
       ]
     },
     {
+      "builtFrom": "fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "fuzz/Cargo.toml",
+      "id": "fuzz/Cargo.toml#formula_expr",
+      "kind": "command",
+      "landings": [],
+      "name": "formula_expr",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "runforge-core",
+          "depth": 1,
+          "files": 14
+        },
+        {
+          "boundary": "workbench",
+          "depth": 1,
+          "files": 8
+        }
+      ],
+      "runs": [
+        "fuzz/fuzz_targets/formula_expr.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "fuzz/Cargo.toml",
+      "id": "fuzz/Cargo.toml#history_json",
+      "kind": "command",
+      "landings": [],
+      "name": "history_json",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "runforge-core",
+          "depth": 1,
+          "files": 14
+        },
+        {
+          "boundary": "workbench",
+          "depth": 2,
+          "files": 8
+        }
+      ],
+      "runs": [
+        "fuzz/fuzz_targets/history_json.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
       "builtFrom": "crates/runforge",
       "checks": [],
       "checksCount": 0,
@@ -298,6 +377,44 @@
       ],
       "runs": [
         "crates/runforge/src/main.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "fuzz/Cargo.toml",
+      "id": "fuzz/Cargo.toml#wording_fence",
+      "kind": "command",
+      "landings": [],
+      "name": "wording_fence",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "runforge-core",
+          "depth": 1,
+          "files": 14
+        },
+        {
+          "boundary": "workbench",
+          "depth": 1,
+          "files": 8
+        }
+      ],
+      "runs": [
+        "fuzz/fuzz_targets/wording_fence.rs"
       ],
       "runsCount": 1,
       "runsMore": 0,
@@ -390,6 +507,16 @@
   ],
   "edges": [
     {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "runforge-core"
+    },
+    {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "workbench"
+    },
+    {
       "from": "runforge",
       "fromTests": false,
       "to": "runforge-core"
@@ -400,9 +527,9 @@
       "to": "workbench"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T18:59:53.598Z",
+  "generatedAt": "2026-12-15T01:12:14.348Z",
   "limits": [
     "3 writes and 1 read use paths built at run time and are not named here.",
     "5 writes and 6 reads go to a path their caller passes, not to this repository.",
@@ -413,6 +540,7 @@
     ".cargo": ".cargo",
     ".github": ".github",
     "docs": "docs",
+    "fuzz": "fuzz",
     "packaging": "packaging",
     "root": "the repository root",
     "runforge": "runforge",
@@ -422,13 +550,13 @@
     "site": "the site",
     "workbench": "workbench"
   },
-  "parts": 11,
+  "parts": 12,
   "readers": [],
   "repo": "mcp-tool-shop-org/runforge",
   "sequences": [],
-  "startDoor": "crates/runforge/Cargo.toml#runforge",
+  "startDoor": "fuzz/Cargo.toml#formula_expr",
   "startHere": [
-    "crates/runforge/src/main.rs",
+    "fuzz/fuzz_targets/formula_expr.rs",
     "crates/runforge-core/src/lib.rs",
     "crates/workbench/src/lib.rs",
     "crates/workbench/src/bench.rs",
@@ -436,16 +564,17 @@
     "crates/workbench/src/testing.rs",
     "crates/workbench/src/expr.rs"
   ],
-  "startReason": "This path follows runforge (a command built from crates/runforge, which nothing ships) from its entry, since CI runs only tests, scripts that import no code here and checks.",
+  "startReason": "This path follows formula_expr (a command built from fuzz, which nothing ships) from its entry, since CI runs only tests, scripts that import no code here and checks.",
   "summary": "A Windows instrument for fine-tuning runs: it draws every stored sample from a folder of run records, writes a report, and gives a local model a workbench. A Rust core library and a workbench crate shared with ScalarScope, with an egui desktop app on top.",
   "summaryFrom": "person",
-  "testFiles": 21,
+  "testFiles": 23,
   "testedBy": {
+    "fuzz": 0,
     "runforge": 5,
-    "runforge-core": 10,
-    "workbench": 9
+    "runforge-core": 11,
+    "workbench": 11
   },
-  "testedCodeParts": 3,
+  "testedCodeParts": 4,
   "testedInside": [
     "runforge"
   ],
@@ -457,7 +586,13 @@
   "unreadCodeUses": "scripts holds only PowerShell files, which this map does not read, so what uses it cannot be seen.",
   "unreadFiles": 0,
   "unreadNote": [],
-  "untested": [],
+  "untested": [
+    {
+      "part": "fuzz",
+      "partLabel": "fuzz",
+      "testedBy": 0
+    }
+  ],
   "untestedNote": [
     "runforge is tested only by the unit tests in its own files.",
     "scripts holds only PowerShell files, which this map does not read, so whether a test touches it cannot be seen."

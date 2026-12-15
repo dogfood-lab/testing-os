@@ -75,7 +75,8 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
-          "mcp-server"
+          "mcp-server",
+          "scripts"
         ]
       },
       "cohesion": null,
@@ -83,7 +84,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "core",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 4,
       "rebaseline": null
     },
     {
@@ -114,8 +115,24 @@
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
       "name": "mcp-server",
-      "qualifyingSourceCommits": 3,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     },
     {
@@ -147,7 +164,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -163,7 +180,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     },
     {
@@ -195,7 +212,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     },
     {
@@ -222,6 +239,7 @@
         "importsAndCoChanges": [],
         "importsOnly": [
           "backend-python",
+          "fuzz",
           "tests"
         ]
       },
@@ -230,7 +248,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "voice_soundboard",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     }
   ],
@@ -238,13 +256,13 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 1,
-        "lines": 23,
+        "commits": 3,
+        "lines": 31,
         "path": ".claude-plugin/marketplace.json"
       },
       {
-        "commits": 1,
-        "lines": 13,
+        "commits": 3,
+        "lines": 21,
         "path": ".claude-plugin/plugin.json"
       },
       {
@@ -253,33 +271,33 @@
         "path": ".dockerignore"
       },
       {
-        "commits": 1,
-        "lines": 19,
+        "commits": 2,
+        "lines": 51,
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 10,
-        "lines": 146,
+        "commits": 12,
+        "lines": 220,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 2,
-        "lines": 52,
+        "commits": 3,
+        "lines": 60,
         "path": ".github/workflows/docker.yml"
       },
       {
-        "commits": 3,
-        "lines": 80,
+        "commits": 4,
+        "lines": 109,
         "path": ".github/workflows/npm.yml"
       },
       {
         "commits": 3,
-        "lines": 92,
+        "lines": 102,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 3,
-        "lines": 55,
+        "commits": 4,
+        "lines": 68,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -298,8 +316,8 @@
         "path": ".mcp.json"
       },
       {
-        "commits": 7,
-        "lines": 213,
+        "commits": 13,
+        "lines": 264,
         "path": "CHANGELOG.md"
       },
       {
@@ -314,17 +332,22 @@
       },
       {
         "commits": 1,
-        "lines": 20,
+        "lines": 54,
+        "path": "CONTRIBUTING.md"
+      },
+      {
+        "commits": 2,
+        "lines": 33,
         "path": "Dockerfile"
       },
       {
-        "commits": 1,
-        "lines": 58,
+        "commits": 2,
+        "lines": 66,
         "path": "Dockerfile.mcp"
       },
       {
-        "commits": 1,
-        "lines": 388,
+        "commits": 5,
+        "lines": 467,
         "path": "HANDBOOK.md"
       },
       {
@@ -333,48 +356,48 @@
         "path": "LICENSE"
       },
       {
-        "commits": 1,
-        "lines": 52,
+        "commits": 2,
+        "lines": 104,
         "path": "PRIVACY.md"
       },
       {
-        "commits": 1,
-        "lines": 373,
+        "commits": 3,
+        "lines": 400,
         "path": "README.es.md"
       },
       {
-        "commits": 1,
-        "lines": 373,
+        "commits": 3,
+        "lines": 400,
         "path": "README.fr.md"
       },
       {
-        "commits": 1,
-        "lines": 373,
+        "commits": 3,
+        "lines": 398,
         "path": "README.hi.md"
       },
       {
-        "commits": 1,
-        "lines": 373,
+        "commits": 3,
+        "lines": 400,
         "path": "README.it.md"
       },
       {
-        "commits": 1,
-        "lines": 373,
+        "commits": 3,
+        "lines": 400,
         "path": "README.ja.md"
       },
       {
-        "commits": 2,
-        "lines": 379,
+        "commits": 8,
+        "lines": 467,
         "path": "README.md"
       },
       {
-        "commits": 1,
-        "lines": 373,
+        "commits": 3,
+        "lines": 400,
         "path": "README.pt-BR.md"
       },
       {
-        "commits": 1,
-        "lines": 373,
+        "commits": 3,
+        "lines": 400,
         "path": "README.zh.md"
       },
       {
@@ -388,8 +411,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 1,
-        "lines": 45,
+        "commits": 7,
+        "lines": 129,
         "path": "SECURITY.md"
       },
       {
@@ -418,28 +441,28 @@
         "path": "assets/logo.png"
       },
       {
-        "commits": 6,
-        "lines": 246,
+        "commits": 11,
+        "lines": 385,
         "path": "atlas/README.md"
       },
       {
-        "commits": 2,
-        "lines": 116,
+        "commits": 3,
+        "lines": 120,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 6,
-        "lines": 1019,
+        "commits": 11,
+        "lines": 1634,
         "path": "atlas/page.json"
       },
       {
-        "commits": 6,
-        "lines": 1024,
+        "commits": 11,
+        "lines": 2217,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 6,
-        "lines": 17354,
+        "commits": 11,
+        "lines": 21791,
         "path": "atlas/structure.json"
       },
       {
@@ -554,6 +577,11 @@
       },
       {
         "commits": 1,
+        "lines": 62,
+        "path": "fuzz/fuzz_soundboard.py"
+      },
+      {
+        "commits": 1,
         "lines": 48,
         "path": "llms.txt"
       },
@@ -563,8 +591,8 @@
         "path": "logo.png"
       },
       {
-        "commits": 1,
-        "lines": 14,
+        "commits": 2,
+        "lines": 17,
         "path": "package.json"
       },
       {
@@ -573,13 +601,13 @@
         "path": "packages/backend-python/soundboard_bridge/__init__.py"
       },
       {
-        "commits": 1,
-        "lines": 187,
+        "commits": 2,
+        "lines": 214,
         "path": "packages/backend-python/soundboard_bridge/__main__.py"
       },
       {
-        "commits": 1,
-        "lines": 13,
+        "commits": 4,
+        "lines": 32,
         "path": "packages/core/CHANGELOG.md"
       },
       {
@@ -588,13 +616,13 @@
         "path": "packages/core/LICENSE"
       },
       {
-        "commits": 2,
-        "lines": 570,
+        "commits": 5,
+        "lines": 577,
         "path": "packages/core/README.md"
       },
       {
-        "commits": 7,
-        "lines": 80,
+        "commits": 12,
+        "lines": 93,
         "path": "packages/core/package.json"
       },
       {
@@ -618,9 +646,24 @@
         "path": "packages/core/src/ambient/types.ts"
       },
       {
-        "commits": 1,
-        "lines": 98,
+        "commits": 2,
+        "lines": 107,
         "path": "packages/core/src/artifact.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 45,
+        "path": "packages/core/src/audio/index.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 764,
+        "path": "packages/core/src/audio/lufs.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 808,
+        "path": "packages/core/src/audio/ribbon-eq.ts"
       },
       {
         "commits": 1,
@@ -643,18 +686,18 @@
         "path": "packages/core/src/chunking/types.ts"
       },
       {
-        "commits": 1,
-        "lines": 16,
+        "commits": 2,
+        "lines": 18,
         "path": "packages/core/src/dialogue/index.ts"
       },
       {
-        "commits": 2,
-        "lines": 253,
+        "commits": 4,
+        "lines": 379,
         "path": "packages/core/src/dialogue/parser.ts"
       },
       {
-        "commits": 1,
-        "lines": 34,
+        "commits": 3,
+        "lines": 52,
         "path": "packages/core/src/dialogue/types.ts"
       },
       {
@@ -663,8 +706,8 @@
         "path": "packages/core/src/emotion/index.ts"
       },
       {
-        "commits": 1,
-        "lines": 32,
+        "commits": 3,
+        "lines": 43,
         "path": "packages/core/src/emotion/map.ts"
       },
       {
@@ -673,8 +716,8 @@
         "path": "packages/core/src/emotion/parser.ts"
       },
       {
-        "commits": 1,
-        "lines": 40,
+        "commits": 2,
+        "lines": 45,
         "path": "packages/core/src/emotion/types.ts"
       },
       {
@@ -683,18 +726,18 @@
         "path": "packages/core/src/errors.ts"
       },
       {
-        "commits": 1,
-        "lines": 178,
+        "commits": 3,
+        "lines": 341,
         "path": "packages/core/src/index.ts"
       },
       {
-        "commits": 1,
-        "lines": 81,
+        "commits": 2,
+        "lines": 83,
         "path": "packages/core/src/limits.ts"
       },
       {
-        "commits": 1,
-        "lines": 158,
+        "commits": 2,
+        "lines": 160,
         "path": "packages/core/src/orchestrator/concat.ts"
       },
       {
@@ -703,18 +746,18 @@
         "path": "packages/core/src/orchestrator/emotionRunner.ts"
       },
       {
-        "commits": 1,
-        "lines": 23,
+        "commits": 2,
+        "lines": 24,
         "path": "packages/core/src/orchestrator/index.ts"
       },
       {
-        "commits": 1,
-        "lines": 134,
+        "commits": 3,
+        "lines": 379,
         "path": "packages/core/src/orchestrator/runner.ts"
       },
       {
-        "commits": 1,
-        "lines": 55,
+        "commits": 3,
+        "lines": 76,
         "path": "packages/core/src/orchestrator/types.ts"
       },
       {
@@ -723,8 +766,43 @@
         "path": "packages/core/src/presets.ts"
       },
       {
+        "commits": 2,
+        "lines": 553,
+        "path": "packages/core/src/prosody/compiler.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 131,
+        "path": "packages/core/src/prosody/index.ts"
+      },
+      {
         "commits": 1,
-        "lines": 87,
+        "lines": 1062,
+        "path": "packages/core/src/prosody/musical-compiler.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 1255,
+        "path": "packages/core/src/prosody/musical-pitch.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 764,
+        "path": "packages/core/src/prosody/musical-pocket.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 318,
+        "path": "packages/core/src/prosody/musical-types.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 120,
+        "path": "packages/core/src/prosody/types.ts"
+      },
+      {
+        "commits": 3,
+        "lines": 217,
         "path": "packages/core/src/request.ts"
       },
       {
@@ -733,8 +811,8 @@
         "path": "packages/core/src/sandbox.ts"
       },
       {
-        "commits": 1,
-        "lines": 89,
+        "commits": 3,
+        "lines": 101,
         "path": "packages/core/src/schemas.ts"
       },
       {
@@ -748,8 +826,8 @@
         "path": "packages/core/src/sfx/index.ts"
       },
       {
-        "commits": 1,
-        "lines": 114,
+        "commits": 2,
+        "lines": 116,
         "path": "packages/core/src/sfx/parser.ts"
       },
       {
@@ -773,13 +851,13 @@
         "path": "packages/core/src/ssml/index.ts"
       },
       {
-        "commits": 1,
-        "lines": 14,
+        "commits": 2,
+        "lines": 16,
         "path": "packages/core/src/ssml/limits.ts"
       },
       {
-        "commits": 2,
-        "lines": 435,
+        "commits": 3,
+        "lines": 478,
         "path": "packages/core/src/ssml/parser.ts"
       },
       {
@@ -788,13 +866,13 @@
         "path": "packages/core/src/ssml/types.ts"
       },
       {
-        "commits": 1,
-        "lines": 89,
+        "commits": 4,
+        "lines": 179,
         "path": "packages/core/src/validate.ts"
       },
       {
-        "commits": 1,
-        "lines": 102,
+        "commits": 3,
+        "lines": 125,
         "path": "packages/core/src/voices.ts"
       },
       {
@@ -823,9 +901,14 @@
         "path": "packages/core/tests/emotion-orchestrator.test.ts"
       },
       {
-        "commits": 2,
-        "lines": 222,
+        "commits": 3,
+        "lines": 228,
         "path": "packages/core/tests/emotion.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 259,
+        "path": "packages/core/tests/fuzz.test.ts"
       },
       {
         "commits": 1,
@@ -839,6 +922,11 @@
       },
       {
         "commits": 1,
+        "lines": 1035,
+        "path": "packages/core/tests/musical-prosody.test.ts"
+      },
+      {
+        "commits": 1,
         "lines": 260,
         "path": "packages/core/tests/orchestrator.test.ts"
       },
@@ -846,6 +934,11 @@
         "commits": 1,
         "lines": 45,
         "path": "packages/core/tests/presets.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 254,
+        "path": "packages/core/tests/prosody-and-lufs.test.ts"
       },
       {
         "commits": 1,
@@ -878,8 +971,8 @@
         "path": "packages/core/tests/validate.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 80,
+        "commits": 2,
+        "lines": 86,
         "path": "packages/core/tests/voices.test.ts"
       },
       {
@@ -893,8 +986,8 @@
         "path": "packages/core/vitest.config.ts"
       },
       {
-        "commits": 1,
-        "lines": 13,
+        "commits": 5,
+        "lines": 34,
         "path": "packages/mcp-server/CHANGELOG.md"
       },
       {
@@ -903,8 +996,8 @@
         "path": "packages/mcp-server/LICENSE"
       },
       {
-        "commits": 2,
-        "lines": 835,
+        "commits": 6,
+        "lines": 882,
         "path": "packages/mcp-server/README.md"
       },
       {
@@ -913,34 +1006,39 @@
         "path": "packages/mcp-server/backend-python/soundboard_bridge/__init__.py"
       },
       {
-        "commits": 1,
-        "lines": 200,
+        "commits": 3,
+        "lines": 260,
         "path": "packages/mcp-server/backend-python/soundboard_bridge/__main__.py"
       },
       {
-        "commits": 6,
-        "lines": 94,
+        "commits": 11,
+        "lines": 112,
         "path": "packages/mcp-server/package.json"
       },
       {
-        "commits": 1,
-        "lines": 241,
+        "commits": 2,
+        "lines": 262,
         "path": "packages/mcp-server/src/backend.ts"
       },
       {
-        "commits": 1,
-        "lines": 299,
+        "commits": 3,
+        "lines": 335,
         "path": "packages/mcp-server/src/backends/httpBackend.ts"
       },
       {
-        "commits": 1,
-        "lines": 276,
+        "commits": 4,
+        "lines": 284,
         "path": "packages/mcp-server/src/backends/pythonBackend.ts"
       },
       {
-        "commits": 2,
-        "lines": 245,
+        "commits": 4,
+        "lines": 349,
         "path": "packages/mcp-server/src/cli.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 904,
+        "path": "packages/mcp-server/src/compass.ts"
       },
       {
         "commits": 1,
@@ -949,7 +1047,12 @@
       },
       {
         "commits": 1,
-        "lines": 23,
+        "lines": 182,
+        "path": "packages/mcp-server/src/httpSecurity.ts"
+      },
+      {
+        "commits": 3,
+        "lines": 60,
         "path": "packages/mcp-server/src/index.ts"
       },
       {
@@ -968,8 +1071,8 @@
         "path": "packages/mcp-server/src/retention.ts"
       },
       {
-        "commits": 2,
-        "lines": 349,
+        "commits": 6,
+        "lines": 431,
         "path": "packages/mcp-server/src/server.ts"
       },
       {
@@ -978,8 +1081,8 @@
         "path": "packages/mcp-server/src/timeout.ts"
       },
       {
-        "commits": 1,
-        "lines": 202,
+        "commits": 3,
+        "lines": 401,
         "path": "packages/mcp-server/src/tools/voiceDialogue.ts"
       },
       {
@@ -993,8 +1096,8 @@
         "path": "packages/mcp-server/src/tools/voiceInterrupt.ts"
       },
       {
-        "commits": 1,
-        "lines": 149,
+        "commits": 3,
+        "lines": 745,
         "path": "packages/mcp-server/src/tools/voiceSpeak.ts"
       },
       {
@@ -1018,9 +1121,14 @@
         "path": "packages/mcp-server/tests/annotations.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 103,
+        "commits": 2,
+        "lines": 105,
         "path": "packages/mcp-server/tests/backend-http.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 495,
+        "path": "packages/mcp-server/tests/compass.test.ts"
       },
       {
         "commits": 1,
@@ -1028,8 +1136,8 @@
         "path": "packages/mcp-server/tests/dialogue-e2e.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 164,
+        "commits": 2,
+        "lines": 170,
         "path": "packages/mcp-server/tests/e2e.test.ts"
       },
       {
@@ -1051,6 +1159,16 @@
         "commits": 1,
         "lines": 110,
         "path": "packages/mcp-server/tests/httpTestServer.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 237,
+        "path": "packages/mcp-server/tests/musical-prosody-e2e.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 356,
+        "path": "packages/mcp-server/tests/prosody-security-e2e.test.ts"
       },
       {
         "commits": 2,
@@ -1078,8 +1196,8 @@
         "path": "packages/mcp-server/vitest.config.ts"
       },
       {
-        "commits": 5,
-        "lines": 4759,
+        "commits": 6,
+        "lines": 4775,
         "path": "pnpm-lock.yaml"
       },
       {
@@ -1088,9 +1206,14 @@
         "path": "pnpm-workspace.yaml"
       },
       {
-        "commits": 7,
-        "lines": 139,
+        "commits": 13,
+        "lines": 176,
         "path": "pyproject.toml"
+      },
+      {
+        "commits": 2,
+        "lines": 130,
+        "path": "scripts/check-doc-drift.mjs"
       },
       {
         "commits": 1,
@@ -1123,38 +1246,38 @@
         "path": "site/src/content/docs/handbook/architecture.md"
       },
       {
-        "commits": 1,
-        "lines": 189,
+        "commits": 3,
+        "lines": 201,
         "path": "site/src/content/docs/handbook/beginners.md"
       },
       {
-        "commits": 1,
-        "lines": 57,
+        "commits": 3,
+        "lines": 100,
         "path": "site/src/content/docs/handbook/configuration.md"
       },
       {
-        "commits": 1,
-        "lines": 50,
+        "commits": 3,
+        "lines": 58,
         "path": "site/src/content/docs/handbook/expression.md"
       },
       {
-        "commits": 1,
-        "lines": 75,
+        "commits": 4,
+        "lines": 95,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
-        "commits": 1,
-        "lines": 20,
+        "commits": 3,
+        "lines": 28,
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
-        "commits": 1,
-        "lines": 61,
+        "commits": 3,
+        "lines": 85,
         "path": "site/src/content/docs/handbook/tools.md"
       },
       {
-        "commits": 1,
-        "lines": 50,
+        "commits": 3,
+        "lines": 60,
         "path": "site/src/content/docs/handbook/voices-and-presets.md"
       },
       {
@@ -1163,8 +1286,8 @@
         "path": "site/src/pages/index.astro"
       },
       {
-        "commits": 1,
-        "lines": 127,
+        "commits": 4,
+        "lines": 155,
         "path": "site/src/site-config.ts"
       },
       {
@@ -1223,8 +1346,8 @@
         "path": "tests/registrum/test_accessibility.py"
       },
       {
-        "commits": 1,
-        "lines": 366,
+        "commits": 2,
+        "lines": 372,
         "path": "tests/registrum/test_attestation.py"
       },
       {
@@ -1294,6 +1417,11 @@
       },
       {
         "commits": 1,
+        "lines": 198,
+        "path": "tests/test_compass.py"
+      },
+      {
+        "commits": 1,
         "lines": 155,
         "path": "tests/test_compiler.py"
       },
@@ -1313,8 +1441,8 @@
         "path": "tests/test_ducking.py"
       },
       {
-        "commits": 1,
-        "lines": 215,
+        "commits": 2,
+        "lines": 217,
         "path": "tests/test_engine.py"
       },
       {
@@ -1326,6 +1454,11 @@
         "commits": 1,
         "lines": 286,
         "path": "tests/test_formats.py"
+      },
+      {
+        "commits": 1,
+        "lines": 206,
+        "path": "tests/test_fuzz_properties.py"
       },
       {
         "commits": 1,
@@ -1343,8 +1476,8 @@
         "path": "tests/test_incremental.py"
       },
       {
-        "commits": 1,
-        "lines": 136,
+        "commits": 2,
+        "lines": 142,
         "path": "tests/test_integration.py"
       },
       {
@@ -1478,8 +1611,13 @@
         "path": "tsconfig.base.json"
       },
       {
-        "commits": 1,
-        "lines": 209,
+        "commits": 7,
+        "lines": 6678,
+        "path": "uv.lock"
+      },
+      {
+        "commits": 2,
+        "lines": 220,
         "path": "voice_soundboard/__init__.py"
       },
       {
@@ -1528,8 +1666,8 @@
         "path": "voice_soundboard/accessibility/screen_readers/base.py"
       },
       {
-        "commits": 1,
-        "lines": 131,
+        "commits": 2,
+        "lines": 136,
         "path": "voice_soundboard/accessibility/screen_readers/detection.py"
       },
       {
@@ -1563,8 +1701,8 @@
         "path": "voice_soundboard/accessibility/testing.py"
       },
       {
-        "commits": 1,
-        "lines": 304,
+        "commits": 2,
+        "lines": 306,
         "path": "voice_soundboard/accessibility/visual.py"
       },
       {
@@ -1588,8 +1726,8 @@
         "path": "voice_soundboard/adapters/audio_events.py"
       },
       {
-        "commits": 1,
-        "lines": 248,
+        "commits": 2,
+        "lines": 373,
         "path": "voice_soundboard/adapters/cli.py"
       },
       {
@@ -1644,6 +1782,11 @@
       },
       {
         "commits": 1,
+        "lines": 469,
+        "path": "voice_soundboard/compass.py"
+      },
+      {
+        "commits": 1,
         "lines": 38,
         "path": "voice_soundboard/compiler/__init__.py"
       },
@@ -1653,8 +1796,8 @@
         "path": "voice_soundboard/compiler/compile.py"
       },
       {
-        "commits": 1,
-        "lines": 199,
+        "commits": 2,
+        "lines": 278,
         "path": "voice_soundboard/compiler/emotion.py"
       },
       {
@@ -1673,8 +1816,8 @@
         "path": "voice_soundboard/compiler/text.py"
       },
       {
-        "commits": 1,
-        "lines": 136,
+        "commits": 2,
+        "lines": 184,
         "path": "voice_soundboard/compiler/voices.py"
       },
       {
@@ -1788,8 +1931,8 @@
         "path": "voice_soundboard/engine/backends/openai.py"
       },
       {
-        "commits": 1,
-        "lines": 366,
+        "commits": 3,
+        "lines": 419,
         "path": "voice_soundboard/engine/backends/piper.py"
       },
       {
@@ -1808,13 +1951,13 @@
         "path": "voice_soundboard/formats/__init__.py"
       },
       {
-        "commits": 1,
-        "lines": 426,
+        "commits": 2,
+        "lines": 479,
         "path": "voice_soundboard/formats/converter.py"
       },
       {
-        "commits": 1,
-        "lines": 392,
+        "commits": 2,
+        "lines": 393,
         "path": "voice_soundboard/formats/loudness.py"
       },
       {
@@ -2033,18 +2176,18 @@
         "path": "voice_soundboard/runtime/registrar/invariants.py"
       },
       {
-        "commits": 1,
-        "lines": 507,
+        "commits": 2,
+        "lines": 513,
         "path": "voice_soundboard/runtime/registrar/registrar.py"
       },
       {
-        "commits": 1,
-        "lines": 220,
+        "commits": 2,
+        "lines": 228,
         "path": "voice_soundboard/runtime/registrar/states.py"
       },
       {
-        "commits": 1,
-        "lines": 248,
+        "commits": 2,
+        "lines": 254,
         "path": "voice_soundboard/runtime/registrar/transitions.py"
       },
       {
@@ -2103,8 +2246,8 @@
         "path": "voice_soundboard/security/secrets.py"
       },
       {
-        "commits": 1,
-        "lines": 325,
+        "commits": 2,
+        "lines": 415,
         "path": "voice_soundboard/security/validation.py"
       },
       {
@@ -2118,8 +2261,8 @@
         "path": "voice_soundboard/serverless/aws.py"
       },
       {
-        "commits": 1,
-        "lines": 260,
+        "commits": 2,
+        "lines": 264,
         "path": "voice_soundboard/serverless/azure.py"
       },
       {
@@ -2238,9 +2381,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-07T18:53:46.460Z",
+  "generatedAt": "2026-12-15T01:05:12.730Z",
   "generatedFrom": {
-    "commit": "528d27a78fbb07b0b4c5d4d17a67ad238ef13e48"
+    "commit": "c42772c0a78d8aa17ec0faee420dc44fd784ca44"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -2253,59 +2396,94 @@
   "pairs": [
     {
       "a": "CHANGELOG.md",
+      "b": "packages/mcp-server/package.json",
+      "either": 13,
+      "shared": 7,
+      "strength": 0.538462
+    },
+    {
+      "a": "CHANGELOG.md",
       "b": "pyproject.toml",
+      "either": 12,
+      "shared": 10,
+      "strength": 0.833333
+    },
+    {
+      "a": "README.md",
+      "b": "SECURITY.md",
       "either": 7,
+      "shared": 4,
+      "strength": 0.571429
+    },
+    {
+      "a": "README.md",
+      "b": "uv.lock",
+      "either": 8,
+      "shared": 4,
+      "strength": 0.5
+    },
+    {
+      "a": "SECURITY.md",
+      "b": "uv.lock",
+      "either": 6,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.833333
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 5,
-      "shared": 5,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 5,
-      "shared": 5,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 5,
-      "shared": 5,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 5,
-      "shared": 5,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 5,
-      "shared": 5,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 5,
-      "shared": 5,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "packages/core/package.json",
       "b": "packages/mcp-server/package.json",
-      "either": 6,
-      "shared": 4,
-      "strength": 0.666667
+      "either": 11,
+      "shared": 7,
+      "strength": 0.636364
+    },
+    {
+      "a": "pyproject.toml",
+      "b": "uv.lock",
+      "either": 11,
+      "shared": 6,
+      "strength": 0.545455
     }
   ],
   "parameters": {
@@ -2318,16 +2496,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-07T09:44:42-05:00",
-    "inScopeFiles": 399,
+    "headDate": "2026-12-14T13:13:43-05:00",
+    "inScopeFiles": 424,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 24,
+    "qualifyingCommits": 29,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:44:42.000Z",
+    "since": "2026-06-17T18:13:43.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

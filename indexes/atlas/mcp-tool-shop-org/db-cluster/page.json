@@ -69,9 +69,9 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 3,
+      "added": 5,
       "assigned": 0,
-      "changed": 25,
+      "changed": 35,
       "moved": 0,
       "parts": 7,
       "removed": 0,
@@ -87,20 +87,22 @@
       },
       {
         "kind": "door",
-        "sentence": "CI now also runs test/mcp-tool-hints-complete.test.ts and test/wave-b2-cli-defects-regression.test.ts.",
+        "sentence": "CI now also runs test/mcp-tool-hints-complete.test.ts, test/wave-b2-cli-defects-regression.test.ts and test/wave25-fuzz-hardening.test.ts.",
         "subjects": [
           ".github/workflows/ci.yml",
           "test/mcp-tool-hints-complete.test.ts",
-          "test/wave-b2-cli-defects-regression.test.ts"
+          "test/wave-b2-cli-defects-regression.test.ts",
+          "test/wave25-fuzz-hardening.test.ts"
         ]
       },
       {
         "kind": "door",
-        "sentence": "Release Gate now also runs test/mcp-tool-hints-complete.test.ts and test/wave-b2-cli-defects-regression.test.ts.",
+        "sentence": "Release Gate now also runs test/mcp-tool-hints-complete.test.ts, test/wave-b2-cli-defects-regression.test.ts and test/wave25-fuzz-hardening.test.ts.",
         "subjects": [
           ".github/workflows/release-gate.yml",
           "test/mcp-tool-hints-complete.test.ts",
-          "test/wave-b2-cli-defects-regression.test.ts"
+          "test/wave-b2-cli-defects-regression.test.ts",
+          "test/wave25-fuzz-hardening.test.ts"
         ]
       },
       {
@@ -110,7 +112,7 @@
       },
       {
         "kind": "counts",
-        "sentence": "3 files added and 25 changed content, across 7 parts.",
+        "sentence": "5 files added and 35 changed content, across 7 parts.",
         "subjects": []
       }
     ],
@@ -142,9 +144,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "600cf02c0013ecaf9d3a4bc359edbe79f106c966",
+  "commit": "12fecdefc0427514af39c04f164a4b979af61588",
   "defaultBranch": "main",
-  "derived": "13 parts, mostly TypeScript (293 files), JavaScript (17), CSS (2), Astro (1) and HTML (1). Work enters through 10 doors; CI and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run db-cluster and db-cluster-mcp. People import @mcptoolshop/db-cluster.",
+  "derived": "13 parts, mostly TypeScript (294 files), JavaScript (17), CSS (2), Astro (1) and HTML (1). Work enters through 10 doors; CI and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run db-cluster and db-cluster-mcp. People import @mcptoolshop/db-cluster.",
   "doors": [
     {
       "builds": [
@@ -179,7 +181,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 163
+          "files": 164
         },
         {
           "boundary": "dashboard",
@@ -347,13 +349,14 @@
         "test/wave-v4-cli-exit-codes.test.ts",
         "test/wave-v4-mcp-gate-iserror.test.ts",
         "test/wave-v5-snippet-redaction.test.ts",
+        "test/wave25-fuzz-hardening.test.ts",
         "test/wave5-parity.test.ts",
         "test/wave5-redaction.test.ts",
         "test/wave6-policy-proof.test.ts",
         "test/wave6-proof.test.ts"
       ],
-      "runsCount": 163,
-      "runsMore": 160,
+      "runsCount": 164,
+      "runsMore": 161,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -393,7 +396,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 163
+          "files": 164
         },
         {
           "boundary": "dashboard",
@@ -565,13 +568,14 @@
         "test/wave-v4-cli-exit-codes.test.ts",
         "test/wave-v4-mcp-gate-iserror.test.ts",
         "test/wave-v5-snippet-redaction.test.ts",
+        "test/wave25-fuzz-hardening.test.ts",
         "test/wave5-parity.test.ts",
         "test/wave5-redaction.test.ts",
         "test/wave6-policy-proof.test.ts",
         "test/wave6-proof.test.ts"
       ],
-      "runsCount": 162,
-      "runsMore": 159,
+      "runsCount": 163,
+      "runsMore": 160,
       "sends": [
         "publishes to npm",
         "creates a GitHub release"
@@ -609,7 +613,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 163
+          "files": 164
         },
         {
           "boundary": "dashboard",
@@ -781,13 +785,14 @@
         "test/wave-v4-cli-exit-codes.test.ts",
         "test/wave-v4-mcp-gate-iserror.test.ts",
         "test/wave-v5-snippet-redaction.test.ts",
+        "test/wave25-fuzz-hardening.test.ts",
         "test/wave5-parity.test.ts",
         "test/wave5-redaction.test.ts",
         "test/wave6-policy-proof.test.ts",
         "test/wave6-proof.test.ts"
       ],
-      "runsCount": 167,
-      "runsMore": 164,
+      "runsCount": 168,
+      "runsMore": 165,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -1048,9 +1053,9 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T18:49:52.931Z",
+  "generatedAt": "2026-12-15T01:00:47.327Z",
   "limits": [
     "17 imports could not be resolved: `dashboard/lib/apply-redaction.d.ts` imports `../../dist/dashboard/dashboard-model.js`, which a build generates; `examples/agent-safe-app-db/index.ts` imports `@mcptoolshop/db-cluster/policy`, which a build generates, twice; `examples/agent-safe-app-db/index.ts` imports `@mcptoolshop/db-cluster/sdk`, which a build generates; and 13 more.",
     "5 writes and 14 reads use paths built at run time and are not named here.",
@@ -1092,12 +1097,12 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 177,
+  "testFiles": 178,
   "testedBy": {
     "dashboard": 3,
     "examples": 0,
     "scripts": 18,
-    "src": 156
+    "src": 157
   },
   "testedCodeParts": 4,
   "unnamedWrites": 5,

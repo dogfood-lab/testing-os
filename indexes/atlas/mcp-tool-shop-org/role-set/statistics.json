@@ -58,6 +58,24 @@
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
+        "importsOnly": [
+          "tests"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
         "importsOnly": []
       },
       "cohesion": null,
@@ -99,7 +117,7 @@
       "confidence": "full",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 80,
+      "qualifyingSourceCommits": 81,
       "rebaseline": null
     },
     {
@@ -127,15 +145,16 @@
           "tests"
         ],
         "importsOnly": [
+          "fuzz",
           "scripts"
         ]
       },
-      "cohesion": 0.098158,
+      "cohesion": 0.099036,
       "cohesionDropped": false,
       "confidence": "full",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 95,
+      "qualifyingSourceCommits": 97,
       "rebaseline": null
     },
     {
@@ -155,7 +174,7 @@
       "confidence": "full",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 147,
+      "qualifyingSourceCommits": 149,
       "rebaseline": null
     }
   ],
@@ -168,18 +187,23 @@
         "path": ".gitattributes"
       },
       {
-        "commits": 21,
-        "lines": 245,
+        "commits": 1,
+        "lines": 19,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 22,
+        "lines": 270,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 2,
-        "lines": 58,
+        "commits": 3,
+        "lines": 67,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 2,
-        "lines": 109,
+        "commits": 3,
+        "lines": 230,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -203,9 +227,14 @@
         "path": "2026-10-11-pilot-3.md}"
       },
       {
-        "commits": 94,
-        "lines": 603,
+        "commits": 95,
+        "lines": 612,
         "path": "CHANGELOG.md"
+      },
+      {
+        "commits": 1,
+        "lines": 91,
+        "path": "CONTRIBUTING.md"
       },
       {
         "commits": 1,
@@ -243,8 +272,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 17,
-        "lines": 381,
+        "commits": 19,
+        "lines": 383,
         "path": "README.md"
       },
       {
@@ -263,8 +292,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 3,
-        "lines": 71,
+        "commits": 5,
+        "lines": 80,
         "path": "SECURITY.md"
       },
       {
@@ -278,28 +307,28 @@
         "path": "assets/logo/role-set-wordmark.png"
       },
       {
-        "commits": 62,
-        "lines": 1221,
+        "commits": 63,
+        "lines": 1253,
         "path": "atlas/README.md"
       },
       {
-        "commits": 3,
-        "lines": 40,
+        "commits": 4,
+        "lines": 44,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 62,
-        "lines": 3957,
+        "commits": 63,
+        "lines": 4099,
         "path": "atlas/page.json"
       },
       {
-        "commits": 62,
-        "lines": 11404,
+        "commits": 63,
+        "lines": 11484,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 62,
-        "lines": 44858,
+        "commits": 63,
+        "lines": 46600,
         "path": "atlas/structure.json"
       },
       {
@@ -358,8 +387,18 @@
         "path": "docs/runs/2026-10-12-pilot-3.md"
       },
       {
-        "commits": 20,
-        "lines": 105,
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/__init__.py"
+      },
+      {
+        "commits": 1,
+        "lines": 250,
+        "path": "fuzz/fuzz_role_set.py"
+      },
+      {
+        "commits": 22,
+        "lines": 118,
         "path": "pyproject.toml"
       },
       {
@@ -403,13 +442,13 @@
         "path": "scripts/batchdrift/build_requests60.py"
       },
       {
-        "commits": 1,
-        "lines": 902,
+        "commits": 2,
+        "lines": 906,
         "path": "scripts/batchdrift/compare_batch.py"
       },
       {
-        "commits": 2,
-        "lines": 1026,
+        "commits": 3,
+        "lines": 1028,
         "path": "scripts/batchdrift/replay.py"
       },
       {
@@ -448,8 +487,8 @@
         "path": "scripts/colab/mock_job.py"
       },
       {
-        "commits": 75,
-        "lines": 11155,
+        "commits": 76,
+        "lines": 11187,
         "path": "scripts/colab/pin_window.py"
       },
       {
@@ -493,13 +532,13 @@
         "path": "scripts/critic_signal/perturb.py"
       },
       {
-        "commits": 1,
-        "lines": 420,
+        "commits": 2,
+        "lines": 432,
         "path": "scripts/critic_signal/track_a_slots.py"
       },
       {
-        "commits": 2,
-        "lines": 747,
+        "commits": 3,
+        "lines": 753,
         "path": "scripts/critic_signal/track_b_slots.py"
       },
       {
@@ -568,8 +607,8 @@
         "path": "scripts/toolcount/oracle.py"
       },
       {
-        "commits": 3,
-        "lines": 1666,
+        "commits": 4,
+        "lines": 1673,
         "path": "scripts/toolcount/runner.py"
       },
       {
@@ -633,8 +672,8 @@
         "path": "site/src/content/docs/handbook/generator.md"
       },
       {
-        "commits": 6,
-        "lines": 110,
+        "commits": 7,
+        "lines": 112,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
@@ -693,8 +732,8 @@
         "path": "site/tsconfig.json"
       },
       {
-        "commits": 3,
-        "lines": 12,
+        "commits": 4,
+        "lines": 14,
         "path": "src/role_set/__init__.py"
       },
       {
@@ -718,13 +757,13 @@
         "path": "src/role_set/callcache.py"
       },
       {
-        "commits": 5,
-        "lines": 105,
+        "commits": 6,
+        "lines": 135,
         "path": "src/role_set/cards.py"
       },
       {
-        "commits": 42,
-        "lines": 1076,
+        "commits": 43,
+        "lines": 1088,
         "path": "src/role_set/cli.py"
       },
       {
@@ -748,18 +787,18 @@
         "path": "src/role_set/critic_eval.py"
       },
       {
-        "commits": 1,
-        "lines": 63,
+        "commits": 2,
+        "lines": 73,
         "path": "src/role_set/defects.py"
       },
       {
-        "commits": 1,
-        "lines": 174,
+        "commits": 2,
+        "lines": 199,
         "path": "src/role_set/domains.py"
       },
       {
-        "commits": 2,
-        "lines": 118,
+        "commits": 3,
+        "lines": 133,
         "path": "src/role_set/exclusion.py"
       },
       {
@@ -838,8 +877,8 @@
         "path": "src/role_set/generate/t12_catalogue.json"
       },
       {
-        "commits": 3,
-        "lines": 133,
+        "commits": 4,
+        "lines": 144,
         "path": "src/role_set/guards.py"
       },
       {
@@ -848,18 +887,18 @@
         "path": "src/role_set/harvest.py"
       },
       {
-        "commits": 2,
-        "lines": 207,
+        "commits": 3,
+        "lines": 267,
         "path": "src/role_set/ingest.py"
       },
       {
-        "commits": 23,
-        "lines": 577,
+        "commits": 24,
+        "lines": 583,
         "path": "src/role_set/mock.py"
       },
       {
-        "commits": 1,
-        "lines": 174,
+        "commits": 2,
+        "lines": 199,
         "path": "src/role_set/pack.py"
       },
       {
@@ -873,8 +912,8 @@
         "path": "src/role_set/prompts.py"
       },
       {
-        "commits": 3,
-        "lines": 233,
+        "commits": 4,
+        "lines": 265,
         "path": "src/role_set/proven.py"
       },
       {
@@ -928,8 +967,8 @@
         "path": "src/role_set/trait_steps.py"
       },
       {
-        "commits": 9,
-        "lines": 272,
+        "commits": 10,
+        "lines": 278,
         "path": "src/role_set/transport.py"
       },
       {
@@ -948,8 +987,8 @@
         "path": "tests/conftest.py"
       },
       {
-        "commits": 17,
-        "lines": 614,
+        "commits": 18,
+        "lines": 618,
         "path": "tests/fake_colab/colab"
       },
       {
@@ -1068,8 +1107,8 @@
         "path": "tests/test_autostart.py"
       },
       {
-        "commits": 4,
-        "lines": 1239,
+        "commits": 5,
+        "lines": 1242,
         "path": "tests/test_batchdrift.py"
       },
       {
@@ -1088,8 +1127,8 @@
         "path": "tests/test_cards.py"
       },
       {
-        "commits": 12,
-        "lines": 236,
+        "commits": 13,
+        "lines": 238,
         "path": "tests/test_cli.py"
       },
       {
@@ -1103,13 +1142,13 @@
         "path": "tests/test_cost.py"
       },
       {
-        "commits": 4,
-        "lines": 208,
+        "commits": 5,
+        "lines": 212,
         "path": "tests/test_critic_control.py"
       },
       {
-        "commits": 14,
-        "lines": 7312,
+        "commits": 15,
+        "lines": 7336,
         "path": "tests/test_critic_eval.py"
       },
       {
@@ -1131,6 +1170,11 @@
         "commits": 4,
         "lines": 214,
         "path": "tests/test_exclusion.py"
+      },
+      {
+        "commits": 1,
+        "lines": 273,
+        "path": "tests/test_fuzz_corpus.py"
       },
       {
         "commits": 9,
@@ -1168,13 +1212,13 @@
         "path": "tests/test_harvest_exemplars.py"
       },
       {
-        "commits": 12,
-        "lines": 2091,
+        "commits": 13,
+        "lines": 2092,
         "path": "tests/test_hosted_gguf.py"
       },
       {
-        "commits": 2,
-        "lines": 146,
+        "commits": 3,
+        "lines": 173,
         "path": "tests/test_ingest.py"
       },
       {
@@ -1213,13 +1257,13 @@
         "path": "tests/test_pin_window.py"
       },
       {
-        "commits": 4,
-        "lines": 683,
+        "commits": 5,
+        "lines": 689,
         "path": "tests/test_plan.py"
       },
       {
-        "commits": 11,
-        "lines": 863,
+        "commits": 12,
+        "lines": 868,
         "path": "tests/test_prompts_critic.py"
       },
       {
@@ -1238,8 +1282,8 @@
         "path": "tests/test_puzzle_check.py"
       },
       {
-        "commits": 2,
-        "lines": 238,
+        "commits": 3,
+        "lines": 246,
         "path": "tests/test_python_support.py"
       },
       {
@@ -1253,13 +1297,13 @@
         "path": "tests/test_rescore.py"
       },
       {
-        "commits": 3,
-        "lines": 396,
+        "commits": 4,
+        "lines": 402,
         "path": "tests/test_rescore_window.py"
       },
       {
-        "commits": 19,
-        "lines": 925,
+        "commits": 20,
+        "lines": 941,
         "path": "tests/test_runner.py"
       },
       {
@@ -1283,8 +1327,8 @@
         "path": "tests/test_t10_variety.py"
       },
       {
-        "commits": 3,
-        "lines": 2174,
+        "commits": 4,
+        "lines": 2192,
         "path": "tests/test_toolcount.py"
       },
       {
@@ -1308,23 +1352,23 @@
         "path": "tests/test_wave_pins.py"
       },
       {
-        "commits": 6,
-        "lines": 477,
+        "commits": 7,
+        "lines": 479,
         "path": "tests/test_waves.py"
       },
       {
-        "commits": 27,
-        "lines": 3741,
+        "commits": 29,
+        "lines": 3806,
         "path": "tests/test_window_script.py"
       },
       {
-        "commits": 21,
-        "lines": 830,
+        "commits": 22,
+        "lines": 834,
         "path": "tests/test_write.py"
       },
       {
-        "commits": 17,
-        "lines": 396,
+        "commits": 18,
+        "lines": 398,
         "path": "uv.lock"
       },
       {
@@ -1343,9 +1387,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-07T18:59:46.917Z",
+  "generatedAt": "2026-12-15T01:12:06.274Z",
   "generatedFrom": {
-    "commit": "df16def54b27c3b941dfa6758f6951a0e82031b8"
+    "commit": "d8991cb46186450054ff528ed2ff39baef34f895"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1401,9 +1445,9 @@
     {
       "a": "README.es.md",
       "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 7,
+      "either": 8,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.625
     },
     {
       "a": "README.fr.md",
@@ -1443,9 +1487,9 @@
     {
       "a": "README.fr.md",
       "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 7,
+      "either": 8,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.625
     },
     {
       "a": "README.hi.md",
@@ -1478,9 +1522,9 @@
     {
       "a": "README.hi.md",
       "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 7,
+      "either": 8,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.625
     },
     {
       "a": "README.it.md",
@@ -1506,9 +1550,9 @@
     {
       "a": "README.it.md",
       "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 7,
+      "either": 8,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.625
     },
     {
       "a": "README.ja.md",
@@ -1527,9 +1571,9 @@
     {
       "a": "README.ja.md",
       "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 7,
+      "either": 8,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.625
     },
     {
       "a": "README.pt-BR.md",
@@ -1541,57 +1585,64 @@
     {
       "a": "README.pt-BR.md",
       "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 7,
+      "either": 8,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.625
     },
     {
       "a": "README.zh.md",
       "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 7,
+      "either": 8,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.625
+    },
+    {
+      "a": "SECURITY.md",
+      "b": "site/src/content/docs/handbook/getting-started.md",
+      "either": 8,
+      "shared": 4,
+      "strength": 0.5
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 57,
-      "shared": 57,
+      "either": 58,
+      "shared": 58,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 57,
-      "shared": 57,
+      "either": 58,
+      "shared": 58,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 57,
-      "shared": 57,
+      "either": 58,
+      "shared": 58,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 57,
-      "shared": 57,
+      "either": 58,
+      "shared": 58,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 57,
-      "shared": 57,
+      "either": 58,
+      "shared": 58,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 57,
-      "shared": 57,
+      "either": 58,
+      "shared": 58,
       "strength": 1
     },
     {
@@ -1604,16 +1655,9 @@
     {
       "a": "pyproject.toml",
       "b": "uv.lock",
-      "either": 20,
-      "shared": 17,
-      "strength": 0.85
-    },
-    {
-      "a": "scripts/colab/smoke_window.sh",
-      "b": "tests/test_window_script.py",
-      "either": 43,
-      "shared": 22,
-      "strength": 0.511628
+      "either": 22,
+      "shared": 18,
+      "strength": 0.818182
     },
     {
       "a": "src/role_set/assemble.py",
@@ -1625,9 +1669,9 @@
     {
       "a": "src/role_set/critic_eval.py",
       "b": "tests/test_critic_eval.py",
-      "either": 13,
+      "either": 14,
       "shared": 9,
-      "strength": 0.692308
+      "strength": 0.642857
     },
     {
       "a": "src/role_set/gates.py",
@@ -1653,9 +1697,9 @@
     {
       "a": "src/role_set/mock.py",
       "b": "tests/test_runner.py",
-      "either": 28,
-      "shared": 14,
-      "strength": 0.5
+      "either": 29,
+      "shared": 15,
+      "strength": 0.517241
     },
     {
       "a": "src/role_set/puzzle.py",
@@ -1674,16 +1718,16 @@
     {
       "a": "src/role_set/runner.py",
       "b": "tests/test_runner.py",
-      "either": 32,
+      "either": 33,
       "shared": 18,
-      "strength": 0.5625
+      "strength": 0.545455
     },
     {
       "a": "tests/fake_colab/colab",
       "b": "tests/test_window_script.py",
-      "either": 23,
-      "shared": 14,
-      "strength": 0.608696
+      "either": 25,
+      "shared": 15,
+      "strength": 0.6
     }
   ],
   "parameters": {
@@ -1696,16 +1740,16 @@
     "floor": "fallen",
     "floorHeld": true,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-07T09:36:08-05:00",
-    "inScopeFiles": 234,
+    "headDate": "2026-12-09T14:06:45-05:00",
+    "inScopeFiles": 239,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 197,
+    "qualifyingCommits": 201,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:36:08.000Z",
+    "since": "2026-06-12T19:06:45.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

@@ -52,7 +52,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "comfy_headless",
-      "qualifyingSourceCommits": 3,
+      "qualifyingSourceCommits": 5,
       "rebaseline": null
     },
     {
@@ -150,7 +150,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     }
   ],
@@ -168,23 +168,28 @@
         "path": ".github/ISSUE_TEMPLATE/feature_request.yml"
       },
       {
-        "commits": 2,
-        "lines": 41,
+        "commits": 3,
+        "lines": 82,
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 14,
-        "lines": 303,
+        "commits": 15,
+        "lines": 429,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 3,
-        "lines": 56,
+        "commits": 1,
+        "lines": 47,
+        "path": ".github/workflows/codeql.yml"
+      },
+      {
+        "commits": 4,
+        "lines": 76,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 5,
-        "lines": 165,
+        "commits": 6,
+        "lines": 267,
         "path": ".github/workflows/publish.yml"
       },
       {
@@ -208,8 +213,8 @@
         "path": ".pre-commit-config.yaml"
       },
       {
-        "commits": 4,
-        "lines": 332,
+        "commits": 5,
+        "lines": 344,
         "path": "CHANGELOG.md"
       },
       {
@@ -223,13 +228,13 @@
         "path": "CODE_OF_CONDUCT.md"
       },
       {
-        "commits": 1,
-        "lines": 227,
+        "commits": 2,
+        "lines": 229,
         "path": "CONTRIBUTING.md"
       },
       {
-        "commits": 1,
-        "lines": 34,
+        "commits": 2,
+        "lines": 48,
         "path": "Dockerfile"
       },
       {
@@ -278,8 +283,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 5,
-        "lines": 1049,
+        "commits": 7,
+        "lines": 1051,
         "path": "README.md"
       },
       {
@@ -298,8 +303,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 1,
-        "lines": 106,
+        "commits": 2,
+        "lines": 114,
         "path": "SECURITY.md"
       },
       {
@@ -363,8 +368,8 @@
         "path": "comfy_headless/__main__.py"
       },
       {
-        "commits": 4,
-        "lines": 13,
+        "commits": 5,
+        "lines": 15,
         "path": "comfy_headless/_version.py"
       },
       {
@@ -428,8 +433,8 @@
         "path": "comfy_headless/intelligence.py"
       },
       {
-        "commits": 1,
-        "lines": 549,
+        "commits": 2,
+        "lines": 553,
         "path": "comfy_headless/logging_config.py"
       },
       {
@@ -443,8 +448,8 @@
         "path": "comfy_headless/node_packs.py"
       },
       {
-        "commits": 2,
-        "lines": 728,
+        "commits": 3,
+        "lines": 732,
         "path": "comfy_headless/retry.py"
       },
       {
@@ -478,8 +483,8 @@
         "path": "comfy_headless/ui.py"
       },
       {
-        "commits": 1,
-        "lines": 626,
+        "commits": 2,
+        "lines": 656,
         "path": "comfy_headless/validation.py"
       },
       {
@@ -528,8 +533,8 @@
         "path": "kb/addressing.md"
       },
       {
-        "commits": 2,
-        "lines": 665,
+        "commits": 3,
+        "lines": 667,
         "path": "kb/index.json"
       },
       {
@@ -723,8 +728,8 @@
         "path": "logo.png"
       },
       {
-        "commits": 5,
-        "lines": 206,
+        "commits": 7,
+        "lines": 221,
         "path": "pyproject.toml"
       },
       {
@@ -823,8 +828,8 @@
         "path": "site/tsconfig.json"
       },
       {
-        "commits": 1,
-        "lines": 57,
+        "commits": 2,
+        "lines": 73,
         "path": "tests/Dockerfile.atheris"
       },
       {
@@ -918,8 +923,8 @@
         "path": "tests/test_feature_flags_extended.py"
       },
       {
-        "commits": 1,
-        "lines": 612,
+        "commits": 2,
+        "lines": 633,
         "path": "tests/test_fuzz.py"
       },
       {
@@ -1091,16 +1096,21 @@
         "commits": 1,
         "lines": 155,
         "path": "tests/test_workflows.py"
+      },
+      {
+        "commits": 2,
+        "lines": 4039,
+        "path": "uv.lock"
       }
     ]
   },
   "confidence": {
     "level": "low",
-    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
+    "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-07T18:49:17.946Z",
+  "generatedAt": "2026-12-15T01:00:05.079Z",
   "generatedFrom": {
-    "commit": "d324e458c6e42412fb6b36293e5779ed4fae63f4"
+    "commit": "b6abeed2765dee06169f5a1ac734f864a0d76acd"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1155,7 +1165,7 @@
     }
   ],
   "parameters": {
-    "appliedChangesetLimit": 46.5,
+    "appliedChangesetLimit": 47,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -1163,17 +1173,17 @@
     "fallenShared": 3,
     "floor": "fallen",
     "floorHeld": false,
-    "floorTrigger": "both",
-    "headDate": "2026-12-07T09:35:45-05:00",
-    "inScopeFiles": 186,
+    "floorTrigger": "revision-depth",
+    "headDate": "2026-12-08T19:43:53-05:00",
+    "inScopeFiles": 188,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 27,
+    "qualifyingCommits": 30,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:35:45.000Z",
+    "since": "2026-06-12T00:43:53.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

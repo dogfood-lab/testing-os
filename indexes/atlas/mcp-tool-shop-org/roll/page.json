@@ -7,8 +7,9 @@
   ],
   "breaks": [
     {
-      "doors": 2,
+      "doors": 4,
       "importedBy": [
+        "fuzz",
         "roll-cli"
       ],
       "importedByTests": [],
@@ -31,6 +32,14 @@
       "importedBy": [],
       "importedByTests": [],
       "kind": "part",
+      "name": "fuzz",
+      "partLabel": "fuzz"
+    },
+    {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
       "name": "roll-cli",
       "partLabel": "roll-cli"
     },
@@ -47,37 +56,30 @@
     "fileCounts": {
       "added": 1,
       "assigned": 0,
-      "changed": 2,
+      "changed": 9,
       "moved": 0,
-      "parts": 2,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`53 13 * * 3`), Wednesday at 13:53 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added and 2 changed content, across 2 parts.",
+        "sentence": "Nothing structural changed since 2026-12-08; 1 file added and 9 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "a3af38065eadfcd2cea6765d5a726c33f84263c7",
-      "generatedAt": "2026-12-06T12:13:32.614Z"
+      "commit": "fd397854dd4defffaaf7e6b4ff9d693f8598bb8d",
+      "generatedAt": "2026-12-08T18:29:28.980Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
       "a": "crates/roll-core/src/ast.rs",
       "b": "crates/roll-core/src/error.rs",
-      "either": 5,
+      "either": 6,
       "partLabels": [
         "roll-core",
         "roll-core"
@@ -87,11 +89,26 @@
         "roll-core"
       ],
       "relation": "inside",
-      "shared": 5
+      "shared": 6
     },
     {
       "a": "crates/roll-core/src/analyze.rs",
       "b": "crates/roll-core/tests/analyzer.rs",
+      "either": 8,
+      "partLabels": [
+        "roll-core",
+        "roll-core"
+      ],
+      "parts": [
+        "roll-core",
+        "roll-core"
+      ],
+      "relation": "inside",
+      "shared": 7
+    },
+    {
+      "a": "crates/roll-core/src/lib.rs",
+      "b": "crates/roll-core/tests/properties.rs",
       "either": 8,
       "partLabels": [
         "roll-core",
@@ -120,7 +137,7 @@
       "shared": 7
     },
     {
-      "a": "crates/roll-core/src/lib.rs",
+      "a": "crates/roll-core/src/ast.rs",
       "b": "crates/roll-core/tests/properties.rs",
       "either": 7,
       "partLabels": [
@@ -133,21 +150,6 @@
       ],
       "relation": "inside",
       "shared": 6
-    },
-    {
-      "a": "src/bridge/handler.ts",
-      "b": "src/mcp/server.ts",
-      "either": 7,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 6
     }
   ],
   "changesTogetherNote": [
@@ -155,9 +157,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "2733273dfcbe8acde68a376d7fcbeb6a0b7a028d",
+  "commit": "f6fdd13d362842b75d800025dfc5944aea8a5a77",
   "defaultBranch": "main",
-  "derived": "8 parts, mostly TypeScript (58 files), Rust (24), CSS (2), Astro (1) and JavaScript (1). Work enters through 9 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run roll, roll-bridge and roll-mcp. People import @mcptoolshop/roll. roll is a command built from crates/roll-cli (nothing ships it).",
+  "derived": "9 parts, mostly TypeScript (60 files), Rust (27), CSS (2), Astro (1) and JavaScript (1). Work enters through 11 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run roll, roll-bridge and roll-mcp. People import @mcptoolshop/roll. fuzz_parse_eval, fuzz_receipt_verify and roll are commands built from crates/roll-cli and fuzz (nothing ships them).",
   "doors": [
     {
       "builds": [
@@ -183,7 +185,7 @@
         {
           "boundary": "roll-core",
           "depth": 0,
-          "files": 21
+          "files": 22
         },
         {
           "boundary": "src",
@@ -193,7 +195,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 27
+          "files": 29
         }
       ],
       "runs": [
@@ -206,7 +208,7 @@
         "tests/"
       ],
       "runsCount": 7,
-      "runsMore": 37,
+      "runsMore": 40,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -238,7 +240,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 27
+          "files": 29
         }
       ],
       "runs": [
@@ -247,8 +249,8 @@
       "runsCount": 1,
       "runsMore": 0,
       "sends": [
-        "publishes to npm",
-        "creates a GitHub release"
+        "uploads dist-tarballs/* and files named at run time to the release",
+        "publishes to npm and creates a GitHub release (on a run by hand, only with dry_run false)"
       ],
       "stages": [],
       "triggers": [
@@ -309,6 +311,72 @@
         "on a schedule (`53 13 * * 3`), Wednesday at 13:53 UTC",
         "or by hand"
       ]
+    },
+    {
+      "builtFrom": "fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "fuzz/Cargo.toml",
+      "id": "fuzz/Cargo.toml#fuzz_parse_eval",
+      "kind": "command",
+      "landings": [],
+      "name": "fuzz_parse_eval",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "roll-core",
+          "depth": 1,
+          "files": 13
+        }
+      ],
+      "runs": [
+        "fuzz/fuzz_targets/fuzz_parse_eval.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "fuzz/Cargo.toml",
+      "id": "fuzz/Cargo.toml#fuzz_receipt_verify",
+      "kind": "command",
+      "landings": [],
+      "name": "fuzz_receipt_verify",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "roll-core",
+          "depth": 1,
+          "files": 13
+        }
+      ],
+      "runs": [
+        "fuzz/fuzz_targets/fuzz_receipt_verify.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
     },
     {
       "builtFrom": "crates/roll-cli",
@@ -455,6 +523,11 @@
   "duplicatesNote": [],
   "edges": [
     {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "roll-core"
+    },
+    {
       "from": "roll-cli",
       "fromTests": false,
       "to": "roll-core"
@@ -465,9 +538,9 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T18:59:51.333Z",
+  "generatedAt": "2026-12-15T01:12:11.735Z",
   "limits": [
     "3 writes and 2 reads go to a path their caller passes, not to this repository.",
     "1 file belongs to no part: docs/spec/roll-3.0.md.",
@@ -477,6 +550,7 @@
   "partLabels": {
     ".github": ".github",
     "fixtures": "fixtures",
+    "fuzz": "fuzz",
     "roll-cli": "roll-cli",
     "roll-core": "roll-core",
     "root": "the repository root",
@@ -484,7 +558,7 @@
     "src": "src",
     "tests": "tests"
   },
-  "parts": 8,
+  "parts": 9,
   "readers": [],
   "repo": "mcp-tool-shop-org/roll",
   "sequences": [],
@@ -505,18 +579,25 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 40,
+  "testFiles": 43,
   "testedBy": {
+    "fuzz": 0,
     "roll-cli": 1,
-    "roll-core": 11,
-    "src": 27
+    "roll-core": 12,
+    "src": 29
   },
-  "testedCodeParts": 3,
+  "testedCodeParts": 4,
   "unnamedWrites": 0,
   "unread": [],
   "unreadFiles": 0,
   "unreadNote": [],
-  "untested": [],
+  "untested": [
+    {
+      "part": "fuzz",
+      "partLabel": "fuzz",
+      "testedBy": 0
+    }
+  ],
   "untestedNote": [],
   "written": 0
 }

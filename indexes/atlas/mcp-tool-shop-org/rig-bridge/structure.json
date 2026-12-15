@@ -9,19 +9,19 @@
       "externals": 0,
       "files": [
         {
-          "hash": "57e67715e5681a5a241e3f88dde996e0fd260bfac21d6b46166fba6068cf04b3",
+          "hash": "cc2704fdfd953d7592c7ed888f8621fbf881da8363f550a55f5770f1b9c13057",
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "f61ffb30aa136184eacb30423739bd8d357e28e8384f8c2cabdce468491b6e14",
+          "hash": "e87305d13df5a75168703529527629bb388f1c1a83403c1a28c9c6ddf313e41b",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "58454fdd994a1bdc89f25836d2503f0602c9fe8f54bbc83e2123277100c3eba5",
+          "hash": "c3f1fdfe82835712a8adb224d965961ea1705b09fce252e80c7174d871aed35f",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "3fd3f595e566004c7b7fc82c5f32011e6300a277d10ac48360f701043f2b2f30",
+          "hash": "684d35682b120df1d6af01ced114dc9aee10ba1dceca548acc8e5bd77f4f5db7",
           "path": ".github/workflows/release.yml"
         },
         {
@@ -91,8 +91,12 @@
           "path": "ARCHITECTURE.md"
         },
         {
-          "hash": "646fb70cc271e85d5e8900847244301935461ad275c98f00e8abac5932b0419e",
+          "hash": "b28c3ff39f9f2a60fe81a92c8a5e201ede94ae998baf2b7445b9b48e5e5ee759",
           "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "c46486a8e072a0b3da0b2525f3acab51efeead2db982cd53076ab21a51542257",
+          "path": "CONTRIBUTING.md"
         },
         {
           "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
@@ -119,7 +123,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "8bdb01fd97c9c7d7e91caf6d313b49b10dcdc1df5fc0e268f6069a753191f920",
+          "hash": "938d1b19de25241d47df764eb8106207731b36ace551cb681ec0dd4bea9495c6",
           "path": "README.md"
         },
         {
@@ -135,7 +139,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "7cb5eb7db716fa10a32167f29040a8514353c78d53e2a72984c62330dbe131aa",
+          "hash": "ede5a4f413eadfbbed010548eb8a0edc0347190263c9990a0adfc054cc23208b",
           "path": "SECURITY.md"
         },
         {
@@ -147,11 +151,11 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "0a7e3da3b63d1b79007cb7baae6c8ea93fce97208d7262c29f339a9e6721b11c",
+          "hash": "239340a39756183597f8314e855f2b2e5acfd43ec6daa6ed8d5ec2307768fc0e",
           "path": "package-lock.json"
         },
         {
-          "hash": "77459f98d79e158ecf35dbcf82240afb1c2bc85497ac16e7f94d75438466b1c0",
+          "hash": "89333152542889ef2ecdada93c43bf12d5d0227055a220cb632d96b49e9d2b8e",
           "path": "package.json"
         },
         {
@@ -567,6 +571,7 @@
             "src/engine/validate-file.ts",
             "src/engine/verify-hash.test.ts",
             "src/engine/verify-hash.ts",
+            "src/fuzz.test.ts",
             "src/smoke.test.ts"
           ],
           "testFramework": "vitest"
@@ -2456,7 +2461,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "329fa1550faf440de114dc0faef7e836a9912e0f3bf5cce36378ef01e2a879e5",
+          "hash": "f25e7cd968b753835622fef0edf210f6a2e9f4b381d53cdcfff5fdda3fac6354",
           "importNames": [
             {
               "form": "import",
@@ -2498,10 +2503,10 @@
             {
               "in": "bodyHash",
               "kind": "throw",
-              "line": 39
+              "line": 37
             }
           ],
-          "hash": "2980f31a77cce561f4caad3d728b0a3e5a57d589369430cfce663309c37a280d",
+          "hash": "b81bd6ffde1f8ba33c8d601f8b0c2a4adafb454e0b0a48126ed60395ef0ef9d9",
           "path": "src/engine/body-hash.ts"
         },
         {
@@ -2682,27 +2687,27 @@
             {
               "in": "parseEnvelope",
               "kind": "throw",
-              "line": 39
+              "line": 33
             },
             {
               "in": "parseEnvelope",
               "kind": "throw",
-              "line": 55
+              "line": 44
             },
             {
               "in": "parseEnvelope",
               "kind": "throw",
-              "line": 68
+              "line": 60
+            },
+            {
+              "in": "parseEnvelope",
+              "kind": "throw",
+              "line": 73
             },
             {
               "in": "parseEnvelope",
               "kind": "catch",
-              "line": 77
-            },
-            {
-              "in": "parseEnvelope",
-              "kind": "throw",
-              "line": 78
+              "line": 82
             },
             {
               "in": "parseEnvelope",
@@ -2712,10 +2717,15 @@
             {
               "in": "parseEnvelope",
               "kind": "throw",
-              "line": 86
+              "line": 88
+            },
+            {
+              "in": "parseEnvelope",
+              "kind": "throw",
+              "line": 91
             }
           ],
-          "hash": "298348738a45b97872f9d337c238fd45ab045ca0f8e3c492a30a2782c183b8c0",
+          "hash": "4572e4f941f41f14537e4457d4ffb86ded898f23455bab0157c2c0f8ae8ee055",
           "importNames": [
             {
               "form": "import",
@@ -3480,6 +3490,85 @@
           "path": "src/engine/verify-hash.ts"
         },
         {
+          "hash": "a48cf6ddf9d01f0914f77f83c4ffce62c39d5b9a19bfd756f0cbd1c8d2c9e0dd",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeAll"
+                },
+                {
+                  "name": "afterAll"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/engine/body-hash.ts",
+            "src/engine/envelope.ts",
+            "src/engine/rig-id.ts",
+            "src/engine/status.ts",
+            "src/engine/schema-validator.ts",
+            "src/engine/verify-hash.ts",
+            "src/engine/validate-file.ts",
+            "src/engine/config.ts",
+            "src/engine/threads.ts",
+            "src/engine/peer-rigs.ts",
+            "src/cli.ts"
+          ],
+          "importsFiles": [
+            "src/cli.ts",
+            "src/engine/body-hash.ts",
+            "src/engine/config.ts",
+            "src/engine/envelope.ts",
+            "src/engine/peer-rigs.ts",
+            "src/engine/rig-id.ts",
+            "src/engine/schema-validator.ts",
+            "src/engine/status.ts",
+            "src/engine/threads.ts",
+            "src/engine/validate-file.ts",
+            "src/engine/verify-hash.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "src/fuzz.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "f3fab312af23d2883b5c217eea0d961a73cc6243bbd7a37ddab425ef05a0b123",
           "importNames": [
             {
@@ -3553,7 +3642,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 24,
+      "testedBy": 25,
       "unresolvedSites": 0
     }
   ],
@@ -3706,7 +3795,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 46
+          "files": 47
         }
       ],
       "readers": [],
@@ -4008,6 +4097,16 @@
           "dir": "",
           "job": "release",
           "programs": [
+            "echo",
+            "node",
+            "npm"
+          ],
+          "step": "Require npm >= 11.5 for OIDC trusted publishing"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
             "npm"
           ],
           "step": "Publish to npm (with provenance)"
@@ -4018,7 +4117,7 @@
           "programs": [
             "gh"
           ],
-          "step": "Create GitHub Release"
+          "step": "Create GitHub Release (draft)"
         }
       ],
       "elsewhere": [],
@@ -4043,13 +4142,13 @@
             {
               "ranges": [
                 {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
                 }
               ],
               "step": "Set up Node",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "24"
             }
           ]
         }
@@ -4078,7 +4177,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 46
+          "files": 47
         }
       ],
       "readers": [],
@@ -4261,15 +4360,21 @@
         {
           "job": "release",
           "matched": true,
+          "path": "src/fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest"
+        },
+        {
+          "job": "release",
+          "matched": true,
           "path": "src/smoke.test.ts",
           "runKind": "executes",
           "via": "vitest"
         }
       ],
-      "runsCount": 26,
+      "runsCount": 27,
       "secrets": [
-        "GITHUB_TOKEN",
-        "NPM_TOKEN"
+        "GITHUB_TOKEN"
       ],
       "sends": {
         "deploysPages": false,
@@ -4293,7 +4398,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 24,
+          "files": 25,
           "job": "release",
           "runner": "vitest",
           "step": "Verify (typecheck + build + tests)",
@@ -4437,10 +4542,10 @@
     }
   ],
   "edges": [],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "90e05b79ed314f3bfbeefcbc56f98177f40e121d",
-    "tracked": 90
+    "commit": "291ded7557d73d4a869353355cece46da4469492",
+    "tracked": 92
   },
   "landings": [
     {
@@ -4506,6 +4611,17 @@
     {
       "readers": [
         {
+          "by": "CONTRIBUTING.md",
+          "call": "--prefix",
+          "confidence": "text"
+        }
+      ],
+      "target": "site",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
           "confidence": "ast"
@@ -4557,7 +4673,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "name": "site",
@@ -4618,6 +4734,16 @@
       "purl": "pkg:npm/%40vitest/coverage-v8",
       "range": "5.1.2",
       "version": "5.1.2",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
       "versionFrom": "package-lock.json"
     },
     {
@@ -4702,11 +4828,11 @@
       "name": "@mcptoolshop/rig-bridge",
       "purl": "pkg:npm/%40mcptoolshop/rig-bridge",
       "repository": "https://github.com/mcp-tool-shop-org/rig-bridge",
-      "version": "1.0.2"
+      "version": "1.0.3"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 24,
+  "testFiles": 25,
   "unassigned": []
 }

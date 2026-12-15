@@ -1,20 +1,19 @@
 # gpu-container: how it works
 
-Mapped at 2026-12-07 from commit 8c1aa33 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit b70ebe9 by Atlas 1.29.0.
 
 ## What this is
 
-10 parts, mostly Python (33 files), JavaScript (3), CSS (2), TypeScript (2) and Astro (1). Work enters through 11 doors; the busiest is CI, which reaches 3 parts. It publishes to PyPI, gpu-container to npm, and a container image. It deploys a site to GitHub Pages. People run gpu-container, gpu-container-concentration, gpu-container-plan, gpu-container-profile, gpu-container-receipt and gpu-container-watchdog.
+11 parts, mostly Python (36 files), JavaScript (3), CSS (2), TypeScript (2) and Astro (1). Work enters through 11 doors; CI and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to PyPI, gpu-container to npm, and a container image. It deploys a site to GitHub Pages. People run gpu-container, gpu-container-concentration, gpu-container-plan, gpu-container-profile, gpu-container-receipt and gpu-container-watchdog.
 
-## What changed since 2026-12-05 (eb1e7fb)
+## What changed since 2026-12-08 (8c1aa33)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 17 * * 1`), Monday at 17:41 UTC; or by hand. It runs no file this map can see.
-- 1 file added, across 1 part.
+Nothing structural changed since 2026-12-08; 9 files changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request touching 9 paths; on a push touching 9 paths; or by hand. Runs gpu_container/watchdog.py, scripts/verify.py and tests/; checks gpu_container/.
-2. **Release.** When a release is published; or by hand. Runs gpu_container/profiler/cli.py; builds gpu_container/__main__.py; checks gpu_container/; packs LICENSE, README.md and pyproject.toml into an image.
+1. **CI.** On a pull request; on a push to main touching 15 paths; or by hand. Runs gpu_container/watchdog.py, scripts/gen_calibration_seed.py, scripts/verify.py and 11 more; checks gpu_container/, npm/bin/gpu-container.js, fuzz/ and 3 more.
+2. **Release.** When a tag matching `v*.*.*` is pushed; or by hand. Runs tests/; checks gpu_container/, fuzz/ and scripts/. On a run by hand with dry_run false, it also runs gpu_container/profiler/cli.py; builds gpu_container/__main__.py; packs LICENSE, README.md, pyproject.toml and 1 more into an image.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 17 * * 1`), Monday at 17:41 UTC; or by hand. Runs no file this map can see.
 5. **gpu-container** (a command people run, from npm/package.json). Runs npm/bin/gpu-container.js.
@@ -27,7 +26,9 @@ Mapped at 2026-12-07 from commit 8c1aa33 by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs gpu_container/watchdog.py in gpu_container, scripts/verify.py in scripts and tests/ in tests; it checks gpu_container/ in gpu_container.
+1. The workflow runs gpu_container/watchdog.py in gpu_container, scripts/gen_calibration_seed.py and scripts/verify.py in scripts, and tests/ in tests; it checks fuzz/ in fuzz, gpu_container/ in gpu_container, npm/bin/gpu-container.js in npm and scripts/ in scripts.
+   1. Inside scripts/gen_calibration_seed.py, `main` does, in order: `schema.py` (gpu_container, 5 steps), `analyze_config`, `plan_llama_cpp` and `CalibrationPoint`.
+   2. **`plan_llama_cpp`** (gpu_container) runs, in order: `bytes_per_weight`, `non_expert_bytes_per_weight` and `PlacementPlan`.
 
 ## Who reads the results
 
@@ -35,7 +36,7 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Release** runs gpu_container/profiler/cli.py, checks gpu_container/, packs LICENSE, README.md and pyproject.toml into an image, publishes to PyPI, gpu-container to npm, and a container image, and builds gpu_container/__main__.py into binaries for darwin-arm64, linux-x64 and win-x64 and uploads them to the release.
+**Release** runs tests/, checks gpu_container/, fuzz/ and scripts/, runs gpu_container/profiler/cli.py and packs LICENSE, README.md, pyproject.toml and 1 more into an image (on a run by hand, only with dry_run false), builds gpu_container/__main__.py into binaries for darwin-arm64, linux-x64 and win-x64 and uploads them to the release, and publishes to PyPI, gpu-container to npm, and a container image, and creates a GitHub release, (on a run by hand, only with dry_run false).
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
@@ -57,8 +58,11 @@ CI writes nothing this map can see.
 
 ## What breaks what
 
-- **gpu_container** is imported by 1 part (scripts), and by 1 more only from tests, is run as a child process by 1 part (scripts), and sits on the path of 8 doors.
-- **tests** is run as a child process by 1 part (scripts) and sits on the path of 1 door.
+- **gpu_container** is imported by 2 parts (fuzz, scripts), and by 1 more only from tests, is run as a child process by 1 part (scripts), and sits on the path of 8 doors.
+- **tests** is run as a child process by 1 part (scripts) and sits on the path of 2 doors.
+- **fuzz** is imported only from tests, by 1 part (tests), and sits on the path of 2 doors.
+- **npm** is imported by no other part and sits on the path of 2 doors.
+- **scripts** is imported by no other part and sits on the path of 2 doors.
 
 ## What tends to change together
 

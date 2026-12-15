@@ -1,6 +1,7 @@
 {
   "authored": [
     ".github/",
+    "examples/ci/",
     "root",
     "site/"
   ],
@@ -18,12 +19,52 @@
       "partLabel": "src"
     },
     {
-      "doors": 2,
+      "doors": 3,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "backpropagate",
+      "partLabel": "backpropagate"
+    },
+    {
+      "doors": 3,
       "importedBy": [],
       "importedByTests": [],
       "kind": "part",
       "name": "bin",
       "partLabel": "bin"
+    },
+    {
+      "doors": 3,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "sovereignty",
+      "partLabel": "sovereignty"
+    },
+    {
+      "doors": 3,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "xrpl-camp",
+      "partLabel": "xrpl-camp"
+    },
+    {
+      "doors": 3,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "xrpl-lab",
+      "partLabel": "xrpl-lab"
+    },
+    {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "root",
+      "partLabel": "the repository root"
     },
     {
       "doors": 2,
@@ -36,9 +77,9 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 0,
+      "changed": 4,
       "moved": 0,
       "parts": 1,
       "removed": 0,
@@ -46,37 +87,36 @@
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`53 8 * * 1`), Monday at 08:53 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added, across 1 part.",
+        "sentence": "Nothing structural changed since 2026-12-08; 4 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "ded28b61cb5a6432208b75bf90423d312cea329e",
-      "generatedAt": "2026-12-05T18:19:01.276Z"
+      "commit": "4be849e83fe040f3a84fee7c42d499d2627b3fd6",
+      "generatedAt": "2026-12-08T15:39:20.687Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "4be849e83fe040f3a84fee7c42d499d2627b3fd6",
+  "commit": "fb8385c78613fa1937e0d419ada939227f0298ee",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly JavaScript (15 files), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 11 doors; the busiest is CI, which reaches 3 parts. It publishes @mcptoolshop/npm-launcher, @mcptoolshop/backpropagate (examples/backpropagate), @mcptoolshop/sovereignty (examples/sovereignty), @mcptoolshop/xrpl-camp (examples/xrpl-camp) and @mcptoolshop/xrpl-lab (examples/xrpl-lab) to npm. It deploys a site to GitHub Pages. People run backpropagate, mcptoolshop-launch, sovereignty, xrpl-camp and xrpl-lab. People import @mcptoolshop/npm-launcher.",
+  "derived": "11 parts, mostly JavaScript (18 files), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 11 doors; CI and Release each reach 8 parts, and CI is followed because a pull request goes through it. It publishes @mcptoolshop/npm-launcher, @mcptoolshop/backpropagate (examples/backpropagate), @mcptoolshop/sovereignty (examples/sovereignty), @mcptoolshop/xrpl-camp (examples/xrpl-camp) and @mcptoolshop/xrpl-lab (examples/xrpl-lab) to npm. It deploys a site to GitHub Pages. People run backpropagate, mcptoolshop-launch, sovereignty, xrpl-camp and xrpl-lab. People import @mcptoolshop/npm-launcher.",
   "doors": [
     {
-      "checks": [],
-      "checksCount": 0,
-      "checksMore": 0,
+      "checks": [
+        "bin/",
+        "eslint.config.mjs",
+        "examples/",
+        "src/",
+        "test/"
+      ],
+      "checksCount": 5,
+      "checksMore": 11,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [],
@@ -84,41 +124,73 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "backpropagate",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "bin",
           "depth": 0,
           "files": 1
         },
         {
-          "boundary": "test",
+          "boundary": "root",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "sovereignty",
           "depth": 0,
           "files": 1
         },
         {
           "boundary": "src",
-          "depth": 1,
-          "files": 8
+          "depth": 0,
+          "files": 9
+        },
+        {
+          "boundary": "test",
+          "depth": 0,
+          "files": 2
+        },
+        {
+          "boundary": "xrpl-camp",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "xrpl-lab",
+          "depth": 0,
+          "files": 1
         }
       ],
       "runs": [
         "bin/mcptoolshop-launch.js",
-        "test/"
+        "test/fuzz/",
+        "test/launcher.test.js"
       ],
-      "runsCount": 2,
+      "runsCount": 3,
       "runsMore": 0,
       "sends": [
         "uploads coverage to Codecov"
       ],
       "stages": [],
       "triggers": [
-        "on a pull request touching 10 paths",
-        "on a push touching 10 paths",
+        "on a pull request to main",
+        "on a push to main touching 13 paths",
         "or by hand"
       ]
     },
     {
-      "checks": [],
-      "checksCount": 0,
-      "checksMore": 0,
+      "checks": [
+        "bin/",
+        "eslint.config.mjs",
+        "examples/",
+        "src/",
+        "test/"
+      ],
+      "checksCount": 5,
+      "checksMore": 11,
       "file": ".github/workflows/release.yml",
       "id": ".github/workflows/release.yml",
       "landings": [],
@@ -126,24 +198,56 @@
       "pushes": false,
       "reach": [
         {
-          "boundary": "test",
+          "boundary": "backpropagate",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "bin",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "root",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "sovereignty",
           "depth": 0,
           "files": 1
         },
         {
           "boundary": "src",
-          "depth": 1,
-          "files": 5
+          "depth": 0,
+          "files": 9
+        },
+        {
+          "boundary": "test",
+          "depth": 0,
+          "files": 2
+        },
+        {
+          "boundary": "xrpl-camp",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "xrpl-lab",
+          "depth": 0,
+          "files": 1
         }
       ],
       "runs": [
-        "test/"
+        "test/fuzz/",
+        "test/launcher.test.js"
       ],
-      "runsCount": 1,
+      "runsCount": 2,
       "runsMore": 0,
       "sends": [
         "publishes to npm",
-        "creates a GitHub release"
+        "creates a GitHub release",
+        "uploads release-assets/* and files named at run time to the release"
       ],
       "stages": [],
       "triggers": [
@@ -245,7 +349,7 @@
         {
           "boundary": "src",
           "depth": 1,
-          "files": 8
+          "files": 9
         }
       ],
       "runs": [
@@ -271,7 +375,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 8
+          "files": 9
         }
       ],
       "runs": [
@@ -403,15 +507,14 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T18:54:19.675Z",
+  "generatedAt": "2026-12-15T01:05:52.236Z",
   "limits": [
     "3 reads use paths built at run time and are not named here.",
-    "4 writes and 5 reads go to a path their caller passes, not to this repository.",
     "3 writes and 5 reads go to the home directory (.local/ and backpropagate/) or a path their caller passes, not to this repository.",
+    "4 writes and 3 reads go to a path their caller passes, not to this repository.",
     "2 commands are built at run time and not followed.",
-    "1 file belongs to no part: examples/ci/release-binaries.yml.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -419,6 +522,7 @@
     ".github": ".github",
     "backpropagate": "backpropagate",
     "bin": "bin",
+    "ci-example": "ci-example",
     "root": "the repository root",
     "site": "the site",
     "sovereignty": "sovereignty",
@@ -427,7 +531,7 @@
     "xrpl-camp": "xrpl-camp",
     "xrpl-lab": "xrpl-lab"
   },
-  "parts": 10,
+  "parts": 11,
   "readers": [],
   "repo": "mcp-tool-shop-org/npm-launcher",
   "sequences": [],
@@ -437,8 +541,8 @@
   "startBeside": [
     {
       "files": [
+        "src/log.js",
         "src/platform.js",
-        "src/cache.js",
         "src/lock.js",
         "src/github.js",
         "src/verify.js",
@@ -452,16 +556,17 @@
     ".github/workflows/ci.yml",
     "bin/mcptoolshop-launch.js",
     "src/index.js",
-    "src/log.js"
+    "src/cache.js",
+    "src/config.js"
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 2,
+  "testFiles": 4,
   "testedBy": {
     "backpropagate": 0,
-    "bin": 1,
+    "bin": 2,
     "sovereignty": 0,
-    "src": 1,
+    "src": 2,
     "xrpl-camp": 0,
     "xrpl-lab": 0
   },

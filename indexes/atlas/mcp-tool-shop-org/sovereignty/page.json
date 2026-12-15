@@ -11,6 +11,7 @@
       "doors": 4,
       "importedBy": [
         "assets",
+        "fuzz",
         "sov_cli",
         "sov_daemon"
       ],
@@ -20,6 +21,20 @@
       "kind": "part",
       "name": "sov_engine",
       "partLabel": "sov_engine"
+    },
+    {
+      "doors": 4,
+      "importedBy": [
+        "fuzz",
+        "sov_daemon",
+        "sov_engine"
+      ],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "sov_cli",
+      "partLabel": "sov_cli"
     },
     {
       "doors": 4,
@@ -38,19 +53,7 @@
     {
       "doors": 4,
       "importedBy": [
-        "sov_daemon",
-        "sov_engine"
-      ],
-      "importedByTests": [
-        "tests"
-      ],
-      "kind": "part",
-      "name": "sov_cli",
-      "partLabel": "sov_cli"
-    },
-    {
-      "doors": 4,
-      "importedBy": [
+        "fuzz",
         "sov_cli"
       ],
       "importedByTests": [
@@ -98,46 +101,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 10,
+      "changed": 13,
       "moved": 0,
-      "parts": 4,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI's schedule trigger now also names `0 14 * * 1` and no longer names `0 14 * * *`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`19 12 * * 6`), Saturday at 12:19 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added and 10 changed content, across 4 parts.",
+        "sentence": "Nothing structural changed since 2026-12-08; 13 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "eb6c5e619b497a9cca5bfa7e078d53496a91150a",
-      "generatedAt": "2026-12-05T18:42:10.562Z"
+      "commit": "eb7acc9b888838ac777b58574285fe911b010d2c",
+      "generatedAt": "2026-12-08T00:41:59.535Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
       "a": "site/src/site-config.ts",
       "b": "sov_daemon/__init__.py",
-      "either": 10,
+      "either": 11,
       "partLabels": [
         "the site",
         "sov_daemon"
@@ -155,9 +144,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "eb7acc9b888838ac777b58574285fe911b010d2c",
+  "commit": "a39799661e44777625fa890def1668d526f467a8",
   "defaultBranch": "main",
-  "derived": "14 parts, mostly Python (125 files), TypeScript (61), JavaScript (21), CSS (19), Rust (6), shell (5), HTML (4) and Astro (2). Work enters through 9 doors; the busiest is CI, which reaches 11 parts. It publishes to PyPI, @mcptoolshop/sovereignty to npm, and a container image. It deploys a site to GitHub Pages. People run sov and sovereignty. People install the sov-tauri-shell desktop app.",
+  "derived": "15 parts, mostly Python (130 files), TypeScript (61), JavaScript (21), CSS (19), Rust (6), shell (5), HTML (4) and Astro (2). Work enters through 9 doors; the busiest is CI, which reaches 12 parts. It publishes to PyPI, @mcptoolshop/sovereignty to npm, and a container image. It deploys a site to GitHub Pages. People run sov and sovereignty. People install the sov-tauri-shell desktop app.",
   "doors": [
     {
       "checks": [],
@@ -187,9 +176,10 @@
             "assets/print/source/check-deck-parity.py",
             "assets/print/source/check-pdf-fonts.py",
             "assets/print/source/inline-fonts.py",
-            "docker/"
+            "docker/",
+            "fuzz/"
           ],
-          "checksMore": 30,
+          "checksMore": 34,
           "lead": "except on a schedule",
           "runs": [
             ".github/scripts/check-publish-yml.py",
@@ -204,7 +194,7 @@
             "app/src/",
             "app/vite.config.ts"
           ],
-          "runsMore": 149,
+          "runsMore": 150,
           "when": "except on a schedule"
         }
       ],
@@ -232,6 +222,11 @@
           "boundary": "docker",
           "depth": 0,
           "files": 1
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 4
         },
         {
           "boundary": "root",
@@ -266,7 +261,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 85
+          "files": 86
         }
       ],
       "runs": [],
@@ -279,21 +274,16 @@
       "stages": [],
       "triggers": [
         "on a pull request",
-        "on a push touching 12 paths",
+        "on a push touching 14 paths",
         "on a schedule (`0 14 * * 1`), Monday at 14:00 UTC",
         "or by hand"
       ],
       "untracked": "app/src-tauri/gen/schemas, which is not tracked"
     },
     {
-      "checks": [
-        "sov_cli/",
-        "sov_daemon/",
-        "sov_engine/",
-        "sov_transport/"
-      ],
-      "checksCount": 4,
-      "checksMore": 8,
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
       "file": ".github/workflows/docker.yml",
       "id": ".github/workflows/docker.yml",
       "landings": [],
@@ -302,7 +292,12 @@
         "LICENSE",
         "README.md",
         "docker/healthcheck.py",
-        "pyproject.toml"
+        "pyproject.toml",
+        "sov_cli/",
+        "sov_daemon/",
+        "sov_engine/",
+        "sov_transport/",
+        "uv.lock"
       ],
       "pushes": false,
       "reach": [
@@ -314,7 +309,7 @@
         {
           "boundary": "root",
           "depth": 0,
-          "files": 3
+          "files": 4
         },
         {
           "boundary": "sov_cli",
@@ -376,7 +371,7 @@
         {
           "boundary": ".github",
           "depth": 0,
-          "files": 2
+          "files": 1
         },
         {
           "boundary": "app",
@@ -405,21 +400,21 @@
         }
       ],
       "runs": [
-        ".github/scripts/generate-latest-json.py",
         ".github/scripts/stage-tauri-artifacts.sh",
         "app/src-tauri/build.rs",
         "app/src/",
         "app/vite.config.ts"
       ],
-      "runsCount": 5,
-      "runsMore": 59,
+      "runsCount": 4,
+      "runsMore": 1,
       "sends": [
         "publishes to PyPI",
+        "creates a GitHub release",
         "builds app/src-tauri/src/main.rs and sov_cli/__main__.py into binaries for darwin-arm64, darwin-universal, linux-x64 and win-x64 and uploads them to the release"
       ],
       "stages": [],
       "triggers": [
-        "when a release is published",
+        "when a tag matching `v*` is pushed",
         "or by hand"
       ],
       "untracked": "app/src-tauri/gen/schemas, which is not tracked"
@@ -649,7 +644,7 @@
       "to": "sov_transport"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [
     {
       "place": "assets/print/source/print-bundle.js",
@@ -658,13 +653,13 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T19:01:01.743Z",
+  "generatedAt": "2026-12-15T01:13:25.043Z",
   "limits": [
     "37 import sites name a declared dependency that shares its name with a local module (xrpl); they are read as the dependency, which is not in this repository.",
     "3 imports could not be resolved: `assets/print/source/render.mjs` imports `puppeteer-core`, which is not declared; `assets/print/source/vendor/react-dom.production.min.js` imports `react`, which is not declared; `sov_cli/main.py` imports a path built at run time.",
     "1 write and 35 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
-    "3 writes and 42 reads go to a path their caller passes, not to this repository.",
+    "10 writes and 42 reads go to a path their caller passes, not to this repository.",
     "1 write and 4 reads go to the directory the command is run in (.sov/, README.md and docs/), not to this repository.",
     "1 command is built at run time and not followed.",
     "There is a compose.yaml that no workflow runs; what deploys from it does so from outside this repository, and is not on this page.",
@@ -677,6 +672,7 @@
     "assets": "assets",
     "docker": "docker",
     "docs": "docs",
+    "fuzz": "fuzz",
     "npm": "npm",
     "root": "the repository root",
     "scripts": "scripts",
@@ -687,7 +683,7 @@
     "sov_transport": "sov_transport",
     "tests": "tests"
   },
-  "parts": 14,
+  "parts": 15,
   "readers": [],
   "repo": "mcp-tool-shop-org/sovereignty",
   "sequences": [],
@@ -709,15 +705,15 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 122,
+  "testFiles": 123,
   "testedBy": {
     "app": 32,
     "assets": 0,
     "npm": 1,
-    "sov_cli": 45,
-    "sov_daemon": 42,
-    "sov_engine": 64,
-    "sov_transport": 58
+    "sov_cli": 46,
+    "sov_daemon": 43,
+    "sov_engine": 65,
+    "sov_transport": 59
   },
   "testedByScript": [
     "npm"

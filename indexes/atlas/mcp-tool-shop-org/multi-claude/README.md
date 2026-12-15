@@ -1,26 +1,25 @@
 # multi-claude: how it works
 
-Mapped at 2026-12-07 from commit 88b5a72 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 259d269 by Atlas 1.29.0.
 
 ## What this is
 
-11 parts, mostly TypeScript (328 files), CSS (3), JavaScript (3), Astro (1) and HTML (1). Work enters through 4 doors; the busiest is CI, which reaches 3 parts. It deploys a site to GitHub Pages. People run multi-claude.
+11 parts, mostly TypeScript (329 files), JavaScript (4), CSS (3), Astro (1) and HTML (1). Work enters through 4 doors; the busiest is CI, which reaches 3 parts. It deploys a site to GitHub Pages. People run multi-claude.
 
-## What changed since 2026-12-05 (4a92b8d)
+## What changed since 2026-12-08 (88b5a72)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 22 * * 5`), Friday at 22:41 UTC; or by hand. It runs no file this map can see.
-- 1 file added, across 1 part.
+Nothing structural changed since 2026-12-08; 5 files changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push touching 13 paths; or by hand. Runs test/claim.test.ts, test/commands/, test/console/ and 53 more; builds bin/ and src/.
+1. **CI.** On a pull request; on a push touching 13 paths; or by hand. Runs test/claim.test.ts, test/commands/, test/console/ and 54 more; builds bin/ and src/; checks test/.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 22 * * 5`), Friday at 22:41 UTC; or by hand. Runs no file this map can see.
 4. **multi-claude** (a command people run). Runs bin/multi-claude.ts.
 
 ## What happens through CI
 
-1. The workflow runs 69 files in test; it builds bin/ in bin and src/ in src.
+1. The workflow runs 70 files in test; it builds bin/ in bin and src/ in src; it checks test/ in test.
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -77,7 +76,7 @@ Read those in order to follow one pull request end to end.
 
 - 3 writes and 5 reads use paths built at run time and are not named here.
 - 3 writes go to places this repository does not track, so they are not listed as generated.
-- 3 writes and 129 reads go to a path their caller passes, not to this repository.
+- 3 writes and 133 reads go to a path their caller passes, not to this repository.
 - 1 command is built at run time and not followed.
 - control-plane-monitor calls src over HTTP at 6 routes, a link no import shows: the map draws it, and no door's reach follows it.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.

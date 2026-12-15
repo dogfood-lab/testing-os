@@ -1,26 +1,25 @@
 # colab-runner: how it works
 
-Mapped at 2026-12-07 from commit 0f7280e by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit 55883ac by Atlas 1.29.0.
 
 ## What this is
 
-4 parts, mostly Python (50 files), JavaScript (3), CSS (2), TypeScript (2), shell (2) and Astro (1). Work enters through 4 doors; the busiest is CI, which reaches 3 parts. It deploys a site to GitHub Pages.
+4 parts, mostly Python (56 files), JavaScript (3), shell (3), CSS (2), TypeScript (2) and Astro (1). Work enters through 4 doors; the busiest is CI, which reaches 3 parts. It deploys a site to GitHub Pages.
 
-## What changed since 2026-12-05 (c5b77b6)
+## What changed since 2026-12-11 (20a3690)
 
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 14 * * 5`), Friday at 14:37 UTC; or by hand. It runs no file this map can see.
-- 1 file added, across 1 part.
+Nothing structural changed since 2026-12-11; 6 files changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 10 paths; or by hand. Runs scripts/check-audit-allowlist.mjs, scripts/check-audit-allowlist.test.mjs, verify.sh and 27 more; checks colab_runner/ and examples/.
+1. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs scripts/check-audit-allowlist.mjs, scripts/check-audit-allowlist.test.mjs, scripts/ci_install_locked.sh and 30 more; checks colab_runner/, examples/ and fuzz/.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 14 * * 5`), Friday at 14:37 UTC; or by hand. Runs no file this map can see.
 4. **colab_runner** (the package's entry, not published from here). Loads colab_runner/__init__.py.
 
 ## What happens through CI
 
-1. The workflow runs verify.sh in the repository root, tests/ in tests, scripts/check-audit-allowlist.mjs, scripts/check-audit-allowlist.test.mjs, site/astro.config.mjs and site/src/; it checks colab_runner/ in colab_runner and examples/.
+1. The workflow runs verify.sh in the repository root, scripts/check-audit-allowlist.mjs, scripts/check-audit-allowlist.test.mjs, scripts/ci_install_locked.sh, tests/ in tests, and 3 files in 2 more places; it checks colab_runner/ in colab_runner, examples/ and fuzz/.
 2. It writes to site/audit-report.json, which is not tracked.
 3. It uploads coverage to Codecov.
 
@@ -42,17 +41,17 @@ CI writes only to site/audit-report.json, which is not tracked.
 
 ## What tends to change together
 
-- **colab_runner/colab_cli.py** and **colab_runner/runner.py** changed together in 8 of 12 commits, inside the colab_runner part.
-- **colab_runner/colab_cli.py** and **tests/test_tokens.py** changed together in 5 of 8 commits, and the tests part imports the colab_runner part.
-- **tests/test_cards_and_manifest.py** and **tests/test_launcher.py** changed together in 4 of 7 commits, inside the tests part.
-- **colab_runner/launcher.py** and **colab_runner/manifest.py** changed together in 5 of 9 commits, inside the colab_runner part.
-- **colab_runner/launcher.py** and **tests/test_cards_and_manifest.py** changed together in 5 of 9 commits, and the tests part imports the colab_runner part.
+- **colab_runner/colab_cli.py** and **colab_runner/runner.py** changed together in 10 of 14 commits, inside the colab_runner part.
+- **colab_runner/cards.py** and **tests/test_cards_and_manifest.py** changed together in 5 of 8 commits, and the tests part imports the colab_runner part.
+- **colab_runner/colab_cli.py** and **tests/test_tokens.py** changed together in 6 of 10 commits, and the tests part imports the colab_runner part.
+- **colab_runner/launcher.py** and **colab_runner/manifest.py** changed together in 6 of 10 commits, inside the colab_runner part.
+- **tests/test_cards_and_manifest.py** and **tests/test_launcher.py** changed together in 5 of 9 commits, inside the tests part.
 
 1 file changed together with its own test, as expected.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
-Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 6 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
@@ -72,7 +71,7 @@ Nothing in this repository writes to a tracked place this map can see.
 
 ## Hand-authored
 
-People write .github/ and the repository root; 6 writes with paths built at run time may land here.
+People write .github/ and the repository root; 7 writes with paths built at run time may land here.
 
 ## Where to start
 
@@ -80,11 +79,12 @@ CI runs no code this map can follow; it only checks code, so there is no path of
 
 ## What this map cannot see
 
-- 6 writes and 16 reads use paths built at run time and are not named here.
+- 1 import could not be resolved: `tests/test_fuzz_corpus.py` imports a path built at run time.
+- 7 writes and 17 reads use paths built at run time and are not named here.
 - 3 writes go to places this repository does not track, so they are not listed as generated.
-- 17 writes and 18 reads go to a path their caller passes, not to this repository.
+- 17 writes and 21 reads go to a path their caller passes, not to this repository.
 - 1 write goes to a temporary directory or a path its caller passes, not to this repository.
-- 44 files belong to no part: docs/reference.md, examples/l4_perturbation_hardening/README.md, examples/l4_perturbation_hardening/colab-window.toml and 41 more.
+- 52 files belong to no part: docs/reference.md, examples/l4_perturbation_hardening/README.md, examples/l4_perturbation_hardening/colab-window.toml and 49 more.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

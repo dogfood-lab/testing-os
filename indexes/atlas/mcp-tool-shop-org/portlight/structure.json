@@ -9,19 +9,23 @@
       "externals": 0,
       "files": [
         {
-          "hash": "e4e0ea4140a9e08b1280e3b9e0bf391b2cd0635c073f5a55dddbc50fd0ee678d",
+          "hash": "29e5cd76126f1963be63e93b310535d0841b12eb90ed6c636e4bb3127026938e",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "5fca6984e8a45782bcf41366a5ecbe43698912dd62558423a3b7cf3e7b701f56",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "052ac528934f2d9cda94cadc337a6b6c15cdba1aa882f935da4092a3955aad11",
+          "hash": "809a80ca43de4db94f0eb9539082f6990e194b6412ec7c5d1a5fc4d7be7caebd",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "80564bc509f131ac2725e2472212f77ec12bc84f6c50333ed0015fb6913a292a",
+          "hash": "e8261c33c4dada594a42113d517a9e1acc044a06bbdd126a5777b37f25bba94b",
           "path": ".github/workflows/release-binaries.yml"
         },
         {
-          "hash": "2f93a1f94b53beda5fcee8906308a8f816f3021563412f9fe7e6d53afe4624cf",
+          "hash": "8d648ac6898301743bb9329cee24f1bec9950b3128081163b37374f615f6501c",
           "path": ".github/workflows/release.yml"
         },
         {
@@ -85,7 +89,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "b6dd676d75cccefd790631672f3d2805efbf7e501e7a1af73f777598cda0ddf7",
+          "hash": "75b1613a9ad9c67827a2970933103d6fdce37b56f2d05a6f7d6a30d1590ce618",
           "importNames": [
             {
               "form": "require",
@@ -190,6 +194,123 @@
       "dynamicReads": 0,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 1,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "a7bad5f029e10053003bf0763b444f8a4c58dedc4cb317911c8ab1a2e1333a18",
+          "noStatements": true,
+          "path": "fuzz/__init__.py"
+        },
+        {
+          "exports": [
+            "TestOneInput",
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 27
+            },
+            {
+              "in": "_exercise_slot_and_disk_loader",
+              "kind": "raise",
+              "line": 93
+            },
+            {
+              "in": "_exercise_slot_and_disk_loader",
+              "kind": "except",
+              "line": 102
+            },
+            {
+              "in": "_exercise_ledger_and_receipts",
+              "kind": "except",
+              "line": 113
+            },
+            {
+              "in": "_exercise_ledger_and_receipts",
+              "kind": "raise",
+              "line": 119
+            },
+            {
+              "in": "_exercise_ledger_and_receipts",
+              "kind": "raise",
+              "line": 136
+            },
+            {
+              "in": "_exercise_ledger_and_receipts",
+              "kind": "except",
+              "line": 140
+            },
+            {
+              "in": "_exercise_ledger_and_receipts",
+              "kind": "raise",
+              "line": 146
+            },
+            {
+              "in": "_exercise_contracts",
+              "kind": "except",
+              "line": 153
+            },
+            {
+              "in": "_exercise_routes",
+              "kind": "raise",
+              "line": 160
+            },
+            {
+              "in": "_exercise_routes",
+              "kind": "except",
+              "line": 164
+            },
+            {
+              "in": "_exercise_save_payload",
+              "kind": "except",
+              "line": 182
+            },
+            {
+              "in": "_exercise_save_payload",
+              "kind": "raise",
+              "line": 188
+            },
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 200
+            },
+            {
+              "kind": "raise",
+              "line": 222
+            }
+          ],
+          "hash": "abae377001cb2009c7d679ee6a3bb72f5db8dfef5aa6ca75f14590ddf214e55b",
+          "importsFiles": [
+            "src/portlight/content/world.py",
+            "src/portlight/engine/save.py",
+            "src/portlight/engine/voyage.py",
+            "src/portlight/receipts/core.py",
+            "src/portlight/receipts/models.py"
+          ],
+          "path": "fuzz/fuzz_portlight.py"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 1,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
       "entryPoints": [],
       "externals": 0,
@@ -199,8 +320,12 @@
           "path": ".gitignore"
         },
         {
-          "hash": "a624f10648680e3e2e194c67c6e093270cfec769d0179a02cbca5bc20c641ed7",
+          "hash": "3f5f90bc67d2b7b47628a45ea8814eb19e22f49fde8f7fd9a15f9e217a68df7e",
           "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "aa22c45a61af9f8d91bf9bbaeb57f9b00b890d6ac338f9cde62e5504d90c949e",
+          "path": "CONTRIBUTING.md"
         },
         {
           "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
@@ -227,7 +352,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "3225e114f318eb89806735eb779e82f3605dd5886d6c00d6ebf7fff06702b4ec",
+          "hash": "1a37199e72df65a278f2d4ceed04561429eedbd01031a2e0700c60b596f79e35",
           "path": "README.md"
         },
         {
@@ -243,11 +368,11 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "a9773b6ccf04c642b377c3485e1402abcfdf0cd3ba9a840c8003021faee88bfe",
+          "hash": "2f8fd679102257ea2929abfa44f0ba1d325606b6eafae6c591e7d40bd607daaf",
           "path": "SECURITY.md"
         },
         {
-          "hash": "4e53f639a59785177bf7e16c179bf9dfbd480035977c874619f572925ece6a8b",
+          "hash": "f8394bd7bee430ca2b31381e96b9ff270d3774d66b7050475a2714b33595f3f1",
           "path": "SHIP_GATE.md"
         },
         {
@@ -263,15 +388,19 @@
           "path": "llms.txt"
         },
         {
-          "hash": "7f5f449c21d4ed2b84ffa149d29bd099b53f05551778d56d3554936af1e64bf8",
+          "hash": "16333ceda12d998872aafddb8cdc01a3786b690d19503182f57eb55c187714c8",
           "path": "package.json"
         },
         {
-          "hash": "f0077bd0be9f51d344808def15e025d87f675e93023949945e8c74cbc2b7e1ad",
+          "hash": "5b385883adee586dab1692335d7d0f486e8c87c5680537af80d930c6d5acbdda",
           "path": "pyproject.toml"
         },
         {
-          "hash": "e1e90a538a53532772e59dc601cc0cf4010db045c595a9f87d22bd324e45761f",
+          "hash": "22f4d0b2d91aff470ede1a7f679e9fa50e155793aaef4812b32666f5110a22c9",
+          "path": "uv.lock"
+        },
+        {
+          "hash": "20a8b5c652a30583fd5b8d9b710136867d15bba0fc640440240283c5e3f129a1",
           "path": "verify.sh"
         }
       ],
@@ -536,7 +665,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "37339e4b1ffbd6a7f7e02e9b868ddbf67f5f6833f6ea18f3dcfa3b0ba3b3c1d4",
+          "hash": "7917a11503e5ef7fbdbcc4a2d7d6a9b919a087949564fcabfbadf28372e5a25f",
           "importNames": [
             {
               "form": "import",
@@ -9836,37 +9965,72 @@
               "line": 83
             },
             {
+              "in": "_require_dict",
+              "kind": "raise",
+              "line": 89
+            },
+            {
+              "in": "_require_list",
+              "kind": "raise",
+              "line": 95
+            },
+            {
+              "in": "_require_int",
+              "kind": "raise",
+              "line": 101
+            },
+            {
+              "in": "_require_num",
+              "kind": "raise",
+              "line": 107
+            },
+            {
+              "in": "_require_str",
+              "kind": "raise",
+              "line": 113
+            },
+            {
               "in": "migrate_save",
               "kind": "raise",
-              "line": 323
+              "line": 359
             },
             {
               "in": "migrate_save",
               "kind": "raise",
-              "line": 334
+              "line": 363
+            },
+            {
+              "in": "migrate_save",
+              "kind": "raise",
+              "line": 374
+            },
+            {
+              "in": "_ship_from_dict",
+              "kind": "raise",
+              "line": 433
             },
             {
               "in": "load_game",
               "kind": "except",
-              "line": 1451
+              "line": 1573
             },
             {
               "in": "load_game",
               "kind": "except",
-              "line": 1456
+              "line": 1578
             },
             {
               "in": "load_game",
               "kind": "raise",
-              "line": 1457
+              "line": 1579
             },
             {
               "in": "load_game",
               "kind": "except",
-              "line": 1458
+              "line": 1580
             }
           ],
-          "hash": "f8774c65324e88bce479c9a7ae2419a875c6f118809cad17bcf43c0bdfd25b5d",
+          "hash": "a7a72435a730d3fae38c8ba41586ff60afc3641f698a9a504d7acbe527d011ff",
           "importOrder": [
             "src/portlight/engine/models.py",
             "src/portlight/engine/contracts.py",
@@ -10448,7 +10612,7 @@
               "line": 43
             }
           ],
-          "hash": "6fcae1c399a381bae42f2b67e704eb73d46d859d08beefec3ff75e52b72b9bba",
+          "hash": "2a33dfe2e41cd0b49012c4a62c6d818aae197c3904a10c523d8b8663e6cc6e7f",
           "importOrder": [
             "src/portlight/engine/models.py",
             "src/portlight/engine/captain_identity.py",
@@ -10907,7 +11071,7 @@
           "exports": [
             "compute_receipt_hash"
           ],
-          "hash": "cf2cbb4f0ec5e5b4cd3cbc001a742433ebed8e38b654e39eafbffc0d980b7a00",
+          "hash": "7ae07f55dc5f97530e4609703c8f40bae1bfc320e321adf1b71b90f72bdb0ed2",
           "path": "src/portlight/receipts/models.py"
         },
         {
@@ -11557,7 +11721,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 74,
+      "testedBy": 75,
       "unresolvedNamed": [
         {
           "path": "src/portlight/app/tui/screens/encounter.py",
@@ -12210,6 +12374,31 @@
           ],
           "path": "tests/test_fleet.py",
           "pytestStyle": true
+        },
+        {
+          "exports": [
+            "test_future_save_version_still_raises_save_version_error",
+            "test_fuzz_deterministic_byte_mutations",
+            "test_fuzz_raw_byte_seeds",
+            "test_fuzz_structural_corruption_regressions",
+            "test_fuzz_valid_and_legacy_version_corpus"
+          ],
+          "hash": "38d28ffd74e03b35a25c1f2053a46e0f527e0e276376980c3028d4c93f795130",
+          "importsFiles": [
+            "fuzz/fuzz_portlight.py",
+            "src/portlight/content/world.py",
+            "src/portlight/engine/campaign.py",
+            "src/portlight/engine/contracts.py",
+            "src/portlight/engine/infrastructure.py",
+            "src/portlight/engine/narrative.py",
+            "src/portlight/engine/save.py",
+            "src/portlight/engine/voyage.py",
+            "src/portlight/receipts/core.py",
+            "src/portlight/receipts/models.py"
+          ],
+          "path": "tests/test_fuzz_corpus.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
         },
         {
           "hash": "8224f14fc6977c02b24a4a6b6b314f8fd782cefcdde19b4f25391e9946765f3a",
@@ -13141,7 +13330,7 @@
   ],
   "doors": [
     {
-      "checksCount": 1,
+      "checksCount": 2,
       "commands": [
         {
           "dir": "",
@@ -13155,15 +13344,15 @@
           "dir": "",
           "job": "test",
           "programs": [
-            "pip"
+            "uv"
           ],
-          "step": "Install dependencies"
+          "step": "Install locked dependencies"
         },
         {
           "dir": "",
           "job": "test",
           "programs": [
-            "ruff"
+            "uv"
           ],
           "step": "Lint"
         },
@@ -13171,8 +13360,7 @@
           "dir": "",
           "job": "test",
           "programs": [
-            "pytest",
-            "python"
+            "uv"
           ],
           "step": "Test"
         }
@@ -13196,21 +13384,6 @@
             }
           ],
           "setup": [
-            {
-              "ranges": [
-                {
-                  "from": "3.11",
-                  "range": ">=3.11.0 <3.12.0-0"
-                },
-                {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
-              ],
-              "step": "1",
-              "uses": "actions/setup-python",
-              "version": "${{ matrix.python-version }}"
-            },
             {
               "ranges": [
                 {
@@ -13254,6 +13427,11 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 2
+        },
+        {
           "boundary": "src",
           "depth": 0,
           "files": 104
@@ -13261,7 +13439,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 77
+          "files": 78
         }
       ],
       "readers": [
@@ -13282,6 +13460,12 @@
         {
           "directory": true,
           "job": "test",
+          "path": "fuzz/",
+          "runKind": "checks"
+        },
+        {
+          "directory": true,
+          "job": "test",
           "path": "src/",
           "runKind": "checks"
         },
@@ -13292,7 +13476,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 2,
+      "runsCount": 3,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -13308,7 +13492,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 77,
+          "files": 78,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -13331,16 +13515,29 @@
             ".github/workflows/**",
             "atlas/**",
             "codecov.yml",
+            "fuzz/**",
             "pyproject.toml",
             "site/astro.config.mjs",
             "site/package-lock.json",
             "site/package.json",
             "src/**",
-            "tests/**"
+            "tests/**",
+            "uv.lock"
           ]
         },
         {
           "event": "workflow_dispatch"
+        }
+      ],
+      "unresolvedChecks": [
+        {
+          "job": "test",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Install locked dependencies",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
         }
       ],
       "unresolvedExpressions": [
@@ -13354,8 +13551,8 @@
         "actions/checkout",
         "actions/download-artifact",
         "actions/setup-node",
-        "actions/setup-python",
         "actions/upload-artifact",
+        "astral-sh/setup-uv",
         "codecov/codecov-action"
       ],
       "usesWorkflowToken": false
@@ -13503,21 +13700,21 @@
       "usesWorkflowToken": false
     },
     {
-      "checksCount": 2,
+      "checksCount": 3,
       "commands": [
         {
           "dir": "",
           "job": "test",
           "programs": [
-            "pip"
+            "uv"
           ],
-          "step": "Install dependencies"
+          "step": "Install locked dependencies"
         },
         {
           "dir": "",
           "job": "test",
           "programs": [
-            "ruff"
+            "uv"
           ],
           "step": "Lint"
         },
@@ -13525,8 +13722,7 @@
           "dir": "",
           "job": "test",
           "programs": [
-            "pytest",
-            "python"
+            "uv"
           ],
           "step": "Test"
         },
@@ -13534,7 +13730,8 @@
           "dir": "",
           "job": "test",
           "programs": [
-            "python"
+            "rm",
+            "uv"
           ],
           "step": "Build package"
         },
@@ -13542,8 +13739,11 @@
           "dir": "",
           "job": "test",
           "programs": [
+            "2",
+            "echo",
             "mktemp",
-            "python"
+            "shopt",
+            "uv"
           ],
           "step": "Smoke-import the built wheel"
         },
@@ -13553,23 +13753,7 @@
           "programs": [
             "uv"
           ],
-          "step": "2"
-        },
-        {
-          "dir": "",
-          "job": "build",
-          "programs": [
-            "uv"
-          ],
-          "step": "3"
-        },
-        {
-          "dir": "",
-          "job": "build",
-          "programs": [
-            "uv"
-          ],
-          "step": "Install dependencies + PyInstaller"
+          "step": "Sync locked dependencies + PyInstaller"
         },
         {
           "dir": "",
@@ -13586,31 +13770,44 @@
           "job": "release",
           "programs": [
             "cat",
-            "cd",
+            "cp",
+            "ls",
+            "mkdir",
+            "popd",
+            "pushd",
             "sha256sum"
           ],
-          "step": "Generate checksums"
+          "step": "Generate checksums and stage release assets"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "cosign"
+          ],
+          "step": "Sign release artifacts (.sigstore.json)"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "1",
+            "echo",
+            "gh"
+          ],
+          "step": "Stage draft GitHub Release"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "gh"
+          ],
+          "step": "Publish immutable release"
         }
       ],
       "elsewhere": [],
       "file": ".github/workflows/release-binaries.yml",
-      "gated": [
-        {
-          "jobs": [
-            "release"
-          ],
-          "pushes": false,
-          "sends": [
-            "assets:binary:darwin-arm64",
-            "assets:binary:linux-x64",
-            "assets:binary:win-x64"
-          ],
-          "stages": [],
-          "when": {
-            "event": "release"
-          }
-        }
-      ],
       "jobs": [
         {
           "basis": "declared",
@@ -13625,19 +13822,6 @@
                 "libc": "glibc",
                 "os": "linux"
               }
-            }
-          ],
-          "setup": [
-            {
-              "ranges": [
-                {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
-              ],
-              "step": "1",
-              "uses": "actions/setup-python",
-              "version": "3.12"
             }
           ]
         },
@@ -13699,10 +13883,18 @@
       "mentions": [],
       "name": "Release Binaries",
       "permissions": [
-        "contents:write"
+        "attestations:write",
+        "contents:read",
+        "contents:write",
+        "id-token:write"
       ],
       "pushes": false,
       "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 2
+        },
         {
           "boundary": "src",
           "depth": 0,
@@ -13711,7 +13903,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 77
+          "files": 78
         }
       ],
       "readers": [
@@ -13732,6 +13924,12 @@
         {
           "directory": true,
           "job": "test",
+          "path": "fuzz/",
+          "runKind": "checks"
+        },
+        {
+          "directory": true,
+          "job": "test",
           "path": "src/",
           "runKind": "checks"
         },
@@ -13741,12 +13939,6 @@
           "path": "src/portlight/",
           "runKind": "checks",
           "via": "build pyproject.toml"
-        },
-        {
-          "built": true,
-          "job": "build",
-          "path": "src/portlight/__main__.py",
-          "runKind": "executes"
         },
         {
           "job": "test",
@@ -13771,8 +13963,14 @@
         }
       ],
       "runsCount": 7,
-      "secrets": [],
+      "secrets": [
+        "GITHUB_TOKEN"
+      ],
       "sends": {
+        "assets": [
+          "file:release-assets/*",
+          "files"
+        ],
         "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
@@ -13780,13 +13978,13 @@
         "opensPullRequests": false,
         "publishes": false,
         "publishesTo": [],
-        "releases": false
+        "releases": true
       },
       "stages": [],
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 77,
+          "files": 78,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -13794,12 +13992,6 @@
         }
       ],
       "triggers": [
-        {
-          "event": "release",
-          "types": [
-            "published"
-          ]
-        },
         {
           "event": "workflow_dispatch"
         }
@@ -13810,37 +14002,46 @@
           "manifest": "pyproject.toml",
           "requires": ">=3.11",
           "rule": "D1-python",
-          "step": "Install dependencies + PyInstaller",
-          "tool": "uv pip",
+          "step": "Sync locked dependencies + PyInstaller",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        },
+        {
+          "job": "test",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Install locked dependencies",
+          "tool": "uv sync",
           "why": "no setup-python step before it"
         }
       ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
         "actions/download-artifact",
-        "actions/setup-python",
         "actions/upload-artifact",
         "astral-sh/setup-uv",
-        "softprops/action-gh-release"
+        "sigstore/cosign-installer"
       ],
-      "usesWorkflowToken": false
+      "usesWorkflowToken": true
     },
     {
-      "checksCount": 2,
+      "checksCount": 3,
       "commands": [
         {
           "dir": "",
           "job": "test",
           "programs": [
-            "pip"
+            "uv"
           ],
-          "step": "Install dependencies"
+          "step": "Install locked dependencies"
         },
         {
           "dir": "",
           "job": "test",
           "programs": [
-            "ruff"
+            "uv"
           ],
           "step": "Lint"
         },
@@ -13848,8 +14049,7 @@
           "dir": "",
           "job": "test",
           "programs": [
-            "pytest",
-            "python"
+            "uv"
           ],
           "step": "Test"
         },
@@ -13857,7 +14057,8 @@
           "dir": "",
           "job": "test",
           "programs": [
-            "python"
+            "rm",
+            "uv"
           ],
           "step": "Build package"
         },
@@ -13865,34 +14066,82 @@
           "dir": "",
           "job": "test",
           "programs": [
+            "2",
+            "echo",
             "mktemp",
-            "python"
+            "shopt",
+            "uv"
           ],
           "step": "Smoke-import the built wheel"
         },
         {
           "dir": "",
-          "job": "pypi",
+          "job": "binaries",
           "programs": [
-            "pip"
+            "uv"
           ],
-          "step": "Install build tools"
+          "step": "Sync locked dependencies + PyInstaller"
         },
         {
           "dir": "",
-          "job": "pypi",
+          "job": "binaries",
           "programs": [
-            "python"
+            "echo",
+            "mv",
+            "uv"
           ],
-          "step": "Build package"
+          "step": "Build binary"
+        },
+        {
+          "dir": "",
+          "job": "stage-draft",
+          "programs": [
+            "cat",
+            "cp",
+            "ls",
+            "mkdir",
+            "popd",
+            "pushd",
+            "sha256sum"
+          ],
+          "step": "Generate checksums and stage release assets"
+        },
+        {
+          "dir": "",
+          "job": "stage-draft",
+          "programs": [
+            "cosign"
+          ],
+          "step": "Sign release artifacts (.sigstore.json)"
+        },
+        {
+          "dir": "",
+          "job": "stage-draft",
+          "programs": [
+            "1",
+            "echo",
+            "gh"
+          ],
+          "step": "Stage signed assets onto draft GitHub Release"
         },
         {
           "dir": "",
           "job": "npm",
           "programs": [
+            "1",
+            "echo",
+            "node",
             "npm"
           ],
           "step": "Publish npm launcher with provenance"
+        },
+        {
+          "dir": "",
+          "job": "publish-release",
+          "programs": [
+            "gh"
+          ],
+          "step": "Publish immutable GitHub Release"
         }
       ],
       "elsewhere": [],
@@ -13912,18 +14161,55 @@
                 "os": "linux"
               }
             }
-          ],
-          "setup": [
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "binaries",
+          "runsOn": [
             {
-              "ranges": [
-                {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
+              "labels": [
+                "ubuntu-latest"
               ],
-              "step": "1",
-              "uses": "actions/setup-python",
-              "version": "3.12"
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            },
+            {
+              "labels": [
+                "macos-latest"
+              ],
+              "platform": {
+                "cpu": "arm64",
+                "os": "darwin"
+              }
+            },
+            {
+              "labels": [
+                "windows-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "os": "win32"
+              }
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "stage-draft",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
             }
           ]
         },
@@ -13943,19 +14229,6 @@
                 "libc": "glibc",
                 "os": "linux"
               }
-            }
-          ],
-          "setup": [
-            {
-              "ranges": [
-                {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
-              ],
-              "step": "1",
-              "uses": "actions/setup-python",
-              "version": "3.12"
             }
           ]
         },
@@ -13990,20 +14263,48 @@
               "version": "24"
             }
           ]
+        },
+        {
+          "basis": "declared",
+          "name": "publish-release",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
         }
       ],
       "landings": [
         "artifacts/balance/balance-report.json",
         "artifacts/balance/balance-report.md"
       ],
-      "mentions": [],
+      "mentions": [
+        {
+          "job": "npm",
+          "path": "package.json"
+        }
+      ],
       "name": "Release",
       "permissions": [
+        "attestations:write",
         "contents:read",
+        "contents:write",
         "id-token:write"
       ],
       "pushes": false,
       "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 2
+        },
         {
           "boundary": "src",
           "depth": 0,
@@ -14012,7 +14313,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 77
+          "files": 78
         }
       ],
       "readers": [
@@ -14033,15 +14334,14 @@
         {
           "directory": true,
           "job": "test",
-          "path": "src/",
+          "path": "fuzz/",
           "runKind": "checks"
         },
         {
           "directory": true,
-          "job": "pypi",
-          "path": "src/portlight/",
-          "runKind": "checks",
-          "via": "build pyproject.toml"
+          "job": "test",
+          "path": "src/",
+          "runKind": "checks"
         },
         {
           "directory": true,
@@ -14072,9 +14372,15 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 6,
-      "secrets": [],
+      "runsCount": 7,
+      "secrets": [
+        "GITHUB_TOKEN"
+      ],
       "sends": {
+        "assets": [
+          "file:release-assets/*",
+          "files"
+        ],
         "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
@@ -14092,13 +14398,13 @@
           "npm",
           "pypi"
         ],
-        "releases": false
+        "releases": true
       },
       "stages": [],
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 77,
+          "files": 78,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -14107,22 +14413,46 @@
       ],
       "triggers": [
         {
-          "event": "release",
-          "types": [
-            "published"
+          "event": "push",
+          "tags": [
+            "v*"
           ]
         },
         {
           "event": "workflow_dispatch"
         }
       ],
-      "uses": [
-        "actions/checkout",
-        "actions/setup-node",
-        "actions/setup-python",
-        "pypa/gh-action-pypi-publish"
+      "unresolvedChecks": [
+        {
+          "job": "binaries",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Sync locked dependencies + PyInstaller",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        },
+        {
+          "job": "test",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Install locked dependencies",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        }
       ],
-      "usesWorkflowToken": false
+      "uses": [
+        "actions/attest-build-provenance",
+        "actions/checkout",
+        "actions/download-artifact",
+        "actions/setup-node",
+        "actions/upload-artifact",
+        "astral-sh/setup-uv",
+        "pypa/gh-action-pypi-publish",
+        "sigstore/cosign-installer"
+      ],
+      "usesWorkflowToken": true
     },
     {
       "checksCount": 0,
@@ -14280,6 +14610,17 @@
   ],
   "edges": [
     {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "src"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "fuzz"
+    },
+    {
       "from": "tests",
       "fromTests": true,
       "kind": "file",
@@ -14291,10 +14632,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "bd680f4e8461268fb1a5af2297da453bc9638ea1",
-    "tracked": 265
+    "commit": "e59c24bab6504e36e22599dd42600dfb3e07087c",
+    "tracked": 271
   },
   "landings": [
     {
@@ -14401,12 +14742,33 @@
     {
       "readers": [
         {
+          "by": "verify.sh",
+          "call": "literal",
+          "confidence": "text"
+        }
+      ],
+      "target": "fuzz",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "llm-sync-drive.yaml",
           "call": "literal",
           "confidence": "text"
         }
       ],
       "target": "llms.txt",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
+        }
+      ],
+      "target": "package.json",
       "writers": []
     },
     {
@@ -14495,7 +14857,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.1.0"
+      "version": "2.1.1"
     },
     {
       "name": "site",
@@ -14600,12 +14962,12 @@
       "name": "@mcptoolshop/portlight",
       "purl": "pkg:npm/%40mcptoolshop/portlight",
       "repository": "https://github.com/mcp-tool-shop-org/portlight",
-      "version": "2.1.0"
+      "version": "2.1.1"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 78,
+  "testFiles": 79,
   "testsNotRun": [
     "test/version.test.js"
   ],

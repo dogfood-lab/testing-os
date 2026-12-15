@@ -90,6 +90,24 @@
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
+        "importsOnly": [
+          "tests"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
         "importsOnly": []
       },
       "cohesion": null,
@@ -157,6 +175,7 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
+          "fuzz",
           "sov_daemon",
           "sov_engine",
           "tests"
@@ -179,6 +198,7 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
+          "fuzz",
           "sov_cli",
           "tests"
         ]
@@ -188,7 +208,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "sov_daemon",
-      "qualifyingSourceCommits": 19,
+      "qualifyingSourceCommits": 20,
       "rebaseline": null
     },
     {
@@ -199,6 +219,7 @@
         "importsAndCoChanges": [],
         "importsOnly": [
           "assets",
+          "fuzz",
           "sov_cli",
           "sov_daemon",
           "tests"
@@ -209,7 +230,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "sov_engine",
-      "qualifyingSourceCommits": 8,
+      "qualifyingSourceCommits": 9,
       "rebaseline": null
     },
     {
@@ -246,7 +267,7 @@
       "confidence": "full",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 31,
+      "qualifyingSourceCommits": 32,
       "rebaseline": null
     }
   ],
@@ -254,8 +275,8 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 1,
-        "lines": 13,
+        "commits": 2,
+        "lines": 14,
         "path": ".dockerignore"
       },
       {
@@ -289,8 +310,8 @@
         "path": ".github/PULL_REQUEST_TEMPLATE.md"
       },
       {
-        "commits": 4,
-        "lines": 107,
+        "commits": 5,
+        "lines": 177,
         "path": ".github/dependabot.yml"
       },
       {
@@ -310,12 +331,12 @@
       },
       {
         "commits": 23,
-        "lines": 668,
+        "lines": 715,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 2,
-        "lines": 137,
+        "commits": 3,
+        "lines": 140,
         "path": ".github/workflows/docker.yml"
       },
       {
@@ -324,18 +345,18 @@
         "path": ".github/workflows/npm.yml"
       },
       {
-        "commits": 6,
-        "lines": 68,
+        "commits": 7,
+        "lines": 80,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 19,
-        "lines": 885,
+        "commits": 20,
+        "lines": 1127,
         "path": ".github/workflows/publish.yml"
       },
       {
-        "commits": 3,
-        "lines": 39,
+        "commits": 4,
+        "lines": 43,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -349,8 +370,8 @@
         "path": ".gitignore"
       },
       {
-        "commits": 1,
-        "lines": 18,
+        "commits": 2,
+        "lines": 26,
         "path": ".pip-audit-ignore"
       },
       {
@@ -360,12 +381,12 @@
       },
       {
         "commits": 28,
-        "lines": 678,
+        "lines": 692,
         "path": "CHANGELOG.md"
       },
       {
         "commits": 17,
-        "lines": 196,
+        "lines": 194,
         "path": "CLAUDE.md"
       },
       {
@@ -374,8 +395,8 @@
         "path": "CONTRIBUTING.md"
       },
       {
-        "commits": 1,
-        "lines": 65,
+        "commits": 2,
+        "lines": 86,
         "path": "Dockerfile"
       },
       {
@@ -409,8 +430,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 18,
-        "lines": 541,
+        "commits": 21,
+        "lines": 545,
         "path": "README.md"
       },
       {
@@ -454,13 +475,13 @@
         "path": "app/index.html"
       },
       {
-        "commits": 19,
-        "lines": 6997,
+        "commits": 20,
+        "lines": 7001,
         "path": "app/package-lock.json"
       },
       {
-        "commits": 17,
-        "lines": 96,
+        "commits": 18,
+        "lines": 98,
         "path": "app/package.json"
       },
       {
@@ -469,8 +490,8 @@
         "path": "app/src-tauri/.cargo/audit.toml"
       },
       {
-        "commits": 18,
-        "lines": 7533,
+        "commits": 20,
+        "lines": 7728,
         "path": "app/src-tauri/Cargo.lock"
       },
       {
@@ -749,6 +770,11 @@
         "path": "app/src-tauri/icons/ios/AppIcon-83.5x83.5@2x.png"
       },
       {
+        "commits": 1,
+        "lines": 6,
+        "path": "app/src-tauri/osv-scanner.toml"
+      },
+      {
         "commits": 2,
         "lines": 756,
         "path": "app/src-tauri/src/commands.rs"
@@ -774,8 +800,8 @@
         "path": "app/src-tauri/src/main.rs"
       },
       {
-        "commits": 11,
-        "lines": 77,
+        "commits": 12,
+        "lines": 79,
         "path": "app/src-tauri/tauri.conf.json"
       },
       {
@@ -1444,28 +1470,28 @@
         "path": "assets/print/treaty-quick-ref.md"
       },
       {
-        "commits": 28,
-        "lines": 584,
+        "commits": 29,
+        "lines": 635,
         "path": "atlas/README.md"
       },
       {
-        "commits": 3,
-        "lines": 58,
+        "commits": 4,
+        "lines": 62,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 28,
-        "lines": 2314,
+        "commits": 29,
+        "lines": 2514,
         "path": "atlas/page.json"
       },
       {
-        "commits": 28,
-        "lines": 9361,
+        "commits": 29,
+        "lines": 9539,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 28,
-        "lines": 34758,
+        "commits": 29,
+        "lines": 35398,
         "path": "atlas/structure.json"
       },
       {
@@ -1925,6 +1951,71 @@
       },
       {
         "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/auth_and_schemas/01_bearer_header.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/auth_and_schemas/02_wrong_scheme.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/auth_and_schemas/03_future_schema.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/proof_and_hashing/01_minimal_envelope.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/proof_and_hashing/02_non_object_json.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/proof_and_hashing/03_anchors_wrapped.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/share_codes_and_ids/01_valid_share_code.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/share_codes_and_ids/02_path_traversal.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/share_codes_and_ids/03_overlong_game_id.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 155,
+        "path": "fuzz/fuzz_auth_and_schemas.py"
+      },
+      {
+        "commits": 1,
+        "lines": 119,
+        "path": "fuzz/fuzz_common.py"
+      },
+      {
+        "commits": 1,
+        "lines": 157,
+        "path": "fuzz/fuzz_proof_and_hashing.py"
+      },
+      {
+        "commits": 1,
+        "lines": 82,
+        "path": "fuzz/fuzz_share_codes_and_ids.py"
+      },
+      {
+        "commits": 1,
         "lines": 21,
         "path": "npm/LICENSE"
       },
@@ -1939,13 +2030,13 @@
         "path": "npm/bin/sovereignty.js"
       },
       {
-        "commits": 7,
-        "lines": 58,
+        "commits": 8,
+        "lines": 62,
         "path": "npm/package-lock.json"
       },
       {
-        "commits": 7,
-        "lines": 54,
+        "commits": 8,
+        "lines": 56,
         "path": "npm/package.json"
       },
       {
@@ -1954,8 +2045,8 @@
         "path": "npm/test/launcher.test.js"
       },
       {
-        "commits": 14,
-        "lines": 130,
+        "commits": 16,
+        "lines": 133,
         "path": "pyproject.toml"
       },
       {
@@ -2049,8 +2140,8 @@
         "path": "site/src/content/docs/handbook/docker.md"
       },
       {
-        "commits": 15,
-        "lines": 239,
+        "commits": 16,
+        "lines": 241,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
@@ -2124,8 +2215,8 @@
         "path": "sov_cli/main.py"
       },
       {
-        "commits": 10,
-        "lines": 65,
+        "commits": 11,
+        "lines": 67,
         "path": "sov_daemon/__init__.py"
       },
       {
@@ -2169,13 +2260,13 @@
         "path": "sov_engine/content.py"
       },
       {
-        "commits": 4,
-        "lines": 135,
+        "commits": 5,
+        "lines": 140,
         "path": "sov_engine/hashing.py"
       },
       {
-        "commits": 4,
-        "lines": 985,
+        "commits": 5,
+        "lines": 989,
         "path": "sov_engine/io_utils.py"
       },
       {
@@ -2184,8 +2275,8 @@
         "path": "sov_engine/models.py"
       },
       {
-        "commits": 4,
-        "lines": 468,
+        "commits": 5,
+        "lines": 474,
         "path": "sov_engine/proof.py"
       },
       {
@@ -2479,6 +2570,11 @@
         "path": "tests/test_fund_dev_wallet.py"
       },
       {
+        "commits": 1,
+        "lines": 122,
+        "path": "tests/test_fuzz_corpus.py"
+      },
+      {
         "commits": 2,
         "lines": 31,
         "path": "tests/test_game_end_final_hash.py"
@@ -2699,8 +2795,8 @@
         "path": "tests/test_xrpl_transport_legacy.py"
       },
       {
-        "commits": 16,
-        "lines": 1493,
+        "commits": 17,
+        "lines": 1507,
         "path": "uv.lock"
       }
     ]
@@ -2709,9 +2805,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-07T19:01:01.743Z",
+  "generatedAt": "2026-12-15T01:13:25.043Z",
   "generatedFrom": {
-    "commit": "eb7acc9b888838ac777b58574285fe911b010d2c"
+    "commit": "a39799661e44777625fa890def1668d526f467a8"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -2726,15 +2822,36 @@
       "a": "CLAUDE.md",
       "b": "app/src-tauri/tauri.conf.json",
       "either": 15,
-      "shared": 8,
-      "strength": 0.533333
+      "shared": 9,
+      "strength": 0.6
+    },
+    {
+      "a": "CLAUDE.md",
+      "b": "npm/package-lock.json",
+      "either": 14,
+      "shared": 7,
+      "strength": 0.5
+    },
+    {
+      "a": "CLAUDE.md",
+      "b": "npm/package.json",
+      "either": 14,
+      "shared": 7,
+      "strength": 0.5
+    },
+    {
+      "a": "CLAUDE.md",
+      "b": "site/src/content/docs/handbook/getting-started.md",
+      "either": 18,
+      "shared": 9,
+      "strength": 0.5
     },
     {
       "a": "CLAUDE.md",
       "b": "sov_daemon/__init__.py",
       "either": 14,
-      "shared": 8,
-      "strength": 0.571429
+      "shared": 9,
+      "strength": 0.642857
     },
     {
       "a": "README.es.md",
@@ -2767,9 +2884,9 @@
     {
       "a": "README.es.md",
       "b": "README.md",
-      "either": 16,
+      "either": 19,
       "shared": 14,
-      "strength": 0.875
+      "strength": 0.736842
     },
     {
       "a": "README.es.md",
@@ -2787,24 +2904,17 @@
     },
     {
       "a": "README.es.md",
-      "b": "app/src-tauri/tauri.conf.json",
-      "either": 16,
-      "shared": 8,
-      "strength": 0.5
-    },
-    {
-      "a": "README.es.md",
       "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 17,
+      "either": 18,
       "shared": 10,
-      "strength": 0.588235
+      "strength": 0.555556
     },
     {
       "a": "README.es.md",
       "b": "sov_daemon/__init__.py",
-      "either": 15,
+      "either": 16,
       "shared": 8,
-      "strength": 0.533333
+      "strength": 0.5
     },
     {
       "a": "README.fr.md",
@@ -2830,9 +2940,9 @@
     {
       "a": "README.fr.md",
       "b": "README.md",
-      "either": 16,
+      "either": 19,
       "shared": 14,
-      "strength": 0.875
+      "strength": 0.736842
     },
     {
       "a": "README.fr.md",
@@ -2850,24 +2960,17 @@
     },
     {
       "a": "README.fr.md",
-      "b": "app/src-tauri/tauri.conf.json",
-      "either": 16,
-      "shared": 8,
-      "strength": 0.5
-    },
-    {
-      "a": "README.fr.md",
       "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 17,
+      "either": 18,
       "shared": 10,
-      "strength": 0.588235
+      "strength": 0.555556
     },
     {
       "a": "README.fr.md",
       "b": "sov_daemon/__init__.py",
-      "either": 15,
+      "either": 16,
       "shared": 8,
-      "strength": 0.533333
+      "strength": 0.5
     },
     {
       "a": "README.hi.md",
@@ -2886,9 +2989,9 @@
     {
       "a": "README.hi.md",
       "b": "README.md",
-      "either": 16,
+      "either": 19,
       "shared": 14,
-      "strength": 0.875
+      "strength": 0.736842
     },
     {
       "a": "README.hi.md",
@@ -2906,24 +3009,17 @@
     },
     {
       "a": "README.hi.md",
-      "b": "app/src-tauri/tauri.conf.json",
-      "either": 16,
-      "shared": 8,
-      "strength": 0.5
-    },
-    {
-      "a": "README.hi.md",
       "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 17,
+      "either": 18,
       "shared": 10,
-      "strength": 0.588235
+      "strength": 0.555556
     },
     {
       "a": "README.hi.md",
       "b": "sov_daemon/__init__.py",
-      "either": 15,
+      "either": 16,
       "shared": 8,
-      "strength": 0.533333
+      "strength": 0.5
     },
     {
       "a": "README.it.md",
@@ -2935,9 +3031,9 @@
     {
       "a": "README.it.md",
       "b": "README.md",
-      "either": 16,
+      "either": 19,
       "shared": 14,
-      "strength": 0.875
+      "strength": 0.736842
     },
     {
       "a": "README.it.md",
@@ -2955,31 +3051,24 @@
     },
     {
       "a": "README.it.md",
-      "b": "app/src-tauri/tauri.conf.json",
-      "either": 16,
-      "shared": 8,
-      "strength": 0.5
-    },
-    {
-      "a": "README.it.md",
       "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 17,
+      "either": 18,
       "shared": 10,
-      "strength": 0.588235
+      "strength": 0.555556
     },
     {
       "a": "README.it.md",
       "b": "sov_daemon/__init__.py",
-      "either": 15,
+      "either": 16,
       "shared": 8,
-      "strength": 0.533333
+      "strength": 0.5
     },
     {
       "a": "README.ja.md",
       "b": "README.md",
-      "either": 16,
+      "either": 19,
       "shared": 14,
-      "strength": 0.875
+      "strength": 0.736842
     },
     {
       "a": "README.ja.md",
@@ -2997,59 +3086,45 @@
     },
     {
       "a": "README.ja.md",
-      "b": "app/src-tauri/tauri.conf.json",
-      "either": 16,
-      "shared": 8,
-      "strength": 0.5
-    },
-    {
-      "a": "README.ja.md",
       "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 17,
+      "either": 18,
       "shared": 10,
-      "strength": 0.588235
+      "strength": 0.555556
     },
     {
       "a": "README.ja.md",
       "b": "sov_daemon/__init__.py",
-      "either": 15,
+      "either": 16,
       "shared": 8,
-      "strength": 0.533333
+      "strength": 0.5
     },
     {
       "a": "README.md",
       "b": "README.pt-BR.md",
-      "either": 16,
+      "either": 19,
       "shared": 14,
-      "strength": 0.875
+      "strength": 0.736842
     },
     {
       "a": "README.md",
       "b": "README.zh.md",
-      "either": 16,
+      "either": 19,
       "shared": 14,
-      "strength": 0.875
-    },
-    {
-      "a": "README.md",
-      "b": "app/src-tauri/tauri.conf.json",
-      "either": 16,
-      "shared": 8,
-      "strength": 0.5
+      "strength": 0.736842
     },
     {
       "a": "README.md",
       "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 16,
-      "shared": 11,
-      "strength": 0.6875
+      "either": 19,
+      "shared": 12,
+      "strength": 0.631579
     },
     {
       "a": "README.md",
       "b": "sov_daemon/__init__.py",
-      "either": 15,
-      "shared": 8,
-      "strength": 0.533333
+      "either": 18,
+      "shared": 9,
+      "strength": 0.5
     },
     {
       "a": "README.pt-BR.md",
@@ -3060,28 +3135,14 @@
     },
     {
       "a": "README.pt-BR.md",
-      "b": "app/src-tauri/tauri.conf.json",
-      "either": 16,
-      "shared": 8,
-      "strength": 0.5
-    },
-    {
-      "a": "README.pt-BR.md",
       "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 17,
+      "either": 18,
       "shared": 10,
-      "strength": 0.588235
+      "strength": 0.555556
     },
     {
       "a": "README.pt-BR.md",
       "b": "sov_daemon/__init__.py",
-      "either": 15,
-      "shared": 8,
-      "strength": 0.533333
-    },
-    {
-      "a": "README.zh.md",
-      "b": "app/src-tauri/tauri.conf.json",
       "either": 16,
       "shared": 8,
       "strength": 0.5
@@ -3089,134 +3150,141 @@
     {
       "a": "README.zh.md",
       "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 17,
+      "either": 18,
       "shared": 10,
-      "strength": 0.588235
+      "strength": 0.555556
     },
     {
       "a": "README.zh.md",
       "b": "sov_daemon/__init__.py",
-      "either": 15,
+      "either": 16,
       "shared": 8,
-      "strength": 0.533333
+      "strength": 0.5
     },
     {
       "a": "app/package-lock.json",
       "b": "app/package.json",
-      "either": 17,
-      "shared": 15,
-      "strength": 0.882353
+      "either": 18,
+      "shared": 16,
+      "strength": 0.888889
     },
     {
       "a": "app/package-lock.json",
       "b": "app/src-tauri/tauri.conf.json",
-      "either": 17,
+      "either": 18,
+      "shared": 10,
+      "strength": 0.555556
+    },
+    {
+      "a": "app/package-lock.json",
+      "b": "sov_daemon/__init__.py",
+      "either": 18,
       "shared": 9,
-      "strength": 0.529412
+      "strength": 0.5
     },
     {
       "a": "app/package.json",
       "b": "app/src-tauri/tauri.conf.json",
-      "either": 15,
-      "shared": 9,
-      "strength": 0.6
+      "either": 16,
+      "shared": 10,
+      "strength": 0.625
     },
     {
       "a": "app/package.json",
       "b": "sov_daemon/__init__.py",
-      "either": 15,
-      "shared": 8,
-      "strength": 0.533333
+      "either": 16,
+      "shared": 9,
+      "strength": 0.5625
     },
     {
       "a": "app/src-tauri/tauri.conf.json",
       "b": "docs/roadmap.md",
-      "either": 9,
+      "either": 10,
       "shared": 5,
-      "strength": 0.555556
+      "strength": 0.5
     },
     {
       "a": "app/src-tauri/tauri.conf.json",
       "b": "npm/package-lock.json",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
-    },
-    {
-      "a": "app/src-tauri/tauri.conf.json",
-      "b": "npm/package.json",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
-    },
-    {
-      "a": "app/src-tauri/tauri.conf.json",
-      "b": "pyproject.toml",
-      "either": 14,
-      "shared": 7,
-      "strength": 0.5
-    },
-    {
-      "a": "app/src-tauri/tauri.conf.json",
-      "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 13,
-      "shared": 8,
-      "strength": 0.615385
-    },
-    {
-      "a": "app/src-tauri/tauri.conf.json",
-      "b": "site/src/site-config.ts",
       "either": 11,
       "shared": 6,
       "strength": 0.545455
     },
     {
       "a": "app/src-tauri/tauri.conf.json",
-      "b": "sov_daemon/__init__.py",
-      "either": 9,
+      "b": "npm/package.json",
+      "either": 11,
+      "shared": 6,
+      "strength": 0.545455
+    },
+    {
+      "a": "app/src-tauri/tauri.conf.json",
+      "b": "pyproject.toml",
+      "either": 16,
       "shared": 8,
-      "strength": 0.888889
+      "strength": 0.5
+    },
+    {
+      "a": "app/src-tauri/tauri.conf.json",
+      "b": "site/src/content/docs/handbook/getting-started.md",
+      "either": 14,
+      "shared": 9,
+      "strength": 0.642857
+    },
+    {
+      "a": "app/src-tauri/tauri.conf.json",
+      "b": "site/src/site-config.ts",
+      "either": 12,
+      "shared": 6,
+      "strength": 0.5
+    },
+    {
+      "a": "app/src-tauri/tauri.conf.json",
+      "b": "sov_daemon/__init__.py",
+      "either": 10,
+      "shared": 9,
+      "strength": 0.9
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 27,
-      "shared": 27,
+      "either": 28,
+      "shared": 28,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 27,
-      "shared": 27,
+      "either": 28,
+      "shared": 28,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 27,
-      "shared": 27,
+      "either": 28,
+      "shared": 28,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 27,
-      "shared": 27,
+      "either": 28,
+      "shared": 28,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 27,
-      "shared": 27,
+      "either": 28,
+      "shared": 28,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 27,
-      "shared": 27,
+      "either": 28,
+      "shared": 28,
       "strength": 1
     },
     {
@@ -3229,58 +3297,58 @@
     {
       "a": "docs/roadmap.md",
       "b": "sov_daemon/__init__.py",
-      "either": 8,
+      "either": 9,
       "shared": 5,
-      "strength": 0.625
+      "strength": 0.555556
     },
     {
       "a": "npm/package-lock.json",
       "b": "npm/package.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "npm/package-lock.json",
       "b": "pyproject.toml",
-      "either": 12,
-      "shared": 6,
+      "either": 14,
+      "shared": 7,
       "strength": 0.5
     },
     {
       "a": "npm/package-lock.json",
       "b": "sov_daemon/__init__.py",
-      "either": 9,
-      "shared": 5,
-      "strength": 0.555556
+      "either": 10,
+      "shared": 6,
+      "strength": 0.6
     },
     {
       "a": "npm/package.json",
       "b": "pyproject.toml",
-      "either": 12,
-      "shared": 6,
+      "either": 14,
+      "shared": 7,
       "strength": 0.5
     },
     {
       "a": "npm/package.json",
       "b": "sov_daemon/__init__.py",
-      "either": 9,
-      "shared": 5,
-      "strength": 0.555556
+      "either": 10,
+      "shared": 6,
+      "strength": 0.6
     },
     {
       "a": "pyproject.toml",
       "b": "sov_daemon/__init__.py",
-      "either": 13,
-      "shared": 7,
-      "strength": 0.538462
+      "either": 15,
+      "shared": 8,
+      "strength": 0.533333
     },
     {
       "a": "pyproject.toml",
       "b": "uv.lock",
-      "either": 17,
-      "shared": 9,
-      "strength": 0.529412
+      "either": 18,
+      "shared": 11,
+      "strength": 0.611111
     },
     {
       "a": "site/package-lock.json",
@@ -3292,16 +3360,23 @@
     {
       "a": "site/src/content/docs/handbook/getting-started.md",
       "b": "sov_daemon/__init__.py",
-      "either": 12,
-      "shared": 8,
-      "strength": 0.666667
+      "either": 13,
+      "shared": 9,
+      "strength": 0.692308
     },
     {
       "a": "site/src/site-config.ts",
       "b": "sov_daemon/__init__.py",
-      "either": 10,
+      "either": 11,
       "shared": 6,
-      "strength": 0.6
+      "strength": 0.545455
+    },
+    {
+      "a": "sov_daemon/__init__.py",
+      "b": "uv.lock",
+      "either": 16,
+      "shared": 8,
+      "strength": 0.5
     }
   ],
   "parameters": {
@@ -3314,16 +3389,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-07T11:40:00-05:00",
-    "inScopeFiles": 488,
+    "headDate": "2026-12-09T01:04:23-05:00",
+    "inScopeFiles": 503,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 110,
+    "qualifyingCommits": 111,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T16:40:00.000Z",
+    "since": "2026-06-12T06:04:23.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

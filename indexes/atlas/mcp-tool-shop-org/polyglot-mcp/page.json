@@ -20,33 +20,26 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 17,
+      "changed": 0,
       "moved": 0,
-      "parts": 4,
+      "parts": 0,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`13 9 * * 1`), Monday at 09:13 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added and 17 changed content, across 4 parts.",
+        "sentence": "Nothing structural changed since 2026-12-13; no file changed.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "b2f6230956533809f60be66c2e40829ac0b832f8",
-      "generatedAt": "2026-12-05T18:41:14.206Z"
+      "commit": "b57a285012a9619711dc55ca870f32f9a9ccb380",
+      "generatedAt": "2026-12-13T21:33:02.519Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
@@ -95,9 +88,9 @@
       "shared": 7
     },
     {
-      "a": "src/survival.ts",
-      "b": "src/translateMarkdown.ts",
-      "either": 11,
+      "a": "src/pinCorrections.ts",
+      "b": "src/survival.test.ts",
+      "either": 8,
       "partLabels": [
         "src",
         "src"
@@ -107,22 +100,7 @@
         "src"
       ],
       "relation": "inside",
-      "shared": 6
-    },
-    {
-      "a": "scripts/translate-readme.mjs",
-      "b": "src/translateMarkdown.ts",
-      "either": 13,
-      "partLabels": [
-        "scripts",
-        "src"
-      ],
-      "parts": [
-        "scripts",
-        "src"
-      ],
-      "relation": "a-imports-b",
-      "shared": 7
+      "shared": 4
     }
   ],
   "changesTogetherNote": [
@@ -130,9 +108,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "91d472cc8b7576c2bab82ada76bc09bc13146c1e",
+  "commit": "04e9836e809097c1e71e156ef9eba0c111a126a0",
   "defaultBranch": "main",
-  "derived": "8 parts, mostly TypeScript (57 files), JavaScript (5), Python (4), CSS (2), shell (2) and Astro (1). Work enters through 6 doors; CI, Deploy site to GitHub Pages, Publish to npm, @mcptoolshop/polyglot-mcp and polyglot-mcp each reach 1 part, and CI is followed because it comes first by name. It publishes to npm. It deploys a site to GitHub Pages. People run polyglot-mcp. People import @mcptoolshop/polyglot-mcp.",
+  "derived": "8 parts, mostly TypeScript (62 files), JavaScript (5), Python (4), CSS (2), shell (2) and Astro (1). Work enters through 6 doors; CI, Deploy site to GitHub Pages, Publish to npm, @mcptoolshop/polyglot-mcp and polyglot-mcp each reach 1 part, and CI is followed because it comes first by name. It publishes to npm. It deploys a site to GitHub Pages. People run polyglot-mcp. People import @mcptoolshop/polyglot-mcp.",
   "doors": [
     {
       "builds": [
@@ -150,15 +128,18 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 54
+          "files": 59
         }
       ],
       "runs": [
         "src/cache.concurrency.test.ts",
         "src/cache.test.ts",
         "src/codeSpans.test.ts",
+        "src/colab.test.ts",
         "src/colabLane.test.ts",
+        "src/compass.test.ts",
         "src/errors.test.ts",
+        "src/fuzz.test.ts",
         "src/glossary.test.ts",
         "src/index.test.ts",
         "src/integration.test.ts",
@@ -189,8 +170,8 @@
         "src/validate.test.ts",
         "src/version.test.ts"
       ],
-      "runsCount": 34,
-      "runsMore": 31,
+      "runsCount": 37,
+      "runsMore": 34,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -249,15 +230,18 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 54
+          "files": 59
         }
       ],
       "runs": [
         "src/cache.concurrency.test.ts",
         "src/cache.test.ts",
         "src/codeSpans.test.ts",
+        "src/colab.test.ts",
         "src/colabLane.test.ts",
+        "src/compass.test.ts",
         "src/errors.test.ts",
+        "src/fuzz.test.ts",
         "src/glossary.test.ts",
         "src/index.test.ts",
         "src/integration.test.ts",
@@ -288,8 +272,8 @@
         "src/validate.test.ts",
         "src/version.test.ts"
       ],
-      "runsCount": 34,
-      "runsMore": 31,
+      "runsCount": 37,
+      "runsMore": 34,
       "sends": [
         "publishes to npm"
       ],
@@ -336,13 +320,15 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 20
+          "files": 22
         }
       ],
       "runs": [
         "src/index.ts",
         "src/cache.ts",
         "src/codeSpans.ts",
+        "src/colab.ts",
+        "src/compass.ts",
         "src/glossary.ts",
         "src/languages.ts",
         "src/ollama.ts",
@@ -357,8 +343,8 @@
         "src/translateMarkdown.ts",
         "src/validate.ts"
       ],
-      "runsCount": 16,
-      "runsMore": 13,
+      "runsCount": 18,
+      "runsMore": 15,
       "sends": [],
       "stages": [],
       "triggers": []
@@ -377,7 +363,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 19
+          "files": 21
         }
       ],
       "runs": [
@@ -394,12 +380,12 @@
   "duplicatesLead": null,
   "duplicatesNote": [],
   "edges": [],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-07T18:54:39.331Z",
+  "generatedAt": "2026-12-15T01:06:16.364Z",
   "limits": [
     "6 writes and 17 reads use paths built at run time and are not named here.",
-    "12 writes and 26 reads go to a path their caller passes, not to this repository.",
+    "12 writes and 27 reads go to a path their caller passes, not to this repository.",
     "1 read goes to the directory the command is run in (LICENSE), not to this repository.",
     "37 commands are built at run time and not followed, 35 of them in tests.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
@@ -444,7 +430,7 @@
     ".github/workflows/ci.yml",
     "src/index.ts",
     "src/translate.ts",
-    "src/ollama.ts",
+    "src/colab.ts",
     "src/numCtx.ts",
     "src/codeSpans.ts",
     "src/protectedTerms.ts",
@@ -452,11 +438,11 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 34,
+  "testFiles": 37,
   "testedBy": {
     "scripts": 3,
     "site": 0,
-    "src": 31
+    "src": 34
   },
   "testedCodeParts": 3,
   "unnamedWrites": 6,

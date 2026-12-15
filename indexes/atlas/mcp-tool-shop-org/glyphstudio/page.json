@@ -10,7 +10,7 @@
   ],
   "breaks": [
     {
-      "doors": 1,
+      "doors": 2,
       "importedBy": [
         "api-contract",
         "desktop",
@@ -23,7 +23,7 @@
       "partLabel": "domain"
     },
     {
-      "doors": 1,
+      "doors": 2,
       "importedBy": [
         "desktop",
         "state"
@@ -34,7 +34,7 @@
       "partLabel": "api-contract"
     },
     {
-      "doors": 1,
+      "doors": 2,
       "importedBy": [
         "desktop",
         "mcp-sprite-server"
@@ -45,12 +45,28 @@
       "partLabel": "state"
     },
     {
+      "doors": 3,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "fuzz",
+      "partLabel": "fuzz"
+    },
+    {
       "doors": 2,
       "importedBy": [],
       "importedByTests": [],
       "kind": "part",
       "name": "desktop",
       "partLabel": "desktop"
+    },
+    {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "mcp-sprite-server",
+      "partLabel": "mcp-sprite-server"
     },
     {
       "into": true,
@@ -67,50 +83,35 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 0,
       "assigned": 0,
-      "changed": 18,
+      "changed": 0,
       "moved": 0,
-      "parts": 4,
+      "parts": 0,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs packages/mcp-sprite-server/src/tools/annotations.test.ts.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "packages/mcp-sprite-server/src/tools/annotations.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 8 * * 6`), Saturday at 08:29 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "2 files added and 18 changed content, across 4 parts.",
+        "sentence": "Nothing structural changed since 2026-12-13; no file changed.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "3e055144cc7bc7edb8d4e56cde931f2eaf07979d",
-      "generatedAt": "2026-12-05T18:58:53.547Z"
+      "commit": "044a0aad0d371db3736a694923393308e2eb502b",
+      "generatedAt": "2026-12-13T21:39:55.228Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "20b3c5465e010770dd91e8872003f6a2f92b7213",
+  "commit": "80e21bdc7dda6bc2725e9a2bde889800a273d434",
   "defaultBranch": "main",
-  "derived": "15 parts, mostly TypeScript (427 files), Rust (46), JavaScript (20), CSS (4), Astro (1) and HTML (1). Work enters through 5 doors; the busiest is CI, which reaches 5 parts. It deploys a site to GitHub Pages. glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).",
+  "derived": "16 parts, mostly TypeScript (430 files), Rust (51), JavaScript (21), CSS (4), Astro (1) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 5 parts. It deploys a site to GitHub Pages. People run glyphstudio-mcp. fuzz_pixel_ops, fuzz_project_io and fuzz_scene_io are commands built from fuzz (nothing ships them). glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).",
   "doors": [
     {
       "checks": [
@@ -124,6 +125,7 @@
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [
+        "apps/desktop/src-tauri/gen/schemas/",
         "packages/mcp-sprite-server/fixtures/golden/"
       ],
       "name": "CI",
@@ -132,7 +134,7 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 154
+          "files": 175
         },
         {
           "boundary": "domain",
@@ -142,7 +144,7 @@
         {
           "boundary": "mcp-sprite-server",
           "depth": 0,
-          "files": 59
+          "files": 62
         },
         {
           "boundary": "state",
@@ -156,6 +158,24 @@
         }
       ],
       "runs": [
+        "apps/desktop/src-tauri/build.rs",
+        "apps/desktop/src-tauri/src/commands/export.rs",
+        "apps/desktop/src-tauri/src/engine/anchor.rs",
+        "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
+        "apps/desktop/src-tauri/src/engine/canvas_state.rs",
+        "apps/desktop/src-tauri/src/engine/clip.rs",
+        "apps/desktop/src-tauri/src/engine/motion.rs",
+        "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
+        "apps/desktop/src-tauri/src/engine/sandbox.rs",
+        "apps/desktop/src-tauri/src/engine/scene.rs",
+        "apps/desktop/src-tauri/src/engine/secondary_motion.rs",
+        "apps/desktop/src-tauri/src/engine/selection.rs",
+        "apps/desktop/src-tauri/src/persistence/autosave.rs",
+        "apps/desktop/src-tauri/src/persistence/project_io.rs",
+        "apps/desktop/src-tauri/src/persistence/recovery.rs",
+        "apps/desktop/src-tauri/src/persistence/scene_io.rs",
+        "apps/desktop/src-tauri/src/time.rs",
+        "apps/desktop/src-tauri/tests/",
         "apps/desktop/src/components/AISettingsPanel.test.tsx",
         "apps/desktop/src/components/AnchorPanel.test.tsx",
         "apps/desktop/src/components/AssetBrowserPanel.test.tsx",
@@ -234,6 +254,8 @@
         "packages/mcp-sprite-server/src/adapters/storeAdapter.state.test.ts",
         "packages/mcp-sprite-server/src/adapters/storeAdapter.test.ts",
         "packages/mcp-sprite-server/src/adapters/storeAdapter.toolSettings.test.ts",
+        "packages/mcp-sprite-server/src/cli.test.ts",
+        "packages/mcp-sprite-server/src/compass.test.ts",
         "packages/mcp-sprite-server/src/dogfood/",
         "packages/mcp-sprite-server/src/resources/catalogResource.test.ts",
         "packages/mcp-sprite-server/src/schemaContract.test.ts",
@@ -331,27 +353,17 @@
         "packages/state/src/timelineStore.test.ts",
         "packages/state/src/toolStore.test.ts",
         "packages/state/src/translationComparison.test.ts",
-        "packages/state/src/translationStore.test.ts",
-        "packages/state/src/validationExportStore.test.ts",
-        "packages/state/src/vectorComparison.test.ts",
-        "packages/state/src/vectorHandoff.test.ts",
-        "packages/state/src/vectorMasterStore.test.ts",
-        "packages/state/src/vectorRasterize.test.ts",
-        "packages/state/src/vectorRegenerate.test.ts",
-        "packages/state/src/workflowHints.test.ts",
-        "packages/state/src/workflowRegression.test.ts",
-        "packages/state/src/workflowStore.test.ts",
-        "packages/state/src/workspaceStore.test.ts"
+        "packages/state/src/translationStore.test.ts"
       ],
-      "runsCount": 186,
-      "runsMore": 184,
+      "runsCount": 206,
+      "runsMore": 204,
       "sends": [
         "uploads coverage to Codecov"
       ],
       "stages": [],
       "triggers": [
         "on a pull request to main",
-        "on a push to main touching 10 paths",
+        "on a push to main touching 11 paths",
         "or by hand"
       ]
     },
@@ -431,6 +443,131 @@
       ]
     },
     {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "packages/mcp-sprite-server/package.json",
+      "id": "packages/mcp-sprite-server/package.json#glyphstudio-mcp",
+      "kind": "command",
+      "landings": [],
+      "name": "glyphstudio-mcp",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "mcp-sprite-server",
+          "depth": 0,
+          "files": 27
+        },
+        {
+          "boundary": "domain",
+          "depth": 4,
+          "files": 28
+        },
+        {
+          "boundary": "state",
+          "depth": 4,
+          "files": 79
+        },
+        {
+          "boundary": "api-contract",
+          "depth": 6,
+          "files": 4
+        }
+      ],
+      "runs": [
+        "packages/mcp-sprite-server/src/cli.ts"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": []
+    },
+    {
+      "builtFrom": "fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "fuzz/Cargo.toml",
+      "id": "fuzz/Cargo.toml#fuzz_pixel_ops",
+      "kind": "command",
+      "landings": [],
+      "name": "fuzz_pixel_ops",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "fuzz/fuzz_targets/fuzz_pixel_ops.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "fuzz/Cargo.toml",
+      "id": "fuzz/Cargo.toml#fuzz_project_io",
+      "kind": "command",
+      "landings": [],
+      "name": "fuzz_project_io",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "fuzz/fuzz_targets/fuzz_project_io.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "fuzz/Cargo.toml",
+      "id": "fuzz/Cargo.toml#fuzz_scene_io",
+      "kind": "command",
+      "landings": [],
+      "name": "fuzz_scene_io",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "fuzz/fuzz_targets/fuzz_scene_io.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
       "app": "desktop",
       "builtFrom": "apps/desktop/src-tauri",
       "checks": [],
@@ -446,7 +583,7 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 45
+          "files": 46
         }
       ],
       "runs": [
@@ -485,6 +622,16 @@
       "to": "state"
     },
     {
+      "from": "mcp-sprite-server",
+      "fromTests": false,
+      "to": "domain"
+    },
+    {
+      "from": "mcp-sprite-server",
+      "fromTests": false,
+      "to": "state"
+    },
+    {
       "from": "state",
       "fromTests": false,
       "to": "api-contract"
@@ -495,7 +642,7 @@
       "to": "domain"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [
     {
       "place": "apps/desktop/src-tauri/gen/schemas/",
@@ -680,11 +827,12 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T18:51:32.651Z",
+  "generatedAt": "2026-12-15T01:02:48.646Z",
   "limits": [
-    "17 imports could not be resolved: `scripts/critique-sprite.mjs` imports a path built at run time; `scripts/critique-sprite.mjs` loads `fast-png` when it is installed, which is not declared; `scripts/dogfood-43-creature.mjs` imports a path built at run time; and 14 more.",
+    "23 imports could not be resolved: `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::canvas_state::CanvasState`; `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::pixel_buffer::Color`; `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::pixel_buffer::PixelBuffer`; and 20 more.",
     "59 writes and 10 reads use paths built at run time and are not named here.",
     "13 writes and 31 reads go to a path their caller passes, not to this repository.",
+    "CI runs or checks 210 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 210.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -698,6 +846,7 @@
     "dogfood": "dogfood",
     "domain": "domain",
     "examples": "examples",
+    "fuzz": "fuzz",
     "mcp-sprite-server": "mcp-sprite-server",
     "root": "the repository root",
     "scripts": "scripts",
@@ -705,8 +854,12 @@
     "site": "the site",
     "state": "state"
   },
-  "parts": 15,
+  "parts": 16,
   "readers": [
+    {
+      "readers": [],
+      "target": "apps/desktop/src-tauri/gen/schemas/"
+    },
     {
       "readers": [
         "packages/mcp-sprite-server/examples/run-workflows.ts"
@@ -720,35 +873,57 @@
   "startBeside": [
     {
       "files": [
-        "apps/desktop/src-tauri/src/engine/selection.rs",
-        "apps/desktop/src-tauri/src/engine/motion.rs",
-        "apps/desktop/src-tauri/src/engine/sandbox.rs",
-        "apps/desktop/src-tauri/src/engine/scene.rs"
+        "packages/mcp-sprite-server/src/compass.ts"
       ],
-      "from": "apps/desktop/src-tauri/src/lib.rs"
+      "from": "packages/mcp-sprite-server/src/cli.ts"
+    },
+    {
+      "files": [
+        "packages/mcp-sprite-server/src/tools/documentTools.ts",
+        "packages/mcp-sprite-server/src/tools/frameTools.ts",
+        "packages/mcp-sprite-server/src/tools/layerTools.ts",
+        "packages/mcp-sprite-server/src/tools/paletteTools.ts",
+        "packages/mcp-sprite-server/src/tools/drawingTools.ts",
+        "packages/mcp-sprite-server/src/tools/selectionTools.ts",
+        "packages/mcp-sprite-server/src/tools/toolSettingsTools.ts",
+        "packages/mcp-sprite-server/src/tools/playbackTools.ts",
+        "packages/mcp-sprite-server/src/tools/renderTools.ts",
+        "packages/mcp-sprite-server/src/tools/historyTools.ts",
+        "packages/mcp-sprite-server/src/tools/analysisTools.ts",
+        "packages/mcp-sprite-server/src/tools/transformTools.ts",
+        "packages/mcp-sprite-server/src/schemaCompat.ts",
+        "packages/mcp-sprite-server/src/resources/documentResource.ts",
+        "packages/mcp-sprite-server/src/resources/stateResource.ts",
+        "packages/mcp-sprite-server/src/resources/renderResource.ts",
+        "packages/mcp-sprite-server/src/resources/catalogResource.ts"
+      ],
+      "from": "packages/mcp-sprite-server/src/server.ts"
     }
   ],
-  "startDoor": "apps/desktop/src-tauri/Cargo.toml#glyphstudio",
+  "startDoor": "packages/mcp-sprite-server/package.json#glyphstudio-mcp",
   "startHere": [
-    "apps/desktop/src-tauri/src/main.rs",
-    "apps/desktop/src-tauri/src/lib.rs",
-    "apps/desktop/src-tauri/src/engine/canvas_state.rs",
-    "apps/desktop/src-tauri/src/engine/pixel_buffer.rs"
+    "packages/mcp-sprite-server/src/cli.ts",
+    "packages/mcp-sprite-server/src/server.ts",
+    "packages/mcp-sprite-server/src/tools/sessionTools.ts",
+    "packages/mcp-sprite-server/src/session/sessionManager.ts",
+    "packages/mcp-sprite-server/src/adapters/storeAdapter.ts",
+    "packages/domain/src/anchor.ts"
   ],
-  "startReason": "This path follows glyphstudio (a desktop app built from apps/desktop/src-tauri, which nothing ships) from its entry, since CI runs only tests and checks.",
+  "startReason": "This path follows glyphstudio-mcp (a command people run) from its entry, since CI runs only tests, scripts that import no code here and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 204,
+  "testFiles": 208,
   "testedBy": {
     "api-contract": 5,
-    "desktop": 78,
+    "desktop": 80,
     "domain": 140,
-    "mcp-sprite-server": 25,
+    "fuzz": 0,
+    "mcp-sprite-server": 27,
     "scripts": 0,
     "showcase": 0,
     "state": 145
   },
-  "testedCodeParts": 7,
+  "testedCodeParts": 8,
   "unnamedWrites": 59,
   "unread": [
     {
@@ -805,6 +980,11 @@
     "And 19 more places."
   ],
   "untested": [
+    {
+      "part": "fuzz",
+      "partLabel": "fuzz",
+      "testedBy": 0
+    },
     {
       "part": "scripts",
       "partLabel": "scripts",

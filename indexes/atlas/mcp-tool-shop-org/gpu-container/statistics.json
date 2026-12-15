@@ -75,6 +75,25 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
+          "tests"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": [
+          "fuzz",
           "scripts",
           "tests"
         ]
@@ -84,7 +103,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "gpu_container",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -100,7 +119,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "npm",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -194,18 +213,23 @@
         "path": ".dockerignore"
       },
       {
-        "commits": 6,
-        "lines": 87,
+        "commits": 1,
+        "lines": 27,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 7,
+        "lines": 181,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 1,
-        "lines": 50,
+        "commits": 2,
+        "lines": 74,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 2,
-        "lines": 231,
+        "commits": 4,
+        "lines": 636,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -219,13 +243,18 @@
         "path": ".gitignore"
       },
       {
-        "commits": 1,
-        "lines": 54,
+        "commits": 2,
+        "lines": 64,
         "path": "CHANGELOG.md"
       },
       {
         "commits": 1,
-        "lines": 30,
+        "lines": 60,
+        "path": "CONTRIBUTING.md"
+      },
+      {
+        "commits": 2,
+        "lines": 51,
         "path": "Dockerfile"
       },
       {
@@ -259,8 +288,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 1,
-        "lines": 82,
+        "commits": 3,
+        "lines": 84,
         "path": "README.md"
       },
       {
@@ -284,8 +313,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 1,
-        "lines": 40,
+        "commits": 2,
+        "lines": 46,
         "path": "SECURITY.md"
       },
       {
@@ -299,28 +328,28 @@
         "path": "assets/logo.png"
       },
       {
-        "commits": 5,
-        "lines": 238,
+        "commits": 6,
+        "lines": 296,
         "path": "atlas/README.md"
       },
       {
-        "commits": 2,
-        "lines": 84,
+        "commits": 3,
+        "lines": 88,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 5,
-        "lines": 981,
+        "commits": 6,
+        "lines": 1315,
         "path": "atlas/page.json"
       },
       {
-        "commits": 5,
-        "lines": 1859,
+        "commits": 6,
+        "lines": 2458,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 5,
-        "lines": 7494,
+        "commits": 6,
+        "lines": 9237,
         "path": "atlas/structure.json"
       },
       {
@@ -375,17 +404,27 @@
       },
       {
         "commits": 1,
-        "lines": 9,
+        "lines": 1,
+        "path": "fuzz/__init__.py"
+      },
+      {
+        "commits": 1,
+        "lines": 215,
+        "path": "fuzz/fuzz_gpu_container.py"
+      },
+      {
+        "commits": 2,
+        "lines": 11,
         "path": "gpu_container/__init__.py"
       },
       {
-        "commits": 1,
-        "lines": 63,
+        "commits": 2,
+        "lines": 66,
         "path": "gpu_container/__main__.py"
       },
       {
-        "commits": 1,
-        "lines": 72,
+        "commits": 2,
+        "lines": 80,
         "path": "gpu_container/errors.py"
       },
       {
@@ -394,13 +433,13 @@
         "path": "gpu_container/planner/__init__.py"
       },
       {
-        "commits": 1,
-        "lines": 225,
+        "commits": 2,
+        "lines": 329,
         "path": "gpu_container/planner/activation.py"
       },
       {
-        "commits": 1,
-        "lines": 224,
+        "commits": 2,
+        "lines": 309,
         "path": "gpu_container/planner/calibration.py"
       },
       {
@@ -409,28 +448,28 @@
         "path": "gpu_container/planner/calibration_seed.json"
       },
       {
-        "commits": 1,
-        "lines": 101,
+        "commits": 2,
+        "lines": 123,
         "path": "gpu_container/planner/cli.py"
       },
       {
-        "commits": 1,
-        "lines": 120,
+        "commits": 2,
+        "lines": 136,
         "path": "gpu_container/planner/concentration_cli.py"
       },
       {
-        "commits": 1,
-        "lines": 198,
+        "commits": 2,
+        "lines": 245,
         "path": "gpu_container/planner/placement.py"
       },
       {
-        "commits": 1,
-        "lines": 155,
+        "commits": 2,
+        "lines": 266,
         "path": "gpu_container/planner/receipt.py"
       },
       {
-        "commits": 1,
-        "lines": 143,
+        "commits": 2,
+        "lines": 188,
         "path": "gpu_container/planner/receipt_cli.py"
       },
       {
@@ -439,43 +478,43 @@
         "path": "gpu_container/profiler/__init__.py"
       },
       {
-        "commits": 1,
-        "lines": 122,
+        "commits": 2,
+        "lines": 148,
         "path": "gpu_container/profiler/baseline.py"
       },
       {
-        "commits": 1,
-        "lines": 151,
+        "commits": 2,
+        "lines": 173,
         "path": "gpu_container/profiler/cli.py"
       },
       {
-        "commits": 1,
-        "lines": 306,
+        "commits": 2,
+        "lines": 321,
         "path": "gpu_container/profiler/cuda_bench.py"
       },
       {
-        "commits": 1,
-        "lines": 304,
+        "commits": 2,
+        "lines": 336,
         "path": "gpu_container/profiler/hardware.py"
       },
       {
-        "commits": 1,
-        "lines": 178,
+        "commits": 2,
+        "lines": 281,
         "path": "gpu_container/profiler/model.py"
       },
       {
-        "commits": 1,
-        "lines": 158,
+        "commits": 2,
+        "lines": 186,
         "path": "gpu_container/profiler/nvme_bench.py"
       },
       {
-        "commits": 1,
-        "lines": 245,
+        "commits": 2,
+        "lines": 430,
         "path": "gpu_container/profiler/schema.py"
       },
       {
-        "commits": 1,
-        "lines": 563,
+        "commits": 2,
+        "lines": 705,
         "path": "gpu_container/watchdog.py"
       },
       {
@@ -524,28 +563,33 @@
         "path": "npm/README.zh.md"
       },
       {
-        "commits": 1,
-        "lines": 18,
+        "commits": 2,
+        "lines": 26,
         "path": "npm/bin/gpu-container.js"
       },
       {
-        "commits": 1,
-        "lines": 39,
+        "commits": 2,
+        "lines": 38,
+        "path": "npm/package-lock.json"
+      },
+      {
+        "commits": 2,
+        "lines": 41,
         "path": "npm/package.json"
       },
       {
-        "commits": 1,
-        "lines": 35,
+        "commits": 3,
+        "lines": 61,
         "path": "pyproject.toml"
       },
       {
-        "commits": 1,
-        "lines": 102,
+        "commits": 2,
+        "lines": 116,
         "path": "scripts/gen_calibration_seed.py"
       },
       {
-        "commits": 1,
-        "lines": 111,
+        "commits": 2,
+        "lines": 128,
         "path": "scripts/ingest_sweep.py"
       },
       {
@@ -644,8 +688,8 @@
         "path": "tests/test_calibration.py"
       },
       {
-        "commits": 1,
-        "lines": 45,
+        "commits": 2,
+        "lines": 47,
         "path": "tests/test_concentration_cli.py"
       },
       {
@@ -657,6 +701,11 @@
         "commits": 1,
         "lines": 57,
         "path": "tests/test_errors.py"
+      },
+      {
+        "commits": 1,
+        "lines": 244,
+        "path": "tests/test_fuzz_corpus.py"
       },
       {
         "commits": 1,
@@ -674,14 +723,19 @@
         "path": "tests/test_profiler.py"
       },
       {
-        "commits": 1,
-        "lines": 73,
+        "commits": 2,
+        "lines": 75,
         "path": "tests/test_receipt_trace.py"
       },
       {
-        "commits": 1,
-        "lines": 306,
+        "commits": 2,
+        "lines": 326,
         "path": "tests/test_watchdog.py"
+      },
+      {
+        "commits": 2,
+        "lines": 1441,
+        "path": "uv.lock"
       },
       {
         "commits": 1,
@@ -694,9 +748,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-07T18:51:35.398Z",
+  "generatedAt": "2026-12-15T01:02:52.545Z",
   "generatedFrom": {
-    "commit": "8c1aa332e21211eef550987229758d356cbdee27"
+    "commit": "b70ebe94f90ba1dae7b4f2acd09166852a097248"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -708,7 +762,7 @@
   },
   "pairs": [],
   "parameters": {
-    "appliedChangesetLimit": 25.75,
+    "appliedChangesetLimit": 27.5,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -717,16 +771,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-07T09:36:03-05:00",
-    "inScopeFiles": 103,
+    "headDate": "2026-12-08T22:41:32-05:00",
+    "inScopeFiles": 110,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 11,
+    "qualifyingCommits": 13,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:36:03.000Z",
+    "since": "2026-06-12T03:41:32.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

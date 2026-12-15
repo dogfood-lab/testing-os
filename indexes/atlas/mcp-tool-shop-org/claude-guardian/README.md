@@ -1,16 +1,16 @@
 # claude-guardian: how it works
 
-Mapped at 2026-12-07 from commit 163d57c by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit cadeff3 by Atlas 1.29.0.
 
 ## What this is
 
-7 parts, mostly Markdown (75 files); code in TypeScript (43), CSS (2), Astro (1) and JavaScript (1). Work enters through 6 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-guardian.
+7 parts, mostly Markdown (76 files); code in TypeScript (44), CSS (2), Astro (1) and JavaScript (1). Work enters through 6 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-guardian.
 
 ## What changed since 2026-12-05 (bd328c8)
 
 - Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.
 - OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 15 * * 4`), Thursday at 15:37 UTC; or by hand. It runs no file this map can see.
-- 1 file added and 12 changed content, across 4 parts.
+- 3 files added and 18 changed content, across 4 parts.
 
 ## What comes in
 
@@ -84,7 +84,7 @@ Read those in order to follow one pull request end to end.
 - 1 import could not be resolved: `src/mcp-server.ts` imports `zod`, which is not declared.
 - 1 write and 3 reads use paths built at run time and are not named here.
 - 14 writes and 17 reads go to the home directory (.claude-guardian/ and .claude/), not to this repository.
-- 2 writes and 9 reads go to a path their caller passes, not to this repository.
+- 3 writes and 9 reads go to a path their caller passes, not to this repository.
 - 1 write and 3 reads go to the home directory (.claude-guardian/ and .claude/) or a path their caller passes, not to this repository.
 - 1 read goes to the directory the command is run in (package.json), not to this repository.
 - 6 commands are built at run time and not followed.

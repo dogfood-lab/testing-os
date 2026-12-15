@@ -202,7 +202,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 10,
+      "qualifyingSourceCommits": 11,
       "rebaseline": null
     },
     {
@@ -222,7 +222,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "test",
-      "qualifyingSourceCommits": 27,
+      "qualifyingSourceCommits": 28,
       "rebaseline": null
     }
   ],
@@ -230,33 +230,33 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 3,
-        "lines": 60,
+        "commits": 4,
+        "lines": 94,
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 17,
-        "lines": 311,
+        "commits": 18,
+        "lines": 323,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 7,
-        "lines": 110,
+        "commits": 8,
+        "lines": 127,
         "path": ".github/workflows/docker-publish.yml"
       },
       {
-        "commits": 4,
-        "lines": 94,
+        "commits": 5,
+        "lines": 106,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 5,
-        "lines": 42,
+        "commits": 6,
+        "lines": 52,
         "path": ".github/workflows/release-gate.yml"
       },
       {
-        "commits": 4,
-        "lines": 99,
+        "commits": 5,
+        "lines": 131,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -265,8 +265,8 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 4,
-        "lines": 34,
+        "commits": 5,
+        "lines": 45,
         "path": ".github/workflows/smoke-install.yml"
       },
       {
@@ -375,13 +375,18 @@
         "path": ".verifier-outputs/v3-wave-a4-invariant-test-completeness.json"
       },
       {
-        "commits": 12,
-        "lines": 110,
+        "commits": 13,
+        "lines": 116,
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 3,
-        "lines": 87,
+        "commits": 1,
+        "lines": 47,
+        "path": "CONTRIBUTING.md"
+      },
+      {
+        "commits": 4,
+        "lines": 95,
         "path": "Dockerfile"
       },
       {
@@ -415,8 +420,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 7,
-        "lines": 188,
+        "commits": 9,
+        "lines": 190,
         "path": "README.md"
       },
       {
@@ -435,8 +440,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 3,
-        "lines": 109,
+        "commits": 4,
+        "lines": 129,
         "path": "SECURITY.md"
       },
       {
@@ -915,13 +920,13 @@
         "path": "examples/sdk/retrieval-bundle.ts"
       },
       {
-        "commits": 23,
-        "lines": 13532,
+        "commits": 24,
+        "lines": 13536,
         "path": "package-lock.json"
       },
       {
-        "commits": 21,
-        "lines": 180,
+        "commits": 22,
+        "lines": 182,
         "path": "package.json"
       },
       {
@@ -1450,8 +1455,8 @@
         "path": "src/kernel/receipts.ts"
       },
       {
-        "commits": 1,
-        "lines": 176,
+        "commits": 2,
+        "lines": 207,
         "path": "src/mcp/config-validator.ts"
       },
       {
@@ -1680,8 +1685,8 @@
         "path": "src/unsafe.ts"
       },
       {
-        "commits": 2,
-        "lines": 129,
+        "commits": 3,
+        "lines": 134,
         "path": "src/uri/cluster-uri.ts"
       },
       {
@@ -2656,6 +2661,11 @@
       },
       {
         "commits": 1,
+        "lines": 324,
+        "path": "test/wave25-fuzz-hardening.test.ts"
+      },
+      {
+        "commits": 1,
         "lines": 478,
         "path": "test/wave5-parity.test.ts"
       },
@@ -2710,9 +2720,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-07T18:49:52.931Z",
+  "generatedAt": "2026-12-15T01:00:47.327Z",
   "generatedFrom": {
-    "commit": "600cf02c0013ecaf9d3a4bc359edbe79f106c966"
+    "commit": "12fecdefc0427514af39c04f164a4b979af61588"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -2803,9 +2813,9 @@
     {
       "a": "package-lock.json",
       "b": "package.json",
-      "either": 21,
-      "shared": 14,
-      "strength": 0.666667
+      "either": 22,
+      "shared": 15,
+      "strength": 0.681818
     },
     {
       "a": "src/cli.ts",
@@ -2825,16 +2835,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-07T09:44:44-05:00",
-    "inScopeFiles": 495,
+    "headDate": "2026-12-08T22:51:39-05:00",
+    "inScopeFiles": 497,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 75,
+    "qualifyingCommits": 78,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:44:44.000Z",
+    "since": "2026-06-12T03:51:39.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

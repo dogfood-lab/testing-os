@@ -1,6 +1,6 @@
 # .github: how it works
 
-Mapped at 2026-12-07 from commit eef0484 by Atlas 1.28.0.
+Mapped at 2026-12-15 from commit a5f835b by Atlas 1.29.0.
 
 ## What this is
 
@@ -9,7 +9,7 @@ This is the organization's profile page and the community-health files its repos
 ## What changed since 2026-12-06 (bf5d2d9)
 
 - OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 14 * * 3`), Wednesday at 14:41 UTC; or by hand. It runs no file this map can see.
-- 1 file added, across 1 part.
+- 1 file added and 1 changed content, across 2 parts.
 
 ## What comes in
 

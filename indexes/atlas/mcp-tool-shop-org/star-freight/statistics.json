@@ -49,7 +49,25 @@
       "confidence": "low",
       "highWater": null,
       "name": "dogfood",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": [
+          "tests"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -92,6 +110,7 @@
         "importsAndCoChanges": [],
         "importsOnly": [
           "dogfood",
+          "fuzz",
           "tests"
         ]
       },
@@ -100,7 +119,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -116,7 +135,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -140,23 +159,28 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
+        "commits": 1,
+        "lines": 19,
+        "path": ".github/dependabot.yml"
+      },
+      {
         "commits": 15,
-        "lines": 359,
+        "lines": 448,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 1,
-        "lines": 50,
+        "commits": 2,
+        "lines": 70,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 2,
-        "lines": 35,
+        "commits": 3,
+        "lines": 188,
         "path": ".github/workflows/publish.yml"
       },
       {
-        "commits": 1,
-        "lines": 80,
+        "commits": 2,
+        "lines": 248,
         "path": ".github/workflows/release-binaries.yml"
       },
       {
@@ -180,9 +204,14 @@
         "path": "BUILD_PLAN.md"
       },
       {
-        "commits": 1,
-        "lines": 59,
+        "commits": 2,
+        "lines": 81,
         "path": "CHANGELOG.md"
+      },
+      {
+        "commits": 1,
+        "lines": 71,
+        "path": "CONTRIBUTING.md"
       },
       {
         "commits": 1,
@@ -230,8 +259,8 @@
         "path": "README.ko.md"
       },
       {
-        "commits": 1,
-        "lines": 143,
+        "commits": 3,
+        "lines": 145,
         "path": "README.md"
       },
       {
@@ -250,8 +279,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 1,
-        "lines": 28,
+        "commits": 2,
+        "lines": 56,
         "path": "SECURITY.md"
       },
       {
@@ -265,28 +294,28 @@
         "path": "STATE_MODEL.md"
       },
       {
-        "commits": 8,
-        "lines": 325,
+        "commits": 9,
+        "lines": 370,
         "path": "atlas/README.md"
       },
       {
-        "commits": 2,
-        "lines": 68,
+        "commits": 3,
+        "lines": 72,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 8,
-        "lines": 1135,
+        "commits": 9,
+        "lines": 1352,
         "path": "atlas/page.json"
       },
       {
-        "commits": 8,
-        "lines": 7077,
+        "commits": 9,
+        "lines": 7206,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 8,
-        "lines": 25937,
+        "commits": 9,
+        "lines": 26915,
         "path": "atlas/structure.json"
       },
       {
@@ -485,13 +514,13 @@
         "path": "dogfood/run_wave1.py"
       },
       {
-        "commits": 1,
-        "lines": 192,
+        "commits": 2,
+        "lines": 194,
         "path": "dogfood/run_wave2.py"
       },
       {
-        "commits": 1,
-        "lines": 334,
+        "commits": 2,
+        "lines": 342,
         "path": "dogfood/run_wave3.py"
       },
       {
@@ -571,12 +600,17 @@
       },
       {
         "commits": 1,
+        "lines": 234,
+        "path": "fuzz/fuzz_star_freight.py"
+      },
+      {
+        "commits": 1,
         "lines": 0,
         "path": "logo.png"
       },
       {
-        "commits": 1,
-        "lines": 41,
+        "commits": 2,
+        "lines": 61,
         "path": "pyproject.toml"
       },
       {
@@ -690,8 +724,8 @@
         "path": "src/portlight/app/session.py"
       },
       {
-        "commits": 1,
-        "lines": 907,
+        "commits": 2,
+        "lines": 929,
         "path": "src/portlight/app/sf_views.py"
       },
       {
@@ -715,8 +749,8 @@
         "path": "src/portlight/app/tui/screens/combat.py"
       },
       {
-        "commits": 1,
-        "lines": 274,
+        "commits": 2,
+        "lines": 277,
         "path": "src/portlight/app/tui/screens/dashboard.py"
       },
       {
@@ -920,8 +954,8 @@
         "path": "src/portlight/content/skills.py"
       },
       {
-        "commits": 1,
-        "lines": 1448,
+        "commits": 2,
+        "lines": 1452,
         "path": "src/portlight/content/star_freight.py"
       },
       {
@@ -980,13 +1014,13 @@
         "path": "src/portlight/engine/contracts.py"
       },
       {
-        "commits": 1,
-        "lines": 616,
+        "commits": 2,
+        "lines": 618,
         "path": "src/portlight/engine/crew.py"
       },
       {
-        "commits": 1,
-        "lines": 669,
+        "commits": 2,
+        "lines": 672,
         "path": "src/portlight/engine/cultural_knowledge.py"
       },
       {
@@ -1000,8 +1034,8 @@
         "path": "src/portlight/engine/custom_captain.py"
       },
       {
-        "commits": 1,
-        "lines": 210,
+        "commits": 2,
+        "lines": 309,
         "path": "src/portlight/engine/dogfood_runner.py"
       },
       {
@@ -1025,8 +1059,8 @@
         "path": "src/portlight/engine/fleet.py"
       },
       {
-        "commits": 1,
-        "lines": 807,
+        "commits": 2,
+        "lines": 809,
         "path": "src/portlight/engine/grid_combat.py"
       },
       {
@@ -1075,8 +1109,8 @@
         "path": "src/portlight/engine/naval.py"
       },
       {
-        "commits": 1,
-        "lines": 626,
+        "commits": 2,
+        "lines": 636,
         "path": "src/portlight/engine/playtest.py"
       },
       {
@@ -1090,8 +1124,8 @@
         "path": "src/portlight/engine/reputation.py"
       },
       {
-        "commits": 1,
-        "lines": 1420,
+        "commits": 2,
+        "lines": 1759,
         "path": "src/portlight/engine/save.py"
       },
       {
@@ -1100,8 +1134,8 @@
         "path": "src/portlight/engine/sea_culture_engine.py"
       },
       {
-        "commits": 1,
-        "lines": 489,
+        "commits": 2,
+        "lines": 532,
         "path": "src/portlight/engine/sf_campaign.py"
       },
       {
@@ -1155,13 +1189,13 @@
         "path": "src/portlight/printandplay/board.py"
       },
       {
-        "commits": 1,
-        "lines": 539,
+        "commits": 2,
+        "lines": 542,
         "path": "src/portlight/printandplay/cards.py"
       },
       {
-        "commits": 1,
-        "lines": 472,
+        "commits": 2,
+        "lines": 474,
         "path": "src/portlight/printandplay/generator.py"
       },
       {
@@ -1190,13 +1224,13 @@
         "path": "src/portlight/rpc/__init__.py"
       },
       {
-        "commits": 1,
-        "lines": 124,
+        "commits": 2,
+        "lines": 156,
         "path": "src/portlight/rpc/protocol.py"
       },
       {
-        "commits": 1,
-        "lines": 156,
+        "commits": 2,
+        "lines": 158,
         "path": "src/portlight/rpc/server.py"
       },
       {
@@ -1265,13 +1299,13 @@
         "path": "tests/rpc/__init__.py"
       },
       {
-        "commits": 1,
-        "lines": 94,
+        "commits": 2,
+        "lines": 95,
         "path": "tests/rpc/test_protocol.py"
       },
       {
-        "commits": 1,
-        "lines": 193,
+        "commits": 2,
+        "lines": 198,
         "path": "tests/rpc/test_server.py"
       },
       {
@@ -1345,8 +1379,8 @@
         "path": "tests/test_captain_memory.py"
       },
       {
-        "commits": 1,
-        "lines": 346,
+        "commits": 2,
+        "lines": 352,
         "path": "tests/test_captain_paths.py"
       },
       {
@@ -1380,8 +1414,8 @@
         "path": "tests/test_credit.py"
       },
       {
-        "commits": 1,
-        "lines": 573,
+        "commits": 2,
+        "lines": 582,
         "path": "tests/test_crew_binding.py"
       },
       {
@@ -1395,8 +1429,8 @@
         "path": "tests/test_cross_port_networks.py"
       },
       {
-        "commits": 1,
-        "lines": 571,
+        "commits": 2,
+        "lines": 577,
         "path": "tests/test_cultural_knowledge.py"
       },
       {
@@ -1420,8 +1454,8 @@
         "path": "tests/test_dogfood_fixes.py"
       },
       {
-        "commits": 1,
-        "lines": 69,
+        "commits": 2,
+        "lines": 70,
         "path": "tests/test_dogfood_runner.py"
       },
       {
@@ -1451,7 +1485,12 @@
       },
       {
         "commits": 1,
-        "lines": 784,
+        "lines": 270,
+        "path": "tests/test_fuzz_corpus.py"
+      },
+      {
+        "commits": 2,
+        "lines": 799,
         "path": "tests/test_grid_combat.py"
       },
       {
@@ -1475,8 +1514,8 @@
         "path": "tests/test_insurance.py"
       },
       {
-        "commits": 1,
-        "lines": 540,
+        "commits": 2,
+        "lines": 543,
         "path": "tests/test_investigation.py"
       },
       {
@@ -1510,8 +1549,8 @@
         "path": "tests/test_naval_combat.py"
       },
       {
-        "commits": 1,
-        "lines": 549,
+        "commits": 2,
+        "lines": 553,
         "path": "tests/test_p1_tuning.py"
       },
       {
@@ -1600,8 +1639,8 @@
         "path": "tests/test_sparing_flow.py"
       },
       {
-        "commits": 1,
-        "lines": 730,
+        "commits": 2,
+        "lines": 760,
         "path": "tests/test_star_freight_content.py"
       },
       {
@@ -1620,8 +1659,8 @@
         "path": "tests/test_tui_smoke.py"
       },
       {
-        "commits": 1,
-        "lines": 443,
+        "commits": 2,
+        "lines": 450,
         "path": "tests/test_tui_surfaces.py"
       },
       {
@@ -1640,8 +1679,8 @@
         "path": "tests/test_version.py"
       },
       {
-        "commits": 1,
-        "lines": 419,
+        "commits": 2,
+        "lines": 440,
         "path": "tests/test_vertical_slice.py"
       },
       {
@@ -1673,6 +1712,11 @@
         "commits": 1,
         "lines": 86,
         "path": "tests/test_world.py"
+      },
+      {
+        "commits": 1,
+        "lines": 1194,
+        "path": "uv.lock"
       },
       {
         "commits": 1,
@@ -1785,9 +1829,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-07T19:02:11.199Z",
+  "generatedAt": "2026-12-15T01:14:47.963Z",
   "generatedFrom": {
-    "commit": "b9a386f78185d64387b0ec45690c870514c5d61c"
+    "commit": "8d6a9d3977e7bd25aad698826f6934eae0b6de98"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1802,70 +1846,70 @@
       "a": ".github/workflows/ci.yml",
       "b": "atlas/README.md",
       "either": 10,
-      "shared": 5,
-      "strength": 0.5
+      "shared": 6,
+      "strength": 0.6
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/page.json",
       "either": 10,
-      "shared": 5,
-      "strength": 0.5
+      "shared": 6,
+      "strength": 0.6
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/statistics.json",
       "either": 10,
-      "shared": 5,
-      "strength": 0.5
+      "shared": 6,
+      "strength": 0.6
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/structure.json",
       "either": 10,
-      "shared": 5,
-      "strength": 0.5
+      "shared": 6,
+      "strength": 0.6
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
     }
   ],
@@ -1879,16 +1923,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-07T09:45:15-05:00",
-    "inScopeFiles": 328,
+    "headDate": "2026-12-09T00:49:03-05:00",
+    "inScopeFiles": 333,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 14,
+    "qualifyingCommits": 16,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:45:15.000Z",
+    "since": "2026-06-12T05:49:03.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
