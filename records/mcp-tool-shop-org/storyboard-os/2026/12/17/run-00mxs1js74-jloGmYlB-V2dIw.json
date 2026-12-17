@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0.0",
+  "policy_version": "1.0.0",
+  "run_id": "00mxs1js74-jloGmYlB-V2dIw",
+  "repo": "mcp-tool-shop-org/storyboard-os",
+  "ref": {
+    "branch": "main",
+    "commit_sha": "84d271466af43af1efde7353d696213eee65ed54",
+    "version": "v1.8.1"
+  },
+  "source": {
+    "actor": "mcp-tool-shop",
+    "attempt": 1,
+    "provider": "github",
+    "provider_run_id": "50154737791",
+    "run_url": "https://github.com/mcp-tool-shop-org/storyboard-os/actions/runs/50154737791",
+    "workflow": "CI"
+  },
+  "timing": {
+    "duration_ms": 0,
+    "finished_at": "2026-12-17T20:58:02.752Z",
+    "started_at": "2026-12-17T20:58:02.752Z"
+  },
+  "scenario_results": [
+    {
+      "evidence": [
+        {
+          "description": "Storyboard OS v1.8.1 main CI run log (103 test files, 1,624 tests passing)",
+          "kind": "log",
+          "url": "https://github.com/mcp-tool-shop-org/storyboard-os/actions/runs/50154737791"
+        }
+      ],
+      "execution_mode": "bot",
+      "notes": "Verified Storyboard OS v1.8.1 across 1,624 passing tests: single-flight IDB write coalescing (25 Rapid-Undo saves @ 8ms vs 35ms IDB -> 7 writes [1,5,9,14,18,22,25], 72.0% reduction, rev #25 exact), WCAG 2.1 AA #75757A -> #FFFFFF 4.58:1, 6-stage cyclic DAG auto-layout, and 4-vertical Post-C4 compilation.",
+      "product_surface": "cli",
+      "scenario_id": "project-saltglass-phase5-storage-and-c4-cli",
+      "scenario_name": "Project Saltglass Phase 5 Single-Flight IDB Coalescing & Post-C4 CLI/MCP Parity",
+      "scenario_version": "1.0.0",
+      "step_results": [
+        {
+          "status": "pass",
+          "step_id": "single-flight-idb-coalescing-7-writes"
+        },
+        {
+          "status": "pass",
+          "step_id": "wcag-aa-zinc-dead-zone-escalation"
+        },
+        {
+          "status": "pass",
+          "step_id": "six-stage-cyclic-dag-autolayout"
+        },
+        {
+          "status": "pass",
+          "step_id": "post-c4-four-vertical-compile-parity"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "evidence": [
+        {
+          "description": "Storyboard OS v1.8.1 main CI run log",
+          "kind": "log",
+          "url": "https://github.com/mcp-tool-shop-org/storyboard-os/actions/runs/50154737791"
+        }
+      ],
+      "execution_mode": "bot",
+      "notes": "Verified @storyboard-os/mcp v1.8.1 COMPILE_WRONG_ARTIFACT_KIND seawall, RPG Godot .tres + World Forge v1.1.0, Screenplay Fountain 1.1 + FDX v5 dual-dialogue, Cinematic UE5 Sequencer + 24fps OTIO Timeline.1, and Marketing OWASP CSV formula neutralization.",
+      "product_surface": "mcp-server",
+      "scenario_id": "project-saltglass-storyboard-mcp-c4",
+      "scenario_name": "Project Saltglass Multi-Vertical Storyboard MCP Handoff & Compile Gate",
+      "scenario_version": "1.0.0",
+      "step_results": [
+        {
+          "status": "pass",
+          "step_id": "compile-wrong-artifact-kind-seawall"
+        },
+        {
+          "status": "pass",
+          "step_id": "rpg-godot-and-world-forge-v110"
+        },
+        {
+          "status": "pass",
+          "step_id": "screenplay-fountain-and-fdx-dual"
+        },
+        {
+          "status": "pass",
+          "step_id": "cinematic-sequencer-and-marketing-owasp-csv"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "evidence": [
+        {
+          "description": "Storyboard OS v1.8.1 main CI run log",
+          "kind": "log",
+          "url": "https://github.com/mcp-tool-shop-org/storyboard-os/actions/runs/50154737791"
+        }
+      ],
+      "execution_mode": "bot",
+      "notes": "Verified 4 Astro 7 vertical apps (107 static pages), PatchReviewDrawer persona/stance pills, 50-step Undo ring, stale basePackDigest rejection, and negative pack import seawalls.",
+      "product_surface": "web",
+      "scenario_id": "project-saltglass-zero-egress-app-shell",
+      "scenario_name": "Project Saltglass Zero-Egress Browser App-Shell & PatchReviewDrawer Verification",
+      "scenario_version": "1.0.0",
+      "step_results": [
+        {
+          "status": "pass",
+          "step_id": "negative-pack-import-seawalls"
+        },
+        {
+          "status": "pass",
+          "step_id": "patch-review-drawer-stale-digest-guard"
+        },
+        {
+          "status": "pass",
+          "step_id": "astro-four-vertical-static-build"
+        }
+      ],
+      "verdict": "pass"
+    }
+  ],
+  "overall_verdict": {
+    "proposed": "pass",
+    "verified": "pass",
+    "downgraded": false
+  },
+  "verification": {
+    "status": "accepted",
+    "verified_at": "2026-12-17T21:00:17.540Z",
+    "provenance_confirmed": true,
+    "schema_valid": true,
+    "policy_valid": true,
+    "rejection_reasons": [],
+    "warnings": [
+      "scenario definition not found for \"project-saltglass-phase5-storage-and-c4-cli\" — required_steps unenforced",
+      "scenario definition not found for \"project-saltglass-storyboard-mcp-c4\" — required_steps unenforced",
+      "scenario definition not found for \"project-saltglass-zero-egress-app-shell\" — required_steps unenforced"
+    ]
+  },
+  "integrity": {
+    "submission_digest": "4be00d63c3674409c2bf8da1b3fd6b77ecdbd1e9d5185949266bc039bc7fe451",
+    "prev_digest": "de50e43307fc94b8ed235af77d257d218a84d183d04375e99003bfe2830c61e7",
+    "seq": 158
+  }
+}
