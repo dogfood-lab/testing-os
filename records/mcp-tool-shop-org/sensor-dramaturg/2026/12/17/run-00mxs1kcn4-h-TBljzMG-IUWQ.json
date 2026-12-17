@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0.0",
+  "policy_version": "1.0.0",
+  "run_id": "00mxs1kcn4-h-TBljzMG-IUWQ",
+  "repo": "mcp-tool-shop-org/sensor-dramaturg",
+  "ref": {
+    "branch": "main",
+    "commit_sha": "546b7844dc8aac0bb61b809e59d52c3c799e05e1",
+    "version": "v0.3.0"
+  },
+  "source": {
+    "actor": "mcp-tool-shop",
+    "attempt": 1,
+    "provider": "github",
+    "provider_run_id": "50155662737",
+    "run_url": "https://github.com/mcp-tool-shop-org/sensor-dramaturg/actions/runs/50155662737",
+    "workflow": "CI"
+  },
+  "timing": {
+    "duration_ms": 0,
+    "finished_at": "2026-12-17T20:58:29.248Z",
+    "started_at": "2026-12-17T20:58:29.248Z"
+  },
+  "scenario_results": [
+    {
+      "evidence": [
+        {
+          "description": "Sensor Dramaturg v0.3.0 main CI run log (93.83% statements, 81.75% branches)",
+          "kind": "log",
+          "url": "https://github.com/mcp-tool-shop-org/sensor-dramaturg/actions/runs/50155662737"
+        }
+      ],
+      "execution_mode": "bot",
+      "notes": "Verified Sensor Dramaturg v0.3.0 CLI, Tool Compass writers-room NPU gateway preset, 6-stage O(N) homoglyph normalizer (0.964 ms median on 100 KB Cyrillic CONF-04), and ColabShardPool 2->1 HTTP 412 degradation.",
+      "product_surface": "cli",
+      "scenario_id": "project-saltglass-four-domain-writers-room-cli",
+      "scenario_name": "Project Saltglass 84-Entity 4-Domain Writers Room Dogfood & Tool Compass CLI",
+      "scenario_version": "1.0.0",
+      "step_results": [
+        {
+          "status": "pass",
+          "step_id": "compass-writers-room-npu-gateway"
+        },
+        {
+          "status": "pass",
+          "step_id": "outbound-confidentiality-homoglyph-conf01-06"
+        },
+        {
+          "status": "pass",
+          "step_id": "colab-shard-pool-412-degradation"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "evidence": [
+        {
+          "description": "Sensor Dramaturg v0.3.0 main CI run log",
+          "kind": "log",
+          "url": "https://github.com/mcp-tool-shop-org/sensor-dramaturg/actions/runs/50155662737"
+        }
+      ],
+      "execution_mode": "bot",
+      "notes": "Verified 84-entity workspace ingestion (< 512 KiB SQLite WAL + FTS5 + 768-d RRF, binary Merkle receipt, 3 conflict chains, SQL visibility_tier seawall, 12-decimal RRF tie-break), Pre-BWS canon hard-veto (0 BWS calls on decoys, Jaccard 0.875-0.889, +0.667/+0.167/-0.833 BWS), and 18/18 dual-engine Kokoro+Piper voices + 348f OTIO Timeline.1 + J-cut pacing proposal.",
+      "product_surface": "mcp-server",
+      "scenario_id": "project-saltglass-nexus-rrf-bws-voice-mcp",
+      "scenario_name": "Project Saltglass 84-Entity Nexus RRF, Pre-BWS Canon Veto & 18/18 OTIO Table-Read MCP",
+      "scenario_version": "1.0.0",
+      "step_results": [
+        {
+          "status": "pass",
+          "step_id": "nexus-84-entity-rrf-and-sql-seawall"
+        },
+        {
+          "status": "pass",
+          "step_id": "pre-bws-canon-hard-veto-and-jaccard"
+        },
+        {
+          "status": "pass",
+          "step_id": "dual-engine-18-voices-ship-limits-and-otio-jcut"
+        }
+      ],
+      "verdict": "pass"
+    }
+  ],
+  "overall_verdict": {
+    "proposed": "pass",
+    "verified": "pass",
+    "downgraded": false
+  },
+  "verification": {
+    "status": "accepted",
+    "verified_at": "2026-12-17T20:59:01.505Z",
+    "provenance_confirmed": true,
+    "schema_valid": true,
+    "policy_valid": true,
+    "rejection_reasons": [],
+    "warnings": [
+      "scenario definition not found for \"project-saltglass-four-domain-writers-room-cli\" — required_steps unenforced",
+      "scenario definition not found for \"project-saltglass-nexus-rrf-bws-voice-mcp\" — required_steps unenforced"
+    ]
+  },
+  "integrity": {
+    "submission_digest": "de50e43307fc94b8ed235af77d257d218a84d183d04375e99003bfe2830c61e7",
+    "prev_digest": "645ee7bb2a022580dbe6bb7a2f11d14e134fd4701928136a50c6ac40d60d5329",
+    "seq": 157
+  }
+}
