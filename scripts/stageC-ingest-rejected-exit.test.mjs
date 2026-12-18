@@ -606,3 +606,133 @@ test('STRUCTURAL F-FA-001: the push-retry loop makes 3 attempts with scaling bac
     'the terminal failure after all 3 attempts must be a named, structured ::error:: naming the run (F-FA-001)',
   );
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Concurrent repository_dispatch resilience (live catch in run 50156129882):
+//   1. `actions/checkout` must pass `ref: ${{ github.ref_name }}` so a queued
+//      run waiting behind `concurrency: ${{ github.workflow }}-ingest` checks
+//      out the live tip of `origin/main` instead of force-rewinding to the
+//      stale dispatch-time `GITHUB_SHA`.
+//   2. `Commit records and indexes` must reset unstaged working-tree dirt
+//      (`npm ci` chmod 0755 on workspace bin scripts + `generate.js` writing
+//      `reports/dogfood-portfolio.json`) after `git commit` so `git pull --rebase`
+//      never aborts with "cannot pull with rebase: You have unstaged changes."
+// ─────────────────────────────────────────────────────────────────────────────
+
+test('STRUCTURAL run-50156129882: checkout pins ref: ${{ github.ref_name }} and Commit resets unstaged build/chmod dirt before push-retry rebase', () => {
+  const yaml = readFileSync(ingestYml, 'utf8');
+  const configLines = yaml.split(/\r?\n/).filter((l) => !l.trim().startsWith('#'));
+  assert.ok(
+    configLines.some((l) => /^\s*ref:\s*\$\{\{\s*github\.ref_name\s*\}\}\s*$/.test(l)),
+    "ingest.yml's checkout step must set `ref: ${{ github.ref_name }}` so queued concurrency runs check out live origin/main rather than stale dispatch-time GITHUB_SHA (run 50156129882)",
+  );
+
+  const commitBlock = extractRunBlock(yaml, 'Commit records and indexes');
+  const commitIdx = commitBlock.indexOf('git commit -m');
+  const resetIdx = commitBlock.indexOf('git checkout -- .');
+  const loopIdx = commitBlock.indexOf('for attempt in 1 2 3; do');
+  assert.ok(
+    commitIdx >= 0 && resetIdx > commitIdx && loopIdx > resetIdx,
+    'Commit records and indexes must run `git checkout -- .` after `git commit` and before the push-retry loop so unstaged npm-ci chmod / portfolio mutations cannot abort `git pull --rebase` (run 50156129882)',
+  );
+});
+
+test('run-50156129882: Commit records and indexes — push retry rebases and lands cleanly on attempt 2 despite unstaged tracked modifications', (t) => {
+  const gitBashWin = 'C:/Program Files/Git/bin/bash.exe';
+  const bashBin = isWin() && existsSync(gitBashWin) ? gitBashWin : 'bash';
+  try {
+    execFileSync(bashBin, ['--noprofile', '--norc', '-c', 'git --version'], { stdio: 'ignore' });
+  } catch {
+    return t.skip('bash with git on PATH is unavailable');
+  }
+  const base = mkdtempSync(join(tmpdir(), 'ingest-rebase-dirty-'));
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+
+  const originDir = join(base, 'origin.git');
+  const seedDir = join(base, 'seed');
+  const runnerDir = join(base, 'runner');
+  const binDir = join(base, 'bin');
+  mkdirSync(originDir, { recursive: true });
+  mkdirSync(seedDir, { recursive: true });
+  mkdirSync(binDir, { recursive: true });
+
+  // Fast no-op sleep shim so the 10s retry backoff executes instantaneously.
+  const sleepStub = join(binDir, 'sleep');
+  writeFileSync(sleepStub, '#!/usr/bin/env bash\nexit 0\n');
+  chmodSync(sleepStub, 0o755);
+
+  const gitEnv = {
+    ...process.env,
+    GIT_CONFIG_NOSYSTEM: '1',
+    GIT_AUTHOR_NAME: 'test',
+    GIT_AUTHOR_EMAIL: 'test@example.com',
+    GIT_COMMITTER_NAME: 'test',
+    GIT_COMMITTER_EMAIL: 'test@example.com',
+  };
+
+  execFileSync('git', ['init', '--bare', '--initial-branch=main', originDir], { env: gitEnv, stdio: 'ignore' });
+  execFileSync('git', ['clone', originDir, seedDir], { env: gitEnv, stdio: 'ignore' });
+  execFileSync('git', ['-C', seedDir, 'checkout', '-b', 'main'], { env: gitEnv, stdio: 'ignore' });
+  mkdirSync(join(seedDir, 'packages/atlas'), { recursive: true });
+  mkdirSync(join(seedDir, 'reports'), { recursive: true });
+  mkdirSync(join(seedDir, 'records'), { recursive: true });
+  mkdirSync(join(seedDir, 'indexes'), { recursive: true });
+  writeFileSync(join(seedDir, 'packages/atlas/cli.js'), '#!/usr/bin/env node\nconsole.log("cli");\n');
+  writeFileSync(join(seedDir, 'reports/dogfood-portfolio.json'), '{"repos":14}\n');
+  writeFileSync(join(seedDir, 'indexes/.keep'), '');
+  execFileSync('git', ['-C', seedDir, 'add', '-A'], { env: gitEnv, stdio: 'ignore' });
+  execFileSync('git', ['-C', seedDir, 'commit', '-m', 'initial main'], { env: gitEnv, stdio: 'ignore' });
+  execFileSync('git', ['-C', seedDir, 'push', '-u', 'origin', 'main'], { env: gitEnv, stdio: 'ignore' });
+
+  // Runner checks out commit A before an upstream commit lands on origin/main.
+  execFileSync('git', ['clone', '--branch', 'main', originDir, runnerDir], { env: gitEnv, stdio: 'ignore' });
+
+  // Advance origin/main from seedDir (simulating a concurrent commit landing mid-run).
+  writeFileSync(join(seedDir, 'records/prior-run.json'), '{"run_id":"prior"}\n');
+  execFileSync('git', ['-C', seedDir, 'add', 'records/prior-run.json'], { env: gitEnv, stdio: 'ignore' });
+  execFileSync('git', ['-C', seedDir, 'commit', '-m', 'ingest: accepted dogfood record prior'], { env: gitEnv, stdio: 'ignore' });
+  execFileSync('git', ['-C', seedDir, 'push', 'origin', 'main'], { env: gitEnv, stdio: 'ignore' });
+
+  // Reproduce run 50156129882 runner working-tree state:
+  //   - new ingested record + updated index (to be committed)
+  //   - unstaged tracked mutations in packages/atlas/cli.js and reports/dogfood-portfolio.json
+  mkdirSync(join(runnerDir, 'records'), { recursive: true });
+  writeFileSync(join(runnerDir, 'records/new-run.json'), '{"run_id":"r-50156129882"}\n');
+  writeFileSync(join(runnerDir, 'indexes/new-badge.json'), '{"label":"dogfood"}\n');
+  chmodSync(join(runnerDir, 'packages/atlas/cli.js'), 0o755);
+  writeFileSync(join(runnerDir, 'packages/atlas/cli.js'), '#!/usr/bin/env node\nconsole.log("cli-chmod-dirty");\n');
+  writeFileSync(join(runnerDir, 'reports/dogfood-portfolio.json'), '{"repos":15,"dirty":true}\n');
+
+  const commitScript = extractRunBlock(readFileSync(ingestYml, 'utf8'), 'Commit records and indexes');
+  const bashBinDir = isWin() && existsSync(gitBashWin) ? toBashPath(binDir) : binDir;
+  let out = '';
+  try {
+    const res = execFileSync(
+      bashBin,
+      ['--noprofile', '--norc', '-eo', 'pipefail', '-c', `export PATH="${bashBinDir}:$PATH"\n${commitScript}`],
+      {
+        cwd: runnerDir,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+        env: {
+          ...gitEnv,
+          RUN_ID: 'r-50156129882',
+          STATUS: 'accepted',
+        },
+      },
+    );
+    out = res;
+  } catch (err) {
+    assert.fail(`Commit records and indexes failed under dirty-worktree rebase retry:\n${err.stdout ?? ''}\n${err.stderr ?? ''}`);
+  }
+
+  assert.match(out, /::warning::Push attempt 1 failed for run r-50156129882/, 'attempt 1 must warn on non-fast-forward rejection');
+  assert.match(out, /::notice::Push succeeded on attempt 2 for run r-50156129882/, 'attempt 2 must succeed after clean rebase');
+
+  const remoteLog = execFileSync('git', ['--git-dir', originDir, 'log', '--oneline', 'main'], {
+    env: gitEnv,
+    encoding: 'utf8',
+  });
+  assert.match(remoteLog, /ingest: accepted dogfood record r-50156129882/);
+  assert.match(remoteLog, /ingest: accepted dogfood record prior/);
+});

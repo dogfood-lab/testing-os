@@ -25,6 +25,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (node24 runtime)
         with:
+          # Check out the live branch tip (`main` via github.ref_name) at job
+          # start rather than the dispatch-time GITHUB_SHA: when two
+          # repository_dispatch calls queue behind the concurrency group above,
+          # omitting `ref:` makes actions/checkout force-rewind origin/main back
+          # to the stale pre-queue GITHUB_SHA (live failure in run 50156129882).
+          ref: ${{ github.ref_name }}
           # F-W1-CI-008: full clone (NOT fetch-depth: 1). The push-with-retry
           # loop downstream does `git pull --rebase` on failure; a shallow
           # clone cannot rebase against arbitrary history. If main has
@@ -301,6 +307,12 @@ jobs:
           git add records/ indexes/
           git diff --cached --quiet && echo "No changes to commit" && exit 0
           git commit -m "ingest: ${STATUS:-unknown-status} dogfood record ${RUN_ID:-unknown-run}"
+          # Reset unstaged working-tree mutations left by earlier steps (`npm ci`
+          # chmod 0755 on workspace bin scripts and `generate.js` refreshing
+          # reports/dogfood-portfolio.json) after committing records/ + indexes/
+          # so the push-retry pull-with-rebase never aborts with "You have
+          # unstaged changes" on a non-fast-forward retry (run 50156129882).
+          git checkout -- .
 
           for attempt in 1 2 3; do
             if git push; then
