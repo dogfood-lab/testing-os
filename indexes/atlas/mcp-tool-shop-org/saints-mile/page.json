@@ -32,16 +32,50 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 3,
+      "changed": 5,
       "moved": 0,
-      "parts": 1,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also runs src/ui/widgets/dialogue.rs.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "src/ui/widgets/dialogue.rs"
+        ]
+      },
+      {
+        "kind": "sequence",
+        "sentence": "In src/ui/screens/scene.rs, `render_end_scene` gained a step, `render_dialogue`, before `dim_style`.",
+        "subjects": [
+          "src/ui/screens/scene.rs"
+        ]
+      },
+      {
+        "kind": "sequence",
+        "sentence": "In src/ui/screens/scene.rs, `render_end_scene` lost a step, `render_dialogue`.",
+        "subjects": [
+          "src/ui/screens/scene.rs"
+        ]
+      },
+      {
+        "kind": "sequence",
+        "sentence": "In src/ui/screens/scene.rs, `render_scene` gained a step, `render_dialogue`, before `render_choice_menu`.",
+        "subjects": [
+          "src/ui/screens/scene.rs"
+        ]
+      },
+      {
+        "kind": "sequence",
+        "sentence": "And 1 more change to the order of work.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-08; 3 files changed content.",
+        "sentence": "5 files changed content, across 2 parts.",
         "subjects": []
       }
     ],
@@ -49,14 +83,14 @@
       "commit": "caf565c79afb1c29f86f27ffb01cfcfcd16a46fd",
       "generatedAt": "2026-12-08T10:41:51.432Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "0eaebb25b2d00fa16e3641cbd48a0d6572c0c978",
+  "commit": "7b1b934aae3e6ae9f8b2236b0b3a527f1331d71d",
   "defaultBranch": "main",
   "derived": "7 parts, mostly Rust (111 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1), PowerShell (1) and shell (1). Work enters through 6 doors; CI, Release Binaries and fuzz_target_1 each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to crates.io. It deploys a site to GitHub Pages. People run saints-mile. fuzz_target_1 is a command built from fuzz (nothing ships it).",
   "doors": [
@@ -97,6 +131,7 @@
         "src/state/settings.rs",
         "src/state/store.rs",
         "src/state/types.rs",
+        "src/ui/widgets/dialogue.rs",
         "tests/adult_act_end.rs",
         "tests/black_willow.rs",
         "tests/breakwater_junction.rs",
@@ -133,8 +168,8 @@
         "tests/ui_logic.rs",
         "tests/version.rs"
       ],
-      "runsCount": 47,
-      "runsMore": 44,
+      "runsCount": 48,
+      "runsMore": 45,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -315,7 +350,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-15T01:12:24.056Z",
+  "generatedAt": "2026-12-21T14:51:38.953Z",
   "limits": [
     "1 import could not be resolved: `msix/resize-logo.mjs` imports `sharp`, which is not declared.",
     "6 writes and 1 read go to a path their caller passes, not to this repository.",
@@ -353,10 +388,10 @@
   },
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 48,
+  "testFiles": 49,
   "testedBy": {
     "msix": 0,
-    "src": 48
+    "src": 49
   },
   "testedCodeParts": 2,
   "unnamedWrites": 0,

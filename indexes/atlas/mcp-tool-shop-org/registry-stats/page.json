@@ -48,18 +48,25 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 6,
+      "changed": 7,
       "moved": 0,
-      "parts": 2,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI's push trigger now also names `codecov.yml`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-08; 6 files changed content.",
+        "sentence": "1 file added and 7 changed content, across 3 parts.",
         "subjects": []
       }
     ],
@@ -67,14 +74,14 @@
       "commit": "085947e969d6e62565624b298ad298d065c2d115",
       "generatedAt": "2026-12-08T20:04:23.251Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "c5a89f61a954e3a7c6892509ad1323eca55384ae",
+  "commit": "7d01b4be4dd95c8ebeb15c480ff207ac90bf2eef",
   "defaultBranch": "main",
   "derived": "8 parts, mostly TypeScript (46 files), C# (10), JavaScript (9), Astro (6), HTML (4) and CSS (3). Work enters through 8 doors; Desktop CI (MSIX) and Daily Refresh each reach 3 parts, and Desktop CI (MSIX) is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run registry-stats. People import @mcptoolshop/registry-stats.",
   "doors": [
@@ -253,11 +260,13 @@
       ],
       "runsCount": 10,
       "runsMore": 25,
-      "sends": [],
+      "sends": [
+        "uploads coverage to Codecov"
+      ],
       "stages": [],
       "triggers": [
         "on a pull request",
-        "on a push to main touching 8 paths",
+        "on a push to main touching 9 paths",
         "or by hand"
       ]
     },
@@ -509,7 +518,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-15T01:09:28.515Z",
+  "generatedAt": "2026-12-21T14:48:39.235Z",
   "limits": [
     "4 imports could not be resolved: `desktop/RegistryPulse.Desktop/Resources/Raw/wwwroot/registry-stats/vendor/chartjs-plugin-zoom.min.js` imports `chart.js`, which is not declared; `desktop/RegistryPulse.Desktop/Resources/Raw/wwwroot/registry-stats/vendor/chartjs-plugin-zoom.min.js` imports `chart.js/helpers`, which is not declared; `desktop/RegistryPulse.Desktop/Resources/Raw/wwwroot/registry-stats/vendor/chartjs-plugin-zoom.min.js` imports `hammerjs`, which is not declared; and 1 more.",
     "45 reads go to a path their caller passes, not to this repository.",

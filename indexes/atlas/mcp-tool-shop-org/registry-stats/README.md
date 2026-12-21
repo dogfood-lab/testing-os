@@ -1,6 +1,6 @@
 # registry-stats: how it works
 
-Mapped at 2026-12-15 from commit c5a89f6 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit 7d01b4b by Atlas 1.29.0.
 
 ## What this is
 
@@ -8,13 +8,14 @@ Mapped at 2026-12-15 from commit c5a89f6 by Atlas 1.29.0.
 
 ## What changed since 2026-12-08 (085947e)
 
-Nothing structural changed since 2026-12-08; 6 files changed content.
+- CI's push trigger now also names `codecov.yml`.
+- 1 file added and 7 changed content, across 3 parts.
 
 ## What comes in
 
 1. **Desktop CI (MSIX).** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/scripts/audit.mjs, desktop/RegistryPulse.Tests/RegistryPulse.Tests.csproj, site/astro.config.mjs and 2 more; builds src/index.ts and desktop/RegistryPulse.Desktop/RegistryPulse.Desktop.csproj. On a push to main or by hand, it also runs site/scripts/fetch-stats.mjs.
 2. **Daily Refresh.** On a schedule (`0 6 * * 1`), Monday at 06:00 UTC; or by hand. Runs site/scripts/fetch-stats.mjs, src/backend-fixes.test.ts, src/bulk-settle.test.ts and 26 more; builds src/index.ts.
-3. **CI.** On a pull request; on a push to main touching 8 paths; or by hand. Runs src/backend-fixes.test.ts, src/bulk-settle.test.ts, src/cache.test.ts and 25 more; builds src/index.ts; checks src/.
+3. **CI.** On a pull request; on a push to main touching 9 paths; or by hand. Runs src/backend-fixes.test.ts, src/bulk-settle.test.ts, src/cache.test.ts and 25 more; builds src/index.ts; checks src/.
 4. **Deploy site to GitHub Pages.** On a pull request touching 3 paths; on a push to main touching 3 paths; on a schedule (`0 7 * * 1`), Monday at 07:00 UTC; or by hand. Runs site/scripts/audit.mjs, site/astro.config.mjs and site/src/; builds src/index.ts. Except on a pull request, it also runs site/scripts/fetch-stats.mjs.
 5. **Release.** When a release is published; or by hand. Runs src/backend-fixes.test.ts, src/bulk-settle.test.ts, src/cache.test.ts and 25 more; builds src/index.ts.
 6. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`19 22 * * 1`), Monday at 22:19 UTC; or by hand. Runs no file this map can see.
@@ -35,7 +36,7 @@ Only Desktop CI (MSIX) itself reads what it writes.
 
 **Daily Refresh** runs site/scripts/fetch-stats.mjs, src/backend-fixes.test.ts, src/bulk-settle.test.ts and 26 more, builds src/index.ts, writes to site/public/data/packages.json, site/public/data/stats.json, site/src/data/history.json, site/src/data/snapshots.json and site/src/data/stats.json, and commits site/public/data/packages.json, site/public/data/stats.json, site/src/data/history.json, site/src/data/snapshots.json and site/src/data/stats.json, then pushes to a branch for review, never to main.
 
-**CI** runs src/backend-fixes.test.ts, src/bulk-settle.test.ts, src/cache.test.ts and 25 more, builds src/index.ts, and checks src/.
+**CI** runs src/backend-fixes.test.ts, src/bulk-settle.test.ts, src/cache.test.ts and 25 more, builds src/index.ts, checks src/, and uploads coverage to Codecov.
 
 **Deploy site to GitHub Pages** runs site/scripts/audit.mjs, site/astro.config.mjs and site/src/, builds src/index.ts, runs site/scripts/fetch-stats.mjs except on a pull request, writes to site/public/data/packages.json, site/public/data/stats.json, site/src/data/history.json, site/src/data/snapshots.json and site/src/data/stats.json except on a pull request, and commits site/public/data/packages.json, site/public/data/stats.json, site/src/data/history.json, site/src/data/snapshots.json and site/src/data/stats.json, then pushes to a branch for review, never to main, and deploys the site, except on a pull request.
 

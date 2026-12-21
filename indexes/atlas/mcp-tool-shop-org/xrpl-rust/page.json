@@ -109,24 +109,9 @@
   },
   "changesTogether": [
     {
-      "a": "src/models/ledger/objects/mod.rs",
-      "b": "src/models/requests/account_objects.rs",
-      "either": 6,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 6
-    },
-    {
       "a": "src/models/transactions/mod.rs",
       "b": "tests/transactions/mod.rs",
-      "either": 9,
+      "either": 7,
       "partLabels": [
         "src",
         "tests"
@@ -136,12 +121,12 @@
         "tests"
       ],
       "relation": "b-imports-a",
-      "shared": 8
+      "shared": 7
     },
     {
       "a": "src/models/ledger/objects/mod.rs",
-      "b": "src/models/transactions/mod.rs",
-      "either": 8,
+      "b": "src/models/requests/account_objects.rs",
+      "either": 5,
       "partLabels": [
         "src",
         "src"
@@ -151,12 +136,42 @@
         "src"
       ],
       "relation": "inside",
-      "shared": 6
+      "shared": 5
+    },
+    {
+      "a": "src/models/ledger/objects/mod.rs",
+      "b": "src/models/transactions/mod.rs",
+      "either": 7,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 5
+    },
+    {
+      "a": "src/models/ledger/objects/mod.rs",
+      "b": "tests/transactions/mod.rs",
+      "either": 7,
+      "partLabels": [
+        "src",
+        "tests"
+      ],
+      "parts": [
+        "src",
+        "tests"
+      ],
+      "relation": "b-imports-a",
+      "shared": 5
     },
     {
       "a": "src/models/requests/account_objects.rs",
       "b": "src/models/transactions/mod.rs",
-      "either": 8,
+      "either": 7,
       "partLabels": [
         "src",
         "src"
@@ -166,22 +181,7 @@
         "src"
       ],
       "relation": "inside",
-      "shared": 6
-    },
-    {
-      "a": "src/models/transactions/mod.rs",
-      "b": "tests/common/mod.rs",
-      "either": 8,
-      "partLabels": [
-        "src",
-        "tests"
-      ],
-      "parts": [
-        "src",
-        "tests"
-      ],
-      "relation": "b-imports-a",
-      "shared": 6
+      "shared": 5
     }
   ],
   "changesTogetherNote": [
@@ -1016,7 +1016,7 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-15T01:18:21.701Z",
+  "generatedAt": "2026-12-21T14:57:11.927Z",
   "limits": [
     "97 imports could not be resolved: `examples/std/src/bin/asynch/clients/json_rpc.rs` imports `xrpl::asynch::clients::AsyncJsonRpcClient`; `examples/std/src/bin/asynch/clients/json_rpc.rs` imports `xrpl::asynch::clients::XRPLAsyncClient`; `examples/std/src/bin/asynch/clients/json_rpc.rs` imports `xrpl::models::requests::account_info::AccountInfo`; and 94 more.",
     "2 writes and 3 reads go to a path their caller passes, not to this repository.",

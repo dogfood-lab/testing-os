@@ -1,6 +1,6 @@
 # repomesh: how it works
 
-Mapped at 2026-12-15 from commit ca02405 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit 3067898 by Atlas 1.29.0.
 
 ## What this is
 
@@ -8,7 +8,7 @@ Mapped at 2026-12-15 from commit ca02405 by Atlas 1.29.0.
 
 ## What changed since 2026-12-10 (eb164a3)
 
-Nothing structural changed since 2026-12-10; 2 files added and 6 changed content.
+Nothing structural changed since 2026-12-10; 2 files added and 8 changed content.
 
 ## What comes in
 
@@ -74,11 +74,7 @@ Nothing structural changed since 2026-12-10; 2 files added and 6 changed content
 
 ## What tends to change together
 
-- **ledger/scripts/validate-ledger.mjs** and **packages/repomesh-cli/src/verify/verify-release.mjs** changed together in 4 of 6 commits, and the ledger part imports the repomesh-cli part.
-- **ledger/scripts/validate-ledger.mjs** and **registry/scripts/build-trust.mjs** changed together in 4 of 6 commits, and the ledger part and the registry part import each other.
-- **packages/repomesh-cli/src/verify/verify-release.mjs** and **registry/scripts/build-trust.mjs** changed together in 4 of 6 commits, though neither part imports the other.
-
-Confidence is low: fewer than 25 source files reach 10 revisions in the window.
+No two source files changed together often enough to name.
 
 Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 

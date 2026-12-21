@@ -175,17 +175,17 @@
         "coChangesOnly": [],
         "collapsed": false,
         "confidence": "low",
-        "importsAndCoChanges": [],
-        "importsOnly": [
+        "importsAndCoChanges": [
           "tests"
-        ]
+        ],
+        "importsOnly": []
       },
-      "cohesion": null,
+      "cohesion": 0,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 11,
+      "qualifyingSourceCommits": 12,
       "rebaseline": null
     },
     {
@@ -206,18 +206,20 @@
     },
     {
       "breakage": {
-        "coChangesOnly": [],
+        "coChangesOnly": [
+          "scripts"
+        ],
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": 1,
+      "cohesion": 0.607843,
       "cohesionDropped": false,
       "confidence": "full",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 60,
+      "qualifyingSourceCommits": 61,
       "rebaseline": null
     }
   ],
@@ -225,43 +227,43 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 2,
-        "lines": 30,
+        "commits": 1,
+        "lines": 15,
         "path": ".claude/launch.json"
       },
       {
-        "commits": 4,
-        "lines": 50,
+        "commits": 3,
+        "lines": 29,
         "path": ".dockerignore"
       },
       {
-        "commits": 2,
-        "lines": 12,
+        "commits": 3,
+        "lines": 16,
         "path": ".github/CODEOWNERS"
       },
       {
-        "commits": 2,
-        "lines": 278,
+        "commits": 1,
+        "lines": 139,
         "path": ".github/ISSUE_TEMPLATE/bug_report.yml"
       },
       {
-        "commits": 2,
-        "lines": 30,
+        "commits": 1,
+        "lines": 15,
         "path": ".github/ISSUE_TEMPLATE/config.yml"
       },
       {
-        "commits": 2,
-        "lines": 150,
+        "commits": 1,
+        "lines": 75,
         "path": ".github/ISSUE_TEMPLATE/feature_request.yml"
       },
       {
-        "commits": 3,
-        "lines": 172,
+        "commits": 2,
+        "lines": 87,
         "path": ".github/PULL_REQUEST_TEMPLATE.md"
       },
       {
-        "commits": 7,
-        "lines": 230,
+        "commits": 6,
+        "lines": 152,
         "path": ".github/dependabot.yml"
       },
       {
@@ -275,13 +277,13 @@
         "path": ".github/release-tools/package.json"
       },
       {
-        "commits": 24,
-        "lines": 2986,
+        "commits": 16,
+        "lines": 1853,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 8,
-        "lines": 154,
+        "commits": 3,
+        "lines": 85,
         "path": ".github/workflows/doc-drift.yml"
       },
       {
@@ -290,48 +292,48 @@
         "path": ".github/workflows/fuzz.yml"
       },
       {
-        "commits": 10,
-        "lines": 476,
+        "commits": 5,
+        "lines": 289,
         "path": ".github/workflows/mutmut.yml"
       },
       {
-        "commits": 8,
-        "lines": 319,
+        "commits": 3,
+        "lines": 171,
         "path": ".github/workflows/nightly-train-smoke.yml"
       },
       {
-        "commits": 5,
-        "lines": 148,
+        "commits": 2,
+        "lines": 73,
         "path": ".github/workflows/pages-deploy.yml"
       },
       {
-        "commits": 10,
-        "lines": 531,
+        "commits": 5,
+        "lines": 272,
         "path": ".github/workflows/post-publish-smoke.yml"
       },
       {
-        "commits": 10,
-        "lines": 707,
+        "commits": 7,
+        "lines": 476,
         "path": ".github/workflows/publish.yml"
       },
       {
-        "commits": 8,
-        "lines": 593,
+        "commits": 5,
+        "lines": 377,
         "path": ".github/workflows/release.yml"
       },
       {
-        "commits": 5,
-        "lines": 162,
+        "commits": 2,
+        "lines": 78,
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 5,
-        "lines": 273,
+        "commits": 4,
+        "lines": 140,
         "path": ".gitignore"
       },
       {
-        "commits": 2,
-        "lines": 116,
+        "commits": 1,
+        "lines": 58,
         "path": ".npmignore"
       },
       {
@@ -340,132 +342,132 @@
         "path": ".polyglot-pins.json"
       },
       {
-        "commits": 2,
-        "lines": 318,
+        "commits": 1,
+        "lines": 159,
         "path": ".pre-commit-config.yaml"
       },
       {
-        "commits": 2,
-        "lines": 96,
+        "commits": 1,
+        "lines": 48,
         "path": ".secrets.baseline"
       },
       {
-        "commits": 5,
-        "lines": 161,
+        "commits": 4,
+        "lines": 114,
         "path": ".trivyignore"
       },
       {
-        "commits": 57,
-        "lines": 2133,
+        "commits": 52,
+        "lines": 1555,
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 7,
-        "lines": 138,
+        "commits": 4,
+        "lines": 73,
         "path": "CITATION.cff"
       },
       {
-        "commits": 11,
-        "lines": 123,
+        "commits": 10,
+        "lines": 79,
         "path": "CLAUDE.md"
       },
       {
-        "commits": 2,
-        "lines": 64,
+        "commits": 1,
+        "lines": 32,
         "path": "CODE_OF_CONDUCT.md"
       },
       {
-        "commits": 4,
-        "lines": 510,
+        "commits": 3,
+        "lines": 263,
         "path": "CONTRIBUTING.md"
       },
       {
-        "commits": 5,
-        "lines": 139,
+        "commits": 4,
+        "lines": 100,
         "path": "Dockerfile"
       },
       {
-        "commits": 2,
-        "lines": 42,
+        "commits": 1,
+        "lines": 21,
         "path": "LICENSE"
       },
       {
-        "commits": 2,
-        "lines": 130,
+        "commits": 1,
+        "lines": 65,
         "path": "PRODUCTION_READINESS_AUDIT.md"
       },
       {
-        "commits": 9,
-        "lines": 1886,
+        "commits": 6,
+        "lines": 1359,
         "path": "README.es.md"
       },
       {
-        "commits": 9,
-        "lines": 2020,
+        "commits": 6,
+        "lines": 1477,
         "path": "README.fr.md"
       },
       {
-        "commits": 9,
-        "lines": 2034,
+        "commits": 6,
+        "lines": 1491,
         "path": "README.hi.md"
       },
       {
-        "commits": 9,
-        "lines": 1946,
+        "commits": 6,
+        "lines": 1419,
         "path": "README.it.md"
       },
       {
-        "commits": 9,
-        "lines": 2110,
+        "commits": 6,
+        "lines": 1583,
         "path": "README.ja.md"
       },
       {
-        "commits": 14,
-        "lines": 1134,
+        "commits": 11,
+        "lines": 603,
         "path": "README.md"
       },
       {
-        "commits": 9,
-        "lines": 1902,
+        "commits": 6,
+        "lines": 1375,
         "path": "README.pt-BR.md"
       },
       {
-        "commits": 9,
-        "lines": 1924,
+        "commits": 6,
+        "lines": 1389,
         "path": "README.zh.md"
       },
       {
-        "commits": 2,
-        "lines": 560,
+        "commits": 1,
+        "lines": 280,
         "path": "ROADMAP.md"
       },
       {
-        "commits": 4,
-        "lines": 124,
+        "commits": 3,
+        "lines": 70,
         "path": "SECURITY.md"
       },
       {
-        "commits": 2,
-        "lines": 112,
+        "commits": 1,
+        "lines": 56,
         "path": "SECURITY_AUDIT_REPORT.md"
       },
       {
-        "commits": 6,
-        "lines": 172,
+        "commits": 3,
+        "lines": 88,
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 2,
-        "lines": 174,
+        "commits": 1,
+        "lines": 87,
         "path": "WAVE_5_FEATURE_AUDIT_NOTES.md"
       },
       {
-        "commits": 2,
-        "lines": 1310,
+        "commits": 1,
+        "lines": 655,
         "path": "WAVE_6A_TODO.md"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 0,
         "path": "assets/logo.png"
       },
@@ -495,18 +497,18 @@
         "path": "atlas/structure.json"
       },
       {
-        "commits": 2,
-        "lines": 18,
+        "commits": 1,
+        "lines": 9,
         "path": "backpropagate/.gitignore"
       },
       {
-        "commits": 6,
-        "lines": 1269,
+        "commits": 3,
+        "lines": 667,
         "path": "backpropagate/__init__.py"
       },
       {
-        "commits": 2,
-        "lines": 26,
+        "commits": 1,
+        "lines": 13,
         "path": "backpropagate/__main__.py"
       },
       {
@@ -530,157 +532,157 @@
         "path": "backpropagate/assets/fonts/geist-var.woff2"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 1,
+        "lines": 4,
         "path": "backpropagate/assets/icons/alert.svg"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 1,
+        "lines": 3,
         "path": "backpropagate/assets/icons/arrow-down.svg"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 1,
+        "lines": 3,
         "path": "backpropagate/assets/icons/check.svg"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 1,
+        "lines": 3,
         "path": "backpropagate/assets/icons/chev-down.svg"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 1,
+        "lines": 3,
         "path": "backpropagate/assets/icons/chev-right.svg"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 1,
+        "lines": 4,
         "path": "backpropagate/assets/icons/chip.svg"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 1,
+        "lines": 4,
         "path": "backpropagate/assets/icons/copy.svg"
       },
       {
-        "commits": 2,
-        "lines": 10,
+        "commits": 1,
+        "lines": 5,
         "path": "backpropagate/assets/icons/dataset.svg"
       },
       {
-        "commits": 2,
-        "lines": 10,
+        "commits": 1,
+        "lines": 5,
         "path": "backpropagate/assets/icons/export.svg"
       },
       {
-        "commits": 2,
-        "lines": 10,
+        "commits": 1,
+        "lines": 5,
         "path": "backpropagate/assets/icons/external.svg"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 1,
+        "lines": 3,
         "path": "backpropagate/assets/icons/github.svg"
       },
       {
-        "commits": 2,
-        "lines": 12,
+        "commits": 1,
+        "lines": 6,
         "path": "backpropagate/assets/icons/gpu.svg"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 1,
+        "lines": 4,
         "path": "backpropagate/assets/icons/info.svg"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 1,
+        "lines": 4,
         "path": "backpropagate/assets/icons/log.svg"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 1,
+        "lines": 3,
         "path": "backpropagate/assets/icons/moon.svg"
       },
       {
-        "commits": 2,
-        "lines": 14,
+        "commits": 1,
+        "lines": 7,
         "path": "backpropagate/assets/icons/multi-run.svg"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 1,
+        "lines": 4,
         "path": "backpropagate/assets/icons/pause.svg"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 1,
+        "lines": 3,
         "path": "backpropagate/assets/icons/plus.svg"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 1,
+        "lines": 4,
         "path": "backpropagate/assets/icons/records.svg"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 1,
+        "lines": 4,
         "path": "backpropagate/assets/icons/search.svg"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 1,
+        "lines": 4,
         "path": "backpropagate/assets/icons/settings.svg"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 1,
+        "lines": 4,
         "path": "backpropagate/assets/icons/status-active.svg"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 1,
+        "lines": 4,
         "path": "backpropagate/assets/icons/status-error.svg"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 1,
+        "lines": 3,
         "path": "backpropagate/assets/icons/status-idle.svg"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 1,
+        "lines": 3,
         "path": "backpropagate/assets/icons/stop.svg"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 1,
+        "lines": 4,
         "path": "backpropagate/assets/icons/sun.svg"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 1,
+        "lines": 4,
         "path": "backpropagate/assets/icons/temp.svg"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 1,
+        "lines": 4,
         "path": "backpropagate/assets/icons/train.svg"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 1,
+        "lines": 4,
         "path": "backpropagate/assets/icons/upload.svg"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 1,
+        "lines": 3,
         "path": "backpropagate/assets/icons/x.svg"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 0,
         "path": "backpropagate/assets/logo.png"
       },
@@ -690,13 +692,13 @@
         "path": "backpropagate/block_engine.py"
       },
       {
-        "commits": 3,
-        "lines": 4233,
+        "commits": 2,
+        "lines": 2223,
         "path": "backpropagate/checkpoints.py"
       },
       {
-        "commits": 25,
-        "lines": 20950,
+        "commits": 22,
+        "lines": 11319,
         "path": "backpropagate/cli.py"
       },
       {
@@ -705,8 +707,8 @@
         "path": "backpropagate/colab.py"
       },
       {
-        "commits": 13,
-        "lines": 4841,
+        "commits": 10,
+        "lines": 2552,
         "path": "backpropagate/config.py"
       },
       {
@@ -715,38 +717,38 @@
         "path": "backpropagate/dataset_prep.py"
       },
       {
-        "commits": 2,
-        "lines": 1952,
+        "commits": 1,
+        "lines": 976,
         "path": "backpropagate/dataset_report.py"
       },
       {
-        "commits": 6,
-        "lines": 8722,
+        "commits": 5,
+        "lines": 4392,
         "path": "backpropagate/datasets.py"
       },
       {
-        "commits": 4,
-        "lines": 3082,
+        "commits": 3,
+        "lines": 1737,
         "path": "backpropagate/eval.py"
       },
       {
-        "commits": 10,
-        "lines": 3760,
+        "commits": 7,
+        "lines": 1931,
         "path": "backpropagate/exceptions.py"
       },
       {
-        "commits": 7,
-        "lines": 6014,
+        "commits": 6,
+        "lines": 3337,
         "path": "backpropagate/export.py"
       },
       {
-        "commits": 6,
-        "lines": 1444,
+        "commits": 3,
+        "lines": 721,
         "path": "backpropagate/feature_flags.py"
       },
       {
-        "commits": 4,
-        "lines": 1996,
+        "commits": 3,
+        "lines": 1145,
         "path": "backpropagate/gpu_safety.py"
       },
       {
@@ -755,23 +757,23 @@
         "path": "backpropagate/job_events.py"
       },
       {
-        "commits": 4,
-        "lines": 1661,
+        "commits": 3,
+        "lines": 844,
         "path": "backpropagate/logging_config.py"
       },
       {
-        "commits": 5,
-        "lines": 1400,
+        "commits": 2,
+        "lines": 663,
         "path": "backpropagate/mlx_backend.py"
       },
       {
-        "commits": 4,
-        "lines": 1401,
+        "commits": 1,
+        "lines": 695,
         "path": "backpropagate/model_card.py"
       },
       {
-        "commits": 8,
-        "lines": 8838,
+        "commits": 7,
+        "lines": 4524,
         "path": "backpropagate/multi_run.py"
       },
       {
@@ -780,28 +782,28 @@
         "path": "backpropagate/offload_engine.py"
       },
       {
-        "commits": 5,
-        "lines": 286,
+        "commits": 4,
+        "lines": 162,
         "path": "backpropagate/rxconfig.py"
       },
       {
-        "commits": 5,
-        "lines": 883,
+        "commits": 4,
+        "lines": 494,
         "path": "backpropagate/security.py"
       },
       {
-        "commits": 3,
-        "lines": 4309,
+        "commits": 2,
+        "lines": 2166,
         "path": "backpropagate/slao.py"
       },
       {
-        "commits": 26,
-        "lines": 17229,
+        "commits": 24,
+        "lines": 9696,
         "path": "backpropagate/trainer.py"
       },
       {
-        "commits": 2,
-        "lines": 2,
+        "commits": 1,
+        "lines": 1,
         "path": "backpropagate/ui_app/__init__.py"
       },
       {
@@ -810,38 +812,38 @@
         "path": "backpropagate/ui_app/access_log.py"
       },
       {
-        "commits": 5,
-        "lines": 420,
+        "commits": 4,
+        "lines": 237,
         "path": "backpropagate/ui_app/app.py"
       },
       {
-        "commits": 4,
-        "lines": 2056,
+        "commits": 3,
+        "lines": 1184,
         "path": "backpropagate/ui_app/auth.py"
       },
       {
-        "commits": 5,
-        "lines": 1453,
+        "commits": 4,
+        "lines": 935,
         "path": "backpropagate/ui_app/chrome.py"
       },
       {
-        "commits": 2,
-        "lines": 10,
+        "commits": 1,
+        "lines": 5,
         "path": "backpropagate/ui_app/components/__init__.py"
       },
       {
-        "commits": 3,
-        "lines": 528,
+        "commits": 2,
+        "lines": 273,
         "path": "backpropagate/ui_app/components/auth_badge.py"
       },
       {
-        "commits": 3,
-        "lines": 342,
+        "commits": 2,
+        "lines": 172,
         "path": "backpropagate/ui_app/components/error_callout.py"
       },
       {
-        "commits": 3,
-        "lines": 499,
+        "commits": 2,
+        "lines": 268,
         "path": "backpropagate/ui_app/components/event_log.py"
       },
       {
@@ -850,13 +852,13 @@
         "path": "backpropagate/ui_app/components/field.py"
       },
       {
-        "commits": 2,
-        "lines": 240,
+        "commits": 1,
+        "lines": 120,
         "path": "backpropagate/ui_app/components/gpu_ring.py"
       },
       {
-        "commits": 4,
-        "lines": 286,
+        "commits": 3,
+        "lines": 203,
         "path": "backpropagate/ui_app/components/group.py"
       },
       {
@@ -875,8 +877,8 @@
         "path": "backpropagate/ui_app/components/job_panel.py"
       },
       {
-        "commits": 3,
-        "lines": 215,
+        "commits": 2,
+        "lines": 124,
         "path": "backpropagate/ui_app/components/loss_chart.py"
       },
       {
@@ -885,18 +887,18 @@
         "path": "backpropagate/ui_app/components/page.py"
       },
       {
-        "commits": 3,
-        "lines": 271,
+        "commits": 2,
+        "lines": 158,
         "path": "backpropagate/ui_app/components/recovery_banner.py"
       },
       {
-        "commits": 3,
-        "lines": 368,
+        "commits": 2,
+        "lines": 185,
         "path": "backpropagate/ui_app/components/sparkline.py"
       },
       {
-        "commits": 3,
-        "lines": 349,
+        "commits": 2,
+        "lines": 186,
         "path": "backpropagate/ui_app/components/status_pill.py"
       },
       {
@@ -905,8 +907,8 @@
         "path": "backpropagate/ui_app/components/train_form.py"
       },
       {
-        "commits": 3,
-        "lines": 164,
+        "commits": 2,
+        "lines": 83,
         "path": "backpropagate/ui_app/components/vram_bar.py"
       },
       {
@@ -915,68 +917,68 @@
         "path": "backpropagate/ui_app/help_text.py"
       },
       {
-        "commits": 3,
-        "lines": 170,
+        "commits": 2,
+        "lines": 92,
         "path": "backpropagate/ui_app/middleware/__init__.py"
       },
       {
-        "commits": 3,
-        "lines": 363,
+        "commits": 2,
+        "lines": 239,
         "path": "backpropagate/ui_app/middleware/healthz.py"
       },
       {
-        "commits": 4,
-        "lines": 807,
+        "commits": 3,
+        "lines": 485,
         "path": "backpropagate/ui_app/middleware/rate_limit.py"
       },
       {
-        "commits": 2,
-        "lines": 430,
+        "commits": 1,
+        "lines": 215,
         "path": "backpropagate/ui_app/middleware/request_logging.py"
       },
       {
-        "commits": 3,
-        "lines": 416,
+        "commits": 2,
+        "lines": 213,
         "path": "backpropagate/ui_app/middleware/security_headers.py"
       },
       {
-        "commits": 2,
-        "lines": 2,
+        "commits": 1,
+        "lines": 1,
         "path": "backpropagate/ui_app/pages/__init__.py"
       },
       {
-        "commits": 6,
-        "lines": 1450,
+        "commits": 5,
+        "lines": 1014,
         "path": "backpropagate/ui_app/pages/dataset.py"
       },
       {
-        "commits": 8,
-        "lines": 1760,
+        "commits": 7,
+        "lines": 1123,
         "path": "backpropagate/ui_app/pages/export.py"
       },
       {
-        "commits": 6,
-        "lines": 851,
+        "commits": 5,
+        "lines": 486,
         "path": "backpropagate/ui_app/pages/models.py"
       },
       {
-        "commits": 6,
-        "lines": 1604,
+        "commits": 5,
+        "lines": 1193,
         "path": "backpropagate/ui_app/pages/multi_run.py"
       },
       {
-        "commits": 5,
-        "lines": 1594,
+        "commits": 4,
+        "lines": 852,
         "path": "backpropagate/ui_app/pages/run_detail.py"
       },
       {
-        "commits": 9,
-        "lines": 1261,
+        "commits": 8,
+        "lines": 801,
         "path": "backpropagate/ui_app/pages/runs.py"
       },
       {
-        "commits": 6,
-        "lines": 2942,
+        "commits": 5,
+        "lines": 2330,
         "path": "backpropagate/ui_app/pages/train.py"
       },
       {
@@ -995,18 +997,18 @@
         "path": "backpropagate/ui_marker_warmup.py"
       },
       {
-        "commits": 8,
-        "lines": 6610,
+        "commits": 7,
+        "lines": 3565,
         "path": "backpropagate/ui_security.py"
       },
       {
-        "commits": 17,
-        "lines": 9013,
+        "commits": 16,
+        "lines": 6137,
         "path": "backpropagate/ui_state.py"
       },
       {
-        "commits": 6,
-        "lines": 857,
+        "commits": 5,
+        "lines": 603,
         "path": "backpropagate/ui_theme.py"
       },
       {
@@ -1015,13 +1017,13 @@
         "path": "backpropagate/ui_workdir.py"
       },
       {
-        "commits": 3,
-        "lines": 995,
+        "commits": 4,
+        "lines": 1315,
         "path": "backpropagate/vram_calibration.py"
       },
       {
-        "commits": 2,
-        "lines": 110,
+        "commits": 1,
+        "lines": 55,
         "path": "bin/backpropagate.js"
       },
       {
@@ -1030,8 +1032,8 @@
         "path": "codecov.yml"
       },
       {
-        "commits": 3,
-        "lines": 220,
+        "commits": 2,
+        "lines": 152,
         "path": "compose.yaml"
       },
       {
@@ -1040,23 +1042,23 @@
         "path": "docker/fetch_bun.py"
       },
       {
-        "commits": 2,
-        "lines": 308,
+        "commits": 1,
+        "lines": 154,
         "path": "docs/V1_5_BRIEF.md"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 0,
         "path": "docs/assets/social-preview.png"
       },
       {
-        "commits": 4,
-        "lines": 76,
+        "commits": 1,
+        "lines": 36,
         "path": "docs/assets/social-preview.svg"
       },
       {
-        "commits": 3,
-        "lines": 394,
+        "commits": 2,
+        "lines": 199,
         "path": "docs/ci-gates-triage-plan.md"
       },
       {
@@ -1085,8 +1087,8 @@
         "path": "docs/handoff-2026-10-01-msix-store.md"
       },
       {
-        "commits": 2,
-        "lines": 86,
+        "commits": 1,
+        "lines": 43,
         "path": "docs/index.md"
       },
       {
@@ -1845,8 +1847,8 @@
         "path": "docs/ui-e2e-check-2026-10-01.md"
       },
       {
-        "commits": 2,
-        "lines": 10,
+        "commits": 1,
+        "lines": 5,
         "path": "examples/quickstart.jsonl"
       },
       {
@@ -2840,12 +2842,12 @@
         "path": "fuzz/fuzz_ui_input.py"
       },
       {
-        "commits": 3,
-        "lines": 190,
+        "commits": 2,
+        "lines": 96,
         "path": "llms.txt"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 0,
         "path": "logo.png"
       },
@@ -2855,13 +2857,13 @@
         "path": "osv-scanner.toml"
       },
       {
-        "commits": 15,
-        "lines": 112,
+        "commits": 12,
+        "lines": 70,
         "path": "package.json"
       },
       {
-        "commits": 24,
-        "lines": 901,
+        "commits": 19,
+        "lines": 519,
         "path": "pyproject.toml"
       },
       {
@@ -2940,23 +2942,23 @@
         "path": "requirements/uv.txt"
       },
       {
-        "commits": 4,
-        "lines": 173,
+        "commits": 3,
+        "lines": 93,
         "path": "scripts/README.md"
       },
       {
-        "commits": 5,
-        "lines": 1530,
+        "commits": 6,
+        "lines": 1679,
         "path": "scripts/build_msix.py"
       },
       {
-        "commits": 3,
-        "lines": 353,
+        "commits": 4,
+        "lines": 456,
         "path": "scripts/build_ui_frontend.py"
       },
       {
-        "commits": 3,
-        "lines": 2608,
+        "commits": 2,
+        "lines": 1309,
         "path": "scripts/check_doc_drift.py"
       },
       {
@@ -2965,13 +2967,13 @@
         "path": "scripts/ci_install_locked.sh"
       },
       {
-        "commits": 2,
-        "lines": 246,
+        "commits": 1,
+        "lines": 123,
         "path": "scripts/convert_validated_pairs.py"
       },
       {
-        "commits": 14,
-        "lines": 614,
+        "commits": 13,
+        "lines": 377,
         "path": "scripts/doc-drift-allow.toml"
       },
       {
@@ -2980,8 +2982,8 @@
         "path": "scripts/gpu_smoke.sh"
       },
       {
-        "commits": 2,
-        "lines": 386,
+        "commits": 1,
+        "lines": 193,
         "path": "scripts/nightly_train_smoke.py"
       },
       {
@@ -3015,23 +3017,23 @@
         "path": "scripts/pod_offload_7b.sh"
       },
       {
-        "commits": 3,
-        "lines": 524,
+        "commits": 2,
+        "lines": 264,
         "path": "scripts/preflight.sh"
       },
       {
-        "commits": 2,
-        "lines": 656,
+        "commits": 1,
+        "lines": 328,
         "path": "scripts/prep_release.sh"
       },
       {
-        "commits": 2,
-        "lines": 144,
+        "commits": 1,
+        "lines": 72,
         "path": "scripts/repin_test_count.sh"
       },
       {
-        "commits": 2,
-        "lines": 90,
+        "commits": 1,
+        "lines": 45,
         "path": "scripts/run_mutmut.sh"
       },
       {
@@ -3045,23 +3047,23 @@
         "path": "scripts/runpod/pod.sh"
       },
       {
-        "commits": 2,
-        "lines": 320,
+        "commits": 1,
+        "lines": 160,
         "path": "scripts/train_perfect_pairs.py"
       },
       {
-        "commits": 2,
-        "lines": 66,
+        "commits": 1,
+        "lines": 33,
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 9,
-        "lines": 20808,
+        "commits": 7,
+        "lines": 13392,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 7,
-        "lines": 72,
+        "commits": 5,
+        "lines": 40,
         "path": "site/package.json"
       },
       {
@@ -3100,63 +3102,63 @@
         "path": "site/src/assets/web-ui/training.png"
       },
       {
-        "commits": 2,
-        "lines": 14,
+        "commits": 1,
+        "lines": 7,
         "path": "site/src/content.config.ts"
       },
       {
-        "commits": 5,
-        "lines": 340,
+        "commits": 4,
+        "lines": 173,
         "path": "site/src/content/docs/handbook/beginners.md"
       },
       {
-        "commits": 15,
-        "lines": 1102,
+        "commits": 12,
+        "lines": 614,
         "path": "site/src/content/docs/handbook/cli-reference.md"
       },
       {
-        "commits": 14,
-        "lines": 388,
+        "commits": 13,
+        "lines": 213,
         "path": "site/src/content/docs/handbook/env-vars.md"
       },
       {
-        "commits": 11,
-        "lines": 252,
+        "commits": 8,
+        "lines": 129,
         "path": "site/src/content/docs/handbook/error-codes.md"
       },
       {
-        "commits": 10,
-        "lines": 626,
+        "commits": 8,
+        "lines": 506,
         "path": "site/src/content/docs/handbook/estimate-vram.md"
       },
       {
-        "commits": 4,
-        "lines": 297,
+        "commits": 3,
+        "lines": 169,
         "path": "site/src/content/docs/handbook/export.md"
       },
       {
-        "commits": 7,
-        "lines": 629,
+        "commits": 4,
+        "lines": 323,
         "path": "site/src/content/docs/handbook/full-fine-tuning.md"
       },
       {
-        "commits": 10,
-        "lines": 328,
+        "commits": 9,
+        "lines": 175,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
-        "commits": 3,
-        "lines": 59,
+        "commits": 2,
+        "lines": 30,
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
-        "commits": 4,
-        "lines": 810,
+        "commits": 3,
+        "lines": 411,
         "path": "site/src/content/docs/handbook/migrations.md"
       },
       {
-        "commits": 2,
-        "lines": 252,
+        "commits": 1,
+        "lines": 126,
         "path": "site/src/content/docs/handbook/preference-tuning.md"
       },
       {
@@ -3165,33 +3167,33 @@
         "path": "site/src/content/docs/handbook/privacy.md"
       },
       {
-        "commits": 5,
-        "lines": 732,
+        "commits": 4,
+        "lines": 370,
         "path": "site/src/content/docs/handbook/recipes.md"
       },
       {
-        "commits": 5,
-        "lines": 488,
+        "commits": 4,
+        "lines": 249,
         "path": "site/src/content/docs/handbook/reference.md"
       },
       {
-        "commits": 6,
-        "lines": 333,
+        "commits": 5,
+        "lines": 193,
         "path": "site/src/content/docs/handbook/security.md"
       },
       {
-        "commits": 4,
-        "lines": 346,
+        "commits": 3,
+        "lines": 183,
         "path": "site/src/content/docs/handbook/training.md"
       },
       {
-        "commits": 2,
-        "lines": 290,
+        "commits": 1,
+        "lines": 145,
         "path": "site/src/content/docs/handbook/troubleshooting-cuda.md"
       },
       {
-        "commits": 7,
-        "lines": 411,
+        "commits": 6,
+        "lines": 235,
         "path": "site/src/content/docs/handbook/troubleshooting.md"
       },
       {
@@ -3200,73 +3202,73 @@
         "path": "site/src/content/docs/handbook/web-ui.md"
       },
       {
-        "commits": 2,
-        "lines": 132,
+        "commits": 1,
+        "lines": 66,
         "path": "site/src/pages/404.astro"
       },
       {
-        "commits": 3,
-        "lines": 107,
+        "commits": 2,
+        "lines": 74,
         "path": "site/src/pages/index.astro"
       },
       {
-        "commits": 6,
-        "lines": 284,
+        "commits": 5,
+        "lines": 151,
         "path": "site/src/site-config.ts"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 1,
+        "lines": 3,
         "path": "site/src/styles/global.css"
       },
       {
-        "commits": 2,
-        "lines": 34,
+        "commits": 1,
+        "lines": 17,
         "path": "site/src/styles/starlight-custom.css"
       },
       {
-        "commits": 2,
-        "lines": 10,
+        "commits": 1,
+        "lines": 5,
         "path": "site/tsconfig.json"
       },
       {
-        "commits": 3,
-        "lines": 1673,
+        "commits": 2,
+        "lines": 839,
         "path": "tests/COVERAGE_ROADMAP.md"
       },
       {
-        "commits": 2,
-        "lines": 1100,
+        "commits": 1,
+        "lines": 550,
         "path": "tests/EVENT_HANDLER_ROADMAP.md"
       },
       {
-        "commits": 3,
-        "lines": 720,
+        "commits": 2,
+        "lines": 361,
         "path": "tests/README.md"
       },
       {
-        "commits": 2,
-        "lines": 2,
+        "commits": 1,
+        "lines": 1,
         "path": "tests/__init__.py"
       },
       {
-        "commits": 6,
-        "lines": 1846,
+        "commits": 5,
+        "lines": 956,
         "path": "tests/conftest.py"
       },
       {
-        "commits": 3,
-        "lines": 87,
+        "commits": 2,
+        "lines": 45,
         "path": "tests/helpers/__init__.py"
       },
       {
-        "commits": 2,
-        "lines": 400,
+        "commits": 1,
+        "lines": 200,
         "path": "tests/helpers/asgi.py"
       },
       {
-        "commits": 2,
-        "lines": 612,
+        "commits": 1,
+        "lines": 306,
         "path": "tests/helpers/callbacks.py"
       },
       {
@@ -3290,23 +3292,23 @@
         "path": "tests/helpers/ui_auth.py"
       },
       {
-        "commits": 2,
-        "lines": 320,
+        "commits": 1,
+        "lines": 160,
         "path": "tests/helpers/ws.py"
       },
       {
-        "commits": 2,
-        "lines": 480,
+        "commits": 1,
+        "lines": 240,
         "path": "tests/test_auth_badge.py"
       },
       {
-        "commits": 3,
-        "lines": 1846,
+        "commits": 2,
+        "lines": 925,
         "path": "tests/test_auth_middleware.py"
       },
       {
-        "commits": 3,
-        "lines": 1172,
+        "commits": 2,
+        "lines": 594,
         "path": "tests/test_auth_middleware_fuzz.py"
       },
       {
@@ -3325,13 +3327,18 @@
         "path": "tests/test_block_engine_trainer.py"
       },
       {
-        "commits": 4,
-        "lines": 699,
+        "commits": 5,
+        "lines": 924,
         "path": "tests/test_build_msix.py"
       },
       {
-        "commits": 2,
-        "lines": 3120,
+        "commits": 1,
+        "lines": 156,
+        "path": "tests/test_build_ui_frontend.py"
+      },
+      {
+        "commits": 1,
+        "lines": 1560,
         "path": "tests/test_callback_integration.py"
       },
       {
@@ -3345,13 +3352,13 @@
         "path": "tests/test_chat_template_guard.py"
       },
       {
-        "commits": 2,
-        "lines": 1466,
+        "commits": 1,
+        "lines": 733,
         "path": "tests/test_check_doc_drift.py"
       },
       {
-        "commits": 2,
-        "lines": 4424,
+        "commits": 1,
+        "lines": 2212,
         "path": "tests/test_checkpoints.py"
       },
       {
@@ -3365,13 +3372,13 @@
         "path": "tests/test_checkpoints_cov_manager.py"
       },
       {
-        "commits": 6,
-        "lines": 6014,
+        "commits": 5,
+        "lines": 3070,
         "path": "tests/test_cli.py"
       },
       {
-        "commits": 2,
-        "lines": 574,
+        "commits": 1,
+        "lines": 287,
         "path": "tests/test_cli_banner.py"
       },
       {
@@ -3445,13 +3452,13 @@
         "path": "tests/test_cli_cov_validators.py"
       },
       {
-        "commits": 2,
-        "lines": 2446,
+        "commits": 1,
+        "lines": 1223,
         "path": "tests/test_cli_data_eval.py"
       },
       {
-        "commits": 4,
-        "lines": 4542,
+        "commits": 3,
+        "lines": 2317,
         "path": "tests/test_cli_extended.py"
       },
       {
@@ -3475,8 +3482,8 @@
         "path": "tests/test_colab.py"
       },
       {
-        "commits": 4,
-        "lines": 3768,
+        "commits": 3,
+        "lines": 1886,
         "path": "tests/test_config.py"
       },
       {
@@ -3490,8 +3497,8 @@
         "path": "tests/test_config_env_fallback.py"
       },
       {
-        "commits": 4,
-        "lines": 1406,
+        "commits": 3,
+        "lines": 705,
         "path": "tests/test_config_extended.py"
       },
       {
@@ -3500,8 +3507,8 @@
         "path": "tests/test_container_ui.py"
       },
       {
-        "commits": 2,
-        "lines": 1014,
+        "commits": 1,
+        "lines": 507,
         "path": "tests/test_crash_robustness.py"
       },
       {
@@ -3510,13 +3517,13 @@
         "path": "tests/test_dataset_prep.py"
       },
       {
-        "commits": 2,
-        "lines": 1326,
+        "commits": 1,
+        "lines": 663,
         "path": "tests/test_dataset_report.py"
       },
       {
-        "commits": 2,
-        "lines": 7748,
+        "commits": 1,
+        "lines": 3874,
         "path": "tests/test_datasets.py"
       },
       {
@@ -3535,18 +3542,18 @@
         "path": "tests/test_datasets_cov_regression.py"
       },
       {
-        "commits": 2,
-        "lines": 1462,
+        "commits": 1,
+        "lines": 731,
         "path": "tests/test_datasets_extended.py"
       },
       {
-        "commits": 2,
-        "lines": 390,
+        "commits": 1,
+        "lines": 195,
         "path": "tests/test_doc_drift.py"
       },
       {
-        "commits": 3,
-        "lines": 979,
+        "commits": 2,
+        "lines": 492,
         "path": "tests/test_e2e_chain.py"
       },
       {
@@ -3555,18 +3562,18 @@
         "path": "tests/test_efficient_sdpa.py"
       },
       {
-        "commits": 4,
-        "lines": 810,
+        "commits": 2,
+        "lines": 362,
         "path": "tests/test_envelope_v17.py"
       },
       {
-        "commits": 2,
-        "lines": 400,
+        "commits": 1,
+        "lines": 200,
         "path": "tests/test_error_codes_catalog.py"
       },
       {
-        "commits": 2,
-        "lines": 1884,
+        "commits": 1,
+        "lines": 942,
         "path": "tests/test_eval.py"
       },
       {
@@ -3575,13 +3582,13 @@
         "path": "tests/test_eval_cov_extra.py"
       },
       {
-        "commits": 2,
-        "lines": 692,
+        "commits": 1,
+        "lines": 346,
         "path": "tests/test_eval_gate_roundtrip.py"
       },
       {
-        "commits": 4,
-        "lines": 1132,
+        "commits": 3,
+        "lines": 571,
         "path": "tests/test_eval_metrics.py"
       },
       {
@@ -3590,13 +3597,13 @@
         "path": "tests/test_eval_pass_rate_isolation.py"
       },
       {
-        "commits": 2,
-        "lines": 3194,
+        "commits": 1,
+        "lines": 1597,
         "path": "tests/test_event_handlers.py"
       },
       {
-        "commits": 2,
-        "lines": 2276,
+        "commits": 1,
+        "lines": 1138,
         "path": "tests/test_exceptions.py"
       },
       {
@@ -3605,8 +3612,8 @@
         "path": "tests/test_exceptions_cov_extra.py"
       },
       {
-        "commits": 6,
-        "lines": 5437,
+        "commits": 5,
+        "lines": 2974,
         "path": "tests/test_export.py"
       },
       {
@@ -3630,8 +3637,8 @@
         "path": "tests/test_export_cov_regression.py"
       },
       {
-        "commits": 2,
-        "lines": 1480,
+        "commits": 1,
+        "lines": 740,
         "path": "tests/test_feature_flags.py"
       },
       {
@@ -3645,13 +3652,13 @@
         "path": "tests/test_feature_flags_cov_extra.py"
       },
       {
-        "commits": 2,
-        "lines": 1264,
+        "commits": 1,
+        "lines": 632,
         "path": "tests/test_fp8.py"
       },
       {
-        "commits": 3,
-        "lines": 768,
+        "commits": 2,
+        "lines": 388,
         "path": "tests/test_fp8_smoke.py"
       },
       {
@@ -3665,8 +3672,8 @@
         "path": "tests/test_full_ft_optimizer_windows.py"
       },
       {
-        "commits": 3,
-        "lines": 744,
+        "commits": 2,
+        "lines": 378,
         "path": "tests/test_fuzz_checkpoints.py"
       },
       {
@@ -3680,8 +3687,8 @@
         "path": "tests/test_golden_path_smoke.py"
       },
       {
-        "commits": 2,
-        "lines": 1864,
+        "commits": 1,
+        "lines": 932,
         "path": "tests/test_gpu_safety.py"
       },
       {
@@ -3690,13 +3697,13 @@
         "path": "tests/test_gpu_safety_cov_nvml.py"
       },
       {
-        "commits": 3,
-        "lines": 361,
+        "commits": 2,
+        "lines": 189,
         "path": "tests/test_host_gate.py"
       },
       {
-        "commits": 2,
-        "lines": 1040,
+        "commits": 1,
+        "lines": 520,
         "path": "tests/test_hypothesis_slao.py"
       },
       {
@@ -3705,43 +3712,43 @@
         "path": "tests/test_init_cov_extra.py"
       },
       {
-        "commits": 3,
-        "lines": 1219,
+        "commits": 2,
+        "lines": 616,
         "path": "tests/test_init_imports.py"
       },
       {
-        "commits": 3,
-        "lines": 1521,
+        "commits": 2,
+        "lines": 764,
         "path": "tests/test_integration.py"
       },
       {
-        "commits": 4,
-        "lines": 458,
+        "commits": 3,
+        "lines": 234,
         "path": "tests/test_kto_smoke.py"
       },
       {
-        "commits": 4,
-        "lines": 1742,
+        "commits": 3,
+        "lines": 892,
         "path": "tests/test_logging_config.py"
       },
       {
-        "commits": 2,
-        "lines": 304,
+        "commits": 1,
+        "lines": 152,
         "path": "tests/test_main_entry.py"
       },
       {
-        "commits": 3,
-        "lines": 1395,
+        "commits": 2,
+        "lines": 701,
         "path": "tests/test_mlx_backend.py"
       },
       {
-        "commits": 2,
-        "lines": 530,
+        "commits": 1,
+        "lines": 265,
         "path": "tests/test_mlx_smoke.py"
       },
       {
-        "commits": 2,
-        "lines": 1542,
+        "commits": 1,
+        "lines": 771,
         "path": "tests/test_model_card.py"
       },
       {
@@ -3750,8 +3757,8 @@
         "path": "tests/test_model_card_cov_extra.py"
       },
       {
-        "commits": 2,
-        "lines": 10088,
+        "commits": 1,
+        "lines": 5044,
         "path": "tests/test_multi_run.py"
       },
       {
@@ -3800,8 +3807,8 @@
         "path": "tests/test_multi_run_cov_support.py"
       },
       {
-        "commits": 2,
-        "lines": 1276,
+        "commits": 1,
+        "lines": 638,
         "path": "tests/test_multi_run_extended.py"
       },
       {
@@ -3820,13 +3827,13 @@
         "path": "tests/test_offload_fit.py"
       },
       {
-        "commits": 3,
-        "lines": 1565,
+        "commits": 2,
+        "lines": 826,
         "path": "tests/test_orpo.py"
       },
       {
-        "commits": 3,
-        "lines": 566,
+        "commits": 2,
+        "lines": 287,
         "path": "tests/test_orpo_smoke.py"
       },
       {
@@ -3835,13 +3842,13 @@
         "path": "tests/test_qlora_presets_smoke.py"
       },
       {
-        "commits": 3,
-        "lines": 1627,
+        "commits": 2,
+        "lines": 884,
         "path": "tests/test_rate_limit_middleware.py"
       },
       {
-        "commits": 2,
-        "lines": 906,
+        "commits": 1,
+        "lines": 453,
         "path": "tests/test_reasoning.py"
       },
       {
@@ -3860,13 +3867,13 @@
         "path": "tests/test_report_to_wandb_gate.py"
       },
       {
-        "commits": 2,
-        "lines": 1108,
+        "commits": 1,
+        "lines": 554,
         "path": "tests/test_request_logging_middleware.py"
       },
       {
-        "commits": 3,
-        "lines": 1426,
+        "commits": 2,
+        "lines": 717,
         "path": "tests/test_runs_command.py"
       },
       {
@@ -3875,28 +3882,28 @@
         "path": "tests/test_save_preserves_output.py"
       },
       {
-        "commits": 2,
-        "lines": 1048,
+        "commits": 1,
+        "lines": 524,
         "path": "tests/test_security.py"
       },
       {
-        "commits": 3,
-        "lines": 1815,
+        "commits": 2,
+        "lines": 912,
         "path": "tests/test_security_advanced.py"
       },
       {
-        "commits": 3,
-        "lines": 1016,
+        "commits": 2,
+        "lines": 509,
         "path": "tests/test_security_headers_middleware.py"
       },
       {
-        "commits": 4,
-        "lines": 476,
+        "commits": 3,
+        "lines": 243,
         "path": "tests/test_simpo_smoke.py"
       },
       {
-        "commits": 2,
-        "lines": 3664,
+        "commits": 1,
+        "lines": 1832,
         "path": "tests/test_slao.py"
       },
       {
@@ -3910,8 +3917,8 @@
         "path": "tests/test_slao_cov_strategies.py"
       },
       {
-        "commits": 9,
-        "lines": 8659,
+        "commits": 8,
+        "lines": 4441,
         "path": "tests/test_trainer.py"
       },
       {
@@ -3950,8 +3957,8 @@
         "path": "tests/test_trainer_cov_train.py"
       },
       {
-        "commits": 4,
-        "lines": 1901,
+        "commits": 3,
+        "lines": 1043,
         "path": "tests/test_trainer_simpo_kto.py"
       },
       {
@@ -4100,8 +4107,8 @@
         "path": "tests/test_ui_sandbox_mediums.py"
       },
       {
-        "commits": 3,
-        "lines": 2985,
+        "commits": 2,
+        "lines": 1507,
         "path": "tests/test_ui_security.py"
       },
       {
@@ -4110,8 +4117,8 @@
         "path": "tests/test_ui_small_things.py"
       },
       {
-        "commits": 9,
-        "lines": 6361,
+        "commits": 8,
+        "lines": 3544,
         "path": "tests/test_ui_states.py"
       },
       {
@@ -4145,8 +4152,8 @@
         "path": "tests/test_unsloth_auto_install.py"
       },
       {
-        "commits": 2,
-        "lines": 556,
+        "commits": 1,
+        "lines": 278,
         "path": "tests/test_validators.py"
       },
       {
@@ -4170,33 +4177,38 @@
         "path": "tests/test_vram_calibration_safety.py"
       },
       {
-        "commits": 2,
-        "lines": 3410,
+        "commits": 1,
+        "lines": 542,
+        "path": "tests/test_vram_physical_bounds.py"
+      },
+      {
+        "commits": 1,
+        "lines": 1705,
         "path": "tests/test_wave6b_cli_features.py"
       },
       {
-        "commits": 6,
-        "lines": 1905,
+        "commits": 3,
+        "lines": 954,
         "path": "tests/test_wave6b_features.py"
       },
       {
-        "commits": 3,
-        "lines": 1959,
+        "commits": 2,
+        "lines": 983,
         "path": "tests/test_wave6b_flags.py"
       },
       {
-        "commits": 2,
-        "lines": 1152,
+        "commits": 1,
+        "lines": 576,
         "path": "tests/test_windows_compat.py"
       },
       {
-        "commits": 32,
-        "lines": 26958,
+        "commits": 27,
+        "lines": 10983,
         "path": "uv.lock"
       },
       {
-        "commits": 2,
-        "lines": 200,
+        "commits": 1,
+        "lines": 100,
         "path": "verify.sh"
       }
     ]
@@ -4205,9 +4217,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-15T00:58:35.982Z",
+  "generatedAt": "2026-12-21T14:37:57.011Z",
   "generatedFrom": {
-    "commit": "750166934af3cc904e42f25ba8be93e63bfc1e1d"
+    "commit": "1c142eb427f204b9390e3ee87535042cc470e658"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -4221,148 +4233,148 @@
     {
       "a": "README.es.md",
       "b": "README.fr.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.es.md",
       "b": "README.hi.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.es.md",
       "b": "README.it.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.es.md",
       "b": "README.ja.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.es.md",
       "b": "README.pt-BR.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.es.md",
       "b": "README.zh.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.fr.md",
       "b": "README.hi.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.fr.md",
       "b": "README.it.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.fr.md",
       "b": "README.ja.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.fr.md",
       "b": "README.pt-BR.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.fr.md",
       "b": "README.zh.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.hi.md",
       "b": "README.it.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.hi.md",
       "b": "README.ja.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.hi.md",
       "b": "README.pt-BR.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.hi.md",
       "b": "README.zh.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.it.md",
       "b": "README.ja.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.it.md",
       "b": "README.pt-BR.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.it.md",
       "b": "README.zh.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.ja.md",
       "b": "README.pt-BR.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.ja.md",
       "b": "README.zh.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
       "a": "README.pt-BR.md",
       "b": "README.zh.md",
-      "either": 6,
-      "shared": 6,
+      "either": 5,
+      "shared": 5,
       "strength": 1
     },
     {
@@ -4408,31 +4420,38 @@
       "strength": 1
     },
     {
-      "a": "backpropagate/exceptions.py",
-      "b": "site/src/content/docs/handbook/error-codes.md",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
-    },
-    {
       "a": "package.json",
       "b": "pyproject.toml",
-      "either": 20,
-      "shared": 11,
-      "strength": 0.55
+      "either": 18,
+      "shared": 10,
+      "strength": 0.555556
     },
     {
       "a": "pyproject.toml",
       "b": "uv.lock",
-      "either": 32,
+      "either": 27,
       "shared": 16,
-      "strength": 0.5
+      "strength": 0.592593
+    },
+    {
+      "a": "scripts/build_msix.py",
+      "b": "tests/test_build_msix.py",
+      "either": 6,
+      "shared": 5,
+      "strength": 0.833333
     },
     {
       "a": "scripts/doc-drift-allow.toml",
       "b": "tests/test_ui_cov_pages.py",
       "either": 12,
       "shared": 6,
+      "strength": 0.5
+    },
+    {
+      "a": "site/src/content/docs/handbook/error-codes.md",
+      "b": "site/src/content/docs/handbook/troubleshooting.md",
+      "either": 8,
+      "shared": 4,
       "strength": 0.5
     },
     {
@@ -4460,16 +4479,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-11T14:02:17-05:00",
-    "inScopeFiles": 792,
+    "headDate": "2026-12-16T20:48:05-05:00",
+    "inScopeFiles": 795,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 124,
+    "qualifyingCommits": 118,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-14T19:02:17.000Z",
+    "since": "2026-06-20T01:48:05.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

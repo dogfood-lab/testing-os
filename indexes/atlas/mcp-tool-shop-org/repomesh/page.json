@@ -134,16 +134,16 @@
     "fileCounts": {
       "added": 2,
       "assigned": 0,
-      "changed": 6,
+      "changed": 8,
       "moved": 0,
-      "parts": 4,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-10; 2 files added and 6 changed content.",
+        "sentence": "Nothing structural changed since 2026-12-10; 2 files added and 8 changed content.",
         "subjects": []
       }
     ],
@@ -153,59 +153,12 @@
     },
     "unchanged": true
   },
-  "changesTogether": [
-    {
-      "a": "ledger/scripts/validate-ledger.mjs",
-      "b": "packages/repomesh-cli/src/verify/verify-release.mjs",
-      "either": 6,
-      "partLabels": [
-        "ledger",
-        "repomesh-cli"
-      ],
-      "parts": [
-        "ledger",
-        "repomesh-cli"
-      ],
-      "relation": "a-imports-b",
-      "shared": 4
-    },
-    {
-      "a": "ledger/scripts/validate-ledger.mjs",
-      "b": "registry/scripts/build-trust.mjs",
-      "either": 6,
-      "partLabels": [
-        "ledger",
-        "registry"
-      ],
-      "parts": [
-        "ledger",
-        "registry"
-      ],
-      "relation": "both",
-      "shared": 4
-    },
-    {
-      "a": "packages/repomesh-cli/src/verify/verify-release.mjs",
-      "b": "registry/scripts/build-trust.mjs",
-      "either": 6,
-      "partLabels": [
-        "repomesh-cli",
-        "registry"
-      ],
-      "parts": [
-        "repomesh-cli",
-        "registry"
-      ],
-      "relation": "none",
-      "shared": 4
-    }
-  ],
+  "changesTogether": [],
   "changesTogetherNote": [
-    "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "ca0240566858e05fb7fea5cedc853f87ac08e176",
+  "commit": "3067898461893db91b4198cc86690472e68b15ea",
   "defaultBranch": "main",
   "derived": "18 parts, mostly JavaScript (195 files), CSS (3), TypeScript (2), Astro (1) and shell (1). Work enters through 12 doors; the busiest is ledger-ci, which reaches 11 parts. It publishes @mcptoolshop/repomesh to npm and a container image. It deploys a site to GitHub Pages. People run repomesh. People import @mcptoolshop/repomesh. Other repositories use the RepoMesh verify-release action.",
   "doors": [
@@ -1100,7 +1053,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-15T01:09:52.195Z",
+  "generatedAt": "2026-12-21T14:49:02.826Z",
   "limits": [
     "108 imports could not be resolved: `attestor/tests/emit-key-event.test.mjs` imports a path built at run time, twice; `packages/repomesh-cli/tests/anchor-leaf-window.test.mjs` imports a path built at run time; `packages/repomesh-cli/tests/anchor-prev-chain.test.mjs` imports a path built at run time, twice; and 103 more.",
     "1 write and 3 reads use paths built at run time and are not named here.",

@@ -120,9 +120,9 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 12,
       "assigned": 0,
-      "changed": 7,
+      "changed": 9,
       "moved": 0,
       "parts": 4,
       "removed": 0,
@@ -131,7 +131,7 @@
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-10; 4 files added and 7 changed content.",
+        "sentence": "Nothing structural changed since 2026-12-10; 12 files added and 9 changed content.",
         "subjects": []
       }
     ],
@@ -175,10 +175,10 @@
   ],
   "changesTogetherNote": [
     "2 files changed together with their own tests, as expected.",
-    "Window: 180 days; a pair counts from 10 shared commits, since 45 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do."
+    "Window: 180 days; a pair counts from 10 shared commits, since 40 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do."
   ],
   "changesTogetherWithTests": 2,
-  "commit": "385b4336a9520e6257a0c686e9a68d3ebd3b0448",
+  "commit": "24eaec59540ffdd64bef9af48d9b009808b70449",
   "defaultBranch": "main",
   "derived": "23 parts, mostly JavaScript (1680 files), Python (253), TypeScript (227), Rust (100), GDScript (35), shell (20), HTML (16), C# (10), Astro (9), CSS (5) and PowerShell (2). Work enters through 15 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 12 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.",
   "doors": [
@@ -1453,7 +1453,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-15T00:53:03.617Z",
+  "generatedAt": "2026-12-21T14:32:19.124Z",
   "limits": [
     "4 import sites name declared dependencies that share their names with local modules (datasets, docx and xrpl); they are read as the dependencies, which are not in this repository.",
     "179 imports could not be resolved: `dogfood/scenarios/validate-scenarios.test.mjs` imports `js-yaml`, which is not declared; `fixtures/atlas/build-config/scripts/use.mjs` imports `../dist/index.js`, which a build generates; `fixtures/atlas/build-output/app/use.js` imports `@ws/bundle`, which is not declared; and 176 more.",
@@ -1466,7 +1466,7 @@
     "10 writes and 7 reads go to a temporary directory, not to this repository.",
     "2 writes and 10 reads go to the directory the command is run in (.github/, dogfood/, policy.example.yaml and 2 more places) or a path their caller passes, not to this repository.",
     "2 writes and 3 reads go to a temporary directory or a path their caller passes, not to this repository.",
-    "44 commands are built at run time and not followed, 31 of them in tests.",
+    "46 commands are built at run time and not followed, 33 of them in tests.",
     "Readers marked (found by text) come from scanning unparsed files.",
     "Release runs or checks 808 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 808.",
     "CI runs or checks 804 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 804."

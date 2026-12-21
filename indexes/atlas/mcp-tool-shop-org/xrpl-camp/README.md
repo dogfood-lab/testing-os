@@ -1,6 +1,6 @@
 # xrpl-camp: how it works
 
-Mapped at 2026-12-15 from commit df4f375 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit df4f375 by Atlas 1.29.0.
 
 ## What this is
 

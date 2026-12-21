@@ -52,7 +52,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "342aedf8856eee85876641345adb5f650df99e94fb1512cd8913737bb282e5be",
+          "hash": "7919f0789996bc947b7fa987c6abe524ea4de8234a0ca5daf434d766ce3e7678",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -2568,7 +2568,7 @@
           "path": ".gitignore"
         },
         {
-          "hash": "ffc92fe45389688e1850703c11224d640acbe7ecf013f52ae251b26b209f5f02",
+          "hash": "1f0f56d7f02602c80d324cb7921c72e7b8c59f730b128d875ba86d366a161b80",
           "path": ".npmignore"
         },
         {
@@ -2580,7 +2580,7 @@
           "path": "AUDIT-WORKLIST.md"
         },
         {
-          "hash": "bcdea93d63a9fed9f8c6a6a734aa1baa0cb978a3cfc832cd056a781413623636",
+          "hash": "1287bf35bf38fc64492c4647e91336271a77cd604986db711969b397012dd178",
           "path": "CHANGELOG.md"
         },
         {
@@ -2592,7 +2592,7 @@
           "path": "ENRICHMENT-WORKLIST.md"
         },
         {
-          "hash": "701213b59ceb534b0061700f4d29faceb4d84d2285c3dc3def9ddcad7dad8744",
+          "hash": "8d3a57efc1a46e703ccb62493676004efb48d5e4257cb585f861c617467f25e0",
           "path": "HANDBOOK.md"
         },
         {
@@ -2720,11 +2720,11 @@
           "path": "eslint.config.js"
         },
         {
-          "hash": "646f29a9130995085e15e968a0b6d6e63d93cf77c1a4e98c4bb1fd0b0288c907",
+          "hash": "48774ab7f7e06cc2418b65d3fb7d928d824db7995e60f98327fec5ecbe3108f2",
           "path": "package-lock.json"
         },
         {
-          "hash": "7709ba7ecdb4d10910101753758b51e1d8a7cb2e082d397e39a2770b84470cfe",
+          "hash": "39252497bed1dde8091284480963abcc3027d3f900ab2c3ba70fcd3b79cf0737",
           "path": "package.json"
         },
         {
@@ -2736,7 +2736,7 @@
           "path": "tsconfig.json"
         },
         {
-          "hash": "9affcdb2ae465531729f84785cd1cc1302f2cb06093030d640cbae32c89ba4c9",
+          "hash": "b2a2aed08e31f456abb188e06c7dd2a22cdf4ccf44d0d057ee683524179b3ee0",
           "importNames": [
             {
               "form": "import",
@@ -2744,20 +2744,24 @@
               "names": [
                 {
                   "name": "defineConfig"
+                },
+                {
+                  "name": "UserConfig",
+                  "type": true
                 }
               ],
-              "purl": "pkg:npm/tsup",
-              "specifier": "tsup",
+              "purl": "pkg:npm/tsdown",
+              "specifier": "tsdown",
               "typeOnly": false
             }
           ],
           "packages": [
             {
               "manifest": "package.json",
-              "purl": "pkg:npm/tsup"
+              "purl": "pkg:npm/tsdown"
             }
           ],
-          "path": "tsup.config.ts"
+          "path": "tsdown.config.ts"
         },
         {
           "hash": "efaeb4d35482d53596ac9841861c224aa0fc64d5980676c2cca6878f24e4b4f8",
@@ -5983,6 +5987,37 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "425335ca380e854bbfda8eb866f65033055b51d3a7c9fee673ed03b1303f9327",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "test/build-output.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "c571689ff537b5732e7cbda72a762297143ffb3de78497144d965a13ff76ee53",
           "importNames": [
             {
@@ -8155,11 +8190,52 @@
           "programs": [
             "npm"
           ],
-          "step": "9"
+          "step": "10"
+        },
+        {
+          "dir": "",
+          "job": "build-and-test",
+          "programs": [
+            "npm"
+          ],
+          "step": "11"
         }
       ],
       "elsewhere": [],
       "file": ".github/workflows/ci.yml",
+      "findings": [
+        {
+          "job": "build-and-test",
+          "legs": 2,
+          "lines": [
+            {
+              "file": ".github/workflows/ci.yml",
+              "line": 86
+            },
+            {
+              "file": ".github/workflows/ci.yml",
+              "line": 94
+            },
+            {
+              "file": "package-lock.json",
+              "line": 4114
+            }
+          ],
+          "package": "tsdown",
+          "pinnedBy": {
+            "step": "9",
+            "version": "${{ matrix.node-version }}"
+          },
+          "pins": [
+            "20"
+          ],
+          "requires": "^22.18.0 || ^24.11.0 || >=26.0.0",
+          "rule": "D1",
+          "step": "11",
+          "tool": "tsdown",
+          "version": "0.23.10"
+        }
+      ],
       "jobs": [
         {
           "basis": "declared",
@@ -8180,6 +8256,17 @@
             {
               "ranges": [
                 {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "22"
+            },
+            {
+              "ranges": [
+                {
                   "from": "20",
                   "range": ">=20.0.0 <21.0.0-0"
                 },
@@ -8188,7 +8275,7 @@
                   "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
-              "step": "1",
+              "step": "9",
               "uses": "actions/setup-node",
               "version": "${{ matrix.node-version }}"
             }
@@ -8233,7 +8320,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 51
+          "files": 52
         }
       ],
       "readers": [],
@@ -8252,24 +8339,6 @@
           "via": "eslint eslint.config.js"
         },
         {
-          "built": true,
-          "job": "build-and-test",
-          "path": "src/cli.ts",
-          "runKind": "executes"
-        },
-        {
-          "built": true,
-          "job": "build-and-test",
-          "path": "src/index.ts",
-          "runKind": "executes"
-        },
-        {
-          "built": true,
-          "job": "build-and-test",
-          "path": "src/mcp/server.ts",
-          "runKind": "executes"
-        },
-        {
           "directory": true,
           "job": "build-and-test",
           "matched": true,
@@ -8278,7 +8347,7 @@
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 6,
+      "runsCount": 3,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -8295,11 +8364,11 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 51,
+          "files": 52,
           "job": "build-and-test",
           "junit": true,
           "runner": "vitest",
-          "step": "9",
+          "step": "11",
           "through": [
             "npm test"
           ]
@@ -8328,7 +8397,7 @@
             "src/**",
             "test/**",
             "tsconfig.json",
-            "tsup.config.ts",
+            "tsdown.config.ts",
             "vitest.config.ts"
           ]
         },
@@ -8834,7 +8903,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 51
+          "files": 52
         }
       ],
       "readers": [],
@@ -8873,57 +8942,6 @@
           "via": "eslint eslint.config.js"
         },
         {
-          "built": true,
-          "job": "stage-draft",
-          "path": "src/cli.ts",
-          "runKind": "executes",
-          "when": {
-            "inputs": {
-              "dry_run": false
-            }
-          }
-        },
-        {
-          "built": true,
-          "job": "verify",
-          "path": "src/cli.ts",
-          "runKind": "executes"
-        },
-        {
-          "built": true,
-          "job": "stage-draft",
-          "path": "src/index.ts",
-          "runKind": "executes",
-          "when": {
-            "inputs": {
-              "dry_run": false
-            }
-          }
-        },
-        {
-          "built": true,
-          "job": "verify",
-          "path": "src/index.ts",
-          "runKind": "executes"
-        },
-        {
-          "built": true,
-          "job": "stage-draft",
-          "path": "src/mcp/server.ts",
-          "runKind": "executes",
-          "when": {
-            "inputs": {
-              "dry_run": false
-            }
-          }
-        },
-        {
-          "built": true,
-          "job": "verify",
-          "path": "src/mcp/server.ts",
-          "runKind": "executes"
-        },
-        {
           "directory": true,
           "job": "verify",
           "matched": true,
@@ -8932,7 +8950,7 @@
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 8,
+      "runsCount": 5,
       "secrets": [],
       "sends": {
         "assets": [
@@ -8952,7 +8970,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 51,
+          "files": 52,
           "job": "verify",
           "runner": "vitest",
           "step": "Verify (build + typecheck + lint + test + scripts)",
@@ -9157,8 +9175,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "9a9eea6feb2b8650d359abad2219c8eef92283d8",
-    "tracked": 784
+    "commit": "3583669c2ad5845470e5c38a2032af414ff8322d",
+    "tracked": 785
   },
   "landings": [
     {
@@ -9411,6 +9429,12 @@
           "confidence": "weak"
         },
         {
+          "by": "test/build-output.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "test/version.test.ts",
           "call": "readFileSync",
           "confidence": "ast",
@@ -9466,7 +9490,7 @@
     {
       "readers": [
         {
-          "by": "tsup.config.ts",
+          "by": "tsdown.config.ts",
           "call": "literal",
           "confidence": "ast"
         }
@@ -9502,6 +9526,12 @@
           "by": "src/db/init.ts",
           "call": "readFileSync",
           "confidence": "ast"
+        },
+        {
+          "by": "test/build-output.test.ts",
+          "call": "readdirSync",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "src/db",
@@ -9526,7 +9556,7 @@
     {
       "readers": [
         {
-          "by": "tsup.config.ts",
+          "by": "tsdown.config.ts",
           "call": "literal",
           "confidence": "ast"
         }
@@ -9558,7 +9588,7 @@
           "confidence": "ast"
         },
         {
-          "by": "tsup.config.ts",
+          "by": "tsdown.config.ts",
           "call": "literal",
           "confidence": "ast"
         }
@@ -9641,7 +9671,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.2.0"
+      "version": "2.2.1"
     },
     {
       "name": "site",
@@ -9755,10 +9785,10 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "package.json",
-      "name": "tsup",
-      "purl": "pkg:npm/tsup",
-      "range": "^8.0.0",
-      "version": "8.5.1",
+      "name": "tsdown",
+      "purl": "pkg:npm/tsdown",
+      "range": "^0.23.0",
+      "version": "0.23.10",
       "versionFrom": "package-lock.json"
     },
     {
@@ -9883,11 +9913,11 @@
       "name": "@mcptoolshop/repo-knowledge",
       "purl": "pkg:npm/%40mcptoolshop/repo-knowledge",
       "repository": "https://github.com/mcp-tool-shop-org/repo-knowledge",
-      "version": "2.2.0"
+      "version": "2.2.1"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 58,
+  "testFiles": 59,
   "unassigned": []
 }

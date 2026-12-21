@@ -1,6 +1,6 @@
 # rnd-data: how it works
 
-Mapped at 2026-12-15 from commit 4d85469 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit 49a38c9 by Atlas 1.29.0.
 
 ## What this is
 
@@ -10,7 +10,7 @@ The raw data behind the studio's research: every run's receipts and outputs, wit
 
 ## What changed since 2026-12-10 (786f058)
 
-Nothing structural changed since 2026-12-10; no file changed.
+Nothing structural changed since 2026-12-10; 2 files changed content.
 
 ## What comes in
 

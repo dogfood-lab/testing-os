@@ -1,6 +1,6 @@
 # aspire-si-gates: how it works
 
-Mapped at 2026-12-15 from commit 3996eb3 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit 1e386af by Atlas 1.29.0.
 
 ## What this is
 
@@ -10,7 +10,7 @@ aspire-si-gates is the Stage 1 data gates for role-training sets: one standard-l
 
 ## What changed since 2026-12-08 (988df63)
 
-Nothing structural changed since 2026-12-08; 8 files changed content.
+Nothing structural changed since 2026-12-08; 10 files changed content.
 
 ## What comes in
 

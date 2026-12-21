@@ -68,7 +68,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "59f92c8d788f90d4456fd083da197be94afb325fde41d38d5715d0b6ada39312",
+          "hash": "2a7a48aac0b27f8dff4fdb5e93c479997ab88ceef93c6675adc8112539099392",
           "path": "apps/cockpit/index.html"
         },
         {
@@ -838,67 +838,186 @@
           "path": "apps/cockpit/src/panel-clip.ts"
         },
         {
+          "hash": "a909d6fe0684d1f63c2e0a74ba7b49a57ef6865733fde42cea2ab2cff0e3a7b2",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/compose/human-audio-panel.ts",
+            "apps/cockpit/src/panel.ts",
+            "apps/cockpit/src/panel-clip.ts",
+            "apps/cockpit/src/platform-status.ts"
+          ],
+          "importsFiles": [
+            "apps/cockpit/src/panel-clip.ts",
+            "apps/cockpit/src/panel.ts",
+            "apps/cockpit/src/platform-status.ts",
+            "src/compose/human-audio-panel.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/cockpit/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/cockpit/src/panel.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "exports": [
             "bindPanel",
+            "cancelActiveRun",
             "enterPanelMode",
             "getLastScoreMode",
             "handlePanelKey",
             "leavePanelMode",
+            "ollamaTimeoutMessage",
             "rememberScoreMode"
           ],
           "failurePaths": [
             {
+              "in": "throwIfCancelled",
+              "kind": "throw",
+              "line": 165
+            },
+            {
+              "in": "fetchOllamaChatJson",
+              "kind": "catch",
+              "line": 260
+            },
+            {
+              "in": "fetchOllamaChatJson",
+              "kind": "throw",
+              "line": 262
+            },
+            {
+              "in": "fetchOllamaChatJson",
+              "kind": "throw",
+              "line": 265
+            },
+            {
+              "in": "fetchOllamaChatJson",
+              "kind": "throw",
+              "line": 267
+            },
+            {
               "in": "loadAllRuns",
               "kind": "catch",
-              "line": 169
+              "line": 380
             },
             {
               "in": "saveStoredRun",
               "kind": "catch",
-              "line": 179
+              "line": 390
+            },
+            {
+              "in": "startRun",
+              "kind": "catch",
+              "line": 484
             },
             {
               "in": "realize",
               "kind": "throw",
-              "line": 256
+              "line": 513
             },
             {
               "in": "realize",
               "kind": "throw",
-              "line": 270
+              "line": 527
             },
             {
               "in": "realizeEngine",
               "kind": "catch",
-              "line": 322
+              "line": 577
+            },
+            {
+              "in": "realizeEngine",
+              "kind": "throw",
+              "line": 579
             },
             {
               "in": "prepareCurrentTrial",
               "kind": "catch",
-              "line": 344
+              "line": 605
+            },
+            {
+              "in": "prepareCurrentTrial",
+              "kind": "throw",
+              "line": 607
             },
             {
               "in": "prepareCurrentTrial",
               "kind": "catch",
-              "line": 369
+              "line": 639
+            },
+            {
+              "in": "prepareCurrentTrial",
+              "kind": "throw",
+              "line": 641
+            },
+            {
+              "in": "advanceAfterVote",
+              "kind": "catch",
+              "line": 747
             },
             {
               "in": "refreshJudgeRoster",
               "kind": "catch",
-              "line": 625
+              "line": 937
+            },
+            {
+              "in": "refreshJudgeRoster",
+              "kind": "throw",
+              "line": 938
             },
             {
               "in": "startLlmRun",
               "kind": "catch",
-              "line": 722
+              "line": 1046
             },
             {
               "in": "askJudge",
               "kind": "catch",
-              "line": 757
+              "line": 1089
+            },
+            {
+              "in": "askJudge",
+              "kind": "throw",
+              "line": 1091
+            },
+            {
+              "in": "playDrillDown",
+              "kind": "catch",
+              "line": 1168
             }
           ],
-          "hash": "29233615e132c924730defaf92ba05b5e8c524f99997500b0d827e79274804ea",
+          "hash": "d872bbb3aea6383451728f5ddc974b5385efd594f23533c19e651de9aa997efc",
           "importOrder": [
             "src/compose/human-audio-catalog.ts",
             "src/compose/human-audio-panel.ts",
@@ -911,11 +1030,13 @@
             "src/compose/types.ts",
             "apps/cockpit/src/panel-clip.ts",
             "apps/cockpit/src/salamander-logic.ts",
+            "apps/cockpit/src/platform-status.ts",
             "apps/cockpit/src/salamander-sampler.ts",
             "apps/cockpit/src/synth.ts"
           ],
           "importsFiles": [
             "apps/cockpit/src/panel-clip.ts",
+            "apps/cockpit/src/platform-status.ts",
             "apps/cockpit/src/salamander-logic.ts",
             "apps/cockpit/src/salamander-sampler.ts",
             "apps/cockpit/src/synth.ts",
@@ -991,7 +1112,7 @@
           "path": "apps/cockpit/src/piano-timbre.ts"
         },
         {
-          "hash": "5c281f5ed877ab6e3f8baf50138e5318681a323c7f05b113ad7718dee20b8576",
+          "hash": "e550f585790f0a7c253b8db4250750ee601481278b046596a85235df6645b509",
           "importNames": [
             {
               "form": "import",
@@ -1028,6 +1149,7 @@
           "exports": [
             "isAudioContextBlocked",
             "midiUnavailableStatus",
+            "reviewSaveFailureStatus",
             "storageSaveFailureStatus",
             "writeStorageItem"
           ],
@@ -1035,10 +1157,10 @@
             {
               "in": "writeStorageItem",
               "kind": "catch",
-              "line": 26
+              "line": 30
             }
           ],
-          "hash": "bc396113700faa01eb0167d02cc6f62eaad65789d7195e0664b640d75cfb33b9",
+          "hash": "0c771416f44611ec7b48e420e17010a659fcb0fbcee52cf475e2ffb5a14fb9a0",
           "path": "apps/cockpit/src/platform-status.ts"
         },
         {
@@ -1129,6 +1251,56 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "da10165334454ba4ca91a212491f746b0339c51cf07469a970b53f1187433437",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/vocal/listening-review.ts",
+            "apps/cockpit/src/platform-status.ts",
+            "apps/cockpit/src/review.ts"
+          ],
+          "importsFiles": [
+            "apps/cockpit/src/platform-status.ts",
+            "apps/cockpit/src/review.ts",
+            "src/vocal/listening-review.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/cockpit/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/cockpit/src/review.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "exports": [
             "bindReview",
             "enterReviewMode",
@@ -1140,36 +1312,41 @@
             {
               "in": "loadStore",
               "kind": "catch",
-              "line": 93
+              "line": 115
             },
             {
               "in": "save",
               "kind": "catch",
-              "line": 99
+              "line": 124
             },
             {
               "in": "openUrl",
               "kind": "throw",
-              "line": 147
+              "line": 180
             },
             {
               "in": "openUrl",
               "kind": "catch",
-              "line": 152
+              "line": 185
             },
             {
               "in": "openBundle",
               "kind": "catch",
-              "line": 161
+              "line": 194
             },
             {
               "in": "loadEntry",
               "kind": "catch",
-              "line": 234
+              "line": 267
             }
           ],
-          "hash": "4010e806953fbb5936d9656d677272eb48d5099a8e06cd01ca297664f22d5de6",
+          "hash": "f335204a9ace934de65b23f4c82bc79606f51337d67330a8f9cb854355e355a4",
+          "importOrder": [
+            "src/vocal/listening-review.ts",
+            "apps/cockpit/src/platform-status.ts"
+          ],
           "importsFiles": [
+            "apps/cockpit/src/platform-status.ts",
             "src/vocal/listening-review.ts"
           ],
           "path": "apps/cockpit/src/review.ts"
@@ -1884,6 +2061,7 @@
         {
           "reads": 1,
           "where": [
+            "caller",
             "cwd"
           ],
           "writes": 0
@@ -1894,8 +2072,20 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 17,
-      "unresolvedSites": 0
+      "testedBy": 19,
+      "unresolvedNamed": [
+        {
+          "path": "apps/cockpit/src/panel.test.ts",
+          "specifier": "../index.html?raw",
+          "why": "missing"
+        },
+        {
+          "path": "apps/cockpit/src/review.test.ts",
+          "specifier": "../index.html?raw",
+          "why": "missing"
+        }
+      ],
+      "unresolvedSites": 2
     },
     {
       "dynamicReads": 0,
@@ -6171,6 +6361,10 @@
           "path": "docs/rollout-layer-dispatch.md"
         },
         {
+          "hash": "b20aa908887fa46631e3e04b097196f7fb7a61ae4a8b6ee2af53903b8c3930a1",
+          "path": "docs/soul-vocal-prosody-playbook.md"
+        },
+        {
           "hash": "a75bd546ddccca939845aaeee06497171dd55d4951d4688405129c07cf2405e9",
           "path": "docs/spectrogram-surface-study-2026-09.md"
         },
@@ -9845,7 +10039,7 @@
           "path": "experiments/maker-arc/implied-chord-bass-aware-shifts.json"
         },
         {
-          "hash": "2460db745d23d113afceb056166dac356d0ec59ac76f4b708427c476dee7c020",
+          "hash": "fdd823fa2d7ed50425454e49806b98c044f71e5df62caff050ac5008fdecfba8",
           "path": "experiments/maker-arc/implied-chord-snapshot.json"
         },
         {
@@ -12963,11 +13157,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "e05d97a6a1f651fa85268ac7bb513df3ffa7e3fe8371f3656b95f7bfa0530780",
+          "hash": "aca5a5c279ee43b8a0795f36f75adf954301cbe86c0b13f6a3eac91caeb1b3ed",
           "path": "plugin/.claude-plugin/marketplace.json"
         },
         {
-          "hash": "897632ceb5e2b92fc99ecd737d6c18b8cbe11b2520abe03e42600a883a6db08b",
+          "hash": "c65ca269c7b47552bf37181f8d75091b1f3ab4d0a2a4326b923a27393b3953fa",
           "path": "plugin/.claude-plugin/plugin.json"
         },
         {
@@ -13046,7 +13240,7 @@
           "path": ".polyglot-pins.json"
         },
         {
-          "hash": "f3cd6a7faa8d334ea64d668b64c25487da4a9dfcf85948cf14b817fae1a3bd1a",
+          "hash": "e746a47a44036b6f43931bbe36446fab117febf074038d9d832b48ec1dd5ba5a",
           "path": "CHANGELOG.md"
         },
         {
@@ -13086,7 +13280,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "1df285f572eb16c0c646514e09d05214e100925e19df8a32a1f118b122447b92",
+          "hash": "d20205319cdd7d2f3276befb28ed44ba78c32509763af157b9955e8334dbde45",
           "path": "README.md"
         },
         {
@@ -13138,7 +13332,7 @@
           "path": "logo.svg"
         },
         {
-          "hash": "c9a8f369eff9922741f466196e7b3cc72c47d26af106de8fe075fb7b28adb4af",
+          "hash": "a6992071aa8da2da7570cc6d59b9bf5677c2c504ee7552934737887108cee609",
           "path": "package.json"
         },
         {
@@ -17756,11 +17950,11 @@
           "path": "site/src/content/docs/handbook/browser-cockpit.md"
         },
         {
-          "hash": "85f564887518bc93e88275fd24dc3b3d4caa5922149da58aa0f51e37b2f7532e",
+          "hash": "eba8d63e5e3470d5c8fa3472cdb0c5802d3dcb50b6266a809d33e91e83a6601c",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
-          "hash": "06d75607164a3de96fa1e584079a3ae28584ba6d97ec70014981ad02ba1aa90e",
+          "hash": "acec706bade5bdf44e90c81013f7c528c80883792bc5d6b692f1cf7af78155d1",
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
@@ -17776,7 +17970,7 @@
           "path": "site/src/content/docs/handbook/live-ensemble.md"
         },
         {
-          "hash": "9a19acaa8ed16f89240f9f532d9a4b44dad2d9a42d34e786de3d314925a58adf",
+          "hash": "965d316c8a23763f0cb014ed93e694dcd2e635d9c6104b262caa5756e613cae1",
           "path": "site/src/content/docs/handbook/mcp-tools.md"
         },
         {
@@ -17800,7 +17994,7 @@
           "path": "site/src/content/docs/handbook/troubleshooting.md"
         },
         {
-          "hash": "36f2eee1d17499b61619bf04f8106e0be9829d1c7c69d429dc315f1f0927ab94",
+          "hash": "46c4af4c64afb257d02d1c5b03f5b1a293eaf82433f1d74dd2d2c3707d5a54a3",
           "path": "site/src/content/docs/handbook/vocals.md"
         },
         {
@@ -19269,7 +19463,7 @@
           "path": "src/analysis/root.ts"
         },
         {
-          "hash": "4866b9edccdd46e3ac0d18dc074cd248439f4968c0b4aa8ed28dfd7e33e48ff0",
+          "hash": "0daa947e2048734ac0c0b302cc1d255098ef68c15490e99eda4552da6583f8a0",
           "importNames": [
             {
               "form": "import",
@@ -19308,7 +19502,7 @@
             "majMinClass",
             "parseChordLabel"
           ],
-          "hash": "b079255eecbe7ff152e678ba6e7ca0ec6811eaf5b60d5940c111a3a639f35136",
+          "hash": "e4034f149b091b7127fbc981ac3d18ccd169db2c152018517a79bc82201c6626",
           "path": "src/analysis/symbols.ts"
         },
         {
@@ -20305,7 +20499,7 @@
           "path": "src/audio/fixtures.ts"
         },
         {
-          "hash": "8a99e617d16ddee5353ee7a6500a2b29c9565aa8fb6d40257bdacd447e5ee179",
+          "hash": "da34615273c1d07d2823c15a1b384764f6c401bcbf14e8e81996af819c72c67c",
           "importOrder": [
             "src/audio/fft.ts",
             "src/audio/window.ts",
@@ -20328,7 +20522,8 @@
             "src/audio/tap.ts",
             "src/audio/tap-bus.ts",
             "src/audio/bridge.ts",
-            "src/audio/roster.ts"
+            "src/audio/roster.ts",
+            "src/audio/vocal-critic.ts"
           ],
           "importsFiles": [
             "src/audio/balance.ts",
@@ -20351,6 +20546,7 @@
             "src/audio/tap-bus.ts",
             "src/audio/tap.ts",
             "src/audio/transcribe.ts",
+            "src/audio/vocal-critic.ts",
             "src/audio/wav.ts",
             "src/audio/window.ts"
           ],
@@ -21301,6 +21497,67 @@
             "src/midi/types.ts"
           ],
           "path": "src/audio/transcribe.ts"
+        },
+        {
+          "hash": "0c8c751b160942595e5c59dd0e5a782b1bf9383ea2d1ab130da7f2c2515d19d3",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "src/audio/vocal-critic.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "src/audio/vocal-critic.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "auditVocalGlitches",
+            "auditVocalPerformance",
+            "auditVocalScorePreflight",
+            "computeBackingConsonanceAndMode",
+            "computeFlowAndTimbreTells",
+            "computeUncorrectedPitchTruth",
+            "detectKeyModeFromText",
+            "extractVocalF010ms",
+            "formatVocalCriticReport",
+            "formatVocalPreflightReport",
+            "parseChordPitchClasses",
+            "renderVocalCriticSvg",
+            "scoreFivePillars"
+          ],
+          "hash": "189e2da6c2e7d50f18c52eb0a63ed56dc33609966cd5c71819b91f6862a5c8fe",
+          "importOrder": [
+            "src/audio/stft.ts",
+            "src/audio/pitch.ts"
+          ],
+          "importsFiles": [
+            "src/audio/pitch.ts",
+            "src/audio/stft.ts"
+          ],
+          "path": "src/audio/vocal-critic.ts"
         },
         {
           "hash": "f7f0de3d32079da063aa7ceed069cb7ea216cec953491e0bdc73794e2ed611e1",
@@ -23422,11 +23679,6 @@
             {
               "in": "buildCompassConfig",
               "kind": "throw",
-              "line": 307
-            },
-            {
-              "in": "buildCompassConfig",
-              "kind": "throw",
               "line": 312
             },
             {
@@ -23437,12 +23689,12 @@
             {
               "in": "buildCompassConfig",
               "kind": "throw",
-              "line": 321
+              "line": 322
             },
             {
               "in": "buildCompassConfig",
               "kind": "throw",
-              "line": 327
+              "line": 326
             },
             {
               "in": "buildCompassConfig",
@@ -23450,9 +23702,9 @@
               "line": 332
             },
             {
-              "in": "buildCompassClientConfig",
+              "in": "buildCompassConfig",
               "kind": "throw",
-              "line": 398
+              "line": 337
             },
             {
               "in": "buildCompassClientConfig",
@@ -23460,14 +23712,14 @@
               "line": 403
             },
             {
-              "in": "parseCompassCliArgs",
+              "in": "buildCompassClientConfig",
               "kind": "throw",
-              "line": 515
+              "line": 408
             },
             {
               "in": "parseCompassCliArgs",
               "kind": "throw",
-              "line": 521
+              "line": 520
             },
             {
               "in": "parseCompassCliArgs",
@@ -23487,22 +23739,22 @@
             {
               "in": "parseCompassCliArgs",
               "kind": "throw",
-              "line": 543
+              "line": 541
             },
             {
               "in": "parseCompassCliArgs",
               "kind": "throw",
-              "line": 552
+              "line": 548
             },
             {
               "in": "parseCompassCliArgs",
               "kind": "throw",
-              "line": 556
+              "line": 557
             },
             {
               "in": "parseCompassCliArgs",
               "kind": "throw",
-              "line": 568
+              "line": 561
             },
             {
               "in": "parseCompassCliArgs",
@@ -23512,10 +23764,15 @@
             {
               "in": "parseCompassCliArgs",
               "kind": "throw",
-              "line": 585
+              "line": 578
+            },
+            {
+              "in": "parseCompassCliArgs",
+              "kind": "throw",
+              "line": 590
             }
           ],
-          "hash": "74c6386d82f689775a16d8e509e1c833bdd30627e6554e0c414fc63e27017819",
+          "hash": "228f0fc2012f822dc90d4292bded250fa6c4408eebecc0af521250b6dc9f7e31",
           "path": "src/compass.ts"
         },
         {
@@ -24599,7 +24856,7 @@
           "path": "src/compose/types.ts"
         },
         {
-          "hash": "9b8b66d627e19ee150bda6f45af9b8ba47682b4bf39f37668064d3609abdb4d2",
+          "hash": "f9f0e6bc1647a6887d2999b633bd7adfe81c3aed81e0d9caf0f49188c7fe3563",
           "importNames": [
             {
               "form": "import",
@@ -29304,7 +29561,7 @@
           "path": "src/dataset/synth-v0/task.ts"
         },
         {
-          "hash": "3a876b77d912ad85c48af946cd30b0c4cdd1f6220720615ee1446c9a081f7439",
+          "hash": "fd416e2a2bc6b6d05e9589bd1675e7e94f293045cd30f7a0c73a00091101769c",
           "path": "src/dataset/tool-schemas.json"
         },
         {
@@ -30063,7 +30320,7 @@
           ]
         },
         {
-          "hash": "55de6d5c0d1b6dc792d135508da5ffafeef5670c75f824494d50ea7aa406fc9d",
+          "hash": "1b9f73bbfe9e89333db966e758cf73933f22fc207e5d113fb27dfc05c6fb78b0",
           "importOrder": [
             "src/songs/index.ts",
             "src/songs/types.ts",
@@ -30099,16 +30356,20 @@
             "src/schemas.ts",
             "src/types.ts",
             "src/maker/verify-harmony.ts",
-            "src/compass.ts"
+            "src/maker/voicer.ts",
+            "src/compass.ts",
+            "src/audio/vocal-critic.ts"
           ],
           "importsFiles": [
             "src/audio-engine.ts",
+            "src/audio/vocal-critic.ts",
             "src/compass.ts",
             "src/guitar-engine.ts",
             "src/guitar-tab-roll.ts",
             "src/guitar-voices.ts",
             "src/layered-engine.ts",
             "src/maker/verify-harmony.ts",
+            "src/maker/voicer.ts",
             "src/midi/parser.ts",
             "src/midi/types.ts",
             "src/note-parser.ts",
@@ -30867,7 +31128,7 @@
           "path": "src/maker/er-gate.ts"
         },
         {
-          "hash": "9cd0aba249f873fe892c31246f31d7af5a3820de14da798e9ec5b8ffc20a0a56",
+          "hash": "f0ba708b626599878517bad3f2d286dce8eda13a980317913929eeb3922a5ab2",
           "importNames": [
             {
               "form": "import",
@@ -30927,7 +31188,7 @@
           "path": "src/maker/reharmonize.ts"
         },
         {
-          "hash": "e5202900629b8fa98a597b70b250301e51904b19889d11adba53e7c706246922",
+          "hash": "97cea43386ac4034a2aab441d688e2c04440fdc8ac8d49cf7797d9c0c44dcce7",
           "importNames": [
             {
               "form": "import",
@@ -30965,10 +31226,11 @@
             "chordSymbolsEquivalent",
             "formatHarmonyVerdict",
             "keyToPitchClasses",
+            "matchesJazzCompingVoicing",
             "parseChordSymbol",
             "verifyHarmony"
           ],
-          "hash": "02d54631ea6d72b55b7cd35011b8a3ae636e16ce6f42b894c57ad5fe11853d99",
+          "hash": "7fa16d197111c3be52d34d000938193460853e4a673063c99cd6953eaf6935c4",
           "importOrder": [
             "src/songs/jam.ts",
             "src/note-parser.ts",
@@ -30982,7 +31244,7 @@
           "path": "src/maker/verify-harmony.ts"
         },
         {
-          "hash": "8d3e53048c88534a897fd504cff1705c95f108d5ea40a75ae21fa7ce896223e6",
+          "hash": "3ac7f101bb1dffb613465f965b8df6e7b3944abbbfe1fbcb12652e60b7c8c48c",
           "importNames": [
             {
               "form": "import",
@@ -31380,7 +31642,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "15275e3093748cd1855899e61a8b63087c20e8e17b2109053332f1ff85d6d73e",
+          "hash": "2095e45074891fb17344d71b146304fb685af82a94e029a0e370f77947133f0d",
           "importNames": [
             {
               "form": "import",
@@ -31501,165 +31763,169 @@
             {
               "in": "getCanonicalHomeDir",
               "kind": "catch",
-              "line": 247
+              "line": 252
             },
             {
               "in": "resolveContainedExistingPath",
               "kind": "catch",
-              "line": 300
+              "line": 305
             },
             {
               "in": "hintsForTool",
               "kind": "throw",
-              "line": 473
+              "line": 480
             },
             {
               "in": "stopActive",
               "kind": "catch",
-              "line": 1430
+              "line": 1437
             },
             {
               "in": "stopActive",
               "kind": "catch",
-              "line": 1438
+              "line": 1445
             },
             {
               "kind": "catch",
-              "line": 1548
-            },
-            {
-              "kind": "throw",
               "line": 1555
             },
             {
-              "kind": "catch",
-              "line": 1570
+              "kind": "throw",
+              "line": 1562
             },
             {
               "kind": "catch",
-              "line": 1584
+              "line": 1577
             },
             {
               "kind": "catch",
-              "line": 1677
+              "line": 1591
+            },
+            {
+              "kind": "catch",
+              "line": 1684
             },
             {
               "in": "unsubscribeEnsemble",
               "kind": "catch",
-              "line": 1695
+              "line": 1702
             },
             {
               "kind": "catch",
-              "line": 1937
+              "line": 1944
             },
             {
               "kind": "catch",
-              "line": 1948
+              "line": 1955
             },
             {
               "kind": "catch",
-              "line": 2156
+              "line": 2163
             },
             {
               "kind": "catch",
-              "line": 2172
-            },
-            {
-              "kind": "throw",
               "line": 2179
             },
             {
+              "kind": "throw",
+              "line": 2186
+            },
+            {
               "kind": "catch",
-              "line": 2184
+              "line": 2191
             },
             {
               "kind": "throw",
-              "line": 2583
+              "line": 2593
             },
             {
               "kind": "throw",
-              "line": 2591
+              "line": 2601
             },
             {
               "kind": "catch",
-              "line": 2597
+              "line": 2607
             },
             {
               "kind": "catch",
-              "line": 2623
+              "line": 2633
             },
             {
               "kind": "throw",
-              "line": 2636
+              "line": 2646
             },
             {
               "kind": "throw",
-              "line": 2640
+              "line": 2650
             },
             {
               "kind": "catch",
-              "line": 2644
+              "line": 2654
             },
             {
               "kind": "catch",
-              "line": 2732
+              "line": 2742
             },
             {
               "kind": "catch",
-              "line": 2760
+              "line": 2770
             },
             {
               "kind": "catch",
-              "line": 2765
+              "line": 2775
             },
             {
               "kind": "catch",
-              "line": 2859
+              "line": 2869
             },
             {
               "kind": "catch",
-              "line": 2884
+              "line": 2894
             },
             {
               "kind": "catch",
-              "line": 2919
+              "line": 2929
             },
             {
               "kind": "catch",
-              "line": 2924
+              "line": 2934
             },
             {
               "kind": "catch",
-              "line": 2997
+              "line": 3007
             },
             {
               "kind": "catch",
-              "line": 3018
+              "line": 3028
             },
             {
               "kind": "catch",
-              "line": 3126
+              "line": 3136
             },
             {
               "kind": "catch",
-              "line": 3226
+              "line": 3236
             },
             {
               "in": "loadAudioFile",
               "kind": "catch",
-              "line": 3296
+              "line": 3306
             },
             {
               "kind": "catch",
-              "line": 3741
+              "line": 3751
             },
             {
               "kind": "catch",
-              "line": 3791
+              "line": 3801
             },
             {
               "kind": "catch",
-              "line": 3871
+              "line": 3881
+            },
+            {
+              "kind": "catch",
+              "line": 3967
             },
             {
               "kind": "catch",
@@ -31667,64 +31933,72 @@
             },
             {
               "kind": "catch",
-              "line": 4133
+              "line": 4081
             },
             {
               "kind": "catch",
-              "line": 4218
+              "line": 4234
             },
             {
               "kind": "catch",
-              "line": 4337
+              "line": 4328
             },
             {
               "kind": "catch",
-              "line": 4422
+              "line": 4413
             },
             {
               "kind": "catch",
-              "line": 4565
+              "line": 4532
             },
             {
               "kind": "catch",
-              "line": 4670
+              "line": 4617
             },
             {
               "kind": "catch",
-              "line": 4692
+              "line": 4760
             },
             {
               "kind": "catch",
-              "line": 4768
+              "line": 4865
             },
             {
               "kind": "catch",
-              "line": 5080
+              "line": 4887
             },
             {
               "kind": "catch",
-              "line": 5155
+              "line": 4963
             },
             {
               "kind": "catch",
-              "line": 5184
+              "line": 5275
             },
             {
               "kind": "catch",
-              "line": 5245
+              "line": 5350
+            },
+            {
+              "kind": "catch",
+              "line": 5379
+            },
+            {
+              "kind": "catch",
+              "line": 5440
             },
             {
               "in": "persistSessionState",
               "kind": "catch",
-              "line": 5324
+              "line": 5519
             },
             {
               "in": "loadSessionState",
               "kind": "catch",
-              "line": 5354
+              "line": 5549
             }
           ],
-          "hash": "ec72dcc546231694f34436326f90e54e5e7d027e06b4c42e348cc3d3f35c7800",
+          "hash": "6bf45f7ce5a64f6e4b3009b359c792829b255e1b1c59386fe0bf6cb9b471d294",
           "importNames": [
             {
               "form": "import",
@@ -31832,7 +32106,7 @@
             {
               "calls": [
                 {
-                  "line": 265,
+                  "line": 270,
                   "name": "unfetchedSongMessage",
                   "target": {
                     "file": "src/songs/index.ts"
@@ -31847,7 +32121,7 @@
             {
               "calls": [
                 {
-                  "line": 269,
+                  "line": 274,
                   "name": "filter",
                   "target": {
                     "file": "src/mcp-schema.ts"
@@ -31862,7 +32136,7 @@
             {
               "calls": [
                 {
-                  "line": 328,
+                  "line": 333,
                   "name": "toUserString",
                   "target": null
                 }
@@ -31875,7 +32149,7 @@
             {
               "calls": [
                 {
-                  "line": 1271,
+                  "line": 1278,
                   "name": "getRecording",
                   "target": null
                 }
@@ -31888,13 +32162,13 @@
             {
               "calls": [
                 {
-                  "line": 1271,
+                  "line": 1278,
                   "name": "getRecording",
                   "target": null,
                   "via": "captureLastRecording"
                 },
                 {
-                  "line": 1425,
+                  "line": 1432,
                   "name": "abortAllSoulxRenders",
                   "target": {
                     "file": "src/vocal/soulx-singer.ts"
@@ -31909,14 +32183,14 @@
             {
               "calls": [
                 {
-                  "line": 3281,
+                  "line": 3291,
                   "name": "checkAudioInputCaps",
                   "target": {
                     "file": "src/audio-limits.ts"
                   }
                 },
                 {
-                  "line": 3295,
+                  "line": 3305,
                   "name": "decodeWav",
                   "target": {
                     "file": "src/audio/index.ts"
@@ -31931,7 +32205,7 @@
             {
               "calls": [
                 {
-                  "line": 3316,
+                  "line": 3326,
                   "name": "toFixed",
                   "target": null,
                   "via": "signed"
@@ -31945,7 +32219,7 @@
             {
               "calls": [
                 {
-                  "line": 3917,
+                  "line": 4112,
                   "name": "getSharedAudioContext",
                   "target": {
                     "file": "src/audio-shared.ts"
@@ -31960,7 +32234,7 @@
             {
               "calls": [
                 {
-                  "line": 5285,
+                  "line": 5480,
                   "name": "userSongsDir",
                   "target": {
                     "file": "src/state-home.ts"
@@ -31975,7 +32249,7 @@
             {
               "calls": [
                 {
-                  "line": 5289,
+                  "line": 5484,
                   "name": "serverStatePath",
                   "target": {
                     "file": "src/state-home.ts"
@@ -31990,7 +32264,7 @@
             {
               "calls": [
                 {
-                  "line": 5289,
+                  "line": 5484,
                   "name": "serverStatePath",
                   "target": {
                     "file": "src/state-home.ts"
@@ -31998,7 +32272,7 @@
                   "via": "getServerStateFile"
                 },
                 {
-                  "line": 5322,
+                  "line": 5517,
                   "name": "stateHome",
                   "target": {
                     "file": "src/state-home.ts"
@@ -32013,7 +32287,7 @@
             {
               "calls": [
                 {
-                  "line": 5289,
+                  "line": 5484,
                   "name": "serverStatePath",
                   "target": {
                     "file": "src/state-home.ts"
@@ -32029,7 +32303,7 @@
             {
               "calls": [
                 {
-                  "line": 5285,
+                  "line": 5480,
                   "name": "userSongsDir",
                   "target": {
                     "file": "src/state-home.ts"
@@ -32037,14 +32311,14 @@
                   "via": "getUserSongsDir"
                 },
                 {
-                  "line": 5379,
+                  "line": 5574,
                   "name": "initializeFromLibrary",
                   "target": {
                     "file": "src/songs/index.ts"
                   }
                 },
                 {
-                  "line": 5289,
+                  "line": 5484,
                   "name": "serverStatePath",
                   "target": {
                     "file": "src/state-home.ts"
@@ -32060,12 +32334,12 @@
             {
               "calls": [
                 {
-                  "line": 5571,
+                  "line": 5766,
                   "name": "once",
                   "target": null
                 },
                 {
-                  "line": 5578,
+                  "line": 5773,
                   "name": "on",
                   "target": null
                 }
@@ -32078,7 +32352,7 @@
             {
               "calls": [
                 {
-                  "line": 5607,
+                  "line": 5802,
                   "name": "shouldSuperviseStdio",
                   "target": {
                     "file": "src/stdio-supervisor.ts"
@@ -32086,14 +32360,14 @@
                 },
                 {
                   "branch": "shouldSuperviseStdio()",
-                  "line": 5608,
+                  "line": 5803,
                   "name": "runStdioSupervisor",
                   "target": {
                     "file": "src/stdio-supervisor.ts"
                   }
                 },
                 {
-                  "line": 5285,
+                  "line": 5480,
                   "name": "userSongsDir",
                   "target": {
                     "file": "src/state-home.ts"
@@ -32101,7 +32375,7 @@
                   "via": "getUserSongsDir"
                 },
                 {
-                  "line": 5379,
+                  "line": 5574,
                   "name": "initializeFromLibrary",
                   "target": {
                     "file": "src/songs/index.ts"
@@ -32109,7 +32383,7 @@
                   "via": "prepareMcpServer"
                 },
                 {
-                  "line": 5289,
+                  "line": 5484,
                   "name": "serverStatePath",
                   "target": {
                     "file": "src/state-home.ts"
@@ -32117,20 +32391,20 @@
                   "via": "getServerStateFile"
                 },
                 {
-                  "line": 5617,
+                  "line": 5812,
                   "name": "openRpcOutputStream",
                   "target": {
                     "file": "src/stdio-supervisor.ts"
                   }
                 },
                 {
-                  "line": 5571,
+                  "line": 5766,
                   "name": "once",
                   "target": null,
                   "via": "attachShutdownHandlers"
                 },
                 {
-                  "line": 5578,
+                  "line": 5773,
                   "name": "on",
                   "target": null,
                   "via": "attachShutdownHandlers"
@@ -35272,20 +35546,20 @@
             {
               "in": "parseMeasureRange",
               "kind": "throw",
-              "line": 419
+              "line": 435
             },
             {
               "in": "parseMeasureRange",
               "kind": "throw",
-              "line": 426
+              "line": 442
             },
             {
               "in": "parseMeasureRange",
               "kind": "throw",
-              "line": 429
+              "line": 445
             }
           ],
-          "hash": "03af60dd4fd9a752d4e70b3e3cc519c6042b53b4ae4ea22cb411a49211a63092",
+          "hash": "6a230068380fc3c515718f99e6616234ded4ee913f044fe7cd998d8ed8271bbf",
           "importOrder": [
             "src/songs/types.ts",
             "src/note-parser.ts",
@@ -39703,16 +39977,16 @@
           "where": [
             "temp"
           ],
-          "writes": 9
+          "writes": 10
         }
       ],
       "outsideReads": 152,
-      "outsideWrites": 41,
+      "outsideWrites": 42,
       "role": "code",
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 223,
+      "testedBy": 226,
       "unresolvedSites": 0
     }
   ],
@@ -40057,7 +40331,7 @@
         {
           "boundary": "cockpit",
           "depth": 0,
-          "files": 38
+          "files": 40
         },
         {
           "boundary": "experiments",
@@ -40077,7 +40351,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 436
+          "files": 438
         }
       ],
       "readers": [
@@ -40470,6 +40744,13 @@
         {
           "job": "ci",
           "matched": true,
+          "path": "apps/cockpit/src/panel.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "ci",
+          "matched": true,
           "path": "apps/cockpit/src/persistence.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
@@ -40498,14 +40779,7 @@
         {
           "job": "ci",
           "matched": true,
-          "path": "apps/cockpit/src/ruler.test.ts",
-          "runKind": "executes",
-          "via": "vitest vitest.config.ts"
-        },
-        {
-          "job": "ci",
-          "matched": true,
-          "path": "apps/cockpit/src/salamander-logic.test.ts",
+          "path": "apps/cockpit/src/review.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
         },
@@ -42564,7 +42838,7 @@
           "via": "docker build Dockerfile"
         }
       ],
-      "runsCount": 544,
+      "runsCount": 548,
       "runsCut": true,
       "secrets": [],
       "sends": {
@@ -42581,7 +42855,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 248,
+          "files": 251,
           "job": "ci",
           "runner": "vitest",
           "step": "Test",
@@ -42592,7 +42866,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 248,
+          "files": 251,
           "job": "ci",
           "runner": "vitest",
           "step": "Test with coverage",
@@ -42603,7 +42877,7 @@
         {
           "config": "apps/cockpit/vite.config.ts",
           "dir": "apps/cockpit",
-          "files": 16,
+          "files": 18,
           "job": "cockpit",
           "runner": "vitest",
           "step": "Test",
@@ -42789,7 +43063,7 @@
         {
           "boundary": "cockpit",
           "depth": 0,
-          "files": 38
+          "files": 40
         },
         {
           "boundary": "site",
@@ -43743,7 +44017,7 @@
         {
           "boundary": "cockpit",
           "depth": 0,
-          "files": 34
+          "files": 38
         },
         {
           "boundary": "experiments",
@@ -43763,7 +44037,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 436
+          "files": 438
         }
       ],
       "readers": [
@@ -44148,6 +44422,13 @@
         {
           "job": "publish-npm",
           "matched": true,
+          "path": "apps/cockpit/src/panel.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "publish-npm",
+          "matched": true,
           "path": "apps/cockpit/src/persistence.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
@@ -44176,14 +44457,7 @@
         {
           "job": "publish-npm",
           "matched": true,
-          "path": "apps/cockpit/src/ruler.test.ts",
-          "runKind": "executes",
-          "via": "vitest vitest.config.ts"
-        },
-        {
-          "job": "publish-npm",
-          "matched": true,
-          "path": "apps/cockpit/src/salamander-logic.test.ts",
+          "path": "apps/cockpit/src/review.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
         },
@@ -46256,7 +46530,7 @@
           "via": "docker build Dockerfile"
         }
       ],
-      "runsCount": 478,
+      "runsCount": 482,
       "runsCut": true,
       "secrets": [
         "GITHUB_TOKEN"
@@ -46285,7 +46559,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 248,
+          "files": 251,
           "job": "publish-npm",
           "runner": "vitest",
           "step": "5",
@@ -46550,7 +46824,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 88
+          "files": 94
         }
       ],
       "readers": [],
@@ -46634,7 +46908,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 150
+          "files": 151
         }
       ],
       "readers": [],
@@ -46724,8 +46998,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "ae184a1eb56068635cc6305b912c77f799a77f34",
-    "tracked": 3115
+    "commit": "0c45403f5d593fe58e08b2e5201b7d1b1781668a",
+    "tracked": 3120
   },
   "landings": [
     {
@@ -59780,7 +60054,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.11.1"
+      "version": "2.14.0"
     },
     {
       "name": "site",
@@ -60055,12 +60329,12 @@
       "name": "@mcptoolshop/ai-jam-sessions",
       "purl": "pkg:npm/%40mcptoolshop/ai-jam-sessions",
       "repository": "https://github.com/mcp-tool-shop-org/ai-jam-sessions",
-      "version": "2.11.1"
+      "version": "2.14.0"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 265,
+  "testFiles": 268,
   "testsNotRun": [
     "scripts/detector/test_detector.py",
     "scripts/test_aligner_fill.py",

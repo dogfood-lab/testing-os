@@ -1,6 +1,6 @@
 # testing-os: how it works
 
-Mapped at 2026-12-15 from commit 385b433 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit 24eaec5 by Atlas 1.29.0.
 
 ## What this is
 
@@ -8,7 +8,7 @@ Mapped at 2026-12-15 from commit 385b433 by Atlas 1.29.0.
 
 ## What changed since 2026-12-10 (77da81e)
 
-Nothing structural changed since 2026-12-10; 4 files added and 7 changed content.
+Nothing structural changed since 2026-12-10; 12 files added and 9 changed content.
 
 ## What comes in
 
@@ -98,7 +98,7 @@ Nothing structural changed since 2026-12-10; 4 files added and 7 changed content
 
 2 files changed together with their own tests, as expected.
 
-Window: 180 days; a pair counts from 10 shared commits, since 45 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do.
+Window: 180 days; a pair counts from 10 shared commits, since 40 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do.
 
 ## What no test touches
 
@@ -150,7 +150,7 @@ Read those in order to follow one dogfood submission end to end.
 - 10 writes and 7 reads go to a temporary directory, not to this repository.
 - 2 writes and 10 reads go to the directory the command is run in (.github/, dogfood/, policy.example.yaml and 2 more places) or a path their caller passes, not to this repository.
 - 2 writes and 3 reads go to a temporary directory or a path their caller passes, not to this repository.
-- 44 commands are built at run time and not followed, 31 of them in tests.
+- 46 commands are built at run time and not followed, 33 of them in tests.
 - Readers marked (found by text) come from scanning unparsed files.
 - Release runs or checks 808 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 808.
 - CI runs or checks 804 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 804.

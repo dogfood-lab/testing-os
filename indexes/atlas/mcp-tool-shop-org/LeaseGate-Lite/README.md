@@ -1,6 +1,6 @@
 # LeaseGate-Lite: how it works
 
-Mapped at 2026-12-15 from commit 21b4b0b by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit fee45fe by Atlas 1.29.0.
 
 ## What this is
 
@@ -8,7 +8,7 @@ Mapped at 2026-12-15 from commit 21b4b0b by Atlas 1.29.0.
 
 ## What changed since 2026-12-08 (c6229f8)
 
-Nothing structural changed since 2026-12-08; 2 files changed content.
+Nothing structural changed since 2026-12-08; 7 files changed content.
 
 ## What comes in
 

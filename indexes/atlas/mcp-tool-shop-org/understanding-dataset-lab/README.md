@@ -1,6 +1,6 @@
 # understanding-dataset-lab: how it works
 
-Mapped at 2026-12-15 from commit c9921be by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit bf2829d by Atlas 1.29.0.
 
 ## What this is
 
@@ -10,7 +10,7 @@ understanding-dataset-lab (a prototype) plans multi-party scenes in code, puts t
 
 ## What changed since 2026-12-09 (56bbdad)
 
-Nothing structural changed since 2026-12-09; no file changed.
+Nothing structural changed since 2026-12-09; 2 files changed content.
 
 ## What comes in
 

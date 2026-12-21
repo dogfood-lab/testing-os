@@ -1,6 +1,6 @@
 # sensor-humor: how it works
 
-Mapped at 2026-12-15 from commit b25e050 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit b25e050 by Atlas 1.29.0.
 
 ## What this is
 
@@ -50,17 +50,17 @@ Release writes nothing this map can see.
 
 ## What tends to change together
 
-- **src/tools/heckle.ts** and **src/tools/roast.ts** changed together in 8 of 9 commits, inside the src part.
-- **src/tools/catchphrase.ts** and **src/tools/roast.ts** changed together in 7 of 9 commits, inside the src part.
-- **src/ollama.ts** and **src/tools/catchphrase.ts** changed together in 6 of 8 commits, inside the src part.
-- **src/tools/heckle.ts** and **src/types.ts** changed together in 6 of 8 commits, inside the src part.
-- **src/tools/comic_timing.ts** and **src/tools/roast.ts** changed together in 8 of 11 commits, inside the src part.
+- **src/tools/heckle.ts** and **src/tools/roast.ts** changed together in 7 of 8 commits, inside the src part.
+- **src/tools/heckle.ts** and **src/types.ts** changed together in 6 of 7 commits, inside the src part.
+- **src/tools/catchphrase.ts** and **src/tools/roast.ts** changed together in 6 of 8 commits, inside the src part.
+- **src/tools/roast.ts** and **src/types.ts** changed together in 6 of 8 commits, inside the src part.
+- **src/ollama.ts** and **src/tools/catchphrase.ts** changed together in 5 of 7 commits, inside the src part.
 
 1 file changed together with its own test, as expected.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
-Window: 180 days; a pair counts from 3 shared commits, since 4 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 

@@ -40,102 +40,35 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 0,
+      "changed": 3,
       "moved": 0,
-      "parts": 0,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-13; no file changed.",
+        "sentence": "Nothing structural changed since 2026-12-17; 3 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "12c13dc72280bc4ca0a0a8d5372e6cf02a703cc5",
-      "generatedAt": "2026-12-13T21:35:16.480Z"
+      "commit": "58373e11cc83e8afe7177a0350b58647fb177424",
+      "generatedAt": "2026-12-17T01:16:45.594Z"
     },
     "unchanged": true
   },
-  "changesTogether": [
-    {
-      "a": "src/mcp/server.ts",
-      "b": "test/mcp-server.test.ts",
-      "either": 7,
-      "partLabels": [
-        "src",
-        "test"
-      ],
-      "parts": [
-        "src",
-        "test"
-      ],
-      "relation": "b-imports-a",
-      "shared": 5
-    },
-    {
-      "a": "src/db/init.ts",
-      "b": "src/mcp/server.ts",
-      "either": 8,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 5
-    },
-    {
-      "a": "src/db/init.ts",
-      "b": "test/mcp-server.test.ts",
-      "either": 7,
-      "partLabels": [
-        "src",
-        "test"
-      ],
-      "parts": [
-        "src",
-        "test"
-      ],
-      "relation": "b-imports-a",
-      "shared": 4
-    },
-    {
-      "a": "src/cli.ts",
-      "b": "src/db/init.ts",
-      "either": 12,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 6
-    }
-  ],
+  "changesTogether": [],
   "changesTogetherNote": [
-    "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "9a9eea6feb2b8650d359abad2219c8eef92283d8",
+  "commit": "3583669c2ad5845470e5c38a2032af414ff8322d",
   "defaultBranch": "main",
-  "derived": "11 parts, mostly Markdown (647 files); code in TypeScript (88), JavaScript (10), CSS (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run rk. People import @mcptoolshop/repo-knowledge.",
+  "derived": "11 parts, mostly Markdown (647 files); code in TypeScript (89), JavaScript (10), CSS (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run rk. People import @mcptoolshop/repo-knowledge.",
   "doors": [
     {
-      "builds": [
-        "src/cli.ts",
-        "src/index.ts",
-        "src/mcp/server.ts"
-      ],
       "checks": [
         "src/"
       ],
@@ -160,7 +93,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 51
+          "files": 52
         }
       ],
       "runs": [
@@ -181,11 +114,6 @@
       "untracked": "dist/, which is not tracked"
     },
     {
-      "builds": [
-        "src/cli.ts",
-        "src/index.ts",
-        "src/mcp/server.ts"
-      ],
       "checks": [
         "src/"
       ],
@@ -210,7 +138,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 51
+          "files": 52
         }
       ],
       "runs": [
@@ -220,7 +148,7 @@
         "test/"
       ],
       "runsCount": 4,
-      "runsMore": 51,
+      "runsMore": 52,
       "sends": [
         "uploads dist-tarballs/* and files named at run time to the release",
         "publishes to npm and creates a GitHub release (on a run by hand, only with dry_run false)"
@@ -388,7 +316,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-15T01:09:41.461Z",
+  "generatedAt": "2026-12-21T14:48:51.568Z",
   "limits": [
     "2 imports could not be resolved: `src/cli.ts` imports a path built at run time; `src/mcp/server.ts` imports `zod`, which is not declared.",
     "3 writes and 15 reads use paths built at run time and are not named here.",
@@ -416,16 +344,16 @@
   "readers": [],
   "repo": "mcp-tool-shop-org/repo-knowledge",
   "sequences": [],
-  "startDoor": ".github/workflows/ci.yml",
+  "startDoor": "package.json#rk",
   "startHere": [
-    ".github/workflows/ci.yml",
-    "src/index.ts",
+    "src/cli.ts",
     "src/sync/publish.ts",
     "src/db/init.ts"
   ],
+  "startReason": "This path follows rk (a command people run) from its entry, since CI runs only tests, scripts that import no code here and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 58,
+  "testFiles": 59,
   "testedBy": {
     "scripts": 0,
     "src": 51

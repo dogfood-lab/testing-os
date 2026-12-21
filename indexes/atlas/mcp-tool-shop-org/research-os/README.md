@@ -1,6 +1,6 @@
 # research-os: how it works
 
-Mapped at 2026-12-15 from commit 6e6ff72 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit 45da2cd by Atlas 1.29.0.
 
 ## What this is
 

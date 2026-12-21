@@ -1,6 +1,6 @@
 # world-forge: how it works
 
-Mapped at 2026-12-15 from commit f505383 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit f505383 by Atlas 1.29.0.
 
 ## What this is
 
@@ -82,17 +82,17 @@ Nothing structural changed since 2026-12-13; no file changed.
 
 ## What tends to change together
 
-- **dogfood/godot-smoke/smoke_load_world.gd** and **dogfood/worlds/multi-target-proof.ts** changed together in 7 of 9 commits, inside the dogfood part.
-- **packages/export-godot/src/export.ts** and **packages/export-godot/src/index.ts** changed together in 10 of 13 commits, inside the export-godot part.
-- **packages/schema/src/index.ts** and **packages/schema/src/project.ts** changed together in 6 of 8 commits, inside the schema part.
 - **e2e/speed-panel-multi-step.spec.ts** and **packages/editor/src/speed-panel-ui.ts** changed together in 4 of 6 commits, though neither part imports the other.
 - **packages/editor/src/speed-panel-ui.ts** and **packages/editor/src/store/speed-panel-store.ts** changed together in 4 of 6 commits, inside the editor part.
+- **packages/editor/src/command-registry.ts** and **packages/editor/src/panels/speed-panel-stores.ts** changed together in 5 of 8 commits, inside the editor part.
+- **packages/editor/src/panels/ExportModal.tsx** and **packages/editor/src/panels/TemplateManager.tsx** changed together in 5 of 8 commits, inside the editor part.
+- **packages/editor/src/panels/SpeedPanel.tsx** and **packages/editor/src/panels/speed-panel-stores.ts** changed together in 6 of 10 commits, inside the editor part.
 
 3 files changed together with their own tests, as expected.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
-Window: 180 days; a pair counts from 3 shared commits, since 10 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 3 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 

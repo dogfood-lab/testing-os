@@ -121,33 +121,50 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 0,
+      "changed": 15,
       "moved": 0,
-      "parts": 0,
+      "parts": 11,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-13; no file changed.",
+        "sentence": "Nothing structural changed since 2026-12-17; 15 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "4b9a203dfc30b6ec23d65173a9650c30962614d4",
-      "generatedAt": "2026-12-13T20:30:28.240Z"
+      "commit": "852db90f075db565aae99867edeac292706219af",
+      "generatedAt": "2026-12-17T20:23:18.020Z"
     },
     "unchanged": true
   },
-  "changesTogether": [],
+  "changesTogether": [
+    {
+      "a": "apps/marketing-storyboard/src/components/MarketingStoryboardCanvas.tsx",
+      "b": "apps/rpg-storyboard/src/components/StoryboardCanvas.tsx",
+      "either": 6,
+      "partLabels": [
+        "marketing-storyboard",
+        "rpg-storyboard"
+      ],
+      "parts": [
+        "marketing-storyboard",
+        "rpg-storyboard"
+      ],
+      "relation": "none",
+      "shared": 4
+    }
+  ],
   "changesTogetherNote": [
-    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
+    "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "91398f195d0dd6d1a535950fd5aff0f41fd603a4",
+  "commit": "d0e74eeb14bf1008fe569971fec2d7622e8f1ab2",
   "defaultBranch": "main",
-  "derived": "20 parts, mostly TypeScript (300 files), Astro (34), JavaScript (11), CSS (2) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 17 parts. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
+  "derived": "20 parts, mostly TypeScript (312 files), Astro (34), JavaScript (11), CSS (2) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 17 parts. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
   "doors": [
     {
       "builds": [
@@ -187,7 +204,7 @@
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 0,
-          "files": 37
+          "files": 39
         },
         {
           "boundary": "marketing-storyboard",
@@ -227,7 +244,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 19
+          "files": 21
         },
         {
           "boundary": "storyboard-canvas",
@@ -237,12 +254,12 @@
         {
           "boundary": "storyboard-core",
           "depth": 0,
-          "files": 20
+          "files": 25
         },
         {
           "boundary": "storyboard-mcp",
           "depth": 0,
-          "files": 5
+          "files": 6
         },
         {
           "boundary": "storyboard-routing",
@@ -257,7 +274,7 @@
         {
           "boundary": "storyboard-storage",
           "depth": 0,
-          "files": 9
+          "files": 11
         }
       ],
       "runs": [
@@ -279,6 +296,7 @@
         "packages/cinematic-storyboard-domain/src/beatStatus.test.ts",
         "packages/cinematic-storyboard-domain/src/cardBeat.test.ts",
         "packages/cinematic-storyboard-domain/src/cinematic.fuzz.test.ts",
+        "packages/cinematic-storyboard-domain/src/compileOpenTimelineIo.test.ts",
         "packages/cinematic-storyboard-domain/src/compileUnrealSequencer.test.ts",
         "packages/cinematic-storyboard-domain/src/contentGuards.test.ts",
         "packages/cinematic-storyboard-domain/src/frameSignals.test.ts",
@@ -324,6 +342,7 @@
         "packages/storyboard-app-shell/src/appShell.test.ts",
         "packages/storyboard-app-shell/src/history.test.ts",
         "packages/storyboard-app-shell/src/patchReview.test.ts",
+        "packages/storyboard-app-shell/src/saltglassPhase5.test.ts",
         "packages/storyboard-canvas/src/a11yNav.test.ts",
         "packages/storyboard-canvas/src/canvas.fuzz.test.ts",
         "packages/storyboard-canvas/src/densityChip.test.ts",
@@ -333,29 +352,34 @@
         "packages/storyboard-canvas/src/typeBarFill.test.ts",
         "packages/storyboard-canvas/src/viewport.test.ts",
         "packages/storyboard-canvas/src/visibility.test.ts",
+        "packages/storyboard-core/src/autoLayout.test.ts",
         "packages/storyboard-core/src/compileTypes.test.ts",
         "packages/storyboard-core/src/core.fuzz.test.ts",
         "packages/storyboard-core/src/density.test.ts",
         "packages/storyboard-core/src/graph.fuzz.test.ts",
         "packages/storyboard-core/src/graph.test.ts",
+        "packages/storyboard-core/src/inspectSubgraph.test.ts",
+        "packages/storyboard-core/src/nest-density.fuzz.test.ts",
         "packages/storyboard-core/src/nest.test.ts",
         "packages/storyboard-core/src/patchProposal.test.ts",
         "packages/storyboard-core/src/schema.lockstep.test.ts",
         "packages/storyboard-core/src/tokens.test.ts",
         "packages/storyboard-core/src/validate.test.ts",
+        "packages/storyboard-mcp/src/saltglassC4.test.ts",
         "packages/storyboard-mcp/src/server.test.ts",
         "packages/storyboard-routing/src/routes.fuzz.test.ts",
         "packages/storyboard-routing/src/routes.test.ts",
         "packages/storyboard-sidecar/src/compass.test.ts",
         "packages/storyboard-sidecar/src/confinement-and-c3.fuzz.test.ts",
         "packages/storyboard-sidecar/src/sidecar.test.ts",
+        "packages/storyboard-storage/src/coalesce.saltglass.test.ts",
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
         "packages/storyboard-storage/src/storage.test.ts",
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 92,
-      "runsMore": 161,
+      "runsCount": 99,
+      "runsMore": 168,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -406,7 +430,7 @@
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 0,
-          "files": 37
+          "files": 39
         },
         {
           "boundary": "marketing-storyboard",
@@ -441,7 +465,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 19
+          "files": 21
         },
         {
           "boundary": "storyboard-canvas",
@@ -451,12 +475,12 @@
         {
           "boundary": "storyboard-core",
           "depth": 0,
-          "files": 20
+          "files": 25
         },
         {
           "boundary": "storyboard-mcp",
           "depth": 0,
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "storyboard-routing",
@@ -471,7 +495,7 @@
         {
           "boundary": "storyboard-storage",
           "depth": 0,
-          "files": 9
+          "files": 11
         }
       ],
       "runs": [
@@ -493,6 +517,7 @@
         "packages/cinematic-storyboard-domain/src/beatStatus.test.ts",
         "packages/cinematic-storyboard-domain/src/cardBeat.test.ts",
         "packages/cinematic-storyboard-domain/src/cinematic.fuzz.test.ts",
+        "packages/cinematic-storyboard-domain/src/compileOpenTimelineIo.test.ts",
         "packages/cinematic-storyboard-domain/src/compileUnrealSequencer.test.ts",
         "packages/cinematic-storyboard-domain/src/contentGuards.test.ts",
         "packages/cinematic-storyboard-domain/src/frameSignals.test.ts",
@@ -538,6 +563,7 @@
         "packages/storyboard-app-shell/src/appShell.test.ts",
         "packages/storyboard-app-shell/src/history.test.ts",
         "packages/storyboard-app-shell/src/patchReview.test.ts",
+        "packages/storyboard-app-shell/src/saltglassPhase5.test.ts",
         "packages/storyboard-canvas/src/a11yNav.test.ts",
         "packages/storyboard-canvas/src/canvas.fuzz.test.ts",
         "packages/storyboard-canvas/src/densityChip.test.ts",
@@ -547,27 +573,32 @@
         "packages/storyboard-canvas/src/typeBarFill.test.ts",
         "packages/storyboard-canvas/src/viewport.test.ts",
         "packages/storyboard-canvas/src/visibility.test.ts",
+        "packages/storyboard-core/src/autoLayout.test.ts",
         "packages/storyboard-core/src/compileTypes.test.ts",
         "packages/storyboard-core/src/core.fuzz.test.ts",
         "packages/storyboard-core/src/density.test.ts",
         "packages/storyboard-core/src/graph.fuzz.test.ts",
         "packages/storyboard-core/src/graph.test.ts",
+        "packages/storyboard-core/src/inspectSubgraph.test.ts",
+        "packages/storyboard-core/src/nest-density.fuzz.test.ts",
         "packages/storyboard-core/src/nest.test.ts",
         "packages/storyboard-core/src/patchProposal.test.ts",
         "packages/storyboard-core/src/schema.lockstep.test.ts",
         "packages/storyboard-core/src/tokens.test.ts",
         "packages/storyboard-core/src/validate.test.ts",
+        "packages/storyboard-mcp/src/saltglassC4.test.ts",
         "packages/storyboard-mcp/src/server.test.ts",
         "packages/storyboard-routing/src/routes.fuzz.test.ts",
         "packages/storyboard-routing/src/routes.test.ts",
         "packages/storyboard-sidecar/src/compass.test.ts",
         "packages/storyboard-sidecar/src/confinement-and-c3.fuzz.test.ts",
         "packages/storyboard-sidecar/src/sidecar.test.ts",
+        "packages/storyboard-storage/src/coalesce.saltglass.test.ts",
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
         "packages/storyboard-storage/src/storage.test.ts"
       ],
-      "runsCount": 90,
-      "runsMore": 158,
+      "runsCount": 97,
+      "runsMore": 165,
       "sends": [
         "creates a GitHub release",
         "uploads storyboard-os.cdx.json to the release"
@@ -620,6 +651,29 @@
       "checks": [],
       "checksCount": 0,
       "checksMore": 0,
+      "file": ".github/workflows/codeql.yml",
+      "id": ".github/workflows/codeql.yml",
+      "landings": [],
+      "name": "CodeQL",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "scans code with CodeQL"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a pull request to main",
+        "on a schedule (`23 4 * * 1`), Monday at 04:23 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
       "file": ".github/workflows/scorecard.yml",
       "id": ".github/workflows/scorecard.yml",
       "landings": [],
@@ -658,7 +712,7 @@
         {
           "boundary": "storyboard-core",
           "depth": 2,
-          "files": 10
+          "files": 12
         },
         {
           "boundary": "storyboard-sidecar",
@@ -668,7 +722,7 @@
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 4,
-          "files": 21
+          "files": 22
         },
         {
           "boundary": "marketing-storyboard-domain",
@@ -688,7 +742,7 @@
         {
           "boundary": "storyboard-storage",
           "depth": 4,
-          "files": 7
+          "files": 8
         }
       ],
       "runs": [
@@ -717,9 +771,14 @@
           "files": 8
         },
         {
+          "boundary": "storyboard-core",
+          "depth": 2,
+          "files": 12
+        },
+        {
           "boundary": "cinematic-storyboard-domain",
           "depth": 3,
-          "files": 21
+          "files": 22
         },
         {
           "boundary": "marketing-storyboard-domain",
@@ -737,14 +796,9 @@
           "files": 15
         },
         {
-          "boundary": "storyboard-core",
-          "depth": 3,
-          "files": 10
-        },
-        {
           "boundary": "storyboard-storage",
           "depth": 3,
-          "files": 7
+          "files": 8
         }
       ],
       "runs": [
@@ -881,10 +935,10 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-15T01:15:02.911Z",
+  "generatedAt": "2026-12-21T14:54:04.775Z",
   "limits": [
     "4 writes and 10 reads use paths built at run time and are not named here.",
-    "24 reads go to a path their caller passes, not to this repository.",
+    "65 reads go to a path their caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -920,23 +974,26 @@
     "packages/cinematic-storyboard-domain/src/index.ts",
     "packages/cinematic-storyboard-domain/src/beatStatus.ts",
     "packages/cinematic-storyboard-domain/src/schema.ts",
-    "packages/storyboard-core/src/compileTypes.ts"
+    "packages/storyboard-core/src/autoLayout.ts",
+    "packages/storyboard-core/src/patchProposal.ts",
+    "packages/storyboard-core/src/graph.ts",
+    "packages/storyboard-core/src/nest.ts"
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 96,
+  "testFiles": 103,
   "testedBy": {
-    "cinematic-storyboard-domain": 21,
+    "cinematic-storyboard-domain": 22,
     "marketing-storyboard-domain": 18,
     "rpg-storyboard-domain": 16,
     "screenplay-storyboard-domain": 6,
-    "storyboard-app-shell": 12,
+    "storyboard-app-shell": 14,
     "storyboard-canvas": 14,
-    "storyboard-core": 55,
-    "storyboard-mcp": 1,
+    "storyboard-core": 60,
+    "storyboard-mcp": 2,
     "storyboard-routing": 3,
-    "storyboard-sidecar": 4,
-    "storyboard-storage": 6
+    "storyboard-sidecar": 5,
+    "storyboard-storage": 7
   },
   "testedCodeParts": 11,
   "unnamedWrites": 4,

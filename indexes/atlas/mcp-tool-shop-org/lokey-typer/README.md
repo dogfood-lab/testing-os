@@ -1,6 +1,6 @@
 # lokey-typer: how it works
 
-Mapped at 2026-12-15 from commit fb0f539 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit 7898fdc by Atlas 1.29.0.
 
 ## What this is
 
@@ -10,7 +10,7 @@ LoKey Typer is a calm typing practice app: a browser client, a Windows shell for
 
 ## What changed since 2026-12-08 (3dac5dc)
 
-Nothing structural changed since 2026-12-08; 5 files changed content.
+Nothing structural changed since 2026-12-08; 9 files changed content.
 
 ## What comes in
 

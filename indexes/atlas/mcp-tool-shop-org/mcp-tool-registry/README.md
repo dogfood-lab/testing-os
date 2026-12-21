@@ -1,6 +1,6 @@
 # mcp-tool-registry: how it works
 
-Mapped at 2026-12-15 from commit 960303e by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit 3d2f26a by Atlas 1.29.0.
 
 ## What this is
 
@@ -82,11 +82,12 @@ No two parts export a helper that looks alike.
 - **dist/registry.index.json** is written by scripts/build-derived.mjs.
 - **dist/registry.llms.txt** is written by scripts/build-derived.mjs.
 - **dist/registry.report.json** is written by scripts/health-report.mjs.
-- **registry.json** has a block written by scripts/patch-registry.mjs.
 
 ## Hand-authored
 
 People write .github/, .husky/, docs/ and site/. Nothing in this repository writes to them. The data in assets/, curation/, fixtures/ and schema/ is written by no code in this repository.
+
+- **registry.json** is written by scripts/patch-registry.mjs, and by people: 6 of its 6 commits in the window are theirs.
 
 ## Where to start
 

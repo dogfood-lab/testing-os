@@ -1,6 +1,6 @@
 # codecomfy-vscode: how it works
 
-Mapped at 2026-12-15 from commit bd8ce7e by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit 9961589 by Atlas 1.29.0.
 
 ## What this is
 
@@ -8,7 +8,7 @@ Mapped at 2026-12-15 from commit bd8ce7e by Atlas 1.29.0.
 
 ## What changed since 2026-12-08 (a4b91dc)
 
-Nothing structural changed since 2026-12-08; 4 files changed content.
+Nothing structural changed since 2026-12-08; 6 files changed content.
 
 ## What comes in
 

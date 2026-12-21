@@ -1,6 +1,6 @@
 # ai-rpg-stage: how it works
 
-Mapped at 2026-12-15 from commit ee33c2f by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit ee33c2f by Atlas 1.29.0.
 
 ## What this is
 

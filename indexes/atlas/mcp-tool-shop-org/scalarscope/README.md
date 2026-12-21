@@ -1,6 +1,6 @@
 # scalarscope: how it works
 
-Mapped at 2026-12-15 from commit c59dfd4 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit 397e199 by Atlas 1.29.0.
 
 ## What this is
 
@@ -10,7 +10,7 @@ A review of two machine-learning runs. The app is the Rust program in rust/, pac
 
 ## What changed since 2026-12-07 (0bccea3)
 
-Nothing structural changed since 2026-12-07; 15 files changed content.
+Nothing structural changed since 2026-12-07; 17 files changed content.
 
 ## What comes in
 

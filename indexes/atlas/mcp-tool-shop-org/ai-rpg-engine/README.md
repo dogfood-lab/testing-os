@@ -1,19 +1,21 @@
 # ai-rpg-engine: how it works
 
-Mapped at 2026-12-15 from commit 51f8884 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit 0f59a9b by Atlas 1.29.0.
 
 ## What this is
 
-40 parts, mostly TypeScript (811 files), JavaScript (13), GDScript (3), CSS (2) and Astro (1). Work enters through 7 doors; CI and Release each reach 35 parts, and CI is followed because a pull request goes through it. It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run ai and ai-rpg-engine.
+40 parts, mostly TypeScript (812 files), JavaScript (13), GDScript (3), CSS (2) and Astro (1). Work enters through 7 doors; CI and Release each reach 35 parts, and CI is followed because a pull request goes through it. It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run ai and ai-rpg-engine.
 
 ## What changed since 2026-12-13 (1a41655)
 
-Nothing structural changed since 2026-12-13; 3 files changed content.
+- CI runs 1 more file than before.
+- Release runs 1 more file than before.
+- 1 file added and 54 changed content, across 34 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push touching 17 paths; or by hand. Runs packages/cli/src/bin.ts, scripts/check-packaging.mjs, scripts/verify-isolated-consumer.mjs and 398 more; builds docs/mixed-game-viability-proof.ts; checks templates/, docs/, eslint.config.js and 5 more; packs package-lock.json, package.json, packages/ and 1 more into an image.
-2. **Release.** When a release is published; or by hand. Runs packages/cli/src/bin.ts, scripts/check-packaging.mjs, scripts/verify-isolated-consumer.mjs and 397 more; builds docs/mixed-game-viability-proof.ts; checks templates/, docs/, eslint.config.js and 5 more; packs package-lock.json, package.json, packages/ and 1 more into an image.
+1. **CI.** On a pull request; on a push touching 17 paths; or by hand. Runs packages/cli/src/bin.ts, scripts/check-packaging.mjs, scripts/verify-isolated-consumer.mjs and 399 more; builds docs/mixed-game-viability-proof.ts; checks templates/, docs/, eslint.config.js and 5 more; packs package-lock.json, package.json, packages/ and 1 more into an image.
+2. **Release.** When a release is published; or by hand. Runs packages/cli/src/bin.ts, scripts/check-packaging.mjs, scripts/verify-isolated-consumer.mjs and 398 more; builds docs/mixed-game-viability-proof.ts; checks templates/, docs/, eslint.config.js and 5 more; packs package-lock.json, package.json, packages/ and 1 more into an image.
 3. **Deploy site to GitHub Pages.** On a pull request touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **Docs Integrity.** On a pull request touching 5 paths; on a push touching 5 paths; or by hand. Runs docs/check-docs-integrity.mjs.
 5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 13 * * 2`), Tuesday at 13:29 UTC; or by hand. Runs no file this map can see.
@@ -47,7 +49,7 @@ Nothing structural changed since 2026-12-13; 3 files changed content.
 
 ## The other doors
 
-**Release** runs packages/cli/src/bin.ts, scripts/check-packaging.mjs, scripts/verify-isolated-consumer.mjs and 397 more, builds docs/mixed-game-viability-proof.ts, checks templates/, docs/, eslint.config.js and 5 more, packs package-lock.json, package.json, packages/ and 1 more into an image, writes to docs/c0-alignment/intake-table.json, docs/c0-alignment/reverse-table.json, docs/c0-alignment/version-skew.json and docs/contract-v1/rng-audit.json, and publishes workspace packages to npm and a container image (on a run by hand, only with dry_run false).
+**Release** runs packages/cli/src/bin.ts, scripts/check-packaging.mjs, scripts/verify-isolated-consumer.mjs and 398 more, builds docs/mixed-game-viability-proof.ts, checks templates/, docs/, eslint.config.js and 5 more, packs package-lock.json, package.json, packages/ and 1 more into an image, writes to docs/c0-alignment/intake-table.json, docs/c0-alignment/reverse-table.json, docs/c0-alignment/version-skew.json and docs/contract-v1/rng-audit.json, and publishes workspace packages to npm and a container image (on a run by hand, only with dry_run false).
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on main.
 
@@ -72,15 +74,15 @@ Nothing structural changed since 2026-12-13; 3 files changed content.
 
 ## What tends to change together
 
+- **packages/starter-colony/src/content.ts** and **packages/starter-detective/src/content.ts** changed together in 10 of 10 commits, though neither part imports the other.
+- **packages/starter-pirate/src/content.ts** and **packages/starter-weird-west/src/content.ts** changed together in 10 of 11 commits, though neither part imports the other.
 - **packages/cli/src/packs-fallout-sink-consequence.test.ts** and **packages/cli/src/packs-fallout-sink.test.ts** changed together in 10 of 14 commits, inside the cli part.
 - **packages/ledger-adapter/src/contracts.ts** and **packages/ledger-adapter/src/settle/adapter.ts** changed together in 11 of 16 commits, inside the ledger-adapter part.
 - **packages/ollama/src/cli-run.test.ts** and **packages/ollama/src/cli.ts** changed together in 11 of 16 commits, inside the ollama part.
-- **packages/ledger-adapter/src/contracts.ts** and **packages/ledger-adapter/src/settle/adapter.test.ts** changed together in 10 of 16 commits, inside the ledger-adapter part.
-- **packages/sidecar/src/protocol.ts** and **packages/sidecar/src/server.ts** changed together in 12 of 20 commits, inside the sidecar part.
 
 12 files changed together with their own tests, as expected.
 
-Window: 180 days; a pair counts from 10 shared commits, since 55 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do.
+Window: 180 days; a pair counts from 10 shared commits, since 60 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do.
 
 ## What no test touches
 
@@ -137,7 +139,7 @@ Read those in order to follow one pull request end to end.
 - 12 writes and 9 reads go to the directory the command is run in, not to this repository.
 - 6 writes and 3 reads go to a temporary directory, not to this repository.
 - 4 commands are built at run time and not followed, 3 of them in tests.
-- CI runs or checks 442 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 442.
-- Release runs or checks 441 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 441.
+- CI runs or checks 443 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 443.
+- Release runs or checks 442 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 442.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

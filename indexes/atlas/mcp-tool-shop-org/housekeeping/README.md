@@ -1,6 +1,6 @@
 # housekeeping: how it works
 
-Mapped at 2026-12-15 from commit 9034b1f by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit 9b6dc5c by Atlas 1.29.0.
 
 ## What this is
 
@@ -10,7 +10,7 @@ An operational-health warehouse for a GitHub organization: one sweep into SQLite
 
 ## What changed since 2026-12-08 (714aa77)
 
-Nothing structural changed since 2026-12-08; 7 files changed content.
+Nothing structural changed since 2026-12-08; 9 files changed content.
 
 ## What comes in
 

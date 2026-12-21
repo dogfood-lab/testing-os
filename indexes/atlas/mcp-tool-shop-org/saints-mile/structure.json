@@ -236,7 +236,7 @@
           "path": "ARCHITECTURE.md"
         },
         {
-          "hash": "a1453da8f9cd190e9353684cd1860b528c7a27668c44a9b1f8c616b401fc02e8",
+          "hash": "2eacf9a070eaf05998eaebe624a96645909b9e8cfddeb826207f0eaf64d92e57",
           "path": "CHANGELOG.md"
         },
         {
@@ -1498,15 +1498,7 @@
                       "via": "render_top_bar"
                     },
                     {
-                      "line": 103,
-                      "name": "render_dialogue",
-                      "target": {
-                        "file": "src/ui/widgets/dialogue.rs"
-                      },
-                      "via": "render_dialogue_area"
-                    },
-                    {
-                      "line": 107,
+                      "line": 104,
                       "name": "render_echoes",
                       "target": {
                         "file": "src/ui/widgets/memory_echo.rs"
@@ -1514,10 +1506,18 @@
                       "via": "render_dialogue_area"
                     },
                     {
-                      "line": 112,
+                      "line": 109,
                       "name": "pacing_border",
                       "target": {
                         "file": "src/ui/theme.rs"
+                      },
+                      "via": "render_dialogue_area"
+                    },
+                    {
+                      "line": 127,
+                      "name": "render_dialogue",
+                      "target": {
+                        "file": "src/ui/widgets/dialogue.rs"
                       },
                       "via": "render_dialogue_area"
                     },
@@ -1555,15 +1555,7 @@
                       "via": "render_top_bar"
                     },
                     {
-                      "line": 103,
-                      "name": "render_dialogue",
-                      "target": {
-                        "file": "src/ui/widgets/dialogue.rs"
-                      },
-                      "via": "render_dialogue_area"
-                    },
-                    {
-                      "line": 107,
+                      "line": 104,
                       "name": "render_echoes",
                       "target": {
                         "file": "src/ui/widgets/memory_echo.rs"
@@ -1571,10 +1563,18 @@
                       "via": "render_dialogue_area"
                     },
                     {
-                      "line": 112,
+                      "line": 109,
                       "name": "pacing_border",
                       "target": {
                         "file": "src/ui/theme.rs"
+                      },
+                      "via": "render_dialogue_area"
+                    },
+                    {
+                      "line": 127,
+                      "name": "render_dialogue",
+                      "target": {
+                        "file": "src/ui/widgets/dialogue.rs"
                       },
                       "via": "render_dialogue_area"
                     },
@@ -3608,7 +3608,7 @@
             "render_end_scene",
             "render_scene"
           ],
-          "hash": "acf6b61d6d871af68fe1751ee368966fd25edc65fc68a1f1a3011cfb7bc2f386",
+          "hash": "3e2c3d6cb00163043dc16af0859b7749d79c54de566b4a0dd61c14a0c9dade3b",
           "importsFiles": [
             "src/scene/runner.rs",
             "src/scene/types.rs",
@@ -3641,15 +3641,7 @@
                   "via": "render_top_bar"
                 },
                 {
-                  "line": 103,
-                  "name": "render_dialogue",
-                  "target": {
-                    "file": "src/ui/widgets/dialogue.rs"
-                  },
-                  "via": "render_dialogue_area"
-                },
-                {
-                  "line": 107,
+                  "line": 104,
                   "name": "render_echoes",
                   "target": {
                     "file": "src/ui/widgets/memory_echo.rs"
@@ -3657,10 +3649,18 @@
                   "via": "render_dialogue_area"
                 },
                 {
-                  "line": 112,
+                  "line": 109,
                   "name": "pacing_border",
                   "target": {
                     "file": "src/ui/theme.rs"
+                  },
+                  "via": "render_dialogue_area"
+                },
+                {
+                  "line": 127,
+                  "name": "render_dialogue",
+                  "target": {
+                    "file": "src/ui/widgets/dialogue.rs"
                   },
                   "via": "render_dialogue_area"
                 },
@@ -3702,24 +3702,24 @@
             {
               "calls": [
                 {
-                  "line": 103,
-                  "name": "render_dialogue",
-                  "target": {
-                    "file": "src/ui/widgets/dialogue.rs"
-                  }
-                },
-                {
-                  "line": 107,
+                  "line": 104,
                   "name": "render_echoes",
                   "target": {
                     "file": "src/ui/widgets/memory_echo.rs"
                   }
                 },
                 {
-                  "line": 112,
+                  "line": 109,
                   "name": "pacing_border",
                   "target": {
                     "file": "src/ui/theme.rs"
+                  }
+                },
+                {
+                  "line": 127,
+                  "name": "render_dialogue",
+                  "target": {
+                    "file": "src/ui/widgets/dialogue.rs"
                   }
                 }
               ],
@@ -3747,15 +3747,7 @@
                   "via": "render_top_bar"
                 },
                 {
-                  "line": 103,
-                  "name": "render_dialogue",
-                  "target": {
-                    "file": "src/ui/widgets/dialogue.rs"
-                  },
-                  "via": "render_dialogue_area"
-                },
-                {
-                  "line": 107,
+                  "line": 104,
                   "name": "render_echoes",
                   "target": {
                     "file": "src/ui/widgets/memory_echo.rs"
@@ -3763,10 +3755,18 @@
                   "via": "render_dialogue_area"
                 },
                 {
-                  "line": 112,
+                  "line": 109,
                   "name": "pacing_border",
                   "target": {
                     "file": "src/ui/theme.rs"
+                  },
+                  "via": "render_dialogue_area"
+                },
+                {
+                  "line": 127,
+                  "name": "render_dialogue",
+                  "target": {
+                    "file": "src/ui/widgets/dialogue.rs"
                   },
                   "via": "render_dialogue_area"
                 },
@@ -4024,18 +4024,21 @@
           "exports": [
             "render_dialogue"
           ],
-          "hash": "452430827d50de51322754b552db25b8572985b4f7dc5a296b907cf8bb7e2489",
+          "hash": "6832f8a3d7b248cb3abf4d97d9c63f7516da07eeef2f7382fe08ba5179b25ded",
           "importOrder": [
             "src/scene/runner.rs",
             "src/ui/theme.rs",
-            "src/ui/text_reveal.rs"
+            "src/ui/text_reveal.rs",
+            "src/scene/types.rs"
           ],
           "importsFiles": [
             "src/scene/runner.rs",
+            "src/scene/types.rs",
             "src/ui/text_reveal.rs",
             "src/ui/theme.rs"
           ],
-          "path": "src/ui/widgets/dialogue.rs"
+          "path": "src/ui/widgets/dialogue.rs",
+          "testsInside": true
         },
         {
           "exports": [
@@ -4112,7 +4115,7 @@
       "testRunners": [
         "cargo test"
       ],
-      "testedBy": 48,
+      "testedBy": 49,
       "unresolvedSites": 0
     },
     {
@@ -5111,6 +5114,13 @@
         {
           "job": "check-test",
           "matched": true,
+          "path": "src/ui/widgets/dialogue.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "check-test",
+          "matched": true,
           "path": "tests/adult_act_end.rs",
           "runKind": "executes",
           "via": "cargo clippy"
@@ -5354,7 +5364,7 @@
           "via": "cargo clippy"
         }
       ],
-      "runsCount": 49,
+      "runsCount": 50,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -5369,7 +5379,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 47,
+          "files": 48,
           "job": "check-test",
           "runner": "cargo test",
           "step": "Run test suite"
@@ -6089,7 +6099,7 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "0eaebb25b2d00fa16e3641cbd48a0d6572c0c978",
+    "commit": "7b1b934aae3e6ae9f8b2236b0b3a527f1331d71d",
     "tracked": 173
   },
   "landings": [
@@ -6311,6 +6321,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 48,
+  "testFiles": 49,
   "unassigned": []
 }

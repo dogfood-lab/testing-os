@@ -1,6 +1,6 @@
 # xrpl-rust: how it works
 
-Mapped at 2026-12-15 from commit f21e3de by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit f21e3de by Atlas 1.29.0.
 
 ## What this is
 
@@ -86,11 +86,11 @@ Build & Lint writes nothing this map can see.
 
 ## What tends to change together
 
-- **src/models/ledger/objects/mod.rs** and **src/models/requests/account_objects.rs** changed together in 6 of 6 commits, inside the src part.
-- **src/models/transactions/mod.rs** and **tests/transactions/mod.rs** changed together in 8 of 9 commits, and the tests part imports the src part.
-- **src/models/ledger/objects/mod.rs** and **src/models/transactions/mod.rs** changed together in 6 of 8 commits, inside the src part.
-- **src/models/requests/account_objects.rs** and **src/models/transactions/mod.rs** changed together in 6 of 8 commits, inside the src part.
-- **src/models/transactions/mod.rs** and **tests/common/mod.rs** changed together in 6 of 8 commits, and the tests part imports the src part.
+- **src/models/transactions/mod.rs** and **tests/transactions/mod.rs** changed together in 7 of 7 commits, and the tests part imports the src part.
+- **src/models/ledger/objects/mod.rs** and **src/models/requests/account_objects.rs** changed together in 5 of 5 commits, inside the src part.
+- **src/models/ledger/objects/mod.rs** and **src/models/transactions/mod.rs** changed together in 5 of 7 commits, inside the src part.
+- **src/models/ledger/objects/mod.rs** and **tests/transactions/mod.rs** changed together in 5 of 7 commits, and the tests part imports the src part.
+- **src/models/requests/account_objects.rs** and **src/models/transactions/mod.rs** changed together in 5 of 7 commits, inside the src part.
 
 Confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 

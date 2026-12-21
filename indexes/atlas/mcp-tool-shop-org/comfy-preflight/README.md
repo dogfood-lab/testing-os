@@ -1,6 +1,6 @@
 # comfy-preflight: how it works
 
-Mapped at 2026-12-15 from commit 9258527 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit 9258527 by Atlas 1.29.0.
 
 ## What this is
 

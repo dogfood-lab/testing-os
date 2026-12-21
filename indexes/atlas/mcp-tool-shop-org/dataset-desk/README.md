@@ -1,6 +1,6 @@
 # dataset-desk: how it works
 
-Mapped at 2026-12-15 from commit 659a57b by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit 9920a7f by Atlas 1.29.0.
 
 ## What this is
 
@@ -10,7 +10,7 @@ dataset-desk: a review desk for visual datasets — duplicates, outliers, search
 
 ## What changed since 2026-12-08 (0d1ec79)
 
-Nothing structural changed since 2026-12-08; 2 files added and 14 changed content.
+Nothing structural changed since 2026-12-08; 2 files added and 16 changed content.
 
 ## What comes in
 

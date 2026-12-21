@@ -1,6 +1,6 @@
 # mcp-arcade-cabinets: how it works
 
-Mapped at 2026-12-15 from commit ec80492 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit 29da37e by Atlas 1.29.0.
 
 ## What this is
 
@@ -10,7 +10,7 @@ Mapped at 2026-12-15 from commit ec80492 by Atlas 1.29.0.
 
 - OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 8 * * 5`), Friday at 08:37 UTC; or by hand. It runs no file this map can see.
 - fixtures/tapes/naive-ndjson.tape.json is now also read by packages/tape-core/test/fuzz.test.ts.
-- 6 files added and 24 changed content, across 11 parts.
+- 8 files added and 35 changed content, across 11 parts.
 
 ## What comes in
 

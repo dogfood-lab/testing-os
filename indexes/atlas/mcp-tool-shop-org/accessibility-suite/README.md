@@ -1,6 +1,6 @@
 # accessibility-suite: how it works
 
-Mapped at 2026-12-15 from commit 053a551 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit 8021d49 by Atlas 1.29.0.
 
 ## What this is
 
@@ -8,7 +8,7 @@ Mapped at 2026-12-15 from commit 053a551 by Atlas 1.29.0.
 
 ## What changed since 2026-12-08 (507f8f7)
 
-Nothing structural changed since 2026-12-08; 3 files changed content.
+Nothing structural changed since 2026-12-08; 5 files changed content.
 
 ## What comes in
 

@@ -1,24 +1,62 @@
 {
   "repo": "mcp-tool-shop-org/backpropagate",
   "generated_from": {
-    "commit_sha": "750166934af3cc904e42f25ba8be93e63bfc1e1d"
+    "commit_sha": "1c142eb427f204b9390e3ee87535042cc470e658"
   },
-  "generated_at": "2026-12-15T00:58:35.982Z",
+  "generated_at": "2026-12-21T14:37:57.011Z",
   "shared_commit_floor": 3,
   "confidence": "low",
   "rows": [
     {
-      "id": "mcp-tool-shop-org/backpropagate|file-moved|tests|tests/test_ui_cov_pages.py",
+      "id": "mcp-tool-shop-org/backpropagate|file-moved|scripts|scripts/build_msix.py",
       "rule": "file-moved",
-      "value": 0.571429,
+      "value": 0.833333,
       "threshold": 0.5,
       "confidence": "low",
-      "state": "cleared",
-      "first_seen": "2026-12-07T18:48:06.437Z",
-      "last_seen": "2026-12-07T18:48:06.437Z",
+      "state": "open",
+      "first_seen": "2026-12-21T14:37:57.011Z",
+      "last_seen": "2026-12-21T14:37:57.011Z",
+      "boundary": "scripts",
+      "file": "scripts/build_msix.py",
+      "partner_boundary": "tests"
+    },
+    {
+      "id": "mcp-tool-shop-org/backpropagate|file-moved|tests|tests/test_build_msix.py",
+      "rule": "file-moved",
+      "value": 0.833333,
+      "threshold": 0.5,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-21T14:37:57.011Z",
+      "last_seen": "2026-12-21T14:37:57.011Z",
       "boundary": "tests",
-      "file": "tests/test_ui_cov_pages.py",
-      "partner_boundary": "backpropagate"
+      "file": "tests/test_build_msix.py",
+      "partner_boundary": "scripts"
+    },
+    {
+      "id": "mcp-tool-shop-org/backpropagate|leaks|scripts",
+      "rule": "leaks",
+      "value": 0.833333,
+      "threshold": 0,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-21T14:37:57.011Z",
+      "last_seen": "2026-12-21T14:37:57.011Z",
+      "boundary": "scripts"
+    },
+    {
+      "id": "mcp-tool-shop-org/backpropagate|two-may-be-one|scripts|tests",
+      "rule": "two-may-be-one",
+      "value": 0.833333,
+      "threshold": 0,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-21T14:37:57.011Z",
+      "last_seen": "2026-12-21T14:37:57.011Z",
+      "boundaries": [
+        "scripts",
+        "tests"
+      ]
     }
   ]
 }

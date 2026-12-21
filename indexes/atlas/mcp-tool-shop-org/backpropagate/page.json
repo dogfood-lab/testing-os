@@ -71,18 +71,18 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 5,
       "assigned": 0,
-      "changed": 12,
+      "changed": 20,
       "moved": 0,
-      "parts": 5,
+      "parts": 6,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-07; 2 files added and 12 changed content.",
+        "sentence": "Nothing structural changed since 2026-12-07; 5 files added and 20 changed content.",
         "subjects": []
       }
     ],
@@ -125,13 +125,14 @@
     }
   ],
   "changesTogetherNote": [
+    "1 file changed together with its own test, as expected.",
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
     "Window: 180 days; a pair counts from 3 shared commits, since 4 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
-  "changesTogetherWithTests": 0,
-  "commit": "750166934af3cc904e42f25ba8be93e63bfc1e1d",
+  "changesTogetherWithTests": 1,
+  "commit": "1c142eb427f204b9390e3ee87535042cc470e658",
   "defaultBranch": "main",
-  "derived": "13 parts, mostly Python (275 files), shell (11), Astro (2), CSS (2), JavaScript (2) and TypeScript (2). Work enters through 13 doors; the busiest is CI, which reaches 6 parts. It publishes to npm and PyPI, and a container image. It deploys a site to GitHub Pages. People run backprop and backpropagate.",
+  "derived": "13 parts, mostly Python (277 files), shell (11), Astro (2), CSS (2), JavaScript (2) and TypeScript (2). Work enters through 13 doors; the busiest is CI, which reaches 6 parts. It publishes to npm and PyPI, and a container image. It deploys a site to GitHub Pages. People run backprop and backpropagate.",
   "doors": [
     {
       "checks": [
@@ -177,7 +178,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 188
+          "files": 190
         },
         {
           "boundary": "fuzz",
@@ -594,12 +595,12 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-15T00:58:35.982Z",
+  "generatedAt": "2026-12-21T14:37:57.011Z",
   "limits": [
     "56 import sites name a declared dependency that shares its name with a local module (datasets); they are read as the dependency, which is not in this repository.",
     "16 imports could not be resolved: `backpropagate/trainer.py` imports a path built at run time; `tests/test_fp8_smoke.py` imports a path built at run time; `tests/test_full_ft_offload_smoke.py` imports a path built at run time; and 13 more.",
     "13 writes and 20 reads use paths built at run time and are not named here.",
-    "54 writes and 109 reads go to a path their caller passes, not to this repository.",
+    "55 writes and 112 reads go to a path their caller passes, not to this repository.",
     "5 writes and 4 reads go to the home directory (.backpropagate/, .cache/ and AppData/), not to this repository.",
     "4 writes go to a temporary directory, not to this repository.",
     "2 reads go to the directory the command is run in, not to this repository.",
@@ -655,11 +656,11 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 191,
+  "testFiles": 193,
   "testedBy": {
-    "backpropagate": 178,
+    "backpropagate": 180,
     "bin": 0,
-    "scripts": 3
+    "scripts": 4
   },
   "testedCodeParts": 3,
   "unnamedWrites": 13,

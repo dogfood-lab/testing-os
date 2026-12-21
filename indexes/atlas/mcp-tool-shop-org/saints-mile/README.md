@@ -1,6 +1,6 @@
 # saints-mile: how it works
 
-Mapped at 2026-12-15 from commit 0eaebb2 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit 7b1b934 by Atlas 1.29.0.
 
 ## What this is
 
@@ -8,11 +8,16 @@ Mapped at 2026-12-15 from commit 0eaebb2 by Atlas 1.29.0.
 
 ## What changed since 2026-12-08 (caf565c)
 
-Nothing structural changed since 2026-12-08; 3 files changed content.
+- CI now also runs src/ui/widgets/dialogue.rs.
+- In src/ui/screens/scene.rs, `render_end_scene` gained a step, `render_dialogue`, before `dim_style`.
+- In src/ui/screens/scene.rs, `render_end_scene` lost a step, `render_dialogue`.
+- In src/ui/screens/scene.rs, `render_scene` gained a step, `render_dialogue`, before `render_choice_menu`.
+- And 1 more change to the order of work.
+- 5 files changed content, across 2 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 10 paths; or by hand. Runs src/combat/convoy.rs, src/combat/crowd.rs, src/combat/engine.rs and 44 more; checks src/lib.rs and src/main.rs.
+1. **CI.** On a pull request to main; on a push to main touching 10 paths; or by hand. Runs src/combat/convoy.rs, src/combat/crowd.rs, src/combat/engine.rs and 45 more; checks src/lib.rs and src/main.rs.
 2. **Release Binaries.** When a tag matching `v*` is pushed; or by hand. Runs msix/gen-assets.mjs; builds src/main.rs; checks src/lib.rs.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`19 21 * * 6`), Saturday at 21:19 UTC; or by hand. Runs no file this map can see.
@@ -21,7 +26,7 @@ Nothing structural changed since 2026-12-08; 3 files changed content.
 
 ## What happens through CI
 
-1. The workflow runs 12 files in src and 35 files in tests; it checks src/lib.rs and src/main.rs in src.
+1. The workflow runs 13 files in src and 35 files in tests; it checks src/lib.rs and src/main.rs in src.
 
 ## Who reads the results
 

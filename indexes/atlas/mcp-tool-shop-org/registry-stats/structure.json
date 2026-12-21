@@ -36,7 +36,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "e1ebf26a5980b74de516032d855d4712f32c297c8dd174670e468b0fd7f04379",
+          "hash": "b61e0a8da4f0c4e54cdc66a2490a3e0397017ff1f460fa3b9917552b0be8dc78",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -477,7 +477,11 @@
           "path": "SHIP_GATE.md"
         },
         {
-          "hash": "e2190653473b23399edee4738fb2e4e8dd50d977153fdf408d774673bb8b5d12",
+          "hash": "59ca3f6a5be96b80fee73bebf2b778211208d17cd3fb82e2134608dff0729c76",
+          "path": "codecov.yml"
+        },
+        {
+          "hash": "82b36bf90a8c825bdc9e7e97caa8ac96d6b9a275fd2905148083b973f666aace",
           "path": "package-lock.json"
         },
         {
@@ -3677,23 +3681,23 @@
           "programs": [
             "npm"
           ],
-          "step": "5"
-        },
-        {
-          "dir": "",
-          "job": "build-test",
-          "programs": [
-            "npm"
-          ],
-          "step": "6"
-        },
-        {
-          "dir": "",
-          "job": "build-test",
-          "programs": [
-            "npm"
-          ],
           "step": "7"
+        },
+        {
+          "dir": "",
+          "job": "build-test",
+          "programs": [
+            "npm"
+          ],
+          "step": "8"
+        },
+        {
+          "dir": "",
+          "job": "build-test",
+          "programs": [
+            "npm"
+          ],
+          "step": "9"
         }
       ],
       "elsewhere": [],
@@ -3727,13 +3731,30 @@
               "version": "22"
             }
           ]
+        },
+        {
+          "basis": "declared",
+          "name": "codecov",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
         }
       ],
       "landings": [],
       "mentions": [],
       "name": "CI",
       "permissions": [
-        "contents:read"
+        "contents:read",
+        "id-token:write"
       ],
       "pushes": false,
       "reach": [
@@ -3855,6 +3876,7 @@
           "coverage": true,
           "files": 28,
           "job": "build-test",
+          "junit": true,
           "runner": "vitest",
           "step": "4",
           "through": [
@@ -3873,6 +3895,7 @@
           "event": "push",
           "paths": [
             ".github/workflows/ci.yml",
+            "codecov.yml",
             "package-lock.json",
             "package.json",
             "src/**",
@@ -3888,7 +3911,10 @@
       ],
       "uses": [
         "actions/checkout",
-        "actions/setup-node"
+        "actions/download-artifact",
+        "actions/setup-node",
+        "actions/upload-artifact",
+        "codecov/codecov-action"
       ],
       "usesWorkflowToken": false
     },
@@ -5603,8 +5629,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "c5a89f61a954e3a7c6892509ad1323eca55384ae",
-    "tracked": 146
+    "commit": "7d01b4be4dd95c8ebeb15c480ff207ac90bf2eef",
+    "tracked": 147
   },
   "landings": [
     {

@@ -1,6 +1,6 @@
 # roll: how it works
 
-Mapped at 2026-12-15 from commit f6fdd13 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit f6fdd13 by Atlas 1.29.0.
 
 ## What this is
 
@@ -68,8 +68,8 @@ CI writes nothing this map can see.
 - **crates/roll-core/src/ast.rs** and **crates/roll-core/src/error.rs** changed together in 6 of 6 commits, inside the roll-core part.
 - **crates/roll-core/src/analyze.rs** and **crates/roll-core/tests/analyzer.rs** changed together in 7 of 8 commits, inside the roll-core part.
 - **crates/roll-core/src/lib.rs** and **crates/roll-core/tests/properties.rs** changed together in 7 of 8 commits, inside the roll-core part.
-- **src/bin.ts** and **src/mcp/server.ts** changed together in 7 of 8 commits, inside the src part.
 - **crates/roll-core/src/ast.rs** and **crates/roll-core/tests/properties.rs** changed together in 6 of 7 commits, inside the roll-core part.
+- **crates/roll-core/src/error.rs** and **crates/roll-core/tests/properties.rs** changed together in 6 of 7 commits, inside the roll-core part.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 

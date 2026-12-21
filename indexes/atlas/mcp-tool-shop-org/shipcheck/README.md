@@ -1,6 +1,6 @@
 # shipcheck: how it works
 
-Mapped at 2026-12-15 from commit 8f65a18 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit 8e03f23 by Atlas 1.29.0.
 
 ## What this is
 
@@ -16,7 +16,7 @@ Mapped at 2026-12-15 from commit 8f65a18 by Atlas 1.29.0.
 - CHANGELOG.md is now also read by .github/workflows/release.yml.
 - LICENSE is now also read by test/fuzz.test.js.
 - And 6 more new writers and readers of places.
-- 4 files added and 11 changed content, across 4 parts.
+- 4 files added and 13 changed content, across 5 parts.
 
 ## What comes in
 

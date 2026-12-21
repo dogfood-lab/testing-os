@@ -1,6 +1,6 @@
 # mcp-stress-test: how it works
 
-Mapped at 2026-12-15 from commit 990c372 by Atlas 1.29.0.
+Mapped at 2026-12-21 from commit e4ee002 by Atlas 1.29.0.
 
 ## What this is
 
@@ -8,7 +8,7 @@ Mapped at 2026-12-15 from commit 990c372 by Atlas 1.29.0.
 
 ## What changed since 2026-12-08 (d047d72)
 
-Nothing structural changed since 2026-12-08; 1 file removed and 7 changed content.
+Nothing structural changed since 2026-12-08; 1 file removed and 9 changed content.
 
 ## What comes in
 

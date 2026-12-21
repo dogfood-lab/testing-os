@@ -11721,7 +11721,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 75,
+      "testedBy": 76,
       "unresolvedNamed": [
         {
           "path": "src/portlight/app/tui/screens/encounter.py",
@@ -12577,6 +12577,34 @@
           "pytestStyle": true
         },
         {
+          "exports": [
+            "encounter_move",
+            "ids",
+            "in_encounter",
+            "lanes_from",
+            "make_game",
+            "persona_table",
+            "pick",
+            "play",
+            "policy_control",
+            "policy_explorer",
+            "policy_grinder",
+            "policy_hunter",
+            "policy_quitter",
+            "policy_trader",
+            "read_truth",
+            "stats",
+            "upkeep"
+          ],
+          "hash": "12f0721ee8d9280451c7bf9e33198dc44c6a70fff563a8331d13b5cd71bbca80",
+          "importsFiles": [
+            "tools/playtest_bridge.py"
+          ],
+          "path": "tests/test_playtest_bridge.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
           "hash": "8821e662e6f6baaf27a486d5471964ffb4a9ea71a3e3765e8770d751a77bd7ae",
           "importOrder": [
             "src/portlight/content/world.py",
@@ -13161,6 +13189,95 @@
       "externals": 0,
       "files": [
         {
+          "hash": "247681cefffa8448d973f21147c92b38b63f492a98a50aca3b3c490bc97499e1",
+          "path": "tools/playtest/.gitignore"
+        },
+        {
+          "hash": "789097f39ac2bd955f2285f277afe57eeef8c7110690a9dee43c6351fcd56e14",
+          "path": "tools/playtest/portlight.playtest.json"
+        },
+        {
+          "exports": [
+            "clean",
+            "main",
+            "plain"
+          ],
+          "failurePaths": [
+            {
+              "in": "plain",
+              "kind": "except",
+              "line": 86
+            },
+            {
+              "in": "_cli_call",
+              "kind": "except",
+              "line": 214
+            },
+            {
+              "in": "_goal_line",
+              "kind": "except",
+              "line": 281
+            },
+            {
+              "in": "act",
+              "kind": "except",
+              "line": 424
+            },
+            {
+              "in": "handle",
+              "kind": "except",
+              "line": 798
+            },
+            {
+              "in": "handle",
+              "kind": "except",
+              "line": 826
+            },
+            {
+              "in": "_send",
+              "kind": "except",
+              "line": 835
+            },
+            {
+              "in": "main",
+              "kind": "except",
+              "line": 875
+            },
+            {
+              "kind": "raise",
+              "line": 884
+            }
+          ],
+          "hash": "5f4f6dc39e1904694a1315d42b9c1828d9e4a6283fc94bfeb11d4df5ca92c0fb",
+          "importOrder": [
+            "src/portlight/app/__init__.py",
+            "src/portlight/app/cli.py",
+            "src/portlight/app/views.py",
+            "src/portlight/app/formatting.py",
+            "src/portlight/app/session.py",
+            "src/portlight/content/goods.py",
+            "src/portlight/engine/campaign.py",
+            "src/portlight/engine/economy.py",
+            "src/portlight/engine/voyage.py",
+            "src/portlight/engine/combat.py",
+            "src/portlight/engine/encounter.py"
+          ],
+          "importsFiles": [
+            "src/portlight/app/__init__.py",
+            "src/portlight/app/cli.py",
+            "src/portlight/app/formatting.py",
+            "src/portlight/app/session.py",
+            "src/portlight/app/views.py",
+            "src/portlight/content/goods.py",
+            "src/portlight/engine/campaign.py",
+            "src/portlight/engine/combat.py",
+            "src/portlight/engine/economy.py",
+            "src/portlight/engine/encounter.py",
+            "src/portlight/engine/voyage.py"
+          ],
+          "path": "tools/playtest_bridge.py"
+        },
+        {
           "exports": [
             "build_configs",
             "main"
@@ -13202,7 +13319,10 @@
       "name": "tools",
       "origin": "authored",
       "role": "code",
-      "testedBy": 0,
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 1,
       "unresolvedSites": 0
     },
     {
@@ -13439,7 +13559,16 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 78
+          "files": 79
+        },
+        {
+          "boundary": "tools",
+          "depth": 1,
+          "enters": {
+            "file": "tools/playtest_bridge.py",
+            "from": "tests/test_playtest_bridge.py"
+          },
+          "files": 1
         }
       ],
       "readers": [
@@ -13492,7 +13621,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 78,
+          "files": 79,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -13903,7 +14032,16 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 78
+          "files": 79
+        },
+        {
+          "boundary": "tools",
+          "depth": 1,
+          "enters": {
+            "file": "tools/playtest_bridge.py",
+            "from": "tests/test_playtest_bridge.py"
+          },
+          "files": 1
         }
       ],
       "readers": [
@@ -13984,7 +14122,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 78,
+          "files": 79,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -14313,7 +14451,16 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 78
+          "files": 79
+        },
+        {
+          "boundary": "tools",
+          "depth": 1,
+          "enters": {
+            "file": "tools/playtest_bridge.py",
+            "from": "tests/test_playtest_bridge.py"
+          },
+          "files": 1
         }
       ],
       "readers": [
@@ -14404,7 +14551,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 78,
+          "files": 79,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -14627,6 +14774,12 @@
       "to": "src"
     },
     {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "tools"
+    },
+    {
       "from": "tools",
       "kind": "file",
       "to": "src"
@@ -14634,8 +14787,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "e59c24bab6504e36e22599dd42600dfb3e07087c",
-    "tracked": 271
+    "commit": "e2a6a26abe1edee0baf518256cd50407e6d8d931",
+    "tracked": 275
   },
   "landings": [
     {
@@ -14841,6 +14994,18 @@
     {
       "readers": [
         {
+          "by": "tests/test_playtest_bridge.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "tools/playtest_bridge.py",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "tests/test_campaign.py",
           "call": "get",
           "confidence": "ast",
@@ -14967,7 +15132,7 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 79,
+  "testFiles": 80,
   "testsNotRun": [
     "test/version.test.js"
   ],

@@ -160,7 +160,7 @@
           "sequences": []
         },
         {
-          "hash": "14661182a5e4d88e76a8f873ca4ad639b5b782eb18bb9c2bcb920eddbd91128a",
+          "hash": "45abe8ac33abc4fa12ac76f5cfe9892a6e53c57feb9cb6bb50ff40611cb0dbba",
           "path": "packages/attestia/package.json"
         },
         {
@@ -329,7 +329,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "2f009974805e16974b1c3827cb8cafef69222cc3665d8e5caf28009eab16ae4e",
+          "hash": "56300df8490b357649156267dec3a58bb7dfcd08673411ad76e99fc7e29f1345",
           "importNames": [
             {
               "form": "import",
@@ -3370,7 +3370,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "f7d85b0cc1b9a3778bb1e598234c60bf32df39dcb891fed6bc14a5f57f1f6c2d",
+          "hash": "5e40701fe8ad1bcf9324f2da9a16198a6b24585b53de4b05dfdc007729104a37",
           "importNames": [
             {
               "form": "import",
@@ -9885,6 +9885,7 @@
         {
           "exports": [
             "hashAttestation",
+            "hashStoredEventLeaf",
             "packageAttestationProof",
             "packageAttestationProofResult",
             "verifyAttestationProof",
@@ -9892,27 +9893,62 @@
           ],
           "failurePaths": [
             {
-              "in": "packageAttestationProofResult",
+              "in": "hashStoredEventLeaf",
               "kind": "throw",
-              "line": 178
+              "line": 96
+            },
+            {
+              "in": "hashStoredEventLeaf",
+              "kind": "throw",
+              "line": 99
+            },
+            {
+              "in": "hashStoredEventLeaf",
+              "kind": "throw",
+              "line": 106
+            },
+            {
+              "in": "hashStoredEventLeaf",
+              "kind": "throw",
+              "line": 113
+            },
+            {
+              "in": "hashStoredEventLeaf",
+              "kind": "throw",
+              "line": 116
+            },
+            {
+              "in": "hashStoredEventLeaf",
+              "kind": "throw",
+              "line": 119
+            },
+            {
+              "in": "hashStoredEventLeaf",
+              "kind": "throw",
+              "line": 122
             },
             {
               "in": "packageAttestationProofResult",
               "kind": "throw",
-              "line": 187
+              "line": 266
+            },
+            {
+              "in": "packageAttestationProofResult",
+              "kind": "throw",
+              "line": 275
             },
             {
               "in": "verifyAttestationProofDetailed",
               "kind": "catch",
-              "line": 345
+              "line": 433
             },
             {
               "in": "verifyAttestationProofDetailed",
               "kind": "catch",
-              "line": 402
+              "line": 490
             }
           ],
-          "hash": "ebb0183dab1d227de97b7f396ee9c46f97edc4499dbc363c48612710fe7492be",
+          "hash": "8c6c862d49c8365da5bf4a93770b08ccdf1e86fe44145d68176ae7b2ad9f6aa2",
           "importNames": [
             {
               "form": "import",
@@ -9932,6 +9968,10 @@
               "names": [
                 {
                   "name": "NOOP_TELEMETRY"
+                },
+                {
+                  "name": "EventMetadata",
+                  "type": true
                 },
                 {
                   "name": "Telemetry",
@@ -9966,7 +10006,7 @@
           "path": "packages/proof/src/attestation-proof.ts"
         },
         {
-          "hash": "d2f3869e4ebd134e4cada8056914cffa7119901757354d75fff9eef6f49a222c",
+          "hash": "145c9010ed3358975bf03ae13b5af1b5e3f77336f824dd0eeef8268141b275d9",
           "importOrder": [
             "packages/proof/src/types.ts",
             "packages/proof/src/merkle-tree.ts",
@@ -10417,6 +10457,45 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "95c989c2353153fcc4569ab9ad9b2373dc1f2cd0d41c5caeb41526abba35f219",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 13,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/proof/src/merkle-tree.ts",
+            "packages/proof/src/index.ts"
+          ],
+          "importsFiles": [
+            "packages/proof/src/index.ts",
+            "packages/proof/src/merkle-tree.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/proof/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/proof/tests/stored-event-leaf.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "62bab5b7545b2cf6c59cb9b23735d2709d11dea1f753aa35b113f9e61c84d0dc",
           "path": "packages/proof/tsconfig.json"
         },
@@ -10455,7 +10534,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 11,
+      "testedBy": 12,
       "unresolvedSites": 0
     },
     {
@@ -14041,7 +14120,7 @@
           "path": "ARCHITECTURE.md"
         },
         {
-          "hash": "c0279cf20ff031b6388098236c38bbf0ffa302acaf01e6af49f1abebba24e70d",
+          "hash": "be21f5daea10d3760a14ecce4c64afe4a239c3380715cfe35b11a0d85568f455",
           "path": "CHANGELOG.md"
         },
         {
@@ -14117,7 +14196,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "ab0fa6747cb1c423e2c76e0c8b32ed341f887c30b6b6647d9184f2aad3dbd061",
+          "hash": "9b7e233af29ba93607197a9581753b86b934f2f5d97977c4e15456ae8c6f17cf",
           "path": "README.md"
         },
         {
@@ -14177,7 +14256,7 @@
           "path": "docker-compose.yml"
         },
         {
-          "hash": "646c51b8647a91bf60aa7f4218ec46ba45d8bfd6542d61ffc6ff9b5ce5262118",
+          "hash": "32fca6eaf1dd60ed106cf0ee87ead909929f79db6291592525f63c571779fec6",
           "path": "package.json"
         },
         {
@@ -14868,7 +14947,7 @@
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
-          "hash": "03d6171609a98b289bd6ea2716f13a6ef1bd7e5a45572a45a581c88711d48943",
+          "hash": "87724b3766f8cc3745859b9fa2045c8a8a2eeaa9cec6dab506fa61987f95340b",
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
@@ -14876,11 +14955,11 @@
           "path": "site/src/content/docs/handbook/principles.md"
         },
         {
-          "hash": "672f5f4dd5a0bfaaf05c8a9ccb34af41c47dfc52cfa01d5dc8b161cc19176d6a",
+          "hash": "b3fc89b67b77a5ee69c51b5f9ebcd7103035af7c870605b80f5b93fc4001bfdd",
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
-          "hash": "9fbffc40f894ad228d2952d426fb849fbb804bc8ab69ac2b24f695e05733dd3f",
+          "hash": "7e1b156fbd778c03c68735f5addeb2a857c40afb50c2ae183aab363d08a8bf00",
           "path": "site/src/content/docs/handbook/whats-new.md"
         },
         {
@@ -16283,7 +16362,7 @@
           "path": "packages/types/src/chain.ts"
         },
         {
-          "hash": "670157c251f4a57dddcfa49bc42ff1245d8ba1551e9d410e93c04b87a1cb9654",
+          "hash": "b07277f8ff5c6176e1aa97b1281145ba8aba66a335ac64d6c2a640735ecf5267",
           "path": "packages/types/src/event.ts"
         },
         {
@@ -16306,7 +16385,7 @@
             "isSolanaOnChainEvent",
             "isTokenRef"
           ],
-          "hash": "907c63504c1a51d01b3be7092ceaf6fe085440e936eceeda585ee1232b4e0a45",
+          "hash": "384852616c695a6fcd034180ddba1d528d59e945cc9123d63cfa4417231efcda",
           "importOrder": [
             "packages/types/src/financial.ts",
             "packages/types/src/intent.ts",
@@ -16362,7 +16441,7 @@
           "path": "packages/types/src/solana.ts"
         },
         {
-          "hash": "ef3286dbacab2606737514eeb4effd3c676e48759fb28773cc62e87a28300a12",
+          "hash": "7e9b05acca133ba31ec8c2a476b96318f1573706fbaeab5c62076416731a45ac",
           "importNames": [
             {
               "form": "import",
@@ -16434,7 +16513,7 @@
           "path": "packages/types/tsconfig.json"
         },
         {
-          "hash": "1ef8b6d7730885c1d50dfe8281f4a8504673659a443be08e80632a9069f1b149",
+          "hash": "d7613b547f2de071d95613075420c124af0f738d05faf710332baf7ea1f36d8f",
           "importNames": [
             {
               "form": "import",
@@ -22931,7 +23010,7 @@
         {
           "boundary": "proof",
           "depth": 0,
-          "files": 13
+          "files": 14
         },
         {
           "boundary": "reconciler",
@@ -24040,7 +24119,7 @@
           "config": "packages/proof/vitest.config.ts",
           "coverage": true,
           "dir": "packages/proof",
-          "files": 9,
+          "files": 10,
           "job": "build-and-test",
           "runner": "vitest",
           "step": "Test with coverage",
@@ -24280,7 +24359,7 @@
         {
           "boundary": "proof",
           "depth": 0,
-          "files": 15
+          "files": 16
         },
         {
           "boundary": "reconciler",
@@ -25069,7 +25148,7 @@
         {
           "boundary": "proof",
           "depth": 0,
-          "files": 15
+          "files": 16
         },
         {
           "boundary": "reconciler",
@@ -26544,7 +26623,7 @@
         {
           "config": "packages/proof/vitest.config.ts",
           "dir": "packages/proof",
-          "files": 9,
+          "files": 10,
           "job": "release",
           "runner": "vitest",
           "step": "Run tests",
@@ -27042,8 +27121,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "c80a8abff6bec03f2d1c2e718a2efaf6ec8843fc",
-    "tracked": 620
+    "commit": "4554229e0093e67feb921d55b7ccc24068928d8c",
+    "tracked": 621
   },
   "landings": [
     {
@@ -27226,14 +27305,14 @@
       "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.1.7"
+      "version": "2.2.0"
     },
     {
       "name": "@mcptoolshop/attestia",
       "path": "packages/attestia/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "2.1.7"
+      "version": "2.2.0"
     },
     {
       "name": "@attestia/chain-observer",
@@ -28920,12 +28999,12 @@
       "name": "@mcptoolshop/attestia",
       "purl": "pkg:npm/%40mcptoolshop/attestia",
       "repository": "https://github.com/mcp-tool-shop-org/attestia",
-      "version": "2.1.7"
+      "version": "2.2.0"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 207,
+  "testFiles": 208,
   "testsLeftOut": [
     {
       "config": "packages/witness/vitest.config.ts",

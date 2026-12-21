@@ -9,6 +9,16 @@
     "schema/",
     "site/"
   ],
+  "authoredWritten": [
+    {
+      "byPeople": 6,
+      "commits": 6,
+      "place": "registry.json",
+      "writers": [
+        "scripts/patch-registry.mjs"
+      ]
+    }
+  ],
   "breaks": [
     {
       "doors": 3,
@@ -86,7 +96,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "960303ee5b59c1ea48b6474562e82773baa358cc",
+  "commit": "3d2f26a46a83cda8229fcd118dc66932da3f447f",
   "defaultBranch": "main",
   "derived": "13 parts, mostly JavaScript (19 files), CSS (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI, Publish to npm and @mcptoolshop/mcp-tool-registry each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People import @mcptoolshop/mcp-tool-registry.",
   "doors": [
@@ -512,16 +522,9 @@
       "writers": [
         "scripts/health-report.mjs"
       ]
-    },
-    {
-      "block": true,
-      "place": "registry.json",
-      "writers": [
-        "scripts/patch-registry.mjs"
-      ]
     }
   ],
-  "generatedAt": "2026-12-15T01:05:05.143Z",
+  "generatedAt": "2026-12-21T14:44:14.549Z",
   "limits": [
     "2 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",

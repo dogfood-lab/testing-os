@@ -167,7 +167,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 12,
+      "qualifyingSourceCommits": 13,
       "rebaseline": null
     },
     {
@@ -176,14 +176,16 @@
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
-        "importsOnly": []
+        "importsOnly": [
+          "tests"
+        ]
       },
       "cohesion": null,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "tools",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -353,8 +355,8 @@
         "path": "artifacts/stress/stress-report.md"
       },
       {
-        "commits": 10,
-        "lines": 343,
+        "commits": 11,
+        "lines": 377,
         "path": "atlas/README.md"
       },
       {
@@ -363,18 +365,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 10,
-        "lines": 1287,
+        "commits": 11,
+        "lines": 1419,
         "path": "atlas/page.json"
       },
       {
-        "commits": 10,
-        "lines": 2075,
+        "commits": 11,
+        "lines": 2314,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 10,
-        "lines": 28163,
+        "commits": 11,
+        "lines": 28370,
         "path": "atlas/structure.json"
       },
       {
@@ -1333,6 +1335,11 @@
         "path": "tests/test_pirate_ecosystem.py"
       },
       {
+        "commits": 1,
+        "lines": 537,
+        "path": "tests/test_playtest_bridge.py"
+      },
+      {
         "commits": 6,
         "lines": 834,
         "path": "tests/test_port_arrival_engine.py"
@@ -1483,6 +1490,21 @@
         "path": "tests/test_world.py"
       },
       {
+        "commits": 1,
+        "lines": 1,
+        "path": "tools/playtest/.gitignore"
+      },
+      {
+        "commits": 1,
+        "lines": 37,
+        "path": "tools/playtest/portlight.playtest.json"
+      },
+      {
+        "commits": 1,
+        "lines": 884,
+        "path": "tools/playtest_bridge.py"
+      },
+      {
         "commits": 6,
         "lines": 738,
         "path": "tools/run_balance.py"
@@ -1613,9 +1635,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-15T01:06:28.716Z",
+  "generatedAt": "2026-12-21T14:45:36.751Z",
   "generatedFrom": {
-    "commit": "e59c24bab6504e36e22599dd42600dfb3e07087c"
+    "commit": "e2a6a26abe1edee0baf518256cd50407e6d8d931"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1629,71 +1651,71 @@
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/README.md",
-      "either": 12,
+      "either": 13,
       "shared": 7,
-      "strength": 0.583333
+      "strength": 0.538462
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/page.json",
-      "either": 12,
+      "either": 13,
       "shared": 7,
-      "strength": 0.583333
+      "strength": 0.538462
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/statistics.json",
-      "either": 12,
+      "either": 13,
       "shared": 7,
-      "strength": 0.583333
+      "strength": 0.538462
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/structure.json",
-      "either": 12,
+      "either": 13,
       "shared": 7,
-      "strength": 0.583333
+      "strength": 0.538462
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
@@ -1728,16 +1750,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-08T23:17:00-05:00",
-    "inScopeFiles": 276,
+    "headDate": "2026-12-16T19:57:13-05:00",
+    "inScopeFiles": 280,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 53,
+    "qualifyingCommits": 54,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-12T04:17:00.000Z",
+    "since": "2026-06-20T00:57:13.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
