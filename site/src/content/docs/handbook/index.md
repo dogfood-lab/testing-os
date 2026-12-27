@@ -64,7 +64,7 @@ testing-os is the centralized dogfood evidence system for the [Dogfood Lab](http
     <ul class="to-dir-list">
       <li><a href="./contracts/">Contracts</a> — The seven defining schemas across records and intelligence</li>
       <li><a href="./policy-dsl/">Policy DSL</a> — Enforcement tiers, freshness windows, and review rules</li>
-      <li><a href="./state-machines/">State Machines</a> — Record, finding, wave, and agent_run status vocabularies</li>
+      <li><a href="./state-machines/">State Machines</a> — The four distinct status vocabularies (record classification, finding review, wave-finding classification, agent_run lifecycle)</li>
       <li><a href="./read-model/">Read Model Reference</a> — Queryable indexes and portfolio projection shapes</li>
     </ul>
   </div>
