@@ -37,10 +37,14 @@ export default defineConfig({
         { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
         { tag: 'meta', attrs: { name: 'twitter:image', content: 'https://dogfood-lab.github.io/testing-os/logo.png' } },
       ],
+      components: {
+        Search: './src/components/Search.astro',
+      },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/dogfood-lab/testing-os' },
       ],
       sidebar: [
+        { label: '← testing-os Home', link: '/' },
         { label: 'Handbook', items: [{ autogenerate: { directory: 'handbook' } }] },
       ],
       customCss: ['./src/styles/starlight-custom.css'],

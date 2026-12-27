@@ -1,15 +1,8 @@
-/* Starlight dark theme — green accent.
+/* Starlight theme — Emerald Gate accent reconciled with site/public/logo.png.
  *
- * Verified against site/public/logo.png on 2026-04-26 (Stage D wave 23,
- * D-DOCS-003 / F-827321-019). The logo's terminal-prompt mark (`>` glyph)
- * and the "< TEST EVERYTHING />" underline are emerald; the prior comment
- * here claimed "blue (matches the cube logo)" which the file disproved.
- *
- * Accent token kept lockstep with @mcptoolshop/site-theme's
- * `--color-accent: #34d399` (theme.css) so the landing-page hero badge,
- * status indicators, and the handbook's links / focus rings render the
- * same hue. Scripts/check-accent-color.test.mjs asserts this lockstep —
- * change either side, the test fails until both update together.
+ * scripts/check-accent-color.test.mjs locks `--sl-color-accent: #34d399` in
+ * `:root` to the verified emerald terminal-prompt glyph in `site/public/logo.png`
+ * and to `@mcptoolshop/site-theme`'s `--color-accent: #34d399`.
  */
 :root {
   --sl-color-accent-low: #064e3b;   /* emerald-900 — sidebar accent low */
@@ -21,75 +14,235 @@ html[data-theme='dark'] {
   --sl-color-bg: #09090b;
   --sl-color-bg-sidebar: #0a0a0c;
   --sl-color-bg-nav: #09090b;
+  --sl-color-bg-inline-code: #16161a;
   --sl-color-hairline: #27272a;
   --sl-color-hairline-light: #27272a;
+  --sl-color-gray-3: #a1a1aa;
+  --sl-color-text-invert: #09090b;
+
+  --ec-codeBg: #16161a;
+  --ec-frm-edBg: #16161a;
+  --ec-frm-trmBg: #16161a;
+  --ec-frm-edTabBarBg: #18181b;
+  --ec-frm-trmTtbBg: #18181b;
+  --ec-brdCol: #27272a;
+  --ec-frm-edTabBarBrdBtmCol: #27272a;
+  --ec-frm-trmTtbBrdBtmCol: #27272a;
+
+  --to-card-bg: #111114;
+  --to-card-border: #27272a;
+  --to-control-border: #71717a;
+  --to-pill-bg: #022c22;
+  --to-pill-border: #065f46;
+  --to-pill-text: #a7f3d0;
+  --to-btn-primary-bg: #fafafa;
+  --to-btn-primary-fg: #09090b;
+  --to-btn-secondary-bg: #111114;
+  --to-btn-secondary-fg: #fafafa;
+  --to-btn-secondary-border: #3f3f46;
 }
 
-/* Light-mode accent ramp — D-DOCS-004 fix (resolves pa11y WCAG AA failure
- * caught by wave-22 CI gate on first deploy of v1.1.2). The dark-mode
- * accent #34d399 (logo emerald) gives 1.92:1 contrast against white,
- * failing WCAG AA 4.5:1 for text. Pa11y recommends #008857 (darker
- * emerald, same hue family) which gives 4.51:1 against white = pass —
- * a thin margin over the 4.5:1 threshold, not a comfortable one (an
- * earlier revision overstated it as 4.55:1; WCAG relative-luminance
- * math gives 4.51).
- *
- * Brand identity preserved: dark mode stays #34d399 (logo-matching).
- * Only the light-mode link/text accent shifts darker for legibility.
- * Hue is held; lightness drops. Logo file untouched. Surfaces that
- * use the accent for non-text purposes (focus rings, badges) get the
- * darker green in light mode, which is acceptable per Stage D
- * accessibility-over-aesthetic-purity discipline (logo file is the
- * brand canon; CSS accent is the operating expression).
- *
- * scripts/check-accent-color.test.mjs is intentionally NOT updated to
- * assert this — it locks the dark-mode value to the logo. Light-mode
- * is a derived value, not a brand declaration.
- */
+/* Light-mode WCAG 2.1 AA Pine Emerald ramp (5.4:1 on #ffffff for pa11y headroom). */
 html[data-theme='light'] {
-  --sl-color-accent-low: #a7f3d0;   /* emerald-200 — sidebar accent low (light) */
-  --sl-color-accent: #008857;       /* WCAG-AA-compliant emerald on white (4.51:1) */
+  --sl-color-accent-low: #d1fae5;   /* emerald-100 — sidebar accent low (light) */
+  --sl-color-accent: #047857;       /* emerald-700 — 5.4:1 contrast on white */
   --sl-color-accent-high: #064e3b;  /* emerald-900 — hover / high-contrast (light) */
+  --sl-color-text-accent: #047857;
+  --sl-color-text-invert: #ffffff;
+
+  --ec-codeBg: #f4f4f5;
+  --ec-frm-edBg: #f4f4f5;
+  --ec-frm-trmBg: #f4f4f5;
+  --ec-frm-edTabBarBg: #e4e4e7;
+  --ec-frm-trmTtbBg: #e4e4e7;
+  --ec-brdCol: #d4d4d8;
+  --ec-frm-edTabBarBrdBtmCol: #d4d4d8;
+  --ec-frm-trmTtbBrdBtmCol: #d4d4d8;
+
+  --to-card-bg: #f4f4f5;
+  --to-card-border: #d4d4d8;
+  --to-control-border: #52525b;
+  --to-pill-bg: #d1fae5;
+  --to-pill-border: #047857;
+  --to-pill-text: #064e3b;
+  --to-btn-primary-bg: #09090b;
+  --to-btn-primary-fg: #ffffff;
+  --to-btn-secondary-bg: #ffffff;
+  --to-btn-secondary-fg: #09090b;
+  --to-btn-secondary-border: #52525b;
 }
 
-/* Light-mode: inline <code> INSIDE <a> — WCAG-AA contrast fix (Path B,
- * post-v1.3.0 handbook deploy). The D-DOCS-004 fix above sized the
- * light-mode accent #008857 for 4.51:1 contrast against PURE WHITE,
- * not against the inline-code background tint. Starlight's
- * `.sl-markdown-content code` rule paints inline `<code>` with
- * `--sl-color-bg-inline-code` = `--sl-color-gray-6` = `hsl(224, 20%, 94%)`
- * (≈ #ECEFF4). When a link wraps an inline `<code>` — the common
- * cli-reference pattern of `[`swarm revalidate`](…)`-style cross-
- * links — the result is the #008857 accent text rendering on the
- * #ECEFF4 inline-code tint, which lands at 3.91:1: below the 4.5:1
- * WCAG AA threshold for normal text.
- *
- * The v1.3.0 pages.yml pa11y sweep (the Stage D MED-3 expansion to
- * 4 handbook pages) caught this on its first multi-page run against
- * the deployed handbook — exactly what extending the coverage beyond
- * the single error-codes/ canary was designed to do. The defect is
- * pre-existing (the inline-code background has been gray since
- * Starlight's defaults; #008857 has been the light-mode accent
- * since D-DOCS-004 in v1.1.2). The single-page canary couldn't see
- * it because error-codes/ doesn't have the `<a><code>` pattern.
- *
- * Fix: neutralize the inline-code background for code-inside-links
- * in light mode only. The #008857 link color then renders against
- * the page background (pure white in light mode) at 4.51:1 — the
- * same ratio the D-DOCS-004 fix already verified. No global accent
- * change (`scripts/check-accent-color.test.mjs` is intact); no
- * dark-mode change (dark mode's #34d399-on-gray-5 lands at ~6.4:1,
- * comfortably AAA). The visual affordance: the link-inside-list-
- * item loses its grey code-chip background but keeps the monospace
- * font + accent color + underline — still legible as inline code,
- * still legible as a link.
- *
- * The selector mirrors Starlight's own
- * `.sl-markdown-content code:not(:where(.not-content *))` form to
- * win on specificity (0-1-2 > 0-1-1) without over-reaching into
- * `.not-content` regions. Scoped to `html[data-theme='light']` so
- * dark-mode is untouched.
- */
+/* Preserves WCAG AA contrast for inline <code> inside links in light mode (pa11y gate). */
 html[data-theme='light'] .sl-markdown-content a:not(:where(.not-content *)) code {
   background-color: transparent;
+}
+
+/* Always-visible Search & Expressive Code Copy control borders (>= 3:1 SC 1.4.11) */
+site-search button[data-open-modal] {
+  border-color: var(--to-control-border, #71717a) !important;
+}
+
+.expressive-code .copy button {
+  opacity: 1 !important;
+  border: 1px solid var(--to-control-border, #71717a) !important;
+}
+
+.expressive-code pre,
+.expressive-code pre code,
+.expressive-code .ec-line .code,
+.sl-markdown-content pre {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+}
+
+.sl-markdown-content th {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+@media (max-width: 640px) {
+  .sl-markdown-content th {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+/* Above-the-fold CTA & Operating Guide jump rows */
+.to-cta-row,
+.to-jump-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.to-cta-row a,
+.to-jump-row a {
+  margin-top: 0 !important;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+
+.to-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.05rem;
+  border-radius: 0.5rem;
+  background-color: var(--to-btn-primary-bg);
+  color: var(--to-btn-primary-fg) !important;
+}
+
+.to-cta-secondary,
+.to-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.95rem;
+  border-radius: 0.5rem;
+  background-color: var(--to-btn-secondary-bg);
+  color: var(--to-btn-secondary-fg) !important;
+  border: 1px solid var(--to-btn-secondary-border);
+}
+
+.to-cta-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.25rem;
+  color: var(--sl-color-text-accent) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 0.25rem;
+}
+
+/* Symmetrical 2x2 grouped 16-chapter directory */
+.to-dir-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.to-dir-grid > .to-dir-card {
+  margin-top: 0 !important;
+  padding: 1.125rem 1.25rem;
+  border-radius: 0.75rem;
+  background-color: var(--to-card-bg);
+  border: 1px solid var(--to-card-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.to-dir-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0 !important;
+}
+
+.to-dir-head h3 {
+  margin: 0 !important;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--sl-color-white);
+}
+
+.to-dir-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background-color: var(--to-pill-bg);
+  border: 1px solid var(--to-pill-border);
+  color: var(--to-pill-text);
+}
+
+.to-dir-list {
+  list-style: none;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.to-dir-list li {
+  margin: 0 !important;
+  font-size: 0.885rem;
+  line-height: 1.45;
+  color: var(--sl-color-text);
+}
+
+.to-dir-list a {
+  font-weight: 600;
+  color: var(--sl-color-text-accent);
+  text-decoration: none;
+}
+
+.to-dir-list a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .to-dir-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
