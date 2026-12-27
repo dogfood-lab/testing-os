@@ -7,6 +7,14 @@ sidebar:
 
 testing-os is the centralized dogfood evidence system for the [Dogfood Lab](https://github.com/dogfood-lab) and [mcp-tool-shop-org](https://github.com/mcp-tool-shop-org) GitHub orgs — it accepts dispatched submissions from repos under `dogfood-lab/*` and `mcp-tool-shop-org/*` (per the [README threat model](https://github.com/dogfood-lab/testing-os#threat-model)). It proves, with auditable evidence, that each governed repo was actually exercised in a dogfood-worthy way.
 
+<div class="to-cta-row">
+  <a class="to-cta-primary" href="/testing-os/handbook/beginners/">Beginner's Guide →</a>
+  <a class="to-cta-secondary" href="/testing-os/handbook/operating-guide/">Operating Guide</a>
+  <a class="to-cta-secondary" href="/testing-os/dashboard/">Live Dashboard</a>
+  <a class="to-cta-secondary" href="/testing-os/atlas/">Atlas</a>
+  <a class="to-cta-link" href="/testing-os/">← testing-os Home</a>
+</div>
+
 ## What This System Does
 
 - **Source repos** define scenarios and run dogfood workflows
@@ -32,16 +40,58 @@ testing-os is the centralized dogfood evidence system for the [Dogfood Lab](http
 
 ## Getting Started
 
-> **Start here →** [Beginner's Guide](./beginners/) walks you through testing-os end-to-end on your first repo. The other pages below are reference material — open them as you need them.
+> **Start here →** [Beginner's Guide](./beginners/) walks you through testing-os end-to-end on your first repo, and [swarm CLI reference](./cli-reference/) provides a per-verb quick reference for all 33 `swarm` verbs.
 
-- [Beginner's Guide](./beginners/) -- new to testing-os? start here
-- [Architecture](./architecture/) -- how the system works
-- [Contracts](./contracts/) -- the seven defining contracts
-- [Operating Guide](./operating-guide/) -- day-to-day operations
-- [Integration](./integration/) -- how other systems consume dogfood status
-- [Intelligence Layer](./intelligence-layer/) -- how evidence becomes reusable portfolio memory
-- [State Machines](./state-machines/) -- the four distinct status vocabularies (record classification, finding review, wave-finding classification, agent_run lifecycle) and which layer each one operates at
-- [Recovery — The Three R's](./recovery/) -- revalidate, rewind, redrive — the lawful recovery contract
-- [swarm history](./swarm-history/) -- deep-audit the wave_state_events transition chain
-- [swarm CLI reference](./cli-reference/) -- per-verb quick reference for all 33 `swarm` verbs, with cross-links to the deep-dive pages
-- [Error Code Reference](./error-codes/) -- structured error codes surfaced by testing-os CLIs
+<div class="to-dir-grid">
+  <div class="to-dir-card">
+    <div class="to-dir-head">
+      <h3>Start &amp; Overview</h3>
+      <span class="to-dir-pill">4 chapters</span>
+    </div>
+    <ul class="to-dir-list">
+      <li><a href="./beginners/">Beginner's Guide</a> — End-to-end walkthrough for onboarding your first repo</li>
+      <li><a href="./architecture/">Architecture</a> — How submissions, verification, and indexes fit together</li>
+      <li><a href="./atlas/">Atlas</a> — Machine-readable repo topology map and boundary checks</li>
+      <li><a href="./integration/">Integration</a> — How shipcheck Gate F and consumers read dogfood verdicts</li>
+    </ul>
+  </div>
+
+  <div class="to-dir-card">
+    <div class="to-dir-head">
+      <h3>Governance &amp; Contracts</h3>
+      <span class="to-dir-pill">4 chapters</span>
+    </div>
+    <ul class="to-dir-list">
+      <li><a href="./contracts/">Contracts</a> — The seven defining schemas across records and intelligence</li>
+      <li><a href="./policy-dsl/">Policy DSL</a> — Enforcement tiers, freshness windows, and review rules</li>
+      <li><a href="./state-machines/">State Machines</a> — Record, finding, wave, and agent_run status vocabularies</li>
+      <li><a href="./read-model/">Read Model Reference</a> — Queryable indexes and portfolio projection shapes</li>
+    </ul>
+  </div>
+
+  <div class="to-dir-card">
+    <div class="to-dir-head">
+      <h3>Operations &amp; Recovery</h3>
+      <span class="to-dir-pill">4 chapters</span>
+    </div>
+    <ul class="to-dir-list">
+      <li><a href="./operating-guide/">Operating Guide</a> — Weekly freshness review, onboarding, and DB lock recovery</li>
+      <li><a href="./recovery/">Recovery — The Three R's</a> — Lawful revalidate, rewind, and redrive contracts</li>
+      <li><a href="./swarm-history/">swarm history</a> — Deep-audit the wave_state_events transition chain</li>
+      <li><a href="./error-codes/">Error Code Reference</a> — Structured error codes surfaced by testing-os CLIs</li>
+    </ul>
+  </div>
+
+  <div class="to-dir-card">
+    <div class="to-dir-head">
+      <h3>Intelligence, Swarm &amp; Reference</h3>
+      <span class="to-dir-pill">4 chapters</span>
+    </div>
+    <ul class="to-dir-list">
+      <li><a href="./intelligence-layer/">Intelligence Layer</a> — How evidence becomes reusable portfolio memory</li>
+      <li><a href="./trajectory/">The trajectory layer</a> — Compiled roadmaps, drain queues, and operator notes</li>
+      <li><a href="./cli-reference/">swarm CLI reference</a> — Per-verb quick reference for every swarm subcommand</li>
+      <li><a href="/testing-os/dashboard/">Live Dashboard</a> &amp; <a href="/testing-os/atlas/">Interactive Atlas</a> — Live browser views of governed repos and boundaries</li>
+    </ul>
+  </div>
+</div>

@@ -5,6 +5,14 @@ sidebar:
   order: 3
 ---
 
+<div class="to-jump-row">
+  <a class="to-jump-pill" href="#weekly-freshness-review">Freshness Review</a>
+  <a class="to-jump-pill" href="#new-repo-onboarding">New Repo Onboarding</a>
+  <a class="to-jump-pill" href="#running-ingestion-locally">Local Ingestion</a>
+  <a class="to-jump-pill" href="#recovering-from-a-locked-control-plane-db">DB Lock Recovery</a>
+  <a class="to-jump-pill" href="#rollout-doctrine">Rollout Doctrine</a>
+</div>
+
 ## Weekly: Freshness Review
 
 1. Run the portfolio generator: `node packages/portfolio/generate.js`

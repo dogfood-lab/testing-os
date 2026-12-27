@@ -11,6 +11,13 @@ import DataTable from '@mcptoolshop/site-theme/components/DataTable.astro';
 import CodeCardGrid from '@mcptoolshop/site-theme/components/CodeCardGrid.astro';
 import ApiList from '@mcptoolshop/site-theme/components/ApiList.astro';
 import { config } from '../site-config';
+
+const nav = [
+  ...config.sections.map((s) => ({ href: `#${s.id}`, label: s.title })),
+  { href: 'handbook/', label: 'Handbook' },
+  { href: 'dashboard/', label: 'Dashboard' },
+  { href: 'atlas/', label: 'Atlas' },
+];
 ---
 
 <BaseLayout
@@ -21,7 +28,7 @@ import { config } from '../site-config';
   repoUrl={config.repoUrl}
   npmUrl={config.npmUrl}
   footerText={config.footerText}
-  nav={config.sections.map(s => ({ href: `#${s.id}`, label: s.title }))}
+  nav={nav}
 >
   <Hero {...config.hero} />
 
