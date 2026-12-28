@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process';
+import { execFile, spawnSync } from 'node:child_process';
 import { LOCATION_VARIABLES, REF_PATTERN, isRefShaped, withoutGitLocation } from '../core/git-env.js';
 
 export { LOCATION_VARIABLES, REF_PATTERN, isRefShaped, withoutGitLocation };
@@ -34,6 +34,20 @@ export const READ_ONLY_ENV = Object.freeze({ GIT_NO_LAZY_FETCH: '1', GIT_OPTIONA
 // tree copied with its .git, or one the user's own configuration names, can.
 const NO_DRIVERS = Object.freeze({ show: ['--no-textconv', '--no-ext-diff'], diff: ['--no-textconv', '--no-ext-diff'] });
 
+function prepareGit(cwd, args, encoding) {
+  if (!READ_COMMANDS.has(args[0]) || !readsOnly(args)) throw new Error(`atlas sidecar: git ${args.slice(0, 2).join(' ')} is not a read command`);
+  return {
+    argv: ['-c', 'core.fsmonitor=false', args[0], ...(NO_DRIVERS[args[0]] ?? []), ...args.slice(1)],
+    options: {
+      cwd,
+      encoding: encoding === 'buffer' ? 'buffer' : 'utf8',
+      env: { ...withoutGitLocation(process.env), ...READ_ONLY_ENV },
+      maxBuffer: MAX_BUFFER,
+      windowsHide: true,
+    },
+  };
+}
+
 /**
  * @param {string} cwd
  * @param {string[]} args the subcommand first
@@ -41,18 +55,40 @@ const NO_DRIVERS = Object.freeze({ show: ['--no-textconv', '--no-ext-diff'], dif
  * @returns {{ ok: boolean, status: number|null, stdout: string|Buffer, stderr: string }}
  */
 export function git(cwd, args, { encoding = 'utf8', input } = {}) {
-  if (!READ_COMMANDS.has(args[0]) || !readsOnly(args)) throw new Error(`atlas sidecar: git ${args.slice(0, 2).join(' ')} is not a read command`);
-  const result = spawnSync('git', ['-c', 'core.fsmonitor=false', args[0], ...(NO_DRIVERS[args[0]] ?? []), ...args.slice(1)], {
-    cwd,
-    encoding: encoding === 'buffer' ? 'buffer' : 'utf8',
-    env: { ...withoutGitLocation(process.env), ...READ_ONLY_ENV },
-    maxBuffer: MAX_BUFFER,
-    windowsHide: true,
+  const { argv, options } = prepareGit(cwd, args, encoding);
+  const result = spawnSync('git', argv, {
+    ...options,
     // As bytes: spawnSync would read a string through the output encoding.
     ...(input == null ? {} : { input: Buffer.from(input, 'utf8') }),
   });
   const stderr = Buffer.isBuffer(result.stderr) ? result.stderr.toString('utf8') : String(result.stderr ?? '');
   return { ok: result.status === 0, status: result.status, stdout: result.stdout ?? '', stderr };
+}
+
+/**
+ * Non-blocking counterpart to git(): runs the same read-only git command
+ * asynchronously so the Node.js event loop stays responsive.
+ *
+ * @param {string} cwd
+ * @param {string[]} args the subcommand first
+ * @param {{ encoding?: 'utf8' | 'buffer', input?: string }} [options]
+ * @returns {Promise<{ ok: boolean, status: number|null, stdout: string|Buffer, stderr: string }>}
+ */
+export async function gitAsync(cwd, args, { encoding = 'utf8', input } = {}) {
+  const { argv, options } = prepareGit(cwd, args, encoding);
+  return new Promise((resolve) => {
+    const child = execFile('git', argv, options, (err, stdout, stderr) => {
+      const status = err == null ? 0 : (typeof err.code === 'number' ? err.code : null);
+      const out = stdout ?? (encoding === 'buffer' ? Buffer.alloc(0) : '');
+      const errText = Buffer.isBuffer(stderr) ? stderr.toString('utf8') : String(stderr ?? '');
+      resolve({ ok: err == null && status === 0, status, stdout: out, stderr: errText });
+    });
+    if (child.stdin) {
+      child.stdin.on('error', () => {});
+      if (input != null) child.stdin.end(Buffer.from(input, 'utf8'));
+      else child.stdin.end();
+    }
+  });
 }
 
 /** The top of the working tree that holds dir, or null when dir is in none. */
@@ -72,6 +108,12 @@ export function head(root) {
   return result.ok ? String(result.stdout).trim() : null;
 }
 
+/** Non-blocking counterpart to head(). */
+export async function headAsync(root) {
+  const result = await gitAsync(root, ['rev-parse', '--verify', '--quiet', 'HEAD^{commit}']);
+  return result.ok ? String(result.stdout).trim() : null;
+}
+
 /**
  * Whether commit is tip or an ancestor of it: by default HEAD, this
  * checkout's history; or the commit a ref names.
@@ -82,11 +124,34 @@ export function inHistory(root, commit, tip = 'HEAD') {
   return git(root, ['merge-base', '--is-ancestor', commit, tip]).ok;
 }
 
+/** Non-blocking counterpart to inHistory(). */
+export async function inHistoryAsync(root, commit, tip = 'HEAD') {
+  if (!/^[0-9a-f]{40}$/.test(String(commit))) return false;
+  const [exists, ancestor] = await Promise.all([
+    gitAsync(root, ['cat-file', '-e', `${commit}^{commit}`]),
+    gitAsync(root, ['merge-base', '--is-ancestor', commit, tip]),
+  ]);
+  return exists.ok && ancestor.ok;
+}
+
 /** The commit a ref names in this clone, or null when it names none. */
 export function commitOf(root, ref) {
   if (!isRefShaped(ref)) return null;
   const result = git(root, ['rev-parse', '--verify', '--quiet', '--end-of-options', `${ref}^{commit}`]);
   return result.ok ? String(result.stdout).trim() : null;
+}
+
+/** Non-blocking counterpart to commitOf(). */
+export async function commitOfAsync(root, ref) {
+  if (!isRefShaped(ref)) return null;
+  const result = await gitAsync(root, ['rev-parse', '--verify', '--quiet', '--end-of-options', `${ref}^{commit}`]);
+  return result.ok ? String(result.stdout).trim() : null;
+}
+
+function parseDistance(result) {
+  if (!result.ok) return null;
+  const [behind, ahead] = String(result.stdout).trim().split(/\s+/).map(Number);
+  return Number.isInteger(ahead) && Number.isInteger(behind) ? { ahead, behind } : null;
 }
 
 /**
@@ -97,10 +162,12 @@ export function commitOf(root, ref) {
  * @returns {{ ahead: number, behind: number } | null}
  */
 export function distanceFromHead(root, commit) {
-  const result = git(root, ['rev-list', '--left-right', '--count', `HEAD...${commit}`]);
-  if (!result.ok) return null;
-  const [behind, ahead] = String(result.stdout).trim().split(/\s+/).map(Number);
-  return Number.isInteger(ahead) && Number.isInteger(behind) ? { ahead, behind } : null;
+  return parseDistance(git(root, ['rev-list', '--left-right', '--count', `HEAD...${commit}`]));
+}
+
+/** Non-blocking counterpart to distanceFromHead(). */
+export async function distanceFromHeadAsync(root, commit) {
+  return parseDistance(await gitAsync(root, ['rev-list', '--left-right', '--count', `HEAD...${commit}`]));
 }
 
 /**
@@ -111,7 +178,26 @@ export function distanceFromHead(root, commit) {
  * @returns {{ name: string, commit: string } | null}
  */
 export function upstreamOf(root) {
-  return upstreamsOf(root)[0] ?? null;
+  for (const spec of ['@{u}', 'origin/HEAD']) {
+    const named = git(root, ['rev-parse', '--abbrev-ref', '--symbolic-full-name', spec]);
+    const name = named.ok ? String(named.stdout).trim() : '';
+    if (!name || !isRefShaped(name)) continue;
+    const commit = commitOf(root, name);
+    if (commit) return { name, commit };
+  }
+  return null;
+}
+
+/** Non-blocking counterpart to upstreamOf(). */
+export async function upstreamOfAsync(root) {
+  for (const spec of ['@{u}', 'origin/HEAD']) {
+    const named = await gitAsync(root, ['rev-parse', '--abbrev-ref', '--symbolic-full-name', spec]);
+    const name = named.ok ? String(named.stdout).trim() : '';
+    if (!name || !isRefShaped(name)) continue;
+    const commit = await commitOfAsync(root, name);
+    if (commit) return { name, commit };
+  }
+  return null;
 }
 
 /** Each fetched upstream in that order, @{u} then origin/HEAD, the same ref once. */
@@ -127,9 +213,32 @@ export function upstreamsOf(root) {
   return out;
 }
 
+/** Non-blocking counterpart to upstreamsOf(). */
+export async function upstreamsOfAsync(root) {
+  const named = await Promise.all(['@{u}', 'origin/HEAD'].map((spec) => gitAsync(root, ['rev-parse', '--abbrev-ref', '--symbolic-full-name', spec])));
+  const names = [];
+  for (const entry of named) {
+    const name = entry.ok ? String(entry.stdout).trim() : '';
+    if (!name || !isRefShaped(name) || names.includes(name)) continue;
+    names.push(name);
+  }
+  const commits = await Promise.all(names.map((name) => commitOfAsync(root, name)));
+  const out = [];
+  for (let i = 0; i < names.length; i += 1) {
+    if (commits[i]) out.push({ name: names[i], commit: commits[i] });
+  }
+  return out;
+}
+
 /** The id git keeps a file under at a commit or ref, or null when it holds none there. */
 export function blobAt(root, rev, path) {
   const result = git(root, ['rev-parse', '--verify', '--quiet', '--end-of-options', `${rev}:${path}`]);
+  return result.ok ? String(result.stdout).trim() : null;
+}
+
+/** Non-blocking counterpart to blobAt(). */
+export async function blobAtAsync(root, rev, path) {
+  const result = await gitAsync(root, ['rev-parse', '--verify', '--quiet', '--end-of-options', `${rev}:${path}`]);
   return result.ok ? String(result.stdout).trim() : null;
 }
 
@@ -152,21 +261,8 @@ export function trackedAt(root, commit) {
   return out;
 }
 
-/**
- * The bytes of files at a commit, read in one git process: a map from each
- * path to its content, a path the commit does not hold left out.
- *
- * @param {string} root
- * @param {string} commit
- * @param {string[]} paths
- * @returns {Map<string, Buffer>}
- */
-export function filesAt(root, commit, paths) {
+function parseBatchFiles(bytes, paths) {
   const out = new Map();
-  if (paths.length === 0) return out;
-  const result = git(root, ['cat-file', '--batch'], { encoding: 'buffer', input: paths.map((path) => `${commit}:${path}`).join('\n') + '\n' });
-  if (!result.ok) return out;
-  const bytes = result.stdout;
   let at = 0;
   for (const path of paths) {
     const end = bytes.indexOf(0x0a, at);
@@ -184,8 +280,38 @@ export function filesAt(root, commit, paths) {
   return out;
 }
 
+/**
+ * The bytes of files at a commit, read in one git process: a map from each
+ * path to its content, a path the commit does not hold left out.
+ *
+ * @param {string} root
+ * @param {string} commit
+ * @param {string[]} paths
+ * @returns {Map<string, Buffer>}
+ */
+export function filesAt(root, commit, paths) {
+  if (paths.length === 0) return new Map();
+  const result = git(root, ['cat-file', '--batch'], { encoding: 'buffer', input: paths.map((path) => `${commit}:${path}`).join('\n') + '\n' });
+  if (!result.ok) return new Map();
+  return parseBatchFiles(result.stdout, paths);
+}
+
+/** Non-blocking counterpart to filesAt(). */
+export async function filesAtAsync(root, commit, paths) {
+  if (paths.length === 0) return new Map();
+  const result = await gitAsync(root, ['cat-file', '--batch'], { encoding: 'buffer', input: paths.map((path) => `${commit}:${path}`).join('\n') + '\n' });
+  if (!result.ok) return new Map();
+  return parseBatchFiles(result.stdout, paths);
+}
+
 /** Whether the clone holds only part of its history (a shallow clone). */
 export function isShallow(root) {
   const result = git(root, ['rev-parse', '--is-shallow-repository']);
+  return result.ok && String(result.stdout).trim() === 'true';
+}
+
+/** Non-blocking counterpart to isShallow(). */
+export async function isShallowAsync(root) {
+  const result = await gitAsync(root, ['rev-parse', '--is-shallow-repository']);
   return result.ok && String(result.stdout).trim() === 'true';
 }
