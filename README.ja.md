@@ -24,7 +24,7 @@
 *AIによるソフトウェア支援のためのプロトコル、証拠ストア、および学習ループ。*
 
 <!-- version:start -->
-**v1.29.0** — 最新のリリース。変更点は[CHANGELOG.md](CHANGELOG.md)を参照。
+**v1.30.0** — 最新のリリース。変更点は[CHANGELOG.md](CHANGELOG.md)を参照。
 <!-- version:end -->
 
 📖 **[ハンドブックを読む →](https://dogfood-lab.github.io/testing-os/handbook/)**

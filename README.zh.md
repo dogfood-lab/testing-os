@@ -24,7 +24,7 @@
 *用于人工智能辅助软件的协议、证据存储和学习循环。*
 
 <!-- version:start -->
-**v1.29.0** — 当前发布版本。有关已发布内容，请参阅 [CHANGELOG.md](CHANGELOG.md)。
+**v1.30.0** — 当前发布版本。有关已发布内容，请参阅 [CHANGELOG.md](CHANGELOG.md)。
 <!-- version:end -->
 
 📖 **[阅读手册 →](https://dogfood-lab.github.io/testing-os/handbook/)**
