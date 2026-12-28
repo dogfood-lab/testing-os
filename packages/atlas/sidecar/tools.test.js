@@ -7,17 +7,16 @@ import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
-import { makeThisRepository } from '../core/fixture-repo.js';
 import { reachAnswer } from './reach-tool.js';
 import { assertInventsNothing, committedMap, explainJson } from './test-oracle.js';
 
 /**
  * The four tools that answer from the committed map, called through the
  * official SDK client (which checks each answer against the tool's output
- * schema), on a fixture and on this repository. Every fact in every answer
- * must equal a fact in the committed map or in explain --json. atlas_reach
- * follows parsed and declared edges as far as they go and lists a text-found
- * reader one step out without following it.
+ * schema), on a fixture. Every fact in every answer must equal a fact in
+ * the committed map or in explain --json. atlas_reach follows parsed and
+ * declared edges as far as they go and lists a text-found reader one step
+ * out without following it.
  */
 
 const CLI = fileURLToPath(new URL('../cli.js', import.meta.url));
@@ -122,27 +121,6 @@ describe('the tools on the committed map', () => {
       const changes = await call(client, 'atlas_changes', { since: firstMap });
       assertInventsNothing('atlas_changes', changes.answer, source, { base });
       assert.deepEqual(items(changes.answer, 'import-added').map((item) => item.sentence), ['tools now imports lib.']);
-    } finally {
-      await client.close();
-    }
-  });
-
-  // This repository's tree with a history of its own, so the test runs the
-  // same in a shallow clone: the map committed at HEAD, then made again.
-  it('answer on this repository from its committed map', async () => {
-    const own = makeThisRepository({ prefix: 'atlas-tools-this-' });
-    scratch.push(own);
-    const source = committedMap(own);
-    const client = await connect(own);
-    try {
-      const path = 'packages/ingest/persist.js';
-      assertInventsNothing('atlas_explain', (await call(client, 'atlas_explain', { path })).answer, source, { explained: explainJson(own, path) });
-      assertInventsNothing('atlas_overview', (await call(client, 'atlas_overview', {})).answer, source);
-      assertInventsNothing('atlas_reach', (await call(client, 'atlas_reach', { paths: ['packages/verify/index.js'] })).answer, source);
-      const [, earlier] = git(own, ['log', '--format=%H', '-n', '2', '--', 'atlas/structure.json']).split('\n');
-      assert.ok(earlier, 'the map as HEAD committed it, before it was made again');
-      const base = JSON.parse(git(own, ['show', `${earlier}:atlas/structure.json`]));
-      assertInventsNothing('atlas_changes', (await call(client, 'atlas_changes', { since: earlier })).answer, source, { base });
     } finally {
       await client.close();
     }

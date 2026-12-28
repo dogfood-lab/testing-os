@@ -1,18 +1,17 @@
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { after, describe, it } from 'node:test';
-import { makeThisRepository } from '../core/fixture-repo.js';
 import { git, mappedRepository, modernMeta, startServer } from './test-client.js';
 
 /**
  * atlas_check_change: the tests and doors a change reaches, what it does to
  * the structure, and whether the map must be regenerated, checked against
  * what atlas check itself says of the same tree; "a full refresh is needed"
- * and nothing else for a change a scoped reading cannot settle; and the time
- * it takes on 20 changed files of this repository.
+ * and nothing else for a change a scoped reading cannot settle; and 20-file
+ * truncation on a fixture.
  */
 
 const CLI = fileURLToPath(new URL('../cli.js', import.meta.url));
@@ -144,28 +143,26 @@ describe('a change the scoped reading cannot settle', () => {
   }
 });
 
-describe('the time atlas_check_change takes on 20 changed files of this repository', () => {
-  it('is measured and reported', async (t) => {
-    // This repository's tree with a history of its own, mapped, so a shallow
-    // clone runs the timing as a full one does.
-    const clone = makeThisRepository({ prefix: 'atlas-check-speed-' });
-    scratch.push(clone);
-    const structure = JSON.parse(readFileSync(join(clone, 'atlas', 'structure.json'), 'utf8'));
-    // Twenty source files the map holds, spread over the packages, each
-    // changed by a line.
-    const candidates = structure.boundaries.filter((boundary) => boundary.role === 'code')
-      .flatMap((boundary) => boundary.files.map((file) => file.path))
-      .filter((path) => path.startsWith('packages/') && /\.(js|mjs|ts)$/.test(path) && !/\.test\.|\/fixtures\//.test(path)).sort();
-    const step = Math.floor(candidates.length / 20);
-    const files = Array.from({ length: 20 }, (_, i) => candidates[i * step]);
-    for (const path of files) appendFileSync(join(clone, path), '\n// changed for the timing\n');
-    const started = Date.now();
-    const result = await check(clone, { files });
-    const elapsed = Date.now() - started;
-    t.diagnostic(`atlas_check_change on 20 changed files of this repository: ${elapsed} ms, server start and exit included`);
-    // The answer is cut to its size, so the count stands beside the list.
+describe('20 changed files in a fixture', () => {
+  it('cuts the changed list to fit the answer cap and reports changedTotal as 20', async () => {
+    const root = fresh();
+    const files = Array.from({ length: 20 }, (_, i) => `lib/module-${String(i + 1).padStart(2, '0')}.js`);
+    for (const path of files) {
+      writeFileSync(join(root, path), "import { run } from './core.js';\nexport function step(value) {\n  if (!value) throw new Error('missing');\n  return run(value);\n}\n");
+    }
+    git(root, ['add', '-A']);
+    git(root, ['-c', 'user.email=atlas@example.com', '-c', 'user.name=atlas', 'commit', '-q', '-m', 'add twenty modules']);
+    const mapped = spawnSync(process.execPath, [CLI, 'map'], { cwd: root, encoding: 'utf8' });
+    assert.equal(mapped.status, 0, mapped.stdout + mapped.stderr);
+    git(root, ['add', '-A']);
+    git(root, ['-c', 'user.email=atlas@example.com', '-c', 'user.name=atlas', 'commit', '-q', '-m', 'map twenty modules']);
+
+    for (const path of files) appendFileSync(join(root, path), '\n// changed\n');
+    const result = await check(root, { files });
     const { answer } = result.structuredContent;
-    assert.equal(answer.changedTotal ?? answer.changed.length, 20);
+    assert.equal(answer.changedTotal, 20);
+    assert.equal(answer.changedComplete, false);
+    assert.ok(answer.changed.length > 0 && answer.changed.length < 20, `expected truncated changed list, got ${answer.changed.length}`);
     assert.equal(answer.verdict.fullRefresh.needed, false);
   });
 });

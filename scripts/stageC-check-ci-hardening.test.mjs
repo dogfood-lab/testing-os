@@ -168,14 +168,40 @@ test('F-92a05b18: the proof-of-life job pins the exact same actions/checkout and
 
 // The codecov job came with the Codecov upload: it is the one job that holds
 // an OIDC token, and scripts/ci-atlas-diff.test.mjs pins its permissions.
-test('F-92a05b18: exactly three top-level jobs exist — build-and-test, the codecov upload job and the proof-of-life job, and no fourth crept in', () => {
+// atlas-self-repo runs the whole-repository Atlas suites independently of
+// build-and-test so PR feedback stays fast.
+test('F-92a05b18: exactly four top-level jobs exist — build-and-test, codecov, atlas-self-repo, and the proof-of-life job', () => {
   const text = readFileSync(ciPath, 'utf8');
   const jobsIdx = text.indexOf('\njobs:');
   const jobsBlock = text.slice(jobsIdx);
   const jobNames = [...jobsBlock.matchAll(/^  ([a-zA-Z_][a-zA-Z0-9_-]*):\s*$/gm)].map((m) => m[1]);
   assert.deepEqual(
     jobNames,
-    ['build-and-test', 'codecov', 'windows-step-fixtures-proof-of-life'],
-    'exactly these three top-level jobs, in this order — a new job must not silently multiply, and build-and-test must not be renamed or removed',
+    ['build-and-test', 'codecov', 'atlas-self-repo', 'windows-step-fixtures-proof-of-life'],
+    'exactly these four top-level jobs, in this order — a new job must not silently multiply, and build-and-test must not be renamed or removed',
   );
+});
+
+test('atlas-self-repo runs independently with read-only permissions, pinned SHAs matching build-and-test, and npm run test:self-repo', () => {
+  const text = readFileSync(ciPath, 'utf8');
+  const buildIdx = text.indexOf('\n  build-and-test:');
+  const selfRepoIdx = text.indexOf('\n  atlas-self-repo:');
+  const windowsIdx = text.indexOf('\n  windows-step-fixtures-proof-of-life:');
+  assert.ok(selfRepoIdx > buildIdx && windowsIdx > selfRepoIdx, 'expected atlas-self-repo between build-and-test and windows-step-fixtures-proof-of-life');
+  const buildBlock = text.slice(buildIdx, selfRepoIdx);
+  const selfRepoBlock = text.slice(selfRepoIdx, windowsIdx);
+
+  assert.match(selfRepoBlock, /runs-on:\s*ubuntu-latest/);
+  assert.match(selfRepoBlock, /\n {4}permissions:\n {6}contents: read\n {4}steps:/);
+  assert.doesNotMatch(selfRepoBlock, /pull-requests:|id-token:/, 'atlas-self-repo keeps a read-only token');
+  assert.doesNotMatch(selfRepoBlock, /\bneeds:/, 'atlas-self-repo runs independently of build-and-test');
+  assert.match(selfRepoBlock, /persist-credentials:\s*false/);
+  assert.match(selfRepoBlock, /run:\s*npm run test:self-repo --workspace @dogfood-lab\/atlas\s*$/m);
+
+  const extractSha = (block, action) => {
+    const m = block.match(new RegExp(`uses:\\s*${action.replace('/', '\\/')}@([0-9a-f]{40})`));
+    return m ? m[1] : null;
+  };
+  assert.equal(extractSha(selfRepoBlock, 'actions/checkout'), extractSha(buildBlock, 'actions/checkout'));
+  assert.equal(extractSha(selfRepoBlock, 'actions/setup-node'), extractSha(buildBlock, 'actions/setup-node'));
 });
