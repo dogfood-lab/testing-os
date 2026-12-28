@@ -26,7 +26,7 @@ import { UNSAFE_SEGMENT, isUnsafeSegment } from './lib/unsafe-segment.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PACKAGES_DIR = resolve(__dirname, '..');
-const SHARED_HELPER = resolve(PACKAGES_DIR, 'ingest', 'lib', 'unsafe-segment.js');
+const SHARED_HELPER = resolve(PACKAGES_DIR, 'shared', 'unsafe-segment.js');
 
 function listJsFiles(root) {
   const out = [];
@@ -105,7 +105,7 @@ describe('F-916867-005 — only the shared helper defines unsafeSegment', () => 
       [],
       `Found inline unsafeSegment (re-)definitions outside the shared helper:\n  ${offenders.join('\n  ')}\n` +
       'Use `import { isUnsafeSegment } from "./lib/unsafe-segment.js"` (in-package) or ' +
-      '`import { isUnsafeSegment } from "@dogfood-lab/ingest/lib/unsafe-segment.js"` (cross-package).',
+      '`import { isUnsafeSegment } from "@dogfood-lab/shared/unsafe-segment.js"` (cross-package).',
     );
   });
 
@@ -127,7 +127,7 @@ describe('F-916867-005 — only the shared helper defines unsafeSegment', () => 
       const src = readFileSync(file, 'utf-8');
       assert.match(
         src,
-        /from\s+['"](?:@dogfood-lab\/ingest\/lib\/unsafe-segment\.js|\.\/lib\/unsafe-segment\.js)['"]/,
+        /from\s+['"](?:@dogfood-lab\/shared\/unsafe-segment\.js|\.\/lib\/unsafe-segment\.js)['"]/,
         `${file} must import from the shared unsafe-segment helper`,
       );
     }

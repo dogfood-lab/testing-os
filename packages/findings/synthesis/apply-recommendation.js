@@ -34,7 +34,7 @@ import { resolve } from 'node:path';
 import { existsSync } from 'node:fs';
 import * as yaml from 'js-yaml';
 
-import { isUnsafeSegment } from '@dogfood-lab/ingest/lib/unsafe-segment.js';
+import { isUnsafeSegment } from '@dogfood-lab/shared/unsafe-segment.js';
 import { atomicWriteFileSync } from '../lib/atomic-write.js';
 import { loadYamlFile } from '../lib/safe-yaml-load.js';
 import { findArtifactById } from '../review/review-artifacts.js';

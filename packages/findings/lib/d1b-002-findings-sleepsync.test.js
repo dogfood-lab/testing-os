@@ -29,7 +29,7 @@ import { fileURLToPath } from 'node:url';
 import { renameWithRetry } from './rename-with-retry.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const RENAME_HELPER_PATH = resolve(__dirname, 'rename-with-retry.js');
+const RENAME_HELPER_PATH = resolve(__dirname, '../../shared/rename-with-retry.js');
 
 describe('D1B-002 (findings): rename-with-retry sleepSync swap', () => {
   it('mechanical invariant: source no longer contains the spin-loop pattern', () => {

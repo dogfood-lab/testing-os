@@ -6,7 +6,7 @@
 import { readdirSync, existsSync, statSync } from 'node:fs';
 import { resolve, join, extname } from 'node:path';
 
-import { isUnsafeSegment } from '@dogfood-lab/ingest/lib/unsafe-segment.js';
+import { isUnsafeSegment } from '@dogfood-lab/shared/unsafe-segment.js';
 import { loadJsonFile } from '../lib/safe-yaml-load.js';
 
 /**
@@ -45,7 +45,7 @@ export function loadRecordsForRepoWithSkips(rootDir, repoKey) {
   }
   const [org, repo] = segments;
   // Path-traversal guard: F-916867-005. Mirrors persist.js + load-context.js
-  // via the central helper at @dogfood-lab/ingest/lib/unsafe-segment.js.
+  // via the central helper at @dogfood-lab/shared/unsafe-segment.js.
   // A malformed repoKey (`..` or path-separator) would otherwise resolve
   // outside the records tree and silently load (or skip) unrelated files.
   if (!org || !repo || isUnsafeSegment(org) || isUnsafeSegment(repo)) {

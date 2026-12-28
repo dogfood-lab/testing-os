@@ -1,0 +1,50 @@
+{
+  "name": "@dogfood-lab/shared",
+  "version": "1.29.0",
+  "type": "module",
+  "description": "Zero-dependency leaf helpers shared across @dogfood-lab/* packages (atomic file writes, path-segment safety, structured NDJSON stage logging).",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./atomic-write.js": "./atomic-write.js",
+    "./rename-with-retry.js": "./rename-with-retry.js",
+    "./unsafe-segment.js": "./unsafe-segment.js",
+    "./log-stage.js": "./log-stage.js"
+  },
+  "scripts": {
+    "test": "node --test --import=../../scripts/lib/git-test-env.mjs"
+  },
+  "files": [
+    "index.js",
+    "atomic-write.js",
+    "rename-with-retry.js",
+    "unsafe-segment.js",
+    "log-stage.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "author": "mcp-tool-shop",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dogfood-lab/testing-os.git",
+    "directory": "packages/shared"
+  },
+  "homepage": "https://github.com/dogfood-lab/testing-os",
+  "bugs": {
+    "url": "https://github.com/dogfood-lab/testing-os/issues"
+  },
+  "keywords": [
+    "testing-os",
+    "dogfood-lab",
+    "shared",
+    "atomic-write",
+    "log-stage"
+  ]
+}

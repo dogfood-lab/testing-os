@@ -33,7 +33,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const PACKAGES_DIR = resolve(__dirname, '..');
 const SHARED_HELPER = resolve(
   PACKAGES_DIR,
-  'dogfood-swarm', 'lib', 'log-stage.js',
+  'shared', 'log-stage.js',
 );
 
 // ─────────────────────────────────────────────────────────────────
@@ -100,7 +100,7 @@ describe('F-827321-034 — only the shared helper defines logStage', () => {
       // pattern (e.g., ingest's component-pinning wrapper). Detect by
       // requiring the file to import logStage from the shared helper
       // AND mention sharedLogStage / shared-helper symbol use.
-      const importsShared = /from\s+['"]@dogfood-lab\/dogfood-swarm\/lib\/log-stage\.js['"]/.test(src);
+      const importsShared = /from\s+['"]@dogfood-lab\/shared\/log-stage\.js['"]/.test(src);
       if (importsShared) continue;
 
       offenders.push(file.replace(PACKAGES_DIR + sep, ''));
@@ -110,7 +110,7 @@ describe('F-827321-034 — only the shared helper defines logStage', () => {
       offenders,
       [],
       `Found private logStage definitions outside the shared helper:\n  ${offenders.join('\n  ')}\n` +
-      'Use `import { logStage } from "@dogfood-lab/dogfood-swarm/lib/log-stage.js"` instead.',
+      'Use `import { logStage } from "@dogfood-lab/shared/log-stage.js"` instead.',
     );
   });
 
@@ -118,7 +118,7 @@ describe('F-827321-034 — only the shared helper defines logStage', () => {
     const src = readFileSync(SHARED_HELPER, 'utf-8');
     assert.match(
       src, /export\s+function\s+logStage\b/,
-      'shared helper at packages/dogfood-swarm/lib/log-stage.js must export `logStage`',
+      'shared helper at packages/shared/log-stage.js must export `logStage`',
     );
   });
 });
@@ -172,7 +172,7 @@ describe('F-827321-035 — outer stage survives the spread', () => {
     // test pins the *shared helper's* contract. Both are needed; neither
     // alone is sufficient.
     const { logStage: sharedLogStage } = await import(
-      '@dogfood-lab/dogfood-swarm/lib/log-stage.js'
+      '@dogfood-lab/shared/log-stage.js'
     );
 
     const captured = [];

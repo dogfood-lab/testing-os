@@ -36,7 +36,7 @@
 
 import { existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { atomicWriteFileSync } from '@dogfood-lab/findings/lib/atomic-write.js';
+import { atomicWriteFileSync } from '@dogfood-lab/shared/atomic-write.js';
 
 import { openDb } from '../db/connection.js';
 import { buildV2Delta } from '../lib/verify-classifier-v2.js';

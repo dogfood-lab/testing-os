@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import * as yaml from 'js-yaml';
 
 import { validatePayload } from '@dogfood-lab/schemas';
-import { logStage as sharedLogStage } from '@dogfood-lab/dogfood-swarm/lib/log-stage.js';
+import { logStage as sharedLogStage } from '@dogfood-lab/shared/log-stage.js';
 import { isUnsafeSegment } from './lib/unsafe-segment.js';
 
 /**

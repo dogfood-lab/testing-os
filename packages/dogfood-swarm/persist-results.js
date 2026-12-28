@@ -14,7 +14,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 import { buildSubmission } from '@dogfood-lab/report/build-submission.js';
-import { atomicWriteFileSync } from '@dogfood-lab/findings/lib/atomic-write.js';
+import { atomicWriteFileSync } from '@dogfood-lab/shared/atomic-write.js';
 
 import { readBoundedJson, BoundedJsonError } from './lib/bounded-json-read.js';
 

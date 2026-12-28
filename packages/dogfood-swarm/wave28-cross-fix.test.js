@@ -259,11 +259,11 @@ describe('W2-BACK-003 — atomic-write helper adopted by 6 in-scope callers', ()
   ];
 
   for (const rel of MIGRATED) {
-    it(`${rel} imports atomicWriteFileSync from @dogfood-lab/findings`, () => {
+    it(`${rel} imports atomicWriteFileSync from @dogfood-lab/shared`, () => {
       const src = readFileSync(join(__dirname, rel), 'utf-8');
       assert.match(src, /atomicWriteFileSync/,
         `${rel} must reference atomicWriteFileSync after migration`);
-      assert.match(src, /@dogfood-lab\/findings\/lib\/atomic-write\.js/,
+      assert.match(src, /@dogfood-lab\/shared\/atomic-write\.js/,
         `${rel} must import the canonical helper, not relative path`);
     });
 

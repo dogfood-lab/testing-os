@@ -285,15 +285,15 @@
       "id": "helper-adoption--atomic-write",
       "kind": "helper-adoption-sweep",
       "title": "atomic-write helper adopted by all writers under packages/",
-      "description": "Every callsite that writes a file via raw fs.writeFileSync should go through atomicWriteFileSync from packages/findings/lib/atomic-write.js to avoid torn writes. Helper history: F-721047-010 sibling-fix gap. The allowlist captures known cross-fix-dependencies — Phase 7 wave 2 backend will retire each of these. Test fixtures (*.test.js) are auto-excluded.",
-      "helper": "packages/findings/lib/atomic-write.js",
+      "description": "Every callsite that writes a file via raw fs.writeFileSync should go through atomicWriteFileSync from packages/shared/atomic-write.js to avoid torn writes. Helper history: F-721047-010 sibling-fix gap. Test fixtures (*.test.js) are auto-excluded.",
+      "helper": "packages/shared/atomic-write.js",
       "exportName": "atomicWriteFileSync",
       "forbiddenPattern": "fs\\.writeFileSync\\(|(?<![\\w.])writeFileSync\\(",
       "callers": [
         "packages/**/*.js"
       ],
       "allowlist": [
-        "packages/findings/lib/atomic-write.js",
+        "packages/shared/atomic-write.js",
         "packages/findings/lib/file-lock.js",
         "packages/ingest/lib/atomic-write.js",
         "packages/ingest/persist.js",
@@ -308,17 +308,17 @@
       "id": "helper-adoption--log-stage",
       "kind": "helper-adoption-sweep",
       "title": "log-stage helper is the SOLE definition of logStage()",
-      "description": "Productizes wave22-log-stage-discipline.test.js as a config-driven sweep. The shared helper at packages/dogfood-swarm/lib/log-stage.js is the canonical logStage; sibling files importing it (with optional component-pinning wrappers) are clean. Forbidden pattern catches `function logStage(`, `const logStage =`, etc. anywhere except the helper.",
-      "helper": "packages/dogfood-swarm/lib/log-stage.js",
+      "description": "Productizes wave22-log-stage-discipline.test.js as a config-driven sweep. The shared helper at packages/shared/log-stage.js is the canonical logStage; sibling files importing it (with optional component-pinning wrappers) are clean. Forbidden pattern catches `function logStage(`, `const logStage =`, etc. anywhere except the helper.",
+      "helper": "packages/shared/log-stage.js",
       "exportName": "logStage",
       "forbiddenPattern": "(?:function|const|let|var)\\s+logStage\\b",
       "callers": [
         "packages/**/*.js"
       ],
       "allowlist": [
-        "packages/dogfood-swarm/lib/log-stage.js"
+        "packages/shared/log-stage.js"
       ],
-      "wrapperHint": "Use `import { logStage } from '@dogfood-lab/dogfood-swarm/lib/log-stage.js'`. If a wrapper is needed (e.g. ingest's component-pinning), the wrapper file must still import the shared helper."
+      "wrapperHint": "Use `import { logStage } from '@dogfood-lab/shared/log-stage.js'`. If a wrapper is needed (e.g. ingest's component-pinning), the wrapper file must still import the shared helper."
     },
     {
       "id": "helper-adoption--validate-record",
@@ -340,17 +340,17 @@
       "id": "helper-adoption--unsafe-segment",
       "kind": "helper-adoption-sweep",
       "title": "Path-segment safety check is the central helper",
-      "description": "Per F-916867-005, only one of three path-segment validation callsites had adopted the central helper. Until the helper is extracted to a shared module, this entry is allowlist-only and serves as a tracking anchor. When packages/dogfood-swarm/lib/path-safety.js (or equivalent) lands with the canonical unsafeSegment(), this entry's helper / exportName / forbiddenPattern fields update and the allowlist shrinks to just the helper. Today the entry uses atomic-write as the placeholder helper since unsafeSegment hasn't been extracted yet — the allowlist captures every file that defines its own unsafeSegment.",
-      "helper": "packages/findings/lib/atomic-write.js",
-      "exportName": "atomicWriteFileSync",
+      "description": "Per F-916867-005, path-segment validation lives in packages/shared/unsafe-segment.js (`isUnsafeSegment`). Every caller imports from @dogfood-lab/shared/unsafe-segment.js rather than defining its own unsafeSegment.",
+      "helper": "packages/shared/unsafe-segment.js",
+      "exportName": "isUnsafeSegment",
       "forbiddenPattern": "(?:function|const)\\s+unsafeSegment\\b",
       "callers": [
         "packages/**/*.js"
       ],
       "allowlist": [
-        "packages/findings/lib/atomic-write.js"
+        "packages/shared/unsafe-segment.js"
       ],
-      "wrapperHint": "F-916867-005 follow-up: extract the canonical unsafeSegment() to a shared module (likely packages/dogfood-swarm/lib/path-safety.js) and update this config entry's helper/exportName fields. Until then, every additional callsite must be added to the allowlist with a cross-ref."
+      "wrapperHint": "Use `import { isUnsafeSegment } from '@dogfood-lab/shared/unsafe-segment.js'` rather than defining a local unsafeSegment helper."
     },
     {
       "id": "helper-adoption--structured-error-envelope",

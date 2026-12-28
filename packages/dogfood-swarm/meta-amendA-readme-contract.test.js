@@ -249,9 +249,9 @@ describe('README → CLI contract (td-006)', () => {
   it('(d) every operator-facing env var the package reads is documented in the README', () => {
     const vars = envVarsReadInSource();
     // Spot-check so a broken extractor (empty Set) can't make this vacuously
-    // pass: these three are read in non-test source today and are the surface
-    // td-p-002 documented.
-    for (const expected of ['SWARM_DB', 'DOGFOOD_FINDINGS_FORMAT', 'DOGFOOD_LOG_HUMAN']) {
+    // pass: these two are read in non-test source today and are the surface
+    // td-p-002 documented (DOGFOOD_LOG_HUMAN moved to @dogfood-lab/shared).
+    for (const expected of ['SWARM_DB', 'DOGFOOD_FINDINGS_FORMAT']) {
       assert.ok(vars.has(expected),
         `extractor missed \`process.env.${expected}\` — the env-var extraction is wrong`);
     }

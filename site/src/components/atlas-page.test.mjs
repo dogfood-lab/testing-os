@@ -98,11 +98,11 @@ test('the sentences are the ones the committed markdown carries', () => {
     // Release reaches further (it also reads the Dockerfile its image is built
     // from), but the ingest door is the one that commits into the repository,
     // so the page follows it and says why.
-    `Work enters through ${page.doors.length} doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 12 but commits nothing).`,
+    `Work enters through ${page.doors.length} doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 13 but commits nothing).`,
     // portfolio's bin is in a private workspace member nothing bundles, so
     // no one installs it.
     'People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.',
-    'That reaches dogfood-swarm (1 file), findings (2 files) and verify (10 files).',
+    'That reaches findings (1 file), shared (4 files) and verify (10 files).',
     'It commits indexes/ and records/, then pushes.',
     // The schemas build is tsc, which checks what it compiles and runs none of
     // it; the build's prebuild step stamps the version blocks.
@@ -110,11 +110,11 @@ test('the sentences are the ones the committed markdown carries', () => {
     // The swarm runs the ingest runner as a child process, so it reaches what
     // the runner does and writes where the runner writes; its control plane's
     // database is a place the repository does not track.
-    'swarm (a command people run) runs packages/dogfood-swarm/cli.js, reaches findings, ingest, report, schemas and verify, writes to dogfood/roadmap/, indexes/, policies/repos/ and records/, and to swarms/control-plane.db, which is not tracked, and runs git.',
+    'swarm (a command people run) runs packages/dogfood-swarm/cli.js, reaches ingest, report, schemas, shared and verify, writes to dogfood/roadmap/, indexes/ and records/, and to swarms/control-plane.db, which is not tracked, and runs git.',
     'Read those in order to follow one dogfood submission end to end.',
     'Regenerate with npx --yes @dogfood-lab/atlas map.',
     // Identifiers are code on both, the backticks and code tags dropped here.
-    'Inside packages/ingest/run.js, ingest does, in order: logStage (dogfood-swarm), isDuplicate, load-context.js (3 steps), verify (verify), writeRecord and rebuildIndexes.',
+    'Inside packages/ingest/run.js, ingest does, in order: logStage (shared), isDuplicate, load-context.js (3 steps), verify (verify), writeRecord and rebuildIndexes.',
   ]) {
     assert.ok(text.includes(sentence), sentence);
     assert.ok(markdown.includes(sentence), `the markdown twin says it too: ${sentence}`);
