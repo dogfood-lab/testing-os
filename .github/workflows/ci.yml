@@ -131,8 +131,6 @@ on:
       - 'atlas/**'
       # Codecov's settings (see push block above).
       - 'codecov.yml'
-  schedule:
-    - cron: '0 6 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -668,17 +666,13 @@ jobs:
           fi
           echo "::notice::pa11y WCAG2AA OK across ${#targets[@]} local preview pages"
 
-  # F-92a05b18 (expanded): runs `npm run test:scripts` on `windows-latest`
-  # automatically on main-branch pushes, nightly schedules, and manual
-  # workflow_dispatch so Windows-only branches and tests (such as
-  # scripts/check-step-fixtures.test.mjs's win32 resolveSh() and
-  # scripts/git-test-env.test.mjs's transient Windows rmSync retry test)
-  # execute in CI without adding a standing windows-latest leg to every PR.
-  # Every action reference below is the SAME pin used by build-and-test above.
-  windows-step-fixtures-proof-of-life:
-    if: github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: windows-latest
-    timeout-minutes: 20
+  # Runs the three whole-repository Atlas suites (makeThisRepository clones and
+  # full workspace resolution without node_modules) independently of the
+  # build-and-test matrix so PR feedback stays fast while self-repo coverage
+  # continues automatically on every push/PR.
+  atlas-self-repo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -690,5 +684,38 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
-      - run: npm run test:scripts
+      - run: npm run test:self-repo --workspace @dogfood-lab/atlas
+
+  # F-92a05b18 (ci-tooling amend, run swarm-1784091637-5127): scripts/check-
+  # step-fixtures.test.mjs carries a win32-only branch in its local
+  # resolveSh() helper (walks `git --exec-path` upward for Git-for-Windows'
+  # bundled usr/bin/sh.exe / bin/sh.exe) and scripts/git-test-env.test.mjs
+  # exercises transient Windows rmSync cleanup retries; build-and-test above is
+  # ubuntu-latest only, where win32 branches are not reached.
+  #
+  # This job gives those win32 paths a real, repeatable, CI-visible proof-of-
+  # life WITHOUT adding a standing windows-latest leg to the default push/PR
+  # matrix: github-actions.md says "Avoid windows-latest unless Windows-
+  # only", and windows-latest runs at roughly 2x the per-minute cost of
+  # ubuntu-latest. `if: github.event_name == 'workflow_dispatch'` means this
+  # job does not even queue a runner on push or pull_request — standing cost
+  # is zero; the 2x-cost minutes are spent only when a human deliberately
+  # dispatches this workflow to re-prove the win32 branches. Runs ONLY those
+  # two win32-safe targeted test files, not the full suite/matrix. Every action
+  # reference below is the SAME pin used by build-and-test above.
+  windows-step-fixtures-proof-of-life:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (node24 runtime)
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --test --import=./scripts/lib/git-test-env.mjs scripts/check-step-fixtures.test.mjs scripts/git-test-env.test.mjs

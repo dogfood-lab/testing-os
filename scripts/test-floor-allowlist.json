@@ -524,6 +524,18 @@
     {
       "path": "fixtures/atlas/door-unparsed/lib/core.test.js",
       "reason": "Atlas fixture, not a test of this repository. It sits inside the door-unparsed fixture repository that packages/atlas/adapter/door-unparsed.test.js maps, where the valid workflow runs it under node --test beside an unparseable workflow so Atlas surfaces ATLAS_DOOR_UNPARSED (testing-os#164). It runs only inside that fixture, never here."
+    },
+    {
+      "path": "packages/atlas/self-repo/check-change.test.js",
+      "reason": "Whole-repository self-test for atlas_check_change over 20 changed files of this repository. Intentionally excluded from packages/atlas's default test glob so PR feedback stays fast; runs via `npm run test:self-repo` in packages/atlas and the dedicated `atlas-self-repo` job in .github/workflows/ci.yml."
+    },
+    {
+      "path": "packages/atlas/self-repo/resolve-js.test.js",
+      "reason": "Whole-repository self-test verifying @dogfood-lab/* workspace import resolution without node_modules across the full packages/ tree. Intentionally excluded from packages/atlas's default test glob so PR feedback stays fast; runs via `npm run test:self-repo` in packages/atlas and the dedicated `atlas-self-repo` job in .github/workflows/ci.yml."
+    },
+    {
+      "path": "packages/atlas/self-repo/tools.test.js",
+      "reason": "Whole-repository self-test verifying atlas_explain, atlas_overview, atlas_reach, and atlas_changes against this repository's committed map. Intentionally excluded from packages/atlas's default test glob so PR feedback stays fast; runs via `npm run test:self-repo` in packages/atlas and the dedicated `atlas-self-repo` job in .github/workflows/ci.yml."
     }
   ]
 }
