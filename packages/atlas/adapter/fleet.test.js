@@ -16,6 +16,7 @@ import { changedRows, checkoutSnapshot as snapshot } from '../core/checkout-stat
 import {
   ENGINE,
   HISTORY_CAP,
+  cloneWithBackoff,
   createFleetServer,
   defaultRun,
   isFirstStart,
@@ -232,9 +233,11 @@ describe('fleet service: a url entry', () => {
     const clone = calls.find((call) => call.args[0] === 'clone');
     assert.deepEqual(clone.args.slice(0, 2), ['clone', '--shallow-since']);
     assert.ok(clone.args.includes('--single-branch'));
+    assert.equal(clone.args.at(-3), '--');
     assert.equal(clone.args.at(-2), url);
     assert.equal(resolve(clone.args.at(-1)), resolve(clones));
-    assert.ok(calls.some((call) => call.args[0] === 'ls-remote' && call.args.includes(url)));
+    const lsRemote = calls.find((call) => call.args[0] === 'ls-remote');
+    assert.deepEqual(lsRemote.args, ['ls-remote', '--symref', '--', url, 'HEAD']);
     assert.equal(git(clones, ['rev-parse', 'HEAD']), git(source, ['rev-parse', 'HEAD']));
 
     writeFileSync(join(source, 'lib', 'audit.js'), 'export const audit = 1;\n');
@@ -248,6 +251,69 @@ describe('fleet service: a url entry', () => {
     assert.equal(resolve(fetched.cwd), resolve(clones));
     assert.equal(git(clones, ['rev-parse', 'HEAD']), git(source, ['rev-parse', 'HEAD']));
     assert.equal(readJson(join(dataDir, 'atlas', 'acme', 'widgets', 'history.json')).entries.length, 2);
+  });
+
+  it('passes -- before url in ls-remote --heads and both cloneWithBackoff calls, and rejects leading-hyphen urls', async () => {
+    const source = checkoutOf('doors', null);
+    const branch = git(source, ['rev-parse', '--abbrev-ref', 'HEAD']);
+    const sourceUrl = pathToFileURL(source).href;
+    const url = 'https://example.invalid/acme/branched.git';
+    const calls = [];
+    const run = (command, args, opts = {}) => {
+      calls.push({ command, args: [...args], cwd: opts.cwd ?? null });
+      return defaultRun(command, args.map((arg) => (arg === url ? sourceUrl : arg)), opts);
+    };
+    const dataDir = scratch('atlas-fleet-data-');
+    const config = configFor([`  - url: ${url}`, `    branch: ${branch}`]);
+    const result = await once(dataDir, config, { run });
+    assert.deepEqual(result.logs, ['render acme/branched']);
+    const lsRemote = calls.find((call) => call.args[0] === 'ls-remote');
+    assert.deepEqual(lsRemote.args, ['ls-remote', '--heads', '--', url, branch]);
+
+    const cloneCalls = [];
+    const dest = scratch('atlas-clone-sep-');
+    const fakeRun = async (_command, args) => {
+      cloneCalls.push([...args]);
+      if (cloneCalls.length === 1) {
+        return { status: 128, stdout: '', stderr: 'fatal: no commits selected for shallow requests' };
+      }
+      return { status: 0, stdout: '', stderr: '' };
+    };
+    const fallback = await cloneWithBackoff({
+      run: fakeRun,
+      sleep: async () => {},
+      url,
+      branch,
+      dest,
+      timeoutMs: 5000,
+      since: '2026-01-01',
+    });
+    assert.equal(fallback.status, 0);
+    assert.equal(cloneCalls.length, 2);
+    assert.deepEqual(cloneCalls[0], ['clone', '--shallow-since', '2026-01-01', '--single-branch', '--branch', branch, '--', url, dest]);
+    assert.deepEqual(cloneCalls[1], ['clone', '--depth', '1', '--single-branch', '--branch', branch, '--', url, dest]);
+
+    let invoked = false;
+    await assert.rejects(
+      () => cloneWithBackoff({
+        run: async (...args) => {
+          invoked = true;
+          return defaultRun(...args);
+        },
+        sleep: async () => {},
+        url: '--inert-flag-test',
+        branch: null,
+        dest: scratch('atlas-clone-reject-'),
+        timeoutMs: 5000,
+        since: '2026-01-01',
+      }),
+      (error) => {
+        assert.match(error.message, /refusing unsafe clone URL/);
+        assert.doesNotMatch(error.message, /unknown option|usage: git/i);
+        return true;
+      },
+    );
+    assert.equal(invoked, false, 'cloneWithBackoff must reject leading-hyphen url before invoking git');
   });
 });
 
@@ -438,9 +504,43 @@ describe('fleet file', () => {
       ['repositories:\n  - path: /a\n    branch: main\n', /only for a url/],
       ['repositories:\n  - url: https://x/a/b.git\n  - url: https://y/a/b.git\n', /a\/b is listed twice/],
       ['repositories:\n  - url: https://example.invalid\n', /give it a name/],
+      ['repositories:\n  - name: example/inert\n    url: "--inert-flag-test"\n', /not an allowed clone URL/],
+      ['repositories:\n  - name: example/inert\n    url: "--upload-pack=id"\n', /not an allowed clone URL/],
+      ['repositories:\n  - name: example/inert\n    url: "ext::sh -c id"\n', /not an allowed clone URL/],
+      ['repositories:\n  - name: example/inert\n    url: "git://github.com/acme/widgets.git"\n', /not an allowed clone URL/],
+      ['repositories:\n  - name: example/inert\n    url: "ftp://example.invalid/acme/widgets.git"\n', /not an allowed clone URL/],
+      ['repositories:\n  - url: https://github.com/acme/widgets.git\n    branch: "-main"\n', /branch is a branch name/],
+      ['repositories:\n  - url: https://github.com/acme/widgets.git\n    branch: "--upload-pack"\n', /branch is a branch name/],
+      ['repositories:\n  - url: https://github.com/acme/widgets.git\n    branch: "a..b"\n', /branch is a branch name/],
+      ['repositories:\n  - url: https://github.com/acme/widgets.git\n    branch: "../main"\n', /branch is a branch name/],
       ['repositories: [', /not valid YAML/],
     ];
     for (const [text, expected] of cases) assert.throws(() => readFleetConfig(text), expected, text);
+  });
+
+  it('accepts allowed clone URL schemes and SCP-style addresses, and redacts credentials on rejection', () => {
+    const config = readFleetConfig([
+      'repositories:',
+      '  - url: https://github.com/acme/one.git',
+      '  - url: http://example.invalid/acme/two.git',
+      '  - url: ssh://git@example.invalid:2222/acme/three.git',
+      '  - url: file:///tmp/acme/four.git',
+      '  - url: git@example.invalid:acme/five.git',
+      '    branch: release/1.0',
+    ].join('\n'));
+    assert.deepEqual(
+      config.repositories.map((entry) => entry.name),
+      ['acme/one', 'acme/two', 'acme/three', 'acme/four', 'acme/five'],
+    );
+    assert.throws(
+      () => readFleetConfig('repositories:\n  - url: ftp://user:secret-token@example.invalid/acme/repo.git\n'),
+      (error) => {
+        assert.match(error.message, /not an allowed clone URL/);
+        assert.match(error.message, /ftp:\/\/\*\*\*@example\.invalid/);
+        assert.doesNotMatch(error.message, /secret-token/);
+        return true;
+      },
+    );
   });
 
   it('reads the owner and repository from the forms a clone URL takes', () => {
