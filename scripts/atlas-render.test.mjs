@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -6,7 +7,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { parse } from 'yaml';
 import { ENGINE } from '@dogfood-lab/atlas/fleet';
-import { BACKOFF_MS, HISTORY_CAP, JOB_BUDGET_MS, RAW_BRANCH, appendHistory, changeCount, earlierWindow, historyEntry, pushAuthEnv, readExclusions, rejectForeignPaths, renderFleet, shallowSinceDate, writeRenderFiles } from './atlas-render.mjs';
+import { BACKOFF_MS, HISTORY_CAP, JOB_BUDGET_MS, RAW_BRANCH, appendHistory, changeCount, earlierWindow, githubIssues, historyEntry, pushAuthEnv, readExclusions, rejectForeignPaths, renderFleet, shallowSinceDate, writeRenderFiles } from './atlas-render.mjs';
 
 const TEMPLATE = resolve(fileURLToPath(new URL('.', import.meta.url)), '../packages/atlas/templates/atlas-refresh.yml');
 const WORKFLOW = resolve(fileURLToPath(new URL('.', import.meta.url)), '../.github/workflows/atlas-render.yml');
@@ -784,4 +785,127 @@ describe('window bound', () => {
     assert.equal(earlierWindow('window: 400\nboundaries: []\n', now), shallowSinceDate(now, 400));
     assert.equal(earlierWindow('window: "2026-06-01"\nboundaries: []\n', now), null);
   });
+});
+
+describe('CLI argument validation', () => {
+  const script = resolve(fileURLToPath(new URL('.', import.meta.url)), 'atlas-render.mjs');
+
+  it('prints usage and exits 0 on --help and -h without running renderFleet', () => {
+    for (const flag of ['--help', '-h']) {
+      const res = spawnSync(process.execPath, [script, flag], { encoding: 'utf8' });
+      assert.equal(res.status, 0, `${flag} must exit 0.\n  stdout: ${res.stdout}\n  stderr: ${res.stderr}`);
+      assert.match(res.stdout, /Usage:/);
+      assert.match(res.stdout, /--dry-run/);
+      assert.match(res.stdout, /--only/);
+      assert.doesNotMatch(res.stdout, /listed \d+ public repositories/);
+    }
+  });
+
+  it('rejects unknown flags, flag-shaped --only values, missing --only values, and positionals before renderFleet', () => {
+    const badInvocations = [
+      ['--dryrun'],
+      ['-x'],
+      ['--only'],
+      ['--only', '--dry-run'],
+      ['--only=--dry-run'],
+      ['--only', ''],
+      ['dogfood-lab/testing-os'],
+    ];
+    for (const args of badInvocations) {
+      const res = spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
+      assert.equal(res.status, 1, `${args.join(' ')} must exit 1.\n  stdout: ${res.stdout}\n  stderr: ${res.stderr}`);
+      assert.ok(res.stderr.trim().length > 0, `${args.join(' ')} must print an error to stderr`);
+      assert.doesNotMatch(res.stdout, /listed \d+ public repositories/, `${args.join(' ')} must fail before renderFleet`);
+    }
+  });
+});
+
+describe('githubIssues fail-closed HTTP checks', () => {
+  const SECRET_TOKEN = 'ghp_super_secret_token_12345';
+
+  function errorResponse(status, body) {
+    return {
+      ok: false,
+      status,
+      text: async () => body,
+      json: async () => { throw new Error('not json'); },
+    };
+  }
+
+  for (const status of [401, 403, 422, 500]) {
+    it(`rejects renderFleet when listOpen returns HTTP ${status} and never calls create()`, async (t) => {
+      const calls = [];
+      const fetchIssues = async (url, init = {}) => {
+        calls.push({ url, method: init.method ?? 'GET' });
+        return errorResponse(status, `{"message":"failure ${status} echoing ${SECRET_TOKEN} ${'x'.repeat(300)}"}`);
+      };
+      const fx = harness(t, {
+        lab: [PUBLIC],
+        previous: { rows: [{ id: 'old', rule: 'leaks', state: 'open', boundary: 'old' }] },
+      });
+      await assert.rejects(
+        fx.runFleet({ dryRun: false, issues: githubIssues(fetchIssues, SECRET_TOKEN) }),
+        (err) => {
+          assert.match(err.message, /listOpen/);
+          assert.match(err.message, new RegExp(`HTTP ${status}`));
+          assert.equal(err.message.includes(SECRET_TOKEN), false, 'must never leak token in error message');
+          assert.equal(err.message.includes('authorization'), false, 'must never leak authorization header');
+          assert.ok(err.message.length < 280, `error detail must be bounded, got length ${err.message.length}`);
+          return true;
+        },
+      );
+      assert.equal(calls.length, 1, 'must fail closed on listOpen without calling create()');
+      assert.equal(calls[0].method, 'GET');
+    });
+
+    it(`rejects renderFleet when create returns HTTP ${status}`, async (t) => {
+      const fetchIssues = async (url, init = {}) => {
+        if ((init.method ?? 'GET') === 'GET') {
+          return { ok: true, status: 200, json: async () => [] };
+        }
+        return errorResponse(status, `create rejected ${status}`);
+      };
+      const fx = harness(t, {
+        lab: [PUBLIC],
+        previous: { rows: [{ id: 'old', rule: 'leaks', state: 'open', boundary: 'old' }] },
+      });
+      await assert.rejects(
+        fx.runFleet({ dryRun: false, issues: githubIssues(fetchIssues, SECRET_TOKEN) }),
+        (err) => {
+          assert.match(err.message, /create/);
+          assert.match(err.message, new RegExp(`HTTP ${status}`));
+          assert.match(err.message, new RegExp(`create rejected ${status}`));
+          assert.equal(err.message.includes(SECRET_TOKEN), false);
+          return true;
+        },
+      );
+    });
+
+    it(`rejects renderFleet when comment returns HTTP ${status}`, async (t) => {
+      const fetchIssues = async (url, init = {}) => {
+        if ((init.method ?? 'GET') === 'GET') {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => [{ number: 42, title: 'atlas: divergence changed 2026-09-01' }],
+          };
+        }
+        return errorResponse(status, `comment rejected ${status}`);
+      };
+      const fx = harness(t, {
+        lab: [PUBLIC],
+        previous: { rows: [{ id: 'old', rule: 'leaks', state: 'open', boundary: 'old' }] },
+      });
+      await assert.rejects(
+        fx.runFleet({ dryRun: false, issues: githubIssues(fetchIssues, SECRET_TOKEN) }),
+        (err) => {
+          assert.match(err.message, /comment/);
+          assert.match(err.message, new RegExp(`HTTP ${status}`));
+          assert.match(err.message, new RegExp(`comment rejected ${status}`));
+          assert.equal(err.message.includes(SECRET_TOKEN), false);
+          return true;
+        },
+      );
+    });
+  }
 });

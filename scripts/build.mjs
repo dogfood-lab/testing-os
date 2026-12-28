@@ -22,6 +22,7 @@ import { readdirSync, statSync, existsSync, readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { resolve, dirname, posix } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
 
 /**
  * True when `path` is a stat-able directory. The stat is the one IO boundary in
@@ -157,6 +158,16 @@ function normalizeRef(p) {
   return n.length > 1 && n.endsWith('/') ? n.slice(0, -1) : n;
 }
 
+const USAGE = `Usage:
+  node scripts/build.mjs
+
+Wave-tolerant root builder: checks tsconfig.json package references for drift
+and runs \`tsc --build\` when packages/ contains at least one real package.
+
+Options:
+  -h, --help    print this help message and exit 0
+`;
+
 // CLI entry — only run when invoked directly, not when imported by tests.
 // `pathToFileURL(process.argv[1]).href === import.meta.url` is the canonical
 // cross-platform entrypoint check (matches sync-version.mjs / F-W1-CI-007);
@@ -165,6 +176,27 @@ function normalizeRef(p) {
 const isMain = process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url;
 
 if (isMain) {
+  let values;
+  try {
+    ({ values } = parseArgs({
+      args: process.argv.slice(2),
+      strict: true,
+      allowPositionals: false,
+      options: {
+        help: { type: 'boolean', short: 'h', default: false },
+      },
+    }));
+  } catch (err) {
+    console.error(`[testing-os build] ${err.message}`);
+    console.error('Run `node scripts/build.mjs --help` for usage.');
+    process.exit(1);
+  }
+
+  if (values.help) {
+    process.stdout.write(USAGE);
+    process.exit(0);
+  }
+
   const here = dirname(fileURLToPath(import.meta.url));
   const repoRoot = resolve(here, '..');
   const packagesDir = resolve(repoRoot, 'packages');

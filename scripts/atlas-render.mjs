@@ -7,6 +7,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, 
 import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
 import {
   BACKOFF_MS,
   ENGINE,
@@ -393,10 +394,47 @@ export async function renderFleet(options = {}) {
   }
 }
 
+const USAGE = `Usage:
+  node scripts/atlas-render.mjs [options]
+
+Weekly render of every public repository that has adopted Atlas.
+
+Options:
+  --dry-run             render without pushing atlas-render or opening/commenting on issues
+  --only <owner/repo>   render only a single repository from the public listing
+  -h, --help            print this help message and exit 0
+`;
+
+function parseCliArgs(argv) {
+  const { values } = parseArgs({
+    args: argv,
+    strict: true,
+    allowPositionals: false,
+    options: {
+      'dry-run': { type: 'boolean', default: false },
+      only: { type: 'string' },
+      help: { type: 'boolean', short: 'h', default: false },
+    },
+  });
+  if (values.only !== undefined) {
+    const trimmed = values.only.trim();
+    if (!trimmed || trimmed.startsWith('-')) {
+      throw new Error(`Option '--only' requires a repository value (got ${JSON.stringify(values.only)})`);
+    }
+  }
+  return {
+    dryRun: values['dry-run'],
+    only: values.only ?? null,
+    help: values.help,
+  };
+}
+
 async function main() {
-  const dryRun = process.argv.includes('--dry-run');
-  const onlyIndex = process.argv.indexOf('--only');
-  const only = onlyIndex === -1 ? null : process.argv[onlyIndex + 1];
+  const { dryRun, only, help } = parseCliArgs(process.argv.slice(2));
+  if (help) {
+    process.stdout.write(USAGE);
+    return;
+  }
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
   const issues = !dryRun && token ? githubIssues(globalThis.fetch.bind(globalThis), token) : null;
   const result = await renderFleet({
@@ -408,26 +446,72 @@ async function main() {
   process.stdout.write(`public ${result.publicCount}\n`);
 }
 
-function githubIssues(fetchImpl, token) {
+const MAX_ISSUE_ERROR_DETAIL = 200;
+
+async function readIssueErrorDetail(response, token) {
+  let raw = '';
+  if (typeof response?.text === 'function') {
+    try {
+      raw = await response.text();
+    } catch {
+      raw = '';
+    }
+  }
+  if (!raw && typeof response?.json === 'function') {
+    try {
+      const data = await response.json();
+      if (data && typeof data === 'object' && typeof data.message === 'string') {
+        raw = data.message;
+      } else if (data != null) {
+        raw = JSON.stringify(data);
+      }
+    } catch {
+      raw = '';
+    }
+  }
+  if (!raw && typeof response?.statusText === 'string') {
+    raw = response.statusText;
+  }
+  let detail = String(raw).replace(/\s+/g, ' ').trim();
+  if (token) detail = detail.replaceAll(token, '[REDACTED]');
+  return detail.slice(0, MAX_ISSUE_ERROR_DETAIL);
+}
+
+async function assertIssueResponse(action, response, token) {
+  const status = response?.status ?? (response?.ok === false ? 500 : 200);
+  const ok = response?.ok ?? (status >= 200 && status < 300);
+  if (ok) return;
+  const detail = await readIssueErrorDetail(response, token);
+  const suffix = detail ? `: ${detail}` : '';
+  throw new Error(`GitHub issues ${action} failed (HTTP ${status})${suffix}`);
+}
+
+export function githubIssues(fetchImpl, token) {
   const headers = { ...PUBLIC_HEADERS, authorization: `Bearer ${token}` };
   return {
     async listOpen() {
-      const response = await github(fetchImpl, `https://api.github.com/repos/${HOME}/issues?state=open&per_page=100`, headers);
-      return response.json ?? [];
+      const response = await fetchImpl(`https://api.github.com/repos/${HOME}/issues?state=open&per_page=100`, {
+        headers,
+      });
+      await assertIssueResponse('listOpen', response, token);
+      const data = typeof response?.json === 'function' ? await response.json() : null;
+      return data ?? [];
     },
     async create(title, body) {
-      await fetchImpl(`https://api.github.com/repos/${HOME}/issues`, {
+      const response = await fetchImpl(`https://api.github.com/repos/${HOME}/issues`, {
         method: 'POST',
         headers,
         body: JSON.stringify({ title, body }),
       });
+      await assertIssueResponse('create', response, token);
     },
     async comment(number, body) {
-      await fetchImpl(`https://api.github.com/repos/${HOME}/issues/${number}/comments`, {
+      const response = await fetchImpl(`https://api.github.com/repos/${HOME}/issues/${number}/comments`, {
         method: 'POST',
         headers,
         body: JSON.stringify({ body }),
       });
+      await assertIssueResponse('comment', response, token);
     },
   };
 }
