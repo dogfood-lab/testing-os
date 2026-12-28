@@ -51,7 +51,7 @@
       "confidence": "full",
       "highWater": 1,
       "name": "atlas",
-      "qualifyingSourceCommits": 380,
+      "qualifyingSourceCommits": 384,
       "rebaseline": null
     },
     {
@@ -109,7 +109,6 @@
         "confidence": "full",
         "importsAndCoChanges": [],
         "importsOnly": [
-          "ingest",
           "schemas",
           "scripts"
         ]
@@ -119,7 +118,7 @@
       "confidence": "full",
       "highWater": null,
       "name": "dogfood-swarm",
-      "qualifyingSourceCommits": 127,
+      "qualifyingSourceCommits": 119,
       "rebaseline": null
     },
     {
@@ -145,7 +144,6 @@
         "confidence": "full",
         "importsAndCoChanges": [],
         "importsOnly": [
-          "dogfood-swarm",
           "ingest",
           "portfolio",
           "scripts"
@@ -156,7 +154,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "findings",
-      "qualifyingSourceCommits": 28,
+      "qualifyingSourceCommits": 20,
       "rebaseline": null
     },
     {
@@ -199,7 +197,6 @@
         "importsAndCoChanges": [],
         "importsOnly": [
           "dogfood-swarm",
-          "findings",
           "scripts"
         ]
       },
@@ -208,7 +205,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "ingest",
-      "qualifyingSourceCommits": 28,
+      "qualifyingSourceCommits": 18,
       "rebaseline": null
     },
     {
@@ -242,7 +239,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "portfolio",
-      "qualifyingSourceCommits": 19,
+      "qualifyingSourceCommits": 13,
       "rebaseline": null
     },
     {
@@ -276,7 +273,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "report",
-      "qualifyingSourceCommits": 12,
+      "qualifyingSourceCommits": 9,
       "rebaseline": null
     },
     {
@@ -333,7 +330,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "schemas",
-      "qualifyingSourceCommits": 12,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     },
     {
@@ -349,7 +346,27 @@
       "confidence": "full",
       "highWater": 1,
       "name": "scripts",
-      "qualifyingSourceCommits": 113,
+      "qualifyingSourceCommits": 111,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "full",
+        "importsAndCoChanges": [],
+        "importsOnly": [
+          "dogfood-swarm",
+          "findings",
+          "ingest"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "shared",
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     },
     {
@@ -365,7 +382,7 @@
       "confidence": "full",
       "highWater": 1,
       "name": "site",
-      "qualifyingSourceCommits": 84,
+      "qualifyingSourceCommits": 85,
       "rebaseline": null
     },
     {
@@ -398,10 +415,10 @@
       },
       "cohesion": null,
       "cohesionDropped": false,
-      "confidence": "full",
+      "confidence": "low",
       "highWater": null,
       "name": "verify",
-      "qualifyingSourceCommits": 34,
+      "qualifyingSourceCommits": 23,
       "rebaseline": null
     }
   ],
@@ -419,23 +436,23 @@
         "path": ".github/workflows/atlas-render.yml"
       },
       {
-        "commits": 36,
-        "lines": 814,
+        "commits": 32,
+        "lines": 766,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 16,
-        "lines": 348,
+        "commits": 13,
+        "lines": 293,
         "path": ".github/workflows/ingest.yml"
       },
       {
-        "commits": 18,
-        "lines": 163,
+        "commits": 17,
+        "lines": 161,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 24,
-        "lines": 539,
+        "commits": 22,
+        "lines": 471,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -449,28 +466,28 @@
         "path": ".github/workflows/self-dogfood.yml"
       },
       {
-        "commits": 3,
-        "lines": 16,
+        "commits": 2,
+        "lines": 2,
         "path": ".gitignore"
       },
       {
-        "commits": 2,
-        "lines": 82,
+        "commits": 3,
+        "lines": 106,
         "path": ".polyglot-pins.json"
       },
       {
-        "commits": 163,
-        "lines": 3704,
+        "commits": 160,
+        "lines": 3634,
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 70,
-        "lines": 283,
+        "commits": 66,
+        "lines": 269,
         "path": "CLAUDE.md"
       },
       {
-        "commits": 3,
-        "lines": 6,
+        "commits": 2,
+        "lines": 4,
         "path": "CONTRIBUTING.md"
       },
       {
@@ -479,48 +496,48 @@
         "path": "HANDOFF.md"
       },
       {
-        "commits": 41,
-        "lines": 1345,
+        "commits": 39,
+        "lines": 1334,
         "path": "README.es.md"
       },
       {
-        "commits": 41,
-        "lines": 1325,
+        "commits": 39,
+        "lines": 1346,
         "path": "README.fr.md"
       },
       {
-        "commits": 41,
-        "lines": 1405,
+        "commits": 39,
+        "lines": 1410,
         "path": "README.hi.md"
       },
       {
-        "commits": 41,
-        "lines": 1439,
+        "commits": 39,
+        "lines": 1452,
         "path": "README.it.md"
       },
       {
-        "commits": 41,
-        "lines": 1695,
+        "commits": 39,
+        "lines": 1720,
         "path": "README.ja.md"
       },
       {
-        "commits": 63,
-        "lines": 307,
+        "commits": 59,
+        "lines": 272,
         "path": "README.md"
       },
       {
-        "commits": 41,
-        "lines": 1197,
+        "commits": 39,
+        "lines": 1212,
         "path": "README.pt-BR.md"
       },
       {
-        "commits": 41,
-        "lines": 1507,
+        "commits": 39,
+        "lines": 1510,
         "path": "README.zh.md"
       },
       {
-        "commits": 48,
-        "lines": 280,
+        "commits": 45,
+        "lines": 262,
         "path": "SCORECARD.md"
       },
       {
@@ -529,8 +546,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 57,
-        "lines": 298,
+        "commits": 53,
+        "lines": 276,
         "path": "SHIP_GATE.md"
       },
       {
@@ -544,8 +561,8 @@
         "path": "assets/atlas-hero.webp"
       },
       {
-        "commits": 158,
-        "lines": 4323,
+        "commits": 159,
+        "lines": 4339,
         "path": "atlas/README.md"
       },
       {
@@ -574,18 +591,18 @@
         "path": "atlas/orientation.md"
       },
       {
-        "commits": 158,
-        "lines": 17195,
+        "commits": 159,
+        "lines": 17270,
         "path": "atlas/page.json"
       },
       {
-        "commits": 172,
-        "lines": 142588,
+        "commits": 173,
+        "lines": 144492,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 176,
-        "lines": 249434,
+        "commits": 177,
+        "lines": 249524,
         "path": "atlas/structure.json"
       },
       {
@@ -594,8 +611,8 @@
         "path": "codecov.yml"
       },
       {
-        "commits": 35,
-        "lines": 208,
+        "commits": 36,
+        "lines": 210,
         "path": "docker/Dockerfile"
       },
       {
@@ -749,18 +766,13 @@
         "path": "docs/pin-matcher-rewrite.dispatch.md"
       },
       {
-        "commits": 2,
-        "lines": 19,
-        "path": "docs/policy-contract.md"
-      },
-      {
-        "commits": 4,
-        "lines": 373,
+        "commits": 1,
+        "lines": 2,
         "path": "docs/policy-dsl.md"
       },
       {
-        "commits": 3,
-        "lines": 179,
+        "commits": 2,
+        "lines": 8,
         "path": "docs/policy-lint.md"
       },
       {
@@ -859,24 +871,14 @@
         "path": "dogfood/scenarios/validate-scenarios.test.mjs"
       },
       {
-        "commits": 4,
-        "lines": 43,
+        "commits": 2,
+        "lines": 7,
         "path": "examples/README.md"
       },
       {
-        "commits": 8,
-        "lines": 258,
+        "commits": 6,
+        "lines": 159,
         "path": "examples/dogfood.yml"
-      },
-      {
-        "commits": 2,
-        "lines": 116,
-        "path": "examples/policy.example.yaml"
-      },
-      {
-        "commits": 1,
-        "lines": 22,
-        "path": "examples/scenario-results.example.json"
       },
       {
         "commits": 1,
@@ -14965,87 +14967,12 @@
       },
       {
         "commits": 1,
-        "lines": 13,
-        "path": "fixtures/policies/invalid/custom-rule-accept-verb.yaml"
-      },
-      {
-        "commits": 1,
-        "lines": 12,
-        "path": "fixtures/policies/invalid/custom-rules-in-defaults.yaml"
-      },
-      {
-        "commits": 1,
-        "lines": 9,
-        "path": "fixtures/policies/invalid/predicate-banned-segment.yaml"
-      },
-      {
-        "commits": 1,
-        "lines": 10,
-        "path": "fixtures/policies/invalid/predicate-empty-all.yaml"
-      },
-      {
-        "commits": 1,
-        "lines": 8,
-        "path": "fixtures/policies/invalid/predicate-exists-with-value.yaml"
-      },
-      {
-        "commits": 1,
-        "lines": 8,
-        "path": "fixtures/policies/invalid/predicate-in-non-array.yaml"
-      },
-      {
-        "commits": 1,
-        "lines": 14,
-        "path": "fixtures/policies/invalid/predicate-mixed-node.yaml"
-      },
-      {
-        "commits": 1,
-        "lines": 9,
-        "path": "fixtures/policies/invalid/predicate-unknown-op.yaml"
-      },
-      {
-        "commits": 2,
-        "lines": 25,
+        "lines": 2,
         "path": "fixtures/policies/lint/clean.yaml"
       },
       {
         "commits": 1,
-        "lines": 17,
-        "path": "fixtures/policies/lint/footgun-negative-over-array.yaml"
-      },
-      {
-        "commits": 1,
-        "lines": 14,
-        "path": "fixtures/policies/lint/legit-existential-negative.yaml"
-      },
-      {
-        "commits": 1,
-        "lines": 23,
-        "path": "fixtures/policies/lint/over-depth.yaml"
-      },
-      {
-        "commits": 1,
-        "lines": 15,
-        "path": "fixtures/policies/lint/unknown-field.yaml"
-      },
-      {
-        "commits": 1,
-        "lines": 25,
-        "path": "fixtures/policies/valid/all-operators.yaml"
-      },
-      {
-        "commits": 1,
-        "lines": 16,
-        "path": "fixtures/policies/valid/attested-if-human-declarative.yaml"
-      },
-      {
-        "commits": 1,
-        "lines": 20,
-        "path": "fixtures/policies/valid/combinators-and-implies.yaml"
-      },
-      {
-        "commits": 2,
-        "lines": 27,
+        "lines": 2,
         "path": "fixtures/policies/valid/surface-custom-rules.yaml"
       },
       {
@@ -15199,13 +15126,13 @@
         "path": "indexes/atlas/exclude.txt"
       },
       {
-        "commits": 20,
-        "lines": 82,
+        "commits": 22,
+        "lines": 90,
         "path": "indexes/badges/_aggregate.json"
       },
       {
-        "commits": 20,
-        "lines": 82,
+        "commits": 22,
+        "lines": 90,
         "path": "indexes/badges/dogfood-lab--testing-os--cli.json"
       },
       {
@@ -15244,6 +15171,16 @@
         "path": "indexes/badges/mcp-tool-shop-org--repo-crawler-mcp--mcp-server.json"
       },
       {
+        "commits": 1,
+        "lines": 6,
+        "path": "indexes/badges/mcp-tool-shop-org--sensor-dramaturg--cli.json"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "indexes/badges/mcp-tool-shop-org--sensor-dramaturg--mcp-server.json"
+      },
+      {
         "commits": 3,
         "lines": 14,
         "path": "indexes/badges/mcp-tool-shop-org--shipcheck--cli.json"
@@ -15252,6 +15189,21 @@
         "commits": 1,
         "lines": 6,
         "path": "indexes/badges/mcp-tool-shop-org--site-theme--npm-package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "indexes/badges/mcp-tool-shop-org--storyboard-os--cli.json"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "indexes/badges/mcp-tool-shop-org--storyboard-os--mcp-server.json"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "indexes/badges/mcp-tool-shop-org--storyboard-os--web.json"
       },
       {
         "commits": 1,
@@ -15274,38 +15226,38 @@
         "path": "indexes/badges/mcp-tool-shop-org--zip-meta-map--cli.json"
       },
       {
-        "commits": 21,
-        "lines": 221,
+        "commits": 24,
+        "lines": 249,
         "path": "indexes/failing.json"
       },
       {
-        "commits": 159,
-        "lines": 160,
+        "commits": 167,
+        "lines": 168,
         "path": "indexes/integrity/chain.jsonl"
       },
       {
-        "commits": 159,
-        "lines": 995,
+        "commits": 167,
+        "lines": 1074,
         "path": "indexes/latest-by-repo.json"
       },
       {
-        "commits": 62,
-        "lines": 806,
+        "commits": 68,
+        "lines": 928,
         "path": "indexes/stale.json"
       },
       {
-        "commits": 160,
-        "lines": 3680,
+        "commits": 168,
+        "lines": 3919,
         "path": "indexes/trends.json"
       },
       {
-        "commits": 80,
-        "lines": 33971,
+        "commits": 74,
+        "lines": 41057,
         "path": "package-lock.json"
       },
       {
-        "commits": 66,
-        "lines": 244,
+        "commits": 61,
+        "lines": 233,
         "path": "package.json"
       },
       {
@@ -15464,13 +15416,13 @@
         "path": "packages/atlas/adapter/fleet-index.test.js"
       },
       {
-        "commits": 14,
-        "lines": 2068,
+        "commits": 15,
+        "lines": 2110,
         "path": "packages/atlas/adapter/fleet.js"
       },
       {
-        "commits": 18,
-        "lines": 1305,
+        "commits": 19,
+        "lines": 1407,
         "path": "packages/atlas/adapter/fleet.test.js"
       },
       {
@@ -16184,13 +16136,13 @@
         "path": "packages/atlas/adapter/page-written-into.test.js"
       },
       {
-        "commits": 191,
-        "lines": 27039,
+        "commits": 192,
+        "lines": 27076,
         "path": "packages/atlas/adapter/page.js"
       },
       {
-        "commits": 73,
-        "lines": 5980,
+        "commits": 74,
+        "lines": 6151,
         "path": "packages/atlas/adapter/page.test.js"
       },
       {
@@ -16619,13 +16571,13 @@
         "path": "packages/atlas/core/guards.js"
       },
       {
-        "commits": 16,
-        "lines": 1626,
+        "commits": 17,
+        "lines": 1700,
         "path": "packages/atlas/core/history.js"
       },
       {
-        "commits": 12,
-        "lines": 559,
+        "commits": 13,
+        "lines": 687,
         "path": "packages/atlas/core/history.test.js"
       },
       {
@@ -17099,8 +17051,8 @@
         "path": "packages/atlas/index.js"
       },
       {
-        "commits": 135,
-        "lines": 745,
+        "commits": 136,
+        "lines": 747,
         "path": "packages/atlas/package.json"
       },
       {
@@ -17199,13 +17151,13 @@
         "path": "packages/atlas/sidecar/limits.js"
       },
       {
-        "commits": 9,
-        "lines": 807,
+        "commits": 10,
+        "lines": 975,
         "path": "packages/atlas/sidecar/map.js"
       },
       {
-        "commits": 1,
-        "lines": 85,
+        "commits": 2,
+        "lines": 277,
         "path": "packages/atlas/sidecar/map.test.js"
       },
       {
@@ -17504,8 +17456,8 @@
         "path": "packages/dogfood-swarm/clean-claims.test.js"
       },
       {
-        "commits": 8,
-        "lines": 619,
+        "commits": 7,
+        "lines": 408,
         "path": "packages/dogfood-swarm/clean-worktree-lifecycle.test.js"
       },
       {
@@ -17514,8 +17466,8 @@
         "path": "packages/dogfood-swarm/cli-smoke.test.js"
       },
       {
-        "commits": 71,
-        "lines": 8042,
+        "commits": 66,
+        "lines": 7767,
         "path": "packages/dogfood-swarm/cli.js"
       },
       {
@@ -17534,23 +17486,23 @@
         "path": "packages/dogfood-swarm/commands/clean-claims.js"
       },
       {
-        "commits": 13,
-        "lines": 848,
+        "commits": 12,
+        "lines": 688,
         "path": "packages/dogfood-swarm/commands/clean.js"
       },
       {
-        "commits": 32,
-        "lines": 1451,
+        "commits": 27,
+        "lines": 1297,
         "path": "packages/dogfood-swarm/commands/collect.js"
       },
       {
-        "commits": 36,
-        "lines": 1877,
+        "commits": 34,
+        "lines": 1770,
         "path": "packages/dogfood-swarm/commands/dispatch.js"
       },
       {
-        "commits": 10,
-        "lines": 1256,
+        "commits": 9,
+        "lines": 1213,
         "path": "packages/dogfood-swarm/commands/doctor.js"
       },
       {
@@ -17604,8 +17556,8 @@
         "path": "packages/dogfood-swarm/commands/persist.js"
       },
       {
-        "commits": 17,
-        "lines": 453,
+        "commits": 14,
+        "lines": 417,
         "path": "packages/dogfood-swarm/commands/receipt.js"
       },
       {
@@ -17614,13 +17566,13 @@
         "path": "packages/dogfood-swarm/commands/reconcile.js"
       },
       {
-        "commits": 8,
-        "lines": 370,
+        "commits": 6,
+        "lines": 362,
         "path": "packages/dogfood-swarm/commands/redrive.js"
       },
       {
-        "commits": 23,
-        "lines": 664,
+        "commits": 22,
+        "lines": 649,
         "path": "packages/dogfood-swarm/commands/resume.js"
       },
       {
@@ -17629,8 +17581,8 @@
         "path": "packages/dogfood-swarm/commands/revalidate.js"
       },
       {
-        "commits": 5,
-        "lines": 152,
+        "commits": 4,
+        "lines": 139,
         "path": "packages/dogfood-swarm/commands/rewind.js"
       },
       {
@@ -17639,8 +17591,8 @@
         "path": "packages/dogfood-swarm/commands/roadmap.js"
       },
       {
-        "commits": 22,
-        "lines": 541,
+        "commits": 20,
+        "lines": 524,
         "path": "packages/dogfood-swarm/commands/status.js"
       },
       {
@@ -17679,19 +17631,14 @@
         "path": "packages/dogfood-swarm/db/connection.js"
       },
       {
-        "commits": 6,
-        "lines": 471,
+        "commits": 5,
+        "lines": 434,
         "path": "packages/dogfood-swarm/db/migrate.js"
       },
       {
-        "commits": 10,
-        "lines": 464,
+        "commits": 9,
+        "lines": 442,
         "path": "packages/dogfood-swarm/db/schema.js"
-      },
-      {
-        "commits": 1,
-        "lines": 130,
-        "path": "packages/dogfood-swarm/deferred-gate-consistency.test.js"
       },
       {
         "commits": 1,
@@ -17699,8 +17646,8 @@
         "path": "packages/dogfood-swarm/dispatch-amend-filter.test.js"
       },
       {
-        "commits": 4,
-        "lines": 152,
+        "commits": 3,
+        "lines": 11,
         "path": "packages/dogfood-swarm/dispatch-dry-run.test.js"
       },
       {
@@ -17714,13 +17661,8 @@
         "path": "packages/dogfood-swarm/dispatch-state-machine.test.js"
       },
       {
-        "commits": 1,
-        "lines": 85,
-        "path": "packages/dogfood-swarm/ds-proac-01-doctor-git-check.test.js"
-      },
-      {
-        "commits": 4,
-        "lines": 218,
+        "commits": 3,
+        "lines": 42,
         "path": "packages/dogfood-swarm/ds-proac-03-collect-lifecycle.test.js"
       },
       {
@@ -17984,8 +17926,8 @@
         "path": "packages/dogfood-swarm/fingerprint-file-less-discrimination.test.js"
       },
       {
-        "commits": 7,
-        "lines": 208,
+        "commits": 6,
+        "lines": 69,
         "path": "packages/dogfood-swarm/gate-verbs-json.test.js"
       },
       {
@@ -17994,8 +17936,8 @@
         "path": "packages/dogfood-swarm/guardian-into-doctor-wave-brief-bloat.test.js"
       },
       {
-        "commits": 2,
-        "lines": 23,
+        "commits": 1,
+        "lines": 2,
         "path": "packages/dogfood-swarm/hardening.test.js"
       },
       {
@@ -18024,8 +17966,8 @@
         "path": "packages/dogfood-swarm/lib/advance-violation-gate-run-wide.test.js"
       },
       {
-        "commits": 12,
-        "lines": 689,
+        "commits": 11,
+        "lines": 686,
         "path": "packages/dogfood-swarm/lib/advance.js"
       },
       {
@@ -18044,8 +17986,8 @@
         "path": "packages/dogfood-swarm/lib/atlas-domains.js"
       },
       {
-        "commits": 12,
-        "lines": 471,
+        "commits": 13,
+        "lines": 473,
         "path": "packages/dogfood-swarm/lib/atlas.js"
       },
       {
@@ -18102,11 +18044,6 @@
         "commits": 1,
         "lines": 80,
         "path": "packages/dogfood-swarm/lib/case-file/schema.js"
-      },
-      {
-        "commits": 1,
-        "lines": 28,
-        "path": "packages/dogfood-swarm/lib/correlation-id.js"
       },
       {
         "commits": 2,
@@ -18274,8 +18211,8 @@
         "path": "packages/dogfood-swarm/lib/filed-by-domain-backfill.test.js"
       },
       {
-        "commits": 3,
-        "lines": 73,
+        "commits": 2,
+        "lines": 26,
         "path": "packages/dogfood-swarm/lib/finding-status.js"
       },
       {
@@ -18299,8 +18236,8 @@
         "path": "packages/dogfood-swarm/lib/findings-filter.js"
       },
       {
-        "commits": 8,
-        "lines": 788,
+        "commits": 7,
+        "lines": 737,
         "path": "packages/dogfood-swarm/lib/findings-render.js"
       },
       {
@@ -18389,11 +18326,6 @@
         "path": "packages/dogfood-swarm/lib/normalize-path.test.js"
       },
       {
-        "commits": 1,
-        "lines": 11,
-        "path": "packages/dogfood-swarm/lib/output-schema.js"
-      },
-      {
         "commits": 3,
         "lines": 155,
         "path": "packages/dogfood-swarm/lib/persist-results-no-shell-exec.test.js"
@@ -18417,11 +18349,6 @@
         "commits": 2,
         "lines": 86,
         "path": "packages/dogfood-swarm/lib/persist/sqlite-datetime.js"
-      },
-      {
-        "commits": 1,
-        "lines": 80,
-        "path": "packages/dogfood-swarm/lib/ph-ds-02-correlation-id.test.js"
       },
       {
         "commits": 7,
@@ -18619,18 +18546,18 @@
         "path": "packages/dogfood-swarm/lib/verify/adapters/godot.js"
       },
       {
-        "commits": 5,
-        "lines": 98,
+        "commits": 4,
+        "lines": 79,
         "path": "packages/dogfood-swarm/lib/verify/adapters/node.js"
       },
       {
-        "commits": 5,
-        "lines": 103,
+        "commits": 4,
+        "lines": 86,
         "path": "packages/dogfood-swarm/lib/verify/adapters/python.js"
       },
       {
-        "commits": 5,
-        "lines": 111,
+        "commits": 4,
+        "lines": 94,
         "path": "packages/dogfood-swarm/lib/verify/adapters/rust.js"
       },
       {
@@ -18639,8 +18566,8 @@
         "path": "packages/dogfood-swarm/lib/verify/registry.js"
       },
       {
-        "commits": 20,
-        "lines": 1357,
+        "commits": 19,
+        "lines": 1336,
         "path": "packages/dogfood-swarm/lib/verify/runner.js"
       },
       {
@@ -18669,8 +18596,8 @@
         "path": "packages/dogfood-swarm/lib/workspace-links.js"
       },
       {
-        "commits": 15,
-        "lines": 1255,
+        "commits": 14,
+        "lines": 1211,
         "path": "packages/dogfood-swarm/lib/worktree.js"
       },
       {
@@ -18699,8 +18626,8 @@
         "path": "packages/dogfood-swarm/meta-amendA-verify-engine.test.js"
       },
       {
-        "commits": 13,
-        "lines": 360,
+        "commits": 12,
+        "lines": 342,
         "path": "packages/dogfood-swarm/meta-amendB-operator-output.test.js"
       },
       {
@@ -18729,13 +18656,13 @@
         "path": "packages/dogfood-swarm/open-prior-confirmation-brief.test.js"
       },
       {
-        "commits": 2,
-        "lines": 106,
+        "commits": 1,
+        "lines": 33,
         "path": "packages/dogfood-swarm/output-schema-null-element.test.js"
       },
       {
-        "commits": 53,
-        "lines": 238,
+        "commits": 49,
+        "lines": 230,
         "path": "packages/dogfood-swarm/package.json"
       },
       {
@@ -18759,24 +18686,14 @@
         "path": "packages/dogfood-swarm/persist.test.js"
       },
       {
-        "commits": 5,
-        "lines": 224,
+        "commits": 4,
+        "lines": 78,
         "path": "packages/dogfood-swarm/ph-ds-01-worktree-cleanup-parity.test.js"
-      },
-      {
-        "commits": 1,
-        "lines": 83,
-        "path": "packages/dogfood-swarm/ph-ds-03-migration-manifest-version.test.js"
       },
       {
         "commits": 11,
         "lines": 1765,
         "path": "packages/dogfood-swarm/reason-escaping-discipline.test.js"
-      },
-      {
-        "commits": 1,
-        "lines": 33,
-        "path": "packages/dogfood-swarm/redrive-no-dead-import.test.js"
       },
       {
         "commits": 7,
@@ -18809,8 +18726,8 @@
         "path": "packages/dogfood-swarm/rewind.test.js"
       },
       {
-        "commits": 6,
-        "lines": 396,
+        "commits": 5,
+        "lines": 348,
         "path": "packages/dogfood-swarm/stage-c-truth-pins.test.js"
       },
       {
@@ -18844,14 +18761,9 @@
         "path": "packages/dogfood-swarm/stageA-ds-verify-engine.test.js"
       },
       {
-        "commits": 7,
-        "lines": 429,
+        "commits": 6,
+        "lines": 364,
         "path": "packages/dogfood-swarm/stageBC-control-plane-migration-runner.test.js"
-      },
-      {
-        "commits": 1,
-        "lines": 115,
-        "path": "packages/dogfood-swarm/stageC-adapter-manifest-unreadable-signal.test.js"
       },
       {
         "commits": 3,
@@ -18864,18 +18776,13 @@
         "path": "packages/dogfood-swarm/stageC-rewind-worktree-cleanup.test.js"
       },
       {
-        "commits": 1,
-        "lines": 89,
-        "path": "packages/dogfood-swarm/stageC-runner-pytest-count-anchor.test.js"
-      },
-      {
         "commits": 5,
         "lines": 69,
         "path": "packages/dogfood-swarm/stageC-worktree-merge-gitargs.test.js"
       },
       {
-        "commits": 4,
-        "lines": 113,
+        "commits": 3,
+        "lines": 42,
         "path": "packages/dogfood-swarm/stageD-output-dir-tracks-db.test.js"
       },
       {
@@ -18899,13 +18806,13 @@
         "path": "packages/dogfood-swarm/test-support/strip-comments.js"
       },
       {
-        "commits": 10,
-        "lines": 849,
+        "commits": 6,
+        "lines": 402,
         "path": "packages/dogfood-swarm/verification-discipline.test.js"
       },
       {
-        "commits": 4,
-        "lines": 504,
+        "commits": 3,
+        "lines": 393,
         "path": "packages/dogfood-swarm/verify-approved-render.test.js"
       },
       {
@@ -18914,8 +18821,8 @@
         "path": "packages/dogfood-swarm/verify-fixed.test.js"
       },
       {
-        "commits": 3,
-        "lines": 117,
+        "commits": 2,
+        "lines": 12,
         "path": "packages/dogfood-swarm/verify-json-purity.test.js"
       },
       {
@@ -19014,8 +18921,8 @@
         "path": "packages/dogfood-swarm/wave23-findings-format.test.js"
       },
       {
-        "commits": 5,
-        "lines": 378,
+        "commits": 4,
+        "lines": 331,
         "path": "packages/dogfood-swarm/wave28-cross-fix.test.js"
       },
       {
@@ -19100,11 +19007,6 @@
       },
       {
         "commits": 1,
-        "lines": 72,
-        "path": "packages/findings/advise/advise-json-cli.test.js"
-      },
-      {
-        "commits": 1,
         "lines": 2,
         "path": "packages/findings/advise/advise.test.js"
       },
@@ -19119,8 +19021,8 @@
         "path": "packages/findings/advise/query.js"
       },
       {
-        "commits": 14,
-        "lines": 407,
+        "commits": 10,
+        "lines": 229,
         "path": "packages/findings/cli.js"
       },
       {
@@ -19145,17 +19047,12 @@
       },
       {
         "commits": 1,
-        "lines": 138,
-        "path": "packages/findings/derive/findings-a-001-write-path-traversal.test.js"
-      },
-      {
-        "commits": 1,
         "lines": 106,
         "path": "packages/findings/derive/fvr-001-step-failure-scenario-collision.test.js"
       },
       {
-        "commits": 3,
-        "lines": 78,
+        "commits": 2,
+        "lines": 44,
         "path": "packages/findings/derive/ids.js"
       },
       {
@@ -19169,18 +19066,13 @@
         "path": "packages/findings/derive/load-records.js"
       },
       {
-        "commits": 1,
-        "lines": 99,
-        "path": "packages/findings/derive/proac-002-derive-skip-signal.test.js"
-      },
-      {
         "commits": 6,
         "lines": 252,
         "path": "packages/findings/derive/rules.js"
       },
       {
-        "commits": 2,
-        "lines": 30,
+        "commits": 1,
+        "lines": 2,
         "path": "packages/findings/derive/write-findings.js"
       },
       {
@@ -19194,24 +19086,19 @@
         "path": "packages/findings/f-720be224-unknown-flag-rejection.test.js"
       },
       {
-        "commits": 2,
-        "lines": 218,
+        "commits": 1,
+        "lines": 2,
         "path": "packages/findings/feat-findings-grep.test.js"
       },
       {
-        "commits": 2,
-        "lines": 260,
+        "commits": 1,
+        "lines": 2,
         "path": "packages/findings/feat-findings-json.test.js"
       },
       {
         "commits": 4,
         "lines": 71,
         "path": "packages/findings/findings.test.js"
-      },
-      {
-        "commits": 1,
-        "lines": 2,
-        "path": "packages/findings/index.js"
       },
       {
         "commits": 1,
@@ -19234,14 +19121,9 @@
         "path": "packages/findings/lib/f-998fb547-core-schema-merge-key.test.js"
       },
       {
-        "commits": 3,
-        "lines": 137,
+        "commits": 2,
+        "lines": 130,
         "path": "packages/findings/lib/file-lock.js"
-      },
-      {
-        "commits": 1,
-        "lines": 66,
-        "path": "packages/findings/lib/proac-003-yaml-size-cap.test.js"
       },
       {
         "commits": 2,
@@ -19249,8 +19131,8 @@
         "path": "packages/findings/lib/rename-with-retry.js"
       },
       {
-        "commits": 4,
-        "lines": 74,
+        "commits": 3,
+        "lines": 32,
         "path": "packages/findings/lib/safe-yaml-load.js"
       },
       {
@@ -19259,18 +19141,13 @@
         "path": "packages/findings/lib/safe-yaml-load.test.js"
       },
       {
-        "commits": 52,
-        "lines": 240,
+        "commits": 49,
+        "lines": 234,
         "path": "packages/findings/package.json"
       },
       {
-        "commits": 2,
-        "lines": 61,
-        "path": "packages/findings/reader.js"
-      },
-      {
-        "commits": 2,
-        "lines": 138,
+        "commits": 1,
+        "lines": 2,
         "path": "packages/findings/review/event-log.js"
       },
       {
@@ -19279,8 +19156,8 @@
         "path": "packages/findings/review/f-8a05fa9d-edit-help-enumerates-fields.test.js"
       },
       {
-        "commits": 3,
-        "lines": 220,
+        "commits": 2,
+        "lines": 4,
         "path": "packages/findings/review/f-find-001-002-write-gates.test.js"
       },
       {
@@ -19294,8 +19171,8 @@
         "path": "packages/findings/review/fvr-002-edit-editable-fields-allowlist.test.js"
       },
       {
-        "commits": 3,
-        "lines": 38,
+        "commits": 2,
+        "lines": 3,
         "path": "packages/findings/review/h4-engine-auto-reject-reason.test.js"
       },
       {
@@ -19304,33 +19181,23 @@
         "path": "packages/findings/review/index.js"
       },
       {
-        "commits": 2,
-        "lines": 146,
+        "commits": 1,
+        "lines": 2,
         "path": "packages/findings/review/proac-001-merge-source-validation.test.js"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 52,
-        "path": "packages/findings/review/review-artifacts.js"
-      },
-      {
-        "commits": 5,
-        "lines": 175,
         "path": "packages/findings/review/review-engine.js"
       },
       {
-        "commits": 9,
-        "lines": 91,
+        "commits": 8,
+        "lines": 75,
         "path": "packages/findings/review/review.test.js"
       },
       {
-        "commits": 1,
-        "lines": 114,
-        "path": "packages/findings/review/stageC-b001-artifact-torn-hint.test.js"
-      },
-      {
-        "commits": 3,
-        "lines": 97,
+        "commits": 2,
+        "lines": 14,
         "path": "packages/findings/review/stageC-b003-scoped-reset.test.js"
       },
       {
@@ -19339,34 +19206,19 @@
         "path": "packages/findings/review/transitions.js"
       },
       {
-        "commits": 1,
-        "lines": 78,
-        "path": "packages/findings/stageC-b002-finding-torn-hint.test.js"
-      },
-      {
         "commits": 2,
         "lines": 106,
         "path": "packages/findings/stageC-c-toplevel-error-envelope.test.js"
       },
       {
-        "commits": 1,
-        "lines": 99,
-        "path": "packages/findings/stageD-out-001-validate-verdict-first.test.js"
-      },
-      {
-        "commits": 8,
-        "lines": 204,
+        "commits": 7,
+        "lines": 187,
         "path": "packages/findings/synthesis/apply-recommendation.js"
       },
       {
         "commits": 1,
         "lines": 2,
         "path": "packages/findings/synthesis/d2b-001-derive-skipped-signal.test.js"
-      },
-      {
-        "commits": 1,
-        "lines": 5,
-        "path": "packages/findings/synthesis/doctrine-derivation.js"
       },
       {
         "commits": 3,
@@ -19384,24 +19236,14 @@
         "path": "packages/findings/synthesis/featF-intel-003-apply-recommendation.test.js"
       },
       {
-        "commits": 2,
-        "lines": 100,
-        "path": "packages/findings/synthesis/findings-a-001-policy-path-traversal.test.js"
-      },
-      {
         "commits": 1,
-        "lines": 84,
-        "path": "packages/findings/synthesis/findings-a-002-slug-collision.test.js"
+        "lines": 2,
+        "path": "packages/findings/synthesis/findings-a-001-policy-path-traversal.test.js"
       },
       {
         "commits": 1,
         "lines": 2,
         "path": "packages/findings/synthesis/loaders-skip.test.js"
-      },
-      {
-        "commits": 1,
-        "lines": 13,
-        "path": "packages/findings/synthesis/pattern-derivation.js"
       },
       {
         "commits": 1,
@@ -19414,8 +19256,8 @@
         "path": "packages/findings/synthesis/synthesis.test.js"
       },
       {
-        "commits": 2,
-        "lines": 20,
+        "commits": 1,
+        "lines": 2,
         "path": "packages/findings/synthesis/write-artifacts.js"
       },
       {
@@ -19424,59 +19266,9 @@
         "path": "packages/findings/validate.js"
       },
       {
-        "commits": 3,
-        "lines": 74,
+        "commits": 1,
+        "lines": 4,
         "path": "packages/ingest/README.md"
-      },
-      {
-        "commits": 1,
-        "lines": 215,
-        "path": "packages/ingest/anchor-compute-root.test.js"
-      },
-      {
-        "commits": 1,
-        "lines": 122,
-        "path": "packages/ingest/anchor-merkle.test.js"
-      },
-      {
-        "commits": 1,
-        "lines": 211,
-        "path": "packages/ingest/anchor-post-anchor.test.js"
-      },
-      {
-        "commits": 1,
-        "lines": 309,
-        "path": "packages/ingest/anchor-verify-anchor.test.js"
-      },
-      {
-        "commits": 2,
-        "lines": 215,
-        "path": "packages/ingest/anchor/cli.js"
-      },
-      {
-        "commits": 1,
-        "lines": 302,
-        "path": "packages/ingest/anchor/compute-root.js"
-      },
-      {
-        "commits": 1,
-        "lines": 44,
-        "path": "packages/ingest/anchor/config.js"
-      },
-      {
-        "commits": 1,
-        "lines": 123,
-        "path": "packages/ingest/anchor/merkle.js"
-      },
-      {
-        "commits": 3,
-        "lines": 346,
-        "path": "packages/ingest/anchor/post-anchor.js"
-      },
-      {
-        "commits": 1,
-        "lines": 358,
-        "path": "packages/ingest/anchor/verify-anchor.js"
       },
       {
         "commits": 3,
@@ -19484,13 +19276,13 @@
         "path": "packages/ingest/coord-001-scenario-merge-bomb.test.js"
       },
       {
-        "commits": 5,
-        "lines": 26,
+        "commits": 3,
+        "lines": 14,
         "path": "packages/ingest/d1b-001-cli-toplevel-error-event.test.js"
       },
       {
-        "commits": 4,
-        "lines": 151,
+        "commits": 3,
+        "lines": 131,
         "path": "packages/ingest/d1b-004-github-scenario-fetcher.test.js"
       },
       {
@@ -19499,8 +19291,8 @@
         "path": "packages/ingest/equals-form-args.test.js"
       },
       {
-        "commits": 4,
-        "lines": 49,
+        "commits": 3,
+        "lines": 13,
         "path": "packages/ingest/event-log-race.test.js"
       },
       {
@@ -19585,32 +19377,22 @@
       },
       {
         "commits": 1,
-        "lines": 146,
-        "path": "packages/ingest/f-ingest-001-post-anchor-v1-algo.test.js"
-      },
-      {
-        "commits": 2,
-        "lines": 98,
+        "lines": 22,
         "path": "packages/ingest/f-ingest-002-commitsha-guard.test.js"
       },
       {
-        "commits": 4,
-        "lines": 132,
+        "commits": 3,
+        "lines": 73,
         "path": "packages/ingest/f-ingest-003-flag-value-not-flag.test.js"
       },
       {
-        "commits": 4,
-        "lines": 312,
+        "commits": 3,
+        "lines": 129,
         "path": "packages/ingest/ingest-proact-001-004-verify-chain-reconcile-allbreaks.test.js"
       },
       {
         "commits": 1,
-        "lines": 174,
-        "path": "packages/ingest/ingest-proact-002-anchor-receipt-record-failure.test.js"
-      },
-      {
-        "commits": 2,
-        "lines": 151,
+        "lines": 33,
         "path": "packages/ingest/ingest-proact-003-scenario-fetch-retry.test.js"
       },
       {
@@ -19619,33 +19401,8 @@
         "path": "packages/ingest/ingest.test.js"
       },
       {
-        "commits": 1,
-        "lines": 255,
-        "path": "packages/ingest/ingestA-commit-group-partial-promote.test.js"
-      },
-      {
-        "commits": 1,
-        "lines": 197,
-        "path": "packages/ingest/ingestB-002-refuse-empty-overwrite.test.js"
-      },
-      {
-        "commits": 1,
-        "lines": 252,
-        "path": "packages/ingest/integrity-chain.test.js"
-      },
-      {
-        "commits": 1,
-        "lines": 95,
-        "path": "packages/ingest/integrity.test.js"
-      },
-      {
-        "commits": 1,
-        "lines": 106,
-        "path": "packages/ingest/lib/chain-manifest.js"
-      },
-      {
-        "commits": 3,
-        "lines": 130,
+        "commits": 2,
+        "lines": 32,
         "path": "packages/ingest/lib/integrity.js"
       },
       {
@@ -19654,18 +19411,18 @@
         "path": "packages/ingest/lib/unsafe-segment.js"
       },
       {
-        "commits": 10,
-        "lines": 717,
+        "commits": 8,
+        "lines": 635,
         "path": "packages/ingest/load-context.js"
       },
       {
-        "commits": 51,
-        "lines": 225,
+        "commits": 46,
+        "lines": 213,
         "path": "packages/ingest/package.json"
       },
       {
-        "commits": 10,
-        "lines": 612,
+        "commits": 9,
+        "lines": 570,
         "path": "packages/ingest/persist.js"
       },
       {
@@ -19679,13 +19436,13 @@
         "path": "packages/ingest/rebuild-indexes-strict.test.js"
       },
       {
-        "commits": 5,
-        "lines": 424,
+        "commits": 3,
+        "lines": 190,
         "path": "packages/ingest/rebuild-indexes.js"
       },
       {
-        "commits": 21,
-        "lines": 1158,
+        "commits": 16,
+        "lines": 953,
         "path": "packages/ingest/run.js"
       },
       {
@@ -19724,13 +19481,8 @@
         "path": "packages/ingest/v2-invarian-004-resolve-scenario-fetcher.test.js"
       },
       {
-        "commits": 2,
-        "lines": 176,
-        "path": "packages/ingest/verify-chain-cli.test.js"
-      },
-      {
-        "commits": 7,
-        "lines": 970,
+        "commits": 5,
+        "lines": 564,
         "path": "packages/ingest/verify-chain.js"
       },
       {
@@ -19764,19 +19516,14 @@
         "path": "packages/ingest/w4-f-efe4f893-loadscenarios-hardening.test.js"
       },
       {
-        "commits": 2,
-        "lines": 11,
+        "commits": 1,
+        "lines": 1,
         "path": "packages/ingest/wave22-log-stage-discipline.test.js"
       },
       {
         "commits": 2,
         "lines": 20,
         "path": "packages/ingest/wave28-unsafe-segment-discipline.test.js"
-      },
-      {
-        "commits": 1,
-        "lines": 10,
-        "path": "packages/portfolio/README.md"
       },
       {
         "commits": 2,
@@ -19799,24 +19546,19 @@
         "path": "packages/portfolio/f-9b53dc33-load-policies-proto-repo-key.test.js"
       },
       {
-        "commits": 21,
-        "lines": 477,
+        "commits": 16,
+        "lines": 326,
         "path": "packages/portfolio/generate.js"
       },
       {
-        "commits": 9,
-        "lines": 391,
+        "commits": 8,
+        "lines": 359,
         "path": "packages/portfolio/generate.test.js"
       },
       {
-        "commits": 4,
-        "lines": 163,
-        "path": "packages/portfolio/lib/compute-trends.js"
-      },
-      {
         "commits": 2,
-        "lines": 119,
-        "path": "packages/portfolio/lib/compute-trends.test.js"
+        "lines": 70,
+        "path": "packages/portfolio/lib/compute-trends.js"
       },
       {
         "commits": 3,
@@ -19829,23 +19571,13 @@
         "path": "packages/portfolio/lib/f-a853fcaa-compute-trends-proto-pollution.test.js"
       },
       {
-        "commits": 1,
-        "lines": 88,
-        "path": "packages/portfolio/lib/generate-badges.js"
-      },
-      {
-        "commits": 1,
-        "lines": 14,
-        "path": "packages/portfolio/lib/generate-badges.test.js"
-      },
-      {
-        "commits": 10,
-        "lines": 816,
+        "commits": 9,
+        "lines": 810,
         "path": "packages/portfolio/lib/parse-regression-pins.js"
       },
       {
-        "commits": 11,
-        "lines": 861,
+        "commits": 10,
+        "lines": 843,
         "path": "packages/portfolio/lib/parse-regression-pins.test.js"
       },
       {
@@ -19859,19 +19591,9 @@
         "path": "packages/portfolio/lib/tracked-files.js"
       },
       {
-        "commits": 50,
-        "lines": 171,
+        "commits": 46,
+        "lines": 164,
         "path": "packages/portfolio/package.json"
-      },
-      {
-        "commits": 1,
-        "lines": 156,
-        "path": "packages/portfolio/serve-artifacts.test.js"
-      },
-      {
-        "commits": 1,
-        "lines": 210,
-        "path": "packages/portfolio/serve-determinism.test.js"
       },
       {
         "commits": 2,
@@ -19884,13 +19606,8 @@
         "path": "packages/portfolio/stageC-ingest-portfolio-guards.test.js"
       },
       {
-        "commits": 1,
-        "lines": 188,
-        "path": "packages/portfolio/stageC-port-degrade-001.test.js"
-      },
-      {
-        "commits": 4,
-        "lines": 71,
+        "commits": 3,
+        "lines": 14,
         "path": "packages/report/README.md"
       },
       {
@@ -19899,18 +19616,18 @@
         "path": "packages/report/build-submission.js"
       },
       {
-        "commits": 11,
-        "lines": 615,
+        "commits": 9,
+        "lines": 257,
         "path": "packages/report/cli.js"
       },
       {
-        "commits": 10,
-        "lines": 714,
+        "commits": 9,
+        "lines": 536,
         "path": "packages/report/cli.test.js"
       },
       {
-        "commits": 3,
-        "lines": 316,
+        "commits": 2,
+        "lines": 93,
         "path": "packages/report/doctor.test.js"
       },
       {
@@ -19944,18 +19661,18 @@
         "path": "packages/report/f-d433f8a4-status-path-traversal.test.js"
       },
       {
-        "commits": 11,
-        "lines": 831,
+        "commits": 9,
+        "lines": 261,
         "path": "packages/report/init.js"
       },
       {
-        "commits": 4,
-        "lines": 327,
+        "commits": 3,
+        "lines": 93,
         "path": "packages/report/init.test.js"
       },
       {
-        "commits": 51,
-        "lines": 230,
+        "commits": 45,
+        "lines": 205,
         "path": "packages/report/package.json"
       },
       {
@@ -19964,39 +19681,19 @@
         "path": "packages/report/report.test.js"
       },
       {
-        "commits": 1,
-        "lines": 94,
-        "path": "packages/report/scaffold-cp-path.test.js"
-      },
-      {
         "commits": 3,
         "lines": 43,
         "path": "packages/report/stageC-scenario-file-read-guard.test.js"
       },
       {
-        "commits": 5,
-        "lines": 517,
+        "commits": 4,
+        "lines": 214,
         "path": "packages/report/status.js"
       },
       {
-        "commits": 1,
-        "lines": 199,
-        "path": "packages/report/status.test.js"
-      },
-      {
-        "commits": 7,
-        "lines": 215,
-        "path": "packages/report/templates/dogfood.yml"
-      },
-      {
-        "commits": 2,
+        "commits": 5,
         "lines": 116,
-        "path": "packages/report/templates/policy.example.yaml"
-      },
-      {
-        "commits": 1,
-        "lines": 22,
-        "path": "packages/report/templates/scenario-results.example.json"
+        "path": "packages/report/templates/dogfood.yml"
       },
       {
         "commits": 1,
@@ -20004,19 +19701,9 @@
         "path": "packages/report/w4-f-9106e1ec-scenario-onboarding.test.js"
       },
       {
-        "commits": 1,
-        "lines": 18,
-        "path": "packages/schemas/README.md"
-      },
-      {
-        "commits": 52,
-        "lines": 222,
+        "commits": 48,
+        "lines": 214,
         "path": "packages/schemas/package.json"
-      },
-      {
-        "commits": 1,
-        "lines": 41,
-        "path": "packages/schemas/src/index.ts"
       },
       {
         "commits": 2,
@@ -20039,28 +19726,18 @@
         "path": "packages/schemas/src/json/dogfood-finding.schema.json"
       },
       {
-        "commits": 4,
-        "lines": 29,
-        "path": "packages/schemas/src/json/dogfood-record-submission.schema.json"
-      },
-      {
-        "commits": 4,
-        "lines": 51,
-        "path": "packages/schemas/src/json/dogfood-record.schema.json"
-      },
-      {
         "commits": 6,
         "lines": 823,
         "path": "packages/schemas/src/json/dogfood-roadmap.schema.json"
       },
       {
-        "commits": 5,
-        "lines": 176,
+        "commits": 1,
+        "lines": 12,
         "path": "packages/schemas/src/json/policy.schema.json"
       },
       {
-        "commits": 4,
-        "lines": 737,
+        "commits": 1,
+        "lines": 38,
         "path": "packages/schemas/src/payload-types.ts"
       },
       {
@@ -20084,28 +19761,18 @@
         "path": "packages/schemas/test/f-fe05c6d7-dogfood-roadmap-schema.test.ts"
       },
       {
-        "commits": 2,
-        "lines": 255,
+        "commits": 1,
+        "lines": 47,
         "path": "packages/schemas/test/payload-types.test.ts"
       },
       {
         "commits": 1,
-        "lines": 184,
-        "path": "packages/schemas/test/stageC-supported-versions-lockstep-seal.test.ts"
-      },
-      {
-        "commits": 2,
-        "lines": 31,
+        "lines": 1,
         "path": "packages/schemas/test/validate.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 110,
-        "path": "packages/schemas/test/verify-f2-f4-tags-warnings.test.ts"
-      },
-      {
-        "commits": 11,
-        "lines": 120,
+        "commits": 6,
+        "lines": 81,
         "path": "packages/verify/README.md"
       },
       {
@@ -20114,28 +19781,28 @@
         "path": "packages/verify/cli-lint-scenario.test.js"
       },
       {
-        "commits": 9,
-        "lines": 789,
+        "commits": 8,
+        "lines": 580,
         "path": "packages/verify/cli-lint.js"
       },
       {
-        "commits": 4,
-        "lines": 289,
+        "commits": 3,
+        "lines": 117,
         "path": "packages/verify/cli-lint.test.js"
       },
       {
-        "commits": 15,
-        "lines": 825,
+        "commits": 11,
+        "lines": 336,
         "path": "packages/verify/cli.js"
       },
       {
-        "commits": 10,
-        "lines": 842,
+        "commits": 8,
+        "lines": 568,
         "path": "packages/verify/cli.test.js"
       },
       {
-        "commits": 2,
-        "lines": 38,
+        "commits": 1,
+        "lines": 2,
         "path": "packages/verify/contract-schema-version-gate.test.js"
       },
       {
@@ -20219,13 +19886,13 @@
         "path": "packages/verify/fixtures/scenarios/valid/clean.yaml"
       },
       {
-        "commits": 14,
-        "lines": 526,
+        "commits": 8,
+        "lines": 460,
         "path": "packages/verify/index.js"
       },
       {
-        "commits": 2,
-        "lines": 103,
+        "commits": 1,
+        "lines": 2,
         "path": "packages/verify/lint-policy.test.js"
       },
       {
@@ -20234,38 +19901,28 @@
         "path": "packages/verify/lint-scenario.test.js"
       },
       {
-        "commits": 50,
-        "lines": 225,
+        "commits": 46,
+        "lines": 210,
         "path": "packages/verify/package.json"
       },
       {
-        "commits": 8,
-        "lines": 341,
+        "commits": 5,
+        "lines": 308,
         "path": "packages/verify/parse-rejection.js"
       },
       {
-        "commits": 8,
-        "lines": 339,
+        "commits": 6,
+        "lines": 285,
         "path": "packages/verify/parse-rejection.test.js"
       },
       {
-        "commits": 3,
-        "lines": 132,
+        "commits": 1,
+        "lines": 2,
         "path": "packages/verify/predicate-attested-equivalence.test.js"
       },
       {
-        "commits": 1,
-        "lines": 171,
-        "path": "packages/verify/predicate-lint.test.js"
-      },
-      {
-        "commits": 2,
-        "lines": 243,
-        "path": "packages/verify/predicate.test.js"
-      },
-      {
-        "commits": 4,
-        "lines": 292,
+        "commits": 3,
+        "lines": 185,
         "path": "packages/verify/proact-verify-002-policy-unenforced-reject.test.js"
       },
       {
@@ -20305,57 +19962,42 @@
       },
       {
         "commits": 1,
-        "lines": 120,
-        "path": "packages/verify/validators/lint-policy.js"
-      },
-      {
-        "commits": 1,
         "lines": 141,
         "path": "packages/verify/validators/lint-scenario.js"
       },
       {
-        "commits": 9,
-        "lines": 327,
+        "commits": 6,
+        "lines": 145,
         "path": "packages/verify/validators/policy.js"
       },
       {
-        "commits": 3,
-        "lines": 473,
-        "path": "packages/verify/validators/predicate.js"
-      },
-      {
-        "commits": 4,
-        "lines": 389,
+        "commits": 2,
+        "lines": 14,
         "path": "packages/verify/validators/provenance-gitlab.test.js"
       },
       {
-        "commits": 4,
-        "lines": 127,
+        "commits": 3,
+        "lines": 71,
         "path": "packages/verify/validators/provenance-registry.test.js"
       },
       {
-        "commits": 11,
-        "lines": 813,
+        "commits": 8,
+        "lines": 347,
         "path": "packages/verify/validators/provenance.js"
       },
       {
-        "commits": 5,
-        "lines": 158,
+        "commits": 3,
+        "lines": 66,
         "path": "packages/verify/validators/repo-binding.js"
       },
       {
-        "commits": 5,
-        "lines": 201,
+        "commits": 3,
+        "lines": 81,
         "path": "packages/verify/validators/repo-binding.test.js"
       },
       {
-        "commits": 1,
-        "lines": 25,
-        "path": "packages/verify/validators/schema.js"
-      },
-      {
-        "commits": 7,
-        "lines": 248,
+        "commits": 6,
+        "lines": 242,
         "path": "packages/verify/validators/steps.js"
       },
       {
@@ -20370,38 +20012,18 @@
       },
       {
         "commits": 2,
-        "lines": 152,
-        "path": "packages/verify/verify-f1-custom-rules.test.js"
-      },
-      {
-        "commits": 3,
-        "lines": 95,
+        "lines": 49,
         "path": "packages/verify/verify-f1-policy-fixtures.test.js"
       },
       {
-        "commits": 1,
-        "lines": 135,
-        "path": "packages/verify/verify-f2-tag-gating.test.js"
-      },
-      {
-        "commits": 1,
-        "lines": 131,
-        "path": "packages/verify/verify-f4-warn-info-severity.test.js"
-      },
-      {
-        "commits": 12,
-        "lines": 840,
+        "commits": 8,
+        "lines": 447,
         "path": "packages/verify/verify.test.js"
       },
       {
         "commits": 2,
         "lines": 86,
         "path": "packages/verify/w4-f-99aa42bc-global-policy-schema-gate.test.js"
-      },
-      {
-        "commits": 1,
-        "lines": 12,
-        "path": "policies/global-policy.yaml"
       },
       {
         "commits": 2,
@@ -21175,6 +20797,41 @@
       },
       {
         "commits": 1,
+        "lines": 85,
+        "path": "records/dogfood-lab/testing-os/2026/12/10/run-00mxi5pmat-Ha0OBtMiJgNEpg.json"
+      },
+      {
+        "commits": 1,
+        "lines": 85,
+        "path": "records/dogfood-lab/testing-os/2026/12/10/run-00mxi6hyh1-xn9ZciahpjZwJg.json"
+      },
+      {
+        "commits": 1,
+        "lines": 85,
+        "path": "records/dogfood-lab/testing-os/2026/12/10/run-00mxi76jea-p_j7sg7fxXx7lQ.json"
+      },
+      {
+        "commits": 1,
+        "lines": 85,
+        "path": "records/dogfood-lab/testing-os/2026/12/11/run-00mxilu68d-m5KV3LryNguX7w.json"
+      },
+      {
+        "commits": 1,
+        "lines": 85,
+        "path": "records/dogfood-lab/testing-os/2026/12/18/run-00mxt4k22w-0uSfHX8InY3Ygw.json"
+      },
+      {
+        "commits": 1,
+        "lines": 85,
+        "path": "records/dogfood-lab/testing-os/2026/12/27/run-00my6e8muf-EdOl3t0EAdZFag.json"
+      },
+      {
+        "commits": 1,
+        "lines": 108,
+        "path": "records/mcp-tool-shop-org/sensor-dramaturg/2026/12/17/run-00mxs1kcn4-h-TBljzMG-IUWQ.json"
+      },
+      {
+        "commits": 1,
         "lines": 91,
         "path": "records/mcp-tool-shop-org/shipcheck/2026/07/07/run-shipcheck-28891771103-1.json"
       },
@@ -21182,6 +20839,11 @@
         "commits": 1,
         "lines": 91,
         "path": "records/mcp-tool-shop-org/shipcheck/2026/07/07/run-shipcheck-28899762965-1.json"
+      },
+      {
+        "commits": 1,
+        "lines": 147,
+        "path": "records/mcp-tool-shop-org/storyboard-os/2026/12/17/run-00mxs1js74-jloGmYlB-V2dIw.json"
       },
       {
         "commits": 4,
@@ -21269,13 +20931,13 @@
         "path": "scripts/atlas-pin-bump.test.mjs"
       },
       {
-        "commits": 18,
-        "lines": 2525,
+        "commits": 19,
+        "lines": 2527,
         "path": "scripts/atlas-render.mjs"
       },
       {
-        "commits": 23,
-        "lines": 1645,
+        "commits": 24,
+        "lines": 1652,
         "path": "scripts/atlas-render.test.mjs"
       },
       {
@@ -21314,8 +20976,8 @@
         "path": "scripts/check-corpus-integrity.test.mjs"
       },
       {
-        "commits": 1,
-        "lines": 103,
+        "commits": 2,
+        "lines": 107,
         "path": "scripts/check-dashboard.test.mjs"
       },
       {
@@ -21334,13 +20996,13 @@
         "path": "scripts/check-doc-drift-roadmap.test.mjs"
       },
       {
-        "commits": 16,
-        "lines": 1767,
+        "commits": 14,
+        "lines": 1562,
         "path": "scripts/check-doc-drift.mjs"
       },
       {
-        "commits": 27,
-        "lines": 2153,
+        "commits": 24,
+        "lines": 1853,
         "path": "scripts/check-doc-drift.test.mjs"
       },
       {
@@ -21357,11 +21019,6 @@
         "commits": 4,
         "lines": 65,
         "path": "scripts/check-handbook-imagery.test.mjs"
-      },
-      {
-        "commits": 1,
-        "lines": 52,
-        "path": "scripts/check-lockfile-drift-ci.test.mjs"
       },
       {
         "commits": 2,
@@ -21419,13 +21076,13 @@
         "path": "scripts/codecov-shell.test.mjs"
       },
       {
-        "commits": 24,
-        "lines": 734,
+        "commits": 22,
+        "lines": 679,
         "path": "scripts/doc-drift-patterns.json"
       },
       {
-        "commits": 9,
-        "lines": 442,
+        "commits": 10,
+        "lines": 448,
         "path": "scripts/docker-image.test.mjs"
       },
       {
@@ -21529,8 +21186,8 @@
         "path": "scripts/lib/revalidation-cadence.mjs"
       },
       {
-        "commits": 4,
-        "lines": 95,
+        "commits": 3,
+        "lines": 20,
         "path": "scripts/lint-policies.test.mjs"
       },
       {
@@ -21589,8 +21246,8 @@
         "path": "scripts/self-dogfood-workflow.test.mjs"
       },
       {
-        "commits": 12,
-        "lines": 137,
+        "commits": 11,
+        "lines": 132,
         "path": "scripts/stageA-check-ci-honesty-paths.test.mjs"
       },
       {
@@ -21604,8 +21261,8 @@
         "path": "scripts/stageC-check-dependabot-config.test.mjs"
       },
       {
-        "commits": 7,
-        "lines": 283,
+        "commits": 6,
+        "lines": 215,
         "path": "scripts/stageC-check-ingest-stale-index-warn.test.mjs"
       },
       {
@@ -21615,17 +21272,17 @@
       },
       {
         "commits": 6,
-        "lines": 317,
+        "lines": 209,
         "path": "scripts/stageC-check-release-resilience.test.mjs"
       },
       {
-        "commits": 7,
-        "lines": 807,
+        "commits": 6,
+        "lines": 717,
         "path": "scripts/stageC-check-test-floor.test.mjs"
       },
       {
-        "commits": 7,
-        "lines": 350,
+        "commits": 8,
+        "lines": 480,
         "path": "scripts/stageC-ingest-rejected-exit.test.mjs"
       },
       {
@@ -21654,18 +21311,18 @@
         "path": "scripts/test-floor-allowlist.json"
       },
       {
-        "commits": 2,
-        "lines": 42,
+        "commits": 3,
+        "lines": 46,
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 11,
-        "lines": 12809,
+        "commits": 10,
+        "lines": 12153,
         "path": "site/package-lock.json"
       },
       {
         "commits": 7,
-        "lines": 24,
+        "lines": 28,
         "path": "site/package.json"
       },
       {
@@ -21674,8 +21331,8 @@
         "path": "site/public/atlas/hero.webp"
       },
       {
-        "commits": 12,
-        "lines": 478,
+        "commits": 13,
+        "lines": 480,
         "path": "site/public/atlas/index.html"
       },
       {
@@ -21684,8 +21341,8 @@
         "path": "site/public/atlas/render.js"
       },
       {
-        "commits": 15,
-        "lines": 2115,
+        "commits": 16,
+        "lines": 2146,
         "path": "site/public/dashboard/index.html"
       },
       {
@@ -21699,9 +21356,19 @@
         "path": "site/public/llms.txt"
       },
       {
-        "commits": 59,
-        "lines": 316,
+        "commits": 55,
+        "lines": 308,
         "path": "site/public/screenshots/verify-output.svg"
+      },
+      {
+        "commits": 1,
+        "lines": 79,
+        "path": "site/src/components/BaseLayout.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": "site/src/components/Search.astro"
       },
       {
         "commits": 8,
@@ -21734,28 +21401,23 @@
         "path": "site/src/content/docs/handbook/beginners.md"
       },
       {
-        "commits": 41,
-        "lines": 521,
+        "commits": 38,
+        "lines": 492,
         "path": "site/src/content/docs/handbook/cli-reference.md"
       },
       {
-        "commits": 1,
-        "lines": 5,
-        "path": "site/src/content/docs/handbook/contracts.md"
-      },
-      {
-        "commits": 51,
-        "lines": 1591,
+        "commits": 49,
+        "lines": 1558,
         "path": "site/src/content/docs/handbook/error-codes.md"
       },
       {
-        "commits": 12,
-        "lines": 24,
+        "commits": 11,
+        "lines": 96,
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
-        "commits": 9,
-        "lines": 53,
+        "commits": 7,
+        "lines": 24,
         "path": "site/src/content/docs/handbook/integration.md"
       },
       {
@@ -21764,14 +21426,9 @@
         "path": "site/src/content/docs/handbook/intelligence-layer.md"
       },
       {
-        "commits": 12,
-        "lines": 29,
+        "commits": 11,
+        "lines": 33,
         "path": "site/src/content/docs/handbook/operating-guide.md"
-      },
-      {
-        "commits": 2,
-        "lines": 156,
-        "path": "site/src/content/docs/handbook/policy-dsl.md"
       },
       {
         "commits": 2,
@@ -21789,8 +21446,8 @@
         "path": "site/src/content/docs/handbook/state-machines.md"
       },
       {
-        "commits": 11,
-        "lines": 22,
+        "commits": 9,
+        "lines": 18,
         "path": "site/src/content/docs/handbook/swarm-history.md"
       },
       {
@@ -21799,13 +21456,28 @@
         "path": "site/src/content/docs/handbook/trajectory.md"
       },
       {
-        "commits": 3,
-        "lines": 12,
+        "commits": 1,
+        "lines": 79,
+        "path": "site/src/pages/404.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 9,
+        "path": "site/src/pages/index.astro"
+      },
+      {
+        "commits": 4,
+        "lines": 34,
         "path": "site/src/site-config.ts"
       },
       {
-        "commits": 2,
-        "lines": 26,
+        "commits": 1,
+        "lines": 41,
+        "path": "site/src/styles/global.css"
+      },
+      {
+        "commits": 4,
+        "lines": 325,
         "path": "site/src/styles/starlight-custom.css"
       },
       {
@@ -21819,8 +21491,8 @@
         "path": "swarms/NEXT-CYCLE-KICKOFF.md"
       },
       {
-        "commits": 35,
-        "lines": 1267,
+        "commits": 34,
+        "lines": 1255,
         "path": "swarms/PROTOCOL.md"
       },
       {
@@ -21864,9 +21536,9 @@
     "level": "full",
     "reason": "at least 30 qualifying commits, and at least 20 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-10T23:05:47.184Z",
+  "generatedAt": "2026-12-28T21:14:10.257Z",
   "generatedFrom": {
-    "commit": "77da81e9d48912d51f27f26b1b8b72f08afa423d"
+    "commit": "d17141690e8c1d1899d3ac10eda99e2c4b526061"
   },
   "packageImports": {
     "filesWithLeftOutImports": 2,
@@ -21886,1395 +21558,1472 @@
     {
       "a": "CLAUDE.md",
       "b": "README.es.md",
-      "either": 40,
-      "shared": 23,
-      "strength": 0.575
+      "either": 35,
+      "shared": 22,
+      "strength": 0.628571
     },
     {
       "a": "CLAUDE.md",
       "b": "README.fr.md",
-      "either": 40,
-      "shared": 23,
-      "strength": 0.575
+      "either": 35,
+      "shared": 22,
+      "strength": 0.628571
     },
     {
       "a": "CLAUDE.md",
       "b": "README.hi.md",
-      "either": 40,
-      "shared": 23,
-      "strength": 0.575
+      "either": 35,
+      "shared": 22,
+      "strength": 0.628571
     },
     {
       "a": "CLAUDE.md",
       "b": "README.it.md",
-      "either": 40,
-      "shared": 23,
-      "strength": 0.575
+      "either": 35,
+      "shared": 22,
+      "strength": 0.628571
     },
     {
       "a": "CLAUDE.md",
       "b": "README.ja.md",
-      "either": 40,
-      "shared": 23,
-      "strength": 0.575
+      "either": 35,
+      "shared": 22,
+      "strength": 0.628571
     },
     {
       "a": "CLAUDE.md",
       "b": "README.md",
-      "either": 47,
-      "shared": 29,
-      "strength": 0.617021
+      "either": 43,
+      "shared": 25,
+      "strength": 0.581395
     },
     {
       "a": "CLAUDE.md",
       "b": "README.pt-BR.md",
-      "either": 40,
-      "shared": 23,
-      "strength": 0.575
+      "either": 35,
+      "shared": 22,
+      "strength": 0.628571
     },
     {
       "a": "CLAUDE.md",
       "b": "README.zh.md",
-      "either": 40,
-      "shared": 23,
-      "strength": 0.575
+      "either": 35,
+      "shared": 22,
+      "strength": 0.628571
     },
     {
       "a": "CLAUDE.md",
       "b": "SCORECARD.md",
-      "either": 40,
-      "shared": 28,
-      "strength": 0.7
+      "either": 36,
+      "shared": 25,
+      "strength": 0.694444
     },
     {
       "a": "CLAUDE.md",
       "b": "SHIP_GATE.md",
+      "either": 41,
+      "shared": 24,
+      "strength": 0.585366
+    },
+    {
+      "a": "CLAUDE.md",
+      "b": "package.json",
       "either": 46,
-      "shared": 27,
-      "strength": 0.586957
-    },
-    {
-      "a": "CLAUDE.md",
-      "b": "package.json",
-      "either": 52,
-      "shared": 27,
-      "strength": 0.519231
+      "shared": 24,
+      "strength": 0.521739
     },
     {
       "a": "CLAUDE.md",
       "b": "packages/dogfood-swarm/package.json",
-      "either": 44,
-      "shared": 27,
-      "strength": 0.613636
+      "either": 39,
+      "shared": 24,
+      "strength": 0.615385
     },
     {
       "a": "CLAUDE.md",
       "b": "packages/findings/package.json",
-      "either": 42,
-      "shared": 27,
-      "strength": 0.642857
+      "either": 38,
+      "shared": 24,
+      "strength": 0.631579
     },
     {
       "a": "CLAUDE.md",
       "b": "packages/ingest/package.json",
-      "either": 43,
-      "shared": 27,
-      "strength": 0.627907
+      "either": 37,
+      "shared": 24,
+      "strength": 0.648649
     },
     {
       "a": "CLAUDE.md",
       "b": "packages/portfolio/package.json",
-      "either": 42,
-      "shared": 27,
-      "strength": 0.642857
+      "either": 37,
+      "shared": 24,
+      "strength": 0.648649
     },
     {
       "a": "CLAUDE.md",
       "b": "packages/report/package.json",
-      "either": 44,
-      "shared": 27,
-      "strength": 0.613636
+      "either": 37,
+      "shared": 24,
+      "strength": 0.648649
     },
     {
       "a": "CLAUDE.md",
       "b": "packages/schemas/package.json",
-      "either": 43,
-      "shared": 27,
-      "strength": 0.627907
+      "either": 38,
+      "shared": 24,
+      "strength": 0.631579
     },
     {
       "a": "CLAUDE.md",
       "b": "packages/verify/package.json",
-      "either": 42,
-      "shared": 27,
-      "strength": 0.642857
+      "either": 37,
+      "shared": 24,
+      "strength": 0.648649
     },
     {
       "a": "CLAUDE.md",
       "b": "site/public/screenshots/verify-output.svg",
-      "either": 47,
-      "shared": 29,
-      "strength": 0.617021
+      "either": 43,
+      "shared": 25,
+      "strength": 0.581395
     },
     {
       "a": "README.es.md",
       "b": "README.fr.md",
-      "either": 24,
-      "shared": 24,
+      "either": 22,
+      "shared": 22,
       "strength": 1
     },
     {
       "a": "README.es.md",
       "b": "README.hi.md",
-      "either": 24,
-      "shared": 24,
+      "either": 22,
+      "shared": 22,
       "strength": 1
     },
     {
       "a": "README.es.md",
       "b": "README.it.md",
-      "either": 24,
-      "shared": 24,
+      "either": 22,
+      "shared": 22,
       "strength": 1
     },
     {
       "a": "README.es.md",
       "b": "README.ja.md",
-      "either": 24,
-      "shared": 24,
+      "either": 22,
+      "shared": 22,
       "strength": 1
     },
     {
       "a": "README.es.md",
       "b": "README.md",
-      "either": 38,
-      "shared": 23,
-      "strength": 0.605263
+      "either": 33,
+      "shared": 22,
+      "strength": 0.666667
     },
     {
       "a": "README.es.md",
       "b": "README.pt-BR.md",
-      "either": 24,
-      "shared": 24,
+      "either": 22,
+      "shared": 22,
       "strength": 1
     },
     {
       "a": "README.es.md",
       "b": "README.zh.md",
-      "either": 24,
-      "shared": 24,
+      "either": 22,
+      "shared": 22,
       "strength": 1
     },
     {
       "a": "README.es.md",
       "b": "SCORECARD.md",
-      "either": 31,
+      "either": 26,
       "shared": 22,
-      "strength": 0.709677
+      "strength": 0.846154
     },
     {
       "a": "README.es.md",
       "b": "SHIP_GATE.md",
-      "either": 36,
+      "either": 30,
       "shared": 22,
-      "strength": 0.611111
+      "strength": 0.733333
     },
     {
       "a": "README.es.md",
       "b": "docker/Dockerfile",
-      "either": 28,
-      "shared": 15,
-      "strength": 0.535714
+      "either": 26,
+      "shared": 16,
+      "strength": 0.615385
     },
     {
       "a": "README.es.md",
-      "b": "package.json",
-      "either": 42,
-      "shared": 22,
-      "strength": 0.52381
-    },
-    {
-      "a": "README.es.md",
-      "b": "packages/dogfood-swarm/package.json",
-      "either": 34,
-      "shared": 22,
-      "strength": 0.647059
-    },
-    {
-      "a": "README.es.md",
-      "b": "packages/findings/package.json",
-      "either": 32,
-      "shared": 22,
-      "strength": 0.6875
-    },
-    {
-      "a": "README.es.md",
-      "b": "packages/ingest/package.json",
-      "either": 33,
-      "shared": 22,
-      "strength": 0.666667
-    },
-    {
-      "a": "README.es.md",
-      "b": "packages/portfolio/package.json",
-      "either": 32,
-      "shared": 22,
-      "strength": 0.6875
-    },
-    {
-      "a": "README.es.md",
-      "b": "packages/report/package.json",
-      "either": 34,
-      "shared": 22,
-      "strength": 0.647059
-    },
-    {
-      "a": "README.es.md",
-      "b": "packages/schemas/package.json",
-      "either": 33,
-      "shared": 22,
-      "strength": 0.666667
-    },
-    {
-      "a": "README.es.md",
-      "b": "packages/verify/package.json",
-      "either": 32,
-      "shared": 22,
-      "strength": 0.6875
-    },
-    {
-      "a": "README.es.md",
-      "b": "site/public/screenshots/verify-output.svg",
-      "either": 38,
-      "shared": 23,
-      "strength": 0.605263
-    },
-    {
-      "a": "README.fr.md",
-      "b": "README.hi.md",
-      "either": 24,
-      "shared": 24,
-      "strength": 1
-    },
-    {
-      "a": "README.fr.md",
-      "b": "README.it.md",
-      "either": 24,
-      "shared": 24,
-      "strength": 1
-    },
-    {
-      "a": "README.fr.md",
-      "b": "README.ja.md",
-      "either": 24,
-      "shared": 24,
-      "strength": 1
-    },
-    {
-      "a": "README.fr.md",
-      "b": "README.md",
-      "either": 38,
-      "shared": 23,
-      "strength": 0.605263
-    },
-    {
-      "a": "README.fr.md",
-      "b": "README.pt-BR.md",
-      "either": 24,
-      "shared": 24,
-      "strength": 1
-    },
-    {
-      "a": "README.fr.md",
-      "b": "README.zh.md",
-      "either": 24,
-      "shared": 24,
-      "strength": 1
-    },
-    {
-      "a": "README.fr.md",
-      "b": "SCORECARD.md",
-      "either": 31,
-      "shared": 22,
-      "strength": 0.709677
-    },
-    {
-      "a": "README.fr.md",
-      "b": "SHIP_GATE.md",
-      "either": 36,
-      "shared": 22,
-      "strength": 0.611111
-    },
-    {
-      "a": "README.fr.md",
-      "b": "docker/Dockerfile",
-      "either": 28,
-      "shared": 15,
-      "strength": 0.535714
-    },
-    {
-      "a": "README.fr.md",
-      "b": "package.json",
-      "either": 42,
-      "shared": 22,
-      "strength": 0.52381
-    },
-    {
-      "a": "README.fr.md",
-      "b": "packages/dogfood-swarm/package.json",
-      "either": 34,
-      "shared": 22,
-      "strength": 0.647059
-    },
-    {
-      "a": "README.fr.md",
-      "b": "packages/findings/package.json",
-      "either": 32,
-      "shared": 22,
-      "strength": 0.6875
-    },
-    {
-      "a": "README.fr.md",
-      "b": "packages/ingest/package.json",
-      "either": 33,
-      "shared": 22,
-      "strength": 0.666667
-    },
-    {
-      "a": "README.fr.md",
-      "b": "packages/portfolio/package.json",
-      "either": 32,
-      "shared": 22,
-      "strength": 0.6875
-    },
-    {
-      "a": "README.fr.md",
-      "b": "packages/report/package.json",
-      "either": 34,
-      "shared": 22,
-      "strength": 0.647059
-    },
-    {
-      "a": "README.fr.md",
-      "b": "packages/schemas/package.json",
-      "either": 33,
-      "shared": 22,
-      "strength": 0.666667
-    },
-    {
-      "a": "README.fr.md",
-      "b": "packages/verify/package.json",
-      "either": 32,
-      "shared": 22,
-      "strength": 0.6875
-    },
-    {
-      "a": "README.fr.md",
-      "b": "site/public/screenshots/verify-output.svg",
-      "either": 38,
-      "shared": 23,
-      "strength": 0.605263
-    },
-    {
-      "a": "README.hi.md",
-      "b": "README.it.md",
-      "either": 24,
-      "shared": 24,
-      "strength": 1
-    },
-    {
-      "a": "README.hi.md",
-      "b": "README.ja.md",
-      "either": 24,
-      "shared": 24,
-      "strength": 1
-    },
-    {
-      "a": "README.hi.md",
-      "b": "README.md",
-      "either": 38,
-      "shared": 23,
-      "strength": 0.605263
-    },
-    {
-      "a": "README.hi.md",
-      "b": "README.pt-BR.md",
-      "either": 24,
-      "shared": 24,
-      "strength": 1
-    },
-    {
-      "a": "README.hi.md",
-      "b": "README.zh.md",
-      "either": 24,
-      "shared": 24,
-      "strength": 1
-    },
-    {
-      "a": "README.hi.md",
-      "b": "SCORECARD.md",
-      "either": 31,
-      "shared": 22,
-      "strength": 0.709677
-    },
-    {
-      "a": "README.hi.md",
-      "b": "SHIP_GATE.md",
-      "either": 36,
-      "shared": 22,
-      "strength": 0.611111
-    },
-    {
-      "a": "README.hi.md",
-      "b": "docker/Dockerfile",
-      "either": 28,
-      "shared": 15,
-      "strength": 0.535714
-    },
-    {
-      "a": "README.hi.md",
-      "b": "package.json",
-      "either": 42,
-      "shared": 22,
-      "strength": 0.52381
-    },
-    {
-      "a": "README.hi.md",
-      "b": "packages/dogfood-swarm/package.json",
-      "either": 34,
-      "shared": 22,
-      "strength": 0.647059
-    },
-    {
-      "a": "README.hi.md",
-      "b": "packages/findings/package.json",
-      "either": 32,
-      "shared": 22,
-      "strength": 0.6875
-    },
-    {
-      "a": "README.hi.md",
-      "b": "packages/ingest/package.json",
-      "either": 33,
-      "shared": 22,
-      "strength": 0.666667
-    },
-    {
-      "a": "README.hi.md",
-      "b": "packages/portfolio/package.json",
-      "either": 32,
-      "shared": 22,
-      "strength": 0.6875
-    },
-    {
-      "a": "README.hi.md",
-      "b": "packages/report/package.json",
-      "either": 34,
-      "shared": 22,
-      "strength": 0.647059
-    },
-    {
-      "a": "README.hi.md",
-      "b": "packages/schemas/package.json",
-      "either": 33,
-      "shared": 22,
-      "strength": 0.666667
-    },
-    {
-      "a": "README.hi.md",
-      "b": "packages/verify/package.json",
-      "either": 32,
-      "shared": 22,
-      "strength": 0.6875
-    },
-    {
-      "a": "README.hi.md",
-      "b": "site/public/screenshots/verify-output.svg",
-      "either": 38,
-      "shared": 23,
-      "strength": 0.605263
-    },
-    {
-      "a": "README.it.md",
-      "b": "README.ja.md",
-      "either": 24,
-      "shared": 24,
-      "strength": 1
-    },
-    {
-      "a": "README.it.md",
-      "b": "README.md",
-      "either": 38,
-      "shared": 23,
-      "strength": 0.605263
-    },
-    {
-      "a": "README.it.md",
-      "b": "README.pt-BR.md",
-      "either": 24,
-      "shared": 24,
-      "strength": 1
-    },
-    {
-      "a": "README.it.md",
-      "b": "README.zh.md",
-      "either": 24,
-      "shared": 24,
-      "strength": 1
-    },
-    {
-      "a": "README.it.md",
-      "b": "SCORECARD.md",
-      "either": 31,
-      "shared": 22,
-      "strength": 0.709677
-    },
-    {
-      "a": "README.it.md",
-      "b": "SHIP_GATE.md",
-      "either": 36,
-      "shared": 22,
-      "strength": 0.611111
-    },
-    {
-      "a": "README.it.md",
-      "b": "docker/Dockerfile",
-      "either": 28,
-      "shared": 15,
-      "strength": 0.535714
-    },
-    {
-      "a": "README.it.md",
-      "b": "package.json",
-      "either": 42,
-      "shared": 22,
-      "strength": 0.52381
-    },
-    {
-      "a": "README.it.md",
-      "b": "packages/dogfood-swarm/package.json",
-      "either": 34,
-      "shared": 22,
-      "strength": 0.647059
-    },
-    {
-      "a": "README.it.md",
-      "b": "packages/findings/package.json",
-      "either": 32,
-      "shared": 22,
-      "strength": 0.6875
-    },
-    {
-      "a": "README.it.md",
-      "b": "packages/ingest/package.json",
-      "either": 33,
-      "shared": 22,
-      "strength": 0.666667
-    },
-    {
-      "a": "README.it.md",
-      "b": "packages/portfolio/package.json",
-      "either": 32,
-      "shared": 22,
-      "strength": 0.6875
-    },
-    {
-      "a": "README.it.md",
-      "b": "packages/report/package.json",
-      "either": 34,
-      "shared": 22,
-      "strength": 0.647059
-    },
-    {
-      "a": "README.it.md",
-      "b": "packages/schemas/package.json",
-      "either": 33,
-      "shared": 22,
-      "strength": 0.666667
-    },
-    {
-      "a": "README.it.md",
-      "b": "packages/verify/package.json",
-      "either": 32,
-      "shared": 22,
-      "strength": 0.6875
-    },
-    {
-      "a": "README.it.md",
-      "b": "site/public/screenshots/verify-output.svg",
-      "either": 38,
-      "shared": 23,
-      "strength": 0.605263
-    },
-    {
-      "a": "README.ja.md",
-      "b": "README.md",
-      "either": 38,
-      "shared": 23,
-      "strength": 0.605263
-    },
-    {
-      "a": "README.ja.md",
-      "b": "README.pt-BR.md",
-      "either": 24,
-      "shared": 24,
-      "strength": 1
-    },
-    {
-      "a": "README.ja.md",
-      "b": "README.zh.md",
-      "either": 24,
-      "shared": 24,
-      "strength": 1
-    },
-    {
-      "a": "README.ja.md",
-      "b": "SCORECARD.md",
-      "either": 31,
-      "shared": 22,
-      "strength": 0.709677
-    },
-    {
-      "a": "README.ja.md",
-      "b": "SHIP_GATE.md",
-      "either": 36,
-      "shared": 22,
-      "strength": 0.611111
-    },
-    {
-      "a": "README.ja.md",
-      "b": "docker/Dockerfile",
-      "either": 28,
-      "shared": 15,
-      "strength": 0.535714
-    },
-    {
-      "a": "README.ja.md",
-      "b": "package.json",
-      "either": 42,
-      "shared": 22,
-      "strength": 0.52381
-    },
-    {
-      "a": "README.ja.md",
-      "b": "packages/dogfood-swarm/package.json",
-      "either": 34,
-      "shared": 22,
-      "strength": 0.647059
-    },
-    {
-      "a": "README.ja.md",
-      "b": "packages/findings/package.json",
-      "either": 32,
-      "shared": 22,
-      "strength": 0.6875
-    },
-    {
-      "a": "README.ja.md",
-      "b": "packages/ingest/package.json",
-      "either": 33,
-      "shared": 22,
-      "strength": 0.666667
-    },
-    {
-      "a": "README.ja.md",
-      "b": "packages/portfolio/package.json",
-      "either": 32,
-      "shared": 22,
-      "strength": 0.6875
-    },
-    {
-      "a": "README.ja.md",
-      "b": "packages/report/package.json",
-      "either": 34,
-      "shared": 22,
-      "strength": 0.647059
-    },
-    {
-      "a": "README.ja.md",
-      "b": "packages/schemas/package.json",
-      "either": 33,
-      "shared": 22,
-      "strength": 0.666667
-    },
-    {
-      "a": "README.ja.md",
-      "b": "packages/verify/package.json",
-      "either": 32,
-      "shared": 22,
-      "strength": 0.6875
-    },
-    {
-      "a": "README.ja.md",
-      "b": "site/public/screenshots/verify-output.svg",
-      "either": 38,
-      "shared": 23,
-      "strength": 0.605263
-    },
-    {
-      "a": "README.md",
-      "b": "README.pt-BR.md",
-      "either": 38,
-      "shared": 23,
-      "strength": 0.605263
-    },
-    {
-      "a": "README.md",
-      "b": "README.zh.md",
-      "either": 38,
-      "shared": 23,
-      "strength": 0.605263
-    },
-    {
-      "a": "README.md",
-      "b": "SCORECARD.md",
-      "either": 39,
-      "shared": 27,
-      "strength": 0.692308
-    },
-    {
-      "a": "README.md",
-      "b": "SHIP_GATE.md",
+      "b": "package-lock.json",
       "either": 44,
-      "shared": 27,
-      "strength": 0.613636
+      "shared": 22,
+      "strength": 0.5
+    },
+    {
+      "a": "README.es.md",
+      "b": "package.json",
+      "either": 35,
+      "shared": 22,
+      "strength": 0.628571
+    },
+    {
+      "a": "README.es.md",
+      "b": "packages/dogfood-swarm/package.json",
+      "either": 28,
+      "shared": 22,
+      "strength": 0.785714
+    },
+    {
+      "a": "README.es.md",
+      "b": "packages/findings/package.json",
+      "either": 27,
+      "shared": 22,
+      "strength": 0.814815
+    },
+    {
+      "a": "README.es.md",
+      "b": "packages/ingest/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.es.md",
+      "b": "packages/portfolio/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.es.md",
+      "b": "packages/report/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.es.md",
+      "b": "packages/schemas/package.json",
+      "either": 27,
+      "shared": 22,
+      "strength": 0.814815
+    },
+    {
+      "a": "README.es.md",
+      "b": "packages/verify/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.es.md",
+      "b": "site/public/screenshots/verify-output.svg",
+      "either": 33,
+      "shared": 22,
+      "strength": 0.666667
+    },
+    {
+      "a": "README.fr.md",
+      "b": "README.hi.md",
+      "either": 22,
+      "shared": 22,
+      "strength": 1
+    },
+    {
+      "a": "README.fr.md",
+      "b": "README.it.md",
+      "either": 22,
+      "shared": 22,
+      "strength": 1
+    },
+    {
+      "a": "README.fr.md",
+      "b": "README.ja.md",
+      "either": 22,
+      "shared": 22,
+      "strength": 1
+    },
+    {
+      "a": "README.fr.md",
+      "b": "README.md",
+      "either": 33,
+      "shared": 22,
+      "strength": 0.666667
+    },
+    {
+      "a": "README.fr.md",
+      "b": "README.pt-BR.md",
+      "either": 22,
+      "shared": 22,
+      "strength": 1
+    },
+    {
+      "a": "README.fr.md",
+      "b": "README.zh.md",
+      "either": 22,
+      "shared": 22,
+      "strength": 1
+    },
+    {
+      "a": "README.fr.md",
+      "b": "SCORECARD.md",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.fr.md",
+      "b": "SHIP_GATE.md",
+      "either": 30,
+      "shared": 22,
+      "strength": 0.733333
+    },
+    {
+      "a": "README.fr.md",
+      "b": "docker/Dockerfile",
+      "either": 26,
+      "shared": 16,
+      "strength": 0.615385
+    },
+    {
+      "a": "README.fr.md",
+      "b": "package-lock.json",
+      "either": 44,
+      "shared": 22,
+      "strength": 0.5
+    },
+    {
+      "a": "README.fr.md",
+      "b": "package.json",
+      "either": 35,
+      "shared": 22,
+      "strength": 0.628571
+    },
+    {
+      "a": "README.fr.md",
+      "b": "packages/dogfood-swarm/package.json",
+      "either": 28,
+      "shared": 22,
+      "strength": 0.785714
+    },
+    {
+      "a": "README.fr.md",
+      "b": "packages/findings/package.json",
+      "either": 27,
+      "shared": 22,
+      "strength": 0.814815
+    },
+    {
+      "a": "README.fr.md",
+      "b": "packages/ingest/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.fr.md",
+      "b": "packages/portfolio/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.fr.md",
+      "b": "packages/report/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.fr.md",
+      "b": "packages/schemas/package.json",
+      "either": 27,
+      "shared": 22,
+      "strength": 0.814815
+    },
+    {
+      "a": "README.fr.md",
+      "b": "packages/verify/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.fr.md",
+      "b": "site/public/screenshots/verify-output.svg",
+      "either": 33,
+      "shared": 22,
+      "strength": 0.666667
+    },
+    {
+      "a": "README.hi.md",
+      "b": "README.it.md",
+      "either": 22,
+      "shared": 22,
+      "strength": 1
+    },
+    {
+      "a": "README.hi.md",
+      "b": "README.ja.md",
+      "either": 22,
+      "shared": 22,
+      "strength": 1
+    },
+    {
+      "a": "README.hi.md",
+      "b": "README.md",
+      "either": 33,
+      "shared": 22,
+      "strength": 0.666667
+    },
+    {
+      "a": "README.hi.md",
+      "b": "README.pt-BR.md",
+      "either": 22,
+      "shared": 22,
+      "strength": 1
+    },
+    {
+      "a": "README.hi.md",
+      "b": "README.zh.md",
+      "either": 22,
+      "shared": 22,
+      "strength": 1
+    },
+    {
+      "a": "README.hi.md",
+      "b": "SCORECARD.md",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.hi.md",
+      "b": "SHIP_GATE.md",
+      "either": 30,
+      "shared": 22,
+      "strength": 0.733333
+    },
+    {
+      "a": "README.hi.md",
+      "b": "docker/Dockerfile",
+      "either": 26,
+      "shared": 16,
+      "strength": 0.615385
+    },
+    {
+      "a": "README.hi.md",
+      "b": "package-lock.json",
+      "either": 44,
+      "shared": 22,
+      "strength": 0.5
+    },
+    {
+      "a": "README.hi.md",
+      "b": "package.json",
+      "either": 35,
+      "shared": 22,
+      "strength": 0.628571
+    },
+    {
+      "a": "README.hi.md",
+      "b": "packages/dogfood-swarm/package.json",
+      "either": 28,
+      "shared": 22,
+      "strength": 0.785714
+    },
+    {
+      "a": "README.hi.md",
+      "b": "packages/findings/package.json",
+      "either": 27,
+      "shared": 22,
+      "strength": 0.814815
+    },
+    {
+      "a": "README.hi.md",
+      "b": "packages/ingest/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.hi.md",
+      "b": "packages/portfolio/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.hi.md",
+      "b": "packages/report/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.hi.md",
+      "b": "packages/schemas/package.json",
+      "either": 27,
+      "shared": 22,
+      "strength": 0.814815
+    },
+    {
+      "a": "README.hi.md",
+      "b": "packages/verify/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.hi.md",
+      "b": "site/public/screenshots/verify-output.svg",
+      "either": 33,
+      "shared": 22,
+      "strength": 0.666667
+    },
+    {
+      "a": "README.it.md",
+      "b": "README.ja.md",
+      "either": 22,
+      "shared": 22,
+      "strength": 1
+    },
+    {
+      "a": "README.it.md",
+      "b": "README.md",
+      "either": 33,
+      "shared": 22,
+      "strength": 0.666667
+    },
+    {
+      "a": "README.it.md",
+      "b": "README.pt-BR.md",
+      "either": 22,
+      "shared": 22,
+      "strength": 1
+    },
+    {
+      "a": "README.it.md",
+      "b": "README.zh.md",
+      "either": 22,
+      "shared": 22,
+      "strength": 1
+    },
+    {
+      "a": "README.it.md",
+      "b": "SCORECARD.md",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.it.md",
+      "b": "SHIP_GATE.md",
+      "either": 30,
+      "shared": 22,
+      "strength": 0.733333
+    },
+    {
+      "a": "README.it.md",
+      "b": "docker/Dockerfile",
+      "either": 26,
+      "shared": 16,
+      "strength": 0.615385
+    },
+    {
+      "a": "README.it.md",
+      "b": "package-lock.json",
+      "either": 44,
+      "shared": 22,
+      "strength": 0.5
+    },
+    {
+      "a": "README.it.md",
+      "b": "package.json",
+      "either": 35,
+      "shared": 22,
+      "strength": 0.628571
+    },
+    {
+      "a": "README.it.md",
+      "b": "packages/dogfood-swarm/package.json",
+      "either": 28,
+      "shared": 22,
+      "strength": 0.785714
+    },
+    {
+      "a": "README.it.md",
+      "b": "packages/findings/package.json",
+      "either": 27,
+      "shared": 22,
+      "strength": 0.814815
+    },
+    {
+      "a": "README.it.md",
+      "b": "packages/ingest/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.it.md",
+      "b": "packages/portfolio/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.it.md",
+      "b": "packages/report/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.it.md",
+      "b": "packages/schemas/package.json",
+      "either": 27,
+      "shared": 22,
+      "strength": 0.814815
+    },
+    {
+      "a": "README.it.md",
+      "b": "packages/verify/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.it.md",
+      "b": "site/public/screenshots/verify-output.svg",
+      "either": 33,
+      "shared": 22,
+      "strength": 0.666667
+    },
+    {
+      "a": "README.ja.md",
+      "b": "README.md",
+      "either": 33,
+      "shared": 22,
+      "strength": 0.666667
+    },
+    {
+      "a": "README.ja.md",
+      "b": "README.pt-BR.md",
+      "either": 22,
+      "shared": 22,
+      "strength": 1
+    },
+    {
+      "a": "README.ja.md",
+      "b": "README.zh.md",
+      "either": 22,
+      "shared": 22,
+      "strength": 1
+    },
+    {
+      "a": "README.ja.md",
+      "b": "SCORECARD.md",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.ja.md",
+      "b": "SHIP_GATE.md",
+      "either": 30,
+      "shared": 22,
+      "strength": 0.733333
+    },
+    {
+      "a": "README.ja.md",
+      "b": "docker/Dockerfile",
+      "either": 26,
+      "shared": 16,
+      "strength": 0.615385
+    },
+    {
+      "a": "README.ja.md",
+      "b": "package-lock.json",
+      "either": 44,
+      "shared": 22,
+      "strength": 0.5
+    },
+    {
+      "a": "README.ja.md",
+      "b": "package.json",
+      "either": 35,
+      "shared": 22,
+      "strength": 0.628571
+    },
+    {
+      "a": "README.ja.md",
+      "b": "packages/dogfood-swarm/package.json",
+      "either": 28,
+      "shared": 22,
+      "strength": 0.785714
+    },
+    {
+      "a": "README.ja.md",
+      "b": "packages/findings/package.json",
+      "either": 27,
+      "shared": 22,
+      "strength": 0.814815
+    },
+    {
+      "a": "README.ja.md",
+      "b": "packages/ingest/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.ja.md",
+      "b": "packages/portfolio/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.ja.md",
+      "b": "packages/report/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.ja.md",
+      "b": "packages/schemas/package.json",
+      "either": 27,
+      "shared": 22,
+      "strength": 0.814815
+    },
+    {
+      "a": "README.ja.md",
+      "b": "packages/verify/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.ja.md",
+      "b": "site/public/screenshots/verify-output.svg",
+      "either": 33,
+      "shared": 22,
+      "strength": 0.666667
+    },
+    {
+      "a": "README.md",
+      "b": "README.pt-BR.md",
+      "either": 33,
+      "shared": 22,
+      "strength": 0.666667
+    },
+    {
+      "a": "README.md",
+      "b": "README.zh.md",
+      "either": 33,
+      "shared": 22,
+      "strength": 0.666667
+    },
+    {
+      "a": "README.md",
+      "b": "SCORECARD.md",
+      "either": 35,
+      "shared": 24,
+      "strength": 0.685714
+    },
+    {
+      "a": "README.md",
+      "b": "SHIP_GATE.md",
+      "either": 39,
+      "shared": 24,
+      "strength": 0.615385
+    },
+    {
+      "a": "README.md",
+      "b": "docker/Dockerfile",
+      "either": 34,
+      "shared": 19,
+      "strength": 0.558824
     },
     {
       "a": "README.md",
       "b": "package-lock.json",
-      "either": 58,
-      "shared": 29,
-      "strength": 0.5
+      "either": 51,
+      "shared": 26,
+      "strength": 0.509804
     },
     {
       "a": "README.md",
       "b": "package.json",
-      "either": 47,
-      "shared": 30,
-      "strength": 0.638298
+      "either": 41,
+      "shared": 27,
+      "strength": 0.658537
     },
     {
       "a": "README.md",
       "b": "packages/dogfood-swarm/package.json",
-      "either": 41,
-      "shared": 28,
-      "strength": 0.682927
+      "either": 36,
+      "shared": 25,
+      "strength": 0.694444
     },
     {
       "a": "README.md",
       "b": "packages/findings/package.json",
-      "either": 39,
-      "shared": 28,
-      "strength": 0.717949
+      "either": 35,
+      "shared": 25,
+      "strength": 0.714286
     },
     {
       "a": "README.md",
       "b": "packages/ingest/package.json",
-      "either": 40,
-      "shared": 28,
-      "strength": 0.7
+      "either": 34,
+      "shared": 25,
+      "strength": 0.735294
     },
     {
       "a": "README.md",
       "b": "packages/portfolio/package.json",
-      "either": 39,
-      "shared": 28,
-      "strength": 0.717949
+      "either": 34,
+      "shared": 25,
+      "strength": 0.735294
     },
     {
       "a": "README.md",
       "b": "packages/report/package.json",
-      "either": 41,
-      "shared": 28,
-      "strength": 0.682927
+      "either": 34,
+      "shared": 25,
+      "strength": 0.735294
     },
     {
       "a": "README.md",
       "b": "packages/schemas/package.json",
-      "either": 40,
-      "shared": 28,
-      "strength": 0.7
+      "either": 35,
+      "shared": 25,
+      "strength": 0.714286
     },
     {
       "a": "README.md",
       "b": "packages/verify/package.json",
-      "either": 39,
-      "shared": 28,
-      "strength": 0.717949
+      "either": 34,
+      "shared": 25,
+      "strength": 0.735294
     },
     {
       "a": "README.md",
       "b": "site/public/screenshots/verify-output.svg",
-      "either": 46,
-      "shared": 28,
-      "strength": 0.608696
+      "either": 42,
+      "shared": 24,
+      "strength": 0.571429
     },
     {
       "a": "README.pt-BR.md",
       "b": "README.zh.md",
-      "either": 24,
-      "shared": 24,
+      "either": 22,
+      "shared": 22,
       "strength": 1
     },
     {
       "a": "README.pt-BR.md",
       "b": "SCORECARD.md",
-      "either": 31,
+      "either": 26,
       "shared": 22,
-      "strength": 0.709677
+      "strength": 0.846154
     },
     {
       "a": "README.pt-BR.md",
       "b": "SHIP_GATE.md",
-      "either": 36,
+      "either": 30,
       "shared": 22,
-      "strength": 0.611111
+      "strength": 0.733333
     },
     {
       "a": "README.pt-BR.md",
       "b": "docker/Dockerfile",
-      "either": 28,
-      "shared": 15,
-      "strength": 0.535714
+      "either": 26,
+      "shared": 16,
+      "strength": 0.615385
+    },
+    {
+      "a": "README.pt-BR.md",
+      "b": "package-lock.json",
+      "either": 44,
+      "shared": 22,
+      "strength": 0.5
     },
     {
       "a": "README.pt-BR.md",
       "b": "package.json",
-      "either": 42,
+      "either": 35,
       "shared": 22,
-      "strength": 0.52381
+      "strength": 0.628571
     },
     {
       "a": "README.pt-BR.md",
       "b": "packages/dogfood-swarm/package.json",
-      "either": 34,
+      "either": 28,
       "shared": 22,
-      "strength": 0.647059
+      "strength": 0.785714
     },
     {
       "a": "README.pt-BR.md",
       "b": "packages/findings/package.json",
-      "either": 32,
+      "either": 27,
       "shared": 22,
-      "strength": 0.6875
+      "strength": 0.814815
     },
     {
       "a": "README.pt-BR.md",
       "b": "packages/ingest/package.json",
-      "either": 33,
+      "either": 26,
       "shared": 22,
-      "strength": 0.666667
+      "strength": 0.846154
     },
     {
       "a": "README.pt-BR.md",
       "b": "packages/portfolio/package.json",
-      "either": 32,
+      "either": 26,
       "shared": 22,
-      "strength": 0.6875
+      "strength": 0.846154
     },
     {
       "a": "README.pt-BR.md",
       "b": "packages/report/package.json",
-      "either": 34,
+      "either": 26,
       "shared": 22,
-      "strength": 0.647059
+      "strength": 0.846154
     },
     {
       "a": "README.pt-BR.md",
       "b": "packages/schemas/package.json",
-      "either": 33,
+      "either": 27,
       "shared": 22,
-      "strength": 0.666667
+      "strength": 0.814815
     },
     {
       "a": "README.pt-BR.md",
       "b": "packages/verify/package.json",
-      "either": 32,
+      "either": 26,
       "shared": 22,
-      "strength": 0.6875
+      "strength": 0.846154
     },
     {
       "a": "README.pt-BR.md",
       "b": "site/public/screenshots/verify-output.svg",
-      "either": 38,
-      "shared": 23,
-      "strength": 0.605263
+      "either": 33,
+      "shared": 22,
+      "strength": 0.666667
     },
     {
       "a": "README.zh.md",
       "b": "SCORECARD.md",
-      "either": 31,
+      "either": 26,
       "shared": 22,
-      "strength": 0.709677
+      "strength": 0.846154
     },
     {
       "a": "README.zh.md",
       "b": "SHIP_GATE.md",
-      "either": 36,
+      "either": 30,
       "shared": 22,
-      "strength": 0.611111
+      "strength": 0.733333
     },
     {
       "a": "README.zh.md",
       "b": "docker/Dockerfile",
-      "either": 28,
-      "shared": 15,
-      "strength": 0.535714
+      "either": 26,
+      "shared": 16,
+      "strength": 0.615385
+    },
+    {
+      "a": "README.zh.md",
+      "b": "package-lock.json",
+      "either": 44,
+      "shared": 22,
+      "strength": 0.5
     },
     {
       "a": "README.zh.md",
       "b": "package.json",
-      "either": 42,
+      "either": 35,
       "shared": 22,
-      "strength": 0.52381
+      "strength": 0.628571
     },
     {
       "a": "README.zh.md",
       "b": "packages/dogfood-swarm/package.json",
-      "either": 34,
+      "either": 28,
       "shared": 22,
-      "strength": 0.647059
+      "strength": 0.785714
     },
     {
       "a": "README.zh.md",
       "b": "packages/findings/package.json",
-      "either": 32,
+      "either": 27,
       "shared": 22,
-      "strength": 0.6875
+      "strength": 0.814815
     },
     {
       "a": "README.zh.md",
       "b": "packages/ingest/package.json",
-      "either": 33,
+      "either": 26,
       "shared": 22,
-      "strength": 0.666667
+      "strength": 0.846154
     },
     {
       "a": "README.zh.md",
       "b": "packages/portfolio/package.json",
-      "either": 32,
+      "either": 26,
       "shared": 22,
-      "strength": 0.6875
+      "strength": 0.846154
     },
     {
       "a": "README.zh.md",
       "b": "packages/report/package.json",
-      "either": 34,
+      "either": 26,
       "shared": 22,
-      "strength": 0.647059
+      "strength": 0.846154
     },
     {
       "a": "README.zh.md",
       "b": "packages/schemas/package.json",
+      "either": 27,
+      "shared": 22,
+      "strength": 0.814815
+    },
+    {
+      "a": "README.zh.md",
+      "b": "packages/verify/package.json",
+      "either": 26,
+      "shared": 22,
+      "strength": 0.846154
+    },
+    {
+      "a": "README.zh.md",
+      "b": "site/public/screenshots/verify-output.svg",
       "either": 33,
       "shared": 22,
       "strength": 0.666667
     },
     {
-      "a": "README.zh.md",
-      "b": "packages/verify/package.json",
-      "either": 32,
-      "shared": 22,
-      "strength": 0.6875
-    },
-    {
-      "a": "README.zh.md",
-      "b": "site/public/screenshots/verify-output.svg",
-      "either": 38,
-      "shared": 23,
-      "strength": 0.605263
+      "a": "SCORECARD.md",
+      "b": "SHIP_GATE.md",
+      "either": 31,
+      "shared": 25,
+      "strength": 0.806452
     },
     {
       "a": "SCORECARD.md",
-      "b": "SHIP_GATE.md",
-      "either": 35,
-      "shared": 28,
+      "b": "docker/Dockerfile",
+      "either": 28,
+      "shared": 18,
+      "strength": 0.642857
+    },
+    {
+      "a": "SCORECARD.md",
+      "b": "package-lock.json",
+      "either": 46,
+      "shared": 24,
+      "strength": 0.521739
+    },
+    {
+      "a": "SCORECARD.md",
+      "b": "package.json",
+      "either": 37,
+      "shared": 24,
+      "strength": 0.648649
+    },
+    {
+      "a": "SCORECARD.md",
+      "b": "packages/dogfood-swarm/package.json",
+      "either": 30,
+      "shared": 24,
       "strength": 0.8
     },
     {
       "a": "SCORECARD.md",
+      "b": "packages/findings/package.json",
+      "either": 29,
+      "shared": 24,
+      "strength": 0.827586
+    },
+    {
+      "a": "SCORECARD.md",
+      "b": "packages/ingest/package.json",
+      "either": 28,
+      "shared": 24,
+      "strength": 0.857143
+    },
+    {
+      "a": "SCORECARD.md",
+      "b": "packages/portfolio/package.json",
+      "either": 28,
+      "shared": 24,
+      "strength": 0.857143
+    },
+    {
+      "a": "SCORECARD.md",
+      "b": "packages/report/package.json",
+      "either": 28,
+      "shared": 24,
+      "strength": 0.857143
+    },
+    {
+      "a": "SCORECARD.md",
+      "b": "packages/schemas/package.json",
+      "either": 29,
+      "shared": 24,
+      "strength": 0.827586
+    },
+    {
+      "a": "SCORECARD.md",
+      "b": "packages/verify/package.json",
+      "either": 28,
+      "shared": 24,
+      "strength": 0.857143
+    },
+    {
+      "a": "SCORECARD.md",
+      "b": "site/public/screenshots/verify-output.svg",
+      "either": 35,
+      "shared": 24,
+      "strength": 0.685714
+    },
+    {
+      "a": "SHIP_GATE.md",
       "b": "docker/Dockerfile",
-      "either": 31,
-      "shared": 17,
-      "strength": 0.548387
-    },
-    {
-      "a": "SCORECARD.md",
-      "b": "package-lock.json",
-      "either": 52,
-      "shared": 27,
-      "strength": 0.519231
-    },
-    {
-      "a": "SCORECARD.md",
-      "b": "package.json",
-      "either": 42,
-      "shared": 27,
-      "strength": 0.642857
-    },
-    {
-      "a": "SCORECARD.md",
-      "b": "packages/dogfood-swarm/package.json",
-      "either": 34,
-      "shared": 27,
-      "strength": 0.794118
-    },
-    {
-      "a": "SCORECARD.md",
-      "b": "packages/findings/package.json",
       "either": 32,
-      "shared": 27,
-      "strength": 0.84375
-    },
-    {
-      "a": "SCORECARD.md",
-      "b": "packages/ingest/package.json",
-      "either": 33,
-      "shared": 27,
-      "strength": 0.818182
-    },
-    {
-      "a": "SCORECARD.md",
-      "b": "packages/portfolio/package.json",
-      "either": 32,
-      "shared": 27,
-      "strength": 0.84375
-    },
-    {
-      "a": "SCORECARD.md",
-      "b": "packages/report/package.json",
-      "either": 34,
-      "shared": 27,
-      "strength": 0.794118
-    },
-    {
-      "a": "SCORECARD.md",
-      "b": "packages/schemas/package.json",
-      "either": 33,
-      "shared": 27,
-      "strength": 0.818182
-    },
-    {
-      "a": "SCORECARD.md",
-      "b": "packages/verify/package.json",
-      "either": 32,
-      "shared": 27,
-      "strength": 0.84375
-    },
-    {
-      "a": "SCORECARD.md",
-      "b": "site/public/screenshots/verify-output.svg",
-      "either": 39,
-      "shared": 27,
-      "strength": 0.692308
+      "shared": 18,
+      "strength": 0.5625
     },
     {
       "a": "SHIP_GATE.md",
       "b": "package.json",
-      "either": 47,
-      "shared": 27,
-      "strength": 0.574468
+      "either": 41,
+      "shared": 24,
+      "strength": 0.585366
     },
     {
       "a": "SHIP_GATE.md",
       "b": "packages/dogfood-swarm/package.json",
-      "either": 39,
-      "shared": 27,
-      "strength": 0.692308
+      "either": 34,
+      "shared": 24,
+      "strength": 0.705882
     },
     {
       "a": "SHIP_GATE.md",
       "b": "packages/findings/package.json",
-      "either": 37,
-      "shared": 27,
-      "strength": 0.72973
+      "either": 33,
+      "shared": 24,
+      "strength": 0.727273
     },
     {
       "a": "SHIP_GATE.md",
       "b": "packages/ingest/package.json",
-      "either": 38,
-      "shared": 27,
-      "strength": 0.710526
+      "either": 32,
+      "shared": 24,
+      "strength": 0.75
     },
     {
       "a": "SHIP_GATE.md",
       "b": "packages/portfolio/package.json",
-      "either": 37,
-      "shared": 27,
-      "strength": 0.72973
+      "either": 32,
+      "shared": 24,
+      "strength": 0.75
     },
     {
       "a": "SHIP_GATE.md",
       "b": "packages/report/package.json",
-      "either": 38,
-      "shared": 28,
-      "strength": 0.736842
+      "either": 32,
+      "shared": 24,
+      "strength": 0.75
     },
     {
       "a": "SHIP_GATE.md",
       "b": "packages/schemas/package.json",
-      "either": 38,
-      "shared": 27,
-      "strength": 0.710526
+      "either": 33,
+      "shared": 24,
+      "strength": 0.727273
     },
     {
       "a": "SHIP_GATE.md",
       "b": "packages/verify/package.json",
-      "either": 37,
-      "shared": 27,
-      "strength": 0.72973
+      "either": 32,
+      "shared": 24,
+      "strength": 0.75
     },
     {
       "a": "SHIP_GATE.md",
       "b": "site/public/screenshots/verify-output.svg",
-      "either": 44,
-      "shared": 27,
-      "strength": 0.613636
+      "either": 39,
+      "shared": 24,
+      "strength": 0.615385
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 96,
-      "shared": 96,
+      "either": 97,
+      "shared": 97,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 105,
-      "shared": 96,
-      "strength": 0.914286
+      "either": 106,
+      "shared": 97,
+      "strength": 0.915094
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 108,
-      "shared": 96,
-      "strength": 0.888889
+      "either": 109,
+      "shared": 97,
+      "strength": 0.889908
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 105,
-      "shared": 96,
-      "strength": 0.914286
+      "either": 106,
+      "shared": 97,
+      "strength": 0.915094
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 108,
-      "shared": 96,
-      "strength": 0.888889
+      "either": 109,
+      "shared": 97,
+      "strength": 0.889908
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 109,
-      "shared": 104,
-      "strength": 0.954128
+      "either": 110,
+      "shared": 105,
+      "strength": 0.954545
+    },
+    {
+      "a": "docker/Dockerfile",
+      "b": "package.json",
+      "either": 36,
+      "shared": 19,
+      "strength": 0.527778
     },
     {
       "a": "docker/Dockerfile",
       "b": "packages/dogfood-swarm/package.json",
-      "either": 33,
-      "shared": 18,
-      "strength": 0.545455
+      "either": 29,
+      "shared": 19,
+      "strength": 0.655172
     },
     {
       "a": "docker/Dockerfile",
       "b": "packages/findings/package.json",
-      "either": 31,
-      "shared": 18,
-      "strength": 0.580645
+      "either": 28,
+      "shared": 19,
+      "strength": 0.678571
     },
     {
       "a": "docker/Dockerfile",
       "b": "packages/ingest/package.json",
-      "either": 32,
-      "shared": 18,
-      "strength": 0.5625
+      "either": 27,
+      "shared": 19,
+      "strength": 0.703704
     },
     {
       "a": "docker/Dockerfile",
       "b": "packages/portfolio/package.json",
-      "either": 31,
-      "shared": 18,
-      "strength": 0.580645
+      "either": 27,
+      "shared": 19,
+      "strength": 0.703704
     },
     {
       "a": "docker/Dockerfile",
       "b": "packages/report/package.json",
-      "either": 33,
-      "shared": 18,
-      "strength": 0.545455
+      "either": 27,
+      "shared": 19,
+      "strength": 0.703704
     },
     {
       "a": "docker/Dockerfile",
       "b": "packages/schemas/package.json",
-      "either": 32,
-      "shared": 18,
-      "strength": 0.5625
+      "either": 28,
+      "shared": 19,
+      "strength": 0.678571
     },
     {
       "a": "docker/Dockerfile",
       "b": "packages/verify/package.json",
-      "either": 31,
+      "either": 27,
+      "shared": 19,
+      "strength": 0.703704
+    },
+    {
+      "a": "docker/Dockerfile",
+      "b": "site/public/screenshots/verify-output.svg",
+      "either": 35,
       "shared": 18,
-      "strength": 0.580645
+      "strength": 0.514286
     },
     {
       "a": "indexes/badges/_aggregate.json",
       "b": "indexes/badges/dogfood-lab--testing-os--cli.json",
-      "either": 19,
-      "shared": 18,
-      "strength": 0.947368
+      "either": 21,
+      "shared": 20,
+      "strength": 0.952381
     },
     {
       "a": "indexes/badges/_aggregate.json",
       "b": "indexes/failing.json",
-      "either": 20,
-      "shared": 18,
-      "strength": 0.9
+      "either": 23,
+      "shared": 20,
+      "strength": 0.869565
     },
     {
       "a": "indexes/badges/dogfood-lab--testing-os--cli.json",
       "b": "indexes/failing.json",
-      "either": 21,
-      "shared": 18,
-      "strength": 0.857143
+      "either": 24,
+      "shared": 20,
+      "strength": 0.833333
     },
     {
       "a": "indexes/integrity/chain.jsonl",
       "b": "indexes/latest-by-repo.json",
-      "either": 155,
-      "shared": 155,
+      "either": 163,
+      "shared": 163,
       "strength": 1
     },
     {
       "a": "indexes/integrity/chain.jsonl",
       "b": "indexes/trends.json",
-      "either": 155,
-      "shared": 155,
+      "either": 163,
+      "shared": 163,
       "strength": 1
     },
     {
       "a": "indexes/latest-by-repo.json",
       "b": "indexes/trends.json",
-      "either": 155,
-      "shared": 155,
+      "either": 163,
+      "shared": 163,
       "strength": 1
     },
     {
       "a": "package-lock.json",
       "b": "package.json",
-      "either": 54,
-      "shared": 36,
-      "strength": 0.666667
+      "either": 47,
+      "shared": 32,
+      "strength": 0.680851
     },
     {
       "a": "package-lock.json",
       "b": "packages/dogfood-swarm/package.json",
-      "either": 51,
-      "shared": 31,
-      "strength": 0.607843
+      "either": 45,
+      "shared": 27,
+      "strength": 0.6
     },
     {
       "a": "package-lock.json",
       "b": "packages/findings/package.json",
-      "either": 51,
-      "shared": 29,
-      "strength": 0.568627
+      "either": 45,
+      "shared": 26,
+      "strength": 0.577778
     },
     {
       "a": "package-lock.json",
       "b": "packages/ingest/package.json",
-      "either": 53,
-      "shared": 28,
-      "strength": 0.528302
+      "either": 45,
+      "shared": 25,
+      "strength": 0.555556
     },
     {
       "a": "package-lock.json",
       "b": "packages/portfolio/package.json",
-      "either": 51,
-      "shared": 29,
-      "strength": 0.568627
+      "either": 45,
+      "shared": 25,
+      "strength": 0.555556
     },
     {
       "a": "package-lock.json",
       "b": "packages/report/package.json",
-      "either": 53,
-      "shared": 29,
-      "strength": 0.54717
+      "either": 45,
+      "shared": 25,
+      "strength": 0.555556
     },
     {
       "a": "package-lock.json",
       "b": "packages/schemas/package.json",
-      "either": 50,
-      "shared": 31,
-      "strength": 0.62
+      "either": 44,
+      "shared": 27,
+      "strength": 0.613636
     },
     {
       "a": "package-lock.json",
       "b": "packages/verify/package.json",
-      "either": 51,
-      "shared": 29,
-      "strength": 0.568627
+      "either": 45,
+      "shared": 25,
+      "strength": 0.555556
     },
     {
       "a": "package.json",
       "b": "packages/dogfood-swarm/package.json",
-      "either": 40,
-      "shared": 32,
+      "either": 35,
+      "shared": 28,
       "strength": 0.8
     },
     {
       "a": "package.json",
       "b": "packages/findings/package.json",
-      "either": 41,
-      "shared": 29,
-      "strength": 0.707317
+      "either": 36,
+      "shared": 26,
+      "strength": 0.722222
     },
     {
       "a": "package.json",
       "b": "packages/ingest/package.json",
-      "either": 42,
-      "shared": 29,
-      "strength": 0.690476
+      "either": 35,
+      "shared": 26,
+      "strength": 0.742857
     },
     {
       "a": "package.json",
       "b": "packages/portfolio/package.json",
-      "either": 41,
-      "shared": 29,
-      "strength": 0.707317
+      "either": 35,
+      "shared": 26,
+      "strength": 0.742857
     },
     {
       "a": "package.json",
       "b": "packages/report/package.json",
-      "either": 43,
-      "shared": 29,
-      "strength": 0.674419
+      "either": 35,
+      "shared": 26,
+      "strength": 0.742857
     },
     {
       "a": "package.json",
       "b": "packages/schemas/package.json",
-      "either": 40,
-      "shared": 31,
-      "strength": 0.775
+      "either": 35,
+      "shared": 27,
+      "strength": 0.771429
     },
     {
       "a": "package.json",
       "b": "packages/verify/package.json",
-      "either": 41,
-      "shared": 29,
-      "strength": 0.707317
+      "either": 35,
+      "shared": 26,
+      "strength": 0.742857
     },
     {
       "a": "package.json",
       "b": "site/public/screenshots/verify-output.svg",
-      "either": 50,
-      "shared": 27,
-      "strength": 0.54
+      "either": 44,
+      "shared": 24,
+      "strength": 0.545455
     },
     {
       "a": "packages/atlas/README.md",
@@ -23293,205 +23042,205 @@
     {
       "a": "packages/dogfood-swarm/package.json",
       "b": "packages/findings/package.json",
-      "either": 33,
-      "shared": 29,
-      "strength": 0.878788
+      "either": 29,
+      "shared": 26,
+      "strength": 0.896552
     },
     {
       "a": "packages/dogfood-swarm/package.json",
       "b": "packages/ingest/package.json",
-      "either": 34,
-      "shared": 29,
-      "strength": 0.852941
+      "either": 28,
+      "shared": 26,
+      "strength": 0.928571
     },
     {
       "a": "packages/dogfood-swarm/package.json",
       "b": "packages/portfolio/package.json",
-      "either": 33,
-      "shared": 29,
-      "strength": 0.878788
+      "either": 28,
+      "shared": 26,
+      "strength": 0.928571
     },
     {
       "a": "packages/dogfood-swarm/package.json",
       "b": "packages/report/package.json",
+      "either": 28,
+      "shared": 26,
+      "strength": 0.928571
+    },
+    {
+      "a": "packages/dogfood-swarm/package.json",
+      "b": "packages/schemas/package.json",
+      "either": 29,
+      "shared": 26,
+      "strength": 0.896552
+    },
+    {
+      "a": "packages/dogfood-swarm/package.json",
+      "b": "packages/verify/package.json",
+      "either": 28,
+      "shared": 26,
+      "strength": 0.928571
+    },
+    {
+      "a": "packages/dogfood-swarm/package.json",
+      "b": "site/public/screenshots/verify-output.svg",
+      "either": 37,
+      "shared": 24,
+      "strength": 0.648649
+    },
+    {
+      "a": "packages/findings/package.json",
+      "b": "packages/ingest/package.json",
+      "either": 27,
+      "shared": 26,
+      "strength": 0.962963
+    },
+    {
+      "a": "packages/findings/package.json",
+      "b": "packages/portfolio/package.json",
+      "either": 27,
+      "shared": 26,
+      "strength": 0.962963
+    },
+    {
+      "a": "packages/findings/package.json",
+      "b": "packages/report/package.json",
+      "either": 27,
+      "shared": 26,
+      "strength": 0.962963
+    },
+    {
+      "a": "packages/findings/package.json",
+      "b": "packages/schemas/package.json",
+      "either": 29,
+      "shared": 25,
+      "strength": 0.862069
+    },
+    {
+      "a": "packages/findings/package.json",
+      "b": "packages/verify/package.json",
+      "either": 27,
+      "shared": 26,
+      "strength": 0.962963
+    },
+    {
+      "a": "packages/findings/package.json",
+      "b": "site/public/screenshots/verify-output.svg",
       "either": 35,
-      "shared": 29,
-      "strength": 0.828571
-    },
-    {
-      "a": "packages/dogfood-swarm/package.json",
-      "b": "packages/schemas/package.json",
-      "either": 33,
-      "shared": 30,
-      "strength": 0.909091
-    },
-    {
-      "a": "packages/dogfood-swarm/package.json",
-      "b": "packages/verify/package.json",
-      "either": 33,
-      "shared": 29,
-      "strength": 0.878788
-    },
-    {
-      "a": "packages/dogfood-swarm/package.json",
-      "b": "site/public/screenshots/verify-output.svg",
-      "either": 42,
-      "shared": 27,
-      "strength": 0.642857
-    },
-    {
-      "a": "packages/findings/package.json",
-      "b": "packages/ingest/package.json",
-      "either": 32,
-      "shared": 29,
-      "strength": 0.90625
-    },
-    {
-      "a": "packages/findings/package.json",
-      "b": "packages/portfolio/package.json",
-      "either": 31,
-      "shared": 29,
-      "strength": 0.935484
-    },
-    {
-      "a": "packages/findings/package.json",
-      "b": "packages/report/package.json",
-      "either": 33,
-      "shared": 29,
-      "strength": 0.878788
-    },
-    {
-      "a": "packages/findings/package.json",
-      "b": "packages/schemas/package.json",
-      "either": 33,
-      "shared": 28,
-      "strength": 0.848485
-    },
-    {
-      "a": "packages/findings/package.json",
-      "b": "packages/verify/package.json",
-      "either": 31,
-      "shared": 29,
-      "strength": 0.935484
-    },
-    {
-      "a": "packages/findings/package.json",
-      "b": "site/public/screenshots/verify-output.svg",
-      "either": 39,
-      "shared": 28,
-      "strength": 0.717949
+      "shared": 25,
+      "strength": 0.714286
     },
     {
       "a": "packages/ingest/package.json",
       "b": "packages/portfolio/package.json",
-      "either": 32,
-      "shared": 29,
-      "strength": 0.90625
+      "either": 26,
+      "shared": 26,
+      "strength": 1
     },
     {
       "a": "packages/ingest/package.json",
       "b": "packages/report/package.json",
-      "either": 34,
-      "shared": 29,
-      "strength": 0.852941
+      "either": 26,
+      "shared": 26,
+      "strength": 1
     },
     {
       "a": "packages/ingest/package.json",
       "b": "packages/schemas/package.json",
-      "either": 34,
-      "shared": 28,
-      "strength": 0.823529
+      "either": 28,
+      "shared": 25,
+      "strength": 0.892857
     },
     {
       "a": "packages/ingest/package.json",
       "b": "packages/verify/package.json",
-      "either": 32,
-      "shared": 29,
-      "strength": 0.90625
+      "either": 26,
+      "shared": 26,
+      "strength": 1
     },
     {
       "a": "packages/ingest/package.json",
       "b": "site/public/screenshots/verify-output.svg",
-      "either": 41,
-      "shared": 27,
-      "strength": 0.658537
+      "either": 35,
+      "shared": 24,
+      "strength": 0.685714
     },
     {
       "a": "packages/portfolio/package.json",
       "b": "packages/report/package.json",
-      "either": 32,
-      "shared": 30,
-      "strength": 0.9375
+      "either": 26,
+      "shared": 26,
+      "strength": 1
     },
     {
       "a": "packages/portfolio/package.json",
       "b": "packages/schemas/package.json",
-      "either": 33,
-      "shared": 28,
-      "strength": 0.848485
+      "either": 28,
+      "shared": 25,
+      "strength": 0.892857
     },
     {
       "a": "packages/portfolio/package.json",
       "b": "packages/verify/package.json",
-      "either": 30,
-      "shared": 30,
+      "either": 26,
+      "shared": 26,
       "strength": 1
     },
     {
       "a": "packages/portfolio/package.json",
       "b": "site/public/screenshots/verify-output.svg",
-      "either": 40,
-      "shared": 27,
-      "strength": 0.675
+      "either": 35,
+      "shared": 24,
+      "strength": 0.685714
     },
     {
       "a": "packages/report/package.json",
       "b": "packages/schemas/package.json",
+      "either": 28,
+      "shared": 25,
+      "strength": 0.892857
+    },
+    {
+      "a": "packages/report/package.json",
+      "b": "packages/verify/package.json",
+      "either": 26,
+      "shared": 26,
+      "strength": 1
+    },
+    {
+      "a": "packages/report/package.json",
+      "b": "site/public/screenshots/verify-output.svg",
       "either": 35,
-      "shared": 28,
-      "strength": 0.8
-    },
-    {
-      "a": "packages/report/package.json",
-      "b": "packages/verify/package.json",
-      "either": 32,
-      "shared": 30,
-      "strength": 0.9375
-    },
-    {
-      "a": "packages/report/package.json",
-      "b": "site/public/screenshots/verify-output.svg",
-      "either": 42,
-      "shared": 27,
-      "strength": 0.642857
+      "shared": 24,
+      "strength": 0.685714
     },
     {
       "a": "packages/schemas/package.json",
       "b": "packages/verify/package.json",
-      "either": 33,
-      "shared": 28,
-      "strength": 0.848485
+      "either": 28,
+      "shared": 25,
+      "strength": 0.892857
     },
     {
       "a": "packages/schemas/package.json",
       "b": "site/public/screenshots/verify-output.svg",
-      "either": 41,
-      "shared": 27,
-      "strength": 0.658537
+      "either": 36,
+      "shared": 24,
+      "strength": 0.666667
     },
     {
       "a": "packages/verify/package.json",
       "b": "site/public/screenshots/verify-output.svg",
-      "either": 40,
-      "shared": 27,
-      "strength": 0.675
+      "either": 35,
+      "shared": 24,
+      "strength": 0.685714
     },
     {
       "a": "scripts/atlas-render.mjs",
       "b": "scripts/atlas-render.test.mjs",
-      "either": 17,
-      "shared": 10,
-      "strength": 0.588235
+      "either": 18,
+      "shared": 11,
+      "strength": 0.611111
     },
     {
       "a": "scripts/check-finding-regression-pins.mjs",
@@ -23518,16 +23267,16 @@
     "floor": "strong",
     "floorHeld": false,
     "floorTrigger": null,
-    "headDate": "2026-12-10T17:46:31-05:00",
-    "inScopeFiles": 4449,
+    "headDate": "2026-12-28T16:03:01-05:00",
+    "inScopeFiles": 4474,
     "pinnedStart": null,
     "priorFloor": "strong",
-    "qualifyingCommits": 1033,
+    "qualifyingCommits": 1018,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 10,
-    "since": "2026-06-13T22:46:31.000Z",
+    "since": "2026-07-01T21:03:01.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
@@ -23543,7 +23292,7 @@
     ],
     "sourceFileReach": 20,
     "sourceFileRise": 25,
-    "sourceFilesReachingStrongFloor": 45,
+    "sourceFilesReachingStrongFloor": 41,
     "strength": 0.5,
     "windowDays": 180
   },

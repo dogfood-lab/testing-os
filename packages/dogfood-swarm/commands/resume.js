@@ -78,7 +78,7 @@ import {
 } from '../lib/wave-state-machine.js';
 import { mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { atomicWriteFileSync } from '@dogfood-lab/findings/lib/atomic-write.js';
+import { atomicWriteFileSync } from '@dogfood-lab/shared/atomic-write.js';
 import { LATEST_AGENT_RUN_PER_DOMAIN } from '../lib/queries/latest-agent-runs.js';
 import { logStage } from '../lib/log-stage.js';
 import { mintCorrelationId } from '../lib/correlation-id.js';

@@ -13,7 +13,7 @@ import { mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { atomicWriteFileSync } from '@dogfood-lab/findings/lib/atomic-write.js';
+import { atomicWriteFileSync } from '@dogfood-lab/shared/atomic-write.js';
 import { openDb } from '../db/connection.js';
 import { buildRunExport, computeRunVerdict } from '../lib/persist/export.js';
 import { buildDogfoodSubmission } from '../lib/persist/dogfood-bridge.js';

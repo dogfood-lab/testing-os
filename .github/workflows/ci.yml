@@ -213,6 +213,7 @@ jobs:
       # README must all agree on the workspace version. Catches the F-178611-015
       # drift class (lockfile stamped from a prior version) before tests run.
       - run: npm run sync-version:check
+      - run: npm run check-workspace-graph
       # H10 / Wave A1 amend: durable lockfile-drift guard. `npm install --package-lock-only`
       # regenerates the lockfile from package.json + the workspace tree without
       # touching node_modules; the follow-up `git diff --exit-code` fails CI on

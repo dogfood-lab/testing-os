@@ -463,12 +463,12 @@ describe('atlas page', () => {
     // CI reaches further, but the ingest door commits into the repository, so
     // it is the one the page follows, and the page says why.
     // The file count moves with every fixture added, so it is matched, not pinned.
-    const derived = section(own.markdown, '## What this is').split('\n').find((line) => line.startsWith('23 parts'));
+    const derived = section(own.markdown, '## What this is').split('\n').find((line) => line.startsWith('24 parts'));
     // The other languages follow by how many files each has, which moves with
     // every fixture, so each is matched and not their order.
-    for (const language of ['TypeScript', 'Python', 'Rust', 'GDScript']) assert.match(derived ?? '', new RegExp(`^23 parts, mostly JavaScript \\(\\d+ files\\)[^.]*\\b${language} \\(\\d+\\)`));
+    for (const language of ['TypeScript', 'Python', 'Rust', 'GDScript']) assert.match(derived ?? '', new RegExp(`^24 parts, mostly JavaScript \\(\\d+ files\\)[^.]*\\b${language} \\(\\d+\\)`));
     // A language this map does not parse is named too, C# among them.
-    assert.match(derived ?? '', /^23 parts, mostly JavaScript \(\d+ files\)(, [A-Za-z#+]+ \(\d+\))* and [A-Za-z#+]+ \(\d+\)\. Work enters through 15 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository \(Release reaches 12 but commits nothing\)\. It publishes workspace packages to npm and a container image\. It deploys a site to GitHub Pages\. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm\.$/);
+    assert.match(derived ?? '', /^24 parts, mostly JavaScript \(\d+ files\)(, [A-Za-z#+]+ \(\d+\))* and [A-Za-z#+]+ \(\d+\)\. Work enters through 15 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository \(Release reaches 13 but commits nothing\)\. It publishes workspace packages to npm and a container image\. It deploys a site to GitHub Pages\. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm\.$/);
     const happens = section(own.markdown, '## What happens through Ingest dogfood submission').split('\n');
     const followed = happens.filter((line) => /^ {3}\d+\. \*\*/.test(line));
     assert.ok(followed.length <= 5);
@@ -535,12 +535,9 @@ describe('atlas page', () => {
     assert.deepEqual(data.untested, []);
     assert.deepEqual(data.untestedNote, []);
     assert.ok(section(own.markdown, '## What no test touches').includes('\n\nEvery code part is imported by at least one test.\n'));
-    // findings and ingest each keep an atomic-write.js. The findings one is
-    // called by a file the ingest door runs, so its order is recorded; the
-    // ingest one is called only from files a step further in, so it has none,
-    // and the rule falls back to the file name and names the pair.
+    // shared and ingest each keep an atomic-write.js.
     assert.ok(data.duplicates.some((item) => item.name === 'atomicWriteFileSync'
-      && item.files.join() === 'packages/findings/lib/atomic-write.js,packages/ingest/lib/atomic-write.js'));
+      && item.files.join() === 'packages/ingest/lib/atomic-write.js,packages/shared/atomic-write.js'));
   });
 
   it('names this repository\'s root boundary the repository root wherever its page names it', () => {

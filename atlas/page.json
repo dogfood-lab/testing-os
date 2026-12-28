@@ -29,29 +29,13 @@
       "doors": 5,
       "importedBy": [
         "dogfood-swarm",
-        "ingest",
-        "portfolio"
-      ],
-      "importedByTests": [
-        "scripts"
-      ],
-      "kind": "part",
-      "name": "findings",
-      "partLabel": "findings"
-    },
-    {
-      "doors": 5,
-      "importedBy": [
         "findings",
-        "scripts"
+        "ingest"
       ],
       "importedByTests": [],
       "kind": "part",
-      "name": "ingest",
-      "partLabel": "ingest",
-      "spawnedBy": [
-        "dogfood-swarm"
-      ]
+      "name": "shared",
+      "partLabel": "shared"
     },
     {
       "doors": 6,
@@ -70,14 +54,27 @@
       "doors": 4,
       "importedBy": [
         "ingest",
-        "scripts"
+        "portfolio"
       ],
       "importedByTests": [
-        "schemas"
+        "scripts"
       ],
       "kind": "part",
-      "name": "dogfood-swarm",
-      "partLabel": "dogfood-swarm"
+      "name": "findings",
+      "partLabel": "findings"
+    },
+    {
+      "doors": 4,
+      "importedBy": [
+        "scripts"
+      ],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "ingest",
+      "partLabel": "ingest",
+      "spawnedBy": [
+        "dogfood-swarm"
+      ]
     },
     {
       "doors": 7,
@@ -120,26 +117,138 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 25,
       "assigned": 0,
-      "changed": 27,
+      "changed": 73,
       "moved": 0,
-      "parts": 12,
+      "parts": 13,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "import-added",
+        "sentence": "dogfood-swarm now imports shared.",
+        "subjects": [
+          "dogfood-swarm",
+          "shared"
+        ]
+      },
+      {
+        "kind": "import-added",
+        "sentence": "findings now imports shared.",
+        "subjects": [
+          "findings",
+          "shared"
+        ]
+      },
+      {
+        "kind": "import-added",
+        "sentence": "ingest now imports shared.",
+        "subjects": [
+          "ingest",
+          "shared"
+        ]
+      },
+      {
+        "kind": "import-removed",
+        "sentence": "dogfood-swarm no longer imports findings.",
+        "subjects": [
+          "dogfood-swarm",
+          "findings"
+        ]
+      },
+      {
+        "kind": "import-removed",
+        "sentence": "findings no longer imports ingest.",
+        "subjects": [
+          "findings",
+          "ingest"
+        ]
+      },
+      {
+        "kind": "import-removed",
+        "sentence": "ingest no longer imports dogfood-swarm.",
+        "subjects": [
+          "ingest",
+          "dogfood-swarm"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also runs files in packages/shared/.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "packages/shared/"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI runs 3 more files than before.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release now also runs files in packages/shared/.",
+        "subjects": [
+          ".github/workflows/release.yml",
+          "packages/shared/"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 1 more change to a door.",
+        "subjects": []
+      },
+      {
+        "kind": "landing",
+        "sentence": ".github/workflows/ci.yml is now also read by packages/atlas/adapter/page.test.js.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "packages/atlas/adapter/page.test.js"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "README.md is now also read by packages/atlas/sidecar/map.test.js.",
+        "subjects": [
+          "README.md",
+          "packages/atlas/sidecar/map.test.js"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "packages/ is now also read by packages/atlas/adapter/page.test.js, scripts/check-workspace-graph.mjs and scripts/sync-version.mjs.",
+        "subjects": [
+          "packages/",
+          "packages/atlas/adapter/page.test.js",
+          "scripts/check-workspace-graph.mjs",
+          "scripts/sync-version.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 6 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
+        "kind": "part",
+        "sentence": "And 1 more change to the parts.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-10; 27 files changed content.",
+        "sentence": "25 files added and 73 changed content, across 13 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "cf5a146dfa010dbdf3d7836ddca88431e614fda8",
-      "generatedAt": "2026-12-10T22:16:23.645Z"
+      "commit": "77da81e9d48912d51f27f26b1b8b72f08afa423d",
+      "generatedAt": "2026-12-10T23:05:47.184Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
@@ -175,12 +284,12 @@
   ],
   "changesTogetherNote": [
     "2 files changed together with their own tests, as expected.",
-    "Window: 180 days; a pair counts from 10 shared commits, since 45 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do."
+    "Window: 180 days; a pair counts from 10 shared commits, since 41 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do."
   ],
   "changesTogetherWithTests": 2,
-  "commit": "77da81e9d48912d51f27f26b1b8b72f08afa423d",
+  "commit": "d17141690e8c1d1899d3ac10eda99e2c4b526061",
   "defaultBranch": "main",
-  "derived": "23 parts, mostly JavaScript (1680 files), Python (253), TypeScript (227), Rust (100), GDScript (35), shell (20), HTML (16), C# (10), Astro (9), CSS (5) and PowerShell (2). Work enters through 15 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 12 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.",
+  "derived": "24 parts, mostly JavaScript (1688 files), Python (253), TypeScript (227), Rust (100), GDScript (35), shell (20), HTML (16), Astro (10), C# (10), CSS (5) and PowerShell (2). Work enters through 15 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 13 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.",
   "doors": [
     {
       "checks": [
@@ -259,12 +368,17 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 78
+          "files": 80
+        },
+        {
+          "boundary": "shared",
+          "depth": 0,
+          "files": 6
         },
         {
           "boundary": "site",
           "depth": 0,
-          "files": 8
+          "files": 9
         },
         {
           "boundary": "verify",
@@ -278,6 +392,7 @@
         "scripts/build.mjs",
         "scripts/check-doc-drift.mjs",
         "scripts/check-finding-regression-pins.mjs",
+        "scripts/check-workspace-graph.mjs",
         "scripts/lib/git-test-env.mjs",
         "scripts/sync-version.mjs",
         "dogfood/",
@@ -345,7 +460,6 @@
         "packages/dogfood-swarm/lib/dogfood-bridge-wave-verdict-empty-agents.test.js",
         "packages/dogfood-swarm/lib/error-render-hint-coverage.test.js",
         "packages/dogfood-swarm/lib/errors-orphaned-jsdoc-placement.test.js",
-        "packages/dogfood-swarm/lib/export-verdict-aborted-sibling-agreement.test.js",
         "packages/findings/advise/advise-json-cli.test.js",
         "packages/findings/advise/advise.test.js",
         "packages/findings/advise/f-d022c023-query-doctrine-surface-filter.test.js",
@@ -405,7 +519,6 @@
         "packages/ingest/d2b-005-policy-schema-validation.test.js",
         "packages/ingest/equals-form-args.test.js",
         "packages/ingest/event-log-race.test.js",
-        "packages/ingest/f-0f9e4077-retry-collision-duplicate-rejection.test.js",
         "packages/portfolio/f-418f507c-unknown-arg-rejection.test.js",
         "packages/portfolio/f-508a5675-freshness-nesting.test.js",
         "packages/portfolio/f-998fb547-core-schema-merge-key.test.js",
@@ -435,6 +548,7 @@
         "packages/report/scaffold-cp-path.test.js",
         "packages/report/stageC-scenario-file-read-guard.test.js",
         "packages/schemas/test/",
+        "packages/shared/shared.test.js",
         "packages/verify/cli-lint-scenario.test.js",
         "packages/verify/cli-lint.test.js",
         "packages/verify/cli.test.js",
@@ -470,11 +584,12 @@
         "scripts/check-doc-drift.test.mjs",
         "site/src/components/"
       ],
-      "runsCount": 804,
-      "runsMore": 819,
+      "runsCount": 807,
+      "runsMore": 822,
       "sends": [
         "publishes workspace packages to npm and a container image",
-        "creates a GitHub release"
+        "creates a GitHub release",
+        "uploads *.tgz and SHA256SUMS to the release"
       ],
       "stages": [],
       "triggers": [
@@ -550,12 +665,17 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 78
+          "files": 80
+        },
+        {
+          "boundary": "shared",
+          "depth": 0,
+          "files": 6
         },
         {
           "boundary": "site",
           "depth": 0,
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "verify",
@@ -569,6 +689,7 @@
         "scripts/check-doc-drift.mjs",
         "scripts/check-finding-regression-pins.mjs",
         "scripts/check-step-fixtures.test.mjs",
+        "scripts/check-workspace-graph.mjs",
         "scripts/lib/git-test-env.mjs",
         "scripts/sync-version.mjs",
         "dogfood/",
@@ -727,6 +848,7 @@
         "packages/report/stageC-scenario-file-read-guard.test.js",
         "packages/report/status.test.js",
         "packages/schemas/test/",
+        "packages/shared/shared.test.js",
         "packages/verify/cli-lint-scenario.test.js",
         "packages/verify/cli-lint.test.js",
         "packages/verify/cli.test.js",
@@ -739,7 +861,6 @@
         "packages/verify/f-65d4d6dd-cli-torn-policy.test.js",
         "packages/verify/f-70338558-malformed-step-dedupe.test.js",
         "packages/verify/f-88fb37ff-reverse-verdict-consistency.test.js",
-        "packages/verify/f-a0a4d806-reasons-fail-floor.test.js",
         "packages/verify/validators/f-2a5ddafa-provenance-retry-warn.test.js",
         "packages/verify/validators/f-5fd3f832-retry-after-clamp.test.js",
         "packages/verify/validators/f-ad98b5ac-required-steps-map-guard.test.js",
@@ -761,11 +882,10 @@
         "scripts/check-doc-drift-notes-integrity.test.mjs",
         "scripts/check-doc-drift-roadmap.test.mjs",
         "scripts/check-doc-drift.test.mjs",
-        "scripts/check-finding-regression-pins.test.mjs",
         "site/src/components/"
       ],
-      "runsCount": 803,
-      "runsMore": 818,
+      "runsCount": 806,
+      "runsMore": 821,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -790,7 +910,6 @@
         "docker/Dockerfile",
         "indexes/",
         "package-lock.json",
-        "policies/repos/",
         "records/",
         "reports/dogfood-portfolio.json"
       ],
@@ -818,14 +937,14 @@
           "files": 2
         },
         {
-          "boundary": "dogfood-swarm",
+          "boundary": "findings",
           "depth": 1,
           "files": 1
         },
         {
-          "boundary": "findings",
+          "boundary": "shared",
           "depth": 1,
-          "files": 2
+          "files": 4
         },
         {
           "boundary": "verify",
@@ -917,7 +1036,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 12
+          "files": 13
         }
       ],
       "runs": [
@@ -1004,7 +1123,6 @@
       "landings": [
         "dogfood/roadmap/",
         "indexes/",
-        "policies/repos/",
         "records/"
       ],
       "name": "swarm",
@@ -1019,14 +1137,14 @@
           "files": 90
         },
         {
-          "boundary": "findings",
-          "depth": 2,
-          "files": 2
-        },
-        {
           "boundary": "ingest",
           "depth": 2,
           "files": 18
+        },
+        {
+          "boundary": "shared",
+          "depth": 2,
+          "files": 4
         },
         {
           "boundary": "report",
@@ -1070,12 +1188,12 @@
         {
           "boundary": "findings",
           "depth": 0,
-          "files": 30
+          "files": 29
         },
         {
-          "boundary": "ingest",
+          "boundary": "shared",
           "depth": 2,
-          "files": 1
+          "files": 3
         },
         {
           "boundary": "schemas",
@@ -1283,17 +1401,17 @@
   "duplicates": [
     {
       "files": [
-        "packages/findings/lib/atomic-write.js",
-        "packages/ingest/lib/atomic-write.js"
+        "packages/ingest/lib/atomic-write.js",
+        "packages/shared/atomic-write.js"
       ],
       "name": "atomicWriteFileSync",
       "partLabels": [
-        "findings",
-        "ingest"
+        "ingest",
+        "shared"
       ],
       "parts": [
-        "findings",
-        "ingest"
+        "ingest",
+        "shared"
       ]
     },
     {
@@ -1313,17 +1431,17 @@
     },
     {
       "files": [
-        "packages/findings/lib/rename-with-retry.js",
-        "packages/ingest/lib/rename-with-retry.js"
+        "packages/ingest/lib/rename-with-retry.js",
+        "packages/shared/rename-with-retry.js"
       ],
       "name": "renameWithRetry",
       "partLabels": [
-        "findings",
-        "ingest"
+        "ingest",
+        "shared"
       ],
       "parts": [
-        "findings",
-        "ingest"
+        "ingest",
+        "shared"
       ]
     }
   ],
@@ -1331,29 +1449,14 @@
   "duplicatesNote": [],
   "edges": [
     {
-      "from": "dogfood-swarm",
-      "fromTests": false,
-      "to": "findings"
-    },
-    {
-      "from": "dogfood-swarm",
-      "fromTests": false,
-      "to": "report"
-    },
-    {
-      "from": "dogfood-swarm",
+      "from": "findings",
       "fromTests": false,
       "to": "schemas"
     },
     {
       "from": "findings",
       "fromTests": false,
-      "to": "ingest"
-    },
-    {
-      "from": "findings",
-      "fromTests": false,
-      "to": "schemas"
+      "to": "shared"
     },
     {
       "from": "findings",
@@ -1363,17 +1466,17 @@
     {
       "from": "ingest",
       "fromTests": false,
-      "to": "dogfood-swarm"
-    },
-    {
-      "from": "ingest",
-      "fromTests": false,
       "to": "findings"
     },
     {
       "from": "ingest",
       "fromTests": false,
       "to": "schemas"
+    },
+    {
+      "from": "ingest",
+      "fromTests": false,
+      "to": "shared"
     },
     {
       "from": "ingest",
@@ -1384,11 +1487,6 @@
       "from": "report",
       "fromTests": false,
       "to": "schemas"
-    },
-    {
-      "from": "schemas",
-      "fromTests": true,
-      "to": "dogfood-swarm"
     },
     {
       "from": "verify",
@@ -1435,7 +1533,6 @@
     {
       "place": "policies/repos/",
       "writers": [
-        "packages/findings/lib/rename-with-retry.js",
         "packages/findings/synthesis/apply-recommendation.js"
       ]
     },
@@ -1452,23 +1549,23 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-10T23:05:47.184Z",
+  "generatedAt": "2026-12-28T21:14:10.257Z",
   "limits": [
     "4 import sites name declared dependencies that share their names with local modules (datasets, docx and xrpl); they are read as the dependencies, which are not in this repository.",
-    "179 imports could not be resolved: `dogfood/scenarios/validate-scenarios.test.mjs` imports `js-yaml`, which is not declared; `fixtures/atlas/build-config/scripts/use.mjs` imports `../dist/index.js`, which a build generates; `fixtures/atlas/build-output/app/use.js` imports `@ws/bundle`, which is not declared; and 176 more.",
+    "177 imports could not be resolved: `dogfood/scenarios/validate-scenarios.test.mjs` imports `js-yaml`, which is not declared; `fixtures/atlas/build-config/scripts/use.mjs` imports `../dist/index.js`, which a build generates; `fixtures/atlas/build-output/app/use.js` imports `@ws/bundle`, which is not declared; and 174 more.",
     "3 import sites name a path outside this repository, so what they load is not followed.",
     "13 files in fixtures use syntax the parser cannot read (fixtures/atlas/grammar-shapes/src/broken.ts, fixtures/atlas/grammars-rust-gdscript/scripts/broken.gd, fixtures/atlas/grammars-rust-gdscript/src/broken.rs and 10 more), so what they import is not known: a bare `&` in JSX text (1) and other syntax (12).",
-    "11 writes and 44 reads use paths built at run time and are not named here.",
-    "6 writes go to places this repository does not track, so they are not listed as generated.",
-    "82 writes and 690 reads go to a path their caller passes, not to this repository.",
+    "12 writes and 47 reads use paths built at run time and are not named here.",
+    "5 writes go to places this repository does not track, so they are not listed as generated.",
+    "82 writes and 696 reads go to a path their caller passes, not to this repository.",
     "1 write and 64 reads go to the directory the command is run in, not to this repository.",
     "10 writes and 7 reads go to a temporary directory, not to this repository.",
     "2 writes and 10 reads go to the directory the command is run in (.github/, dogfood/, policy.example.yaml and 2 more places) or a path their caller passes, not to this repository.",
     "2 writes and 3 reads go to a temporary directory or a path their caller passes, not to this repository.",
-    "44 commands are built at run time and not followed, 31 of them in tests.",
+    "46 commands are built at run time and not followed, 33 of them in tests.",
     "Readers marked (found by text) come from scanning unparsed files.",
-    "Release runs or checks 808 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 808.",
-    "CI runs or checks 804 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 804."
+    "Release runs or checks 811 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 811.",
+    "CI runs or checks 807 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 807."
   ],
   "mainDoor": ".github/workflows/ingest.yml",
   "partLabels": {
@@ -1492,11 +1589,12 @@
     "root": "the repository root",
     "schemas": "schemas",
     "scripts": "scripts",
+    "shared": "shared",
     "site": "site",
     "swarms": "swarms",
     "verify": "verify"
   },
-  "parts": 23,
+  "parts": 24,
   "readers": [
     {
       "readers": [
@@ -1504,7 +1602,7 @@
         "scripts/doc-drift-patterns.json (found by text)"
       ],
       "target": "README.md",
-      "tests": 32
+      "tests": 33
     },
     {
       "readers": [
@@ -1524,16 +1622,6 @@
     {
       "readers": [],
       "target": "package-lock.json",
-      "tests": 8
-    },
-    {
-      "readers": [
-        "packages/findings/lib/safe-yaml-load.js",
-        "packages/ingest/load-context.js",
-        "packages/portfolio/generate.js",
-        "packages/verify/cli.js"
-      ],
-      "target": "policies/repos/",
       "tests": 8
     },
     {
@@ -1573,8 +1661,8 @@
             },
             {
               "name": "logStage",
-              "part": "dogfood-swarm",
-              "partLabel": "dogfood-swarm",
+              "part": "shared",
+              "partLabel": "shared",
               "phrase": "`logStage`"
             },
             {
@@ -1682,8 +1770,8 @@
       "steps": [
         {
           "name": "logStage",
-          "part": "dogfood-swarm",
-          "partLabel": "dogfood-swarm",
+          "part": "shared",
+          "partLabel": "shared",
           "phrase": "`logStage`"
         },
         {
@@ -1764,21 +1852,22 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 1058,
+  "testFiles": 1060,
   "testedBy": {
     "atlas": 322,
-    "dogfood-swarm": 316,
-    "findings": 145,
-    "ingest": 89,
+    "dogfood-swarm": 272,
+    "findings": 72,
+    "ingest": 80,
     "portfolio": 23,
     "report": 39,
     "schemas": 116,
-    "scripts": 26,
+    "scripts": 27,
+    "shared": 134,
     "site": 2,
     "verify": 94
   },
-  "testedCodeParts": 10,
-  "unnamedWrites": 11,
+  "testedCodeParts": 11,
+  "unnamedWrites": 12,
   "unread": [],
   "unreadFiles": 13,
   "unreadNote": [],

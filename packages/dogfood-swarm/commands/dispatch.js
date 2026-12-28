@@ -15,7 +15,7 @@
 import { mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { atomicWriteFileSync } from '@dogfood-lab/findings/lib/atomic-write.js';
+import { atomicWriteFileSync } from '@dogfood-lab/shared/atomic-write.js';
 import { openDb } from '../db/connection.js';
 import { readBoundedJson } from '../lib/bounded-json-read.js';
 import { getDomains, aredomainsFrozen, freezeDomains, takeDomainSnapshot } from '../lib/domains.js';

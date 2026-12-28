@@ -76,7 +76,7 @@ import { readBoundedJson } from '../bounded-json-read.js';
 // torn-write class the shared atomic-write contract exists for: a consumer
 // (or the drift gate) reading a half-written pointer would see corruption,
 // not absence. Same cross-package edge log-stage/atomic-write already use.
-import { atomicWriteFileSync } from '@dogfood-lab/findings/lib/atomic-write.js';
+import { atomicWriteFileSync } from '@dogfood-lab/shared/atomic-write.js';
 
 import { openDb } from '../../db/connection.js';
 import { compileRoadmap } from './compile.js';

@@ -21,11 +21,11 @@
           "path": ".github/workflows/atlas-render.yml"
         },
         {
-          "hash": "79944e4b70089b9d7d2fa9d725981160fd0da191992105364503373fe7974d94",
+          "hash": "6cea005e97e04b7ae40f039f5230cb6c5f649cf28c3dac60659ae6cb06f24a68",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "a100197ca7a222c346e7c1d2ec2e73b45b33d3ff4c6e1f3e80855f2e496ed1e2",
+          "hash": "2956b66d91e93338d1e69c4ad81ef81d06542d2aeda46476f1b4f3fa2692a6c9",
           "path": ".github/workflows/ingest.yml"
         },
         {
@@ -33,7 +33,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "4eb24c30da1993293a2f186456ef7ae0438774338b26ed776fe51212e1127222",
+          "hash": "ba964ad953b588ca48f385c9614c1b3e9ccadc5c2d6a3d98d432ec22b483bbaa",
           "path": ".github/workflows/release.yml"
         },
         {
@@ -83,7 +83,7 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 5,
+      "dynamicReads": 7,
       "dynamicSpawns": 2,
       "dynamicSpawnsInTests": 2,
       "dynamicWrites": 5,
@@ -514,11 +514,11 @@
           ],
           "packages": [
             {
-              "manifest": null,
+              "manifest": "packages/atlas/package.json",
               "purl": "pkg:npm/ajv"
             },
             {
-              "manifest": null,
+              "manifest": "packages/atlas/package.json",
               "purl": "pkg:npm/ajv-formats"
             }
           ],
@@ -713,42 +713,37 @@
             {
               "in": "earlierWindow",
               "kind": "catch",
-              "line": 55
+              "line": 57
+            },
+            {
+              "in": "cloneWithBackoff",
+              "kind": "throw",
+              "line": 162
             },
             {
               "in": "readJsonFile",
               "kind": "catch",
-              "line": 334
+              "line": 339
             },
             {
               "in": "renderOne",
               "kind": "catch",
-              "line": 418
+              "line": 423
             },
             {
               "in": "renderOne",
               "kind": "catch",
-              "line": 448
+              "line": 453
             },
             {
               "in": "renderOne",
               "kind": "catch",
-              "line": 449
+              "line": 454
             },
             {
               "in": "readFleetConfig",
               "kind": "catch",
-              "line": 464
-            },
-            {
-              "in": "readFleetConfig",
-              "kind": "throw",
-              "line": 465
-            },
-            {
-              "in": "readFleetConfig",
-              "kind": "throw",
-              "line": 468
+              "line": 469
             },
             {
               "in": "readFleetConfig",
@@ -758,12 +753,12 @@
             {
               "in": "readFleetConfig",
               "kind": "throw",
-              "line": 475
+              "line": 473
             },
             {
               "in": "readFleetConfig",
               "kind": "throw",
-              "line": 477
+              "line": 475
             },
             {
               "in": "readFleetConfig",
@@ -778,7 +773,7 @@
             {
               "in": "readFleetConfig",
               "kind": "throw",
-              "line": 486
+              "line": 485
             },
             {
               "in": "readFleetConfig",
@@ -788,95 +783,115 @@
             {
               "in": "readFleetConfig",
               "kind": "throw",
-              "line": 488
+              "line": 491
             },
             {
               "in": "readFleetConfig",
               "kind": "throw",
-              "line": 490
+              "line": 492
             },
             {
               "in": "readFleetConfig",
               "kind": "throw",
-              "line": 498
+              "line": 494
             },
             {
               "in": "readFleetConfig",
               "kind": "throw",
-              "line": 499
+              "line": 495
+            },
+            {
+              "in": "readFleetConfig",
+              "kind": "throw",
+              "line": 497
+            },
+            {
+              "in": "readFleetConfig",
+              "kind": "throw",
+              "line": 505
+            },
+            {
+              "in": "readFleetConfig",
+              "kind": "throw",
+              "line": 506
+            },
+            {
+              "in": "validUrl",
+              "kind": "catch",
+              "line": 521
             },
             {
               "in": "nameFromUrl",
               "kind": "catch",
-              "line": 516
+              "line": 546
             },
             {
               "in": "parseCron",
               "kind": "throw",
-              "line": 549
+              "line": 579
             },
             {
               "in": "parseCron",
               "kind": "throw",
-              "line": 555
+              "line": 585
             },
             {
               "in": "parseCron",
               "kind": "throw",
-              "line": 564
+              "line": 594
             },
             {
               "in": "nextRun",
               "kind": "throw",
-              "line": 605
+              "line": 635
             },
             {
               "in": "runFleetOnce",
               "kind": "catch",
-              "line": 761
+              "line": 791
             },
             {
               "in": "servedShell",
               "kind": "throw",
-              "line": 812
+              "line": 842
             },
             {
               "in": "readContainedFile",
               "kind": "catch",
-              "line": 829
+              "line": 859
             },
             {
               "in": "readContainedFile",
               "kind": "catch",
-              "line": 840
+              "line": 870
             },
             {
               "in": "readContainedFile",
               "kind": "catch",
-              "line": 847
+              "line": 877
             },
             {
               "in": "createFleetServer",
               "kind": "catch",
-              "line": 873
+              "line": 903
             },
             {
               "in": "startFleetService",
               "kind": "throw",
-              "line": 918
+              "line": 948
             },
             {
               "in": "runNow",
               "kind": "catch",
-              "line": 936
+              "line": 966
             },
             {
               "in": "runNow",
               "kind": "catch",
-              "line": 941
+              "line": 971
             }
           ],
-          "hash": "f7fe04733ecc8a2e2a5d0b489fe2477115166f573a5ca64e9e0a7e7de7f6a57c",
+          "hash": "9e2930496a66045960d54691da298b0fb2c84e7dd99e88ab86c16e89afb3743d",
           "importNames": [
             {
               "form": "import",
@@ -908,7 +923,7 @@
             {
               "calls": [
                 {
-                  "line": 96,
+                  "line": 98,
                   "name": "withoutGitLocation",
                   "target": {
                     "file": "packages/atlas/core/git-env.js"
@@ -923,14 +938,14 @@
             {
               "calls": [
                 {
-                  "line": 129,
+                  "line": 131,
                   "name": "killTree",
                   "target": {
                     "file": "packages/atlas/adapter/kill-tree.js"
                   }
                 },
                 {
-                  "line": 130,
+                  "line": 132,
                   "name": "KILL_GRACE_MS",
                   "passed": true,
                   "target": {
@@ -946,7 +961,7 @@
             {
               "calls": [
                 {
-                  "line": 96,
+                  "line": 98,
                   "name": "withoutGitLocation",
                   "target": {
                     "file": "packages/atlas/core/git-env.js"
@@ -954,24 +969,24 @@
                   "via": "unauthenticatedGitEnv"
                 },
                 {
-                  "line": 405,
+                  "line": 410,
                   "name": "divergence",
                   "target": null
                 },
                 {
-                  "line": 412,
+                  "line": 417,
                   "name": "writeArtifactSync",
                   "target": {
                     "file": "packages/atlas/adapter/write.js"
                   }
                 },
                 {
-                  "line": 435,
+                  "line": 440,
                   "name": "history",
                   "target": null
                 },
                 {
-                  "line": 439,
+                  "line": 444,
                   "name": "writeArtifactSync",
                   "target": {
                     "file": "packages/atlas/adapter/write.js"
@@ -986,7 +1001,7 @@
             {
               "calls": [
                 {
-                  "line": 535,
+                  "line": 565,
                   "name": "withoutGitLocation",
                   "target": {
                     "file": "packages/atlas/core/git-env.js"
@@ -1001,7 +1016,7 @@
             {
               "calls": [
                 {
-                  "line": 621,
+                  "line": 651,
                   "name": "writeArtifactSync",
                   "target": {
                     "file": "packages/atlas/adapter/write.js"
@@ -1016,7 +1031,7 @@
             {
               "calls": [
                 {
-                  "line": 535,
+                  "line": 565,
                   "name": "withoutGitLocation",
                   "target": {
                     "file": "packages/atlas/core/git-env.js"
@@ -1032,7 +1047,7 @@
             {
               "calls": [
                 {
-                  "line": 535,
+                  "line": 565,
                   "name": "withoutGitLocation",
                   "target": {
                     "file": "packages/atlas/core/git-env.js"
@@ -1040,13 +1055,13 @@
                   "via": "serviceGitEnv"
                 },
                 {
-                  "line": 405,
+                  "line": 410,
                   "name": "divergence",
                   "target": null,
                   "via": "renderOne"
                 },
                 {
-                  "line": 412,
+                  "line": 417,
                   "name": "writeArtifactSync",
                   "target": {
                     "file": "packages/atlas/adapter/write.js"
@@ -1054,13 +1069,13 @@
                   "via": "renderOne"
                 },
                 {
-                  "line": 435,
+                  "line": 440,
                   "name": "history",
                   "target": null,
                   "via": "renderOne"
                 },
                 {
-                  "line": 439,
+                  "line": 444,
                   "name": "writeArtifactSync",
                   "target": {
                     "file": "packages/atlas/adapter/write.js"
@@ -1076,7 +1091,7 @@
             {
               "calls": [
                 {
-                  "line": 535,
+                  "line": 565,
                   "name": "withoutGitLocation",
                   "target": {
                     "file": "packages/atlas/core/git-env.js"
@@ -1084,13 +1099,13 @@
                   "via": "serviceGitEnv"
                 },
                 {
-                  "line": 405,
+                  "line": 410,
                   "name": "divergence",
                   "target": null,
                   "via": "renderOne"
                 },
                 {
-                  "line": 412,
+                  "line": 417,
                   "name": "writeArtifactSync",
                   "target": {
                     "file": "packages/atlas/adapter/write.js"
@@ -1098,13 +1113,13 @@
                   "via": "renderOne"
                 },
                 {
-                  "line": 435,
+                  "line": 440,
                   "name": "history",
                   "target": null,
                   "via": "renderOne"
                 },
                 {
-                  "line": 439,
+                  "line": 444,
                   "name": "writeArtifactSync",
                   "target": {
                     "file": "packages/atlas/adapter/write.js"
@@ -1120,7 +1135,7 @@
           ]
         },
         {
-          "hash": "e9067536d99d8a3d6816c531cc2fe9b5d245780721587b37294526500685cb15",
+          "hash": "102f27411c2a18978c5cdffec012878047501db501ef784dbc6b43a26b089772",
           "importOrder": [
             "packages/atlas/core/checkout-state.js",
             "packages/atlas/adapter/fleet.js"
@@ -3382,7 +3397,7 @@
             "words",
             "writtenBy"
           ],
-          "hash": "9ccf3f554d040f2c1e2c9d8f3f68cd8734b3445ce7625a7374fa4d3850585c33",
+          "hash": "9366a63f49175fc17f6d69ee382525a4ac1f4ba0dee3593718e3693bc108a255",
           "importOrder": [
             "packages/atlas/core/door-checks.js",
             "packages/atlas/core/history.js",
@@ -3404,7 +3419,7 @@
           "path": "packages/atlas/adapter/page.js"
         },
         {
-          "hash": "90e2eea27b7e5683541be92d80ef83d759c920c524aaac2f18b1f21cbfe242bf",
+          "hash": "fdf16ac4477f5f339a2c14bc70e2c51fea882456c0eedd08f3d49229f3383e01",
           "importOrder": [
             "packages/atlas/core/history.js",
             "packages/atlas/adapter/boundary-file.js",
@@ -5031,14 +5046,14 @@
             "trackedCount",
             "windowStart"
           ],
-          "hash": "ef1b6064cb89b074a4ed46f03e8606e4a3a4e2caeb476a346ac81da29f0a1f2e",
+          "hash": "191ebdc7983933e399355b9ce5e7495ca6158aa16e10cc6e9de0cff9160d2af5",
           "importsFiles": [
             "packages/atlas/core/git-env.js"
           ],
           "path": "packages/atlas/core/history.js"
         },
         {
-          "hash": "49a76b9622a178360e749c41d0ffb0afc39fce285d4bed04ea8e1c002ff49bbb",
+          "hash": "cf7df9ca81164059cee29dc8bcf7996cb94664c2a1a307a56e65b4dbdaef98cc",
           "importsFiles": [
             "packages/atlas/core/git-env.js",
             "packages/atlas/core/history.js"
@@ -6748,7 +6763,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "f2790365bc6ac96d11f6cb712ad0bb624097aba3b3f9f0911f2e9ca9e1d0cf7a",
+          "hash": "0cf8dde81670dfd968b37716feb3e98b6928b3d7fc48796facf357721e3f86b5",
           "path": "packages/atlas/package.json"
         },
         {
@@ -6890,7 +6905,7 @@
           ],
           "packages": [
             {
-              "manifest": "package.json",
+              "manifest": "packages/atlas/package.json",
               "purl": "pkg:npm/%40modelcontextprotocol/sdk"
             }
           ],
@@ -7029,7 +7044,7 @@
           ],
           "packages": [
             {
-              "manifest": "package.json",
+              "manifest": "packages/atlas/package.json",
               "purl": "pkg:npm/%40modelcontextprotocol/sdk"
             }
           ],
@@ -7163,17 +7178,32 @@
           ],
           "failurePaths": [
             {
+              "in": "statToken",
+              "kind": "catch",
+              "line": 50
+            },
+            {
+              "in": "readPackedRef",
+              "kind": "catch",
+              "line": 67
+            },
+            {
+              "in": "gitHeadState",
+              "kind": "catch",
+              "line": 113
+            },
+            {
               "in": "parsed",
               "kind": "catch",
-              "line": 28
+              "line": 122
             },
             {
               "in": "isLink",
               "kind": "catch",
-              "line": 43
+              "line": 137
             }
           ],
-          "hash": "228fff0a4410da237797fc0fa8640e51a7c86e4771df57e7caf0e1f4dc8fa6e5",
+          "hash": "e5fff0623a9bb46e63960e9e161d6bc2f6afd175040adab7af9522dda3f5794c",
           "importsFiles": [
             "packages/atlas/adapter/page.js",
             "packages/atlas/sidecar/git.js"
@@ -7181,7 +7211,7 @@
           "path": "packages/atlas/sidecar/map.js"
         },
         {
-          "hash": "2a90bd053688845d0d41f9672f57e4220c857e0ad4be3640c46af9e4d543881d",
+          "hash": "28309ed9aad9375d22212baac8d26521d01f616fc35167dc88da124fb490f6aa",
           "importsFiles": [
             "packages/atlas/sidecar/map.js"
           ],
@@ -7291,7 +7321,7 @@
           ],
           "packages": [
             {
-              "manifest": "package.json",
+              "manifest": "packages/atlas/package.json",
               "purl": "pkg:npm/%40modelcontextprotocol/sdk"
             }
           ],
@@ -7336,7 +7366,7 @@
           ],
           "packages": [
             {
-              "manifest": "package.json",
+              "manifest": "packages/atlas/package.json",
               "purl": "pkg:npm/%40modelcontextprotocol/sdk"
             }
           ],
@@ -7473,7 +7503,7 @@
           ],
           "packages": [
             {
-              "manifest": "package.json",
+              "manifest": "packages/atlas/package.json",
               "purl": "pkg:npm/%40modelcontextprotocol/sdk"
             }
           ],
@@ -7757,7 +7787,7 @@
           ],
           "packages": [
             {
-              "manifest": "package.json",
+              "manifest": "packages/atlas/package.json",
               "purl": "pkg:npm/%40modelcontextprotocol/sdk"
             }
           ],
@@ -7876,7 +7906,7 @@
           ],
           "packages": [
             {
-              "manifest": "package.json",
+              "manifest": "packages/atlas/package.json",
               "purl": "pkg:npm/%40modelcontextprotocol/sdk"
             }
           ],
@@ -7917,7 +7947,7 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 319,
+          "reads": 324,
           "where": [
             "caller"
           ],
@@ -8002,26 +8032,14 @@
           "writes": 5
         }
       ],
-      "outsideReads": 374,
+      "outsideReads": 379,
       "outsideWrites": 13,
       "role": "code",
       "testRunners": [
         "node --test"
       ],
       "testedBy": 322,
-      "unresolvedNamed": [
-        {
-          "path": "packages/atlas/adapter/divergence-envelope.test.js",
-          "specifier": "ajv/dist/2020.js",
-          "why": "undeclared"
-        },
-        {
-          "path": "packages/atlas/adapter/divergence-envelope.test.js",
-          "specifier": "ajv-formats",
-          "why": "undeclared"
-        }
-      ],
-      "unresolvedSites": 2
+      "unresolvedSites": 0
     },
     {
       "dynamicReads": 0,
@@ -11162,7 +11180,7 @@
               "line": 255
             }
           ],
-          "hash": "7cd000dde2087c7175671a46a9e0aa0d665557ca64b9ac2ae6cc94a3b9ff8e4d",
+          "hash": "d81849b84661e01a8a8b9f54c8fc123dda793cab7c9887ad5a042e0f30b57136",
           "importNames": [
             {
               "form": "import",
@@ -11172,8 +11190,8 @@
                   "name": "atomicWriteFileSync"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/findings",
-              "specifier": "@dogfood-lab/findings/lib/atomic-write.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/atomic-write.js",
               "typeOnly": false
             }
           ],
@@ -11183,12 +11201,12 @@
             "packages/dogfood-swarm/lib/adjudication-store.js",
             "packages/dogfood-swarm/lib/case-file/adjudicate.js",
             "packages/dogfood-swarm/lib/case-file/handoff.js",
-            "packages/findings/lib/atomic-write.js"
+            "packages/shared/atomic-write.js"
           ],
           "packages": [
             {
               "manifest": "packages/dogfood-swarm/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/findings"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             }
           ],
           "path": "packages/dogfood-swarm/commands/adjudicate.js",
@@ -11199,7 +11217,7 @@
                   "line": 66,
                   "name": "atomicWriteFileSync",
                   "target": {
-                    "file": "packages/findings/lib/atomic-write.js"
+                    "file": "packages/shared/atomic-write.js"
                   }
                 }
               ],
@@ -12329,7 +12347,7 @@
               "line": 1036
             }
           ],
-          "hash": "d34c148b2010f39771dcf7f27c98822966950affef29329063d3f2c02ceab0c2",
+          "hash": "7aa687c9a041d6914b704dcb266c2a7337dd3eb91cfa4853e793f90cc4b720cf",
           "importNames": [
             {
               "form": "import",
@@ -12339,8 +12357,8 @@
                   "name": "atomicWriteFileSync"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/findings",
-              "specifier": "@dogfood-lab/findings/lib/atomic-write.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/atomic-write.js",
               "typeOnly": false
             }
           ],
@@ -12364,12 +12382,12 @@
             "packages/dogfood-swarm/lib/state-machine.js",
             "packages/dogfood-swarm/lib/templates.js",
             "packages/dogfood-swarm/lib/worktree.js",
-            "packages/findings/lib/atomic-write.js"
+            "packages/shared/atomic-write.js"
           ],
           "packages": [
             {
               "manifest": "packages/dogfood-swarm/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/findings"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             }
           ],
           "path": "packages/dogfood-swarm/commands/dispatch.js",
@@ -13826,7 +13844,7 @@
               "line": 114
             }
           ],
-          "hash": "7c489b79c70d0a5728974297efebadd06db138ea0b5de61fd6dd75a9ee64fb12",
+          "hash": "99df25c6ab645bdb6a63e189fdb8cf08465500ccc12e65771013af71f4886d73",
           "importNames": [
             {
               "form": "import",
@@ -13836,8 +13854,8 @@
                   "name": "atomicWriteFileSync"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/findings",
-              "specifier": "@dogfood-lab/findings/lib/atomic-write.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/atomic-write.js",
               "typeOnly": false
             }
           ],
@@ -13847,12 +13865,12 @@
             "packages/dogfood-swarm/lib/persist/dogfood-bridge.js",
             "packages/dogfood-swarm/lib/persist/export.js",
             "packages/dogfood-swarm/lib/persist/repoknowledge-bridge.js",
-            "packages/findings/lib/atomic-write.js"
+            "packages/shared/atomic-write.js"
           ],
           "packages": [
             {
               "manifest": "packages/dogfood-swarm/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/findings"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             }
           ],
           "path": "packages/dogfood-swarm/commands/persist.js",
@@ -13884,7 +13902,7 @@
                   "line": 57,
                   "name": "atomicWriteFileSync",
                   "target": {
-                    "file": "packages/findings/lib/atomic-write.js"
+                    "file": "packages/shared/atomic-write.js"
                   }
                 },
                 {
@@ -13898,7 +13916,7 @@
                   "line": 63,
                   "name": "atomicWriteFileSync",
                   "target": {
-                    "file": "packages/findings/lib/atomic-write.js"
+                    "file": "packages/shared/atomic-write.js"
                   }
                 },
                 {
@@ -13912,7 +13930,7 @@
                   "line": 71,
                   "name": "atomicWriteFileSync",
                   "target": {
-                    "file": "packages/findings/lib/atomic-write.js"
+                    "file": "packages/shared/atomic-write.js"
                   }
                 }
               ],
@@ -13967,7 +13985,7 @@
               "line": 63
             }
           ],
-          "hash": "171f02148d48cfcaf1caedfe44808343843e78e772c1163fff5bea5ec6f966bc",
+          "hash": "2561d282b4d66258871c713fd3c6ad33ac0ac27639e3ab19fba1b154650b7434",
           "importNames": [
             {
               "form": "import",
@@ -13977,8 +13995,8 @@
                   "name": "atomicWriteFileSync"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/findings",
-              "specifier": "@dogfood-lab/findings/lib/atomic-write.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/atomic-write.js",
               "typeOnly": false
             }
           ],
@@ -13992,12 +14010,12 @@
             "packages/dogfood-swarm/lib/finding-status.js",
             "packages/dogfood-swarm/lib/log-stage.js",
             "packages/dogfood-swarm/lib/queries/latest-agent-runs.js",
-            "packages/findings/lib/atomic-write.js"
+            "packages/shared/atomic-write.js"
           ],
           "packages": [
             {
               "manifest": "packages/dogfood-swarm/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/findings"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             }
           ],
           "path": "packages/dogfood-swarm/commands/receipt.js",
@@ -14070,7 +14088,7 @@
                   "line": 267,
                   "name": "atomicWriteFileSync",
                   "target": {
-                    "file": "packages/findings/lib/atomic-write.js"
+                    "file": "packages/shared/atomic-write.js"
                   }
                 },
                 {
@@ -14141,7 +14159,7 @@
                   "line": 268,
                   "name": "atomicWriteFileSync",
                   "target": {
-                    "file": "packages/findings/lib/atomic-write.js"
+                    "file": "packages/shared/atomic-write.js"
                   }
                 }
               ],
@@ -14612,7 +14630,7 @@
               "line": 405
             }
           ],
-          "hash": "c35b112098a2a3b0040e885d5554391ae663d555f10fcdda99762f0e22c14c3d",
+          "hash": "8808188d326fe268ad1654f9811a5c8e037ba50a436d09d8dbb4c87b2bd80ad9",
           "importNames": [
             {
               "form": "import",
@@ -14622,8 +14640,8 @@
                   "name": "atomicWriteFileSync"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/findings",
-              "specifier": "@dogfood-lab/findings/lib/atomic-write.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/atomic-write.js",
               "typeOnly": false
             }
           ],
@@ -14643,12 +14661,12 @@
             "packages/dogfood-swarm/lib/templates.js",
             "packages/dogfood-swarm/lib/wave-state-machine.js",
             "packages/dogfood-swarm/lib/worktree.js",
-            "packages/findings/lib/atomic-write.js"
+            "packages/shared/atomic-write.js"
           ],
           "packages": [
             {
               "manifest": "packages/dogfood-swarm/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/findings"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             }
           ],
           "path": "packages/dogfood-swarm/commands/resume.js",
@@ -15453,7 +15471,7 @@
               "line": 533
             }
           ],
-          "hash": "695395c2b4e53c8b353b31ca95fd27caf9bebfeb9abd41c65182f094b3dad8c7",
+          "hash": "f34385937a93418a02b27e7cfc24ff1be50c6b74ed42f604bc08d03a8b6835d3",
           "importNames": [
             {
               "form": "import",
@@ -15463,8 +15481,8 @@
                   "name": "atomicWriteFileSync"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/findings",
-              "specifier": "@dogfood-lab/findings/lib/atomic-write.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/atomic-write.js",
               "typeOnly": false
             }
           ],
@@ -15474,12 +15492,12 @@
             "packages/dogfood-swarm/db/connection.js",
             "packages/dogfood-swarm/lib/roadmap/compiler.js",
             "packages/dogfood-swarm/lib/roadmap/drain.js",
-            "packages/findings/lib/atomic-write.js"
+            "packages/shared/atomic-write.js"
           ],
           "packages": [
             {
               "manifest": "packages/dogfood-swarm/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/findings"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             }
           ],
           "path": "packages/dogfood-swarm/commands/roadmap.js",
@@ -15614,7 +15632,7 @@
                   "line": 449,
                   "name": "atomicWriteFileSync",
                   "target": {
-                    "file": "packages/findings/lib/atomic-write.js"
+                    "file": "packages/shared/atomic-write.js"
                   }
                 }
               ],
@@ -16135,7 +16153,7 @@
               "line": 115
             }
           ],
-          "hash": "c704aa7f8c186e6c881a12139ee4ba251b0698a2e5ac048cba2ef377898db16c",
+          "hash": "76ab98745a798783b4c5743bed395be2639f7e56f1f4bc19d76161f714ce0319",
           "importNames": [
             {
               "form": "import",
@@ -16145,8 +16163,8 @@
                   "name": "atomicWriteFileSync"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/findings",
-              "specifier": "@dogfood-lab/findings/lib/atomic-write.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/atomic-write.js",
               "typeOnly": false
             }
           ],
@@ -16156,12 +16174,12 @@
             "packages/dogfood-swarm/lib/findings-render.js",
             "packages/dogfood-swarm/lib/log-stage.js",
             "packages/dogfood-swarm/lib/verify-classifier-v2.js",
-            "packages/findings/lib/atomic-write.js"
+            "packages/shared/atomic-write.js"
           ],
           "packages": [
             {
               "manifest": "packages/dogfood-swarm/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/findings"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             }
           ],
           "path": "packages/dogfood-swarm/commands/verify-approved.js",
@@ -16220,7 +16238,7 @@
                   "line": 161,
                   "name": "atomicWriteFileSync",
                   "target": {
-                    "file": "packages/findings/lib/atomic-write.js"
+                    "file": "packages/shared/atomic-write.js"
                   }
                 },
                 {
@@ -16263,7 +16281,7 @@
               "line": 177
             }
           ],
-          "hash": "2a13afca9ba3b48cae4ea46238ed24013f19d2dbe0f7996a6ff3f6d4f2141ae1",
+          "hash": "eeec985dc56a417027c70e2c8bb9352b94cfaa33aeb3cba9edf1fb661fe0ea04",
           "importNames": [
             {
               "form": "import",
@@ -16273,8 +16291,8 @@
                   "name": "atomicWriteFileSync"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/findings",
-              "specifier": "@dogfood-lab/findings/lib/atomic-write.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/atomic-write.js",
               "typeOnly": false
             }
           ],
@@ -16286,12 +16304,12 @@
             "packages/dogfood-swarm/lib/log-stage.js",
             "packages/dogfood-swarm/lib/verify-classifier-v2.js",
             "packages/dogfood-swarm/lib/verify-fixed.js",
-            "packages/findings/lib/atomic-write.js"
+            "packages/shared/atomic-write.js"
           ],
           "packages": [
             {
               "manifest": "packages/dogfood-swarm/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/findings"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             }
           ],
           "path": "packages/dogfood-swarm/commands/verify-fixed.js",
@@ -16359,7 +16377,7 @@
                   "line": 192,
                   "name": "atomicWriteFileSync",
                   "target": {
-                    "file": "packages/findings/lib/atomic-write.js"
+                    "file": "packages/shared/atomic-write.js"
                   }
                 },
                 {
@@ -16398,7 +16416,7 @@
               "line": 126
             }
           ],
-          "hash": "11840fc6b3bf08c8d24a91be3282013ff8e4c5b3e048a9c97842dd8248ebec26",
+          "hash": "0aaeaf3731f1e37a7e212a3fc9270d1020c58993fcd1b4bd17af84557236df00",
           "importNames": [
             {
               "form": "import",
@@ -16408,8 +16426,8 @@
                   "name": "atomicWriteFileSync"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/findings",
-              "specifier": "@dogfood-lab/findings/lib/atomic-write.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/atomic-write.js",
               "typeOnly": false
             }
           ],
@@ -16419,12 +16437,12 @@
             "packages/dogfood-swarm/lib/findings-render.js",
             "packages/dogfood-swarm/lib/log-stage.js",
             "packages/dogfood-swarm/lib/verify-classifier-v2.js",
-            "packages/findings/lib/atomic-write.js"
+            "packages/shared/atomic-write.js"
           ],
           "packages": [
             {
               "manifest": "packages/dogfood-swarm/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/findings"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             }
           ],
           "path": "packages/dogfood-swarm/commands/verify-recurring.js",
@@ -16483,7 +16501,7 @@
                   "line": 165,
                   "name": "atomicWriteFileSync",
                   "target": {
-                    "file": "packages/findings/lib/atomic-write.js"
+                    "file": "packages/shared/atomic-write.js"
                   }
                 },
                 {
@@ -16522,7 +16540,7 @@
               "line": 81
             }
           ],
-          "hash": "4284416ea74f98f72c07f8ba6c3f975c3d757cc0cfe988473de2d8e6eb93b39f",
+          "hash": "cb79566a63b787cdc32c226d26bd0b3c231940d3af4c88b198d4c66bd57c4a4b",
           "importNames": [
             {
               "form": "import",
@@ -16532,8 +16550,8 @@
                   "name": "atomicWriteFileSync"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/findings",
-              "specifier": "@dogfood-lab/findings/lib/atomic-write.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/atomic-write.js",
               "typeOnly": false
             }
           ],
@@ -16543,12 +16561,12 @@
             "packages/dogfood-swarm/lib/findings-render.js",
             "packages/dogfood-swarm/lib/log-stage.js",
             "packages/dogfood-swarm/lib/verify-classifier-v2.js",
-            "packages/findings/lib/atomic-write.js"
+            "packages/shared/atomic-write.js"
           ],
           "packages": [
             {
               "manifest": "packages/dogfood-swarm/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/findings"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             }
           ],
           "path": "packages/dogfood-swarm/commands/verify-unverified.js",
@@ -16607,7 +16625,7 @@
                   "line": 118,
                   "name": "atomicWriteFileSync",
                   "target": {
-                    "file": "packages/findings/lib/atomic-write.js"
+                    "file": "packages/shared/atomic-write.js"
                   }
                 },
                 {
@@ -20984,40 +21002,38 @@
           "testFramework": "node --test"
         },
         {
-          "exports": [
-            "formatHumanBanner",
-            "logStage",
-            "shouldEmitHuman"
-          ],
-          "failurePaths": [
+          "hash": "9707b4d59af9a3665f4d1f0ec374410a4fa15c61aab062d5f15616a2f519eec9",
+          "importNames": [
             {
-              "in": "logStage",
-              "kind": "catch",
-              "line": 76
-            },
-            {
-              "in": "logStage",
-              "kind": "catch",
-              "line": 94
-            },
-            {
-              "in": "logStage",
-              "kind": "catch",
-              "line": 110
-            },
-            {
-              "in": "logStage",
-              "kind": "catch",
-              "line": 129
-            },
-            {
-              "in": "logStage",
-              "kind": "catch",
-              "line": 140
+              "form": "reexport",
+              "line": 5,
+              "names": [
+                {
+                  "name": "logStage"
+                },
+                {
+                  "name": "shouldEmitHuman"
+                },
+                {
+                  "name": "formatHumanBanner"
+                }
+              ],
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/log-stage.js",
+              "typeOnly": false
             }
           ],
-          "hash": "7f30156f853a2a0f7f42317d9c2246559137dd9e90194f4463131bc3a23e1db7",
-          "path": "packages/dogfood-swarm/lib/log-stage.js"
+          "importsFiles": [
+            "packages/shared/log-stage.js"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/dogfood-swarm/package.json",
+              "purl": "pkg:npm/%40dogfood-lab/shared"
+            }
+          ],
+          "path": "packages/dogfood-swarm/lib/log-stage.js",
+          "reexportsOnly": true
         },
         {
           "hash": "cd915f6b8611c26c6aa54873169b3d0de6fc6e5d0d563f005ee24a827de99113",
@@ -21479,7 +21495,7 @@
               "line": 216
             }
           ],
-          "hash": "504c08ae0fb9b95e84dfc632530c78c79b6a803cd73acf3f2c8f1d32cfa9b4a0",
+          "hash": "e9850deb3f219c46caf1a7a07b7533eba0eb486fd975b9bd4b372b4558ceaec1",
           "importNames": [
             {
               "form": "import",
@@ -21489,14 +21505,14 @@
                   "name": "atomicWriteFileSync"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/findings",
-              "specifier": "@dogfood-lab/findings/lib/atomic-write.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/atomic-write.js",
               "typeOnly": false
             }
           ],
           "importOrder": [
             "packages/dogfood-swarm/lib/bounded-json-read.js",
-            "packages/findings/lib/atomic-write.js",
+            "packages/shared/atomic-write.js",
             "packages/dogfood-swarm/db/connection.js",
             "packages/dogfood-swarm/lib/roadmap/compile.js",
             "packages/dogfood-swarm/lib/roadmap/artifacts.js"
@@ -21506,12 +21522,12 @@
             "packages/dogfood-swarm/lib/bounded-json-read.js",
             "packages/dogfood-swarm/lib/roadmap/artifacts.js",
             "packages/dogfood-swarm/lib/roadmap/compile.js",
-            "packages/findings/lib/atomic-write.js"
+            "packages/shared/atomic-write.js"
           ],
           "packages": [
             {
               "manifest": "packages/dogfood-swarm/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/findings"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             }
           ],
           "path": "packages/dogfood-swarm/lib/roadmap/compiler.js"
@@ -22458,7 +22474,7 @@
               "line": 739
             }
           ],
-          "hash": "582568c931765aa95f719bbb36b63906c1bede0d47db5fbb1577365f45dfe54b",
+          "hash": "295821d658fd53ddb36eae72f04f685ffe9fb4c1000c5942c99e7b5f790e5c9c",
           "importNames": [
             {
               "form": "import",
@@ -22468,25 +22484,25 @@
                   "name": "atomicWriteFileSync"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/findings",
-              "specifier": "@dogfood-lab/findings/lib/atomic-write.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/atomic-write.js",
               "typeOnly": false
             }
           ],
           "importOrder": [
-            "packages/findings/lib/atomic-write.js",
+            "packages/shared/atomic-write.js",
             "packages/dogfood-swarm/lib/log-stage.js",
             "packages/dogfood-swarm/lib/workspace-links.js"
           ],
           "importsFiles": [
             "packages/dogfood-swarm/lib/log-stage.js",
             "packages/dogfood-swarm/lib/workspace-links.js",
-            "packages/findings/lib/atomic-write.js"
+            "packages/shared/atomic-write.js"
           ],
           "packages": [
             {
               "manifest": "packages/dogfood-swarm/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/findings"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             }
           ],
           "path": "packages/dogfood-swarm/lib/worktree.js"
@@ -22701,7 +22717,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "2b1da1baf50830ebf8d51b79df80a302dd7fe1304bacfef0f92da2014b37703c",
+          "hash": "66b3b7c36433a79e0145efb7e3a86ab1b55bdd75ac989fab9d2f442afe591818",
           "path": "packages/dogfood-swarm/package.json"
         },
         {
@@ -22847,7 +22863,7 @@
               "line": 379
             }
           ],
-          "hash": "dd38d79d1e8b4bd7602e6177708578ed61ff20e764a12f054af1e0b7a2065fee",
+          "hash": "90fb15e4d8a0331ec92bab4a2ad256782e5292d2d1ce58103f2de3aee0ab1267",
           "importNames": [
             {
               "form": "import",
@@ -22869,29 +22885,29 @@
                   "name": "atomicWriteFileSync"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/findings",
-              "specifier": "@dogfood-lab/findings/lib/atomic-write.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/atomic-write.js",
               "typeOnly": false
             }
           ],
           "importOrder": [
             "packages/report/build-submission.js",
-            "packages/findings/lib/atomic-write.js",
+            "packages/shared/atomic-write.js",
             "packages/dogfood-swarm/lib/bounded-json-read.js"
           ],
           "importsFiles": [
             "packages/dogfood-swarm/lib/bounded-json-read.js",
-            "packages/findings/lib/atomic-write.js",
-            "packages/report/build-submission.js"
+            "packages/report/build-submission.js",
+            "packages/shared/atomic-write.js"
           ],
           "packages": [
             {
               "manifest": "packages/dogfood-swarm/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/findings"
+              "purl": "pkg:npm/%40dogfood-lab/report"
             },
             {
               "manifest": "packages/dogfood-swarm/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/report"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             }
           ],
           "path": "packages/dogfood-swarm/persist-results.js"
@@ -23989,7 +24005,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "2dff6c74c2e8dac088ac608f5d37c7262f0e7dcaa6c27685dc498726cab8178b",
+          "hash": "39697b81a52b362ee5476c6e63b1c5f395f850fc66f4a4e7e1cf4d7729dfc035",
           "importOrder": [
             "packages/dogfood-swarm/lib/validate-agent-output.js",
             "packages/dogfood-swarm/lib/output-schema.js",
@@ -24413,7 +24429,7 @@
         "node --test",
         "vitest"
       ],
-      "testedBy": 316,
+      "testedBy": 272,
       "unresolvedNamed": [
         {
           "path": "packages/dogfood-swarm/clean-claims.test.js",
@@ -24716,7 +24732,7 @@
                       "line": 51,
                       "name": "isUnsafeSegment",
                       "target": {
-                        "file": "packages/ingest/lib/unsafe-segment.js"
+                        "file": "packages/shared/unsafe-segment.js"
                       }
                     },
                     {
@@ -25103,7 +25119,7 @@
               "line": 253
             }
           ],
-          "hash": "4f0c7ee3b72b5525e1ce54d2011d6f21bc2f579dbda97caf0f067446d9d8e77e",
+          "hash": "e676072d4fe0b05bd41d96ce3caca9013e564a6c6228ead69a134d5bbd2c213a",
           "importNames": [
             {
               "form": "import",
@@ -25113,19 +25129,19 @@
                   "name": "isUnsafeSegment"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/ingest",
-              "specifier": "@dogfood-lab/ingest/lib/unsafe-segment.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/unsafe-segment.js",
               "typeOnly": false
             }
           ],
           "importsFiles": [
             "packages/findings/lib/safe-yaml-load.js",
-            "packages/ingest/lib/unsafe-segment.js"
+            "packages/shared/unsafe-segment.js"
           ],
           "packages": [
             {
               "manifest": "packages/findings/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/ingest"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             }
           ],
           "path": "packages/findings/derive/load-records.js",
@@ -25136,7 +25152,7 @@
                   "line": 51,
                   "name": "isUnsafeSegment",
                   "target": {
-                    "file": "packages/ingest/lib/unsafe-segment.js"
+                    "file": "packages/shared/unsafe-segment.js"
                   },
                   "via": "loadRecordsForRepoWithSkips"
                 },
@@ -25160,7 +25176,7 @@
                   "line": 51,
                   "name": "isUnsafeSegment",
                   "target": {
-                    "file": "packages/ingest/lib/unsafe-segment.js"
+                    "file": "packages/shared/unsafe-segment.js"
                   }
                 },
                 {
@@ -25330,7 +25346,7 @@
               "line": 233
             }
           ],
-          "hash": "d6fb47735f8e8b1af2ca6f5509e112e3b43a77a15e478aa38d015b01ba8446d9",
+          "hash": "0b40e446b38e186c5aa91c050499de17d0927a1471841acf8940a24c8cda7d45",
           "importNames": [
             {
               "form": "import",
@@ -25352,25 +25368,25 @@
                   "name": "isUnsafeSegment"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/ingest",
-              "specifier": "@dogfood-lab/ingest/lib/unsafe-segment.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/unsafe-segment.js",
               "typeOnly": false
             }
           ],
           "importOrder": [
-            "packages/ingest/lib/unsafe-segment.js",
+            "packages/shared/unsafe-segment.js",
             "packages/findings/lib/atomic-write.js",
             "packages/findings/validate.js"
           ],
           "importsFiles": [
             "packages/findings/lib/atomic-write.js",
             "packages/findings/validate.js",
-            "packages/ingest/lib/unsafe-segment.js"
+            "packages/shared/unsafe-segment.js"
           ],
           "packages": [
             {
               "manifest": "packages/findings/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/ingest"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             },
             {
               "manifest": "packages/findings/package.json",
@@ -25537,50 +25553,32 @@
           "reexportsOnly": true
         },
         {
-          "entry": "atomicWriteFileSync",
-          "entryRule": 4,
-          "exports": [
-            "atomicWriteFileSync"
-          ],
-          "failurePaths": [
+          "hash": "f2e47b00e375834b302ffa08b50b0ae667bfbc984b399442953b8d969c9c16da",
+          "importNames": [
             {
-              "in": "atomicWriteFileSync",
-              "kind": "catch",
-              "line": 42
-            },
-            {
-              "in": "atomicWriteFileSync",
-              "kind": "catch",
-              "line": 43
-            },
-            {
-              "in": "atomicWriteFileSync",
-              "kind": "throw",
-              "line": 44
-            }
-          ],
-          "hash": "aa511bd41b5d9389b97662e4a41f87dcb2cedca3595bcddd8ed06ef141acd57d",
-          "importsFiles": [
-            "packages/findings/lib/rename-with-retry.js"
-          ],
-          "path": "packages/findings/lib/atomic-write.js",
-          "sequences": [
-            {
-              "calls": [
+              "form": "reexport",
+              "line": 5,
+              "names": [
                 {
-                  "line": 41,
-                  "name": "renameWithRetry",
-                  "target": {
-                    "file": "packages/findings/lib/rename-with-retry.js"
-                  }
+                  "name": "atomicWriteFileSync"
                 }
               ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "atomicWriteFileSync"
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/atomic-write.js",
+              "typeOnly": false
             }
-          ]
+          ],
+          "importsFiles": [
+            "packages/shared/atomic-write.js"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/findings/package.json",
+              "purl": "pkg:npm/%40dogfood-lab/shared"
+            }
+          ],
+          "path": "packages/findings/lib/atomic-write.js",
+          "reexportsOnly": true
         },
         {
           "hash": "b609879d0cd37dd54ddacf5fb87fc5b2038c323e3f35f2245232f803f6cd1361",
@@ -25620,9 +25618,12 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "e66140995a965baa32559b23c327b465fd3fb91d47d55111701d71e7c17fa805",
+          "hash": "e560b3526257bd1b370313e042c136bc88d7c89974c75c5e54aea3b8b9075dab",
           "importsFiles": [
             "packages/findings/lib/rename-with-retry.js"
+          ],
+          "names": [
+            "packages/shared/rename-with-retry.js"
           ],
           "path": "packages/findings/lib/d1b-002-findings-sleepsync.test.js",
           "testFramework": "node --test"
@@ -25754,24 +25755,35 @@
           "testFramework": "node --test"
         },
         {
-          "exports": [
-            "__testSleepSync",
-            "renameWithRetry"
-          ],
-          "failurePaths": [
+          "hash": "616715afe61873fae0d135b0849dd61955aeda45e827be168f62a88a184e2896",
+          "importNames": [
             {
-              "in": "renameWithRetry",
-              "kind": "catch",
-              "line": 83
-            },
-            {
-              "in": "renameWithRetry",
-              "kind": "throw",
-              "line": 84
+              "form": "reexport",
+              "line": 5,
+              "names": [
+                {
+                  "name": "renameWithRetry"
+                },
+                {
+                  "name": "__testSleepSync"
+                }
+              ],
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/rename-with-retry.js",
+              "typeOnly": false
             }
           ],
-          "hash": "d7de9df2646560cf9038afaac27b3d63cbdb2e5d1f6c1ed3c20eecf5b87590d9",
-          "path": "packages/findings/lib/rename-with-retry.js"
+          "importsFiles": [
+            "packages/shared/rename-with-retry.js"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/findings/package.json",
+              "purl": "pkg:npm/%40dogfood-lab/shared"
+            }
+          ],
+          "path": "packages/findings/lib/rename-with-retry.js",
+          "reexportsOnly": true
         },
         {
           "exports": [
@@ -25854,7 +25866,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "20d043c7a3a6a80eb6f3282c4977fcae98daad55fccbd46bc72e20f43777c105",
+          "hash": "ed0a975f4f750d1c8d76ab0ad5cb6415e5df971f57a8697171e20bc8a7d681a7",
           "path": "packages/findings/package.json"
         },
         {
@@ -26362,7 +26374,7 @@
               "line": 319
             }
           ],
-          "hash": "a4995aa8c56ba6436edd5d3b86bbdd8a3dc3f27e7b581115730b14da22e9bf24",
+          "hash": "512973648e25fd6d21b30af48f76fa640db0c044e82a053e5128cb01ce7b0562",
           "importNames": [
             {
               "form": "import",
@@ -26384,13 +26396,13 @@
                   "name": "isUnsafeSegment"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/ingest",
-              "specifier": "@dogfood-lab/ingest/lib/unsafe-segment.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/unsafe-segment.js",
               "typeOnly": false
             }
           ],
           "importOrder": [
-            "packages/ingest/lib/unsafe-segment.js",
+            "packages/shared/unsafe-segment.js",
             "packages/findings/lib/atomic-write.js",
             "packages/findings/lib/safe-yaml-load.js",
             "packages/findings/review/review-artifacts.js",
@@ -26401,12 +26413,12 @@
             "packages/findings/lib/safe-yaml-load.js",
             "packages/findings/review/event-log.js",
             "packages/findings/review/review-artifacts.js",
-            "packages/ingest/lib/unsafe-segment.js"
+            "packages/shared/unsafe-segment.js"
           ],
           "packages": [
             {
               "manifest": "packages/findings/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/ingest"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             },
             {
               "manifest": "packages/findings/package.json",
@@ -26912,16 +26924,16 @@
           "where": [
             "caller"
           ],
-          "writes": 17
+          "writes": 15
         }
       ],
       "outsideReads": 33,
-      "outsideWrites": 17,
+      "outsideWrites": 15,
       "role": "code",
       "testRunners": [
         "node --test"
       ],
-      "testedBy": 145,
+      "testedBy": 72,
       "unresolvedSites": 0
     },
     {
@@ -46848,12 +46860,32 @@
           "path": "indexes/badges/mcp-tool-shop-org--repo-crawler-mcp--mcp-server.json"
         },
         {
+          "hash": "0655666f4b2b879cb9f0bed503206d1305a0e6fcce3caae1efd2d1ea2d2ec6a4",
+          "path": "indexes/badges/mcp-tool-shop-org--sensor-dramaturg--cli.json"
+        },
+        {
+          "hash": "0655666f4b2b879cb9f0bed503206d1305a0e6fcce3caae1efd2d1ea2d2ec6a4",
+          "path": "indexes/badges/mcp-tool-shop-org--sensor-dramaturg--mcp-server.json"
+        },
+        {
           "hash": "fcb18a58547a6d5764e7f1fb2268f6b00bfcc5a07eab7aefe8cf6bbd6cfeef97",
           "path": "indexes/badges/mcp-tool-shop-org--shipcheck--cli.json"
         },
         {
           "hash": "fcb18a58547a6d5764e7f1fb2268f6b00bfcc5a07eab7aefe8cf6bbd6cfeef97",
           "path": "indexes/badges/mcp-tool-shop-org--site-theme--npm-package.json"
+        },
+        {
+          "hash": "0655666f4b2b879cb9f0bed503206d1305a0e6fcce3caae1efd2d1ea2d2ec6a4",
+          "path": "indexes/badges/mcp-tool-shop-org--storyboard-os--cli.json"
+        },
+        {
+          "hash": "0655666f4b2b879cb9f0bed503206d1305a0e6fcce3caae1efd2d1ea2d2ec6a4",
+          "path": "indexes/badges/mcp-tool-shop-org--storyboard-os--mcp-server.json"
+        },
+        {
+          "hash": "0655666f4b2b879cb9f0bed503206d1305a0e6fcce3caae1efd2d1ea2d2ec6a4",
+          "path": "indexes/badges/mcp-tool-shop-org--storyboard-os--web.json"
         },
         {
           "hash": "fcb18a58547a6d5764e7f1fb2268f6b00bfcc5a07eab7aefe8cf6bbd6cfeef97",
@@ -46876,19 +46908,19 @@
           "path": "indexes/failing.json"
         },
         {
-          "hash": "eaf77e99a53e06dcabd5a90d5e9217c859fd94a56d2f614a2eb68bee88edfe54",
+          "hash": "84c924235d0095fce54a7ea6dfb80321b06025e27c3483e25d5dfb49a9f1a3e1",
           "path": "indexes/integrity/chain.jsonl"
         },
         {
-          "hash": "e3351175c0cf0c6c93a48942016e1ebfc608fd50b91d4de3acbf89cd8d598fe9",
+          "hash": "4f6dbaa779a7c3d8aa9b3da93c587fde675363df5d1d8cad466bf26f664e660d",
           "path": "indexes/latest-by-repo.json"
         },
         {
-          "hash": "f8c1bfb7d686642e98155a079aaa4971e8f38c1dac76aace5055ec06b0f10587",
+          "hash": "62e739d4663f4d3a71e8b9450e4c55da2acc6023fd6ac7ccce452f06b1ba68c9",
           "path": "indexes/stale.json"
         },
         {
-          "hash": "92eecfa47a04fb6104b91a8e9abef076216c15577718c65351acc7c6e293ec7b",
+          "hash": "151e07901833395c00c491e9ea29e117f200fc61e679c347980170fa947e8335",
           "path": "indexes/trends.json"
         }
       ],
@@ -47953,11 +47985,35 @@
           "path": "packages/ingest/lib/sleep-sync.js"
         },
         {
-          "exports": [
-            "isUnsafeSegment"
+          "hash": "84b7116264dcaf115e417999cb1c0dbaac019826d47889be9700c5819037990c",
+          "importNames": [
+            {
+              "form": "reexport",
+              "line": 5,
+              "names": [
+                {
+                  "name": "UNSAFE_SEGMENT"
+                },
+                {
+                  "name": "isUnsafeSegment"
+                }
+              ],
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/unsafe-segment.js",
+              "typeOnly": false
+            }
           ],
-          "hash": "73947b7bbbec235bd76a21af98d31cd79775fdaf3bd0a3a7919c37a5d503d9dc",
-          "path": "packages/ingest/lib/unsafe-segment.js"
+          "importsFiles": [
+            "packages/shared/unsafe-segment.js"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/ingest/package.json",
+              "purl": "pkg:npm/%40dogfood-lab/shared"
+            }
+          ],
+          "path": "packages/ingest/lib/unsafe-segment.js",
+          "reexportsOnly": true
         },
         {
           "entry": "loadRepoPolicy",
@@ -48036,7 +48092,7 @@
               "line": 565
             }
           ],
-          "hash": "9dc514a269b250407ef0e083bf3ab98040dcaaf76645f8b477d513c69bea9d5e",
+          "hash": "2ab6e74409da5b496a7b288674c6ccd063b4f94b4d3477dd7f40a1e7b2778163",
           "importNames": [
             {
               "form": "import",
@@ -48070,24 +48126,24 @@
                   "name": "logStage"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/dogfood-swarm",
-              "specifier": "@dogfood-lab/dogfood-swarm/lib/log-stage.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/log-stage.js",
               "typeOnly": false
             }
           ],
           "importsFiles": [
-            "packages/dogfood-swarm/lib/log-stage.js",
             "packages/ingest/lib/unsafe-segment.js",
-            "packages/schemas/src/index.ts"
+            "packages/schemas/src/index.ts",
+            "packages/shared/log-stage.js"
           ],
           "packages": [
             {
               "manifest": "packages/ingest/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/dogfood-swarm"
+              "purl": "pkg:npm/%40dogfood-lab/schemas"
             },
             {
               "manifest": "packages/ingest/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/schemas"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             },
             {
               "manifest": "packages/ingest/package.json",
@@ -48102,7 +48158,7 @@
                   "line": 47,
                   "name": "logStage",
                   "target": {
-                    "file": "packages/dogfood-swarm/lib/log-stage.js"
+                    "file": "packages/shared/log-stage.js"
                   }
                 }
               ],
@@ -48139,7 +48195,7 @@
                   "line": 47,
                   "name": "logStage",
                   "target": {
-                    "file": "packages/dogfood-swarm/lib/log-stage.js"
+                    "file": "packages/shared/log-stage.js"
                   },
                   "via": "logStage"
                 },
@@ -48192,7 +48248,7 @@
           ]
         },
         {
-          "hash": "166fc185077372fb8c5d92044b889c73f918741894f5fc87842ef34bc6cb8613",
+          "hash": "22d8787a4ec6659714412e2aa80fdec47522c65ad2ed188fcb3044f75fc97bbb",
           "path": "packages/ingest/package.json"
         },
         {
@@ -48561,7 +48617,7 @@
               "line": 733
             }
           ],
-          "hash": "5a4b613f2eb80e3bab394cf6c0b7b6f7e42033e03e5a399b53b2ed434e0713c4",
+          "hash": "e184d51fd842457c9e03e90e10b05f9e4a4fbe8d13bd3ae1b933b05bdd7b39ee",
           "importNames": [
             {
               "form": "import",
@@ -48571,19 +48627,19 @@
                   "name": "logStage"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/dogfood-swarm",
-              "specifier": "@dogfood-lab/dogfood-swarm/lib/log-stage.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/log-stage.js",
               "typeOnly": false
             }
           ],
           "importsFiles": [
-            "packages/dogfood-swarm/lib/log-stage.js",
-            "packages/ingest/lib/atomic-write.js"
+            "packages/ingest/lib/atomic-write.js",
+            "packages/shared/log-stage.js"
           ],
           "packages": [
             {
               "manifest": "packages/ingest/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/dogfood-swarm"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             }
           ],
           "path": "packages/ingest/rebuild-indexes.js",
@@ -48594,7 +48650,7 @@
                   "line": 91,
                   "name": "logStage",
                   "target": {
-                    "file": "packages/dogfood-swarm/lib/log-stage.js"
+                    "file": "packages/shared/log-stage.js"
                   }
                 }
               ],
@@ -48609,7 +48665,7 @@
                   "line": 91,
                   "name": "logStage",
                   "target": {
-                    "file": "packages/dogfood-swarm/lib/log-stage.js"
+                    "file": "packages/shared/log-stage.js"
                   },
                   "via": "logStage"
                 }
@@ -48625,7 +48681,7 @@
                   "line": 91,
                   "name": "logStage",
                   "target": {
-                    "file": "packages/dogfood-swarm/lib/log-stage.js"
+                    "file": "packages/shared/log-stage.js"
                   },
                   "via": "logStage"
                 },
@@ -48686,7 +48742,7 @@
                   "line": 91,
                   "name": "logStage",
                   "target": {
-                    "file": "packages/dogfood-swarm/lib/log-stage.js"
+                    "file": "packages/shared/log-stage.js"
                   },
                   "via": "logStage"
                 }
@@ -48764,7 +48820,7 @@
               "line": 1414
             }
           ],
-          "hash": "91cbf6e6f6fb7812ac4270996f77ba7c3d052d6bbd56d3c95ada2e57093c3b0a",
+          "hash": "332a96416dec357b7751b6c7767f90735dae903c17af487559fd9478915e5635",
           "importNames": [
             {
               "form": "import",
@@ -48801,26 +48857,26 @@
                   "name": "logStage"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/dogfood-swarm",
-              "specifier": "@dogfood-lab/dogfood-swarm/lib/log-stage.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/log-stage.js",
               "typeOnly": false
             }
           ],
           "importsFiles": [
-            "packages/dogfood-swarm/lib/log-stage.js",
             "packages/ingest/anchor/cli.js",
             "packages/ingest/load-context.js",
             "packages/ingest/persist.js",
             "packages/ingest/rebuild-indexes.js",
             "packages/ingest/validate-record.js",
             "packages/ingest/verify-chain.js",
+            "packages/shared/log-stage.js",
             "packages/verify/index.js",
             "packages/verify/validators/provenance.js"
           ],
           "packages": [
             {
               "manifest": "packages/ingest/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/dogfood-swarm"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             },
             {
               "manifest": "packages/ingest/package.json",
@@ -48881,7 +48937,7 @@
                   "line": 251,
                   "name": "logStage",
                   "target": {
-                    "file": "packages/dogfood-swarm/lib/log-stage.js"
+                    "file": "packages/shared/log-stage.js"
                   }
                 }
               ],
@@ -48896,7 +48952,7 @@
                   "line": 251,
                   "name": "logStage",
                   "target": {
-                    "file": "packages/dogfood-swarm/lib/log-stage.js"
+                    "file": "packages/shared/log-stage.js"
                   },
                   "via": "logStage"
                 },
@@ -48955,7 +49011,7 @@
                       "line": 47,
                       "name": "logStage",
                       "target": {
-                        "file": "packages/dogfood-swarm/lib/log-stage.js"
+                        "file": "packages/shared/log-stage.js"
                       },
                       "via": "logStage"
                     },
@@ -49115,7 +49171,7 @@
                       "line": 91,
                       "name": "logStage",
                       "target": {
-                        "file": "packages/dogfood-swarm/lib/log-stage.js"
+                        "file": "packages/shared/log-stage.js"
                       },
                       "via": "logStage"
                     },
@@ -49162,7 +49218,7 @@
                   "line": 251,
                   "name": "logStage",
                   "target": {
-                    "file": "packages/dogfood-swarm/lib/log-stage.js"
+                    "file": "packages/shared/log-stage.js"
                   },
                   "via": "logStage"
                 },
@@ -49213,7 +49269,7 @@
                   "line": 251,
                   "name": "logStage",
                   "target": {
-                    "file": "packages/dogfood-swarm/lib/log-stage.js"
+                    "file": "packages/shared/log-stage.js"
                   },
                   "via": "logStage"
                 }
@@ -49688,7 +49744,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "349fd1a850f5552349cec9913c96baee07c2d111dbeb3871229a534eab99d86b",
+          "hash": "1157ad360673567fc035eb409c36fe09931cbb68c55d5ec269f7434825f9fa27",
           "importNames": [
             {
               "form": "dynamic",
@@ -49698,13 +49754,13 @@
                   "name": "logStage"
                 }
               ],
-              "purl": "pkg:npm/%40dogfood-lab/dogfood-swarm",
-              "specifier": "@dogfood-lab/dogfood-swarm/lib/log-stage.js",
+              "purl": "pkg:npm/%40dogfood-lab/shared",
+              "specifier": "@dogfood-lab/shared/log-stage.js",
               "typeOnly": false
             }
           ],
           "importsFiles": [
-            "packages/dogfood-swarm/lib/log-stage.js"
+            "packages/shared/log-stage.js"
           ],
           "names": [
             "packages/ingest/run.js"
@@ -49712,14 +49768,14 @@
           "packages": [
             {
               "manifest": "packages/ingest/package.json",
-              "purl": "pkg:npm/%40dogfood-lab/dogfood-swarm"
+              "purl": "pkg:npm/%40dogfood-lab/shared"
             }
           ],
           "path": "packages/ingest/wave22-log-stage-discipline.test.js",
           "testFramework": "node --test"
         },
         {
-          "hash": "8888a7d0a039f687050458caffe6163c38ecf22382db521bd73af88d859c7785",
+          "hash": "63a854bb8df3263bc3a212b7c9a4beba673a48d8645a8d947fc7653c280b966b",
           "importsFiles": [
             "packages/ingest/lib/unsafe-segment.js"
           ],
@@ -49752,7 +49808,7 @@
       "testRunners": [
         "node --test"
       ],
-      "testedBy": 89,
+      "testedBy": 80,
       "unresolvedNamed": [
         {
           "path": "packages/ingest/anchor/post-anchor.js",
@@ -50005,15 +50061,6 @@
                   }
                 },
                 {
-                  "inner": [
-                    {
-                      "line": 41,
-                      "name": "renameWithRetry",
-                      "target": {
-                        "file": "packages/findings/lib/rename-with-retry.js"
-                      }
-                    }
-                  ],
                   "line": 578,
                   "name": "atomicWriteFileSync",
                   "target": {
@@ -50028,15 +50075,6 @@
                   }
                 },
                 {
-                  "inner": [
-                    {
-                      "line": 41,
-                      "name": "renameWithRetry",
-                      "target": {
-                        "file": "packages/findings/lib/rename-with-retry.js"
-                      }
-                    }
-                  ],
                   "line": 598,
                   "name": "atomicWriteFileSync",
                   "target": {
@@ -50960,6 +50998,30 @@
           "path": "records/dogfood-lab/testing-os/2026/12/09/run-00mxfg8cj1-u5fNOKFAz6iWVw.json"
         },
         {
+          "hash": "f9df9b246ed35e9bdc5073d2140123aa3e25010e06634b673d1c4cbc832d8aa9",
+          "path": "records/dogfood-lab/testing-os/2026/12/10/run-00mxi5pmat-Ha0OBtMiJgNEpg.json"
+        },
+        {
+          "hash": "5d62a9d7592fa81d324af00b3b2c9b21de41ba667fba2e2cbebc7d639916131f",
+          "path": "records/dogfood-lab/testing-os/2026/12/10/run-00mxi6hyh1-xn9ZciahpjZwJg.json"
+        },
+        {
+          "hash": "f0324502192265ef8e78bda50b48ffdbe0b3a879b57cde2a0f507e786dd595a0",
+          "path": "records/dogfood-lab/testing-os/2026/12/10/run-00mxi76jea-p_j7sg7fxXx7lQ.json"
+        },
+        {
+          "hash": "457bcafcf69fc78382e5a03583344e74b94dd21be1cee81339962b779943f8b3",
+          "path": "records/dogfood-lab/testing-os/2026/12/11/run-00mxilu68d-m5KV3LryNguX7w.json"
+        },
+        {
+          "hash": "6c8d7dca9161437ee5b1ee2f563581d70a01327e3d0dacc8016838388a56ef37",
+          "path": "records/dogfood-lab/testing-os/2026/12/18/run-00mxt4k22w-0uSfHX8InY3Ygw.json"
+        },
+        {
+          "hash": "a3c4558fd3860106a43eb2d7eec67d39d158587b08988511f26fa4b2ec7d7595",
+          "path": "records/dogfood-lab/testing-os/2026/12/27/run-00my6e8muf-EdOl3t0EAdZFag.json"
+        },
+        {
           "hash": "d80bd628d70f1275786c79da48bfb6da79ef0eb303eceed6fe87960e8c7a308c",
           "path": "records/mcp-tool-shop-org/a11y-demo-site/2026/03/20/run-a11y-demo-site-23329256169-1.json"
         },
@@ -51048,6 +51110,10 @@
           "path": "records/mcp-tool-shop-org/repo-crawler-mcp/2026/03/26/run-repo-crawler-mcp-23571073097-1.json"
         },
         {
+          "hash": "a4d0058383595f91aff966e08e777aae92a234f150db9b79a3e41b122230d497",
+          "path": "records/mcp-tool-shop-org/sensor-dramaturg/2026/12/17/run-00mxs1kcn4-h-TBljzMG-IUWQ.json"
+        },
+        {
           "hash": "54fa534d126d008c04cd73e7e115df99ea4e90e3578e139ed6205d7d5287a988",
           "path": "records/mcp-tool-shop-org/shipcheck/2026/03/19/run-shipcheck-23320088604-1.json"
         },
@@ -51106,6 +51172,10 @@
         {
           "hash": "2385f4f35e4a6a570483a8f22e3ff43ca7f7c1c9dff0163555ab0ace6cae875f",
           "path": "records/mcp-tool-shop-org/site-theme/2026/05/26/run-site-theme-26432147726-1.json"
+        },
+        {
+          "hash": "84354fd1cdc70aab5ece995489bdd65bb7e0f2606d300359d3355ce841b5dd51",
+          "path": "records/mcp-tool-shop-org/storyboard-os/2026/12/17/run-00mxs1js74-jloGmYlB-V2dIw.json"
         },
         {
           "hash": "9269f6f20eb490a28c425e60fe2d40dd9df5a6507c5b044117d40068e3b09ca8",
@@ -51855,7 +51925,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "ad474986dfac82bd8b90f2cbbd88dbdcce85bc4e73ea97ed80f4853fc7b2e36e",
+          "hash": "00812908cd95a0e5c790d703210295e9cdb4589662ff7b75587c9d788c830c81",
           "path": "packages/report/package.json"
         },
         {
@@ -52187,7 +52257,7 @@
           "path": "CHANGELOG.md"
         },
         {
-          "hash": "7c651d7e188c18a75ae901545ec2810b21b551491a20e0d56dc4845ea3683335",
+          "hash": "93f096bc9a86db42e4bee0292a7ef2843c0f6aba3f5bed6032aac4092b8f32ce",
           "path": "CLAUDE.md"
         },
         {
@@ -52251,11 +52321,11 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "43c1f7de06397e02216340736e3769ee4716500274594ad8473a1e9701446e17",
+          "hash": "47a80344b9f84a9f63348227dc44487481ad588825112a27a9d918cd7a9437f5",
           "path": "package-lock.json"
         },
         {
-          "hash": "4040ec5766f1e79e20845fc7cd92256fc1d48d3dc3291a1becdfdf8b8bf8eeb9",
+          "hash": "2362244d9f84249f6f795803e7f4e7279662f6e4c45b0604bb45d6e674352edf",
           "path": "package.json"
         },
         {
@@ -53187,10 +53257,10 @@
       "unresolvedSites": 1
     },
     {
-      "dynamicReads": 11,
-      "dynamicSpawns": 10,
-      "dynamicSpawnsInTests": 7,
-      "dynamicWrites": 2,
+      "dynamicReads": 12,
+      "dynamicSpawns": 12,
+      "dynamicSpawnsInTests": 9,
+      "dynamicWrites": 3,
       "entryPoints": [],
       "externals": 0,
       "files": [
@@ -53437,7 +53507,7 @@
               "line": 545
             }
           ],
-          "hash": "ad9f4942020920a37a9de216ae0615ed38a6d94b6369e4bc77f05c95eecbeb08",
+          "hash": "91a950def8f16825909ca0e4471493e178044b1d8ba928d918a37c3830954225",
           "importNames": [
             {
               "form": "import",
@@ -53741,7 +53811,7 @@
                 {
                   "inner": [
                     {
-                      "line": 96,
+                      "line": 98,
                       "name": "withoutGitLocation",
                       "target": {
                         "file": "packages/atlas/core/git-env.js"
@@ -53801,7 +53871,7 @@
                 {
                   "inner": [
                     {
-                      "line": 96,
+                      "line": 98,
                       "name": "withoutGitLocation",
                       "target": {
                         "file": "packages/atlas/core/git-env.js"
@@ -53809,24 +53879,24 @@
                       "via": "unauthenticatedGitEnv"
                     },
                     {
-                      "line": 405,
+                      "line": 410,
                       "name": "divergence",
                       "target": null
                     },
                     {
-                      "line": 412,
+                      "line": 417,
                       "name": "writeArtifactSync",
                       "target": {
                         "file": "packages/atlas/adapter/write.js"
                       }
                     },
                     {
-                      "line": 435,
+                      "line": 440,
                       "name": "history",
                       "target": null
                     },
                     {
-                      "line": 439,
+                      "line": 444,
                       "name": "writeArtifactSync",
                       "target": {
                         "file": "packages/atlas/adapter/write.js"
@@ -53927,7 +53997,7 @@
           ]
         },
         {
-          "hash": "4e70341a15192c78c6c768dd21b76ed5a6b1676b2341a8b8be5625a4ab95fbd1",
+          "hash": "3d3a7dfd0fb97fdf9317552dde391720e957922fae4224f8d53759dd0df90731",
           "importNames": [
             {
               "form": "import",
@@ -54045,7 +54115,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "530f3b4b55c301cc00663e8d9be17c1d1257b7898df0cdef4a7aba9f00adedcc",
+          "hash": "69b577dc60abe4c8119e15bc1b63885890acdaf3f80b57b3f4fd70afad092840",
           "path": "scripts/check-dashboard.test.mjs",
           "testFramework": "node --test"
         },
@@ -54855,6 +54925,59 @@
           "testFramework": "node --test"
         },
         {
+          "entry": "loadWorkspaces",
+          "entryRule": 1,
+          "exports": [
+            "checkWorkspaceGraph",
+            "findProductionCycles",
+            "findUndeclaredImports",
+            "loadWorkspaces",
+            "topoSortPublishable"
+          ],
+          "failurePaths": [
+            {
+              "in": "topoSortPublishable",
+              "kind": "throw",
+              "line": 164
+            },
+            {
+              "kind": "catch",
+              "line": 351
+            }
+          ],
+          "hash": "0153098f0a1ee6d6cc99a8f6a9ef11304bfc7679fa535e0c9bb7f562e5ee8204",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 19,
+              "names": [
+                {
+                  "name": "parse"
+                }
+              ],
+              "purl": "pkg:npm/%40babel/parser",
+              "specifier": "@babel/parser",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40babel/parser"
+            }
+          ],
+          "path": "scripts/check-workspace-graph.mjs",
+          "sequences": []
+        },
+        {
+          "hash": "19b6bee03922d2fb4c4d29aeda5b025cc0c465a8dc7ed7b4f7fd6dada2a28470",
+          "importsFiles": [
+            "scripts/check-workspace-graph.mjs"
+          ],
+          "path": "scripts/check-workspace-graph.test.mjs",
+          "testFramework": "node --test"
+        },
+        {
           "hash": "0a28e7789e325bf7f4f7e06c9c19022ec70dbf89f225b1a41ee820fcecb1c1f4",
           "names": [
             "packages/atlas/cli.js"
@@ -54948,11 +55071,11 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "d181332b1864a2e2fca82c973410d1af511b2ebc9bd1c525a8911d881f3c3510",
+          "hash": "62b7ffb3c38615d4e09aa250d4e63f4e81c6ccc105061130970fdf80fa41ee14",
           "path": "scripts/doc-drift-patterns.json"
         },
         {
-          "hash": "3265f504672b45e0dde888b089d54a0fdf31e8357903981153cbb3f22634bc76",
+          "hash": "978b258ab2b0a50954fe777073b7aaf131f1c1b303154cf134971260fae5e002",
           "importNames": [
             {
               "form": "import",
@@ -55721,7 +55844,10 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "207fcabf76b2c1ff72c5e8822659e6993de2d8a6d184791e280271a44b402eed",
+          "hash": "99995c27f6167a4b2a64d13c868a033a1fe18d2366ff862511fa7f6bf33918e5",
+          "names": [
+            "scripts/check-workspace-graph.mjs"
+          ],
           "path": "scripts/stageC-check-release-resilience.test.mjs",
           "testFramework": "node --test"
         },
@@ -55742,8 +55868,9 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "985128bc196415f912f3378877d84ae0a185815424bf2b915f014faea3443a30",
+          "hash": "fbbfc1a47969969cc83279134ec5e9745ea57df055274de478bb32bd4d67fcbe",
           "names": [
+            "packages/atlas/cli.js",
             "packages/ingest/run.js",
             "packages/portfolio/generate.js"
           ],
@@ -55806,12 +55933,7 @@
             {
               "in": "syncReadme",
               "kind": "throw",
-              "line": 122
-            },
-            {
-              "in": "syncReadme",
-              "kind": "throw",
-              "line": 140
+              "line": 125
             },
             {
               "in": "syncReadme",
@@ -55821,54 +55943,74 @@
             {
               "in": "syncReadme",
               "kind": "throw",
-              "line": 152
+              "line": 146
+            },
+            {
+              "in": "syncReadme",
+              "kind": "throw",
+              "line": 155
             },
             {
               "in": "syncLockfile",
               "kind": "catch",
-              "line": 166
+              "line": 169
             },
             {
               "in": "syncLockfile",
               "kind": "throw",
-              "line": 168
+              "line": 171
             },
             {
               "in": "syncLockfile",
               "kind": "throw",
-              "line": 183
+              "line": 186
             },
             {
               "in": "syncDockerfile",
               "kind": "catch",
-              "line": 207
+              "line": 210
             },
             {
               "in": "syncDockerfile",
               "kind": "throw",
-              "line": 209
+              "line": 212
             },
             {
               "in": "syncDockerfile",
               "kind": "throw",
-              "line": 213
+              "line": 216
             },
             {
               "in": "syncDockerfile",
               "kind": "throw",
-              "line": 217
+              "line": 220
+            },
+            {
+              "in": "syncWorkspaceManifests",
+              "kind": "catch",
+              "line": 236
+            },
+            {
+              "in": "syncWorkspaceManifests",
+              "kind": "throw",
+              "line": 238
+            },
+            {
+              "in": "syncWorkspaceManifests",
+              "kind": "throw",
+              "line": 291
             },
             {
               "kind": "catch",
-              "line": 269
+              "line": 350
             }
           ],
-          "hash": "6a01e2c8b60c52d1ee2ea7b9a0ce3cac2e602046621ee672d793763c2fffb124",
+          "hash": "7b1cb47b25e863acc2da8eabd221a70ec36d208a4ce0c25670f343b8012eb412",
           "path": "scripts/sync-version.mjs",
           "sequences": []
         },
         {
-          "hash": "38d0d6799beb410450891b38732a8b1cc4f6d028317b1736cf3f2a7b510119b6",
+          "hash": "aa8dcf467e67427f1fad11bda324bdf538782fda161c7c3f7dc9d5d49caef2b0",
           "importOrder": [
             "scripts/sync-version.mjs",
             "scripts/check-lockfile-drift.test.mjs"
@@ -55896,7 +56038,7 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 63,
+          "reads": 64,
           "where": [
             "caller"
           ],
@@ -55925,13 +56067,13 @@
           "writes": 4
         }
       ],
-      "outsideReads": 72,
+      "outsideReads": 73,
       "outsideWrites": 10,
       "role": "code",
       "testRunners": [
         "node --test"
       ],
-      "testedBy": 26,
+      "testedBy": 27,
       "unresolvedNamed": [
         {
           "path": "scripts/atlas-render.test.mjs",
@@ -55956,11 +56098,173 @@
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
+      "entryPoints": [
+        "packages/shared/index.js"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
+          "path": "packages/shared/LICENSE"
+        },
+        {
+          "hash": "413f3faa7a739ed92338a4d3ac0a717561b1bb4053986a80da1c457aa02487d7",
+          "path": "packages/shared/README.md"
+        },
+        {
+          "exports": [
+            "atomicWriteFileSync"
+          ],
+          "failurePaths": [
+            {
+              "in": "atomicWriteFileSync",
+              "kind": "catch",
+              "line": 42
+            },
+            {
+              "in": "atomicWriteFileSync",
+              "kind": "catch",
+              "line": 43
+            },
+            {
+              "in": "atomicWriteFileSync",
+              "kind": "throw",
+              "line": 44
+            }
+          ],
+          "hash": "aa511bd41b5d9389b97662e4a41f87dcb2cedca3595bcddd8ed06ef141acd57d",
+          "importsFiles": [
+            "packages/shared/rename-with-retry.js"
+          ],
+          "path": "packages/shared/atomic-write.js"
+        },
+        {
+          "hash": "014e22504b729806ae17f178c85097a5df93b117c8317735b10306806e130001",
+          "importOrder": [
+            "packages/shared/atomic-write.js",
+            "packages/shared/rename-with-retry.js",
+            "packages/shared/unsafe-segment.js",
+            "packages/shared/log-stage.js"
+          ],
+          "importsFiles": [
+            "packages/shared/atomic-write.js",
+            "packages/shared/log-stage.js",
+            "packages/shared/rename-with-retry.js",
+            "packages/shared/unsafe-segment.js"
+          ],
+          "path": "packages/shared/index.js",
+          "reexportsOnly": true
+        },
+        {
+          "exports": [
+            "formatHumanBanner",
+            "logStage",
+            "shouldEmitHuman"
+          ],
+          "failurePaths": [
+            {
+              "in": "logStage",
+              "kind": "catch",
+              "line": 76
+            },
+            {
+              "in": "logStage",
+              "kind": "catch",
+              "line": 94
+            },
+            {
+              "in": "logStage",
+              "kind": "catch",
+              "line": 110
+            },
+            {
+              "in": "logStage",
+              "kind": "catch",
+              "line": 129
+            },
+            {
+              "in": "logStage",
+              "kind": "catch",
+              "line": 140
+            }
+          ],
+          "hash": "7f30156f853a2a0f7f42317d9c2246559137dd9e90194f4463131bc3a23e1db7",
+          "path": "packages/shared/log-stage.js"
+        },
+        {
+          "hash": "adfe142a3751f3a8d10072bef38a0d496c4dd0c3781cb1a784a3a16fbc1c40a1",
+          "path": "packages/shared/package.json"
+        },
+        {
+          "exports": [
+            "__testSleepSync",
+            "renameWithRetry"
+          ],
+          "failurePaths": [
+            {
+              "in": "renameWithRetry",
+              "kind": "catch",
+              "line": 83
+            },
+            {
+              "in": "renameWithRetry",
+              "kind": "throw",
+              "line": 84
+            }
+          ],
+          "hash": "d7de9df2646560cf9038afaac27b3d63cbdb2e5d1f6c1ed3c20eecf5b87590d9",
+          "path": "packages/shared/rename-with-retry.js"
+        },
+        {
+          "hash": "fa6a01f24cd3b0c0240879e801a02afc80bb2353161199b64c00c5fea246db3e",
+          "importsFiles": [
+            "packages/shared/index.js",
+            "packages/shared/rename-with-retry.js"
+          ],
+          "path": "packages/shared/shared.test.js",
+          "testFramework": "node --test"
+        },
+        {
+          "exports": [
+            "isUnsafeSegment"
+          ],
+          "hash": "73947b7bbbec235bd76a21af98d31cd79775fdaf3bd0a3a7919c37a5d503d9dc",
+          "path": "packages/shared/unsafe-segment.js"
+        }
+      ],
+      "globs": [
+        "packages/shared/**"
+      ],
+      "importConfidence": "full",
+      "name": "shared",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 0,
+          "where": [
+            "caller"
+          ],
+          "writes": 2
+        }
+      ],
+      "outsideWrites": 2,
+      "role": "code",
+      "testRunners": [
+        "node --test"
+      ],
+      "testedBy": 134,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
       "entryPoints": [],
       "externals": 0,
       "files": [
         {
-          "hash": "ea5dd16839f431b40f89fba4fd3bd5a3bc142fc2aa564a492b3bd218e483fd68",
+          "hash": "25e8c469577b79ffde8e03e470c1d35b934a1741b90c0960868b1214c84500dc",
           "importNames": [
             {
               "form": "import",
@@ -56016,11 +56320,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "de2d3892ea0a4fecf9049d816853831ccbfbca2a66f14a1654a42b813a4990b8",
+          "hash": "47092b72cc242f9893073efe010ada0abfd85700bebbb450cc6155c0f05092fb",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "f7968855b3d15b948184641249d15373b5b989f11f652557d08adb2d11b48bfe",
+          "hash": "08b047280353334c204875967b223748b37ce1462999bbff29c3e39e4f91ff84",
           "path": "site/package.json"
         },
         {
@@ -56028,7 +56332,7 @@
           "path": "site/public/atlas/hero.webp"
         },
         {
-          "hash": "e2aadeda819e54f403c99897a58fab958c2316ea3889b2b4d4cdf635d7e467d8",
+          "hash": "4b62b1952ac25e74e75c05a5f586150182249f8212dc5a95bbe4cf3414cc9eec",
           "path": "site/public/atlas/index.html"
         },
         {
@@ -56061,7 +56365,7 @@
           "path": "site/public/atlas/render.js"
         },
         {
-          "hash": "4e701ef5a32cb26c8b857724244f2c94549cbde7ed6c03d63412cd6e32c3520e",
+          "hash": "bbcebf35f2d261ae06b99bfc836748804689a4615d2810cbca8a7a5b03c4895a",
           "path": "site/public/dashboard/index.html"
         },
         {
@@ -56081,13 +56385,37 @@
           "path": "site/public/screenshots/verify-output.svg"
         },
         {
-          "hash": "e39b86bd9d7b9dfc228d8a188bb97800cba9278b157ee96c838ca003156548b3",
+          "hash": "3e0d3049b3a836e67df1d0f6336cd766ea60f69b607d9822d4b3ce23ecb7a308",
           "path": "site/src/components/BaseLayout.astro"
         },
         {
           "hash": "79f5780b57cf0e2a1b3bc816d640cbc66fc7796f0a1cb3cb49aa9afdf470aef5",
           "path": "site/src/components/BaseLayout.test.mjs",
           "testFramework": "node --test"
+        },
+        {
+          "hash": "4a7b60c965c8e1a96f494751e78b4a08b77702dcd029e7c671730414cc371c71",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components/Search.astro",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
+          "path": "site/src/components/Search.astro"
         },
         {
           "hash": "a0c2eff8b178239c64c16ed94e9695b0231ee1a392db9858e61c0976ed7e13d2",
@@ -56188,7 +56516,7 @@
           "path": "site/src/content/docs/handbook/error-codes.md"
         },
         {
-          "hash": "dfd1884c4a50541038f505b94e407bc3b0258baf94a17152189fc2277628d91b",
+          "hash": "5856aa15c0b790f161de2f87e3d403450045cdb65ea65a7ca8cae14fd5d8cd04",
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
@@ -56200,7 +56528,7 @@
           "path": "site/src/content/docs/handbook/intelligence-layer.md"
         },
         {
-          "hash": "057f41f87b45c51b03add0f1163ee5bf3bb601f7fc6d10bee9bc85a894a39a1a",
+          "hash": "649cfac2031b00e9435f7f26ef5226b08dce821e27e6cc715dbb578859c1d93d",
           "path": "site/src/content/docs/handbook/operating-guide.md"
         },
         {
@@ -56228,7 +56556,7 @@
           "path": "site/src/content/docs/handbook/trajectory.md"
         },
         {
-          "hash": "3fa4eb31022a833447463420f2e6fad8b8f67df37b00a4554985812af4977898",
+          "hash": "536816d76148caeb34c8f290d5b04c266aaeb8df17ac9e4b5a96114bc7db47ee",
           "importOrder": [
             "site/src/styles/global.css",
             "site/src/components/BaseLayout.astro",
@@ -56242,7 +56570,8 @@
           "path": "site/src/pages/404.astro"
         },
         {
-          "hash": "501bd7a87abbe1f12c3c362cadbd9756abec33919f1b56cc685e7abc781031b6",
+          "constantOnly": true,
+          "hash": "2e54ce4cfabee3480d17230d78aab73b0e942c8fa7a548293b83b5efc6d91233",
           "importNames": [
             {
               "form": "import",
@@ -56337,7 +56666,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "08d629f71e7da29e9cf512b0c3568e0a74353f382407cd8cb10b247ce9c40628",
+          "hash": "629361620e54499c02e73ff738353fbdf1e764e0875133f46a37057212a9c43f",
           "importNames": [
             {
               "form": "import",
@@ -56362,11 +56691,11 @@
           "path": "site/src/site-config.ts"
         },
         {
-          "hash": "29ee8df91833e694bdba973126b34a6177de4cf01dab6d9ef7d3126e8e2b67fb",
+          "hash": "34a0c991f89bd2ccdde0278d8839569e9f91675b5ffe705864ff2058f85ba2e1",
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "a569761045b7ab3f1ade8035f866585e359991d78917741acdfe8f24987a4fc1",
+          "hash": "8f1a4bb1fc0061627004552ffdba8adb6167e41d2ea43ff05202ca201c3d4c14",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -57551,7 +57880,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "35618f6f8101516c0b3f55d735029b8c175c4b775bff49620d2a12c27c232006",
+          "hash": "91f4a91154e6a5c2d002a0ae75675088f44a4cba7c38de739d1c1bb102075c03",
           "path": "packages/verify/package.json"
         },
         {
@@ -58372,6 +58701,14 @@
           "dir": "",
           "job": "build-and-test",
           "programs": [
+            "npm"
+          ],
+          "step": "4"
+        },
+        {
+          "dir": "",
+          "job": "build-and-test",
+          "programs": [
             "1",
             "cat",
             "echo",
@@ -58395,14 +58732,6 @@
           "programs": [
             "npm"
           ],
-          "step": "6"
-        },
-        {
-          "dir": "",
-          "job": "build-and-test",
-          "programs": [
-            "npm"
-          ],
           "step": "7"
         },
         {
@@ -58417,9 +58746,17 @@
           "dir": "",
           "job": "build-and-test",
           "programs": [
-            "node"
+            "npm"
           ],
           "step": "9"
+        },
+        {
+          "dir": "",
+          "job": "build-and-test",
+          "programs": [
+            "node"
+          ],
+          "step": "10"
         },
         {
           "dir": "",
@@ -58440,7 +58777,7 @@
           "programs": [
             "npm"
           ],
-          "step": "11"
+          "step": "12"
         },
         {
           "dir": "",
@@ -58448,7 +58785,7 @@
           "programs": [
             "npm"
           ],
-          "step": "12"
+          "step": "13"
         },
         {
           "dir": "",
@@ -58645,12 +58982,17 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 78
+          "files": 80
+        },
+        {
+          "boundary": "shared",
+          "depth": 0,
+          "files": 6
         },
         {
           "boundary": "site",
           "depth": 0,
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "verify",
@@ -58813,6 +59155,13 @@
         },
         {
           "by": "packages/atlas/core/walk-modes.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "README.md"
+        },
+        {
+          "by": "packages/atlas/sidecar/map.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true,
@@ -60774,6 +61123,13 @@
         {
           "job": "build-and-test",
           "matched": true,
+          "path": "packages/shared/shared.test.js",
+          "runKind": "executes",
+          "via": "node --test"
+        },
+        {
+          "job": "build-and-test",
+          "matched": true,
           "path": "packages/verify/cli-lint-scenario.test.js",
           "runKind": "executes",
           "via": "node --test"
@@ -60852,13 +61208,6 @@
           "job": "build-and-test",
           "matched": true,
           "path": "packages/verify/f-88fb37ff-reverse-verdict-consistency.test.js",
-          "runKind": "executes",
-          "via": "node --test"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "packages/verify/f-a0a4d806-reasons-fail-floor.test.js",
           "runKind": "executes",
           "via": "node --test"
         },
@@ -61015,12 +61364,6 @@
         {
           "job": "build-and-test",
           "matched": true,
-          "path": "scripts/check-finding-regression-pins.test.mjs",
-          "runKind": "executes"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
           "path": "scripts/check-step-fixtures.test.mjs",
           "runKind": "executes"
         },
@@ -61031,6 +61374,11 @@
           "when": {
             "event": "workflow_dispatch"
           }
+        },
+        {
+          "job": "build-and-test",
+          "path": "scripts/check-workspace-graph.mjs",
+          "runKind": "executes"
         },
         {
           "job": "build-and-test",
@@ -61050,7 +61398,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 804,
+      "runsCount": 807,
       "runsCut": true,
       "secrets": [],
       "sends": {
@@ -61067,11 +61415,11 @@
       "tests": [
         {
           "coverage": true,
-          "files": 55,
+          "files": 56,
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
-          "step": "11",
+          "step": "12",
           "through": [
             "npm run test:scripts"
           ]
@@ -61083,7 +61431,7 @@
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
-          "step": "12",
+          "step": "13",
           "through": [
             "npm test",
             "npm test (packages/atlas)"
@@ -61096,7 +61444,7 @@
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
-          "step": "12",
+          "step": "13",
           "through": [
             "npm test",
             "npm test (packages/dogfood-swarm)"
@@ -61109,7 +61457,7 @@
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
-          "step": "12",
+          "step": "13",
           "through": [
             "npm test",
             "npm test (packages/findings)"
@@ -61122,7 +61470,7 @@
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
-          "step": "12",
+          "step": "13",
           "through": [
             "npm test",
             "npm test (packages/ingest)"
@@ -61135,7 +61483,7 @@
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
-          "step": "12",
+          "step": "13",
           "through": [
             "npm test",
             "npm test (packages/portfolio)"
@@ -61148,7 +61496,7 @@
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
-          "step": "12",
+          "step": "13",
           "through": [
             "npm test",
             "npm test (packages/report)"
@@ -61159,10 +61507,23 @@
           "files": 16,
           "job": "build-and-test",
           "runner": "vitest",
-          "step": "12",
+          "step": "13",
           "through": [
             "npm test",
             "npm test (packages/schemas)"
+          ]
+        },
+        {
+          "coverage": true,
+          "dir": "packages/shared",
+          "files": 1,
+          "job": "build-and-test",
+          "junit": true,
+          "runner": "node --test",
+          "step": "13",
+          "through": [
+            "npm test",
+            "npm test (packages/shared)"
           ]
         },
         {
@@ -61172,7 +61533,7 @@
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
-          "step": "12",
+          "step": "13",
           "through": [
             "npm test",
             "npm test (packages/verify)"
@@ -61424,7 +61785,6 @@
         "indexes/integrity/chain.jsonl",
         "indexes/trends.json",
         "package-lock.json",
-        "policies/repos",
         "records",
         "records/_rejected",
         "reports/dogfood-portfolio.json"
@@ -61433,6 +61793,10 @@
         {
           "job": "ingest",
           "path": "indexes/trends.json"
+        },
+        {
+          "job": "ingest",
+          "path": "reports/dogfood-portfolio.json"
         }
       ],
       "name": "Ingest dogfood submission",
@@ -61462,22 +61826,22 @@
           "files": 2
         },
         {
-          "boundary": "dogfood-swarm",
-          "depth": 1,
-          "enters": {
-            "file": "packages/dogfood-swarm/lib/log-stage.js",
-            "from": "packages/ingest/run.js"
-          },
-          "files": 1
-        },
-        {
           "boundary": "findings",
           "depth": 1,
           "enters": {
             "file": "packages/findings/lib/atomic-write.js",
             "from": "packages/portfolio/generate.js"
           },
-          "files": 2
+          "files": 1
+        },
+        {
+          "boundary": "shared",
+          "depth": 1,
+          "enters": {
+            "file": "packages/shared/log-stage.js",
+            "from": "packages/ingest/run.js"
+          },
+          "files": 4
         },
         {
           "boundary": "verify",
@@ -61644,6 +62008,13 @@
         },
         {
           "by": "packages/atlas/core/walk-modes.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "README.md"
+        },
+        {
+          "by": "packages/atlas/sidecar/map.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true,
@@ -62108,134 +62479,6 @@
           "target": "package-lock.json"
         },
         {
-          "by": "packages/findings/lib/safe-yaml-load.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/findings/lib/safe-yaml-load.js",
-          "call": "statSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/findings/synthesis/apply-recommendation.js",
-          "call": "existsSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/ingest/d2b-005-policy-schema-validation.test.js",
-          "call": "readdirSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/ingest/load-context.js",
-          "call": "existsSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/ingest/load-context.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/portfolio/f-508a5675-freshness-nesting.test.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/portfolio/generate.js",
-          "call": "existsSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/portfolio/generate.js",
-          "call": "literal",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/portfolio/generate.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/portfolio/generate.js",
-          "call": "readdirSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/verify/cli.js",
-          "call": "existsSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/verify/cli.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/verify/cli.js",
-          "call": "statSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/verify/contract-schema-version-gate.test.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/verify/d1b-003-validator-fault-codes.test.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/verify/f-88fb37ff-reverse-verdict-consistency.test.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/verify/f-a0a4d806-reasons-fail-floor.test.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/verify/f-e42e8f80-skip-status-neutral-evidence.test.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/verify/verify.test.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "policies/repos"
-        },
-        {
           "by": "packages/atlas/adapter/explain.test.js",
           "call": "literal",
           "confidence": "ast",
@@ -62692,7 +62935,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 12
+          "files": 13
         }
       ],
       "readers": [],
@@ -62858,11 +63101,24 @@
           "dir": "",
           "job": "publish",
           "programs": [
-            "1",
+            "cat",
+            "cd",
+            "mapfile",
+            "mkdir",
+            "npm",
+            "rm",
+            "sha256sum"
+          ],
+          "step": "Pack publishable tarballs and compute SHA256SUMS"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
             "echo",
             "gh"
           ],
-          "step": "Create GitHub Release"
+          "step": "Create GitHub Release (atomic draft-publish for Immutable Releases)"
         },
         {
           "dir": "",
@@ -62954,6 +63210,7 @@
       ],
       "name": "Release",
       "permissions": [
+        "attestations:write",
         "contents:read",
         "contents:write",
         "id-token:write",
@@ -63012,12 +63269,17 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 78
+          "files": 80
+        },
+        {
+          "boundary": "shared",
+          "depth": 0,
+          "files": 6
         },
         {
           "boundary": "site",
           "depth": 0,
-          "files": 8
+          "files": 9
         },
         {
           "boundary": "verify",
@@ -63180,6 +63442,13 @@
         },
         {
           "by": "packages/atlas/core/walk-modes.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "README.md"
+        },
+        {
+          "by": "packages/atlas/sidecar/map.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true,
@@ -64502,12 +64771,6 @@
         {
           "job": "publish",
           "matched": true,
-          "path": "packages/dogfood-swarm/lib/export-verdict-aborted-sibling-agreement.test.js",
-          "runKind": "executes"
-        },
-        {
-          "job": "publish",
-          "matched": true,
           "path": "packages/findings/advise/advise-json-cli.test.js",
           "runKind": "executes",
           "via": "node --test"
@@ -64921,13 +65184,6 @@
         {
           "job": "publish",
           "matched": true,
-          "path": "packages/ingest/f-0f9e4077-retry-collision-duplicate-rejection.test.js",
-          "runKind": "executes",
-          "via": "node --test"
-        },
-        {
-          "job": "publish",
-          "matched": true,
           "path": "packages/portfolio/f-418f507c-unknown-arg-rejection.test.js",
           "runKind": "executes",
           "via": "node --test"
@@ -65136,6 +65392,13 @@
           "path": "packages/schemas/test/",
           "runKind": "executes",
           "via": "vitest"
+        },
+        {
+          "job": "publish",
+          "matched": true,
+          "path": "packages/shared/shared.test.js",
+          "runKind": "executes",
+          "via": "node --test"
         },
         {
           "job": "publish",
@@ -65373,6 +65636,11 @@
         },
         {
           "job": "publish",
+          "path": "scripts/check-workspace-graph.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "publish",
           "path": "scripts/lib/git-test-env.mjs",
           "runKind": "executes"
         },
@@ -65410,12 +65678,16 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 808,
+      "runsCount": 811,
       "runsCut": true,
       "secrets": [
         "GITHUB_TOKEN"
       ],
       "sends": {
+        "assets": [
+          "file:*.tgz",
+          "file:SHA256SUMS"
+        ],
         "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
@@ -65437,7 +65709,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 55,
+          "files": 56,
           "job": "publish",
           "runner": "node --test",
           "step": "Verify (full pre-publish gate)",
@@ -65531,6 +65803,18 @@
           ]
         },
         {
+          "dir": "packages/shared",
+          "files": 1,
+          "job": "publish",
+          "runner": "node --test",
+          "step": "Verify (full pre-publish gate)",
+          "through": [
+            "npm run verify",
+            "npm test",
+            "npm test (packages/shared)"
+          ]
+        },
+        {
           "dir": "packages/verify",
           "files": 42,
           "job": "publish",
@@ -65558,6 +65842,7 @@
         "swarms/control-plane.db"
       ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
         "actions/setup-node",
         "docker/build-push-action",
@@ -65904,6 +66189,13 @@
         },
         {
           "by": "packages/atlas/core/walk-modes.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "README.md"
+        },
+        {
+          "by": "packages/atlas/sidecar/map.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true,
@@ -66272,7 +66564,6 @@
         "indexes",
         "indexes/integrity/anchors",
         "indexes/integrity/chain.jsonl",
-        "policies/repos",
         "records",
         "records/_rejected"
       ],
@@ -66290,15 +66581,6 @@
           "files": 90
         },
         {
-          "boundary": "findings",
-          "depth": 2,
-          "enters": {
-            "file": "packages/findings/lib/atomic-write.js",
-            "from": "packages/dogfood-swarm/commands/adjudicate.js"
-          },
-          "files": 2
-        },
-        {
           "boundary": "ingest",
           "depth": 2,
           "enters": {
@@ -66306,6 +66588,15 @@
             "from": "packages/dogfood-swarm/commands/persist.js"
           },
           "files": 18
+        },
+        {
+          "boundary": "shared",
+          "depth": 2,
+          "enters": {
+            "file": "packages/shared/atomic-write.js",
+            "from": "packages/dogfood-swarm/commands/adjudicate.js"
+          },
+          "files": 4
         },
         {
           "boundary": "report",
@@ -66612,134 +66903,6 @@
           "target": "indexes/integrity/chain.jsonl"
         },
         {
-          "by": "packages/findings/lib/safe-yaml-load.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/findings/lib/safe-yaml-load.js",
-          "call": "statSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/findings/synthesis/apply-recommendation.js",
-          "call": "existsSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/ingest/d2b-005-policy-schema-validation.test.js",
-          "call": "readdirSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/ingest/load-context.js",
-          "call": "existsSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/ingest/load-context.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/portfolio/f-508a5675-freshness-nesting.test.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/portfolio/generate.js",
-          "call": "existsSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/portfolio/generate.js",
-          "call": "literal",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/portfolio/generate.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/portfolio/generate.js",
-          "call": "readdirSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/verify/cli.js",
-          "call": "existsSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/verify/cli.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/verify/cli.js",
-          "call": "statSync",
-          "confidence": "ast",
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/verify/contract-schema-version-gate.test.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/verify/d1b-003-validator-fault-codes.test.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/verify/f-88fb37ff-reverse-verdict-consistency.test.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/verify/f-a0a4d806-reasons-fail-floor.test.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/verify/f-e42e8f80-skip-status-neutral-evidence.test.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "policies/repos"
-        },
-        {
-          "by": "packages/verify/verify.test.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true,
-          "target": "policies/repos"
-        },
-        {
           "by": "packages/atlas/adapter/explain.test.js",
           "call": "literal",
           "confidence": "ast",
@@ -66990,16 +67153,16 @@
         {
           "boundary": "findings",
           "depth": 0,
-          "files": 30
+          "files": 29
         },
         {
-          "boundary": "ingest",
+          "boundary": "shared",
           "depth": 2,
           "enters": {
-            "file": "packages/ingest/lib/unsafe-segment.js",
+            "file": "packages/shared/unsafe-segment.js",
             "from": "packages/findings/derive/load-records.js"
           },
-          "files": 1
+          "files": 3
         },
         {
           "boundary": "schemas",
@@ -67390,11 +67553,6 @@
     },
     {
       "from": "dogfood-swarm",
-      "kind": "file",
-      "to": "findings"
-    },
-    {
-      "from": "dogfood-swarm",
       "kind": "spawns",
       "to": "ingest"
     },
@@ -67409,9 +67567,9 @@
       "to": "schemas"
     },
     {
-      "from": "findings",
+      "from": "dogfood-swarm",
       "kind": "file",
-      "to": "ingest"
+      "to": "shared"
     },
     {
       "from": "findings",
@@ -67421,12 +67579,12 @@
     {
       "from": "findings",
       "kind": "file",
-      "to": "verify"
+      "to": "shared"
     },
     {
-      "from": "ingest",
+      "from": "findings",
       "kind": "file",
-      "to": "dogfood-swarm"
+      "to": "verify"
     },
     {
       "from": "ingest",
@@ -67437,6 +67595,11 @@
       "from": "ingest",
       "kind": "file",
       "to": "schemas"
+    },
+    {
+      "from": "ingest",
+      "kind": "file",
+      "to": "shared"
     },
     {
       "from": "ingest",
@@ -67510,8 +67673,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "77da81e9d48912d51f27f26b1b8b72f08afa423d",
-    "tracked": 4443
+    "commit": "d17141690e8c1d1899d3ac10eda99e2c4b526061",
+    "tracked": 4468
   },
   "landings": [
     {
@@ -67792,6 +67955,12 @@
         },
         {
           "by": "packages/atlas/adapter/page-untracked-outputs.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "packages/atlas/adapter/page.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
@@ -68581,6 +68750,12 @@
         },
         {
           "by": "packages/atlas/core/walk-modes.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "packages/atlas/sidecar/map.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
@@ -75230,6 +75405,18 @@
           "fromTests": true
         },
         {
+          "by": "packages/atlas/adapter/page.test.js",
+          "call": "get",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "packages/atlas/adapter/page.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "packages/atlas/core/doors-conventions.test.js",
           "call": "literal",
           "confidence": "ast",
@@ -75292,6 +75479,21 @@
           "fromTests": true
         },
         {
+          "by": "scripts/check-workspace-graph.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/check-workspace-graph.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/check-workspace-graph.mjs",
+          "call": "readdirSync",
+          "confidence": "ast"
+        },
+        {
           "by": "scripts/git-test-env.test.mjs",
           "call": "readdirSync",
           "confidence": "ast",
@@ -75302,9 +75504,36 @@
           "call": "readdirSync",
           "confidence": "ast",
           "fromTests": true
+        },
+        {
+          "by": "scripts/sync-version.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/sync-version.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/sync-version.mjs",
+          "call": "readdirSync",
+          "confidence": "ast"
         }
       ],
       "target": "packages",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/atlas/adapter/page.test.js",
+          "call": "get",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/alpha",
       "writers": []
     },
     {
@@ -76767,21 +76996,10 @@
           "fromTests": true
         },
         {
-          "by": "packages/ingest/wave22-log-stage-discipline.test.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true
-        },
-        {
           "by": "scripts/check-doc-drift.test.mjs",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
-        },
-        {
-          "by": "scripts/doc-drift-patterns.json",
-          "call": "literal",
-          "confidence": "text"
         },
         {
           "by": "swarms/__schema-fixtures__/valid-audit-with-findings.json",
@@ -77519,11 +77737,6 @@
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
-        },
-        {
-          "by": "scripts/doc-drift-patterns.json",
-          "call": "literal",
-          "confidence": "text"
         }
       ],
       "target": "packages/findings/lib/atomic-write.js",
@@ -77538,18 +77751,6 @@
         }
       ],
       "target": "packages/findings/lib/file-lock.js",
-      "writers": []
-    },
-    {
-      "readers": [
-        {
-          "by": "packages/findings/lib/d1b-002-findings-sleepsync.test.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true
-        }
-      ],
-      "target": "packages/findings/lib/rename-with-retry.js",
       "writers": []
     },
     {
@@ -77983,12 +78184,6 @@
     },
     {
       "readers": [
-        {
-          "by": "packages/ingest/wave28-unsafe-segment-discipline.test.js",
-          "call": "readFileSync",
-          "confidence": "ast",
-          "fromTests": true
-        },
         {
           "by": "packages/portfolio/lib/stageA-seed1-pin-path-posix.test.js",
           "call": "literal",
@@ -78746,6 +78941,81 @@
     {
       "readers": [
         {
+          "by": "scripts/doc-drift-patterns.json",
+          "call": "literal",
+          "confidence": "text"
+        }
+      ],
+      "target": "packages/shared/atomic-write.js",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/ingest/wave22-log-stage-discipline.test.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "scripts/doc-drift-patterns.json",
+          "call": "literal",
+          "confidence": "text"
+        }
+      ],
+      "target": "packages/shared/log-stage.js",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/atlas/adapter/package-facts-map.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "packages/shared/shared.test.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/shared/package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/findings/lib/d1b-002-findings-sleepsync.test.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/shared/rename-with-retry.js",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/ingest/wave28-unsafe-segment-discipline.test.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "scripts/doc-drift-patterns.json",
+          "call": "literal",
+          "confidence": "text"
+        }
+      ],
+      "target": "packages/shared/unsafe-segment.js",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "packages/atlas/core/package-facts.test.js",
           "call": "get",
           "confidence": "ast",
@@ -79421,22 +79691,7 @@
       "target": "policies/repos",
       "writers": [
         {
-          "by": "packages/findings/lib/rename-with-retry.js",
-          "confidence": "ast"
-        },
-        {
           "by": "packages/findings/synthesis/apply-recommendation.js",
-          "confidence": "ast"
-        }
-      ]
-    },
-    {
-      "readers": [],
-      "target": "policies/repos/*",
-      "tracked": false,
-      "writers": [
-        {
-          "by": "packages/findings/lib/atomic-write.js",
           "confidence": "ast"
         }
       ]
@@ -83436,6 +83691,13 @@
       "version": "1.29.0"
     },
     {
+      "name": "@dogfood-lab/shared",
+      "path": "packages/shared/package.json",
+      "role": "member",
+      "roleFrom": "workspaces in package.json",
+      "version": "1.29.0"
+    },
+    {
       "name": "@dogfood-lab/verify",
       "path": "packages/verify/package.json",
       "role": "member",
@@ -84450,15 +84712,34 @@
       "versionFrom": "package-lock.json"
     },
     {
-      "field": "dependencies",
-      "kind": "workspace",
-      "kindFrom": "the lockfile links it from the tree",
-      "manifest": "packages/dogfood-swarm/package.json",
-      "name": "@dogfood-lab/findings",
-      "purl": "pkg:npm/%40dogfood-lab/findings",
-      "range": "^1.2.0",
-      "unknown": "package-lock.json links @dogfood-lab/findings from packages/findings",
-      "version": null
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/atlas/package.json",
+      "name": "@modelcontextprotocol/sdk",
+      "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+      "range": "1.32.1",
+      "version": "1.32.1",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/atlas/package.json",
+      "name": "ajv",
+      "purl": "pkg:npm/ajv",
+      "range": "^8.18.0",
+      "version": "8.20.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/atlas/package.json",
+      "name": "ajv-formats",
+      "purl": "pkg:npm/ajv-formats",
+      "range": "^3.0.1",
+      "version": "3.0.1",
+      "versionFrom": "package-lock.json"
     },
     {
       "field": "dependencies",
@@ -84467,7 +84748,7 @@
       "manifest": "packages/dogfood-swarm/package.json",
       "name": "@dogfood-lab/report",
       "purl": "pkg:npm/%40dogfood-lab/report",
-      "range": "^1.2.0",
+      "range": "^1.29.0",
       "unknown": "package-lock.json links @dogfood-lab/report from packages/report",
       "version": null
     },
@@ -84478,8 +84759,19 @@
       "manifest": "packages/dogfood-swarm/package.json",
       "name": "@dogfood-lab/schemas",
       "purl": "pkg:npm/%40dogfood-lab/schemas",
-      "range": "^1.2.0",
+      "range": "^1.29.0",
       "unknown": "package-lock.json links @dogfood-lab/schemas from packages/schemas",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "kindFrom": "the lockfile links it from the tree",
+      "manifest": "packages/dogfood-swarm/package.json",
+      "name": "@dogfood-lab/shared",
+      "purl": "pkg:npm/%40dogfood-lab/shared",
+      "range": "^1.29.0",
+      "unknown": "package-lock.json links @dogfood-lab/shared from packages/shared",
       "version": null
     },
     {
@@ -84527,10 +84819,10 @@
       "kind": "workspace",
       "kindFrom": "the lockfile links it from the tree",
       "manifest": "packages/findings/package.json",
-      "name": "@dogfood-lab/ingest",
-      "purl": "pkg:npm/%40dogfood-lab/ingest",
-      "range": "^1.2.0",
-      "unknown": "package-lock.json links @dogfood-lab/ingest from packages/ingest",
+      "name": "@dogfood-lab/schemas",
+      "purl": "pkg:npm/%40dogfood-lab/schemas",
+      "range": "^1.29.0",
+      "unknown": "package-lock.json links @dogfood-lab/schemas from packages/schemas",
       "version": null
     },
     {
@@ -84538,10 +84830,10 @@
       "kind": "workspace",
       "kindFrom": "the lockfile links it from the tree",
       "manifest": "packages/findings/package.json",
-      "name": "@dogfood-lab/schemas",
-      "purl": "pkg:npm/%40dogfood-lab/schemas",
-      "range": "^1.2.0",
-      "unknown": "package-lock.json links @dogfood-lab/schemas from packages/schemas",
+      "name": "@dogfood-lab/shared",
+      "purl": "pkg:npm/%40dogfood-lab/shared",
+      "range": "^1.29.0",
+      "unknown": "package-lock.json links @dogfood-lab/shared from packages/shared",
       "version": null
     },
     {
@@ -84551,7 +84843,7 @@
       "manifest": "packages/findings/package.json",
       "name": "@dogfood-lab/verify",
       "purl": "pkg:npm/%40dogfood-lab/verify",
-      "range": "^1.2.0",
+      "range": "^1.29.0",
       "unknown": "package-lock.json links @dogfood-lab/verify from packages/verify",
       "version": null
     },
@@ -84570,10 +84862,10 @@
       "kind": "workspace",
       "kindFrom": "the lockfile links it from the tree",
       "manifest": "packages/ingest/package.json",
-      "name": "@dogfood-lab/dogfood-swarm",
-      "purl": "pkg:npm/%40dogfood-lab/dogfood-swarm",
-      "range": "^1.2.0",
-      "unknown": "package-lock.json links @dogfood-lab/dogfood-swarm from packages/dogfood-swarm",
+      "name": "@dogfood-lab/schemas",
+      "purl": "pkg:npm/%40dogfood-lab/schemas",
+      "range": "^1.29.0",
+      "unknown": "package-lock.json links @dogfood-lab/schemas from packages/schemas",
       "version": null
     },
     {
@@ -84581,10 +84873,10 @@
       "kind": "workspace",
       "kindFrom": "the lockfile links it from the tree",
       "manifest": "packages/ingest/package.json",
-      "name": "@dogfood-lab/schemas",
-      "purl": "pkg:npm/%40dogfood-lab/schemas",
-      "range": "^1.2.0",
-      "unknown": "package-lock.json links @dogfood-lab/schemas from packages/schemas",
+      "name": "@dogfood-lab/shared",
+      "purl": "pkg:npm/%40dogfood-lab/shared",
+      "range": "^1.29.0",
+      "unknown": "package-lock.json links @dogfood-lab/shared from packages/shared",
       "version": null
     },
     {
@@ -84594,7 +84886,7 @@
       "manifest": "packages/ingest/package.json",
       "name": "@dogfood-lab/verify",
       "purl": "pkg:npm/%40dogfood-lab/verify",
-      "range": "^1.2.0",
+      "range": "^1.29.0",
       "unknown": "package-lock.json links @dogfood-lab/verify from packages/verify",
       "version": null
     },
@@ -84647,7 +84939,7 @@
       "manifest": "packages/report/package.json",
       "name": "@dogfood-lab/schemas",
       "purl": "pkg:npm/%40dogfood-lab/schemas",
-      "range": "^1.2.0",
+      "range": "^1.29.0",
       "unknown": "package-lock.json links @dogfood-lab/schemas from packages/schemas",
       "version": null
     },
@@ -84709,7 +85001,7 @@
       "manifest": "packages/verify/package.json",
       "name": "@dogfood-lab/schemas",
       "purl": "pkg:npm/%40dogfood-lab/schemas",
-      "range": "^1.2.0",
+      "range": "^1.29.0",
       "unknown": "package-lock.json links @dogfood-lab/schemas from packages/schemas",
       "version": null
     },
@@ -84739,8 +85031,8 @@
       "manifest": "site/package.json",
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
-      "range": "^2.2.0",
-      "version": "2.2.0",
+      "range": "^2.4.0",
+      "version": "2.4.0",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -84759,7 +85051,7 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.4.13",
+      "range": "^7.4.14",
       "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
@@ -84857,6 +85149,17 @@
         "Release"
       ],
       "how": "a loop over the members of the workspace",
+      "manifest": "packages/shared/package.json",
+      "name": "@dogfood-lab/shared",
+      "purl": "pkg:npm/%40dogfood-lab/shared",
+      "repository": "https://github.com/dogfood-lab/testing-os",
+      "version": "1.29.0"
+    },
+    {
+      "doors": [
+        "Release"
+      ],
+      "how": "a loop over the members of the workspace",
       "manifest": "packages/verify/package.json",
       "name": "@dogfood-lab/verify",
       "purl": "pkg:npm/%40dogfood-lab/verify",
@@ -84871,7 +85174,7 @@
       "target": "README.md"
     }
   ],
-  "testFiles": 1058,
+  "testFiles": 1060,
   "unassigned": [],
   "workspaces": [
     "packages/atlas",
@@ -84881,6 +85184,7 @@
     "packages/portfolio",
     "packages/report",
     "packages/schemas",
+    "packages/shared",
     "packages/verify"
   ]
 }

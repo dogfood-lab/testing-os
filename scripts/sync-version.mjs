@@ -46,7 +46,7 @@
  *   const result = syncVersion({ repoRoot, check: false });
  *   // result = { version, readme: 'in-sync'|'updated'|'drift', lockfile: ... }
  */
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -63,7 +63,7 @@ const TRANSLATED_README_REGEX = /^README\.[A-Za-z0-9_-]+\.md$/;
  * @param {Object} opts
  * @param {string} opts.repoRoot - absolute path to repo root
  * @param {boolean} opts.check   - if true, never write; throw on drift
- * @returns {{version: string, readme: 'in-sync'|'updated', translatedReadmes: 'in-sync'|'updated'|'absent', updatedTranslatedReadmes: string[], lockfile: 'in-sync'|'updated'|'absent', dockerfile: 'in-sync'|'updated'|'absent'}}
+ * @returns {{version: string, readme: 'in-sync'|'updated', translatedReadmes: 'in-sync'|'updated'|'absent', updatedTranslatedReadmes: string[], lockfile: 'in-sync'|'updated'|'absent', dockerfile: 'in-sync'|'updated'|'absent', workspaces: 'in-sync'|'updated'|'absent', updatedWorkspaces: string[]}}
  */
 export function syncVersion({ repoRoot, check = false }) {
   const pkgPath = resolve(repoRoot, 'package.json');
@@ -80,6 +80,7 @@ export function syncVersion({ repoRoot, check = false }) {
   const translated = syncTranslatedReadmes({ repoRoot, version, check });
   const lockfileStatus = syncLockfile({ lockPath, version, check });
   const dockerfileStatus = syncDockerfile({ dockerfilePath: resolve(repoRoot, 'docker', 'Dockerfile'), version, check });
+  const workspaceSync = syncWorkspaceManifests({ repoRoot, version, check });
 
   return {
     version,
@@ -88,6 +89,8 @@ export function syncVersion({ repoRoot, check = false }) {
     updatedTranslatedReadmes: translated.updatedFiles,
     lockfile: lockfileStatus,
     dockerfile: dockerfileStatus,
+    workspaces: workspaceSync.status,
+    updatedWorkspaces: workspaceSync.updatedFiles,
   };
 }
 
@@ -223,6 +226,83 @@ function syncDockerfile({ dockerfilePath, version, check }) {
   return 'updated';
 }
 
+const INTERNAL_SCOPE_PREFIX = '@dogfood-lab/';
+
+function syncWorkspaceManifests({ repoRoot, version, check }) {
+  const packagesDir = resolve(repoRoot, 'packages');
+  let entries;
+  try {
+    entries = readdirSync(packagesDir, { withFileTypes: true });
+  } catch (err) {
+    if (err.code === 'ENOENT') return { status: 'absent', updatedFiles: [] };
+    throw err;
+  }
+
+  const expectedRange = `^${version}`;
+  const dirs = entries
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+
+  const drifts = [];
+  const pendingWrites = [];
+
+  for (const dirName of dirs) {
+    const relPath = `packages/${dirName}/package.json`;
+    const manifestPath = resolve(packagesDir, dirName, 'package.json');
+    if (!existsSync(manifestPath)) continue;
+
+    const raw = readFileSync(manifestPath, 'utf8');
+    const pkg = JSON.parse(raw);
+    if (pkg.private === true) continue;
+
+    let changed = false;
+    if (pkg.version !== version) {
+      drifts.push(`  ${relPath}: version is ${pkg.version} (expected ${version})`);
+      pkg.version = version;
+      changed = true;
+    }
+
+    if (pkg.dependencies && typeof pkg.dependencies === 'object') {
+      for (const depName of Object.keys(pkg.dependencies).sort()) {
+        if (!depName.startsWith(INTERNAL_SCOPE_PREFIX)) continue;
+        if (pkg.dependencies[depName] !== expectedRange) {
+          drifts.push(
+            `  ${relPath}: dependencies.${depName} is ${pkg.dependencies[depName]} (expected ${expectedRange})`
+          );
+          pkg.dependencies[depName] = expectedRange;
+          changed = true;
+        }
+      }
+    }
+
+    if (changed) {
+      const eol = raw.includes('\r\n') ? '\r\n' : '\n';
+      const serialized = JSON.stringify(pkg, null, 2).replace(/\n/g, eol) + eol;
+      pendingWrites.push({ manifestPath, relPath, serialized });
+    }
+  }
+
+  if (drifts.length === 0) {
+    return { status: 'in-sync', updatedFiles: [] };
+  }
+
+  if (check) {
+    throw new DriftError(
+      `[sync-version] Workspace manifests are stale (expected version ${version} and internal range ${expectedRange}):\n` +
+        `${drifts.join('\n')}\n` +
+        `Run: node scripts/sync-version.mjs`
+    );
+  }
+
+  const updatedFiles = [];
+  for (const { manifestPath, relPath, serialized } of pendingWrites) {
+    writeFileSync(manifestPath, serialized);
+    updatedFiles.push(relPath);
+  }
+  return { status: 'updated', updatedFiles };
+}
+
 /** Sentinel so the CLI can exit 1 on drift but other errors exit 2. */
 export class DriftError extends Error {
   constructor(message) {
@@ -250,7 +330,7 @@ if (isMain) {
     const result = syncVersion({ repoRoot, check });
     if (check) {
       console.log(
-        `[sync-version] OK at v${result.version} (README: ${result.readme}, README.*: ${result.translatedReadmes}, lockfile: ${result.lockfile}, Dockerfile: ${result.dockerfile}).`
+        `[sync-version] OK at v${result.version} (README: ${result.readme}, README.*: ${result.translatedReadmes}, lockfile: ${result.lockfile}, Dockerfile: ${result.dockerfile}, workspaces: ${result.workspaces}).`
       );
     } else {
       const changed = [
@@ -258,6 +338,7 @@ if (isMain) {
         ...(result.updatedTranslatedReadmes ?? []),
         result.lockfile === 'updated' ? 'package-lock.json' : null,
         result.dockerfile === 'updated' ? 'docker/Dockerfile' : null,
+        ...(result.updatedWorkspaces ?? []),
       ].filter(Boolean);
       if (changed.length === 0) {
         console.log(`[sync-version] Already in sync at v${result.version}.`);

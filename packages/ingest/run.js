@@ -24,7 +24,7 @@ import { randomBytes } from 'node:crypto';
 
 import { verify } from '@dogfood-lab/verify';
 import { stubProvenance, provenanceForProvider } from '@dogfood-lab/verify/validators/provenance.js';
-import { logStage as sharedLogStage } from '@dogfood-lab/dogfood-swarm/lib/log-stage.js';
+import { logStage as sharedLogStage } from '@dogfood-lab/shared/log-stage.js';
 import { loadGlobalPolicy, loadRepoPolicy, loadScenarios, githubScenarioFetcher } from './load-context.js';
 import { isDuplicate, writeRecord, computeRecordPath, UnsafeRecordPathError } from './persist.js';
 import { RecordValidationError } from './validate-record.js';
@@ -218,7 +218,7 @@ function appendScenarioWarnings(record, scenarioWarnings) {
  *
  * Pins `component: 'ingest'` so every ingest event is tagged regardless of
  * caller-supplied fields. Delegates to the canonical helper at
- * `@dogfood-lab/dogfood-swarm/lib/log-stage.js`, which adds the wave-17
+ * `@dogfood-lab/shared/log-stage.js`, which adds the wave-17
  * verdict-first human banner (TTY or DOGFOOD_LOG_HUMAN=1) on top of the
  * NDJSON line that ingest.yml's CI log captures.
  *

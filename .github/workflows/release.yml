@@ -259,18 +259,10 @@ jobs:
           # 'No publishable packages found' instead of the actual parse error.
           # Under `set -e` the plain `node ... > file` form fails the step with
           # the real error.
-          node -e '
-            const { readdirSync, readFileSync, existsSync } = require("node:fs");
-            const { join } = require("node:path");
-            for (const e of readdirSync("packages", { withFileTypes: true })) {
-              if (!e.isDirectory()) continue;
-              const p = join("packages", e.name, "package.json");
-              if (!existsSync(p)) continue;
-              const pkg = JSON.parse(readFileSync(p, "utf8"));
-              if (pkg.private === true) continue;
-              process.stdout.write(`${pkg.name}\t${pkg.version}\n`);
-            }
-          ' > /tmp/publishable-pkgs.tsv
+          # Publish in topological dependency order (leaf packages such as
+          # @dogfood-lab/shared and @dogfood-lab/schemas first) so every
+          # published manifest references versions already live on npm.
+          node scripts/check-workspace-graph.mjs --topo-publish > /tmp/publishable-pkgs.tsv
           mapfile -t PKGS < /tmp/publishable-pkgs.tsv
 
           if [ "${#PKGS[@]}" -eq 0 ]; then

@@ -47,7 +47,7 @@ import { join, relative, resolve, dirname, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { randomBytes } from 'node:crypto';
 
-import { logStage as sharedLogStage } from '@dogfood-lab/dogfood-swarm/lib/log-stage.js';
+import { logStage as sharedLogStage } from '@dogfood-lab/shared/log-stage.js';
 import { stageWriteFileSync, promoteStaged, discardStaged } from './lib/atomic-write.js';
 
 /**

@@ -36,7 +36,7 @@ import {
   existsSync, mkdirSync, readFileSync, appendFileSync, rmSync, rmdirSync,
   lstatSync, readdirSync, chmodSync,
 } from 'node:fs';
-import { atomicWriteFileSync } from '@dogfood-lab/findings/lib/atomic-write.js';
+import { atomicWriteFileSync } from '@dogfood-lab/shared/atomic-write.js';
 import { dirname, join, relative, resolve, isAbsolute } from 'node:path';
 import { logStage } from './log-stage.js';
 import {

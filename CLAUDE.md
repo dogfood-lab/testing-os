@@ -6,10 +6,11 @@
 
 `testing-os` is the flagship monorepo of the [Dogfood Lab](https://github.com/dogfood-lab) GitHub org — successor to the now-archived `mcp-tool-shop-org/dogfood-labs`. It bundles the protocols, schemas, and operating system for testing AI-assisted software at scale.
 
-Eight workspace packages, all `@dogfood-lab/*`:
+Nine workspace packages, all `@dogfood-lab/*`:
 
 | Package | Purpose | Source style |
 |---------|---------|---------------|
+| `shared` | Zero-dependency leaf helpers (`atomicWriteFileSync`, `renameWithRetry`, `isUnsafeSegment`, `logStage`) using only Node built-ins | JS |
 | `schemas` | 8 JSON schemas (record/finding/pattern/recommendation/doctrine/policy/scenario/submission) | TypeScript |
 | `verify` | Central submission validator | JS |
 | `findings` | Finding contract + derive/review/synthesis/advise pipelines | JS |
@@ -41,24 +42,25 @@ The `exports` field in each `package.json` controls what's reachable. Add a subp
 
 #### Workspace dependency graph
 
-The current `@dogfood-lab/*` graph contains a deliberate cycle:
+The `@dogfood-lab/*` production dependency graph is **strictly acyclic** (enforced by `npm run check-workspace-graph` inside `npm run verify` and CI):
 
 ```
-findings → ingest → dogfood-swarm → findings
+shared   (leaf — Node built-ins only)
+schemas  (leaf — ajv + ajv-formats)
+atlas    (standalone leaf — no @dogfood-lab/* dependencies)
+
+verify        → schemas
+report        → schemas
+findings      → schemas, shared, verify
+ingest        → schemas, shared, verify
+dogfood-swarm → schemas, shared, report
+portfolio     → schemas, findings (private: true)
 ```
 
-- `@dogfood-lab/findings` depends on `@dogfood-lab/ingest`.
-- `@dogfood-lab/ingest` depends on `@dogfood-lab/dogfood-swarm` (introduced in v1.1.5 when `ingest/run.js` adopted `dogfood-swarm/lib/log-stage.js` for cross-package staged logging).
-- `@dogfood-lab/dogfood-swarm` depends on `@dogfood-lab/findings` (introduced in v1.1.4 when `dogfood-swarm/commands/*.js` adopted `findings/lib/atomic-write.js` for the `unsafeSegment` CAS edge).
-
-**This cycle is accepted by design.** npm workspaces resolve workspace cycles via symlinks at install time — there is no runtime resolution problem because every edge points at a concrete subpath export (`atomic-write.js`, `log-stage.js`) rather than the package root. The `logStage` and `atomicWrite` helpers are cross-package shared discipline; the value is high enough to accept the cycle rather than copy-paste-fork the helpers.
-
-Two design implications:
-
-- Tests in any one of the three packages transitively load the other two siblings via the workspace. That is the expected behavior and the reason `setupTestRoot()` in `packages/ingest/ingest.test.js` copies fixtures into a temp dir rather than relying on the writable shape of any sibling's source tree.
-- New cross-package edges should extract a single-purpose leaf helper (like `atomic-write.js` and `log-stage.js` did) rather than widen the cycle into general package-root imports. Each leaf helper should be small enough that a future "split this out into `@dogfood-lab/shared`" refactor is a mechanical move.
-
-The v1.1.4 CHANGELOG framed the `dogfood-swarm → findings` edge as "one-way edge, no cycle." That was true at v1.1.4; v1.1.5 closed the cycle by adding the `ingest → dogfood-swarm` edge for `logStage` adoption. **This subsection supersedes that framing.** The cycle exists by design as of v1.1.5; do not try to "fix" it without first deciding whether the leaf helpers should be extracted into a shared package.
+- `@dogfood-lab/shared` holds the three cross-package leaf helpers (`atomic-write.js` + `rename-with-retry.js`, `unsafe-segment.js`, and `log-stage.js`) that previously formed a 3-way production cycle across `findings`, `ingest`, and `dogfood-swarm`. It depends only on Node.js built-in modules (`node:fs`, `node:crypto`).
+- The original subpath files in `findings`, `ingest`, and `dogfood-swarm` remain as thin backwards-compatible re-exports from `@dogfood-lab/shared/*`.
+- New cross-package leaf helpers belong in `@dogfood-lab/shared` (keeping it strictly zero-dependency) rather than introducing sibling edges that could create a cycle.
+- Publishable internal `@dogfood-lab/*` dependency ranges stay in lockstep (`^<version>`) via `npm run sync-version`, and `.github/workflows/release.yml` publishes workspaces in topological order (`node scripts/check-workspace-graph.mjs --topo-publish`) so leaf packages land on npm first.
 
 ### 5. Schema JSON files live in `packages/schemas/src/json/` — read via `createRequire`
 ```js

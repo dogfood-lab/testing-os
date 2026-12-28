@@ -250,3 +250,12 @@ test('GitHub Immutable Releases: release.yml packs tarballs, attests build prove
   assert.match(text, /gh release upload\s/, 'release.yml must upload packed tarballs and SHA256SUMS while the release is a draft.');
   assert.match(text, /gh release edit[^\n]*--draft=false/, 'release.yml must atomically seal the release via --draft=false for GitHub Immutable Releases.');
 });
+
+test('release.yml enumerates publishable packages in topological dependency order', () => {
+  const text = readFileSync(releasePath, 'utf8');
+  assert.match(
+    text,
+    /node scripts\/check-workspace-graph\.mjs --topo-publish/,
+    'release.yml must order publishable workspaces topologically via scripts/check-workspace-graph.mjs --topo-publish',
+  );
+});

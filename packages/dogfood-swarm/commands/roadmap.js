@@ -74,7 +74,7 @@
 
 import { existsSync } from 'node:fs';
 import { relative as relativePath, resolve as resolvePath, join as joinPath, sep } from 'node:path';
-import { atomicWriteFileSync } from '@dogfood-lab/findings/lib/atomic-write.js';
+import { atomicWriteFileSync } from '@dogfood-lab/shared/atomic-write.js';
 import { openDb } from '../db/connection.js';
 import { readOperatorNotes, splitExpiredNotes, roadmapError } from './lib/roadmap-notes.js';
 import { escapeReasonForDisplay, escapePathForDisplay } from './lib/escape-reason.js';

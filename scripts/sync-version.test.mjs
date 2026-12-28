@@ -297,3 +297,73 @@ test('stamps localized README.*.md files in lockstep with README.md, and --check
   assert.match(readFileSync(esPath, 'utf8'), /\*\*v1\.28\.1\*\* — versión actual\./);
   assert.equal(syncVersion({ repoRoot: dir, check: true }).translatedReadmes, 'in-sync');
 });
+
+test('syncs publishable workspace versions and internal @dogfood-lab/* ranges, leaving private "*" intact', (t) => {
+  const dir = makeRepo(t, '1.29.0');
+  assert.equal(syncVersion({ repoRoot: dir, check: true }).workspaces, 'absent');
+
+  const pubDir = join(dir, 'packages', 'alpha');
+  const privDir = join(dir, 'packages', 'internal');
+  mkdirSync(pubDir, { recursive: true });
+  mkdirSync(privDir, { recursive: true });
+
+  const pubPkgPath = join(pubDir, 'package.json');
+  const privPkgPath = join(privDir, 'package.json');
+
+  writeFileSync(
+    pubPkgPath,
+    JSON.stringify(
+      {
+        name: '@dogfood-lab/alpha',
+        version: '1.28.0',
+        dependencies: {
+          '@dogfood-lab/schemas': '^1.2.0',
+          '@dogfood-lab/shared': '^1.2.0',
+          'js-yaml': '^5.6.0',
+        },
+      },
+      null,
+      2
+    ) + '\n'
+  );
+  writeFileSync(
+    privPkgPath,
+    JSON.stringify(
+      {
+        name: '@dogfood-lab/internal',
+        version: '1.28.0',
+        private: true,
+        dependencies: {
+          '@dogfood-lab/schemas': '*',
+        },
+      },
+      null,
+      2
+    ) + '\n'
+  );
+
+  const beforePub = readFileSync(pubPkgPath, 'utf8');
+  assert.throws(
+    () => syncVersion({ repoRoot: dir, check: true }),
+    (err) =>
+      err instanceof DriftError &&
+      /Workspace manifests are stale/.test(err.message) &&
+      /@dogfood-lab\/schemas is \^1\.2\.0 \(expected \^1\.29\.0\)/.test(err.message)
+  );
+  assert.equal(readFileSync(pubPkgPath, 'utf8'), beforePub, 'workspace manifest must not be written under --check');
+
+  const result = syncVersion({ repoRoot: dir, check: false });
+  assert.equal(result.workspaces, 'updated');
+  assert.deepEqual(result.updatedWorkspaces, ['packages/alpha/package.json']);
+
+  const updatedPub = JSON.parse(readFileSync(pubPkgPath, 'utf8'));
+  assert.equal(updatedPub.version, '1.29.0');
+  assert.equal(updatedPub.dependencies['@dogfood-lab/schemas'], '^1.29.0');
+  assert.equal(updatedPub.dependencies['@dogfood-lab/shared'], '^1.29.0');
+  assert.equal(updatedPub.dependencies['js-yaml'], '^5.6.0', 'third-party range must stay untouched');
+
+  const updatedPriv = JSON.parse(readFileSync(privPkgPath, 'utf8'));
+  assert.equal(updatedPriv.dependencies['@dogfood-lab/schemas'], '*', 'private workspace "*" range must stay intact');
+
+  assert.equal(syncVersion({ repoRoot: dir, check: true }).workspaces, 'in-sync');
+});
