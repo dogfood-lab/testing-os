@@ -1,7 +1,7 @@
 import { existsSync, lstatSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pageFacts } from '../adapter/page.js';
-import { blobAt, commitOf, distanceFromHead, filesAt, inHistory, isShallow, upstreamOf, upstreamsOf } from './git.js';
+import { blobAt, commitOf, distanceFromHead, filesAt, head, inHistory, isShallow, upstreamOf, upstreamsOf } from './git.js';
 
 /**
  * The map an answer is read from, checked before any answer is given: each
@@ -20,6 +20,100 @@ const FILES = ['structure.json', 'statistics.json', 'page.json'];
 /** What an answer from a tree exported without its history says of itself. */
 export const EXPORTED = 'an exported tree: history and freshness not checked';
 const COMMIT = /^[0-9a-f]{40}$/;
+
+// Bounded LRU cache of validated snapshots keyed by resolved map directory.
+const SNAPSHOT_CACHE_MAX = 32;
+const snapshotCache = new Map();
+
+function cacheGet(key) {
+  const entry = snapshotCache.get(key);
+  if (!entry) return null;
+  snapshotCache.delete(key);
+  snapshotCache.set(key, entry);
+  return entry;
+}
+
+function cacheSet(key, entry) {
+  snapshotCache.delete(key);
+  snapshotCache.set(key, entry);
+  while (snapshotCache.size > SNAPSHOT_CACHE_MAX) {
+    snapshotCache.delete(snapshotCache.keys().next().value);
+  }
+}
+
+// BigInt stats preserve nanosecond mtime/ctime precision so rapid back-to-back
+// writes within the same millisecond still produce distinct stamps.
+function statToken(path) {
+  try {
+    const st = lstatSync(path, { bigint: true });
+    return `1:${st.isSymbolicLink() ? 1 : 0}:${st.isDirectory() ? 1 : 0}:${st.dev}:${st.ino}:${st.size}:${st.mtimeNs}:${st.ctimeNs}`;
+  } catch (err) {
+    return `0:${err?.code ?? 'ERR'}`;
+  }
+}
+
+function dirStamp(dir) {
+  return [statToken(dir), ...FILES.map((file) => statToken(join(dir, file)))].join('|');
+}
+
+function readPackedRef(commonDir, ref) {
+  try {
+    const text = readFileSync(join(commonDir, 'packed-refs'), 'utf8');
+    for (const line of text.split(/\r?\n/)) {
+      if (line.length > 41 && line[40] === ' ' && line.slice(41) === ref && COMMIT.test(line.slice(0, 40))) {
+        return line.slice(0, 40);
+      }
+    }
+  } catch {
+    // No packed-refs file or unreadable; caller falls back to git.
+  }
+  return null;
+}
+
+// Reads HEAD and shallow-file metadata directly from .git to avoid spawning git
+// on warm cache hits; falls back to git rev-parse for non-standard layouts.
+function gitHeadState(root) {
+  try {
+    const dotGit = join(root, '.git');
+    const st = lstatSync(dotGit);
+    let gitDir = null;
+    if (st.isDirectory()) {
+      gitDir = dotGit;
+    } else if (st.isFile()) {
+      const match = /^gitdir:\s*(.+)$/m.exec(readFileSync(dotGit, 'utf8'));
+      if (match) gitDir = resolve(root, match[1].trim());
+    }
+    if (!gitDir) return { head: head(root), shallow: null };
+
+    let commonDir = gitDir;
+    const commonFile = join(gitDir, 'commondir');
+    if (existsSync(commonFile)) {
+      const rel = readFileSync(commonFile, 'utf8').trim();
+      if (rel) commonDir = resolve(gitDir, rel);
+    }
+
+    const shallow = statToken(join(commonDir, 'shallow'));
+    const headText = readFileSync(join(gitDir, 'HEAD'), 'utf8').trim();
+    if (COMMIT.test(headText)) return { head: headText, shallow };
+    if (headText.startsWith('ref: ')) {
+      const ref = headText.slice(5).trim();
+      if (ref.startsWith('refs/') && !ref.includes('..') && !ref.includes('\0')) {
+        for (const base of commonDir === gitDir ? [gitDir] : [gitDir, commonDir]) {
+          const refPath = join(base, ref);
+          if (existsSync(refPath)) {
+            const sha = readFileSync(refPath, 'utf8').trim();
+            if (COMMIT.test(sha)) return { head: sha, shallow };
+          }
+        }
+        const packed = readPackedRef(commonDir, ref);
+        if (packed) return { head: packed, shallow };
+      }
+    }
+    return { head: head(root), shallow };
+  } catch {
+    return { head: head(root), shallow: null };
+  }
+}
 
 function parsed(text) {
   if (text == null) return { absent: true };
@@ -100,7 +194,7 @@ function snapshotOf(read, identity, structure, extra = {}) {
   const page = read['page.json'].value ?? null;
   const generatedAt = String(page?.generatedAt ?? statistics?.generatedAt ?? '');
   let ctx = null;
-  return {
+  return Object.freeze({
     id: identity.id,
     label: identity.label,
     structure,
@@ -116,6 +210,20 @@ function snapshotOf(read, identity, structure, extra = {}) {
       ctx ??= pageFacts({ structure, statistics: statistics ?? {} });
       return ctx;
     },
+  });
+}
+
+function foreignError(root, identity, commit) {
+  const shallow = isShallow(root);
+  return {
+    ok: false,
+    error: {
+      code: 'ATLAS_SIDECAR_MAP_FOREIGN',
+      details: [shallow
+        ? `${identity.label} was made from ${commit.slice(0, 7)}, which this shallow clone does not hold`
+        : `${identity.label} was made from ${commit.slice(0, 7)}, which is not in this checkout's history`],
+      whatToDo: shallow ? 'fetch the history (git fetch --unshallow), or run atlas map and commit atlas/' : 'run atlas map and commit atlas/',
+    },
   };
 }
 
@@ -129,24 +237,31 @@ function snapshotOf(read, identity, structure, extra = {}) {
  * @returns {{ ok: true, snapshot: object } | { ok: false, error: { code: string, details: string[], whatToDo: string } }}
  */
 export function readSnapshot(root, dir, identity) {
+  const key = `snapshot\0${resolve(root)}\0${resolve(dir)}\0${identity.id}\0${identity.label}`;
+  const stamp = dirStamp(dir);
+  const gitState = gitHeadState(root);
+  const cached = cacheGet(key);
+  if (cached && cached.stamp === stamp) {
+    if (cached.head !== null && cached.shallow !== null && cached.head === gitState.head && cached.shallow === gitState.shallow) {
+      return { ok: true, snapshot: cached.snapshot };
+    }
+    if (!inHistory(root, cached.snapshot.commit)) {
+      snapshotCache.delete(key);
+      return foreignError(root, identity, cached.snapshot.commit);
+    }
+    cached.head = gitState.head;
+    cached.shallow = gitState.shallow;
+    return { ok: true, snapshot: cached.snapshot };
+  }
+  snapshotCache.delete(key);
   const read = Object.fromEntries(FILES.map((file) => [file, readJson(join(dir, file))]));
   const map = checked(read, identity, { noMap: 'run atlas init, then atlas map, and commit atlas/' });
   if (!map.ok) return map;
   const commit = map.structure.generatedFrom.commit;
-  if (!inHistory(root, commit)) {
-    const shallow = isShallow(root);
-    return {
-      ok: false,
-      error: {
-        code: 'ATLAS_SIDECAR_MAP_FOREIGN',
-        details: [shallow
-          ? `${identity.label} was made from ${commit.slice(0, 7)}, which this shallow clone does not hold`
-          : `${identity.label} was made from ${commit.slice(0, 7)}, which is not in this checkout's history`],
-        whatToDo: shallow ? 'fetch the history (git fetch --unshallow), or run atlas map and commit atlas/' : 'run atlas map and commit atlas/',
-      },
-    };
-  }
-  return { ok: true, snapshot: snapshotOf(read, identity, map.structure) };
+  if (!inHistory(root, commit)) return foreignError(root, identity, commit);
+  const snapshot = snapshotOf(read, identity, map.structure);
+  cacheSet(key, { stamp, head: gitState.head, shallow: gitState.shallow, snapshot });
+  return { ok: true, snapshot };
 }
 
 function commits(n) {
@@ -267,14 +382,29 @@ export function exportedRoot(dir) {
 export function readExportedMap(root) {
   const identity = { id: 'exported', label: 'the exported map' };
   const atlasDir = join(root, 'atlas');
+  const key = `exported\0${resolve(atlasDir)}`;
   const unreadable = (detail) => ({ ok: false, error: { code: 'ATLAS_SIDECAR_MAP_UNREADABLE', details: [`${identity.label}: ${detail}`], whatToDo: 'run atlas map and commit atlas/' } });
-  if (isLink(atlasDir)) return unreadable('atlas is a symbolic link, not a directory, and is never read through');
+  if (isLink(atlasDir)) {
+    snapshotCache.delete(key);
+    return unreadable('atlas is a symbolic link, not a directory, and is never read through');
+  }
   const linkedFile = FILES.find((file) => isLink(join(atlasDir, file)));
-  if (linkedFile) return unreadable(`${linkedFile} is a symbolic link, not a file, and is never read through`);
+  if (linkedFile) {
+    snapshotCache.delete(key);
+    return unreadable(`${linkedFile} is a symbolic link, not a file, and is never read through`);
+  }
+  const stamp = dirStamp(atlasDir);
+  const cached = cacheGet(key);
+  if (cached && cached.stamp === stamp) {
+    return { ok: true, snapshot: cached.snapshot };
+  }
+  snapshotCache.delete(key);
   const read = Object.fromEntries(FILES.map((file) => [file, readJson(join(atlasDir, file))]));
   const map = checked(read, identity, { noMap: 'run Atlas in a git repository, or in a directory holding atlas/structure.json' });
   if (!map.ok) return map;
-  return { ok: true, snapshot: snapshotOf(read, identity, map.structure, { exported: true }) };
+  const snapshot = snapshotOf(read, identity, map.structure, { exported: true });
+  cacheSet(key, { stamp, snapshot });
+  return { ok: true, snapshot };
 }
 
 /** The map committed in the checkout, atlas/ in the working tree. */
