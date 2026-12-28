@@ -557,6 +557,115 @@ jobs:
           disable_search: true
           files: ./junit.xml,./packages/*/junit.xml
 
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (node24 runtime)
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install & audit site dependencies
+        working-directory: site
+        run: |
+          npm ci
+          npm audit --audit-level=high
+
+      - name: Accent reconciliation gate (D-DOCS-003 / F-e4a24655)
+        run: node --test scripts/check-accent-color.test.mjs
+
+      - name: Build site
+        working-directory: site
+        run: npm run build
+
+      - name: Atlas front door in the build
+        run: node --test scripts/check-atlas-front-door.test.mjs
+
+      - name: pa11y accessibility check (WCAG2AA against local preview)
+        working-directory: site
+        run: |
+          set -euo pipefail
+          ./node_modules/.bin/astro preview --host 127.0.0.1 --port 4321 >/tmp/astro-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+
+          base="http://127.0.0.1:4321/testing-os/"
+          ready=0
+          for _ in $(seq 1 30); do
+            if curl -fsS -o /dev/null "$base"; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "::error::astro preview did not become ready at $base"
+            cat /tmp/astro-preview.log
+            exit 1
+          fi
+
+          targets=(
+            "${base}handbook/error-codes/"
+            "${base}handbook/architecture/"
+            "${base}handbook/state-machines/"
+            "${base}handbook/cli-reference/"
+            "${base}dashboard/"
+            "${base}atlas/"
+          )
+
+          cat > /tmp/pa11y-ci.json <<'EOF'
+          {
+            "chromeLaunchConfig": {
+              "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+            }
+          }
+          EOF
+
+          failures=()
+          for target in "${targets[@]}"; do
+            echo ""
+            echo "::group::pa11y → $target"
+            ok=0
+            for attempt in 1 2 3; do
+              if npx -y pa11y@9.1.1 \
+                  --standard WCAG2AA \
+                  --reporter cli \
+                  --threshold 0 \
+                  --config /tmp/pa11y-ci.json \
+                  "$target"; then
+                ok=1
+                echo "pa11y OK on attempt $attempt: $target"
+                break
+              fi
+              if [ "$attempt" -lt 3 ]; then
+                wait_s=$((attempt * 10))
+                echo "::warning::pa11y attempt $attempt failed for $target — sleeping ${wait_s}s before retry"
+                sleep "$wait_s"
+              fi
+            done
+            if [ "$ok" -eq 0 ]; then
+              failures+=("$target")
+            fi
+            echo "::endgroup::"
+          done
+
+          if [ "${#failures[@]}" -gt 0 ]; then
+            echo "::error::pa11y failed on ${#failures[@]} page(s) after 3 attempts each:"
+            for f in "${failures[@]}"; do
+              echo "::error::  $f"
+            done
+            exit 1
+          fi
+          echo "::notice::pa11y WCAG2AA OK across ${#targets[@]} local preview pages"
+
   # F-92a05b18 (ci-tooling amend, run swarm-1784091637-5127): scripts/check-
   # step-fixtures.test.mjs carries a win32-only branch in its local
   # resolveSh() helper (walks `git --exec-path` upward for Git-for-Windows'
