@@ -374,6 +374,7 @@ dialog::backdrop { background: rgba(5, 9, 14, .62); }
       <button id="themeBtn" class="btn" type="button">☀ light</button>
     </div>
     <p id="live" class="live" role="status" aria-live="polite"></p>
+    <p id="actionLive" class="sr" role="status" aria-live="polite" aria-atomic="true"></p>
   </div>
 </header>
 
@@ -519,6 +520,49 @@ function relAge(t, now) {
 }
 const clock = ts => new Date(ts).toLocaleTimeString([], { hour12: false });
 const cssEsc = s => (window.CSS && CSS.escape) ? CSS.escape(s) : s.replace(/["\\]/g, "\\$&");
+let actionLiveTimer = null;
+function announceAction(msg) {
+  const el = $("#actionLive");
+  if (!el) return;
+  clearTimeout(actionLiveTimer);
+  if (el.textContent === msg) {
+    el.textContent = "";
+    actionLiveTimer = setTimeout(() => { el.textContent = msg; }, 30);
+  } else {
+    el.textContent = msg;
+  }
+}
+function captureFocus(container, getFallback) {
+  const active = document.activeElement;
+  if (!container || !active || !container.contains(active)) return () => {};
+  let finder = null;
+  if (active.id === "clearFilters") {
+    finder = () => container.querySelector("#clearFilters");
+  } else if (active.matches && active.matches(".trendbtn[data-modal]")) {
+    const key = active.getAttribute("data-modal");
+    finder = () => container.querySelector('.trendbtn[data-modal="' + cssEsc(key) + '"]');
+  } else if (active.matches && active.matches(".mk[data-key]")) {
+    const key = active.getAttribute("data-key");
+    const label = active.getAttribute("aria-label") || "";
+    finder = () => {
+      const mks = container.querySelectorAll('.mk[data-key="' + cssEsc(key) + '"]');
+      for (const m of mks) if ((m.getAttribute("aria-label") || "") === label) return m;
+      return mks[0] || null;
+    };
+  } else if (active.closest && active.closest("tr[data-key]")) {
+    const key = active.closest("tr[data-key]").getAttribute("data-key");
+    const sub = active.classList.contains("rec") ? "a.rec" : ".c-repo a";
+    finder = () => container.querySelector('tr[data-key="' + cssEsc(key) + '"] ' + sub);
+  }
+  return () => {
+    const dlg = $("#runModal");
+    if (dlg && dlg.open) return;
+    let target = (!container.closest("[hidden]") && finder) ? finder() : null;
+    if (target && target.closest && target.closest("[hidden]")) target = null;
+    if (!target) target = getFallback ? getFallback() : null;
+    if (target && target.focus) target.focus({ preventScroll: true });
+  };
+}
 
 /* ---------- endpoint registry ---------- */
 const EP = {
@@ -735,6 +779,19 @@ function renderChips() {
       tip: (latest.data && trendsOk) ? "surfaces with a trends entry but 0 runs in the pass-rate window (pass_rate_sample = 0) — surfaces with no trends entry are not counted; click to filter"
         : "unavailable — needs " + CONFIG.paths.latest + " and " + CONFIG.paths.trends }
   ];
+  const existing = box.querySelectorAll("button[data-chip]");
+  if (existing.length === defs.length) {
+    defs.forEach(d => {
+      const b = box.querySelector('button[data-chip="' + d.id + '"]');
+      if (!b) return;
+      b.setAttribute("aria-pressed", String(state.chips.has(d.id)));
+      b.disabled = d.val == null;
+      b.title = d.tip;
+      const num = $(".cnum", b);
+      if (num) num.textContent = d.val == null ? "—" : String(d.val);
+    });
+    return;
+  }
   box.innerHTML = defs.map(d =>
     '<button type="button" class="chip chip-' + d.cls + '" data-chip="' + d.id + '" aria-pressed="' + state.chips.has(d.id) + '"' +
     (d.val == null ? " disabled" : "") + ' title="' + esc(d.tip) + '">' +
@@ -853,24 +910,29 @@ function tableNotes() {
 function renderTablePanel() {
   const ep = state.ep.latest;
   const wrap = $("#tableWrap"), errBox = $("#tableErr"), tb = $("#tbody");
-  $("#tableNotes").innerHTML = tableNotes();
-  if (!ep.data) {
-    if (ep.status === "error") {
-      wrap.hidden = true; errBox.hidden = false;
-      errBox.innerHTML = '<div class="perr"><strong>⚠ couldn\'t fetch ' + esc(CONFIG.paths.latest) + "</strong> " +
-        '<span class="dim">(' + esc(ep.error || "unknown error") + ")</span><br>" + esc(EP.latest.hint) + "</div>";
-    } else {
-      wrap.hidden = false; errBox.hidden = true;
-      tb.innerHTML = skelRows(5);
+  const restoreFocus = captureFocus(tb, () => $("#q"));
+  try {
+    $("#tableNotes").innerHTML = tableNotes();
+    if (!ep.data) {
+      if (ep.status === "error") {
+        wrap.hidden = true; errBox.hidden = false;
+        errBox.innerHTML = '<div class="perr"><strong>⚠ couldn\'t fetch ' + esc(CONFIG.paths.latest) + "</strong> " +
+          '<span class="dim">(' + esc(ep.error || "unknown error") + ")</span><br>" + esc(EP.latest.hint) + "</div>";
+      } else {
+        wrap.hidden = false; errBox.hidden = true;
+        tb.innerHTML = skelRows(5);
+      }
+      return;
     }
-    return;
+    wrap.hidden = false; errBox.hidden = true;
+    if (!state.rows.length) { tb.innerHTML = ""; return; }   // empty-fleet hero takes over
+    const rows = visibleRows();
+    tb.innerHTML = rows.length ? rows.map(rowHtml).join("")
+      : '<tr class="msgrow"><td colspan="6">no surfaces match the current filters — <button type="button" class="linkbtn" id="clearFilters">clear filters</button></td></tr>';
+    syncSortUi();
+  } finally {
+    restoreFocus();
   }
-  wrap.hidden = false; errBox.hidden = true;
-  if (!state.rows.length) { tb.innerHTML = ""; return; }   // empty-fleet hero takes over
-  const rows = visibleRows();
-  tb.innerHTML = rows.length ? rows.map(rowHtml).join("")
-    : '<tr class="msgrow"><td colspan="6">no surfaces match the current filters — <button type="button" class="linkbtn" id="clearFilters">clear filters</button></td></tr>';
-  syncSortUi();
 }
 function syncSortUi() {
   const s = state.sort;
@@ -1282,18 +1344,19 @@ function wireBadge(r) {
     mount.innerHTML = '<p class="mnote">⚠ badge JSON not generated for this surface (' + esc((err && err.message) || err) + ") — it would live at:</p>" +
       '<p class="badgeurl">' + esc(jsonUrl) + "</p>";
   });
-  const wire = (sel, text, label) => {
+  const wire = (sel, text, label, what) => {
     const b = $(sel);
     if (!b) return;
     b.addEventListener("click", () => {
       copyText(text).then(ok => {
         b.textContent = ok ? "copied ✓" : "copy failed";
+        announceAction(ok ? what + " copied to clipboard" : "could not copy " + what);
         setTimeout(() => { if (b.isConnected) b.textContent = label; }, 1400);
       });
     });
   };
-  wire("#copyJson", jsonUrl, "copy badge-JSON URL");
-  wire("#copyMd", md, "copy Markdown");
+  wire("#copyJson", jsonUrl, "copy badge-JSON URL", "badge-JSON URL");
+  wire("#copyMd", md, "copy Markdown", "Markdown badge");
 }
 
 function copyText(text) {
@@ -1438,7 +1501,7 @@ function clusterRuns(runs, xOf) {
   for (const r of runs) {
     const px = xOf(r.ts);
     const last = out[out.length - 1];
-    if (last && px - last.px2 < 4) { last.items.push(r); last.px2 = px; }
+    if (last && px - last.px2 < 24) { last.items.push(r); last.px2 = px; }
     else out.push({ px, px2: px, items: [r] });
   }
   return out;
@@ -1472,7 +1535,7 @@ function stripMarkHtml(c) {
       " · opens " + newest.repo + " · " + newest.surface;
   return '<g class="mk" role="button" tabindex="-1" data-key="' + esc(newest.key) + '" aria-label="' + esc(label) + '">' +
     "<title>" + esc(label) + "</title>" +
-    '<circle class="hit" cx="' + cx + '" cy="20" r="9"></circle>' +
+    '<circle class="hit" cx="' + cx + '" cy="20" r="12"></circle>' +
     '<circle cx="' + cx + '" cy="20" r="' + (n > 1 ? 4.5 : 3) + '" fill="' + col + '"></circle>' +
     (n > 1 ? '<circle cx="' + cx + '" cy="20" r="7" fill="none" stroke="' + col + '" stroke-opacity=".4"></circle>' : "") +
     "</g>";
@@ -1480,40 +1543,45 @@ function stripMarkHtml(c) {
 function renderStrip() {
   const box = $("#stripBody");
   if (!box) return;
-  const ep = state.ep.trends;
-  if (!ep.data) {
-    box.innerHTML = ep.status === "error"
-      ? '<p class="snote"><strong class="serrs">⚠ couldn\'t fetch ' + esc(CONFIG.paths.trends) + "</strong> (" + esc(ep.error || "") + ") — fleet run history unavailable.</p>"
-      : '<p class="snote" aria-hidden="true"><span class="skel" style="width:min(420px,70%)"></span></p>';
-    return;
+  const restoreFocus = captureFocus(box, () => $("#stripNav"));
+  try {
+    const ep = state.ep.trends;
+    if (!ep.data) {
+      box.innerHTML = ep.status === "error"
+        ? '<p class="snote"><strong class="serrs">⚠ couldn\'t fetch ' + esc(CONFIG.paths.trends) + "</strong> (" + esc(ep.error || "") + ") — fleet run history unavailable.</p>"
+        : '<p class="snote" aria-hidden="true"><span class="skel" style="width:min(420px,70%)"></span></p>';
+      return;
+    }
+    const agg = stripRuns();
+    const runs = agg.runs;
+    if (!runs.length) {
+      box.innerHTML = '<p class="snote">no dated run history recorded in ' + esc(CONFIG.paths.trends) +
+        (agg.undated ? " — " + agg.undated + " undated entr" + (agg.undated === 1 ? "y" : "ies") + " cannot be plotted" : "") + ".</p>";
+      return;
+    }
+    const now = Date.now();
+    const t0 = runs[0].ts;
+    const W = Math.max(320, Math.min(box.clientWidth || 900, 1600));
+    const pad = 14, H = 56;
+    const xOf = t => pad + (t - t0) / Math.max(1, now - t0) * (W - 2 * pad);
+    let svg = '<svg id="stripSvg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="fleet run history — one mark per recorded run, oldest left">';
+    svg += '<line x1="' + pad + '" y1="34" x2="' + (W - pad) + '" y2="34" stroke="var(--border)"></line>';
+    for (const tk of stripTicks(t0, now)) {
+      const tx = xOf(tk.t).toFixed(1);
+      svg += '<line x1="' + tx + '" y1="31" x2="' + tx + '" y2="37" stroke="var(--border2)"></line>' +
+        '<text class="stick" x="' + tx + '" y="50" text-anchor="middle">' + esc(tk.label) + "</text>";
+    }
+    svg += clusterRuns(runs, xOf).map(stripMarkHtml).join("") + "</svg>";
+    const surfaces = new Set(runs.map(r => r.key)).size;
+    const wd = windowDaysOf();
+    const inWindow = runs.filter(r => r.ts >= now - wd * dayMs).length;
+    let cap = runs.length + " recorded run" + (runs.length === 1 ? "" : "s") + " across " + surfaces + " surface" + (surfaces === 1 ? "" : "s") + ", " + isoDate(t0) + " → now";
+    if (!inWindow) cap += " · no runs in the current " + wd + "-day window";
+    if (agg.undated) cap += " · " + agg.undated + " undated run" + (agg.undated === 1 ? "" : "s") + " not shown";
+    box.innerHTML = svg + '<p class="scap">' + esc(cap) + "</p>";
+  } finally {
+    restoreFocus();
   }
-  const agg = stripRuns();
-  const runs = agg.runs;
-  if (!runs.length) {
-    box.innerHTML = '<p class="snote">no dated run history recorded in ' + esc(CONFIG.paths.trends) +
-      (agg.undated ? " — " + agg.undated + " undated entr" + (agg.undated === 1 ? "y" : "ies") + " cannot be plotted" : "") + ".</p>";
-    return;
-  }
-  const now = Date.now();
-  const t0 = runs[0].ts;
-  const W = Math.max(320, Math.min(box.clientWidth || 900, 1600));
-  const pad = 12, H = 56;
-  const xOf = t => pad + (t - t0) / Math.max(1, now - t0) * (W - 2 * pad);
-  let svg = '<svg id="stripSvg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="fleet run history — one mark per recorded run, oldest left">';
-  svg += '<line x1="' + pad + '" y1="34" x2="' + (W - pad) + '" y2="34" stroke="var(--border)"></line>';
-  for (const tk of stripTicks(t0, now)) {
-    const tx = xOf(tk.t).toFixed(1);
-    svg += '<line x1="' + tx + '" y1="31" x2="' + tx + '" y2="37" stroke="var(--border2)"></line>' +
-      '<text class="stick" x="' + tx + '" y="50" text-anchor="middle">' + esc(tk.label) + "</text>";
-  }
-  svg += clusterRuns(runs, xOf).map(stripMarkHtml).join("") + "</svg>";
-  const surfaces = new Set(runs.map(r => r.key)).size;
-  const wd = windowDaysOf();
-  const inWindow = runs.filter(r => r.ts >= now - wd * dayMs).length;
-  let cap = runs.length + " recorded run" + (runs.length === 1 ? "" : "s") + " across " + surfaces + " surface" + (surfaces === 1 ? "" : "s") + ", " + isoDate(t0) + " → now";
-  if (!inWindow) cap += " · no runs in the current " + wd + "-day window";
-  if (agg.undated) cap += " · " + agg.undated + " undated run" + (agg.undated === 1 ? "" : "s") + " not shown";
-  box.innerHTML = svg + '<p class="scap">' + esc(cap) + "</p>";
 }
 function stripKeydown(ev) {
   const marks = Array.prototype.slice.call(document.querySelectorAll("#stripSvg .mk"));
@@ -1593,12 +1661,21 @@ function init() {
   $("#autoTgl").checked = state.auto;
   syncThemeBtn();
 
+  let filterLiveTimer = null;
   $("#q").addEventListener("input", () => {
     state.filter = $("#q").value;
     store.set("filter", state.filter);
     renderTablePanel();
     renderAtlas();
     writeHash();
+    clearTimeout(filterLiveTimer);
+    filterLiveTimer = setTimeout(() => {
+      const n = visibleRows().length;
+      const q = state.filter.trim();
+      announceAction(q
+        ? 'filter "' + q + '" — showing ' + n + " surface" + (n === 1 ? "" : "s")
+        : "filter cleared — showing " + n + " surface" + (n === 1 ? "" : "s"));
+    }, 350);
   });
   $("#chipsRow").addEventListener("click", ev => {
     const b = ev.target.closest("button[data-chip]");
@@ -1607,6 +1684,9 @@ function init() {
     state.chips.has(id) ? state.chips.delete(id) : state.chips.add(id);
     renderChips(); renderTablePanel();
     writeHash();
+    const lab = ($(".clab", b) && $(".clab", b).textContent) || id;
+    const n = visibleRows().length;
+    announceAction(lab + " filter " + (state.chips.has(id) ? "on" : "off") + " — showing " + n + " surface" + (n === 1 ? "" : "s"));
   });
   document.querySelector("thead").addEventListener("click", ev => {
     const b = ev.target.closest(".thb");
@@ -1635,6 +1715,10 @@ function init() {
       state.chips.clear();
       renderChips(); renderTablePanel(); renderAtlas();
       writeHash();
+      const n = visibleRows().length;
+      announceAction("filters cleared — showing " + n + " surface" + (n === 1 ? "" : "s"));
+      const qEl = $("#q");
+      if (qEl) qEl.focus();
     }
   });
   $("#themeBtn").addEventListener("click", () => {
