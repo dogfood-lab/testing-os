@@ -102,7 +102,7 @@ button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .num, .age, .trate, .stamps, .cnum, .cardn { font-variant-numeric: tabular-nums; }
 .mono, .surface { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 .dim { color: var(--dim); }
 .nodata { color: var(--faint); }
 
@@ -251,7 +251,6 @@ footer { border-top: 1px solid var(--border); margin-top: 26px; padding: 14px 0 
 
 /* v0.2: self marker, trend affordance, run-history modal */
 .tag-self { background: var(--neu-tint); color: var(--neu-text); font-weight: 600; }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 .trendbtn { position: relative; background: none; border: 0; padding: 3px 6px; margin: -3px -6px; border-radius: 6px; cursor: pointer; transition: background-color .15s; }
 .trendbtn:hover { background: var(--hover); }
 dialog { background: var(--panel); color: var(--text); border: 1px solid var(--border2); border-radius: 12px; padding: 0; width: min(620px, calc(100vw - 28px)); }
@@ -884,7 +883,7 @@ function rowHtml(r) {
 function trendWrap(r) {
   const inner = trendCell(r);
   if (state.ep.trends.status === "pending") return inner;   // skeleton — not clickable yet
-  return '<button type="button" class="trendbtn" data-modal="' + esc(r.key) + '" aria-haspopup="dialog"><span class="sr-only">Run history for ' + esc(r.repo + " " + r.surface) + ": </span>" + inner + "</button>";
+  return '<button type="button" class="trendbtn" data-modal="' + esc(r.key) + '" aria-haspopup="dialog"><span class="sr">Run history for ' + esc(r.repo + " " + r.surface) + ": </span>" + inner + "</button>";
 }
 function skelRows(n) {
   let h = "";

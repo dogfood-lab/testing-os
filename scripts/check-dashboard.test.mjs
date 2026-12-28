@@ -99,15 +99,15 @@ test('dashboard: localStorage stays namespaced', () => {
 });
 
 test('dashboard: trendbtn uses sr-only context instead of overriding aria-label', () => {
-  assert.match(src, /\.sr-only\s*\{[^}]*position:\s*absolute/i, '.sr-only utility CSS missing');
-  assert.match(src, /\.trendbtn\s*\{[^}]*position:\s*relative/i, '.trendbtn missing position: relative for .sr-only scoping');
+  assert.match(src, /\.sr\s*\{[^}]*position:\s*absolute/i, '.sr utility CSS missing');
+  assert.match(src, /\.trendbtn\s*\{[^}]*position:\s*relative/i, '.trendbtn missing position: relative for .sr scoping');
   const wrap = src.match(/function trendWrap\([^)]*\)\s*\{[\s\S]*?\n\}/);
   assert.ok(wrap, 'trendWrap function not found');
   const btnTag = wrap[0].match(/<button\b[^>]*class="trendbtn"[^>]*>/);
   assert.ok(btnTag, 'trendWrap missing <button class="trendbtn">');
   assert.doesNotMatch(btnTag[0], /\baria-label=/i, '.trendbtn must not set aria-label (overrides inner sparkline and pass-rate text)');
   assert.match(btnTag[0], /\baria-haspopup="dialog"/, '.trendbtn missing aria-haspopup="dialog"');
-  assert.match(wrap[0], /<span class="sr-only">Run history for /, 'trendWrap missing .sr-only context prefix');
+  assert.match(wrap[0], /<span class="sr">Run history for /, 'trendWrap missing .sr context prefix');
 });
 
 test('dashboard: inline JS parses (syntax gate)', () => {
