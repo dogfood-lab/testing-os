@@ -108,39 +108,36 @@ function windowsJobBlock(text) {
 }
 
 /** @pins F-92a05b18 */
-test('F-92a05b18: windows-step-fixtures-proof-of-life job exists, runs on windows-latest, and is gated to workflow_dispatch only — zero standing cost on push or pull_request', () => {
+test('F-92a05b18: windows-step-fixtures-proof-of-life job exists, runs on windows-latest, and runs automatically on main pushes, nightly schedules, and workflow_dispatch', () => {
   const text = readFileSync(ciPath, 'utf8');
   const jobBlock = windowsJobBlock(text);
   assert.match(
     jobBlock,
     /runs-on:\s*windows-latest/,
-    'the whole point of this job is exercising the win32-only resolveSh() branch — it must run on windows-latest',
+    'the whole point of this job is exercising win32-only tests and branches — it must run on windows-latest',
   );
   assert.match(
     jobBlock,
-    /if:\s*github\.event_name\s*==\s*'workflow_dispatch'/,
-    "the job must be gated to workflow_dispatch only — a push/PR trigger would add a standing ~2x-cost windows-latest leg this finding's recommendation explicitly rejected",
+    /if:\s*github\.event_name\s*==\s*'push'\s*\|\|\s*github\.event_name\s*==\s*'schedule'\s*\|\|\s*github\.event_name\s*==\s*'workflow_dispatch'/,
+    'the Windows job must run automatically on main pushes and nightly schedules (plus manual dispatch) without adding a standing windows-latest leg to every PR',
   );
 });
 
-test('F-92a05b18: the proof-of-life job runs ONLY scripts/check-step-fixtures.test.mjs — checkout, setup-node, npm ci, and exactly that one test command, never the full suite or a build step', () => {
+test('F-92a05b18: the Windows job builds workspace packages and runs npm run test:scripts without a matrix', () => {
   const text = readFileSync(ciPath, 'utf8');
   const jobBlock = windowsJobBlock(text);
   assert.match(jobBlock, /uses:\s*actions\/checkout@/, 'must check out the repo');
   assert.match(jobBlock, /uses:\s*actions\/setup-node@/, 'must set up node');
   assert.match(jobBlock, /run:\s*npm ci\s*$/m, 'must install dependencies via npm ci');
+  assert.match(jobBlock, /run:\s*npm run build\s*$/m, 'must build workspace packages before test:scripts');
   assert.match(
     jobBlock,
-    /run:\s*node --test scripts\/check-step-fixtures\.test\.mjs\s*$/m,
-    'must run exactly the one test file this finding names',
+    /run:\s*npm run test:scripts\s*$/m,
+    'must run npm run test:scripts so all Windows-only script tests execute on windows-latest',
   );
-  // Narrow surface, not the full suite/matrix — the dispatch's own
-  // constraint. packages/portfolio (the test file's one workspace import) is
-  // plain JS, so no build step is needed to exercise it.
-  assert.doesNotMatch(jobBlock, /run:\s*npm test\s*$/m, 'must not run the full suite — narrow proof-of-life only');
-  assert.doesNotMatch(jobBlock, /run:\s*npm run build/, 'the target test file needs no build step (packages/portfolio is plain JS, not compiled)');
+  assert.doesNotMatch(jobBlock, /run:\s*npm test\s*$/m, 'must not run the full workspace suite on Windows');
   assert.doesNotMatch(jobBlock, /run:\s*npm run verify/, 'must not run the full verify gate');
-  assert.doesNotMatch(jobBlock, /\bstrategy\s*:/, 'a single-purpose proof-of-life job must not carry a matrix — one Node version is enough to exercise the win32 branch');
+  assert.doesNotMatch(jobBlock, /\bstrategy\s*:/, 'the Windows job must not carry a matrix — one Node version is enough to exercise win32 paths');
 });
 
 test('F-92a05b18: the proof-of-life job pins the exact same actions/checkout and actions/setup-node SHAs as build-and-test — one pin source, not a second one that can silently drift out of sync', () => {
