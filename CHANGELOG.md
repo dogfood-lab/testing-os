@@ -4,6 +4,28 @@ All notable changes to `testing-os` are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.30.0] - 2026-12-28
+
+### Added
+
+- **Zero-dependency `@dogfood-lab/shared` workspace package & acyclic publish graph (`#229`):**
+  - Extracted shared leaf helpers (`atomic-write`, `rename-with-retry`, `unsafe-segment`, `log-stage`) into `@dogfood-lab/shared` to eliminate workspace dependency cycles across `@dogfood-lab/*`.
+  - Extended `scripts/sync-version.mjs` to lockstep-sync all non-private workspace versions and internal `@dogfood-lab/*` ranges, added `--topo-publish` ordering in `release.yml`, and verified `8/8` publishable tarballs pack zero test files.
+- **Atlas Sidecar & Analysis Performance (`#215`, `#216`, `#217`, `#218`, `#231`):**
+  - Cached validated Atlas sidecar map snapshots by file metadata (`#215`), replaced all-pairs co-change scanning with a commit-indexed `Map` accumulator (`#216`), precomputed directory and boundary prefix indexes in page facts (`#217`), and parallelized asynchronous git reads in the Atlas MCP sidecar (`#218`).
+  - Enabled parallel `--test-concurrency=4` default Atlas tests with separated self-repo suites (`#231`), cutting CI wall time from `~13.5m` to `~4.8m`.
+- **Dashboard & Site Accessibility + PR Validation (`#214`, `#220`, `#221`, `#222`, `#230`):**
+  - Upgraded to `@mcptoolshop/site-theme@2.4.0` (`#214`), fixed dashboard focus rings, SVG hit targets, and live regions (`#220`), replaced trend-button `aria-label` overrides with `.sr` context (`#221`), restored link underlines and 3:1 UI contrast tokens (`#222`), and added PR-gated `site` validation with local `pa11y@9.1.1` (`#230`).
+
+### Changed & Fixed
+
+- **Security & CLI Hardening (`#219`, `#223`, `#224`, `#226`, `#227`):**
+  - Validated fleet repository URLs/branches and added Git `--` option separators in Atlas (`#219`).
+  - Enforced `CORE_SCHEMA` and an `8 MiB` YAML cap in `ingest/load-context.js` (`#226`), warned on skipped policies with strict freshness validation in `portfolio/generate.js` (`#223`), and adopted strict `parseArgs` validation with token-redacted fail-closed GitHub issue checks across `scripts/*` (`#224`).
+  - Patched `semver@7.8.6` and `hono@4.13.28`, added `npm audit --audit-level=moderate` and tarball hygiene gates, and stripped test files from `@dogfood-lab/verify` (`#227`).
+- **Release, CI & Runtime Hygiene (`#212`, `#213`, `#225`, `#228`):**
+  - Added attested tarball packing + atomic draft-publish Immutable Release sealing (`#212`), hardened `ingest.yml` rebase checkouts (`#213`), added root `.nvmrc` (`22`) and `site` `engines.node >= 22.23.4` (`#225`), and locked `c8@12.0.0` with `0` audit vulnerabilities and expanded Windows `test:scripts` coverage (`#228`).
+
 ## [1.29.0] - 2026-12-10
 
 ### Added

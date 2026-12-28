@@ -24,7 +24,7 @@
 *Protocols, evidence stores, and learning loops for AI-assisted software.*
 
 <!-- version:start -->
-**v1.29.0** — current release. See [CHANGELOG.md](CHANGELOG.md) for what shipped.
+**v1.30.0** — current release. See [CHANGELOG.md](CHANGELOG.md) for what shipped.
 <!-- version:end -->
 
 📖 **[Read the handbook →](https://dogfood-lab.github.io/testing-os/handbook/)**
@@ -134,7 +134,7 @@ Requires Node ≥ 22. CI matrix runs Node 22 + 24 on `ubuntu-latest`; locally va
 
 ## Versioning
 
-All `@dogfood-lab/*` packages bump together — one number across the monorepo. Eight packages publish to npm under `@dogfood-lab` at v1.29.0 in lockstep (`shared`, `schemas`, `verify`, `report`, `ingest`, `findings`, `dogfood-swarm`, `atlas`); the ninth, `@dogfood-lab/portfolio`, stays internal. The version line near the top of this README is auto-stamped from `package.json` via [`scripts/sync-version.mjs`](scripts/sync-version.mjs) on every `npm run build` (including localized `README.*.md` variants).
+All `@dogfood-lab/*` packages bump together — one number across the monorepo. Eight packages publish to npm under `@dogfood-lab` at v1.30.0 in lockstep (`shared`, `schemas`, `verify`, `report`, `ingest`, `findings`, `dogfood-swarm`, `atlas`); the ninth, `@dogfood-lab/portfolio`, stays internal. The version line near the top of this README is auto-stamped from `package.json` via [`scripts/sync-version.mjs`](scripts/sync-version.mjs) on every `npm run build` (including localized `README.*.md` variants).
 
 ## License
 

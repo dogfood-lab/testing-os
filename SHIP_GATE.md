@@ -36,7 +36,7 @@
 - [x] `[all]` README is current: what it does, install, usage, supported platforms + runtime versions (2026-04-25)
 - [x] `[all]` CHANGELOG.md (Keep a Changelog format) — updated with v1.0.0 entry (2026-04-25)
 - [x] `[all]` LICENSE file present and repo states support status (2026-04-25)
-- [x] `[cli]` `--help` output accurate for all commands and flags — `swarm` bin documents its 33 subcommands (init, domains, dispatch, collect, doctor, revalidate, rewind, redrive, reconcile, reopen, close, resolve, roadmap, clean, clean-claims, verify, verify-fixed, verify-recurring, verify-unverified, verify-approved, receipt, advance, adjudicate, status, resume, history, approve, defer, reject, persist, findings, runs, trends) (2026-04-25, last re-affirmed 2026-12-10 at v1.29.0 — `--isolate` is the dispatch default, `--no-isolate` is the escape; `test`/`treatment`/`complete` are run statuses, not dispatchable phases)
+- [x] `[cli]` `--help` output accurate for all commands and flags — `swarm` bin documents its 33 subcommands (init, domains, dispatch, collect, doctor, revalidate, rewind, redrive, reconcile, reopen, close, resolve, roadmap, clean, clean-claims, verify, verify-fixed, verify-recurring, verify-unverified, verify-approved, receipt, advance, adjudicate, status, resume, history, approve, defer, reject, persist, findings, runs, trends) (2026-04-25, last re-affirmed 2026-12-28 at v1.30.0 — `--isolate` is the dispatch default, `--no-isolate` is the escape; `test`/`treatment`/`complete` are run statuses, not dispatchable phases)
 - [ ] `[cli|mcp|desktop]` SKIP: testing-os tools don't expose user-facing logging level controls. The receiver workflow logs via GitHub Actions; the `swarm` CLI prints to stdout/stderr. No secrets to redact in operator output. Promote if a logging-level requirement surfaces.
 - [ ] `[mcp]` SKIP: not an MCP server.
 - [x] `[complex]` HANDBOOK.md — the Astro Starlight handbook serves this purpose, deployed at [dogfood-lab.github.io/testing-os/](https://dogfood-lab.github.io/testing-os/) (2026-04-25)
@@ -44,11 +44,11 @@
 ## D. Shipping Hygiene
 
 - [x] `[all]` `verify` script exists (test + build + smoke in one command) — `npm run verify` (2026-04-25)
-- [x] `[all]` Version in manifest matches git tag — root + 9 packages all at `1.29.0`, tag `v1.29.0` (2026-12-10)
+- [x] `[all]` Version in manifest matches git tag — root + 9 packages all at `1.30.0`, tag `v1.30.0` (2026-12-28)
 - [x] `[all]` Dependency scanning — `npm audit --audit-level=moderate` wired into `ci.yml` (Node 22 leg, transient-network tolerant) and `release.yml` (fail-closed pre-publish gate), alongside Dependabot security alerts and update PRs (2026-12-28)
 - [x] `[all]` Automated dependency updates — Dependabot is live on both ecosystems (npm root + `/site`, grouped non-majors; github-actions): the 2026-07-03 sweep merged 5 PRs (#44 checkout v7, #51 @types/node 26, #52 site non-major group, #49 Astro 7, #48 site-theme 2.1 — the two site majors validated by the deployed accent + pa11y gates), with 1 held open (#50 js-yaml 4→5: two script gates fail under v5 — a real migration, tracked in HANDOFF.md). (2026-07-03)
-- [x] `[npm]` Eight of nine `@dogfood-lab/*` packages are published on npm (six since v1.2.0: `schemas`, `verify`, `report`, `ingest`, `findings`, `dogfood-swarm`; `atlas` from v1.13.0; `shared` added post-v1.29.0); headline install is `npm install -g @dogfood-lab/dogfood-swarm`. The ninth (`@dogfood-lab/portfolio`) remains intentionally workspace-internal. Per-package READMEs carry the canonical logo since v1.2.1. (2026-05-14, last re-affirmed 2026-12-10 at v1.29.0)
-- [x] `[npm]` `engines.node` set — root `package.json` has `"engines": {"node": ">=22"}` (tightened from `>=20` to `>=22` in v1.2.2 to match the CI Node 22 + 24 matrix; last re-affirmed 2026-12-10 at v1.29.0)
+- [x] `[npm]` Eight of nine `@dogfood-lab/*` packages are published on npm (six since v1.2.0: `schemas`, `verify`, `report`, `ingest`, `findings`, `dogfood-swarm`; `atlas` from v1.13.0; `shared` from v1.30.0); headline install is `npm install -g @dogfood-lab/dogfood-swarm`. The ninth (`@dogfood-lab/portfolio`) remains intentionally workspace-internal. Per-package READMEs carry the canonical logo since v1.2.1. (2026-05-14, last re-affirmed 2026-12-28 at v1.30.0)
+- [x] `[npm]` `engines.node` set — root `package.json` has `"engines": {"node": ">=22"}` (tightened from `>=20` to `>=22` in v1.2.2 to match the CI Node 22 + 24 matrix; last re-affirmed 2026-12-28 at v1.30.0)
 - [x] `[npm]` Lockfile committed (2026-04-25)
 - [ ] `[vsix]` SKIP: not a VS Code extension.
 - [ ] `[desktop]` SKIP: not a desktop app.
