@@ -4,7 +4,7 @@ import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSy
 import { homedir } from 'node:os';
 import { isAbsolute, posix, relative, resolve, sep, win32 } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { git, head, inHistory, READ_ONLY_ENV, withoutGitLocation } from './git.js';
+import { git, gitAsync, head, inHistory, inHistoryAsync, READ_ONLY_ENV, withoutGitLocation } from './git.js';
 import { readSnapshot } from './map.js';
 
 /**
@@ -272,6 +272,14 @@ export function createRefresher({ spawnWorker = forkWorker, env = process.env, n
     return done.snapshot;
   }
 
+  async function snapshotForAsync(root, committedCommit) {
+    const done = finished.get(keyOf(root));
+    if (!done?.snapshot) return null;
+    if (!(await inHistoryAsync(root, done.head))) return null;
+    if (committedCommit && committedCommit !== done.head && !(await gitAsync(root, ['merge-base', '--is-ancestor', committedCommit, done.head])).ok) return null;
+    return done.snapshot;
+  }
+
   function status(root) {
     return runs.get(keyOf(root)) ?? null;
   }
@@ -293,5 +301,5 @@ export function createRefresher({ spawnWorker = forkWorker, env = process.env, n
     for (const run of stopping) remove(run.out);
   }
 
-  return { start, status, snapshotFor, stopAll, cacheDir: (root) => place(root).dir ?? null };
+  return { start, status, snapshotFor, snapshotForAsync, stopAll, cacheDir: (root) => place(root).dir ?? null };
 }
