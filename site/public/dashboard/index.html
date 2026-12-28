@@ -62,11 +62,11 @@ const CONFIG = {
 :root, html[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0b0f14; --panel: #111823; --panel2: #0d131c;
-  --border: #1f2b3a; --border2: #2e3f55; --border-in: #52657d;
+  --border: #1f2b3a; --border2: #2e3f55; --border-in: #52657d; --border-interactive: #5c718c;
   --text: #dbe6f1; --dim: #8b9bad; --faint: #7d8fa4;
   --ok: #34d399; --ok-ui: #34d399; --ok-text: #34d399; --ok-ink: #04281c; --ok-tint: rgba(52,211,153,.13);
-  --bad: #f87171; --bad-text: #f87171; --bad-ink: #310808; --bad-tint: rgba(248,113,113,.12);
-  --wrn: #fbbf24; --wrn-text: #fbbf24; --wrn-ink: #2e2103; --wrn-tint: rgba(251,191,36,.12);
+  --bad: #f87171; --bad-ui: #f87171; --bad-text: #f87171; --bad-ink: #310808; --bad-tint: rgba(248,113,113,.12);
+  --wrn: #fbbf24; --wrn-ui: #fbbf24; --wrn-text: #fbbf24; --wrn-ink: #2e2103; --wrn-tint: rgba(251,191,36,.12);
   --neu-text: #9fb0c1; --neu-tint: rgba(148,163,184,.13);
   --label-bg: #39424e; --focus: #34d399;
   --row-alt: rgba(255,255,255,.024); --hover: rgba(255,255,255,.05);
@@ -77,11 +77,11 @@ const CONFIG = {
 html[data-theme="light"] {
   color-scheme: light;
   --bg: #f3f5f7; --panel: #ffffff; --panel2: #fafbfc;
-  --border: #dbe2ea; --border2: #b9c6d5; --border-in: #6b7c90;
+  --border: #dbe2ea; --border2: #b9c6d5; --border-in: #6b7c90; --border-interactive: #6b7c90;
   --text: #1a2532; --dim: #576878; --faint: #5f6e81;
   --ok: #34d399; --ok-ui: #047857; --ok-text: #047857; --ok-ink: #04281c; --ok-tint: rgba(52,211,153,.16);
-  --bad: #f87171; --bad-text: #b91c1c; --bad-ink: #310808; --bad-tint: rgba(248,113,113,.13);
-  --wrn: #fbbf24; --wrn-text: #92400e; --wrn-ink: #2e2103; --wrn-tint: rgba(251,191,36,.18);
+  --bad: #f87171; --bad-ui: #dc2626; --bad-text: #b91c1c; --bad-ink: #310808; --bad-tint: rgba(248,113,113,.13);
+  --wrn: #fbbf24; --wrn-ui: #b45309; --wrn-text: #92400e; --wrn-ink: #2e2103; --wrn-tint: rgba(251,191,36,.18);
   --neu-text: #576878; --neu-tint: rgba(100,116,139,.12);
   --label-bg: #4b5563; --focus: #047857;
   --row-alt: rgba(15,32,50,.028); --hover: rgba(15,32,50,.055);
@@ -97,8 +97,7 @@ body {
   overflow-x: clip;
 }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 28px); }
-a { color: var(--ok-text); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a { color: var(--ok-text); text-decoration: underline; text-underline-offset: 2px; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .num, .age, .trate, .stamps, .cnum, .cardn { font-variant-numeric: tabular-nums; }
@@ -117,11 +116,11 @@ h1 .hd-sep { color: var(--faint); font-weight: 400; }
 .lastev b { color: var(--text); font-weight: 600; }
 .spacer { flex: 1; }
 .btn {
-  background: var(--panel); border: 1px solid var(--border); border-radius: 6px;
+  background: var(--panel); border: 1px solid var(--border-interactive); border-radius: 6px;
   padding: 5px 11px; font-size: 12.5px; cursor: pointer;
   transition: background-color .15s, border-color .15s, color .15s;
 }
-.btn:hover { border-color: var(--border2); background: var(--hover); }
+.btn:hover { border-color: var(--dim); background: var(--hover); }
 .btn:disabled { opacity: .55; cursor: default; }
 .switch { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--dim); cursor: pointer; }
 .switch input { accent-color: var(--ok-ui); width: 14px; height: 14px; margin: 0; cursor: pointer; }
@@ -152,15 +151,15 @@ h1 .hd-sep { color: var(--faint); font-weight: 400; }
   padding: 12px 14px;
   transition: background-color .15s, border-color .15s;
 }
-button.chip { cursor: pointer; }                            /* v1.0: skeleton chips are spans — no pointer/hover affordance */
-button.chip:hover { border-color: var(--border2); }
+button.chip { cursor: pointer; border-color: var(--border-interactive); } /* v1.0: skeleton chips are spans — no pointer/hover affordance */
+button.chip:hover { border-color: var(--dim); }
 .chip:disabled { cursor: default; opacity: .6; }
 .chip .cnum { font-size: 21px; font-weight: 650; line-height: 1; }
 .chip .clab { font-size: 12px; color: var(--dim); }
 .chip .clab::before { content: "●"; font-size: 8px; vertical-align: 2px; margin-right: 5px; }
 .chip-ok  .clab::before { color: var(--ok-ui); }
-.chip-bad .clab::before { color: var(--bad); }
-.chip-wrn .clab::before { color: var(--wrn); }
+.chip-bad .clab::before { color: var(--bad-ui); }
+.chip-wrn .clab::before { color: var(--wrn-ui); }
 .chip-neu .clab::before { color: var(--faint); }
 .chip[aria-pressed="true"] { border-color: var(--focus); background: var(--ok-tint); }
 .chip[aria-pressed="true"] .clab { color: var(--text); }
@@ -774,7 +773,7 @@ function sparkline(hist) {
     const y = Y[h.verified] != null ? Y[h.verified] : 8;
     pts.push(x + "," + y);
     if (h.verified === "pass") nPass++; else if (h.verified === "fail") nFail++;
-    const c = h.verified === "pass" ? "var(--ok)" : h.verified === "fail" ? "var(--bad)" : "var(--wrn)";
+    const c = h.verified === "pass" ? "var(--ok-ui)" : h.verified === "fail" ? "var(--bad-ui)" : "var(--wrn-ui)";
     dots += '<circle cx="' + x + '" cy="' + y + '" r="2" fill="' + c + '"></circle>';
   });
   const other = n - nPass - nFail;
@@ -1449,7 +1448,7 @@ function clusterColor(items) {
     if (r.verified === "fail") anyFail = true;
     else if (r.verified !== "pass") anyOther = true;
   }
-  return anyFail ? "var(--bad)" : (anyOther ? "var(--wrn)" : "var(--ok)");
+  return anyFail ? "var(--bad-ui)" : (anyOther ? "var(--wrn-ui)" : "var(--ok-ui)");
 }
 function clusterBreakdown(items) {
   let p = 0, f = 0, o = 0;
