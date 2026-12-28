@@ -87,7 +87,7 @@ li { margin: 6px 0; }
 .flow { margin: 20px 0 8px; }
 .flow-svg { display: block; max-width: 100%; height: auto; }
 .flow figcaption { max-width: 76ch; color: var(--dim); font-size: 14px; margin-top: 8px; }
-.flow .node rect { fill: var(--panel); stroke: var(--border2); stroke-width: 1.25; }
+.flow .node rect { fill: var(--panel); stroke: var(--faint); stroke-width: 1.25; }
 .flow .node-text rect { stroke-dasharray: 5 4; }
 .flow text { fill: var(--text); font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .flow text.sub { fill: var(--dim); }
@@ -133,8 +133,9 @@ footer { border-top: 1px solid var(--border); padding: 14px 0 30px; font-size: 1
   <noscript>
     <p class="state">Atlas draws this page with JavaScript. Without it, the <a href="https://raw.githubusercontent.com/dogfood-lab/testing-os/atlas-render/indexes/atlas/llms.txt">Atlas fleet index</a> lists every rendered repository as plain text, with links to its page as markdown and as page.json.</p>
   </noscript>
-  <article id="page" aria-live="polite" aria-busy="true">
-    <p class="state" role="status">Loading the map.</p>
+  <p id="atlasStatus" class="sr" role="status" aria-live="polite" aria-atomic="true"></p>
+  <article id="page" aria-busy="true">
+    <p class="state">Loading the map.</p>
   </article>
 </main>
 <footer>
@@ -156,11 +157,13 @@ const served = servedBase(CONFIG.atlasBase);
 if (served) document.getElementById("nav-dashboard").remove();
 
 const out = document.getElementById("page");
+const statusEl = document.getElementById("atlasStatus");
 
-function show(html, title) {
+function show(html, title, statusText) {
   out.innerHTML = html;
   out.setAttribute("aria-busy", "false");
   if (title) document.title = title;
+  if (statusEl) statusEl.textContent = statusText || (title ? title + " loaded." : "Atlas page loaded.");
 }
 
 async function load(url) {
@@ -177,7 +180,7 @@ async function main() {
   if (params.has("repo")) {
     const repo = params.get("repo");
     if (!isRepo(repo)) {
-      show(state("That is not a repository name. Use ?repo=owner/name, with letters, digits, dots, dashes and underscores."), "Atlas");
+      show(state("That is not a repository name. Use ?repo=owner/name, with letters, digits, dots, dashes and underscores."), "Atlas", "Invalid repository name.");
       return;
     }
     try {
@@ -187,21 +190,21 @@ async function main() {
         load(pageDataUrl(CONFIG.atlasBase, repo)),
         load(historyDataUrl(CONFIG.atlasBase, repo)).then((res) => (res.absent ? null : res.data), () => null)
       ]);
-      if (got.absent) { show(state("This repository has not been rendered yet."), repo + ": not rendered"); return; }
+      if (got.absent) { show(state("This repository has not been rendered yet."), repo + ": not rendered", repo + " has not been rendered yet."); return; }
       if (!Array.isArray(got.data.doors)) throw new Error("the file has an unexpected shape");
-      show(renderPage(got.data, { repo, history, served }), pageTitle(got.data, { repo }));
+      show(renderPage(got.data, { repo, history, served }), pageTitle(got.data, { repo }), "Loaded Atlas map for " + repo + ".");
     } catch (err) {
-      show(state("Could not load the map for " + repo + ": " + ((err && err.message) || String(err)) + "."), "Atlas");
+      show(state("Could not load the map for " + repo + ": " + ((err && err.message) || String(err)) + "."), "Atlas", "Could not load the map for " + repo + ".");
     }
     return;
   }
   try {
     const got = await load(CONFIG.atlasBase + CONFIG.paths.atlasFleet);
-    if (got.absent) { show(state(served ? "No render yet. The first run has not finished." : "No render yet. The weekly job has not run."), "Atlas"); return; }
+    if (got.absent) { show(state(served ? "No render yet. The first run has not finished." : "No render yet. The weekly job has not run."), "Atlas", "No Atlas render published yet."); return; }
     if (!Array.isArray(got.data.repositories)) throw new Error("the file has an unexpected shape");
-    show(renderFleet(got.data, Date.now(), { served }), "Atlas");
+    show(renderFleet(got.data, Date.now(), { served }), "Atlas", "Loaded Atlas fleet with " + got.data.repositories.length + " repositories.");
   } catch (err) {
-    show(state("Could not load the fleet: " + ((err && err.message) || String(err)) + "."), "Atlas");
+    show(state("Could not load the fleet: " + ((err && err.message) || String(err)) + "."), "Atlas", "Could not load the Atlas fleet.");
   }
 }
 

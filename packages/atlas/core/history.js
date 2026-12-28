@@ -191,20 +191,68 @@ export function analyzeHistory(commits, options) {
   }
   const decision = decideFloor(qualifying.length, sourceFilesReachingStrongFloor, options);
   const floorUsed = decision.sharedFloorUsed;
-  const eligible = [...touches.entries()].filter(([, set]) => set.size >= revisionFloor);
   const pairs = [];
-  for (let i = 0; i < eligible.length; i += 1) {
-    for (let j = i + 1; j < eligible.length; j += 1) {
-      const [left, leftSet] = eligible[i];
-      const [right, rightSet] = eligible[j];
-      let shared = 0;
-      for (const hash of leftSet) if (rightSet.has(hash)) shared += 1;
-      const denominator = leftSet.size + rightSet.size - shared;
-      const strength = denominator === 0 ? 0 : shared / denominator;
-      if (shared < floorUsed || strength < strengthFloor) continue;
-      const a = left < right ? left : right;
-      const b = left < right ? right : left;
-      pairs.push({ a, b, shared, either: denominator, strength: round(strength) });
+  if (floorUsed > 0) {
+    const eligibleCounts = new Map();
+    for (const [path, set] of touches) {
+      if (set.size >= revisionFloor) eligibleCounts.set(path, set.size);
+    }
+    // Group unique eligible paths per unique qualifying commit hash so duplicate
+    // hashes or repeated paths in direct calls match the Set-based semantics.
+    const commitsByHash = new Map();
+    for (const commit of qualifying) {
+      let paths = commitsByHash.get(commit.hash);
+      for (const file of commit.files) {
+        if (!eligibleCounts.has(file.path)) continue;
+        if (!paths) {
+          paths = new Set();
+          commitsByHash.set(commit.hash, paths);
+        }
+        paths.add(file.path);
+      }
+    }
+    const pairCounts = new Map();
+    for (const pathSet of commitsByHash.values()) {
+      if (pathSet.size < 2) continue;
+      const paths = [...pathSet].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+      for (let i = 0; i < paths.length - 1; i += 1) {
+        const a = paths[i];
+        let inner = pairCounts.get(a);
+        if (!inner) {
+          inner = new Map();
+          pairCounts.set(a, inner);
+        }
+        for (let j = i + 1; j < paths.length; j += 1) {
+          const b = paths[j];
+          inner.set(b, (inner.get(b) ?? 0) + 1);
+        }
+      }
+    }
+    for (const [a, inner] of pairCounts) {
+      const leftCount = eligibleCounts.get(a);
+      for (const [b, shared] of inner) {
+        if (shared < floorUsed) continue;
+        const either = leftCount + eligibleCounts.get(b) - shared;
+        const strength = either === 0 ? 0 : shared / either;
+        if (strength < strengthFloor) continue;
+        pairs.push({ a, b, shared, either, strength: round(strength) });
+      }
+    }
+  } else {
+    const eligible = [...touches.entries()].filter(([, set]) => set.size >= revisionFloor);
+    for (let i = 0; i < eligible.length; i += 1) {
+      for (let j = i + 1; j < eligible.length; j += 1) {
+        const [left, leftSet] = eligible[i];
+        const [right, rightSet] = eligible[j];
+        let shared = 0;
+        for (const hash of leftSet) if (rightSet.has(hash)) shared += 1;
+        const denominator = leftSet.size + rightSet.size - shared;
+        const strength = denominator === 0 ? 0 : shared / denominator;
+        if (shared < floorUsed || strength < strengthFloor) continue;
+        const a = left < right ? left : right;
+        const b = left < right ? right : left;
+        pairs.push({ a, b, shared, either: denominator, strength: round(strength) });
+      }
     }
   }
   pairs.sort((a, b) => (a.a < b.a ? -1 : a.a > b.a ? 1 : a.b < b.b ? -1 : a.b > b.b ? 1 : 0));

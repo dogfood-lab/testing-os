@@ -75,10 +75,11 @@ function harness(t, setup) {
     if (args[0] === 'ls-remote') {
       if (setup.headFails) return { status: 128, stdout: '', stderr: 'could not read Username' };
       if (setup.headEmpty) return { status: 0, stdout: '', stderr: '' };
-      const url = args[2] || '';
+      const sepIndex = args.indexOf('--');
+      const url = (sepIndex === -1 ? args[2] : args[sepIndex + 1]) || '';
       const name = url.match(/github\.com\/(.+?)(?:\.git)?$/)?.[1] ?? '';
       const sha = setup.heads?.[name] ?? 'a'.repeat(40);
-      const branch = args[3] || 'main';
+      const branch = (sepIndex === -1 ? args[3] : args[sepIndex + 2]) || 'main';
       return { status: 0, stdout: `${sha}\trefs/heads/${branch}\n`, stderr: '' };
     }
     if (args[0] === 'clone') {
@@ -282,7 +283,7 @@ describe('atlas weekly render', () => {
     const ok = harness(t, { lab: [PUBLIC], heads: { 'dogfood-lab/testing-os': sha } });
     const rendered = await ok.runFleet();
     const lookup = ok.calls.find((call) => call[1][0] === 'ls-remote');
-    assert.deepEqual(lookup[1], ['ls-remote', '--heads', 'https://github.com/dogfood-lab/testing-os.git', 'main']);
+    assert.deepEqual(lookup[1], ['ls-remote', '--heads', '--', 'https://github.com/dogfood-lab/testing-os.git', 'main']);
     assert.equal(lookup[2].env.GIT_CONFIG_COUNT, '1');
     assert.equal(lookup[2].env.GIT_CONFIG_KEY_0, 'credential.helper');
     assert.equal(lookup[2].env.GIT_CONFIG_VALUE_0, '');
