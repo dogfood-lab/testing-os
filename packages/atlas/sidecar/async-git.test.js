@@ -34,9 +34,11 @@ describe('async sidecar git reads', () => {
   });
 
   it('keeps the event loop responsive so a 1 ms timer fires during callTool', async () => {
+    const repo = mappedRepository(FIXTURE, { prefix: 'atlas-async-timer-' });
+    scratch.push(repo);
     const tools = createTools();
     try {
-      const fixed = fixRoots({ cwd: REPO_ROOT, clientDirs: [], repos: null });
+      const fixed = fixRoots({ cwd: repo, clientDirs: [], repos: null });
       let timerFiredAt = null;
       const startedAt = performance.now();
       const timer = new Promise((done) => {
@@ -45,7 +47,7 @@ describe('async sidecar git reads', () => {
           done();
         }, 1);
       });
-      const result = await tools.callTool('atlas_overview', {}, { fixed, cwd: REPO_ROOT });
+      const result = await tools.callTool('atlas_overview', {}, { fixed, cwd: repo });
       const finishedAt = performance.now();
       await timer;
       assert.notEqual(result.isError, true, result.content[0].text);
