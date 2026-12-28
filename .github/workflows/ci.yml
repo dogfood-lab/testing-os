@@ -464,11 +464,11 @@ jobs:
         run: npx vitest run packages/schemas/ --coverage.enabled --coverage.provider=v8 --coverage.reporter=lcov --coverage.reporter=text-summary --coverage.reportsDirectory=coverage/vitest --reporter=default --reporter=junit --outputFile.junit=packages/schemas/junit.xml
       # One lcov report from the raw coverage of every process above. c8
       # follows the source maps the build writes, so the schemas package's
-      # dist/ reads back as its TypeScript. The exact version keeps npx from
-      # fetching whichever c8 is newest on the day.
+      # dist/ reads back as its TypeScript. c8 is locked in devDependencies
+      # and package-lock.json so CI never downloads it at runtime.
       - name: Coverage report
         if: ${{ env.COVERAGE_LEG == 'true' }}
-        run: npx --yes c8@12.0.0 report --temp-directory "$RUNNER_TEMP/v8-coverage" --reporter=lcov --reporter=text-summary --report-dir coverage/c8
+        run: npx --no-install c8 report --temp-directory "$RUNNER_TEMP/v8-coverage" --reporter=lcov --reporter=text-summary --report-dir coverage/c8
       # The codecov job below uploads what these two steps save; this job
       # never holds an OIDC token. Coverage is saved when the steps above
       # produced it, and test results whenever test:scripts ran, failures
@@ -689,27 +689,20 @@ jobs:
   # F-92a05b18 (ci-tooling amend, run swarm-1784091637-5127): scripts/check-
   # step-fixtures.test.mjs carries a win32-only branch in its local
   # resolveSh() helper (walks `git --exec-path` upward for Git-for-Windows'
-  # bundled usr/bin/sh.exe / bin/sh.exe) that has executed zero times in CI
-  # across every wave of this run — build-and-test above is ubuntu-latest
-  # only, and on Linux the preceding plain spawnSync('sh', ...) probe always
-  # succeeds first, short-circuiting before the win32 branch is ever reached.
-  # If that branch regresses, nobody would know until a human happened to run
-  # the suite locally on Windows (this repo's own primary dev platform per
-  # root CLAUDE.md).
+  # bundled usr/bin/sh.exe / bin/sh.exe) and scripts/git-test-env.test.mjs
+  # exercises transient Windows rmSync cleanup retries; build-and-test above is
+  # ubuntu-latest only, where win32 branches are not reached.
   #
-  # This job gives the branch a real, repeatable, CI-visible proof-of-life
-  # WITHOUT adding a standing windows-latest leg to the default push/PR
+  # This job gives those win32 paths a real, repeatable, CI-visible proof-of-
+  # life WITHOUT adding a standing windows-latest leg to the default push/PR
   # matrix: github-actions.md says "Avoid windows-latest unless Windows-
   # only", and windows-latest runs at roughly 2x the per-minute cost of
   # ubuntu-latest. `if: github.event_name == 'workflow_dispatch'` means this
   # job does not even queue a runner on push or pull_request — standing cost
   # is zero; the 2x-cost minutes are spent only when a human deliberately
-  # dispatches this workflow to re-prove the branch, e.g. after touching
-  # resolveSh() or its Git-for-Windows discovery logic. Runs ONLY this one
-  # test file, not the full suite/matrix (narrow, already-loud-on-failure
-  # surface — see the finding for the assert.deepEqual(allViolations, [])
-  # failure shape). Every action reference below is the SAME pin used by
-  # build-and-test above.
+  # dispatches this workflow to re-prove the win32 branches. Runs ONLY those
+  # two win32-safe targeted test files, not the full suite/matrix. Every action
+  # reference below is the SAME pin used by build-and-test above.
   windows-step-fixtures-proof-of-life:
     if: github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
@@ -725,4 +718,4 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node --test scripts/check-step-fixtures.test.mjs
+      - run: node --test --import=./scripts/lib/git-test-env.mjs scripts/check-step-fixtures.test.mjs scripts/git-test-env.test.mjs

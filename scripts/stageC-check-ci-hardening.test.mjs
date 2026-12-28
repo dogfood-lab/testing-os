@@ -114,16 +114,16 @@ test('F-92a05b18: windows-step-fixtures-proof-of-life job exists, runs on window
   assert.match(
     jobBlock,
     /runs-on:\s*windows-latest/,
-    'the whole point of this job is exercising the win32-only resolveSh() branch — it must run on windows-latest',
+    'the whole point of this job is exercising the win32-only resolveSh() and git-test-env branches — it must run on windows-latest',
   );
   assert.match(
     jobBlock,
     /if:\s*github\.event_name\s*==\s*'workflow_dispatch'/,
-    "the job must be gated to workflow_dispatch only — a push/PR trigger would add a standing ~2x-cost windows-latest leg this finding's recommendation explicitly rejected",
+    "the job must be gated to workflow_dispatch only — a push/PR/schedule trigger would add a standing ~2x-cost windows-latest leg this finding's recommendation explicitly rejected",
   );
 });
 
-test('F-92a05b18: the proof-of-life job runs ONLY scripts/check-step-fixtures.test.mjs — checkout, setup-node, npm ci, and exactly that one test command, never the full suite or a build step', () => {
+test('F-92a05b18: the proof-of-life job runs ONLY the win32-safe targeted script tests — checkout, setup-node, npm ci, and exactly check-step-fixtures + git-test-env, never the full suite or a build step', () => {
   const text = readFileSync(ciPath, 'utf8');
   const jobBlock = windowsJobBlock(text);
   assert.match(jobBlock, /uses:\s*actions\/checkout@/, 'must check out the repo');
@@ -131,16 +131,24 @@ test('F-92a05b18: the proof-of-life job runs ONLY scripts/check-step-fixtures.te
   assert.match(jobBlock, /run:\s*npm ci\s*$/m, 'must install dependencies via npm ci');
   assert.match(
     jobBlock,
-    /run:\s*node --test scripts\/check-step-fixtures\.test\.mjs\s*$/m,
-    'must run exactly the one test file this finding names',
+    /run:\s*node --test --import=\.\/scripts\/lib\/git-test-env\.mjs scripts\/check-step-fixtures\.test\.mjs scripts\/git-test-env\.test\.mjs\s*$/m,
+    'must run exactly the two win32-safe targeted test files',
   );
-  // Narrow surface, not the full suite/matrix — the dispatch's own
-  // constraint. packages/portfolio (the test file's one workspace import) is
-  // plain JS, so no build step is needed to exercise it.
   assert.doesNotMatch(jobBlock, /run:\s*npm test\s*$/m, 'must not run the full suite — narrow proof-of-life only');
-  assert.doesNotMatch(jobBlock, /run:\s*npm run build/, 'the target test file needs no build step (packages/portfolio is plain JS, not compiled)');
+  assert.doesNotMatch(jobBlock, /run:\s*npm run test:scripts\s*$/m, 'must not run full test:scripts on windows-latest');
+  assert.doesNotMatch(jobBlock, /run:\s*npm run build/, 'the target test files need no build step (packages/portfolio is plain JS, not compiled)');
   assert.doesNotMatch(jobBlock, /run:\s*npm run verify/, 'must not run the full verify gate');
-  assert.doesNotMatch(jobBlock, /\bstrategy\s*:/, 'a single-purpose proof-of-life job must not carry a matrix — one Node version is enough to exercise the win32 branch');
+  assert.doesNotMatch(jobBlock, /\bstrategy\s*:/, 'a single-purpose proof-of-life job must not carry a matrix — one Node version is enough to exercise the win32 branches');
+});
+
+test('Coverage report runs locked c8 from devDependencies with npx --no-install', () => {
+  const text = readFileSync(ciPath, 'utf8');
+  assert.match(
+    text,
+    /run:\s*npx --no-install c8 report\b/,
+    'ci.yml must invoke locked c8 via `npx --no-install c8 report` rather than downloading at runtime',
+  );
+  assert.doesNotMatch(text, /npx --yes c8/, 'ci.yml must not fetch c8 dynamically via npx --yes');
 });
 
 test('F-92a05b18: the proof-of-life job pins the exact same actions/checkout and actions/setup-node SHAs as build-and-test — one pin source, not a second one that can silently drift out of sync', () => {
