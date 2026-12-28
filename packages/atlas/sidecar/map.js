@@ -228,7 +228,7 @@ async function readJsonAsync(path) {
   try {
     return parsed(await readFile(path, 'utf8'));
   } catch (err) {
-    if (err?.code === 'ENOENT') return parsed(null);
+    if (err?.code === 'ENOENT' || err?.code === 'ENOTDIR') return parsed(null);
     throw err;
   }
 }
@@ -386,7 +386,7 @@ export async function readSnapshotAsync(root, dir, identity) {
       return { ok: true, snapshot: cached.snapshot };
     }
     if (!(await inHistoryAsync(root, cached.snapshot.commit))) {
-      snapshotCache.delete(key);
+      if (snapshotCache.get(key) === cached) snapshotCache.delete(key);
       return foreignErrorAsync(root, identity, cached.snapshot.commit);
     }
     cached.head = gitState.head;
