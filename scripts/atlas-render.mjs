@@ -165,7 +165,7 @@ export function pushAuthEnv(token) {
 
 async function defaultBranchHead(run, fullName, branch) {
   const url = `https://github.com/${fullName}.git`;
-  const result = await run('git', ['ls-remote', '--heads', url, branch], { env: unauthenticatedGitEnv() });
+  const result = await run('git', ['ls-remote', '--heads', '--', url, branch], { env: unauthenticatedGitEnv() });
   const sha = result?.status === 0 ? headSha(result.stdout) : null;
   if (!sha) throw new Error(commandReason('head', result));
   return { branch, sha };

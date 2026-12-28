@@ -131,15 +131,20 @@ function sortKeys(value) {
 function facts({ structure, statistics }) {
   const boundaries = [...(structure.boundaries ?? [])].sort((a, b) => cmp(a.name, b.name));
   const boundaryOf = new Map();
-  const tracked = [];
+  const trackedDirs = new Set();
+  const indexDirs = (path) => {
+    for (let at = path.indexOf('/'); at !== -1; at = path.indexOf('/', at + 1)) {
+      trackedDirs.add(path.slice(0, at));
+    }
+  };
   for (const boundary of boundaries) {
     for (const file of boundary.files ?? []) {
       boundaryOf.set(file.path, boundary.name);
-      tracked.push(file.path);
+      indexDirs(file.path);
     }
   }
-  for (const file of [...(structure.unassigned ?? []), ...(structure.overlaps ?? [])]) tracked.push(file.path);
-  const isDir = (target) => tracked.some((path) => path.startsWith(`${target}/`));
+  for (const file of [...(structure.unassigned ?? []), ...(structure.overlaps ?? [])]) indexDirs(file.path);
+  const isDir = (target) => trackedDirs.has(target);
   const fileOf = new Map();
   for (const file of [...boundaries.flatMap((boundary) => boundary.files ?? []), ...(structure.unassigned ?? []), ...(structure.overlaps ?? [])]) {
     fileOf.set(file.path, file);
@@ -149,15 +154,19 @@ function facts({ structure, statistics }) {
   // reproducing displayName; a field that names a part keeps its id.
   const sites = siteCount(boundaries);
   const partLabels = Object.fromEntries(boundaries.map((boundary) => [boundary.name, displayName(boundary, { sites })]));
-  const spans = new Map();
-  const partsUnder = (dir) => {
-    if (!spans.has(dir)) {
-      const parts = new Set();
-      for (const [path, part] of boundaryOf) if (path.startsWith(`${dir}/`)) parts.add(part);
-      spans.set(dir, parts.size);
+  const partsByDir = new Map();
+  for (const [path, part] of boundaryOf) {
+    for (let at = path.indexOf('/'); at !== -1; at = path.indexOf('/', at + 1)) {
+      const dir = path.slice(0, at);
+      let parts = partsByDir.get(dir);
+      if (!parts) {
+        parts = new Set();
+        partsByDir.set(dir, parts);
+      }
+      parts.add(part);
     }
-    return spans.get(dir);
-  };
+  }
+  const partsUnder = (dir) => partsByDir.get(dir)?.size ?? 0;
   return {
     structure,
     statistics,
@@ -165,6 +174,7 @@ function facts({ structure, statistics }) {
     boundaryOf,
     fileOf,
     partLabels,
+    partsByDir,
     shown: (name) => (Object.hasOwn(partLabels, name) ? partLabels[name] : name),
     partsUnder,
     place: (target) => (isDir(target) ? `${target}/` : target),
@@ -1029,6 +1039,9 @@ function runPart(ctx, path) {
 }
 
 function partsUnder(ctx, dir) {
+  if (ctx.partsByDir && dir.endsWith('/')) {
+    return ctx.partsByDir.get(dir.slice(0, -1)) ?? new Set();
+  }
   const parts = new Set();
   for (const [file, boundary] of ctx.boundaryOf) if (file.startsWith(dir)) parts.add(boundary);
   return parts;
