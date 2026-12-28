@@ -654,3 +654,219 @@ describe('generatePortfolio overdue enforcement.review_after reporting', () => {
     ]);
   });
 });
+
+describe('loadPolicies skip diagnostics', () => {
+  it('warns with filePath and parse reason when a policy file has malformed YAML while loading healthy siblings', () => {
+    const root = mkdtempSync(join(tmpdir(), 'portfolio-bad-yaml-'));
+    try {
+      const orgDir = join(root, 'acme');
+      mkdirSync(orgDir, { recursive: true });
+      const badPath = join(orgDir, 'broken.yaml');
+      writeFileSync(badPath, 'repo: acme/broken\nsurfaces: [unterminated\n', 'utf-8');
+      writeFileSync(join(orgDir, 'good.yaml'), [
+        'repo: acme/good',
+        'enforcement:',
+        '  mode: required',
+        'surfaces:',
+        '  cli:',
+        '    required_scenarios: [smoke]',
+        '    freshness:',
+        '      max_age_days: 14',
+        '      warn_age_days: 7',
+        '',
+      ].join('\n'), 'utf-8');
+
+      const warnings = [];
+      const policies = loadPolicies(root, { logger: { warn: (msg) => warnings.push(String(msg)) } });
+
+      assert.ok(policies['acme/good'], 'healthy sibling policy must still load');
+      assert.equal(policies['acme/broken'], undefined);
+      assert.equal(warnings.length, 1);
+      assert.match(warnings[0], /^portfolio:/);
+      assert.ok(warnings[0].includes(badPath), `warning should include filePath: ${warnings[0]}`);
+      assert.match(warnings[0], /malformed/i);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('warns when a policy file is non-object YAML or has missing, non-string, or blank repo', () => {
+    const root = mkdtempSync(join(tmpdir(), 'portfolio-bad-repo-'));
+    try {
+      const orgDir = join(root, 'acme');
+      mkdirSync(orgDir, { recursive: true });
+      const nonObjectPath = join(orgDir, 'scalar.yaml');
+      const missingRepoPath = join(orgDir, 'missing-repo.yaml');
+      const numericRepoPath = join(orgDir, 'numeric-repo.yaml');
+      const blankRepoPath = join(orgDir, 'blank-repo.yaml');
+
+      writeFileSync(nonObjectPath, '- just-an-array\n', 'utf-8');
+      writeFileSync(missingRepoPath, 'enforcement:\n  mode: required\n', 'utf-8');
+      writeFileSync(numericRepoPath, 'repo: 12345\n', 'utf-8');
+      writeFileSync(blankRepoPath, 'repo: "   "\n', 'utf-8');
+      writeFileSync(join(orgDir, 'valid.yaml'), [
+        'repo: acme/valid',
+        'surfaces:',
+        '  cli:',
+        '    required_scenarios: [smoke]',
+        '',
+      ].join('\n'), 'utf-8');
+
+      const warnings = [];
+      const policies = loadPolicies(root, { logger: { warn: (msg) => warnings.push(String(msg)) } });
+
+      assert.deepEqual(Object.keys(policies), ['acme/valid']);
+      for (const expectedPath of [nonObjectPath, missingRepoPath, numericRepoPath, blankRepoPath]) {
+        const match = warnings.find((w) => w.startsWith('portfolio:') && w.includes(expectedPath));
+        assert.ok(match, `expected a portfolio warning naming ${expectedPath}; got ${JSON.stringify(warnings)}`);
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('does not throw when given a silent or null logger', () => {
+    const root = mkdtempSync(join(tmpdir(), 'portfolio-silent-logger-'));
+    try {
+      writeFileSync(join(root, 'broken.yaml'), 'repo: [unclosed\n', 'utf-8');
+      writeFileSync(join(root, 'blank.yaml'), 'repo: ""\n', 'utf-8');
+      assert.doesNotThrow(() => loadPolicies(root, { logger: null }));
+      assert.doesNotThrow(() => loadPolicies(root, { logger: {} }));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('parsePolicy unknown surface diagnostics', () => {
+  it('warns with the unknown surface name and optional source when skipping an unknown surface', () => {
+    const yamlText = [
+      'repo: acme/widget',
+      'enforcement:',
+      '  mode: required',
+      'surfaces:',
+      '  hologram:',
+      '    required_scenarios: [beam]',
+      '  cli:',
+      '    required_scenarios: [smoke]',
+      '',
+    ].join('\n');
+
+    const warnings = [];
+    const policy = parsePolicy(yamlText, {
+      source: 'policies/repos/acme/widget.yaml',
+      logger: { warn: (msg) => warnings.push(String(msg)) },
+    });
+
+    assert.deepEqual(Object.keys(policy.surfaces), ['cli']);
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0], /^portfolio:/);
+    assert.ok(warnings[0].includes('hologram'), `warning should name unknown surface: ${warnings[0]}`);
+    assert.ok(
+      warnings[0].includes('policies/repos/acme/widget.yaml'),
+      `warning should include source path: ${warnings[0]}`
+    );
+  });
+
+  it('forwards policy filePath as source when loadPolicies encounters an unknown surface', () => {
+    const root = mkdtempSync(join(tmpdir(), 'portfolio-unknown-surface-'));
+    try {
+      const policyPath = join(root, 'widget.yaml');
+      writeFileSync(policyPath, [
+        'repo: acme/widget',
+        'surfaces:',
+        '  bogus-surface:',
+        '    required_scenarios: [smoke]',
+        '  cli:',
+        '    required_scenarios: [smoke]',
+        '',
+      ].join('\n'), 'utf-8');
+
+      const warnings = [];
+      const policies = loadPolicies(root, { logger: { warn: (msg) => warnings.push(String(msg)) } });
+
+      assert.deepEqual(Object.keys(policies['acme/widget'].surfaces), ['cli']);
+      assert.equal(warnings.length, 1);
+      assert.ok(warnings[0].includes('bogus-surface'), `warning should name surface: ${warnings[0]}`);
+      assert.ok(warnings[0].includes(policyPath), `warning should include filePath: ${warnings[0]}`);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('does not throw when parsePolicy receives a null or warn-less logger', () => {
+    const yamlText = [
+      'repo: acme/widget',
+      'surfaces:',
+      '  unknown-surface:',
+      '    required_scenarios: [smoke]',
+      '',
+    ].join('\n');
+
+    assert.doesNotThrow(() => parsePolicy(yamlText, { logger: null }));
+    assert.doesNotThrow(() => parsePolicy(yamlText, { logger: {} }));
+  });
+});
+
+describe('parsePolicy strict freshness threshold validation', () => {
+  const invalidFreshnessCases = [
+    ['null', 'null'],
+    ['empty string', '""'],
+    ['whitespace string', '"   "'],
+    ['boolean false', 'false'],
+    ['boolean true', 'true'],
+    ['YAML NaN', '.nan'],
+    ['YAML Infinity', '.inf'],
+    ['YAML -Infinity', '-.inf'],
+    ['negative number', '-5'],
+    ['non-numeric string', '"abc"'],
+  ];
+
+  for (const [label, yamlVal] of invalidFreshnessCases) {
+    it(`falls back to defaults for ${label} max_age_days and warn_age_days`, () => {
+      const yamlText = [
+        'repo: acme/freshness',
+        'surfaces:',
+        '  cli:',
+        '    required_scenarios: [smoke]',
+        '    freshness:',
+        `      max_age_days: ${yamlVal}`,
+        `      warn_age_days: ${yamlVal}`,
+        '',
+      ].join('\n');
+
+      const policy = parsePolicy(yamlText);
+      assert.equal(policy.surfaces.cli.max_age_days, 30, `expected default max_age_days for ${label}`);
+      assert.equal(policy.surfaces.cli.warn_age_days, 14, `expected default warn_age_days for ${label}`);
+    });
+  }
+
+  it('preserves explicit 0, "0", trimmed numeric strings, and truncates finite floats', () => {
+    const zeroPolicy = parsePolicy([
+      'repo: acme/zero',
+      'surfaces:',
+      '  cli:',
+      '    required_scenarios: [smoke]',
+      '    freshness:',
+      '      max_age_days: 0',
+      '      warn_age_days: "0"',
+      '',
+    ].join('\n'));
+    assert.equal(zeroPolicy.surfaces.cli.max_age_days, 0);
+    assert.equal(zeroPolicy.surfaces.cli.warn_age_days, 0);
+
+    const stringAndFloatPolicy = parsePolicy([
+      'repo: acme/trimmed',
+      'surfaces:',
+      '  cli:',
+      '    required_scenarios: [smoke]',
+      '    freshness:',
+      '      max_age_days: " 21 "',
+      '      warn_age_days: 9.8',
+      '',
+    ].join('\n'));
+    assert.equal(stringAndFloatPolicy.surfaces.cli.max_age_days, 21);
+    assert.equal(stringAndFloatPolicy.surfaces.cli.warn_age_days, 9);
+  });
+});
+
