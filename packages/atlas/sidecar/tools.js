@@ -6,9 +6,9 @@ import { changesAnswer } from './changes-tool.js';
 import { checkChangeAnswer } from './check-change-tool.js';
 import { explainAnswer } from './explain-tool.js';
 import { asName, unplainNames } from './data.js';
-import { changedFiles, checkoutState, mapHashes, stateAt } from './freshness.js';
-import { blobAt, distanceFromHead, head, inHistory, REF_PATTERN } from './git.js';
-import { newerUpstream, noMapAdvice, readCommittedMap, readExportedMap, readSnapshotAt, upstreamMap } from './map.js';
+import { changedFilesAsync, checkoutStateAsync, mapHashes, stateAtAsync } from './freshness.js';
+import { blobAtAsync, distanceFromHeadAsync, headAsync, inHistoryAsync, REF_PATTERN } from './git.js';
+import { newerUpstream, noMapAdviceAsync, readCommittedMap, readCommittedMapAsync, readExportedMap, readSnapshotAtAsync, upstreamMapAsync } from './map.js';
 import { overviewAnswer } from './overview-tool.js';
 import { reachAnswer } from './reach-tool.js';
 import { createRefresher } from './refresh.js';
@@ -409,6 +409,16 @@ export function createTools({ refresher = createRefresher() } = {}) {
     return committed;
   }
 
+  async function snapshotForAsync(repo) {
+    const committed = await readCommittedMapAsync(repo.root);
+    const committedCommit = committed.ok ? committed.snapshot.commit : null;
+    const refreshed = refresher.snapshotForAsync
+      ? await refresher.snapshotForAsync(repo.root, committedCommit)
+      : refresher.snapshotFor(repo.root, committedCommit);
+    if (refreshed) return { ok: true, snapshot: refreshed };
+    return committed;
+  }
+
   /**
    * @param {string} name a tool listTools names
    * @param {unknown} args the call's arguments
@@ -431,16 +441,22 @@ export function createTools({ refresher = createRefresher() } = {}) {
     const repo = { ...chosen.repo, shown: chosen.count > 1 };
     if (repo.exported) return exportedAnswer(tool, repo, args);
     const ref = tool.refresh ? null : args.ref ?? null;
-    const read = ref ? readSnapshotAt(repo.root, ref) : snapshotFor(repo);
+    const read = ref ? await readSnapshotAtAsync(repo.root, ref) : await snapshotForAsync(repo);
     if (tool.refresh) return refreshAnswer(refresher, repo, read.ok ? read.snapshot : null);
-    if (!read.ok) return failed(provenance({ repo, head: head(repo.root) }), ref ? read.error : withNoMapAdvice(repo.root, read.error));
+    if (!read.ok) {
+      const [tip, error] = await Promise.all([
+        headAsync(repo.root),
+        ref ? Promise.resolve(read.error) : withNoMapAdviceAsync(repo.root, read.error),
+      ]);
+      return failed(provenance({ repo, head: tip }), error);
+    }
     const { snapshot } = read;
     if (ref && tool.readsTree) {
       // The working tree is compared with the map at the ref only when the
       // checkout holds the commit that map was made from; otherwise what
       // differs would mix this change with the commits the checkout lacks.
-      if (!inHistory(repo.root, snapshot.commit)) {
-        return failed(provenance({ repo, snapshot, head: head(repo.root) }), {
+      if (!(await inHistoryAsync(repo.root, snapshot.commit))) {
+        return failed(provenance({ repo, snapshot, head: await headAsync(repo.root) }), {
           code: 'ATLAS_SIDECAR_MAP_FOREIGN',
           details: [`${snapshot.label} was made from ${snapshot.commit.slice(0, 7)}, which is not in this checkout's history, and ${name} compares this checkout's working tree with the map`],
           whatToDo: `ask ${name} without ref after atlas_refresh, or with a ref whose map was made from a commit this checkout holds; the other tools answer from ${ref} as it is`,
@@ -448,25 +464,29 @@ export function createTools({ refresher = createRefresher() } = {}) {
       }
       snapshot.ref.treeCompared = true;
     }
-    const state = ref && !tool.readsTree ? stateAt(repo.root, snapshot.commit, snapshot.ref.commit) : checkoutState(repo.root, snapshot.commit);
     // Asked of the checkout's own map, an answer says when the fetched
     // upstream holds another map the checkout may be behind, and names the
     // ref to pass; it never switches to it by itself.
-    const upstream = ref ? null : upstreamMap(repo.root);
+    const [state, upstream] = await Promise.all([
+      ref && !tool.readsTree ? stateAtAsync(repo.root, snapshot.commit, snapshot.ref.commit) : checkoutStateAsync(repo.root, snapshot.commit),
+      ref ? Promise.resolve(null) : upstreamMapAsync(repo.root),
+    ]);
     const shown = newerUpstream(upstream) ? upstream : null;
     const workspace = tool.name === 'atlas_reach' && fixed.roots.length > 1 ? { roots: fixed.roots, snapshotOf: (root) => (root.exported ? readExportedMap(root.root) : snapshotFor(root)) } : null;
     const result = tool.answer(snapshot, repo, args, workspace);
     if (!result.ok) return failed(provenance({ repo, snapshot, head: state.head, upstream: shown }), result.error, unplainNames(snapshot));
     const known = mapHashes(snapshot.structure);
     const files = [...result.files, ...pathsIn(result.answer, known)];
-    const changed = changedFiles(repo.root, snapshot, state, files);
+    const changed = await changedFilesAsync(repo.root, snapshot, state, files);
     const sentences = [...freshnessSentences(snapshot, changed), ...result.sentences];
     // A file asked about that changed after the map is read again, and what
     // it does now is set beside what the map says it did.
     const asked = new Set(tool.rereadsItself ? [] : result.files);
     // At a ref, a file is read as the ref holds it.
-    const present = (path) => (state.at ? blobAt(repo.root, state.at, path) != null : existsSync(join(repo.root, path)));
-    const rereadable = changed.map((entry) => entry.path).filter((path) => asked.has(path) && present(path)).slice(0, REREAD_CAP);
+    const present = async (path) => (state.at ? (await blobAtAsync(repo.root, state.at, path)) != null : existsSync(join(repo.root, path)));
+    const candidates = changed.map((entry) => entry.path).filter((path) => asked.has(path));
+    const presence = await Promise.all(candidates.map((path) => present(path)));
+    const rereadable = candidates.filter((_, i) => presence[i]).slice(0, REREAD_CAP);
     if (rereadable.length > 0) {
       for (const reading of reread(snapshot, repo, rereadable, { at: state.at ?? null })) {
         const view = rereadFacts(snapshot, reading);
@@ -510,14 +530,16 @@ export function createTools({ refresher = createRefresher() } = {}) {
    * as that answer would read it, and the commits HEAD holds since. No file
    * of the repository is read beyond its map.
    */
-  function reposAnswer(fixed, args) {
+  async function reposAnswer(fixed, args) {
     const { roots } = fixed;
     const fallback = chooseRoot(fixed, undefined).repo ?? null;
-    const items = roots.map((root) => {
-      const read = root.exported ? readExportedMap(root.root) : snapshotFor(root);
-      const tip = root.exported ? null : head(root.root);
+    const items = await Promise.all(roots.map(async (root) => {
+      const [read, tip] = await Promise.all([
+        root.exported ? Promise.resolve(readExportedMap(root.root)) : snapshotForAsync(root),
+        root.exported ? Promise.resolve(null) : headAsync(root.root),
+      ]);
       const map = read.ok ? { snapshot: read.snapshot.id, commit: read.snapshot.commit, engine: read.snapshot.engine } : null;
-      const since = map && tip ? distanceFromHead(root.root, map.commit)?.behind ?? null : null;
+      const since = map && tip ? (await distanceFromHeadAsync(root.root, map.commit))?.behind ?? null : null;
       return {
         name: root.name,
         path: root.real,
@@ -529,7 +551,7 @@ export function createTools({ refresher = createRefresher() } = {}) {
         ...(read.ok ? {} : { mapProblem: read.error.code }),
         headAhead: since,
       };
-    });
+    }));
     const sentences = [
       `Atlas answers for ${items.length === 1 ? '1 repository' : `${items.length} repositories`}, fixed when it started${fixed.fromFile ? ' from the --repos file' : ''}; `
         + (fallback ? `a call that names no repo answers for ${asName(fallback.name)}.` : 'a call that names no repo is refused, since Atlas was started in none of them.'),
@@ -590,9 +612,9 @@ function pathsIn(answer, known) {
 // A checkout with no map is told first of a fetched ref that holds one, then
 // of atlas_refresh, and last of a map made and committed here: a clone a few
 // commits behind is not a repository without a map.
-function withNoMapAdvice(root, error) {
+async function withNoMapAdviceAsync(root, error) {
   if (error.code !== 'ATLAS_SIDECAR_NO_MAP') return error;
-  const { steps, offered } = noMapAdvice(root, { passRef: (name) => `ask again with ref ${name}`, refresh: true });
+  const { steps, offered } = await noMapAdviceAsync(root, { passRef: (name) => `ask again with ref ${name}`, refresh: true });
   return {
     ...error,
     details: [...error.details, ...(offered ? [`${offered.name} (${offered.commit.slice(0, 7)}) holds a map`] : [])],

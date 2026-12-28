@@ -29,7 +29,7 @@
  */
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
-import { mkdirSync, mkdtempSync, writeFileSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, writeFileSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -366,4 +366,50 @@ test('syncs publishable workspace versions and internal @dogfood-lab/* ranges, l
   assert.equal(updatedPriv.dependencies['@dogfood-lab/schemas'], '*', 'private workspace "*" range must stay intact');
 
   assert.equal(syncVersion({ repoRoot: dir, check: true }).workspaces, 'in-sync');
+});
+
+function makeDriftedCliRepo(t) {
+  const dir = makeRepo(t, '2.0.0', {
+    readmeVersion: '1.0.0',
+    lockTopVersion: '1.0.0',
+    lockRootVersion: '1.0.0',
+  });
+  mkdirSync(join(dir, 'docker'), { recursive: true });
+  writeFileSync(join(dir, 'docker', 'Dockerfile'), 'FROM node:22-alpine\nARG ATLAS_VERSION=1.0.0\n');
+  mkdirSync(join(dir, 'scripts'), { recursive: true });
+  copyFileSync(resolve(repoRoot, 'scripts/sync-version.mjs'), join(dir, 'scripts', 'sync-version.mjs'));
+  return {
+    dir,
+    script: join(dir, 'scripts', 'sync-version.mjs'),
+    snapshot() {
+      return {
+        readme: readFileSync(join(dir, 'README.md'), 'utf8'),
+        lock: readFileSync(join(dir, 'package-lock.json'), 'utf8'),
+        dockerfile: readFileSync(join(dir, 'docker', 'Dockerfile'), 'utf8'),
+      };
+    },
+  };
+}
+
+test('CLI --help and -h print usage and exit 0 without modifying drifted files', (t) => {
+  for (const flag of ['--help', '-h']) {
+    const fx = makeDriftedCliRepo(t);
+    const before = fx.snapshot();
+    const res = spawnSync(process.execPath, [fx.script, flag], { cwd: fx.dir, encoding: 'utf8' });
+    assert.equal(res.status, 0, `${flag} must exit 0.\n  stdout: ${res.stdout}\n  stderr: ${res.stderr}`);
+    assert.match(res.stdout, /Usage:/, `${flag} must print usage to stdout`);
+    assert.match(res.stdout, /sync-version\.mjs/, `${flag} usage must name the script`);
+    assert.deepEqual(fx.snapshot(), before, `${flag} must not modify README.md, package-lock.json, or docker/Dockerfile`);
+  }
+});
+
+test('CLI rejects unknown flags, single-dash typos, and positional args with exit 2 without modifying drifted files', (t) => {
+  for (const args of [['--chekc'], ['-x'], ['extra-positional']]) {
+    const fx = makeDriftedCliRepo(t);
+    const before = fx.snapshot();
+    const res = spawnSync(process.execPath, [fx.script, ...args], { cwd: fx.dir, encoding: 'utf8' });
+    assert.equal(res.status, 2, `${args.join(' ')} must exit 2.\n  stdout: ${res.stdout}\n  stderr: ${res.stderr}`);
+    assert.match(res.stderr, /\[sync-version\]/, `${args.join(' ')} must emit a [sync-version] error to stderr`);
+    assert.deepEqual(fx.snapshot(), before, `${args.join(' ')} must leave all repository files untouched`);
+  }
 });

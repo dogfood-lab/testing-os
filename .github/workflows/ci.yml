@@ -209,6 +209,26 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: npm
       - run: npm ci
+      # Dependency audit gate (Node 22 only): fail on moderate+ vulnerabilities,
+      # but treat transient npm registry/network errors as a ::warning:: skip
+      # matching the D4B-001 lockfile-drift classifier below.
+      - name: Dependency audit gate (Node 22; moderate+)
+        if: ${{ matrix.node-version == 22 }}
+        run: |
+          audit_log="${RUNNER_TEMP:-/tmp}/audit.log"
+          set +e
+          npm audit --audit-level=moderate > "$audit_log" 2>&1
+          audit_exit=$?
+          set -e
+          cat "$audit_log"
+          if [ $audit_exit -ne 0 ]; then
+            if grep -E -i "ETIMEDOUT|ECONNRESET|ENETUNREACH|ENOTFOUND|EAI_AGAIN|socket hang up|network timeout|registry\.npmjs\.org.*5[0-9][0-9]|ERR_SOCKET_TIMEOUT|ENOAUDIT|audit endpoint returned an error" "$audit_log" >/dev/null 2>&1; then
+              echo "::warning::npm audit gate skipped: 'npm audit --audit-level=moderate' hit a transient network/registry error. Dependencies NOT audited this run."
+              exit 0
+            fi
+            echo "::error::npm audit gate failed: moderate or higher vulnerability found. Run 'npm audit' locally to inspect and remediate."
+            exit 1
+          fi
       # Gate: package.json, package-lock.json (top-level + packages.""), and
       # README must all agree on the workspace version. Catches the F-178611-015
       # drift class (lockfile stamped from a prior version) before tests run.
@@ -323,6 +343,37 @@ jobs:
       # `build` runs before `test:scripts`. The package.json `verify` script
       # mirrors this order.
       - run: npm run build
+      # Tarball hygiene gate (Node 22 only): verify no publishable workspace
+      # package packs *.test.js or *.test.mjs files into its npm tarball.
+      - name: Tarball hygiene gate (Node 22; no test files in publishable packages)
+        if: ${{ matrix.node-version == 22 }}
+        run: |
+          node -e '
+            const { readdirSync, readFileSync, existsSync } = require("node:fs");
+            const { join } = require("node:path");
+            const { execFileSync } = require("node:child_process");
+            const bad = [];
+            for (const e of readdirSync("packages", { withFileTypes: true })) {
+              if (!e.isDirectory()) continue;
+              const p = join("packages", e.name, "package.json");
+              if (!existsSync(p)) continue;
+              const pkg = JSON.parse(readFileSync(p, "utf8"));
+              if (pkg.private === true) continue;
+              const out = execFileSync("npm", ["pack", "--dry-run", "--json", "-w", pkg.name], { encoding: "utf8" });
+              const parsed = JSON.parse(out);
+              const files = (parsed[0]?.files || []).map((f) => f.path);
+              const leaked = files.filter((f) => /\.test\.m?js$/.test(f));
+              if (leaked.length > 0) {
+                for (const f of leaked) {
+                  console.log(`::error::publishable package ${pkg.name} packs test file ${f}`);
+                  bad.push(`${pkg.name}: ${f}`);
+                }
+              } else {
+                console.log(`ok: ${pkg.name} (${files.length} files, 0 test files)`);
+              }
+            }
+            if (bad.length > 0) process.exit(1);
+          '
       # `npm run verify` runs `atlas check` between build and test:scripts, so
       # a local pre-commit fails when the committed map no longer matches the
       # tree. CI runs the same check in the same place; without it a push that

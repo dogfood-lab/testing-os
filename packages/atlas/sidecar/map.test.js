@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { after, describe, it } from 'node:test';
-import { readCommittedMap, readExportedMap } from './map.js';
+import { readCommittedMap, readCommittedMapAsync, readExportedMap } from './map.js';
 
 /**
  * Issue #170, item 1: readExportedMap reads atlas/ in a directory that is
@@ -239,6 +239,81 @@ describe('snapshot cache', () => {
     const foreign = readCommittedMap(repo);
     assert.equal(foreign.ok, false);
     assert.equal(foreign.error.code, 'ATLAS_SIDECAR_MAP_FOREIGN');
+  });
+
+  it('reuses cached committed maps in readCommittedMapAsync, invalidates on file change, preserves reuse across child commits, and detects ATLAS_SIDECAR_MAP_FOREIGN after HEAD switches', async () => {
+    const repo = tmp('atlas-cache-git-async-');
+    gitIn(repo, ['init', '-b', 'main']);
+    writeFileSync(join(repo, 'README.md'), 'init\n');
+    gitIn(repo, ['add', 'README.md']);
+    gitIn(repo, ['commit', '-m', 'first']);
+    const firstCommit = gitIn(repo, ['rev-parse', 'HEAD']);
+
+    writeFileSync(join(repo, 'README.md'), 'second\n');
+    gitIn(repo, ['add', 'README.md']);
+    gitIn(repo, ['commit', '-m', 'second']);
+    const secondCommit = gitIn(repo, ['rev-parse', 'HEAD']);
+
+    const atlas = join(repo, 'atlas');
+    mkdirSync(atlas);
+    writeFileSync(join(atlas, 'structure.json'), structureFor(secondCommit));
+    writeFileSync(join(atlas, 'page.json'), JSON.stringify({ generatedAt: '2026-12-01T00:00:00Z', repo: 'initial' }));
+
+    const first = await readCommittedMapAsync(repo);
+    assert.equal(first.ok, true);
+    assert.equal(Object.isFrozen(first.snapshot), true);
+    assert.equal(first.snapshot.commit, secondCommit);
+    const firstCtx = first.snapshot.ctx;
+
+    // Warm async hit on unchanged HEAD and unchanged atlas/.
+    const second = await readCommittedMapAsync(repo);
+    assert.equal(second.ok, true);
+    assert.equal(second.snapshot, first.snapshot);
+    assert.equal(second.snapshot.ctx, firstCtx);
+
+    // Sync reader shares the exact same validated cache entry.
+    const syncHit = readCommittedMap(repo);
+    assert.equal(syncHit.ok, true);
+    assert.equal(syncHit.snapshot, first.snapshot);
+
+    // Editing a map file invalidates the cached snapshot on the next async read.
+    writeFileSync(join(atlas, 'page.json'), JSON.stringify({ generatedAt: '2026-12-02T00:00:00Z', repo: 'updated' }));
+    const afterEdit = await readCommittedMapAsync(repo);
+    assert.equal(afterEdit.ok, true);
+    assert.notEqual(afterEdit.snapshot, first.snapshot);
+    assert.equal(afterEdit.snapshot.page.repo, 'updated');
+
+    // Advancing HEAD keeps secondCommit in history; snapshot is still valid and reused.
+    writeFileSync(join(repo, 'README.md'), 'third\n');
+    gitIn(repo, ['add', 'README.md']);
+    gitIn(repo, ['commit', '-m', 'third']);
+    const afterChild = await readCommittedMapAsync(repo);
+    assert.equal(afterChild.ok, true);
+    assert.equal(afterChild.snapshot, afterEdit.snapshot);
+
+    // Resetting HEAD to firstCommit removes secondCommit from HEAD's history while
+    // leaving untracked atlas/ untouched on disk.
+    gitIn(repo, ['reset', '--hard', firstCommit]);
+    const foreign = await readCommittedMapAsync(repo);
+    assert.equal(foreign.ok, false);
+    assert.equal(foreign.error.code, 'ATLAS_SIDECAR_MAP_FOREIGN');
+  });
+
+  it('returns ATLAS_SIDECAR_NO_MAP in readCommittedMapAsync when atlas is a regular file (ENOTDIR/ENOENT parity)', async () => {
+    const repo = tmp('atlas-enotdir-async-');
+    gitIn(repo, ['init', '-b', 'main']);
+    writeFileSync(join(repo, 'README.md'), 'init\n');
+    gitIn(repo, ['add', 'README.md']);
+    gitIn(repo, ['commit', '-m', 'first']);
+    writeFileSync(join(repo, 'atlas'), 'not a directory\n');
+
+    const syncRead = readCommittedMap(repo);
+    assert.equal(syncRead.ok, false);
+    assert.equal(syncRead.error.code, 'ATLAS_SIDECAR_NO_MAP');
+
+    const asyncRead = await readCommittedMapAsync(repo);
+    assert.equal(asyncRead.ok, false);
+    assert.equal(asyncRead.error.code, 'ATLAS_SIDECAR_NO_MAP');
   });
 
   it('evicts least-recently-used entries when exceeding the cache cap', () => {

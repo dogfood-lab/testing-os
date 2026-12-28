@@ -49,6 +49,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
 
 const VERSION_BLOCK_START = '<!-- version:start -->';
 const VERSION_BLOCK_END = '<!-- version:end -->';
@@ -311,6 +312,17 @@ export class DriftError extends Error {
   }
 }
 
+const USAGE = `Usage:
+  node scripts/sync-version.mjs           rewrite README.md, README.*.md, package-lock.json, and docker/Dockerfile if drifted
+  node scripts/sync-version.mjs --check   exit 1 if drifted without modifying files
+
+Options:
+  --check       verify files match root package.json without writing
+  -h, --help    print this help message and exit 0
+
+Exit codes: 0 (in sync / updated / help) | 1 (drift detected under --check) | 2 (usage or unexpected error)
+`;
+
 // F-W1-CI-007: CLI entry — only run when invoked directly, not when imported
 // by tests. Previous heuristic compared `resolve(fileURLToPath(import.meta.url))`
 // to `resolve(process.argv[1])`. That mostly works but is the same fragile
@@ -322,9 +334,31 @@ export class DriftError extends Error {
 const isMain = process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url;
 
 if (isMain) {
+  let values;
+  try {
+    ({ values } = parseArgs({
+      args: process.argv.slice(2),
+      strict: true,
+      allowPositionals: false,
+      options: {
+        check: { type: 'boolean', default: false },
+        help: { type: 'boolean', short: 'h', default: false },
+      },
+    }));
+  } catch (err) {
+    console.error(`[sync-version] ${err.message}`);
+    console.error('Run `node scripts/sync-version.mjs --help` for usage.');
+    process.exit(2);
+  }
+
+  if (values.help) {
+    process.stdout.write(USAGE);
+    process.exit(0);
+  }
+
   const here = dirname(fileURLToPath(import.meta.url));
   const repoRoot = resolve(here, '..');
-  const check = process.argv.includes('--check');
+  const check = values.check;
 
   try {
     const result = syncVersion({ repoRoot, check });

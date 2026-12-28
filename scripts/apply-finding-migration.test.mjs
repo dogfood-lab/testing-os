@@ -611,3 +611,38 @@ test('apply-finding-migration: the --allow-missing WARN lines carry the [apply-f
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('apply-finding-migration: rejects --db --check, missing --db value, single-dash typos, and extra positionals before opening SQLite', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'afm-strict-args-'));
+  try {
+    const manifestPath = writeManifest(dir, {
+      runId: 'swarm-test-strict-0001',
+      crossRefFindingId: 'F-present-01',
+    });
+    const cases = [
+      { args: ['--db', '--check', manifestPath], pattern: /Option '--db' argument is ambiguous|--db requires a path argument/ },
+      { args: ['--db=--check', manifestPath], pattern: /--db requires a path argument/ },
+      { args: ['--db'], pattern: /argument missing|--db/i },
+      { args: ['-x', manifestPath], pattern: /Unknown flag/ },
+      { args: ['-check', manifestPath], pattern: /Unknown flag/ },
+      { args: [manifestPath, 'extra-manifest.json'], pattern: /Unexpected extra positional/ },
+    ];
+    for (const { args, pattern } of cases) {
+      const result = runMigration(args, dir);
+      assert.equal(
+        result.status,
+        1,
+        `${args.join(' ')} must exit 1 before opening SQLite.\n  stdout: ${result.stdout}\n  stderr: ${result.stderr}`,
+      );
+      assert.match(result.stderr, /\[apply-finding-migration\] ERROR:/);
+      assert.match(result.stderr, pattern);
+      assert.doesNotMatch(
+        result.stderr,
+        /Control-plane DB not found|Manifest not found/,
+        `${args.join(' ')} must fail during argument parsing before touching manifest or SQLite`,
+      );
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

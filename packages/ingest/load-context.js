@@ -10,7 +10,7 @@
  * Scenario loading uses a fetch adapter so it can be stubbed in tests.
  */
 
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import * as yaml from 'js-yaml';
 
@@ -48,6 +48,13 @@ function logStage(stage, fields = {}) {
 }
 
 /**
+ * Maximum byte size for policy YAML files read from disk (8 MiB).
+ * Matches `MAX_YAML_BYTES` in `packages/verify/cli.js` and
+ * `packages/findings/lib/safe-yaml-load.js`.
+ */
+export const MAX_YAML_BYTES = 8 * 1024 * 1024;
+
+/**
  * Load the global policy.
  *
  * The global policy is REQUIRED — unlike `loadRepoPolicy` which silently
@@ -66,6 +73,10 @@ export function loadGlobalPolicy(repoRoot) {
   const path = join(repoRoot, 'policies', 'global-policy.yaml');
   let raw;
   try {
+    const { size } = statSync(path);
+    if (size > MAX_YAML_BYTES) {
+      throw new Error(`global policy YAML exceeds ${MAX_YAML_BYTES}-byte cap (${size} bytes)`);
+    }
     raw = readFileSync(path, 'utf-8');
   } catch (e) {
     if (e.code === 'ENOENT') {
@@ -79,7 +90,7 @@ export function loadGlobalPolicy(repoRoot) {
   }
   let parsed;
   try {
-    parsed = yaml.load(raw);
+    parsed = yaml.load(raw, { schema: yaml.CORE_SCHEMA });
   } catch (e) {
     const where = e.mark ? ` at line ${e.mark.line + 1}, column ${e.mark.column + 1}` : '';
     throw new Error(
@@ -143,7 +154,11 @@ export function loadRepoPolicy(repoSlug, repoRoot) {
   if (!existsSync(path)) return null;
   let parsed;
   try {
-    parsed = yaml.load(readFileSync(path, 'utf-8'));
+    const { size } = statSync(path);
+    if (size > MAX_YAML_BYTES) {
+      throw new Error(`repo policy YAML exceeds ${MAX_YAML_BYTES}-byte cap (${size} bytes)`);
+    }
+    parsed = yaml.load(readFileSync(path, 'utf-8'), { schema: yaml.CORE_SCHEMA });
   } catch (e) {
     // D1B-006: torn-policy sentinel + structured warn event for YAML
     // parse failures. The verifier (verify/index.js:189-192) surfaces
@@ -285,13 +300,12 @@ function defaultSleep(ms) {
  * this is a pure security hardening with no behavioural cost to a
  * conforming scenario document.
  *
- * Scoped deliberately to THIS call site only. The other two `yaml.load`
- * calls in this file (loadGlobalPolicy, loadRepoPolicy) both read
- * maintainer-committed local files — the attacker does not control their
- * content, only (in loadRepoPolicy's case) which existing file gets
- * selected, and that selection is already segment-validated above.
- * Widening this schema change to those sites is unnecessary risk for zero
- * additional coverage.
+ * All three `yaml.load` calls in this file (`loadGlobalPolicy`,
+ * `loadRepoPolicy`, and `parseUntrustedScenarioYaml`) enforce
+ * `{ schema: yaml.CORE_SCHEMA }`, keeping ingest aligned with the sibling
+ * YAML loaders in `verify`, `portfolio`, and `findings` (preventing YAML 1.1
+ * timestamp coercion on `enforcement.review_after` and disabling `<<` merge
+ * keys uniformly).
  *
  * F-3be85850: this comment previously also named a THIRD "local files"
  * call site, localScenarioFetcher — removed as dead code (zero callers
