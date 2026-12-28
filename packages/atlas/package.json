@@ -115,8 +115,10 @@
     "atlas-fleet": "./bin/atlas-fleet.js"
   },
   "scripts": {
-    "test": "node --test --import=../../scripts/lib/git-test-env.mjs --test-concurrency=1 \"*.test.js\" \"core/*.test.js\" \"adapter/*.test.js\" \"sidecar/*.test.js\"",
-    "test:parallel": "node --test --import=../../scripts/lib/git-test-env.mjs --test-concurrency=8 \"*.test.js\" \"core/*.test.js\" \"adapter/*.test.js\" \"sidecar/*.test.js\""
+    "test": "node --test --import=../../scripts/lib/git-test-env.mjs --test-concurrency=4 \"*.test.js\" \"core/*.test.js\" \"adapter/*.test.js\" \"sidecar/*.test.js\"",
+    "test:serial": "node --test --import=../../scripts/lib/git-test-env.mjs --test-concurrency=1 \"*.test.js\" \"core/*.test.js\" \"adapter/*.test.js\" \"sidecar/*.test.js\"",
+    "test:parallel": "node --test --import=../../scripts/lib/git-test-env.mjs --test-concurrency=8 \"*.test.js\" \"core/*.test.js\" \"adapter/*.test.js\" \"sidecar/*.test.js\"",
+    "test:self-repo": "node --test --import=../../scripts/lib/git-test-env.mjs \"self-repo/*.test.js\""
   },
   "publishConfig": {
     "access": "public"

@@ -44,10 +44,10 @@
 ## D. Shipping Hygiene
 
 - [x] `[all]` `verify` script exists (test + build + smoke in one command) — `npm run verify` (2026-04-25)
-- [x] `[all]` Version in manifest matches git tag — root + 8 packages all at `1.29.0`, tag `v1.29.0` (2026-12-10)
+- [x] `[all]` Version in manifest matches git tag — root + 9 packages all at `1.29.0`, tag `v1.29.0` (2026-12-10)
 - [x] `[all]` Dependency scanning — `npm audit --audit-level=moderate` wired into `ci.yml` (Node 22 leg, transient-network tolerant) and `release.yml` (fail-closed pre-publish gate), alongside Dependabot security alerts and update PRs (2026-12-28)
 - [x] `[all]` Automated dependency updates — Dependabot is live on both ecosystems (npm root + `/site`, grouped non-majors; github-actions): the 2026-07-03 sweep merged 5 PRs (#44 checkout v7, #51 @types/node 26, #52 site non-major group, #49 Astro 7, #48 site-theme 2.1 — the two site majors validated by the deployed accent + pa11y gates), with 1 held open (#50 js-yaml 4→5: two script gates fail under v5 — a real migration, tracked in HANDOFF.md). (2026-07-03)
-- [x] `[npm]` Seven of eight `@dogfood-lab/*` packages are published on npm (six since v1.2.0: `schemas`, `verify`, `report`, `ingest`, `findings`, `dogfood-swarm`; `atlas` from v1.13.0); headline install is `npm install -g @dogfood-lab/dogfood-swarm`. The eighth (`@dogfood-lab/portfolio`) remains intentionally workspace-internal. Per-package READMEs carry the canonical logo since v1.2.1. (2026-05-14, last re-affirmed 2026-12-10 at v1.29.0)
+- [x] `[npm]` Eight of nine `@dogfood-lab/*` packages are published on npm (six since v1.2.0: `schemas`, `verify`, `report`, `ingest`, `findings`, `dogfood-swarm`; `atlas` from v1.13.0; `shared` added post-v1.29.0); headline install is `npm install -g @dogfood-lab/dogfood-swarm`. The ninth (`@dogfood-lab/portfolio`) remains intentionally workspace-internal. Per-package READMEs carry the canonical logo since v1.2.1. (2026-05-14, last re-affirmed 2026-12-10 at v1.29.0)
 - [x] `[npm]` `engines.node` set — root `package.json` has `"engines": {"node": ">=22"}` (tightened from `>=20` to `>=22` in v1.2.2 to match the CI Node 22 + 24 matrix; last re-affirmed 2026-12-10 at v1.29.0)
 - [x] `[npm]` Lockfile committed (2026-04-25)
 - [ ] `[vsix]` SKIP: not a VS Code extension.

@@ -465,11 +465,11 @@ jobs:
         run: npx vitest run packages/schemas/ --coverage.enabled --coverage.provider=v8 --coverage.reporter=lcov --coverage.reporter=text-summary --coverage.reportsDirectory=coverage/vitest --reporter=default --reporter=junit --outputFile.junit=packages/schemas/junit.xml
       # One lcov report from the raw coverage of every process above. c8
       # follows the source maps the build writes, so the schemas package's
-      # dist/ reads back as its TypeScript. The exact version keeps npx from
-      # fetching whichever c8 is newest on the day.
+      # dist/ reads back as its TypeScript. c8 is locked in devDependencies
+      # and package-lock.json so CI never downloads it at runtime.
       - name: Coverage report
         if: ${{ env.COVERAGE_LEG == 'true' }}
-        run: npx --yes c8@12.0.0 report --temp-directory "$RUNNER_TEMP/v8-coverage" --reporter=lcov --reporter=text-summary --report-dir coverage/c8
+        run: npx --no-install c8 report --temp-directory "$RUNNER_TEMP/v8-coverage" --reporter=lcov --reporter=text-summary --report-dir coverage/c8
       # The codecov job below uploads what these two steps save; this job
       # never holds an OIDC token. Coverage is saved when the steps above
       # produced it, and test results whenever test:scripts ran, failures
@@ -558,30 +558,152 @@ jobs:
           disable_search: true
           files: ./junit.xml,./packages/*/junit.xml
 
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (node24 runtime)
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install & audit site dependencies
+        working-directory: site
+        run: |
+          npm ci
+          npm audit --audit-level=high
+
+      - name: Accent reconciliation gate (D-DOCS-003 / F-e4a24655)
+        run: node --test scripts/check-accent-color.test.mjs
+
+      - name: Build site
+        working-directory: site
+        run: npm run build
+
+      - name: Atlas front door in the build
+        run: node --test scripts/check-atlas-front-door.test.mjs
+
+      - name: pa11y accessibility check (WCAG2AA against local preview)
+        working-directory: site
+        run: |
+          set -euo pipefail
+          ./node_modules/.bin/astro preview --host 127.0.0.1 --port 4321 >/tmp/astro-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+
+          base="http://127.0.0.1:4321/testing-os/"
+          ready=0
+          for _ in $(seq 1 30); do
+            if curl -fsS -o /dev/null "$base"; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "::error::astro preview did not become ready at $base"
+            cat /tmp/astro-preview.log
+            exit 1
+          fi
+
+          targets=(
+            "${base}handbook/error-codes/"
+            "${base}handbook/architecture/"
+            "${base}handbook/state-machines/"
+            "${base}handbook/cli-reference/"
+            "${base}dashboard/"
+            "${base}atlas/"
+          )
+
+          cat > /tmp/pa11y-ci.json <<'EOF'
+          {
+            "chromeLaunchConfig": {
+              "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+            }
+          }
+          EOF
+
+          failures=()
+          for target in "${targets[@]}"; do
+            echo ""
+            echo "::group::pa11y → $target"
+            ok=0
+            for attempt in 1 2 3; do
+              if npx -y pa11y@9.1.1 \
+                  --standard WCAG2AA \
+                  --reporter cli \
+                  --threshold 0 \
+                  --config /tmp/pa11y-ci.json \
+                  "$target"; then
+                ok=1
+                echo "pa11y OK on attempt $attempt: $target"
+                break
+              fi
+              if [ "$attempt" -lt 3 ]; then
+                wait_s=$((attempt * 10))
+                echo "::warning::pa11y attempt $attempt failed for $target — sleeping ${wait_s}s before retry"
+                sleep "$wait_s"
+              fi
+            done
+            if [ "$ok" -eq 0 ]; then
+              failures+=("$target")
+            fi
+            echo "::endgroup::"
+          done
+
+          if [ "${#failures[@]}" -gt 0 ]; then
+            echo "::error::pa11y failed on ${#failures[@]} page(s) after 3 attempts each:"
+            for f in "${failures[@]}"; do
+              echo "::error::  $f"
+            done
+            exit 1
+          fi
+          echo "::notice::pa11y WCAG2AA OK across ${#targets[@]} local preview pages"
+
+  # Runs the three whole-repository Atlas suites (makeThisRepository clones and
+  # full workspace resolution without node_modules) independently of the
+  # build-and-test matrix so PR feedback stays fast while self-repo coverage
+  # continues automatically on every push/PR.
+  atlas-self-repo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (node24 runtime)
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:self-repo --workspace @dogfood-lab/atlas
+
   # F-92a05b18 (ci-tooling amend, run swarm-1784091637-5127): scripts/check-
   # step-fixtures.test.mjs carries a win32-only branch in its local
   # resolveSh() helper (walks `git --exec-path` upward for Git-for-Windows'
-  # bundled usr/bin/sh.exe / bin/sh.exe) that has executed zero times in CI
-  # across every wave of this run — build-and-test above is ubuntu-latest
-  # only, and on Linux the preceding plain spawnSync('sh', ...) probe always
-  # succeeds first, short-circuiting before the win32 branch is ever reached.
-  # If that branch regresses, nobody would know until a human happened to run
-  # the suite locally on Windows (this repo's own primary dev platform per
-  # root CLAUDE.md).
+  # bundled usr/bin/sh.exe / bin/sh.exe) and scripts/git-test-env.test.mjs
+  # exercises transient Windows rmSync cleanup retries; build-and-test above is
+  # ubuntu-latest only, where win32 branches are not reached.
   #
-  # This job gives the branch a real, repeatable, CI-visible proof-of-life
-  # WITHOUT adding a standing windows-latest leg to the default push/PR
+  # This job gives those win32 paths a real, repeatable, CI-visible proof-of-
+  # life WITHOUT adding a standing windows-latest leg to the default push/PR
   # matrix: github-actions.md says "Avoid windows-latest unless Windows-
   # only", and windows-latest runs at roughly 2x the per-minute cost of
   # ubuntu-latest. `if: github.event_name == 'workflow_dispatch'` means this
   # job does not even queue a runner on push or pull_request — standing cost
   # is zero; the 2x-cost minutes are spent only when a human deliberately
-  # dispatches this workflow to re-prove the branch, e.g. after touching
-  # resolveSh() or its Git-for-Windows discovery logic. Runs ONLY this one
-  # test file, not the full suite/matrix (narrow, already-loud-on-failure
-  # surface — see the finding for the assert.deepEqual(allViolations, [])
-  # failure shape). Every action reference below is the SAME pin used by
-  # build-and-test above.
+  # dispatches this workflow to re-prove the win32 branches. Runs ONLY those
+  # two win32-safe targeted test files, not the full suite/matrix. Every action
+  # reference below is the SAME pin used by build-and-test above.
   windows-step-fixtures-proof-of-life:
     if: github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
@@ -597,4 +719,4 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node --test scripts/check-step-fixtures.test.mjs
+      - run: node --test --import=./scripts/lib/git-test-env.mjs scripts/check-step-fixtures.test.mjs scripts/git-test-env.test.mjs

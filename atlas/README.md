@@ -1,34 +1,26 @@
 # testing-os: how it works
 
-Mapped at 2026-12-28 from commit d171416 by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit 4bb7ff4 by Atlas 1.29.0.
 
 ## What this is
 
-24 parts, mostly JavaScript (1688 files), Python (253), TypeScript (227), Rust (100), GDScript (35), shell (20), HTML (16), Astro (10), C# (10), CSS (5) and PowerShell (2). Work enters through 15 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 13 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.
+24 parts, mostly JavaScript (1694 files), Python (253), TypeScript (227), Rust (100), GDScript (35), shell (20), HTML (16), Astro (10), C# (10), CSS (5) and PowerShell (2). Work enters through 15 doors; the busiest is Ingest dogfood submission, which reaches 7 parts and commits into the repository (Release reaches 13 but commits nothing). It publishes workspace packages to npm and a container image. It deploys a site to GitHub Pages. People run atlas, atlas-fleet, dogfood-init, dogfood-report, dogfood-verify, findings, report and swarm.
 
-## What changed since 2026-12-10 (77da81e)
+## What changed since 2026-12-28 (d171416)
 
-- dogfood-swarm now imports shared.
-- findings now imports shared.
-- ingest now imports shared.
-- dogfood-swarm no longer imports findings.
-- findings no longer imports ingest.
-- ingest no longer imports dogfood-swarm.
-- CI now also runs files in packages/shared/.
-- CI runs 3 more files than before.
-- Release now also runs files in packages/shared/.
-- And 1 more change to a door.
-- .github/workflows/ci.yml is now also read by packages/atlas/adapter/page.test.js.
-- README.md is now also read by packages/atlas/sidecar/map.test.js.
-- packages/ is now also read by packages/atlas/adapter/page.test.js, scripts/check-workspace-graph.mjs and scripts/sync-version.mjs.
-- And 6 more new writers and readers of places.
-- And 1 more change to the parts.
-- 25 files added and 73 changed content, across 13 parts.
+- CI now also runs files in packages/atlas/self-repo/, site/ and site/src/.
+- CI runs 6 more files than before.
+- Release runs 3 more files than before.
+- .nvmrc is now read by packages/atlas/core/door-runtime.test.js.
+- fixtures/atlas/sidecar-reach/ is now also read by packages/atlas/sidecar/async-git.test.js.
+- package.json is now also read by packages/atlas/self-repo/resolve-js.test.js.
+- And 13 more new writers and readers of places.
+- 12 files added and 45 changed content, across 11 parts.
 
 ## What comes in
 
-1. **Release.** When a tag matching `v*.*.*` is pushed; or by hand. Runs docker/entrypoint.sh, packages/atlas/cli.js, scripts/build.mjs and 822 more; checks packages/schemas/src/; packs site/public/atlas/hero.webp, site/public/atlas/index.html and site/public/atlas/render.js into an image.
-2. **CI.** On a pull request touching 25 paths; on a push to main touching 25 paths; or by hand. Runs packages/atlas/cli.js, scripts/build.mjs, scripts/check-doc-drift.mjs and 821 more; checks packages/schemas/src/.
+1. **Release.** When a tag matching `v*.*.*` is pushed; or by hand. Runs docker/entrypoint.sh, packages/atlas/cli.js, scripts/build.mjs and 825 more; checks packages/schemas/src/; packs site/public/atlas/hero.webp, site/public/atlas/index.html and site/public/atlas/render.js into an image.
+2. **CI.** On a pull request touching 25 paths; on a push to main touching 25 paths; or by hand. Runs packages/atlas/cli.js, scripts/build.mjs, scripts/check-accent-color.test.mjs and 830 more; checks packages/schemas/src/.
 3. **Ingest dogfood submission.** When a repository sends a `dogfood_submission` event; or by hand. Runs packages/ingest/run.js, packages/portfolio/generate.js, scripts/build.mjs and 1 more; checks packages/schemas/src/.
 4. **self-dogfood.** When the workflow CI completes; or by hand. Runs packages/report/cli.js, scripts/build.mjs and scripts/sync-version.mjs; checks packages/schemas/src/.
 5. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs scripts/check-accent-color.test.mjs, scripts/check-atlas-front-door.test.mjs, site/astro.config.mjs and 6 more.
@@ -66,9 +58,9 @@ Mapped at 2026-12-28 from commit d171416 by Atlas 1.29.0.
 
 ## The other doors
 
-**Release** runs docker/entrypoint.sh, packages/atlas/cli.js, scripts/build.mjs and 822 more, checks packages/schemas/src/, packs site/public/atlas/hero.webp, site/public/atlas/index.html and site/public/atlas/render.js into an image, writes to README.md, docker/Dockerfile, dogfood/roadmap/, indexes/, package-lock.json, policies/repos/, records/ and reports/dogfood-portfolio.json, and to swarms/control-plane.db, which is not tracked, runs git, publishes workspace packages to npm and a container image, creates a GitHub release, and uploads *.tgz and SHA256SUMS to the release.
+**Release** runs docker/entrypoint.sh, packages/atlas/cli.js, scripts/build.mjs and 825 more, checks packages/schemas/src/, packs site/public/atlas/hero.webp, site/public/atlas/index.html and site/public/atlas/render.js into an image, writes to README.md, docker/Dockerfile, dogfood/roadmap/, indexes/, package-lock.json, policies/repos/, records/ and reports/dogfood-portfolio.json, and to swarms/control-plane.db, which is not tracked, runs git, publishes workspace packages to npm and a container image, creates a GitHub release, and uploads *.tgz and SHA256SUMS to the release.
 
-**CI** runs packages/atlas/cli.js, scripts/build.mjs, scripts/check-doc-drift.mjs and 821 more, checks packages/schemas/src/, writes to README.md, docker/Dockerfile, dogfood/roadmap/, indexes/, package-lock.json, policies/repos/, records/ and reports/dogfood-portfolio.json, and to swarms/control-plane.db, which is not tracked, runs git, and uploads coverage to Codecov.
+**CI** runs packages/atlas/cli.js, scripts/build.mjs, scripts/check-accent-color.test.mjs and 830 more, checks packages/schemas/src/, writes to README.md, docker/Dockerfile, dogfood/roadmap/, indexes/, package-lock.json, policies/repos/, records/ and reports/dogfood-portfolio.json, and to swarms/control-plane.db, which is not tracked, runs git, and uploads coverage to Codecov.
 
 **self-dogfood** runs packages/report/cli.js, scripts/build.mjs and scripts/sync-version.mjs, checks packages/schemas/src/, writes to README.md, docker/Dockerfile and package-lock.json, and sends a dispatch to dogfood-lab/testing-os.
 
@@ -107,12 +99,12 @@ Mapped at 2026-12-28 from commit d171416 by Atlas 1.29.0.
 
 ## What tends to change together
 
-- **packages/atlas/sidecar/answer.js** and **packages/atlas/sidecar/tools.js** changed together in 10 of 16 commits, inside the atlas part.
+- **packages/atlas/sidecar/answer.js** and **packages/atlas/sidecar/tools.js** changed together in 10 of 17 commits, inside the atlas part.
 - **site/public/atlas/render.js** and **site/src/components/atlas-page.test.mjs** changed together in 39 of 77 commits, inside the site part.
 
 2 files changed together with their own tests, as expected.
 
-Window: 180 days; a pair counts from 10 shared commits, since 41 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do.
+Window: 180 days; a pair counts from 10 shared commits, since 42 source files reach 10 revisions; the floor falls to 3 when fewer than 20 do.
 
 ## What no test touches
 
@@ -137,6 +129,7 @@ These are candidates from names and call order, not a judgement.
 - **dogfood/roadmap/** is written by packages/dogfood-swarm/lib/roadmap/compiler.js.
 - **indexes/** is written by ingest (4 files) and packages/portfolio/generate.js.
 - **package-lock.json** has a block written by scripts/sync-version.mjs.
+- **packages/shared/** is written by google-labs-stitch[bot], which added every file in it.
 - **policies/repos/** is written by packages/findings/synthesis/apply-recommendation.js.
 - **records/** is written by packages/ingest/persist.js.
 - **reports/** is written by packages/portfolio/generate.js.
@@ -157,16 +150,16 @@ Read those in order to follow one dogfood submission end to end.
 - 177 imports could not be resolved: `dogfood/scenarios/validate-scenarios.test.mjs` imports `js-yaml`, which is not declared; `fixtures/atlas/build-config/scripts/use.mjs` imports `../dist/index.js`, which a build generates; `fixtures/atlas/build-output/app/use.js` imports `@ws/bundle`, which is not declared; and 174 more.
 - 3 import sites name a path outside this repository, so what they load is not followed.
 - 13 files in fixtures use syntax the parser cannot read (fixtures/atlas/grammar-shapes/src/broken.ts, fixtures/atlas/grammars-rust-gdscript/scripts/broken.gd, fixtures/atlas/grammars-rust-gdscript/src/broken.rs and 10 more), so what they import is not known: a bare `&` in JSX text (1) and other syntax (12).
-- 12 writes and 47 reads use paths built at run time and are not named here.
+- 12 writes and 48 reads use paths built at run time and are not named here.
 - 5 writes go to places this repository does not track, so they are not listed as generated.
-- 82 writes and 696 reads go to a path their caller passes, not to this repository.
+- 82 writes and 705 reads go to a path their caller passes, not to this repository.
 - 1 write and 64 reads go to the directory the command is run in, not to this repository.
 - 10 writes and 7 reads go to a temporary directory, not to this repository.
 - 2 writes and 10 reads go to the directory the command is run in (.github/, dogfood/, policy.example.yaml and 2 more places) or a path their caller passes, not to this repository.
 - 2 writes and 3 reads go to a temporary directory or a path their caller passes, not to this repository.
-- 46 commands are built at run time and not followed, 33 of them in tests.
+- 51 commands are built at run time and not followed, 38 of them in tests.
 - Readers marked (found by text) come from scanning unparsed files.
-- Release runs or checks 811 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 811.
-- CI runs or checks 807 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 807.
+- Release runs or checks 814 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 814.
+- CI runs or checks 813 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 813.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

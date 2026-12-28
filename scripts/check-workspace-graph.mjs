@@ -16,6 +16,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { builtinModules } from 'node:module';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
 import { parse } from '@babel/parser';
 
 const BUILTINS = new Set([
@@ -334,13 +335,46 @@ export function checkWorkspaceGraph(repoRoot) {
   };
 }
 
+const USAGE = `Usage:
+  node scripts/check-workspace-graph.mjs                  verify zero production cycles and zero undeclared workspace imports
+  node scripts/check-workspace-graph.mjs --topo-publish   print publishable packages in topological order (<name>\\t<version>)
+
+Options:
+  --topo-publish   emit publishable workspaces in deterministic topological dependency order
+  -h, --help       print this help message and exit 0
+
+Exit codes: 0 (valid graph / topological list / help) | 1 (cycle or undeclared import) | 2 (usage error)
+`;
+
 const isMain = process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url;
 
 if (isMain) {
+  let values;
+  try {
+    ({ values } = parseArgs({
+      args: process.argv.slice(2),
+      strict: true,
+      allowPositionals: false,
+      options: {
+        'topo-publish': { type: 'boolean', default: false },
+        help: { type: 'boolean', short: 'h', default: false },
+      },
+    }));
+  } catch (err) {
+    console.error(`[check-workspace-graph] ${err.message}`);
+    console.error('Run `node scripts/check-workspace-graph.mjs --help` for usage.');
+    process.exit(2);
+  }
+
+  if (values.help) {
+    process.stdout.write(USAGE);
+    process.exit(0);
+  }
+
   const here = dirname(fileURLToPath(import.meta.url));
   const repoRoot = resolve(here, '..');
 
-  if (process.argv.includes('--topo-publish')) {
+  if (values['topo-publish']) {
     try {
       const workspaces = loadWorkspaces(repoRoot);
       const ordered = topoSortPublishable(workspaces);

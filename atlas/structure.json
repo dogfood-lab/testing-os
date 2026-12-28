@@ -21,7 +21,7 @@
           "path": ".github/workflows/atlas-render.yml"
         },
         {
-          "hash": "6cea005e97e04b7ae40f039f5230cb6c5f649cf28c3dac60659ae6cb06f24a68",
+          "hash": "1c3fbb895251a326b03e2882567bea2f00d11f3c4ab0dac46bda183587ca3144",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -33,7 +33,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "ba964ad953b588ca48f385c9614c1b3e9ccadc5c2d6a3d98d432ec22b483bbaa",
+          "hash": "e9c11417eb6293866b3573e3acd9c31c17b48c69340f50cee81b3a87363f0f1e",
           "path": ".github/workflows/release.yml"
         },
         {
@@ -83,9 +83,9 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 7,
-      "dynamicSpawns": 2,
-      "dynamicSpawnsInTests": 2,
+      "dynamicReads": 8,
+      "dynamicSpawns": 3,
+      "dynamicSpawnsInTests": 3,
       "dynamicWrites": 5,
       "entryPoints": [
         "packages/atlas/bin/atlas-fleet.js",
@@ -3419,7 +3419,7 @@
           "path": "packages/atlas/adapter/page.js"
         },
         {
-          "hash": "fdf16ac4477f5f339a2c14bc70e2c51fea882456c0eedd08f3d49229f3383e01",
+          "hash": "42b293d108d3ec65d0a5297be415e1cbd27f0def13281b57079606b12741b19d",
           "importOrder": [
             "packages/atlas/core/history.js",
             "packages/atlas/adapter/boundary-file.js",
@@ -3433,8 +3433,8 @@
             "packages/atlas/core/history.js"
           ],
           "names": [
-            "packages/findings/lib/atomic-write.js",
-            "packages/ingest/lib/atomic-write.js"
+            "packages/ingest/lib/atomic-write.js",
+            "packages/shared/atomic-write.js"
           ],
           "path": "packages/atlas/adapter/page.test.js",
           "spawns": [
@@ -5933,7 +5933,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "387b9d4f32c644fa110f209601c5e2e16ae925b8984190d4eff7f3bca6743bb7",
+          "hash": "77ebfb26aeb43a58ac25006021be21d7a544338c79407b272d0fd0b52bf55b66",
           "importOrder": [
             "packages/atlas/core/index.js",
             "packages/atlas/core/fixture-repo.js"
@@ -6763,8 +6763,73 @@
           "reexportsOnly": true
         },
         {
-          "hash": "0cf8dde81670dfd968b37716feb3e98b6928b3d7fc48796facf357721e3f86b5",
+          "hash": "4ea4324df419e622014161078847b2caf56a7e666f9cb49351bd4b5a00dc7913",
           "path": "packages/atlas/package.json"
+        },
+        {
+          "hash": "99bb9897919c8cdc27955805d060c38b704dcf6b358c65a6cf01e5b3007cf8b1",
+          "importsFiles": [
+            "packages/atlas/core/fixture-repo.js",
+            "packages/atlas/sidecar/test-client.js"
+          ],
+          "path": "packages/atlas/self-repo/check-change.test.js",
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "b891de679f7e61e982eddd8d63eacebbde007c09e2255f5cd7d09d4cf40e8f27",
+          "importsFiles": [
+            "packages/atlas/core/index.js"
+          ],
+          "path": "packages/atlas/self-repo/resolve-js.test.js",
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "46444421c2d0532240d10927b7ad6a9a06efc183277b53d8707a5dc364f025d1",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "Client"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/client/index.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "StdioClientTransport"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/client/stdio.js",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/atlas/core/fixture-repo.js",
+            "packages/atlas/sidecar/test-oracle.js"
+          ],
+          "names": [
+            "packages/ingest/persist.js",
+            "packages/verify/index.js"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/atlas/package.json",
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+            }
+          ],
+          "path": "packages/atlas/self-repo/tools.test.js",
+          "spawns": [
+            "packages/atlas/cli.js"
+          ],
+          "testFramework": "node --test"
         },
         {
           "exports": [
@@ -6794,6 +6859,17 @@
             "packages/atlas/sidecar/map.js"
           ],
           "path": "packages/atlas/sidecar/answer.js"
+        },
+        {
+          "hash": "d4d1b0b952bd8720736a23c222aa947f72c6cf466a38ea0cd159391eed5bf3ec",
+          "importsFiles": [
+            "packages/atlas/sidecar/git.js",
+            "packages/atlas/sidecar/roots.js",
+            "packages/atlas/sidecar/test-client.js",
+            "packages/atlas/sidecar/tools.js"
+          ],
+          "path": "packages/atlas/sidecar/async-git.test.js",
+          "testFramework": "node --test"
         },
         {
           "exports": [
@@ -6852,9 +6928,8 @@
           "path": "packages/atlas/sidecar/check-change-tool.js"
         },
         {
-          "hash": "1fc0ec020087d8c767e6e189c3da3a1f574d17617bf8ccce95f1f382e4c873b3",
+          "hash": "c31add59cd6c4a5c2ec1137a8ec5a5b4987b3661dd7c08207b9ed58fe22b6bd8",
           "importsFiles": [
-            "packages/atlas/core/fixture-repo.js",
             "packages/atlas/sidecar/test-client.js"
           ],
           "path": "packages/atlas/sidecar/check-change.test.js",
@@ -7057,18 +7132,21 @@
         {
           "exports": [
             "changedFiles",
+            "changedFilesAsync",
             "checkoutState",
+            "checkoutStateAsync",
             "mapHashes",
-            "stateAt"
+            "stateAt",
+            "stateAtAsync"
           ],
           "failurePaths": [
             {
-              "in": "hashAt",
+              "in": "readWorkingTreeBytes",
               "kind": "catch",
-              "line": 95
+              "line": 107
             }
           ],
-          "hash": "518ad3f0b77f650c53d759976a49bd7f6edf784eca49891389749ba6f17b0fde",
+          "hash": "f42f4eb690a004f14d7e72618e7e76c3bb3070801c63dcd5292dcb12b53ceded",
           "importsFiles": [
             "packages/atlas/core/text.js",
             "packages/atlas/sidecar/git.js"
@@ -7086,31 +7164,41 @@
         {
           "exports": [
             "blobAt",
+            "blobAtAsync",
             "commitOf",
+            "commitOfAsync",
             "distanceFromHead",
+            "distanceFromHeadAsync",
             "filesAt",
+            "filesAtAsync",
             "git",
+            "gitAsync",
             "head",
+            "headAsync",
             "inHistory",
+            "inHistoryAsync",
             "isShallow",
+            "isShallowAsync",
             "topLevel",
             "trackedAt",
             "upstreamOf",
-            "upstreamsOf"
+            "upstreamOfAsync",
+            "upstreamsOf",
+            "upstreamsOfAsync"
           ],
           "failurePaths": [
             {
-              "in": "git",
+              "in": "prepareGit",
               "kind": "throw",
-              "line": 44
+              "line": 38
             },
             {
               "in": "topLevel",
               "kind": "catch",
-              "line": 63
+              "line": 99
             }
           ],
-          "hash": "4ffc001f3c411f81e7f0d2ed42267222f32be800f620a0c9cdbe74b408efa830",
+          "hash": "e886211d717b0349619a31fa89664a7bb005c542d55c0df2ba4c048befd5560e",
           "importsFiles": [
             "packages/atlas/core/git-env.js"
           ],
@@ -7170,40 +7258,80 @@
             "formatProblem",
             "newerUpstream",
             "noMapAdvice",
+            "noMapAdviceAsync",
             "readCommittedMap",
+            "readCommittedMapAsync",
             "readExportedMap",
             "readSnapshot",
+            "readSnapshotAsync",
             "readSnapshotAt",
-            "upstreamMap"
+            "readSnapshotAtAsync",
+            "upstreamMap",
+            "upstreamMapAsync"
           ],
           "failurePaths": [
             {
               "in": "statToken",
               "kind": "catch",
-              "line": 50
+              "line": 70
+            },
+            {
+              "in": "statTokenAsync",
+              "kind": "catch",
+              "line": 83
             },
             {
               "in": "readPackedRef",
               "kind": "catch",
-              "line": 67
+              "line": 101
             },
             {
               "in": "gitHeadState",
               "kind": "catch",
-              "line": 113
+              "line": 147
+            },
+            {
+              "in": "readPackedRefAsync",
+              "kind": "catch",
+              "line": 160
+            },
+            {
+              "in": "gitHeadStateAsync",
+              "kind": "catch",
+              "line": 183
+            },
+            {
+              "in": "gitHeadStateAsync",
+              "kind": "catch",
+              "line": 200
+            },
+            {
+              "in": "gitHeadStateAsync",
+              "kind": "catch",
+              "line": 209
             },
             {
               "in": "parsed",
               "kind": "catch",
-              "line": 122
+              "line": 218
+            },
+            {
+              "in": "readJsonAsync",
+              "kind": "catch",
+              "line": 230
+            },
+            {
+              "in": "readJsonAsync",
+              "kind": "throw",
+              "line": 232
             },
             {
               "in": "isLink",
               "kind": "catch",
-              "line": 137
+              "line": 242
             }
           ],
-          "hash": "e5fff0623a9bb46e63960e9e161d6bc2f6afd175040adab7af9522dda3f5794c",
+          "hash": "1c16f6a305e967c3fa0121c4a6ba8a58fa7cc72d4c566612d6424fa228df6f4c",
           "importsFiles": [
             "packages/atlas/adapter/page.js",
             "packages/atlas/sidecar/git.js"
@@ -7211,7 +7339,7 @@
           "path": "packages/atlas/sidecar/map.js"
         },
         {
-          "hash": "28309ed9aad9375d22212baac8d26521d01f616fc35167dc88da124fb490f6aa",
+          "hash": "b0c8c6854c036d86413e5f96406028d5e8bb2daecf71c7a727202b9d9de23a54",
           "importsFiles": [
             "packages/atlas/sidecar/map.js"
           ],
@@ -7457,7 +7585,7 @@
               "line": 257
             }
           ],
-          "hash": "8a38db9d375f3710fc72d3280467f448e5078214f8299e4e79eae662ac12759d",
+          "hash": "f4be9e3b4904c7437e4975d70ac7ebaf71573bb34835a1f879787c8817f8f1f5",
           "importsFiles": [
             "packages/atlas/sidecar/git.js",
             "packages/atlas/sidecar/map.js"
@@ -7826,7 +7954,7 @@
           "exports": [
             "createTools"
           ],
-          "hash": "148cb9f10a556c37f639a114df4c82450b5e8ce60430b84acf1e9869268c455a",
+          "hash": "a7666c27860bbc9b19985ea66359c295831767406957bbbf9fa0feea6b8ed680",
           "importOrder": [
             "packages/atlas/sidecar/answer.js",
             "packages/atlas/sidecar/changes-tool.js",
@@ -7868,7 +7996,7 @@
           "path": "packages/atlas/sidecar/tools.js"
         },
         {
-          "hash": "55456abd9203308ebb3781fee2279ed21d33a86676789236578fc650ee091760",
+          "hash": "e678fa95af475655632ac16713a8c5de73a1cbb777b2e303e8be009a43710dbe",
           "importNames": [
             {
               "form": "import",
@@ -7896,13 +8024,8 @@
             }
           ],
           "importsFiles": [
-            "packages/atlas/core/fixture-repo.js",
             "packages/atlas/sidecar/reach-tool.js",
             "packages/atlas/sidecar/test-oracle.js"
-          ],
-          "names": [
-            "packages/ingest/persist.js",
-            "packages/verify/index.js"
           ],
           "packages": [
             {
@@ -7947,7 +8070,7 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 324,
+          "reads": 331,
           "where": [
             "caller"
           ],
@@ -8032,13 +8155,13 @@
           "writes": 5
         }
       ],
-      "outsideReads": 379,
+      "outsideReads": 386,
       "outsideWrites": 13,
       "role": "code",
       "testRunners": [
         "node --test"
       ],
-      "testedBy": 322,
+      "testedBy": 326,
       "unresolvedSites": 0
     },
     {
@@ -22575,7 +22698,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "14390e2f2ef7484f9a692ef82470c78bedac66902355b532bcca9b477ca208ee",
+          "hash": "39e5926b3e028d7edc99f7d749a0c0a216addd1469c0e07e66fc82005eed8586",
           "names": [
             "packages/dogfood-swarm/cli.js",
             "packages/dogfood-swarm/commands/dispatch.js",
@@ -46908,19 +47031,19 @@
           "path": "indexes/failing.json"
         },
         {
-          "hash": "84c924235d0095fce54a7ea6dfb80321b06025e27c3483e25d5dfb49a9f1a3e1",
+          "hash": "52d907402b9a31852a35411d5d31d61bd62a330092a1d948d5e2a1106bad5a3f",
           "path": "indexes/integrity/chain.jsonl"
         },
         {
-          "hash": "4f6dbaa779a7c3d8aa9b3da93c587fde675363df5d1d8cad466bf26f664e660d",
+          "hash": "99a762ac763b0534f726784aa7f15339e68412ca4ee1594ac959a6345827c6b4",
           "path": "indexes/latest-by-repo.json"
         },
         {
-          "hash": "62e739d4663f4d3a71e8b9450e4c55da2acc6023fd6ac7ccce452f06b1ba68c9",
+          "hash": "7f4172734a6e8b7a3ae749d74719d2a3e888145df9c9ebad9c5b32d23dde8a5d",
           "path": "indexes/stale.json"
         },
         {
-          "hash": "151e07901833395c00c491e9ea29e117f200fc61e679c347980170fa947e8335",
+          "hash": "dbaafb203f9f6e0e2d67aa6210c26eb648559497bf45b9d49c8669e5d55e5982",
           "path": "indexes/trends.json"
         }
       ],
@@ -48028,71 +48151,81 @@
           "failurePaths": [
             {
               "in": "loadGlobalPolicy",
-              "kind": "catch",
-              "line": 70
-            },
-            {
-              "in": "loadGlobalPolicy",
-              "kind": "throw",
-              "line": 72
-            },
-            {
-              "in": "loadGlobalPolicy",
               "kind": "throw",
               "line": 78
             },
             {
               "in": "loadGlobalPolicy",
               "kind": "catch",
+              "line": 81
+            },
+            {
+              "in": "loadGlobalPolicy",
+              "kind": "throw",
               "line": 83
             },
             {
               "in": "loadGlobalPolicy",
               "kind": "throw",
-              "line": 85
+              "line": 89
+            },
+            {
+              "in": "loadGlobalPolicy",
+              "kind": "catch",
+              "line": 94
             },
             {
               "in": "loadGlobalPolicy",
               "kind": "throw",
-              "line": 100
+              "line": 96
+            },
+            {
+              "in": "loadGlobalPolicy",
+              "kind": "throw",
+              "line": 111
+            },
+            {
+              "in": "loadRepoPolicy",
+              "kind": "throw",
+              "line": 159
             },
             {
               "in": "loadRepoPolicy",
               "kind": "catch",
-              "line": 147
+              "line": 162
             },
             {
               "in": "attemptOnce",
               "kind": "throw",
-              "line": 429
-            },
-            {
-              "in": "attemptOnce",
-              "kind": "catch",
-              "line": 475
-            },
-            {
-              "in": "attemptOnce",
-              "kind": "throw",
-              "line": 477
+              "line": 443
             },
             {
               "in": "attemptOnce",
               "kind": "catch",
-              "line": 503
+              "line": 489
+            },
+            {
+              "in": "attemptOnce",
+              "kind": "throw",
+              "line": 491
+            },
+            {
+              "in": "attemptOnce",
+              "kind": "catch",
+              "line": 517
             },
             {
               "in": "fetchWithReason",
               "kind": "throw",
-              "line": 553
+              "line": 567
             },
             {
               "in": "fetchWithReason",
               "kind": "throw",
-              "line": 565
+              "line": 579
             }
           ],
-          "hash": "2ab6e74409da5b496a7b288674c6ccd063b4f94b4d3477dd7f40a1e7b2778163",
+          "hash": "61952303aba1fddfed3b3c89de974052b557fd31d021532de0831e90e5b8d450",
           "importNames": [
             {
               "form": "import",
@@ -48170,7 +48303,7 @@
             {
               "calls": [
                 {
-                  "line": 98,
+                  "line": 109,
                   "name": "validatePayload",
                   "target": {
                     "file": "packages/schemas/src/index.ts"
@@ -48185,7 +48318,7 @@
             {
               "calls": [
                 {
-                  "line": 140,
+                  "line": 151,
                   "name": "isUnsafeSegment",
                   "target": {
                     "file": "packages/ingest/lib/unsafe-segment.js"
@@ -48200,7 +48333,7 @@
                   "via": "logStage"
                 },
                 {
-                  "line": 169,
+                  "line": 184,
                   "name": "validatePayload",
                   "target": {
                     "file": "packages/schemas/src/index.ts"
@@ -48215,7 +48348,7 @@
             {
               "calls": [
                 {
-                  "line": 378,
+                  "line": 392,
                   "name": "isUnsafeSegment",
                   "target": {
                     "file": "packages/ingest/lib/unsafe-segment.js"
@@ -48230,12 +48363,12 @@
             {
               "calls": [
                 {
-                  "line": 685,
+                  "line": 699,
                   "name": "fetchWithReason",
                   "target": null
                 },
                 {
-                  "line": 704,
+                  "line": 718,
                   "name": "fetch",
                   "target": null
                 }
@@ -48502,6 +48635,55 @@
               "name": "writeRecord"
             }
           ]
+        },
+        {
+          "hash": "789b95defd5157c17ee5526d3939e663835627680b99d85d89d2f38c63cc99c4",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 27,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/js-yaml",
+              "specifier": "js-yaml",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 29,
+              "names": [
+                {
+                  "name": "validatePayload"
+                }
+              ],
+              "purl": "pkg:npm/%40dogfood-lab/schemas",
+              "specifier": "@dogfood-lab/schemas",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/schemas/src/index.ts",
+            "packages/ingest/load-context.js"
+          ],
+          "importsFiles": [
+            "packages/ingest/load-context.js",
+            "packages/schemas/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/ingest/package.json",
+              "purl": "pkg:npm/%40dogfood-lab/schemas"
+            },
+            {
+              "manifest": "packages/ingest/package.json",
+              "purl": "pkg:npm/js-yaml"
+            }
+          ],
+          "path": "packages/ingest/policy-core-schema-and-size-cap.test.js",
+          "testFramework": "node --test"
         },
         {
           "hash": "57f99cd2eec8dc74d99155d34ba65dd3053427dedfaba303d64ccc3832ecb0de",
@@ -48985,7 +49167,7 @@
                 {
                   "inner": [
                     {
-                      "line": 98,
+                      "line": 109,
                       "name": "validatePayload",
                       "target": {
                         "file": "packages/schemas/src/index.ts"
@@ -49001,7 +49183,7 @@
                 {
                   "inner": [
                     {
-                      "line": 140,
+                      "line": 151,
                       "name": "isUnsafeSegment",
                       "target": {
                         "file": "packages/ingest/lib/unsafe-segment.js"
@@ -49016,7 +49198,7 @@
                       "via": "logStage"
                     },
                     {
-                      "line": 169,
+                      "line": 184,
                       "name": "validatePayload",
                       "target": {
                         "file": "packages/schemas/src/index.ts"
@@ -49032,12 +49214,12 @@
                 {
                   "inner": [
                     {
-                      "line": 685,
+                      "line": 699,
                       "name": "fetchWithReason",
                       "target": null
                     },
                     {
-                      "line": 704,
+                      "line": 718,
                       "name": "fetch",
                       "target": null
                     }
@@ -49795,20 +49977,20 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 32,
+          "reads": 34,
           "where": [
             "caller"
           ],
           "writes": 14
         }
       ],
-      "outsideReads": 32,
+      "outsideReads": 34,
       "outsideWrites": 14,
       "role": "code",
       "testRunners": [
         "node --test"
       ],
-      "testedBy": 80,
+      "testedBy": 81,
       "unresolvedNamed": [
         {
           "path": "packages/ingest/anchor/post-anchor.js",
@@ -49980,33 +50162,33 @@
             {
               "in": "parsePolicy",
               "kind": "catch",
-              "line": 115
+              "line": 138
             },
             {
               "in": "loadPoliciesFromOrgDir",
               "kind": "catch",
-              "line": 227
+              "line": 257
             },
             {
               "in": "loadPoliciesFromOrgDir",
               "kind": "catch",
-              "line": 240
+              "line": 271
             },
             {
               "in": "main",
               "kind": "catch",
-              "line": 526
+              "line": 577
             },
             {
               "kind": "catch",
-              "line": 647
+              "line": 698
             },
             {
               "kind": "catch",
-              "line": 652
+              "line": 703
             }
           ],
-          "hash": "e4246fbe96f9699cd084dbcd9046cf07dc4c9f8ac2e4c16f6bb5adb0839708a9",
+          "hash": "104a8b7d9840049e1edc062f4fbd5636ca980d03b30368d855d71267e5e1fabd",
           "importNames": [
             {
               "form": "import",
@@ -50054,28 +50236,28 @@
             {
               "calls": [
                 {
-                  "line": 572,
+                  "line": 623,
                   "name": "computeTrends",
                   "target": {
                     "file": "packages/portfolio/lib/compute-trends.js"
                   }
                 },
                 {
-                  "line": 578,
+                  "line": 629,
                   "name": "atomicWriteFileSync",
                   "target": {
                     "file": "packages/findings/lib/atomic-write.js"
                   }
                 },
                 {
-                  "line": 592,
+                  "line": 643,
                   "name": "generateBadges",
                   "target": {
                     "file": "packages/portfolio/lib/generate-badges.js"
                   }
                 },
                 {
-                  "line": 598,
+                  "line": 649,
                   "name": "atomicWriteFileSync",
                   "target": {
                     "file": "packages/findings/lib/atomic-write.js"
@@ -50090,7 +50272,7 @@
           ]
         },
         {
-          "hash": "5434b88c764a4ffb44ae286f0728bc84ab8ade79a833546b25f106962e91b952",
+          "hash": "32d8456d16b43888745b0a69a2b02f8e35dcb79ea12e07c283a5b6bd432f5bdb",
           "importsFiles": [
             "packages/portfolio/generate.js"
           ],
@@ -51020,6 +51202,26 @@
         {
           "hash": "a3c4558fd3860106a43eb2d7eec67d39d158587b08988511f26fa4b2ec7d7595",
           "path": "records/dogfood-lab/testing-os/2026/12/27/run-00my6e8muf-EdOl3t0EAdZFag.json"
+        },
+        {
+          "hash": "03b4400049d8a8949cfc16baadcd3e7175de115eeb342c6b01f9f93bbb77af10",
+          "path": "records/dogfood-lab/testing-os/2026/12/28/run-00my7rzopa-3_qDOtJtBP7HkQ.json"
+        },
+        {
+          "hash": "3be81c6a978301bfd92ca7b2e7a88e03848c94dfe209042ef3a97112824515e0",
+          "path": "records/dogfood-lab/testing-os/2026/12/28/run-00my7sqtvi-8B12P-3R_e4CuA.json"
+        },
+        {
+          "hash": "9597c2b103ce39e81e412dd6b0d15877373f6c3de125dcf5a80ba59f3f519713",
+          "path": "records/dogfood-lab/testing-os/2026/12/28/run-00my7t3umj-QBxapBu91UC7Yw.json"
+        },
+        {
+          "hash": "1f79ed4854c9784b070868eff4e03c039ebf85b342dcbf8374755995125242bc",
+          "path": "records/dogfood-lab/testing-os/2026/12/28/run-00my7tuiqm-MvcrjyORYAhi1g.json"
+        },
+        {
+          "hash": "4a1de25ae7a6bd2d9d3ba52e3a9bd367a196d4b395d4692f04ee154bacdaebd3",
+          "path": "records/dogfood-lab/testing-os/2026/12/28/run-00my7vabw2-97r_OpzPSRBtlQ.json"
         },
         {
           "hash": "d80bd628d70f1275786c79da48bfb6da79ef0eb303eceed6fe87960e8c7a308c",
@@ -52249,6 +52451,10 @@
           "path": ".gitignore"
         },
         {
+          "hash": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56",
+          "path": ".nvmrc"
+        },
+        {
           "hash": "db28a247d171c657693a579cb7d9ae787ee7d72b67a188f0f89564fb9c6bc07d",
           "path": ".polyglot-pins.json"
         },
@@ -52257,7 +52463,7 @@
           "path": "CHANGELOG.md"
         },
         {
-          "hash": "93f096bc9a86db42e4bee0292a7ef2843c0f6aba3f5bed6032aac4092b8f32ce",
+          "hash": "b2bc36db96bf4fee6af12cd5c2246261d5f49113c20a35d0572f507c115dc61a",
           "path": "CLAUDE.md"
         },
         {
@@ -52293,7 +52499,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "f0073cfb324d40daea11c7e2f2032afc5b28526957328b13ca22aa5aac1c6968",
+          "hash": "1bf9bddb6546e659d17e05896ed1c0a2360abbbb02bae00b6671ce08e9cdbd19",
           "path": "README.md"
         },
         {
@@ -52313,7 +52519,7 @@
           "path": "SECURITY.md"
         },
         {
-          "hash": "889289d9a237fbb563ec97ee71c6e27ff779f20ca9f3e291461227fc1c88a082",
+          "hash": "82fcd176ce1b99e0eba20436f3f47e66f9205239efe5808a8548783dcba12df1",
           "path": "SHIP_GATE.md"
         },
         {
@@ -52321,11 +52527,11 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "47a80344b9f84a9f63348227dc44487481ad588825112a27a9d918cd7a9437f5",
+          "hash": "0515d850c713a7c32a493a78eb4742b75a7c74c455c055aa12869f4dac425ad7",
           "path": "package-lock.json"
         },
         {
-          "hash": "2362244d9f84249f6f795803e7f4e7279662f6e4c45b0604bb45d6e674352edf",
+          "hash": "6c61dc54a13a5c23e51a473307bef8d9fd67f61a0c90da4b2ad49840e2dc31a6",
           "path": "package.json"
         },
         {
@@ -53246,7 +53452,7 @@
         "node --test",
         "vitest"
       ],
-      "testedBy": 116,
+      "testedBy": 117,
       "unresolvedNamed": [
         {
           "path": "packages/schemas/test/stageC-cross-contract-enum-seal.test.ts",
@@ -53258,8 +53464,8 @@
     },
     {
       "dynamicReads": 12,
-      "dynamicSpawns": 12,
-      "dynamicSpawnsInTests": 9,
+      "dynamicSpawns": 16,
+      "dynamicSpawnsInTests": 13,
       "dynamicWrites": 3,
       "entryPoints": [],
       "externals": 0,
@@ -53320,63 +53526,83 @@
           "failurePaths": [
             {
               "in": "parseArgs",
-              "kind": "throw",
-              "line": 72
+              "kind": "catch",
+              "line": 77
             },
             {
               "in": "parseArgs",
               "kind": "throw",
-              "line": 74
+              "line": 79
+            },
+            {
+              "in": "parseArgs",
+              "kind": "throw",
+              "line": 81
+            },
+            {
+              "in": "parseArgs",
+              "kind": "throw",
+              "line": 88
+            },
+            {
+              "in": "parseArgs",
+              "kind": "throw",
+              "line": 92
             },
             {
               "in": "loadManifest",
               "kind": "throw",
-              "line": 130
+              "line": 152
             },
             {
               "in": "loadManifest",
-              "kind": "throw",
-              "line": 135
-            },
-            {
-              "in": "loadManifest",
-              "kind": "throw",
-              "line": 139
-            },
-            {
-              "in": "loadManifest",
-              "kind": "throw",
-              "line": 141
-            },
-            {
-              "in": "loadManifest",
-              "kind": "throw",
-              "line": 144
-            },
-            {
-              "in": "applyMigration",
               "kind": "throw",
               "line": 157
             },
             {
+              "in": "loadManifest",
+              "kind": "throw",
+              "line": 161
+            },
+            {
+              "in": "loadManifest",
+              "kind": "throw",
+              "line": 163
+            },
+            {
+              "in": "loadManifest",
+              "kind": "throw",
+              "line": 166
+            },
+            {
               "in": "applyMigration",
               "kind": "throw",
-              "line": 170
+              "line": 179
+            },
+            {
+              "in": "applyMigration",
+              "kind": "throw",
+              "line": 192
             },
             {
               "in": "applyMigration",
               "kind": "catch",
-              "line": 234
+              "line": 256
+            },
+            {
+              "in": "main",
+              "kind": "catch",
+              "line": 296
             }
           ],
-          "hash": "c0481c140ae431c0be9c8bd82e1c54c34af065e79b1be220b28356dfeec42539",
+          "hash": "11ad582149cbb257820aef1524dd1435412c8f79cd07795d783720709ce9ebf5",
           "importsFiles": [
             "packages/dogfood-swarm/db/connection.js"
           ],
           "path": "scripts/apply-finding-migration.mjs"
         },
         {
-          "hash": "b45e57d17838f011ea1f0df17fc6507a62dd0eec9a169608d3d9f5c3f83691b8",
+          "hash": "b4e573e7daf5f5091d92557b7706416879ef7414e7aa6f623a76dadc08394384",
           "importsFiles": [
             "packages/dogfood-swarm/db/connection.js"
           ],
@@ -53432,6 +53658,7 @@
           "entryRule": 1,
           "exports": [
             "checkRemovals",
+            "githubIssues",
             "listPublic",
             "pushAuthEnv",
             "readExclusions",
@@ -53444,74 +53671,94 @@
             {
               "in": "removalAllowance",
               "kind": "throw",
-              "line": 70
+              "line": 71
             },
             {
               "in": "rejectForeignPaths",
               "kind": "throw",
-              "line": 100
+              "line": 101
             },
             {
               "in": "listPublic",
               "kind": "throw",
-              "line": 134
+              "line": 135
             },
             {
               "in": "defaultBranchHead",
               "kind": "throw",
-              "line": 170
+              "line": 171
             },
             {
               "in": "previousHistory",
               "kind": "catch",
-              "line": 207
+              "line": 208
             },
             {
               "in": "renderFleet",
               "kind": "catch",
-              "line": 331
+              "line": 332
             },
             {
               "in": "renderFleet",
               "kind": "catch",
-              "line": 348
+              "line": 349
+            },
+            {
+              "in": "parseCliArgs",
+              "kind": "throw",
+              "line": 422
+            },
+            {
+              "in": "readIssueErrorDetail",
+              "kind": "catch",
+              "line": 456
+            },
+            {
+              "in": "readIssueErrorDetail",
+              "kind": "catch",
+              "line": 468
+            },
+            {
+              "in": "assertIssueResponse",
+              "kind": "throw",
+              "line": 486
             },
             {
               "in": "checkRemovals",
               "kind": "throw",
-              "line": 464
+              "line": 548
             },
             {
               "in": "commitBranch",
               "kind": "throw",
-              "line": 525
+              "line": 609
             },
             {
               "in": "commitBranch",
               "kind": "throw",
-              "line": 530
+              "line": 614
             },
             {
               "in": "commitBranch",
               "kind": "throw",
-              "line": 533
+              "line": 617
             },
             {
               "in": "commitBranch",
               "kind": "throw",
-              "line": 539
+              "line": 623
             },
             {
               "in": "commitBranch",
               "kind": "throw",
-              "line": 545
+              "line": 629
             }
           ],
-          "hash": "91a950def8f16825909ca0e4471493e178044b1d8ba928d918a37c3830954225",
+          "hash": "c07c364d338e9bbda60ef4a66cab6705fa90ed03467d119b2aa40131f701c8df",
           "importNames": [
             {
               "form": "import",
-              "line": 10,
+              "line": 11,
               "names": [
                 {
                   "name": "BACKOFF_MS"
@@ -53597,7 +53844,7 @@
             {
               "calls": [
                 {
-                  "line": 158,
+                  "line": 159,
                   "name": "unauthenticatedGitEnv",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
@@ -53612,14 +53859,14 @@
             {
               "calls": [
                 {
-                  "line": 168,
+                  "line": 169,
                   "name": "unauthenticatedGitEnv",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
                   }
                 },
                 {
-                  "line": 169,
+                  "line": 170,
                   "name": "headSha",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
@@ -53627,7 +53874,7 @@
                 },
                 {
                   "branch": "!sha",
-                  "line": 170,
+                  "line": 171,
                   "name": "commandReason",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
@@ -53642,7 +53889,7 @@
             {
               "calls": [
                 {
-                  "line": 220,
+                  "line": 221,
                   "name": "renderOne",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
@@ -53657,18 +53904,18 @@
             {
               "calls": [
                 {
-                  "line": 270,
+                  "line": 271,
                   "name": "listOpen",
                   "target": null
                 },
                 {
                   "branch": "existing",
-                  "line": 273,
+                  "line": 274,
                   "name": "comment",
                   "target": null
                 },
                 {
-                  "line": 276,
+                  "line": 277,
                   "name": "create",
                   "target": null
                 }
@@ -53681,19 +53928,19 @@
             {
               "calls": [
                 {
-                  "line": 284,
+                  "line": 285,
                   "name": "now",
                   "target": null
                 },
                 {
-                  "line": 312,
+                  "line": 313,
                   "name": "stateFrom",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
                   }
                 },
                 {
-                  "line": 168,
+                  "line": 169,
                   "name": "unauthenticatedGitEnv",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
@@ -53701,7 +53948,7 @@
                   "via": "defaultBranchHead"
                 },
                 {
-                  "line": 169,
+                  "line": 170,
                   "name": "headSha",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
@@ -53710,7 +53957,7 @@
                 },
                 {
                   "branch": "!sha",
-                  "line": 170,
+                  "line": 171,
                   "name": "commandReason",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
@@ -53718,7 +53965,7 @@
                   "via": "defaultBranchHead"
                 },
                 {
-                  "line": 330,
+                  "line": 331,
                   "name": "defaultRun",
                   "passed": true,
                   "target": {
@@ -53726,14 +53973,14 @@
                   }
                 },
                 {
-                  "line": 338,
+                  "line": 339,
                   "name": "skipReason",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
                   }
                 },
                 {
-                  "line": 338,
+                  "line": 339,
                   "name": "ENGINE",
                   "passed": true,
                   "target": {
@@ -53741,7 +53988,7 @@
                   }
                 },
                 {
-                  "line": 220,
+                  "line": 221,
                   "name": "renderOne",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
@@ -53749,39 +53996,39 @@
                   "via": "renderPublic"
                 },
                 {
-                  "line": 369,
+                  "line": 370,
                   "name": "mergeFleet",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
                   }
                 },
                 {
-                  "line": 379,
+                  "line": 380,
                   "name": "fleetIndex",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
                   }
                 },
                 {
-                  "line": 386,
+                  "line": 387,
                   "name": "writeBranch",
                   "target": null
                 },
                 {
-                  "line": 270,
+                  "line": 271,
                   "name": "listOpen",
                   "target": null,
                   "via": "publishIssue"
                 },
                 {
                   "branch": "existing",
-                  "line": 273,
+                  "line": 274,
                   "name": "comment",
                   "target": null,
                   "via": "publishIssue"
                 },
                 {
-                  "line": 276,
+                  "line": 277,
                   "name": "create",
                   "target": null,
                   "via": "publishIssue"
@@ -53795,13 +54042,13 @@
             {
               "calls": [
                 {
-                  "line": 284,
+                  "line": 285,
                   "name": "now",
                   "target": null,
                   "via": "renderFleet"
                 },
                 {
-                  "line": 312,
+                  "line": 313,
                   "name": "stateFrom",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
@@ -53818,7 +54065,7 @@
                       }
                     }
                   ],
-                  "line": 168,
+                  "line": 169,
                   "name": "unauthenticatedGitEnv",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
@@ -53826,7 +54073,7 @@
                   "via": "defaultBranchHead"
                 },
                 {
-                  "line": 169,
+                  "line": 170,
                   "name": "headSha",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
@@ -53835,7 +54082,7 @@
                 },
                 {
                   "branch": "!sha",
-                  "line": 170,
+                  "line": 171,
                   "name": "commandReason",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
@@ -53843,7 +54090,7 @@
                   "via": "defaultBranchHead"
                 },
                 {
-                  "line": 330,
+                  "line": 331,
                   "name": "defaultRun",
                   "passed": true,
                   "target": {
@@ -53852,7 +54099,7 @@
                   "via": "renderFleet"
                 },
                 {
-                  "line": 338,
+                  "line": 339,
                   "name": "skipReason",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
@@ -53860,7 +54107,7 @@
                   "via": "renderFleet"
                 },
                 {
-                  "line": 338,
+                  "line": 339,
                   "name": "ENGINE",
                   "passed": true,
                   "target": {
@@ -53903,7 +54150,7 @@
                       }
                     }
                   ],
-                  "line": 220,
+                  "line": 221,
                   "name": "renderOne",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
@@ -53911,7 +54158,7 @@
                   "via": "renderPublic"
                 },
                 {
-                  "line": 369,
+                  "line": 370,
                   "name": "mergeFleet",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
@@ -53919,7 +54166,7 @@
                   "via": "renderFleet"
                 },
                 {
-                  "line": 379,
+                  "line": 380,
                   "name": "fleetIndex",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
@@ -53927,26 +54174,26 @@
                   "via": "renderFleet"
                 },
                 {
-                  "line": 386,
+                  "line": 387,
                   "name": "writeBranch",
                   "target": null,
                   "via": "renderFleet"
                 },
                 {
-                  "line": 270,
+                  "line": 271,
                   "name": "listOpen",
                   "target": null,
                   "via": "publishIssue"
                 },
                 {
                   "branch": "existing",
-                  "line": 273,
+                  "line": 274,
                   "name": "comment",
                   "target": null,
                   "via": "publishIssue"
                 },
                 {
-                  "line": 276,
+                  "line": 277,
                   "name": "create",
                   "target": null,
                   "via": "publishIssue"
@@ -53960,21 +54207,59 @@
             {
               "calls": [
                 {
-                  "line": 523,
+                  "line": 455,
+                  "name": "text",
+                  "target": null
+                },
+                {
+                  "line": 462,
+                  "name": "json",
+                  "target": null
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "readIssueErrorDetail"
+            },
+            {
+              "calls": [
+                {
+                  "line": 455,
+                  "name": "text",
+                  "target": null,
+                  "via": "readIssueErrorDetail"
+                },
+                {
+                  "line": 462,
+                  "name": "json",
+                  "target": null,
+                  "via": "readIssueErrorDetail"
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "assertIssueResponse"
+            },
+            {
+              "calls": [
+                {
+                  "line": 607,
                   "name": "unauthenticatedGitEnv",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
                   }
                 },
                 {
-                  "line": 524,
+                  "line": 608,
                   "name": "defaultRun",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
                   }
                 },
                 {
-                  "line": 158,
+                  "line": 159,
                   "name": "unauthenticatedGitEnv",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
@@ -53982,7 +54267,7 @@
                   "via": "pushAuthEnv"
                 },
                 {
-                  "line": 544,
+                  "line": 628,
                   "name": "defaultRun",
                   "target": {
                     "file": "packages/atlas/adapter/fleet.js"
@@ -53997,11 +54282,11 @@
           ]
         },
         {
-          "hash": "3d3a7dfd0fb97fdf9317552dde391720e957922fae4224f8d53759dd0df90731",
+          "hash": "ab2d85e18ec43c7e650beec6a17cbd794f8c6981edd22aa75283d622fc84ab8f",
           "importNames": [
             {
               "form": "import",
-              "line": 7,
+              "line": 8,
               "names": [
                 {
                   "name": "parse"
@@ -54013,7 +54298,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 9,
               "names": [
                 {
                   "name": "ENGINE"
@@ -54040,6 +54325,9 @@
             }
           ],
           "path": "scripts/atlas-render.test.mjs",
+          "spawns": [
+            "scripts/atlas-render.mjs"
+          ],
           "testFramework": "node --test"
         },
         {
@@ -54053,23 +54341,27 @@
             {
               "in": "isReadableDirectory",
               "kind": "catch",
-              "line": 53
+              "line": 54
             },
             {
               "kind": "catch",
-              "line": 195
+              "line": 189
             },
             {
               "kind": "catch",
-              "line": 241
+              "line": 227
+            },
+            {
+              "kind": "catch",
+              "line": 273
             }
           ],
-          "hash": "30006ad7361c997001788605088be45ddab0f9353564098f506852927472257b",
+          "hash": "b97981bc72a20140cf573576bed763df2f0521cc5ae762a6a93df95a74b81aeb",
           "path": "scripts/build.mjs",
           "sequences": []
         },
         {
-          "hash": "715fe334513c22fe69ddb19dc430f62849421c68629721f9e56c3423f586794d",
+          "hash": "d6e41d48917e18438b0ed7dbb3b94ac1b9018b5a9ed3430a26f9c4fef66f14a1",
           "importsFiles": [
             "scripts/build.mjs"
           ],
@@ -54115,7 +54407,12 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "69b577dc60abe4c8119e15bc1b63885890acdaf3f80b57b3f4fd70afad092840",
+          "hash": "635edb1a3ac10dd82c1cf08a5f272a278c7cf91a06398731676b1d1c6d0e686a",
+          "path": "scripts/check-dashboard-atlas-a11y.test.mjs",
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "4512f956fa4a95dd3a7ade947190a75a75f1ad8343de0ce144078502406397c3",
           "path": "scripts/check-dashboard.test.mjs",
           "testFramework": "node --test"
         },
@@ -54938,18 +55235,22 @@
             {
               "in": "topoSortPublishable",
               "kind": "throw",
-              "line": 164
+              "line": 165
             },
             {
               "kind": "catch",
-              "line": 351
+              "line": 363
+            },
+            {
+              "kind": "catch",
+              "line": 385
             }
           ],
-          "hash": "0153098f0a1ee6d6cc99a8f6a9ef11304bfc7679fa535e0c9bb7f562e5ee8204",
+          "hash": "42c9a8cdd9e64a8f6c11ee318ea36a5ea62deff831ffbf3b8a20f8a471d4c1b6",
           "importNames": [
             {
               "form": "import",
-              "line": 19,
+              "line": 20,
               "names": [
                 {
                   "name": "parse"
@@ -54970,11 +55271,14 @@
           "sequences": []
         },
         {
-          "hash": "19b6bee03922d2fb4c4d29aeda5b025cc0c465a8dc7ed7b4f7fd6dada2a28470",
+          "hash": "836ba21bf8dc984db98e4d8b2906a31dc07c06b41b8f981c1fc22b40db1c5c6a",
           "importsFiles": [
             "scripts/check-workspace-graph.mjs"
           ],
           "path": "scripts/check-workspace-graph.test.mjs",
+          "spawns": [
+            "scripts/check-workspace-graph.mjs"
+          ],
           "testFramework": "node --test"
         },
         {
@@ -55160,11 +55464,14 @@
           "testFramework": "node --test"
         },
         {
+          "entry": "manifest",
+          "entryRule": 1,
           "hash": "1d72c0e86cf57cd4e7ea343be2b5cd5cac0044a9cda978f87d61ddb0fef75fb2",
           "importsFiles": [
             "scripts/lib/git-test-env.mjs"
           ],
           "path": "scripts/git-test-env.test.mjs",
+          "sequences": [],
           "spawns": [
             "scripts/lib/git-test-env.mjs"
           ],
@@ -55820,7 +56127,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "fd0abc86e07771a3a91bbf85e825831479da3bdf86f9863f948908bbd36ba9cd",
+          "hash": "50087ccfe46e33d34bf6033dd0bdc8c4c4bfe19244f95e42ebab8b87e77840fa",
           "path": "scripts/stageC-check-ci-hardening.test.mjs",
           "testFramework": "node --test"
         },
@@ -55928,89 +56235,93 @@
             {
               "in": "syncVersion",
               "kind": "throw",
-              "line": 76
+              "line": 77
             },
             {
               "in": "syncReadme",
               "kind": "throw",
-              "line": 125
+              "line": 126
             },
             {
               "in": "syncReadme",
               "kind": "throw",
-              "line": 143
+              "line": 144
             },
             {
               "in": "syncReadme",
               "kind": "throw",
-              "line": 146
+              "line": 147
             },
             {
               "in": "syncReadme",
               "kind": "throw",
-              "line": 155
+              "line": 156
             },
             {
               "in": "syncLockfile",
               "kind": "catch",
-              "line": 169
+              "line": 170
             },
             {
               "in": "syncLockfile",
               "kind": "throw",
-              "line": 171
+              "line": 172
             },
             {
               "in": "syncLockfile",
               "kind": "throw",
-              "line": 186
+              "line": 187
             },
             {
               "in": "syncDockerfile",
               "kind": "catch",
-              "line": 210
+              "line": 211
             },
             {
               "in": "syncDockerfile",
               "kind": "throw",
-              "line": 212
+              "line": 213
             },
             {
               "in": "syncDockerfile",
               "kind": "throw",
-              "line": 216
+              "line": 217
             },
             {
               "in": "syncDockerfile",
               "kind": "throw",
-              "line": 220
+              "line": 221
             },
             {
               "in": "syncWorkspaceManifests",
               "kind": "catch",
-              "line": 236
+              "line": 237
             },
             {
               "in": "syncWorkspaceManifests",
               "kind": "throw",
-              "line": 238
+              "line": 239
             },
             {
               "in": "syncWorkspaceManifests",
               "kind": "throw",
-              "line": 291
+              "line": 292
             },
             {
               "kind": "catch",
-              "line": 350
+              "line": 348
+            },
+            {
+              "kind": "catch",
+              "line": 384
             }
           ],
-          "hash": "7b1cb47b25e863acc2da8eabd221a70ec36d208a4ce0c25670f343b8012eb412",
+          "hash": "ba851d48c24cfefc9bae3139346c7c25a64270c4d48d4684d85657b1e7279f09",
           "path": "scripts/sync-version.mjs",
           "sequences": []
         },
         {
-          "hash": "aa8dcf467e67427f1fad11bda324bdf538782fda161c7c3f7dc9d5d49caef2b0",
+          "hash": "ff84792407c3dcaccd79093c4fd448129752d5947ee2fb3870344c633c6f6a8b",
           "importOrder": [
             "scripts/sync-version.mjs",
             "scripts/check-lockfile-drift.test.mjs"
@@ -56026,7 +56337,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "da5435eadcd5b22f8b27ca89cc3648d624a39baf330110a28be51a89ac363562",
+          "hash": "69570d87fed922561ba998081278cba5af2962fae18fa8e309ab0c44f2c4b0e3",
           "path": "scripts/test-floor-allowlist.json"
         }
       ],
@@ -56252,7 +56563,7 @@
       "testRunners": [
         "node --test"
       ],
-      "testedBy": 134,
+      "testedBy": 135,
       "unresolvedSites": 0
     },
     {
@@ -56320,11 +56631,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "47092b72cc242f9893073efe010ada0abfd85700bebbb450cc6155c0f05092fb",
+          "hash": "5afabb8821e9abc3fc4a186b73244dc91cbc71006c58dad1626d64f9a9373cac",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "08b047280353334c204875967b223748b37ce1462999bbff29c3e39e4f91ff84",
+          "hash": "890a9a294177fe56c77927e56eb139c0c1b2b02692cbdd78be5908180b7c69fc",
           "path": "site/package.json"
         },
         {
@@ -56332,7 +56643,7 @@
           "path": "site/public/atlas/hero.webp"
         },
         {
-          "hash": "4b62b1952ac25e74e75c05a5f586150182249f8212dc5a95bbe4cf3414cc9eec",
+          "hash": "58d61ce82b9564734ef8ddb371782555ebcb229ca69ef693f68577d656dfec65",
           "path": "site/public/atlas/index.html"
         },
         {
@@ -56365,7 +56676,7 @@
           "path": "site/public/atlas/render.js"
         },
         {
-          "hash": "bbcebf35f2d261ae06b99bfc836748804689a4615d2810cbca8a7a5b03c4895a",
+          "hash": "4a78ca927a14f38436e8eff57f8b74d23acbeb06a0e3eea0f7537bb50ef76365",
           "path": "site/public/dashboard/index.html"
         },
         {
@@ -56429,7 +56740,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "eeaf52df977907d49525df1e76752e61ff2c1716865ea0460d757e3de1e2c258",
+          "hash": "4b9a01fff351592e18357b7fc14c67e36c5e22be966fa7a398fd98dc85504f9b",
           "importsFiles": [
             "site/public/atlas/render.js"
           ],
@@ -57880,7 +58191,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "91f4a91154e6a5c2d002a0ae75675088f44a4cba7c38de739d1c1bb102075c03",
+          "hash": "3ad35bdb0b7e675a15a7a02e4588184d0b7c904edfcfe185cc67f19c83273260",
           "path": "packages/verify/package.json"
         },
         {
@@ -58693,9 +59004,13 @@
           "dir": "",
           "job": "build-and-test",
           "programs": [
+            "1",
+            "cat",
+            "echo",
+            "grep",
             "npm"
           ],
-          "step": "3"
+          "step": "Dependency audit gate (Node 22; moderate+)"
         },
         {
           "dir": "",
@@ -58704,6 +59019,14 @@
             "npm"
           ],
           "step": "4"
+        },
+        {
+          "dir": "",
+          "job": "build-and-test",
+          "programs": [
+            "npm"
+          ],
+          "step": "5"
         },
         {
           "dir": "",
@@ -58732,14 +59055,6 @@
           "programs": [
             "npm"
           ],
-          "step": "7"
-        },
-        {
-          "dir": "",
-          "job": "build-and-test",
-          "programs": [
-            "npm"
-          ],
           "step": "8"
         },
         {
@@ -58754,9 +59069,25 @@
           "dir": "",
           "job": "build-and-test",
           "programs": [
-            "node"
+            "npm"
           ],
           "step": "10"
+        },
+        {
+          "dir": "",
+          "job": "build-and-test",
+          "programs": [
+            "node"
+          ],
+          "step": "Tarball hygiene gate (Node 22; no test files in publishable packages)"
+        },
+        {
+          "dir": "",
+          "job": "build-and-test",
+          "programs": [
+            "node"
+          ],
+          "step": "12"
         },
         {
           "dir": "",
@@ -58777,7 +59108,7 @@
           "programs": [
             "npm"
           ],
-          "step": "12"
+          "step": "14"
         },
         {
           "dir": "",
@@ -58785,7 +59116,7 @@
           "programs": [
             "npm"
           ],
-          "step": "13"
+          "step": "15"
         },
         {
           "dir": "",
@@ -58802,6 +59133,70 @@
             "npx"
           ],
           "step": "Coverage report"
+        },
+        {
+          "dir": "site",
+          "job": "site",
+          "programs": [
+            "npm"
+          ],
+          "step": "Install & audit site dependencies"
+        },
+        {
+          "dir": "",
+          "job": "site",
+          "programs": [
+            "node"
+          ],
+          "step": "Accent reconciliation gate (D-DOCS-003 / F-e4a24655)"
+        },
+        {
+          "dir": "site",
+          "job": "site",
+          "programs": [
+            "npm"
+          ],
+          "step": "Build site"
+        },
+        {
+          "dir": "",
+          "job": "site",
+          "programs": [
+            "node"
+          ],
+          "step": "Atlas front door in the build"
+        },
+        {
+          "dir": "site",
+          "job": "site",
+          "programs": [
+            "./node_modules/.bin/astro",
+            "1",
+            "cat",
+            "curl",
+            "echo",
+            "npx",
+            "seq",
+            "sleep",
+            "trap"
+          ],
+          "step": "pa11y accessibility check (WCAG2AA against local preview)"
+        },
+        {
+          "dir": "",
+          "job": "atlas-self-repo",
+          "programs": [
+            "npm"
+          ],
+          "step": "2"
+        },
+        {
+          "dir": "",
+          "job": "atlas-self-repo",
+          "programs": [
+            "npm"
+          ],
+          "step": "3"
         },
         {
           "dir": "",
@@ -58869,6 +59264,64 @@
                 "libc": "glibc",
                 "os": "linux"
               }
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "site",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "atlas-self-repo",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "22"
             }
           ]
         },
@@ -58942,7 +59395,7 @@
         {
           "boundary": "atlas",
           "depth": 0,
-          "files": 392
+          "files": 396
         },
         {
           "boundary": "dogfood",
@@ -58962,7 +59415,7 @@
         {
           "boundary": "ingest",
           "depth": 0,
-          "files": 77
+          "files": 78
         },
         {
           "boundary": "portfolio",
@@ -58982,7 +59435,7 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 80
+          "files": 81
         },
         {
           "boundary": "shared",
@@ -58992,7 +59445,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 7
+          "files": 13
         },
         {
           "boundary": "verify",
@@ -59753,6 +60206,12 @@
           "target": "policies/repos"
         },
         {
+          "by": "packages/ingest/load-context.js",
+          "call": "statSync",
+          "confidence": "ast",
+          "target": "policies/repos"
+        },
+        {
           "by": "packages/portfolio/f-508a5675-freshness-nesting.test.js",
           "call": "readFileSync",
           "confidence": "ast",
@@ -60242,9 +60701,16 @@
           "runKind": "executes"
         },
         {
+          "directory": true,
+          "job": "atlas-self-repo",
+          "matched": true,
+          "path": "packages/atlas/self-repo/",
+          "runKind": "executes"
+        },
+        {
           "job": "build-and-test",
           "matched": true,
-          "path": "packages/atlas/core/closure-roots.test.js",
+          "path": "packages/atlas/sidecar/async-git.test.js",
           "runKind": "executes"
         },
         {
@@ -60311,18 +60777,6 @@
           "job": "build-and-test",
           "matched": true,
           "path": "packages/atlas/sidecar/map.test.js",
-          "runKind": "executes"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "packages/atlas/sidecar/no-map.test.js",
-          "runKind": "executes"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "packages/atlas/sidecar/read-only.test.js",
           "runKind": "executes"
         },
         {
@@ -60400,12 +60854,6 @@
         {
           "job": "build-and-test",
           "matched": true,
-          "path": "packages/dogfood-swarm/amend2-d3b-013-redrive-tx.test.js",
-          "runKind": "executes"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
           "path": "packages/dogfood-swarm/lib/advance-gates-count.test.js",
           "runKind": "executes"
         },
@@ -60473,12 +60921,6 @@
           "job": "build-and-test",
           "matched": true,
           "path": "packages/dogfood-swarm/lib/errors-orphaned-jsdoc-placement.test.js",
-          "runKind": "executes"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "packages/dogfood-swarm/lib/export-verdict-aborted-sibling-agreement.test.js",
           "runKind": "executes"
         },
         {
@@ -60897,13 +61339,6 @@
         {
           "job": "build-and-test",
           "matched": true,
-          "path": "packages/ingest/f-0f9e4077-retry-collision-duplicate-rejection.test.js",
-          "runKind": "executes",
-          "via": "node --test"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
           "path": "packages/portfolio/f-418f507c-unknown-arg-rejection.test.js",
           "runKind": "executes",
           "via": "node --test"
@@ -61094,13 +61529,6 @@
           "job": "build-and-test",
           "matched": true,
           "path": "packages/report/stageC-scenario-file-read-guard.test.js",
-          "runKind": "executes",
-          "via": "node --test"
-        },
-        {
-          "job": "build-and-test",
-          "matched": true,
-          "path": "packages/report/status.test.js",
           "runKind": "executes",
           "via": "node --test"
         },
@@ -61310,8 +61738,18 @@
           "runKind": "executes"
         },
         {
+          "job": "site",
+          "path": "scripts/check-accent-color.test.mjs",
+          "runKind": "executes"
+        },
+        {
           "job": "build-and-test",
           "matched": true,
+          "path": "scripts/check-atlas-front-door.test.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "site",
           "path": "scripts/check-atlas-front-door.test.mjs",
           "runKind": "executes"
         },
@@ -61319,6 +61757,12 @@
           "job": "build-and-test",
           "matched": true,
           "path": "scripts/check-corpus-integrity.test.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "build-and-test",
+          "matched": true,
+          "path": "scripts/check-dashboard-atlas-a11y.test.mjs",
           "runKind": "executes"
         },
         {
@@ -61364,6 +61808,12 @@
         {
           "job": "build-and-test",
           "matched": true,
+          "path": "scripts/check-finding-regression-pins.test.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "build-and-test",
+          "matched": true,
           "path": "scripts/check-step-fixtures.test.mjs",
           "runKind": "executes"
         },
@@ -61382,13 +61832,55 @@
         },
         {
           "job": "build-and-test",
+          "matched": true,
+          "path": "scripts/git-test-env.test.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "windows-step-fixtures-proof-of-life",
+          "path": "scripts/git-test-env.test.mjs",
+          "runKind": "executes",
+          "when": {
+            "event": "workflow_dispatch"
+          }
+        },
+        {
+          "job": "atlas-self-repo",
           "path": "scripts/lib/git-test-env.mjs",
           "runKind": "executes"
         },
         {
           "job": "build-and-test",
+          "path": "scripts/lib/git-test-env.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "windows-step-fixtures-proof-of-life",
+          "path": "scripts/lib/git-test-env.mjs",
+          "runKind": "executes",
+          "when": {
+            "event": "workflow_dispatch"
+          }
+        },
+        {
+          "job": "build-and-test",
           "path": "scripts/sync-version.mjs",
           "runKind": "executes"
+        },
+        {
+          "job": "site",
+          "matched": true,
+          "path": "site/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "site",
+          "matched": true,
+          "path": "site/src/",
+          "runKind": "executes",
+          "via": "astro build"
         },
         {
           "directory": true,
@@ -61398,7 +61890,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 807,
+      "runsCount": 813,
       "runsCut": true,
       "secrets": [],
       "sends": {
@@ -61414,12 +61906,17 @@
       "stages": [],
       "tests": [
         {
+          "job": "build-and-test",
+          "runner": null,
+          "step": "Tarball hygiene gate (Node 22; no test files in publishable packages)"
+        },
+        {
           "coverage": true,
-          "files": 56,
+          "files": 57,
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
-          "step": "12",
+          "step": "14",
           "through": [
             "npm run test:scripts"
           ]
@@ -61427,11 +61924,11 @@
         {
           "coverage": true,
           "dir": "packages/atlas",
-          "files": 300,
+          "files": 301,
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
-          "step": "13",
+          "step": "15",
           "through": [
             "npm test",
             "npm test (packages/atlas)"
@@ -61444,7 +61941,7 @@
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
-          "step": "13",
+          "step": "15",
           "through": [
             "npm test",
             "npm test (packages/dogfood-swarm)"
@@ -61457,7 +61954,7 @@
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
-          "step": "13",
+          "step": "15",
           "through": [
             "npm test",
             "npm test (packages/findings)"
@@ -61466,11 +61963,11 @@
         {
           "coverage": true,
           "dir": "packages/ingest",
-          "files": 59,
+          "files": 60,
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
-          "step": "13",
+          "step": "15",
           "through": [
             "npm test",
             "npm test (packages/ingest)"
@@ -61483,7 +61980,7 @@
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
-          "step": "13",
+          "step": "15",
           "through": [
             "npm test",
             "npm test (packages/portfolio)"
@@ -61496,7 +61993,7 @@
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
-          "step": "13",
+          "step": "15",
           "through": [
             "npm test",
             "npm test (packages/report)"
@@ -61507,7 +62004,7 @@
           "files": 16,
           "job": "build-and-test",
           "runner": "vitest",
-          "step": "13",
+          "step": "15",
           "through": [
             "npm test",
             "npm test (packages/schemas)"
@@ -61520,7 +62017,7 @@
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
-          "step": "13",
+          "step": "15",
           "through": [
             "npm test",
             "npm test (packages/shared)"
@@ -61533,7 +62030,7 @@
           "job": "build-and-test",
           "junit": true,
           "runner": "node --test",
-          "step": "13",
+          "step": "15",
           "through": [
             "npm test",
             "npm test (packages/verify)"
@@ -61549,6 +62046,28 @@
         },
         {
           "files": 1,
+          "job": "site",
+          "runner": "node --test",
+          "step": "Accent reconciliation gate (D-DOCS-003 / F-e4a24655)"
+        },
+        {
+          "files": 1,
+          "job": "site",
+          "runner": "node --test",
+          "step": "Atlas front door in the build"
+        },
+        {
+          "dir": "packages/atlas",
+          "files": 3,
+          "job": "atlas-self-repo",
+          "runner": "node --test",
+          "step": "3",
+          "through": [
+            "npm run test:self-repo (packages/atlas)"
+          ]
+        },
+        {
+          "files": 2,
           "job": "windows-step-fixtures-proof-of-life",
           "runner": "node --test",
           "step": "3"
@@ -63072,6 +63591,14 @@
           "programs": [
             "npm"
           ],
+          "step": "Dependency audit gate (fail-closed; moderate+)"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "npm"
+          ],
           "step": "Verify (full pre-publish gate)"
         },
         {
@@ -63224,7 +63751,7 @@
         {
           "boundary": "atlas",
           "depth": 0,
-          "files": 392
+          "files": 393
         },
         {
           "boundary": "docker",
@@ -63249,7 +63776,7 @@
         {
           "boundary": "ingest",
           "depth": 0,
-          "files": 77
+          "files": 78
         },
         {
           "boundary": "portfolio",
@@ -63269,7 +63796,7 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 80
+          "files": 81
         },
         {
           "boundary": "shared",
@@ -64040,6 +64567,12 @@
           "target": "policies/repos"
         },
         {
+          "by": "packages/ingest/load-context.js",
+          "call": "statSync",
+          "confidence": "ast",
+          "target": "policies/repos"
+        },
+        {
           "by": "packages/portfolio/f-508a5675-freshness-nesting.test.js",
           "call": "readFileSync",
           "confidence": "ast",
@@ -64543,6 +65076,12 @@
         {
           "job": "publish",
           "matched": true,
+          "path": "packages/atlas/sidecar/async-git.test.js",
+          "runKind": "executes"
+        },
+        {
+          "job": "publish",
+          "matched": true,
           "path": "packages/atlas/sidecar/check-change.test.js",
           "runKind": "executes"
         },
@@ -64610,12 +65149,6 @@
           "job": "publish",
           "matched": true,
           "path": "packages/atlas/sidecar/no-map.test.js",
-          "runKind": "executes"
-        },
-        {
-          "job": "publish",
-          "matched": true,
-          "path": "packages/atlas/sidecar/read-only.test.js",
           "runKind": "executes"
         },
         {
@@ -65597,6 +66130,12 @@
         {
           "job": "publish",
           "matched": true,
+          "path": "scripts/check-dashboard-atlas-a11y.test.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "publish",
+          "matched": true,
           "path": "scripts/check-dashboard.test.mjs",
           "runKind": "executes"
         },
@@ -65621,12 +66160,6 @@
         {
           "job": "publish",
           "path": "scripts/check-doc-drift.mjs",
-          "runKind": "executes"
-        },
-        {
-          "job": "publish",
-          "matched": true,
-          "path": "scripts/check-doc-drift.test.mjs",
           "runKind": "executes"
         },
         {
@@ -65678,7 +66211,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 811,
+      "runsCount": 814,
       "runsCut": true,
       "secrets": [
         "GITHUB_TOKEN"
@@ -65709,7 +66242,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 56,
+          "files": 57,
           "job": "publish",
           "runner": "node --test",
           "step": "Verify (full pre-publish gate)",
@@ -65720,7 +66253,7 @@
         },
         {
           "dir": "packages/atlas",
-          "files": 300,
+          "files": 301,
           "job": "publish",
           "runner": "node --test",
           "step": "Verify (full pre-publish gate)",
@@ -65756,7 +66289,7 @@
         },
         {
           "dir": "packages/ingest",
-          "files": 59,
+          "files": 60,
           "job": "publish",
           "runner": "node --test",
           "step": "Verify (full pre-publish gate)",
@@ -67222,6 +67755,12 @@
           "target": "policies/repos"
         },
         {
+          "by": "packages/ingest/load-context.js",
+          "call": "statSync",
+          "confidence": "ast",
+          "target": "policies/repos"
+        },
+        {
           "by": "packages/portfolio/f-508a5675-freshness-nesting.test.js",
           "call": "readFileSync",
           "confidence": "ast",
@@ -67673,8 +68212,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "d17141690e8c1d1899d3ac10eda99e2c4b526061",
-    "tracked": 4468
+    "commit": "4bb7ff4766b6946e8d0d9c07ec2f9eb118000cb9",
+    "tracked": 4480
   },
   "landings": [
     {
@@ -68504,6 +69043,18 @@
           ]
         }
       ]
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/atlas/core/door-runtime.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": ".nvmrc",
+      "writers": []
     },
     {
       "readers": [
@@ -73075,6 +73626,12 @@
     {
       "readers": [
         {
+          "by": "packages/atlas/sidecar/async-git.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "packages/atlas/sidecar/check-change.test.js",
           "call": "literal",
           "confidence": "ast",
@@ -75227,13 +75784,13 @@
           "fromTests": true
         },
         {
-          "by": "packages/atlas/core/resolve-js.test.js",
+          "by": "packages/atlas/core/scaling.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
         },
         {
-          "by": "packages/atlas/core/scaling.test.js",
+          "by": "packages/atlas/self-repo/resolve-js.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
@@ -75423,13 +75980,13 @@
           "fromTests": true
         },
         {
-          "by": "packages/atlas/core/resolve-js.test.js",
+          "by": "packages/atlas/self-repo/check-change.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
         },
         {
-          "by": "packages/atlas/sidecar/check-change.test.js",
+          "by": "packages/atlas/self-repo/resolve-js.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
@@ -75795,6 +76352,39 @@
         }
       ],
       "target": "packages/atlas/package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/test-floor-allowlist.json",
+          "call": "literal",
+          "confidence": "text"
+        }
+      ],
+      "target": "packages/atlas/self-repo/check-change.test.js",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/test-floor-allowlist.json",
+          "call": "literal",
+          "confidence": "text"
+        }
+      ],
+      "target": "packages/atlas/self-repo/resolve-js.test.js",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/test-floor-allowlist.json",
+          "call": "literal",
+          "confidence": "text"
+        }
+      ],
+      "target": "packages/atlas/self-repo/tools.test.js",
       "writers": []
     },
     {
@@ -78197,6 +78787,12 @@
     {
       "readers": [
         {
+          "by": "packages/ingest/policy-core-schema-and-size-cap.test.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "packages/ingest/wave28-unsafe-segment-discipline.test.js",
           "call": "readFileSync",
           "confidence": "ast",
@@ -78227,7 +78823,7 @@
           "fromTests": true
         },
         {
-          "by": "packages/atlas/sidecar/tools.test.js",
+          "by": "packages/atlas/self-repo/tools.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
@@ -79394,7 +79990,7 @@
     {
       "readers": [
         {
-          "by": "packages/atlas/sidecar/tools.test.js",
+          "by": "packages/atlas/self-repo/tools.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
@@ -79540,6 +80136,11 @@
           "confidence": "ast"
         },
         {
+          "by": "packages/ingest/load-context.js",
+          "call": "statSync",
+          "confidence": "ast"
+        },
+        {
           "by": "packages/portfolio/lib/parse-regression-pins.test.js",
           "call": "literal",
           "confidence": "ast",
@@ -79650,6 +80251,11 @@
         {
           "by": "packages/ingest/load-context.js",
           "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "packages/ingest/load-context.js",
+          "call": "statSync",
           "confidence": "ast"
         },
         {
@@ -80252,6 +80858,18 @@
     {
       "readers": [
         {
+          "by": "scripts/atlas-render.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "scripts/atlas-render.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "packages/atlas/core/godot-landings.test.js",
           "call": "get",
           "confidence": "ast",
@@ -80375,6 +80993,18 @@
         }
       ],
       "target": "scripts/check-finding-regression-pins.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/check-workspace-graph.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "scripts/check-workspace-graph.mjs",
       "writers": []
     },
     {
@@ -80840,6 +81470,12 @@
           "fromTests": true
         },
         {
+          "by": "scripts/check-dashboard-atlas-a11y.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "site/src/components/atlas-page.test.mjs",
           "call": "readFileSync",
           "confidence": "ast",
@@ -80863,6 +81499,12 @@
     },
     {
       "readers": [
+        {
+          "by": "scripts/check-dashboard-atlas-a11y.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
         {
           "by": "scripts/check-dashboard.test.mjs",
           "call": "readFileSync",
@@ -81544,7 +82186,7 @@
     {
       "readers": [
         {
-          "by": "packages/atlas/core/resolve-js.test.js",
+          "by": "packages/atlas/self-repo/resolve-js.test.js",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
@@ -81556,15 +82198,15 @@
     {
       "readers": [
         {
-          "by": "packages/atlas/core/resolve-js.test.js",
-          "call": "literal",
-          "confidence": "ast",
-          "fromTests": true
-        },
-        {
           "by": "packages/atlas/core/resolve.js",
           "call": "literal",
           "confidence": "weak"
+        },
+        {
+          "by": "packages/atlas/self-repo/resolve-js.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         },
         {
           "by": "packages/atlas/sidecar/check-change.test.js",
@@ -83709,7 +84351,7 @@
       "path": "site/package.json",
       "private": true,
       "role": "installed",
-      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "roleFrom": "door CI, job site, step Install & audit site dependencies: npm ci in site",
       "version": "0.0.1"
     }
   ],
@@ -84635,6 +85277,16 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "package.json",
+      "name": "c8",
+      "purl": "pkg:npm/c8",
+      "range": "12.0.0",
+      "version": "12.0.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
       "name": "fast-check",
       "purl": "pkg:npm/fast-check",
       "range": "^4.11.0",
@@ -84687,8 +85339,8 @@
       "manifest": "packages/atlas/package.json",
       "name": "semver",
       "purl": "pkg:npm/semver",
-      "range": "7.8.5",
-      "version": "7.8.5",
+      "range": "7.8.6",
+      "version": "7.8.6",
       "versionFrom": "package-lock.json"
     },
     {
@@ -84811,7 +85463,7 @@
       "name": "minimatch",
       "purl": "pkg:npm/minimatch",
       "range": "^11.0.10",
-      "version": "11.0.10",
+      "version": "11.0.29",
       "versionFrom": "package-lock.json"
     },
     {
@@ -85174,7 +85826,7 @@
       "target": "README.md"
     }
   ],
-  "testFiles": 1060,
+  "testFiles": 1066,
   "unassigned": [],
   "workspaces": [
     "packages/atlas",

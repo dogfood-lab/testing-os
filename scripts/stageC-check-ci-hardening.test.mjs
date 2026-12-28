@@ -114,16 +114,16 @@ test('F-92a05b18: windows-step-fixtures-proof-of-life job exists, runs on window
   assert.match(
     jobBlock,
     /runs-on:\s*windows-latest/,
-    'the whole point of this job is exercising the win32-only resolveSh() branch — it must run on windows-latest',
+    'the whole point of this job is exercising the win32-only resolveSh() and git-test-env branches — it must run on windows-latest',
   );
   assert.match(
     jobBlock,
     /if:\s*github\.event_name\s*==\s*'workflow_dispatch'/,
-    "the job must be gated to workflow_dispatch only — a push/PR trigger would add a standing ~2x-cost windows-latest leg this finding's recommendation explicitly rejected",
+    "the job must be gated to workflow_dispatch only — a push/PR/schedule trigger would add a standing ~2x-cost windows-latest leg this finding's recommendation explicitly rejected",
   );
 });
 
-test('F-92a05b18: the proof-of-life job runs ONLY scripts/check-step-fixtures.test.mjs — checkout, setup-node, npm ci, and exactly that one test command, never the full suite or a build step', () => {
+test('F-92a05b18: the proof-of-life job runs ONLY the win32-safe targeted script tests — checkout, setup-node, npm ci, and exactly check-step-fixtures + git-test-env, never the full suite or a build step', () => {
   const text = readFileSync(ciPath, 'utf8');
   const jobBlock = windowsJobBlock(text);
   assert.match(jobBlock, /uses:\s*actions\/checkout@/, 'must check out the repo');
@@ -131,16 +131,24 @@ test('F-92a05b18: the proof-of-life job runs ONLY scripts/check-step-fixtures.te
   assert.match(jobBlock, /run:\s*npm ci\s*$/m, 'must install dependencies via npm ci');
   assert.match(
     jobBlock,
-    /run:\s*node --test scripts\/check-step-fixtures\.test\.mjs\s*$/m,
-    'must run exactly the one test file this finding names',
+    /run:\s*node --test --import=\.\/scripts\/lib\/git-test-env\.mjs scripts\/check-step-fixtures\.test\.mjs scripts\/git-test-env\.test\.mjs\s*$/m,
+    'must run exactly the two win32-safe targeted test files',
   );
-  // Narrow surface, not the full suite/matrix — the dispatch's own
-  // constraint. packages/portfolio (the test file's one workspace import) is
-  // plain JS, so no build step is needed to exercise it.
   assert.doesNotMatch(jobBlock, /run:\s*npm test\s*$/m, 'must not run the full suite — narrow proof-of-life only');
-  assert.doesNotMatch(jobBlock, /run:\s*npm run build/, 'the target test file needs no build step (packages/portfolio is plain JS, not compiled)');
+  assert.doesNotMatch(jobBlock, /run:\s*npm run test:scripts\s*$/m, 'must not run full test:scripts on windows-latest');
+  assert.doesNotMatch(jobBlock, /run:\s*npm run build/, 'the target test files need no build step (packages/portfolio is plain JS, not compiled)');
   assert.doesNotMatch(jobBlock, /run:\s*npm run verify/, 'must not run the full verify gate');
-  assert.doesNotMatch(jobBlock, /\bstrategy\s*:/, 'a single-purpose proof-of-life job must not carry a matrix — one Node version is enough to exercise the win32 branch');
+  assert.doesNotMatch(jobBlock, /\bstrategy\s*:/, 'a single-purpose proof-of-life job must not carry a matrix — one Node version is enough to exercise the win32 branches');
+});
+
+test('Coverage report runs locked c8 from devDependencies with npx --no-install', () => {
+  const text = readFileSync(ciPath, 'utf8');
+  assert.match(
+    text,
+    /run:\s*npx --no-install c8 report\b/,
+    'ci.yml must invoke locked c8 via `npx --no-install c8 report` rather than downloading at runtime',
+  );
+  assert.doesNotMatch(text, /npx --yes c8/, 'ci.yml must not fetch c8 dynamically via npx --yes');
 });
 
 test('F-92a05b18: the proof-of-life job pins the exact same actions/checkout and actions/setup-node SHAs as build-and-test — one pin source, not a second one that can silently drift out of sync', () => {
@@ -168,14 +176,41 @@ test('F-92a05b18: the proof-of-life job pins the exact same actions/checkout and
 
 // The codecov job came with the Codecov upload: it is the one job that holds
 // an OIDC token, and scripts/ci-atlas-diff.test.mjs pins its permissions.
-test('F-92a05b18: exactly three top-level jobs exist — build-and-test, the codecov upload job and the proof-of-life job, and no fourth crept in', () => {
+// The site job validates site/ on pull requests with read-only permissions.
+// atlas-self-repo runs the whole-repository Atlas suites independently of
+// build-and-test so PR feedback stays fast.
+test('F-92a05b18: exactly five top-level jobs exist — build-and-test, the codecov upload job, the site validation job, atlas-self-repo, and the proof-of-life job', () => {
   const text = readFileSync(ciPath, 'utf8');
   const jobsIdx = text.indexOf('\njobs:');
   const jobsBlock = text.slice(jobsIdx);
   const jobNames = [...jobsBlock.matchAll(/^  ([a-zA-Z_][a-zA-Z0-9_-]*):\s*$/gm)].map((m) => m[1]);
   assert.deepEqual(
     jobNames,
-    ['build-and-test', 'codecov', 'windows-step-fixtures-proof-of-life'],
-    'exactly these three top-level jobs, in this order — a new job must not silently multiply, and build-and-test must not be renamed or removed',
+    ['build-and-test', 'codecov', 'site', 'atlas-self-repo', 'windows-step-fixtures-proof-of-life'],
+    'exactly these five top-level jobs, in this order — a new job must not silently multiply, and build-and-test must not be renamed or removed',
   );
+});
+
+test('atlas-self-repo runs independently with read-only permissions, pinned SHAs matching build-and-test, and npm run test:self-repo', () => {
+  const text = readFileSync(ciPath, 'utf8');
+  const buildIdx = text.indexOf('\n  build-and-test:');
+  const selfRepoIdx = text.indexOf('\n  atlas-self-repo:');
+  const windowsIdx = text.indexOf('\n  windows-step-fixtures-proof-of-life:');
+  assert.ok(selfRepoIdx > buildIdx && windowsIdx > selfRepoIdx, 'expected atlas-self-repo between build-and-test and windows-step-fixtures-proof-of-life');
+  const buildBlock = text.slice(buildIdx, selfRepoIdx);
+  const selfRepoBlock = text.slice(selfRepoIdx, windowsIdx);
+
+  assert.match(selfRepoBlock, /runs-on:\s*ubuntu-latest/);
+  assert.match(selfRepoBlock, /\n {4}permissions:\n {6}contents: read\n {4}steps:/);
+  assert.doesNotMatch(selfRepoBlock, /pull-requests:|id-token:/, 'atlas-self-repo keeps a read-only token');
+  assert.doesNotMatch(selfRepoBlock, /\bneeds:/, 'atlas-self-repo runs independently of build-and-test');
+  assert.match(selfRepoBlock, /persist-credentials:\s*false/);
+  assert.match(selfRepoBlock, /run:\s*npm run test:self-repo --workspace @dogfood-lab\/atlas\s*$/m);
+
+  const extractSha = (block, action) => {
+    const m = block.match(new RegExp(`uses:\\s*${action.replace('/', '\\/')}@([0-9a-f]{40})`));
+    return m ? m[1] : null;
+  };
+  assert.equal(extractSha(selfRepoBlock, 'actions/checkout'), extractSha(buildBlock, 'actions/checkout'));
+  assert.equal(extractSha(selfRepoBlock, 'actions/setup-node'), extractSha(buildBlock, 'actions/setup-node'));
 });
