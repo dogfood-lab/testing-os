@@ -38,6 +38,8 @@ const CLI = fileURLToPath(new URL('../cli.js', import.meta.url));
 // changes between releases without the version moving.
 export { ENGINE };
 const REPO_NAME = /^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/;
+const ALLOWED_URL_PROTOCOLS = new Set(['https:', 'http:', 'ssh:', 'file:']);
+const SCP_URL = /^[A-Za-z0-9._][A-Za-z0-9._+-]*@[A-Za-z0-9][A-Za-z0-9.-]*:[^\s]+$/;
 // A clone whose newest commit is older than the window selects nothing; git
 // says so in these words, and one commit is then the honest tree to map.
 const EMPTY_WINDOW = /no commits selected for shallow requests/;
@@ -156,14 +158,17 @@ function budgetLeft(timeoutMs) {
  * depth 1 instead of failing: its map is real, its history in the window is empty.
  */
 export async function cloneWithBackoff({ run, sleep, url, branch = null, dest, timeoutMs, since, env = unauthenticatedGitEnv() }) {
+  if (typeof url !== 'string' || url.trim() === '' || url.trim().startsWith('-')) {
+    throw new Error(`refusing unsafe clone URL: ${redact(url)}`);
+  }
   const pick = branch ? ['--branch', branch] : [];
-  let args = ['clone', '--shallow-since', since, '--single-branch', ...pick, url, dest];
+  let args = ['clone', '--shallow-since', since, '--single-branch', ...pick, '--', url, dest];
   const once = async () => {
     const left = budgetLeft(timeoutMs);
     if (left <= 0) return { status: 1, stdout: '', stderr: 'budget', budget: true };
     let result = await run('git', args, { timeoutMs: left, env });
     if (result.status !== 0 && EMPTY_WINDOW.test(result.stderr ?? '')) {
-      args = ['clone', '--depth', '1', '--single-branch', ...pick, url, dest];
+      args = ['clone', '--depth', '1', '--single-branch', ...pick, '--', url, dest];
       rmSync(dest, { recursive: true, force: true });
       result = await run('git', args, { timeoutMs: Math.max(1, budgetLeft(timeoutMs)), env });
     }
@@ -485,13 +490,15 @@ export function readFleetConfig(text) {
     const hasUrl = typeof entry.url === 'string' && entry.url.trim() !== '';
     if (hasPath === hasUrl) throw new Error(`${where} needs exactly one of path or url`);
     if (hasPath && !isAbsolute(entry.path)) throw new Error(`${where}.path must be absolute`);
+    const url = hasUrl ? entry.url.trim() : null;
+    if (hasUrl && !validUrl(url)) throw new Error(`${where}.url is not an allowed clone URL: ${redact(url)}`);
     if (entry.name != null && !validName(entry.name)) throw new Error(`${where}.name must be owner/repo`);
-    if (entry.branch != null && (hasPath || typeof entry.branch !== 'string' || !/^[A-Za-z0-9._/-]+$/.test(entry.branch))) {
+    if (entry.branch != null && (hasPath || !validBranch(entry.branch))) {
       throw new Error(`${where}.branch is a branch name, and only for a url`);
     }
     return hasPath
       ? { path: entry.path, name: entry.name ?? null }
-      : { url: entry.url.trim(), name: entry.name ?? (nameFromUrl(entry.url) || null), branch: entry.branch ?? null };
+      : { url, name: entry.name ?? (nameFromUrl(url) || null), branch: entry.branch ?? null };
   });
   const seen = new Set();
   for (const entry of repositories) {
@@ -500,6 +507,29 @@ export function readFleetConfig(text) {
     if (entry.name) seen.add(entry.name);
   }
   return { schedule, port, repositories };
+}
+
+function validUrl(value) {
+  if (typeof value !== 'string') return false;
+  const text = value.trim();
+  if (!text || text.startsWith('-') || /[\x00-\x1f\x7f\s]/.test(text)) return false;
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(text)) {
+    try {
+      const parsed = new URL(text);
+      if (!ALLOWED_URL_PROTOCOLS.has(parsed.protocol)) return false;
+      return parsed.protocol === 'file:' ? parsed.pathname.length > 1 : Boolean(parsed.hostname);
+    } catch {
+      return false;
+    }
+  }
+  return SCP_URL.test(text);
+}
+
+function validBranch(value) {
+  return typeof value === 'string'
+    && /^[A-Za-z0-9._/-]+$/.test(value)
+    && !value.startsWith('-')
+    && !value.includes('..');
 }
 
 function validName(value) {
@@ -635,8 +665,8 @@ async function resolveEntry(run, entry) {
     return { name, sha };
   }
   const args = entry.branch
-    ? ['ls-remote', '--heads', entry.url, entry.branch]
-    : ['ls-remote', '--symref', entry.url, 'HEAD'];
+    ? ['ls-remote', '--heads', '--', entry.url, entry.branch]
+    : ['ls-remote', '--symref', '--', entry.url, 'HEAD'];
   const found = await run('git', args, { env });
   const sha = found?.status === 0 ? headSha(found.stdout) : null;
   if (!sha) return { name: entry.name, error: commandReason('head', found) };
