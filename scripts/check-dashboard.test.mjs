@@ -76,6 +76,10 @@ test('dashboard: a11y floor', () => {
   assert.ok((src.match(/aria-/g) || []).length >= 15, 'aria attribute density regressed below 15');
   assert.match(src, /prefers-reduced-motion/, 'reduced-motion support missing');
   assert.match(src, /<meta name="viewport"/, 'viewport meta missing');
+  assert.match(src, /\ba\s*\{[^}]*text-decoration:\s*underline\b/, 'global link rule must retain text-decoration: underline (WCAG 1.4.1 / F73)');
+  assert.match(src, /--border-interactive:\s*#[0-9a-f]{6}/i, 'high-contrast --border-interactive token missing');
+  assert.match(src, /--bad-ui:\s*#[0-9a-f]{6}/i, 'high-contrast --bad-ui token missing');
+  assert.match(src, /--wrn-ui:\s*#[0-9a-f]{6}/i, 'high-contrast --wrn-ui token missing');
 });
 
 test('dashboard: size budget and version marker', () => {

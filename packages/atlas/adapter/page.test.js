@@ -8,7 +8,7 @@ import { after, before, describe, it } from 'node:test';
 import { analyzeHistory } from '../core/history.js';
 import { readBoundaryFile } from './boundary-file.js';
 import { ENGINE } from './engine.js';
-import { buildPage, displayName } from './page.js';
+import { buildPage, displayName, doorDetail, pageFacts } from './page.js';
 
 const CLI = fileURLToPath(new URL('../cli.js', import.meta.url));
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -895,5 +895,174 @@ describe('commands built at run time', () => {
     assert.equal(tools.testedBy, 1);
     const limits = JSON.parse(readFileSync(join(root, 'atlas', 'page.json'), 'utf8')).limits;
     assert.ok(limits.includes('1 command is built at run time and not followed, and it is in tests.'), limits.join('\n'));
+  });
+});
+
+describe('pageFacts directory and boundary prefix indexes', () => {
+  it('indexes nested directories, unassigned files, overlaps, node_modules, and prefix collisions', () => {
+    const structure = {
+      boundaries: [
+        {
+          name: 'alpha',
+          role: 'code',
+          files: [
+            { path: 'packages/alpha/src/index.js' },
+            { path: 'records' },
+            { path: 'records/entry.js' },
+            { path: 'vendor/node_modules/pkg/index.js' },
+            { path: 'dup//nested.js' },
+          ],
+        },
+        {
+          name: 'beta',
+          role: 'code',
+          files: [
+            { path: 'packages/beta/lib/util.js' },
+            { path: 'prefix-other/file.js' },
+          ],
+        },
+      ],
+      unassigned: [
+        { path: 'unassigned-dir/sub/notes.md' },
+        { path: 'top-level.txt' },
+      ],
+      overlaps: [
+        { path: 'overlap-dir/deep/shared.js' },
+      ],
+      doors: [],
+      landings: [],
+    };
+    const ctx = pageFacts({ structure, statistics: {} });
+
+    // Nested directories and files.
+    assert.equal(ctx.place('packages'), 'packages/');
+    assert.equal(ctx.place('packages/alpha'), 'packages/alpha/');
+    assert.equal(ctx.place('packages/alpha/src'), 'packages/alpha/src/');
+    assert.equal(ctx.place('packages/alpha/src/index.js'), 'packages/alpha/src/index.js');
+    assert.equal(ctx.place('top-level.txt'), 'top-level.txt');
+
+    // Unassigned, overlaps, and node_modules paths stay indexed as directories.
+    assert.equal(ctx.place('unassigned-dir'), 'unassigned-dir/');
+    assert.equal(ctx.place('unassigned-dir/sub'), 'unassigned-dir/sub/');
+    assert.equal(ctx.place('overlap-dir'), 'overlap-dir/');
+    assert.equal(ctx.place('overlap-dir/deep'), 'overlap-dir/deep/');
+    assert.equal(ctx.place('vendor/node_modules'), 'vendor/node_modules/');
+    assert.equal(ctx.place('vendor/node_modules/pkg'), 'vendor/node_modules/pkg/');
+
+    // Sibling and prefix collisions, empty string, and repeated slashes.
+    assert.equal(ctx.place('records'), 'records/');
+    assert.equal(ctx.place('prefix'), 'prefix');
+    assert.equal(ctx.place('prefix-other'), 'prefix-other/');
+    assert.equal(ctx.place(''), '');
+    assert.equal(ctx.place('dup'), 'dup/');
+    assert.equal(ctx.place('dup/'), 'dup//');
+
+    // Boundary counts and indexed partsByDir sets.
+    assert.equal(ctx.partsUnder('packages'), 2);
+    assert.equal(ctx.partsUnder('packages/alpha'), 1);
+    assert.equal(ctx.partsUnder('packages/alpha/src'), 1);
+    assert.equal(ctx.partsUnder('packages/beta'), 1);
+    assert.equal(ctx.partsUnder('records'), 1);
+    assert.equal(ctx.partsUnder('vendor/node_modules'), 1);
+    assert.equal(ctx.partsUnder('dup/'), 1);
+    assert.equal(ctx.partsUnder('prefix'), 0);
+    assert.equal(ctx.partsUnder('unassigned-dir'), 0);
+    assert.equal(ctx.partsUnder('overlap-dir'), 0);
+    assert.equal(ctx.partsUnder(''), 0);
+    assert.deepEqual([...ctx.partsByDir.get('packages')].sort(), ['alpha', 'beta']);
+    assert.deepEqual([...ctx.partsByDir.get('packages/alpha')], ['alpha']);
+  });
+
+  it('preserves runPart, spanning, and landingPart grouping with indexed partsByDir', () => {
+    const structure = {
+      boundaries: [
+        {
+          name: 'alpha',
+          role: 'code',
+          files: [
+            { path: 'packages/alpha/index.js' },
+            { path: 'packages/alpha/out/kept.json' },
+            { path: 'packages/alpha/reader.js' },
+          ],
+        },
+        {
+          name: 'beta',
+          role: 'code',
+          files: [
+            { path: 'packages/beta/index.js' },
+            { path: 'packages/beta/reader.js' },
+          ],
+        },
+        {
+          name: 'alpha-extra',
+          role: 'code',
+          files: [
+            { path: 'packages/alpha-extra/index.js' },
+          ],
+        },
+      ],
+      unassigned: [],
+      overlaps: [],
+      doors: [
+        {
+          name: 'CI',
+          file: '.github/workflows/ci.yml',
+          kind: 'workflow',
+          events: ['push'],
+          runs: [
+            { path: 'packages/', kind: 'executes' },
+            { path: 'packages/alpha/', kind: 'checks' },
+          ],
+          reach: [
+            { boundary: 'alpha', files: 3 },
+            { boundary: 'beta', files: 2 },
+            { boundary: 'alpha-extra', files: 1 },
+          ],
+          landings: [
+            'packages/alpha/out/kept.json',
+            'packages/alpha/out/generated.json',
+            'packages/shared-runtime.json',
+          ],
+          readers: [
+            { target: 'packages/alpha/out/kept.json', by: 'packages/beta/reader.js', kind: 'code' },
+            { target: 'packages/alpha/out/generated.json', by: 'packages/beta/reader.js', kind: 'code' },
+            { target: 'packages/shared-runtime.json', by: 'packages/alpha/reader.js', kind: 'code' },
+          ],
+          commits: true,
+        },
+      ],
+      landings: [
+        {
+          target: 'packages/alpha/out/kept.json',
+          writers: [{ by: 'packages/alpha/index.js', confidence: 'strong' }],
+          readers: [{ by: 'packages/beta/reader.js', confidence: 'strong' }],
+        },
+        {
+          target: 'packages/alpha/out/generated.json',
+          writers: [{ by: 'packages/alpha/index.js', confidence: 'strong' }],
+          readers: [{ by: 'packages/beta/reader.js', confidence: 'strong' }],
+        },
+        {
+          target: 'packages/shared-runtime.json',
+          writers: [{ by: 'packages/alpha/index.js', confidence: 'strong' }],
+          readers: [{ by: 'packages/alpha/reader.js', confidence: 'strong' }],
+        },
+      ],
+    };
+
+    const ctx = pageFacts({ structure, statistics: {} });
+    const detail = doorDetail(ctx, ctx.doors[0]);
+    // packages/ spans 3 parts (spanning), while packages/alpha/ belongs to alpha (runPart).
+    assert.ok(detail.lines.some((line) => line.includes('packages/ (3 parts)')), detail.lines.join('\n'));
+    assert.ok(detail.lines.some((line) => line.includes('packages/alpha/')), detail.lines.join('\n'));
+
+    const built = buildPage({ structure, statistics: {}, document: {}, repoName: 'acme/indexed' });
+    const pageData = JSON.parse(built.json);
+    // Tracked + runtime landings under single-part packages/alpha/out collapse into packages/alpha/out/,
+    // while packages/shared-runtime.json sits directly under multi-part packages/ and stays its own group.
+    assert.deepEqual(
+      pageData.readers.map((entry) => entry.target),
+      ['packages/alpha/out/', 'packages/shared-runtime.json'],
+    );
   });
 });
