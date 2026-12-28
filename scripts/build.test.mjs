@@ -437,3 +437,35 @@ test('F-W1-CI-007: main-entry guard uses pathToFileURL(process.argv[1]).href ===
     'main-entry guard must not revert to the resolve(fileURLToPath(...)) === resolve(process.argv[1]) comparison — that class disagrees on Windows drive-letter casing / 8.3 resolution and silently no-ops (F-W1-CI-007)',
   );
 });
+
+test('CLI --help and -h print usage and exit 0 without checking tsconfig.json or invoking tsc --build', (t) => {
+  const fixtureRoot = makeCliFixture(t);
+  // Corrupt tsconfig.json AND starve PATH so any fall-through past --help fails loudly.
+  writeFileSync(resolve(fixtureRoot, 'tsconfig.json'), '{ invalid json');
+  for (const flag of ['--help', '-h']) {
+    const res = spawnSync(process.execPath, [resolve(fixtureRoot, 'scripts/build.mjs'), flag], {
+      cwd: fixtureRoot,
+      encoding: 'utf8',
+      env: { ...process.env, PATH: dirname(process.execPath), Path: dirname(process.execPath) },
+    });
+    assert.equal(res.status, 0, `${flag} must exit 0.\n  stdout: ${res.stdout}\n  stderr: ${res.stderr}`);
+    assert.match(res.stdout, /Usage:/);
+    assert.match(res.stdout, /build\.mjs/);
+  }
+});
+
+test('CLI rejects unknown flags and positional arguments with a structured [testing-os build] error before checking packages/', (t) => {
+  const fixtureRoot = makeCliFixture(t);
+  writeFileSync(resolve(fixtureRoot, 'tsconfig.json'), '{ invalid json');
+  for (const args of [['--unknown'], ['-x'], ['extra-arg']]) {
+    const res = spawnSync(process.execPath, [resolve(fixtureRoot, 'scripts/build.mjs'), ...args], {
+      cwd: fixtureRoot,
+      encoding: 'utf8',
+      env: { ...process.env, PATH: dirname(process.execPath), Path: dirname(process.execPath) },
+    });
+    assert.notEqual(res.status, 0, `${args.join(' ')} must exit non-zero.\n  stdout: ${res.stdout}\n  stderr: ${res.stderr}`);
+    assert.match(res.stderr, /\[testing-os build\]/, `${args.join(' ')} must print a structured [testing-os build] error`);
+    assert.doesNotMatch(res.stderr, /failed to read\/parse root tsconfig\.json|tsc --build failed/, `${args.join(' ')} must fail before checking packages/ or running tsc`);
+    assert.doesNotMatch(res.stderr, /at parseArgs|node:internal/, 'must not leak raw Node stack frames');
+  }
+});

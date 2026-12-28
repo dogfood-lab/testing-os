@@ -168,17 +168,18 @@ test('F-92a05b18: the proof-of-life job pins the exact same actions/checkout and
 
 // The codecov job came with the Codecov upload: it is the one job that holds
 // an OIDC token, and scripts/ci-atlas-diff.test.mjs pins its permissions.
+// The site job validates site/ on pull requests with read-only permissions.
 // atlas-self-repo runs the whole-repository Atlas suites independently of
 // build-and-test so PR feedback stays fast.
-test('F-92a05b18: exactly four top-level jobs exist — build-and-test, codecov, atlas-self-repo, and the proof-of-life job', () => {
+test('F-92a05b18: exactly five top-level jobs exist — build-and-test, the codecov upload job, the site validation job, atlas-self-repo, and the proof-of-life job', () => {
   const text = readFileSync(ciPath, 'utf8');
   const jobsIdx = text.indexOf('\njobs:');
   const jobsBlock = text.slice(jobsIdx);
   const jobNames = [...jobsBlock.matchAll(/^  ([a-zA-Z_][a-zA-Z0-9_-]*):\s*$/gm)].map((m) => m[1]);
   assert.deepEqual(
     jobNames,
-    ['build-and-test', 'codecov', 'atlas-self-repo', 'windows-step-fixtures-proof-of-life'],
-    'exactly these four top-level jobs, in this order — a new job must not silently multiply, and build-and-test must not be renamed or removed',
+    ['build-and-test', 'codecov', 'site', 'atlas-self-repo', 'windows-step-fixtures-proof-of-life'],
+    'exactly these five top-level jobs, in this order — a new job must not silently multiply, and build-and-test must not be renamed or removed',
   );
 });
 
