@@ -1,7 +1,27 @@
 import { existsSync, lstatSync, readFileSync } from 'node:fs';
+import { lstat, readFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { pageFacts } from '../adapter/page.js';
-import { blobAt, commitOf, distanceFromHead, filesAt, head, inHistory, isShallow, upstreamOf, upstreamsOf } from './git.js';
+import {
+  blobAt,
+  blobAtAsync,
+  commitOf,
+  commitOfAsync,
+  distanceFromHead,
+  distanceFromHeadAsync,
+  filesAt,
+  filesAtAsync,
+  head,
+  headAsync,
+  inHistory,
+  inHistoryAsync,
+  isShallow,
+  isShallowAsync,
+  upstreamOf,
+  upstreamOfAsync,
+  upstreamsOf,
+  upstreamsOfAsync,
+} from './git.js';
 
 /**
  * The map an answer is read from, checked before any answer is given: each
@@ -54,6 +74,20 @@ function statToken(path) {
 
 function dirStamp(dir) {
   return [statToken(dir), ...FILES.map((file) => statToken(join(dir, file)))].join('|');
+}
+
+async function statTokenAsync(path) {
+  try {
+    const st = await lstat(path, { bigint: true });
+    return `1:${st.isSymbolicLink() ? 1 : 0}:${st.isDirectory() ? 1 : 0}:${st.dev}:${st.ino}:${st.size}:${st.mtimeNs}:${st.ctimeNs}`;
+  } catch (err) {
+    return `0:${err?.code ?? 'ERR'}`;
+  }
+}
+
+async function dirStampAsync(dir) {
+  const tokens = await Promise.all([statTokenAsync(dir), ...FILES.map((file) => statTokenAsync(join(dir, file)))]);
+  return tokens.join('|');
 }
 
 function readPackedRef(commonDir, ref) {
@@ -115,6 +149,68 @@ function gitHeadState(root) {
   }
 }
 
+async function readPackedRefAsync(commonDir, ref) {
+  try {
+    const text = await readFile(join(commonDir, 'packed-refs'), 'utf8');
+    for (const line of text.split(/\r?\n/)) {
+      if (line.length > 41 && line[40] === ' ' && line.slice(41) === ref && COMMIT.test(line.slice(0, 40))) {
+        return line.slice(0, 40);
+      }
+    }
+  } catch {
+    // No packed-refs file or unreadable; caller falls back to git.
+  }
+  return null;
+}
+
+async function gitHeadStateAsync(root) {
+  try {
+    const dotGit = join(root, '.git');
+    const st = await lstat(dotGit);
+    let gitDir = null;
+    if (st.isDirectory()) {
+      gitDir = dotGit;
+    } else if (st.isFile()) {
+      const match = /^gitdir:\s*(.+)$/m.exec(await readFile(dotGit, 'utf8'));
+      if (match) gitDir = resolve(root, match[1].trim());
+    }
+    if (!gitDir) return { head: await headAsync(root), shallow: null };
+
+    let commonDir = gitDir;
+    try {
+      const rel = (await readFile(join(gitDir, 'commondir'), 'utf8')).trim();
+      if (rel) commonDir = resolve(gitDir, rel);
+    } catch {
+      // No commondir file; commonDir stays gitDir.
+    }
+
+    const [shallow, headRaw] = await Promise.all([
+      statTokenAsync(join(commonDir, 'shallow')),
+      readFile(join(gitDir, 'HEAD'), 'utf8'),
+    ]);
+    const headText = headRaw.trim();
+    if (COMMIT.test(headText)) return { head: headText, shallow };
+    if (headText.startsWith('ref: ')) {
+      const ref = headText.slice(5).trim();
+      if (ref.startsWith('refs/') && !ref.includes('..') && !ref.includes('\0')) {
+        for (const base of commonDir === gitDir ? [gitDir] : [gitDir, commonDir]) {
+          try {
+            const sha = (await readFile(join(base, ref), 'utf8')).trim();
+            if (COMMIT.test(sha)) return { head: sha, shallow };
+          } catch {
+            // Loose ref not present under base.
+          }
+        }
+        const packed = await readPackedRefAsync(commonDir, ref);
+        if (packed) return { head: packed, shallow };
+      }
+    }
+    return { head: await headAsync(root), shallow };
+  } catch {
+    return { head: await headAsync(root), shallow: null };
+  }
+}
+
 function parsed(text) {
   if (text == null) return { absent: true };
   try {
@@ -126,6 +222,15 @@ function parsed(text) {
 
 function readJson(path) {
   return parsed(existsSync(path) ? readFileSync(path, 'utf8') : null);
+}
+
+async function readJsonAsync(path) {
+  try {
+    return parsed(await readFile(path, 'utf8'));
+  } catch (err) {
+    if (err?.code === 'ENOENT' || err?.code === 'ENOTDIR') return parsed(null);
+    throw err;
+  }
 }
 
 // Whether path is itself a symbolic link (a junction, on Windows): checked
@@ -213,8 +318,7 @@ function snapshotOf(read, identity, structure, extra = {}) {
   });
 }
 
-function foreignError(root, identity, commit) {
-  const shallow = isShallow(root);
+function foreignErrorFrom(identity, commit, shallow) {
   return {
     ok: false,
     error: {
@@ -225,6 +329,14 @@ function foreignError(root, identity, commit) {
       whatToDo: shallow ? 'fetch the history (git fetch --unshallow), or run atlas map and commit atlas/' : 'run atlas map and commit atlas/',
     },
   };
+}
+
+function foreignError(root, identity, commit) {
+  return foreignErrorFrom(identity, commit, isShallow(root));
+}
+
+async function foreignErrorAsync(root, identity, commit) {
+  return foreignErrorFrom(identity, commit, await isShallowAsync(root));
 }
 
 /**
@@ -259,6 +371,35 @@ export function readSnapshot(root, dir, identity) {
   if (!map.ok) return map;
   const commit = map.structure.generatedFrom.commit;
   if (!inHistory(root, commit)) return foreignError(root, identity, commit);
+  const snapshot = snapshotOf(read, identity, map.structure);
+  cacheSet(key, { stamp, head: gitState.head, shallow: gitState.shallow, snapshot });
+  return { ok: true, snapshot };
+}
+
+/** Non-blocking counterpart to readSnapshot(). */
+export async function readSnapshotAsync(root, dir, identity) {
+  const key = `snapshot\0${resolve(root)}\0${resolve(dir)}\0${identity.id}\0${identity.label}`;
+  const [stamp, gitState] = await Promise.all([dirStampAsync(dir), gitHeadStateAsync(root)]);
+  const cached = cacheGet(key);
+  if (cached && cached.stamp === stamp) {
+    if (cached.head !== null && cached.shallow !== null && cached.head === gitState.head && cached.shallow === gitState.shallow) {
+      return { ok: true, snapshot: cached.snapshot };
+    }
+    if (!(await inHistoryAsync(root, cached.snapshot.commit))) {
+      if (snapshotCache.get(key) === cached) snapshotCache.delete(key);
+      return foreignErrorAsync(root, identity, cached.snapshot.commit);
+    }
+    cached.head = gitState.head;
+    cached.shallow = gitState.shallow;
+    return { ok: true, snapshot: cached.snapshot };
+  }
+  snapshotCache.delete(key);
+  const entries = await Promise.all(FILES.map(async (file) => [file, await readJsonAsync(join(dir, file))]));
+  const read = Object.fromEntries(entries);
+  const map = checked(read, identity, { noMap: 'run atlas init, then atlas map, and commit atlas/' });
+  if (!map.ok) return map;
+  const commit = map.structure.generatedFrom.commit;
+  if (!(await inHistoryAsync(root, commit))) return foreignErrorAsync(root, identity, commit);
   const snapshot = snapshotOf(read, identity, map.structure);
   cacheSet(key, { stamp, head: gitState.head, shallow: gitState.shallow, snapshot });
   return { ok: true, snapshot };
@@ -306,6 +447,25 @@ export function upstreamMap(root) {
   };
 }
 
+/** Non-blocking counterpart to upstreamMap(), running blob and distance checks in parallel. */
+export async function upstreamMapAsync(root) {
+  const upstream = await upstreamOfAsync(root);
+  if (!upstream) return null;
+  const [theirs, ours, distance] = await Promise.all([
+    blobAtAsync(root, upstream.commit, 'atlas/structure.json'),
+    blobAtAsync(root, 'HEAD', 'atlas/structure.json'),
+    distanceFromHeadAsync(root, upstream.commit),
+  ]);
+  return {
+    name: upstream.name,
+    commit: upstream.commit,
+    ahead: distance?.ahead ?? null,
+    behind: distance?.behind ?? null,
+    holdsMap: theirs != null,
+    differs: theirs != null && theirs !== ours,
+  };
+}
+
 /**
  * Whether an answer should say that the upstream holds another map: it holds
  * one that is not the checkout's, and commits the checkout does not have, so
@@ -333,6 +493,23 @@ export function noMapAdvice(root, { passRef, refresh }) {
   for (const upstream of upstreamsOf(root)) {
     if (!blobAt(root, upstream.commit, 'atlas/structure.json')) continue;
     const distance = distanceFromHead(root, upstream.commit);
+    offered = { ...upstream, ahead: distance?.ahead ?? null, behind: distance?.behind ?? null };
+    steps.push(`${passRef(upstream.name)}, which holds a map; this checkout is ${behindWords(offered)}`);
+    break;
+  }
+  const bounded = existsSync(join(root, 'atlas', 'boundaries.yaml'));
+  if (refresh && bounded) steps.push('call atlas_refresh, which maps this checkout into a cache outside it and writes nothing here');
+  steps.push(bounded ? 'run atlas map and commit atlas/' : 'run atlas init, then atlas map, and commit atlas/');
+  return { steps, offered };
+}
+
+/** Non-blocking counterpart to noMapAdvice(). */
+export async function noMapAdviceAsync(root, { passRef, refresh }) {
+  const steps = [];
+  let offered = null;
+  for (const upstream of await upstreamsOfAsync(root)) {
+    if (!(await blobAtAsync(root, upstream.commit, 'atlas/structure.json'))) continue;
+    const distance = await distanceFromHeadAsync(root, upstream.commit);
     offered = { ...upstream, ahead: distance?.ahead ?? null, behind: distance?.behind ?? null };
     steps.push(`${passRef(upstream.name)}, which holds a map; this checkout is ${behindWords(offered)}`);
     break;
@@ -412,6 +589,11 @@ export function readCommittedMap(root) {
   return readSnapshot(root, join(root, 'atlas'), { id: 'committed', label: 'the committed map' });
 }
 
+/** Non-blocking counterpart to readCommittedMap(). */
+export function readCommittedMapAsync(root) {
+  return readSnapshotAsync(root, join(root, 'atlas'), { id: 'committed', label: 'the committed map' });
+}
+
 /**
  * The map a ref holds, read with git and never checked out: atlas/ at the
  * commit the ref names, whose history must hold the commit the map was made
@@ -447,6 +629,44 @@ export function readSnapshotAt(root, ref) {
     };
   }
   const distance = distanceFromHead(root, commit);
+  return {
+    ok: true,
+    snapshot: snapshotOf(read, identity, map.structure, {
+      ref: { name: ref, commit, ahead: distance?.ahead ?? null, behind: distance?.behind ?? null },
+    }),
+  };
+}
+
+/** Non-blocking counterpart to readSnapshotAt(). */
+export async function readSnapshotAtAsync(root, ref) {
+  const commit = await commitOfAsync(root, ref);
+  if (!commit) {
+    return { ok: false, error: { code: 'ATLAS_REF_UNKNOWN', details: [`${ref} names no commit in this clone`], whatToDo: 'name a branch, tag or commit this clone holds, such as origin/main; Atlas never fetches' } };
+  }
+  const identity = { id: `ref:${commit}`, label: `the map at ${ref}` };
+  const bytes = await filesAtAsync(root, commit, FILES.map((file) => `atlas/${file}`));
+  const read = Object.fromEntries(FILES.map((file) => [file, parsed(bytes.has(`atlas/${file}`) ? bytes.get(`atlas/${file}`).toString('utf8') : null)]));
+  const map = checked(read, identity, { noMap: `name a ref whose tree holds atlas/structure.json, or ask without a ref` });
+  if (!map.ok) {
+    if (map.error.code === 'ATLAS_SIDECAR_NO_MAP') map.error.details = [`${ref} (${commit.slice(0, 7)}) holds no atlas/structure.json`];
+    return map;
+  }
+  const made = map.structure.generatedFrom.commit;
+  const [inHist, distance] = await Promise.all([
+    inHistoryAsync(root, made, commit),
+    distanceFromHeadAsync(root, commit),
+  ]);
+  if (!inHist) {
+    const shallow = await isShallowAsync(root);
+    return {
+      ok: false,
+      error: {
+        code: 'ATLAS_REF_MAP_FOREIGN',
+        details: [`the map at ${ref} (${commit.slice(0, 7)}) was made from ${made.slice(0, 7)}, which is not in the history of ${ref}${shallow ? ' this shallow clone holds' : ''}`],
+        whatToDo: `name a ref whose map was made from its own history, or ask without a ref`,
+      },
+    };
+  }
   return {
     ok: true,
     snapshot: snapshotOf(read, identity, map.structure, {

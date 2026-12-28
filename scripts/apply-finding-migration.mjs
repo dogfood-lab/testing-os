@@ -50,6 +50,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
+import { parseArgs as nodeParseArgs } from 'node:util';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '..');
@@ -60,23 +61,44 @@ const DEFAULT_MANIFEST = join(
 );
 
 function parseArgs(argv) {
-  const args = { check: false, allowMissing: false, dbPath: null, manifest: null, help: false };
-  const rest = argv.slice(2);
-  for (let i = 0; i < rest.length; i++) {
-    const a = rest[i];
-    if (a === '-h' || a === '--help') args.help = true;
-    else if (a === '--check') args.check = true;
-    else if (a === '--allow-missing') args.allowMissing = true;
-    else if (a === '--db') {
-      args.dbPath = rest[++i];
-      if (!args.dbPath) throw new Error('--db requires a path argument');
-    } else if (a.startsWith('--')) {
-      throw new Error(`Unknown flag: ${a}`);
-    } else {
-      args.manifest = a;
+  let parsed;
+  try {
+    parsed = nodeParseArgs({
+      args: argv.slice(2),
+      strict: true,
+      allowPositionals: true,
+      options: {
+        check: { type: 'boolean', default: false },
+        'allow-missing': { type: 'boolean', default: false },
+        db: { type: 'string' },
+        help: { type: 'boolean', short: 'h', default: false },
+      },
+    });
+  } catch (err) {
+    if (err.code === 'ERR_PARSE_ARGS_UNKNOWN_OPTION') {
+      throw new Error(err.message.replace(/^Unknown option/, 'Unknown flag'));
+    }
+    throw err;
+  }
+
+  const { values, positionals } = parsed;
+  if (values.db !== undefined) {
+    const trimmed = values.db.trim();
+    if (!trimmed || trimmed.startsWith('-')) {
+      throw new Error(`--db requires a path argument (got ${JSON.stringify(values.db)})`);
     }
   }
-  return args;
+  if (positionals.length > 1) {
+    throw new Error(`Unexpected extra positional argument(s): ${positionals.slice(1).join(', ')}`);
+  }
+
+  return {
+    check: values.check,
+    allowMissing: values['allow-missing'],
+    dbPath: values.db ?? null,
+    manifest: positionals[0] ?? null,
+    help: values.help,
+  };
 }
 
 const USAGE = `Usage:
@@ -268,7 +290,13 @@ async function applyMigration(manifestPath, opts = {}) {
 }
 
 function main() {
-  const args = parseArgs(process.argv);
+  let args;
+  try {
+    args = parseArgs(process.argv);
+  } catch (e) {
+    console.error(`[apply-finding-migration] ERROR: ${e.message}`);
+    process.exit(1);
+  }
   if (args.help) {
     process.stdout.write(USAGE);
     process.exit(0);

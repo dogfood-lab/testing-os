@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { escapesRoot, storedBytes, textAttributes } from '../core/text.js';
-import { git, head } from './git.js';
+import { git, gitAsync, head, headAsync } from './git.js';
 
 /**
  * Whether the files an answer names changed after the map it was read from:
@@ -25,6 +25,24 @@ function inAtlas(path) {
 
 // F-62920ed2: escapesRoot now lives in ../core/text.js so freshness, check-change, and core share it.
 
+function parseDiffPaths(diff) {
+  const committed = new Set();
+  if (diff?.ok) for (const path of String(diff.stdout).split('\0')) if (path && !inAtlas(path)) committed.add(path);
+  return committed;
+}
+
+function parseStatusPaths(root, status) {
+  const uncommitted = new Map();
+  if (status?.ok) {
+    for (const entry of String(status.stdout).split('\0')) {
+      if (entry.length < 4) continue;
+      const path = entry.slice(3);
+      if (!inAtlas(path) && !escapesRoot(root, path)) uncommitted.set(path, entry.slice(0, 2));
+    }
+  }
+  return uncommitted;
+}
+
 /**
  * @param {string} root
  * @param {string} commit the commit the map was made from
@@ -33,20 +51,19 @@ function inAtlas(path) {
  */
 export function checkoutState(root, commit) {
   const at = head(root);
-  const committed = new Set();
-  if (at && at !== commit) {
-    const diff = git(root, ['diff', '--name-only', '-z', '--no-renames', commit, at, '--']);
-    if (diff.ok) for (const path of String(diff.stdout).split('\0')) if (path && !inAtlas(path)) committed.add(path);
-  }
-  const uncommitted = new Map();
-  const status = git(root, ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--no-renames']);
-  if (status.ok) {
-    for (const entry of String(status.stdout).split('\0')) {
-      if (entry.length < 4) continue;
-      const path = entry.slice(3);
-      if (!inAtlas(path) && !escapesRoot(root, path)) uncommitted.set(path, entry.slice(0, 2));
-    }
-  }
+  const committed = at && at !== commit ? parseDiffPaths(git(root, ['diff', '--name-only', '-z', '--no-renames', commit, at, '--'])) : new Set();
+  const uncommitted = parseStatusPaths(root, git(root, ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--no-renames']));
+  return { head: at, committed, uncommitted };
+}
+
+/** Non-blocking counterpart to checkoutState(), running head and status in parallel. */
+export async function checkoutStateAsync(root, commit) {
+  const [at, status] = await Promise.all([
+    headAsync(root),
+    gitAsync(root, ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--no-renames']),
+  ]);
+  const committed = at && at !== commit ? parseDiffPaths(await gitAsync(root, ['diff', '--name-only', '-z', '--no-renames', commit, at, '--'])) : new Set();
+  const uncommitted = parseStatusPaths(root, status);
   return { head: at, committed, uncommitted };
 }
 
@@ -60,12 +77,17 @@ export function checkoutState(root, commit) {
  * @param {string} at the commit the ref names
  */
 export function stateAt(root, commit, at) {
-  const committed = new Set();
-  if (at !== commit) {
-    const diff = git(root, ['diff', '--name-only', '-z', '--no-renames', commit, at, '--']);
-    if (diff.ok) for (const path of String(diff.stdout).split('\0')) if (path && !inAtlas(path)) committed.add(path);
-  }
+  const committed = at !== commit ? parseDiffPaths(git(root, ['diff', '--name-only', '-z', '--no-renames', commit, at, '--'])) : new Set();
   return { head: head(root), committed, uncommitted: new Map(), at };
+}
+
+/** Non-blocking counterpart to stateAt(). */
+export async function stateAtAsync(root, commit, at) {
+  const [currentHead, diff] = await Promise.all([
+    headAsync(root),
+    at !== commit ? gitAsync(root, ['diff', '--name-only', '-z', '--no-renames', commit, at, '--']) : Promise.resolve(null),
+  ]);
+  return { head: currentHead, committed: parseDiffPaths(diff), uncommitted: new Map(), at };
 }
 
 /** Every tracked file of a map with the hash it recorded. */
@@ -74,6 +96,23 @@ export function mapHashes(structure) {
   for (const boundary of structure.boundaries ?? []) for (const file of boundary.files ?? []) out.set(file.path, file.hash);
   for (const file of [...(structure.unassigned ?? []), ...(structure.overlaps ?? [])]) out.set(file.path, file.hash);
   return out;
+}
+
+function readWorkingTreeBytes(root, path) {
+  // F-90613bd2: never follow a symlink or junction outside the repository root.
+  if (escapesRoot(root, path)) return null;
+  if (existsSync(join(root, path))) {
+    try {
+      return readFileSync(join(root, path));
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+function digestStored(bytes, path, attributes) {
+  return bytes == null ? null : createHash('sha256').update(storedBytes(bytes, attributes.get(path))).digest('hex');
 }
 
 /**
@@ -87,17 +126,20 @@ function hashAt(root, path, attributes, rev) {
     const shown = git(root, ['show', `${rev}:${path}`], { encoding: 'buffer' });
     if (shown.ok) bytes = shown.stdout;
   } else {
-    // F-90613bd2: never follow a symlink or junction outside the repository root.
-    if (escapesRoot(root, path)) return null;
-    if (existsSync(join(root, path))) {
-      try {
-        bytes = readFileSync(join(root, path));
-      } catch {
-        bytes = null;
-      }
-    }
+    bytes = readWorkingTreeBytes(root, path);
   }
-  return bytes == null ? null : createHash('sha256').update(storedBytes(bytes, attributes.get(path))).digest('hex');
+  return digestStored(bytes, path, attributes);
+}
+
+async function hashAtAsync(root, path, attributes, rev) {
+  let bytes = null;
+  if (rev) {
+    const shown = await gitAsync(root, ['show', `${rev}:${path}`], { encoding: 'buffer' });
+    if (shown.ok) bytes = shown.stdout;
+  } else {
+    bytes = readWorkingTreeBytes(root, path);
+  }
+  return digestStored(bytes, path, attributes);
 }
 
 /**
@@ -136,6 +178,59 @@ export function changedFiles(root, snapshot, state, paths) {
     const since = under(state.committed, path).filter((key) => !heldAt(key, state.uncommitted.has(key)));
     const uncommitted = dirty.length > 0;
     const committed = since.length > 0;
+    if (committed || uncommitted) out.push({ path, committed, uncommitted });
+  }
+  return out;
+}
+
+/** Non-blocking counterpart to changedFiles(). */
+export async function changedFilesAsync(root, snapshot, state, paths) {
+  const hashes = mapHashes(snapshot.structure);
+  let cached = null;
+  const attributes = () => {
+    cached ??= textAttributes(root, [...hashes.keys()].filter((path) => path === '.gitattributes' || path.endsWith('/.gitattributes') || state.committed.has(path) || state.uncommitted.has(path)));
+    return cached;
+  };
+  const held = new Map();
+  const heldAtAsync = (path, fromHead) => {
+    const rev = state.at ?? (fromHead ? 'HEAD' : null);
+    const key = `${rev ?? 'tree'}\0${path}`;
+    if (!held.has(key)) {
+      held.set(key, !hashes.has(path)
+        ? Promise.resolve(false)
+        : hashAtAsync(root, path, attributes(), rev).then((digest) => digest === hashes.get(path)));
+    }
+    return held.get(key);
+  };
+  const under = (keys, path) => [...keys].filter((key) => key === path || key.startsWith(`${path}/`));
+  const uniquePaths = [...new Set(paths)].filter((item) => !inAtlas(item));
+  const checks = uniquePaths.map((path) => ({
+    path,
+    dirtyKeys: under(state.uncommitted.keys(), path),
+    sinceKeys: under(state.committed, path),
+  }));
+  const pending = [];
+  for (const { dirtyKeys, sinceKeys } of checks) {
+    for (const key of dirtyKeys) pending.push(heldAtAsync(key, false));
+    for (const key of sinceKeys) pending.push(heldAtAsync(key, state.uncommitted.has(key)));
+  }
+  await Promise.all(pending);
+  const out = [];
+  for (const { path, dirtyKeys, sinceKeys } of checks) {
+    let uncommitted = false;
+    for (const key of dirtyKeys) {
+      if (!(await heldAtAsync(key, false))) {
+        uncommitted = true;
+        break;
+      }
+    }
+    let committed = false;
+    for (const key of sinceKeys) {
+      if (!(await heldAtAsync(key, state.uncommitted.has(key)))) {
+        committed = true;
+        break;
+      }
+    }
     if (committed || uncommitted) out.push({ path, committed, uncommitted });
   }
   return out;

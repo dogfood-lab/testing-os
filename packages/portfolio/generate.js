@@ -105,7 +105,30 @@ const DEFAULT_WARN_AGE = 14;
 // js-yaml is an existing workspace dep used by the verify, findings, and
 // ingest packages.
 
-export function parsePolicy(rawText) {
+function emitWarn(logger, message) {
+  if (logger && typeof logger.warn === 'function') {
+    logger.warn(message);
+  }
+}
+
+function parseFreshnessDays(value, fallback) {
+  let num;
+  if (typeof value === 'number') {
+    num = value;
+  } else if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (trimmed.length === 0) return fallback;
+    num = Number(trimmed);
+  } else {
+    return fallback;
+  }
+  if (!Number.isFinite(num) || num < 0) return fallback;
+  const days = Math.trunc(num);
+  return days === 0 ? 0 : days;
+}
+
+export function parsePolicy(rawText, options = {}) {
+  const { source, logger = console } = options ?? {};
   let doc;
   try {
     // F-998fb547: CORE_SCHEMA — same merge-key DoS seal as findings'
@@ -133,7 +156,17 @@ export function parsePolicy(rawText) {
   const surfaces = {};
   const rawSurfaces = (doc.surfaces && typeof doc.surfaces === 'object') ? doc.surfaces : {};
   for (const [name, raw] of Object.entries(rawSurfaces)) {
-    if (!ALL_SURFACES.includes(name)) continue;
+    if (!ALL_SURFACES.includes(name)) {
+      const where = source
+        ? ` in ${source}`
+        : (typeof doc.repo === 'string' && doc.repo.trim() ? ` in policy for ${doc.repo.trim()}` : '');
+      emitWarn(
+        logger,
+        `portfolio: skipping unknown surface "${name}"${where} ` +
+        `(known surfaces: ${ALL_SURFACES.join(', ')})`
+      );
+      continue;
+    }
     if (!raw || typeof raw !== 'object') continue;
 
     const scenariosRaw = Array.isArray(raw.required_scenarios) ? raw.required_scenarios : [];
@@ -147,12 +180,8 @@ export function parsePolicy(rawText) {
     const fresh = (raw.freshness && typeof raw.freshness === 'object' && !Array.isArray(raw.freshness))
       ? raw.freshness
       : raw;
-    const maxAge = Number.isFinite(Number(fresh.max_age_days))
-      ? Math.trunc(Number(fresh.max_age_days))
-      : DEFAULT_MAX_AGE;
-    const warnAge = Number.isFinite(Number(fresh.warn_age_days))
-      ? Math.trunc(Number(fresh.warn_age_days))
-      : DEFAULT_WARN_AGE;
+    const maxAge = parseFreshnessDays(fresh.max_age_days, DEFAULT_MAX_AGE);
+    const warnAge = parseFreshnessDays(fresh.warn_age_days, DEFAULT_WARN_AGE);
 
     surfaces[name] = {
       scenario: scenarios.length > 0 ? scenarios[0] : null,
@@ -172,7 +201,7 @@ export function parsePolicy(rawText) {
 // exists, treat the input as the root and recurse one level. This keeps the
 // existing single-dir callers working while making multi-org onboarding a
 // no-code-change operation.
-export function loadPolicies(policiesDir) {
+export function loadPolicies(policiesDir, options = {}) {
   // F-9b53dc33: null-prototype because this map is keyed by a policy's `repo:`
   // field. Object.assign below uses [[Set]], so a plain-object accumulator would
   // re-invoke the inherited __proto__ setter and drop a `repo: __proto__` policy
@@ -191,16 +220,17 @@ export function loadPolicies(policiesDir) {
   if (subDirs.length > 0) {
     for (const dir of subDirs) {
       const orgDir = join(policiesDir, dir.name);
-      Object.assign(policies, loadPoliciesFromOrgDir(orgDir));
+      Object.assign(policies, loadPoliciesFromOrgDir(orgDir, options));
     }
     return policies;
   }
 
   // Single-org dir (legacy shape): no subdirs, walk yaml files directly.
-  return loadPoliciesFromOrgDir(policiesDir);
+  return loadPoliciesFromOrgDir(policiesDir, options);
 }
 
-function loadPoliciesFromOrgDir(orgDir) {
+function loadPoliciesFromOrgDir(orgDir, options = {}) {
+  const { logger = console } = options ?? {};
   // F-9b53dc33: null-prototype — `policies[repo] = ...` below is keyed by a
   // policy YAML's `repo:` string, and on a plain object a bare `__proto__` would
   // retarget this map's prototype instead of creating an own key, silently
@@ -226,7 +256,8 @@ function loadPoliciesFromOrgDir(orgDir) {
       text = readFileSync(filePath, 'utf-8');
     } catch (err) {
       const reason = err && err.message ? err.message : String(err);
-      console.warn(
+      emitWarn(
+        logger,
         `portfolio: skipping unreadable policy file ${filePath}: ${reason} ` +
         `(other repos still included; re-run once the file is readable)`
       );
@@ -237,13 +268,33 @@ function loadPoliciesFromOrgDir(orgDir) {
       // F-998fb547: CORE_SCHEMA at the loadPoliciesFromOrgDir parse site too —
       // this path reads `repo:` before parsePolicy re-parses the same text.
       doc = yaml.load(text, { schema: yaml.CORE_SCHEMA });
-    } catch {
+    } catch (err) {
+      const reason = err && err.message ? err.message : String(err);
+      emitWarn(
+        logger,
+        `portfolio: skipping malformed policy file ${filePath}: ${reason} ` +
+        `(other repos still included; fix the YAML syntax and re-run)`
+      );
       continue;
     }
-    if (!doc || typeof doc !== 'object' || typeof doc.repo !== 'string') continue;
+    if (!doc || typeof doc !== 'object' || Array.isArray(doc)) {
+      emitWarn(
+        logger,
+        `portfolio: skipping policy file ${filePath}: expected a YAML object with a non-empty string "repo" field ` +
+        `(other repos still included)`
+      );
+      continue;
+    }
+    if (typeof doc.repo !== 'string' || !doc.repo.trim()) {
+      emitWarn(
+        logger,
+        `portfolio: skipping policy file ${filePath}: missing, non-string, or blank "repo" field ` +
+        `(other repos still included)`
+      );
+      continue;
+    }
     const repo = doc.repo.trim();
-    if (!repo) continue;
-    policies[repo] = parsePolicy(text);
+    policies[repo] = parsePolicy(text, { source: filePath, logger });
   }
   return policies;
 }
