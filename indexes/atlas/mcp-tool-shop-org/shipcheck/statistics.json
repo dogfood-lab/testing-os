@@ -131,7 +131,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     },
     {
@@ -606,19 +606,29 @@
         "path": "package.json"
       },
       {
-        "commits": 4,
-        "lines": 64,
+        "commits": 5,
+        "lines": 70,
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 17,
-        "lines": 34325,
+        "commits": 18,
+        "lines": 35473,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 8,
-        "lines": 75,
+        "commits": 9,
+        "lines": 85,
         "path": "site/package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 5,
+        "path": "site/public/favicon.svg"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": "site/src/components/Search.astro"
       },
       {
         "commits": 2,
@@ -636,13 +646,13 @@
         "path": "site/src/content/docs/handbook/error-contract.md"
       },
       {
-        "commits": 2,
-        "lines": 192,
+        "commits": 3,
+        "lines": 258,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
-        "commits": 2,
-        "lines": 48,
+        "commits": 3,
+        "lines": 107,
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
@@ -656,23 +666,23 @@
         "path": "site/src/content/docs/handbook/ship-gate.md"
       },
       {
-        "commits": 2,
-        "lines": 66,
+        "commits": 3,
+        "lines": 68,
         "path": "site/src/pages/index.astro"
       },
       {
-        "commits": 2,
-        "lines": 186,
+        "commits": 3,
+        "lines": 246,
         "path": "site/src/site-config.ts"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 3,
+        "lines": 47,
         "path": "site/src/styles/global.css"
       },
       {
-        "commits": 2,
-        "lines": 36,
+        "commits": 3,
+        "lines": 251,
         "path": "site/src/styles/starlight-custom.css"
       },
       {
@@ -731,9 +741,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-21T14:51:59.219Z",
+  "generatedAt": "2026-12-28T16:07:35.812Z",
   "generatedFrom": {
-    "commit": "8e03f232a719c8241d5e13aee539ee7bce1fcf66"
+    "commit": "dea62a05087905108bc305a48942634a63be24a6"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -799,10 +809,17 @@
       "either": 7,
       "shared": 7,
       "strength": 1
+    },
+    {
+      "a": "site/package-lock.json",
+      "b": "site/package.json",
+      "either": 12,
+      "shared": 6,
+      "strength": 0.5
     }
   ],
   "parameters": {
-    "appliedChangesetLimit": 27.75,
+    "appliedChangesetLimit": 28.25,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -811,16 +828,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-16T18:48:01-05:00",
-    "inScopeFiles": 111,
+    "headDate": "2026-12-27T15:47:30-05:00",
+    "inScopeFiles": 113,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 31,
+    "qualifyingCommits": 32,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-19T23:48:01.000Z",
+    "since": "2026-06-30T20:47:30.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

@@ -1,10 +1,10 @@
 # shipcheck: how it works
 
-Mapped at 2026-12-21 from commit 8e03f23 by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit dea62a0 by Atlas 1.29.0.
 
 ## What this is
 
-10 parts, mostly Markdown (80 files); code in JavaScript (6), CSS (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run shipcheck.
+10 parts, mostly Markdown (80 files); code in JavaScript (6), Astro (2), CSS (2) and TypeScript (2). Work enters through 6 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run shipcheck.
 
 ## What changed since 2026-12-05 (cb693ae)
 
@@ -16,7 +16,7 @@ Mapped at 2026-12-21 from commit 8e03f23 by Atlas 1.29.0.
 - CHANGELOG.md is now also read by .github/workflows/release.yml.
 - LICENSE is now also read by test/fuzz.test.js.
 - And 6 more new writers and readers of places.
-- 4 files added and 13 changed content, across 5 parts.
+- 6 files added and 20 changed content, across 5 parts.
 
 ## What comes in
 

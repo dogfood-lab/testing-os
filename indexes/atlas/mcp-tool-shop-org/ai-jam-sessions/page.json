@@ -106,22 +106,22 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 0,
+      "changed": 5,
       "moved": 0,
-      "parts": 0,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-17; no file changed.",
+        "sentence": "Nothing structural changed since 2026-12-28; 5 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "c5da170b7af1feea0b0111eb3e398a7b141625ae",
-      "generatedAt": "2026-12-17T07:29:30.926Z"
+      "commit": "114bf488cfce2a909bb79f02c008167a8680c70a",
+      "generatedAt": "2026-12-28T00:03:25.791Z"
     },
     "unchanged": true
   },
@@ -148,9 +148,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 11 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 5,
-  "commit": "0c45403f5d593fe58e08b2e5201b7d1b1781668a",
+  "commit": "56b9ff0063e59d1c28bcebef1251f2f33d3c26a3",
   "defaultBranch": "main",
-  "derived": "14 parts, mostly TypeScript (643 files), Python (77), JavaScript (32), shell (30), PowerShell (3), Astro (2), CSS (2) and HTML (2). Work enters through 11 doors; CI and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the Hugging Face Hub and npm, a container image, and a record on Zenodo. It deploys a site to GitHub Pages. People run ai-jam-sessions and ai-jam-sessions-mcp. People import @mcptoolshop/ai-jam-sessions.",
+  "derived": "14 parts, mostly TypeScript (650 files), Python (77), JavaScript (32), shell (30), Astro (3), PowerShell (3), CSS (2) and HTML (2). Work enters through 11 doors; CI and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the Hugging Face Hub and npm, a container image, and a record on Zenodo. It deploys a site to GitHub Pages. People run ai-jam-sessions and ai-jam-sessions-mcp. People import @mcptoolshop/ai-jam-sessions.",
   "doors": [
     {
       "builds": [
@@ -294,7 +294,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 438
+          "files": 445
         }
       ],
       "runs": [
@@ -394,8 +394,8 @@
         "src/vocal/g2p.stage4.test.ts",
         "src/vocal/g2p.test.ts"
       ],
-      "runsCount": 385,
-      "runsMore": 420,
+      "runsCount": 392,
+      "runsMore": 427,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -544,7 +544,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 438
+          "files": 445
         }
       ],
       "runs": [
@@ -657,8 +657,8 @@
         "src/vocal/g2p.stage4.test.ts",
         "src/vocal/g2p.test.ts"
       ],
-      "runsCount": 390,
-      "runsMore": 387,
+      "runsCount": 397,
+      "runsMore": 394,
       "sends": [
         "publishes to npm and a container image",
         "creates a GitHub release on a tag push"
@@ -688,7 +688,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 8
+          "files": 9
         },
         {
           "boundary": "src",
@@ -852,7 +852,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 94
+          "files": 97
         }
       ],
       "runs": [
@@ -904,7 +904,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 151
+          "files": 154
         }
       ],
       "runs": [
@@ -1707,7 +1707,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-21T14:33:14.609Z",
+  "generatedAt": "2026-12-28T15:50:11.819Z",
   "limits": [
     "5 import sites name declared dependencies that share their names with local modules (datasets and spaces); they are read as the dependencies, which are not in this repository.",
     "4 imports could not be resolved: `apps/cockpit/src/panel.test.ts` imports `../index.html?raw`, which is not in this repository; `apps/cockpit/src/review.test.ts` imports `../index.html?raw`, which is not in this repository; `scripts/cast-kokoro-lock.mjs` imports a path built at run time; and 1 more.",
@@ -1723,8 +1723,8 @@
     "17 commands are built at run time and not followed, 2 of them in tests.",
     "There is a docker-compose.yml that no workflow runs; what deploys from it does so from outside this repository, and is not on this page.",
     "There is a Hugging Face Space under spaces/jam-actions-live/; what ships from it goes from outside this repository, and is not on this page.",
-    "CI runs or checks 548 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 548.",
-    "Release runs or checks 482 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 482.",
+    "CI runs or checks 555 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 555.",
+    "Release runs or checks 489 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 489.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -1831,13 +1831,13 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 268,
+  "testFiles": 272,
   "testedBy": {
     "cockpit": 19,
     "experiments": 10,
     "scripts": 29,
     "spaces": 0,
-    "src": 226
+    "src": 230
   },
   "testedCodeParts": 5,
   "unnamedWrites": 59,

@@ -1,10 +1,73 @@
 {
   "repo": "dogfood-lab/dogfood-jazz-sessions",
   "generated_from": {
-    "commit_sha": "24f7c489ec2d134da20fdb89770d5fad315b24c9"
+    "commit_sha": "bc00a5078999fca75ba7276ef8a7773c96fc3a79"
   },
-  "generated_at": "2026-12-21T14:30:53.212Z",
+  "generated_at": "2026-12-28T15:48:29.784Z",
   "shared_commit_floor": 3,
   "confidence": "low",
-  "rows": []
+  "rows": [
+    {
+      "id": "dogfood-lab/dogfood-jazz-sessions|file-moved|src|src/rhythm_dsp/__init__.py",
+      "rule": "file-moved",
+      "value": 0.714286,
+      "threshold": 0.5,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-28T15:48:29.784Z",
+      "last_seen": "2026-12-28T15:48:29.784Z",
+      "boundary": "src",
+      "file": "src/rhythm_dsp/__init__.py",
+      "partner_boundary": "tests"
+    },
+    {
+      "id": "dogfood-lab/dogfood-jazz-sessions|file-moved|tests|tests/test_improv_invariants.py",
+      "rule": "file-moved",
+      "value": 0.714286,
+      "threshold": 0.5,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-28T15:48:29.784Z",
+      "last_seen": "2026-12-28T15:48:29.784Z",
+      "boundary": "tests",
+      "file": "tests/test_improv_invariants.py",
+      "partner_boundary": "src"
+    },
+    {
+      "id": "dogfood-lab/dogfood-jazz-sessions|leaks|src",
+      "rule": "leaks",
+      "value": 1.339286,
+      "threshold": 0.625,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-28T15:48:29.784Z",
+      "last_seen": "2026-12-28T15:48:29.784Z",
+      "boundary": "src"
+    },
+    {
+      "id": "dogfood-lab/dogfood-jazz-sessions|leaks|tests",
+      "rule": "leaks",
+      "value": 1.339286,
+      "threshold": 0,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-28T15:48:29.784Z",
+      "last_seen": "2026-12-28T15:48:29.784Z",
+      "boundary": "tests"
+    },
+    {
+      "id": "dogfood-lab/dogfood-jazz-sessions|two-may-be-one|src|tests",
+      "rule": "two-may-be-one",
+      "value": 1.339286,
+      "threshold": 0,
+      "confidence": "low",
+      "state": "open",
+      "first_seen": "2026-12-28T15:48:29.784Z",
+      "last_seen": "2026-12-28T15:48:29.784Z",
+      "boundaries": [
+        "src",
+        "tests"
+      ]
+    }
+  ]
 }

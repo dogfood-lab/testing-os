@@ -41,17 +41,17 @@
         "coChangesOnly": [],
         "collapsed": false,
         "confidence": "low",
-        "importsAndCoChanges": [
+        "importsAndCoChanges": [],
+        "importsOnly": [
           "scripts"
-        ],
-        "importsOnly": []
+        ]
       },
-      "cohesion": 0,
+      "cohesion": null,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "bin",
-      "qualifyingSourceCommits": 8,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     },
     {
@@ -88,20 +88,18 @@
     },
     {
       "breakage": {
-        "coChangesOnly": [
-          "bin"
-        ],
+        "coChangesOnly": [],
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": 0,
+      "cohesion": null,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 6,
+      "qualifyingSourceCommits": 4,
       "rebaseline": null
     },
     {
@@ -140,8 +138,8 @@
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 7,
-        "lines": 131,
+        "commits": 6,
+        "lines": 123,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -155,7 +153,7 @@
         "path": ".gitignore"
       },
       {
-        "commits": 37,
+        "commits": 35,
         "lines": 238,
         "path": "CHANGELOG.md"
       },
@@ -170,58 +168,58 @@
         "path": "LICENSE"
       },
       {
-        "commits": 9,
-        "lines": 177,
+        "commits": 6,
+        "lines": 175,
         "path": "PROTOCOL.md"
       },
       {
-        "commits": 19,
-        "lines": 230,
+        "commits": 17,
+        "lines": 222,
         "path": "README.es.md"
       },
       {
-        "commits": 17,
-        "lines": 280,
+        "commits": 15,
+        "lines": 232,
         "path": "README.fr.md"
       },
       {
-        "commits": 17,
-        "lines": 234,
+        "commits": 15,
+        "lines": 226,
         "path": "README.hi.md"
       },
       {
-        "commits": 19,
-        "lines": 310,
+        "commits": 17,
+        "lines": 240,
         "path": "README.it.md"
       },
       {
-        "commits": 17,
-        "lines": 306,
+        "commits": 15,
+        "lines": 232,
         "path": "README.ja.md"
       },
       {
-        "commits": 18,
-        "lines": 219,
+        "commits": 15,
+        "lines": 209,
         "path": "README.md"
       },
       {
-        "commits": 19,
-        "lines": 234,
+        "commits": 17,
+        "lines": 226,
         "path": "README.pt-BR.md"
       },
       {
-        "commits": 17,
-        "lines": 234,
+        "commits": 15,
+        "lines": 226,
         "path": "README.zh.md"
       },
       {
-        "commits": 7,
-        "lines": 76,
+        "commits": 6,
+        "lines": 72,
         "path": "SECURITY.md"
       },
       {
-        "commits": 4,
-        "lines": 78,
+        "commits": 3,
+        "lines": 76,
         "path": "SHIP_GATE.md"
       },
       {
@@ -255,8 +253,8 @@
         "path": "atlas/structure.json"
       },
       {
-        "commits": 23,
-        "lines": 2111,
+        "commits": 19,
+        "lines": 2063,
         "path": "bin/study-swarm.mjs"
       },
       {
@@ -265,8 +263,8 @@
         "path": "examples/study-swarm-canon-rollback.dispatch.md"
       },
       {
-        "commits": 9,
-        "lines": 154,
+        "commits": 8,
+        "lines": 150,
         "path": "examples/study-swarm-canon-rollback.lock.json"
       },
       {
@@ -275,18 +273,18 @@
         "path": "examples/study-swarm-canon-rollback.orchestration.json"
       },
       {
-        "commits": 7,
+        "commits": 6,
         "lines": 45,
         "path": "examples/study-swarm-ci.yml"
       },
       {
-        "commits": 11,
-        "lines": 205,
+        "commits": 10,
+        "lines": 199,
         "path": "examples/study-swarm-lock.dispatch.md"
       },
       {
-        "commits": 15,
-        "lines": 156,
+        "commits": 12,
+        "lines": 140,
         "path": "examples/study-swarm-lock.lock.json"
       },
       {
@@ -310,12 +308,12 @@
         "path": "package-lock.json"
       },
       {
-        "commits": 7,
-        "lines": 69,
+        "commits": 5,
+        "lines": 65,
         "path": "package.json"
       },
       {
-        "commits": 18,
+        "commits": 14,
         "lines": 987,
         "path": "scripts/smoke.mjs"
       },
@@ -360,7 +358,7 @@
         "path": "site/src/content/docs/handbook/research-grounding.md"
       },
       {
-        "commits": 11,
+        "commits": 9,
         "lines": 169,
         "path": "site/src/content/docs/handbook/running-it.md"
       },
@@ -415,7 +413,7 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-21T14:31:32.356Z",
+  "generatedAt": "2026-12-28T15:48:55.692Z",
   "generatedFrom": {
     "commit": "8e7f935efc54729417136335e79e9c7c5f269a5b"
   },
@@ -574,13 +572,6 @@
       "either": 6,
       "shared": 5,
       "strength": 0.833333
-    },
-    {
-      "a": "bin/study-swarm.mjs",
-      "b": "scripts/smoke.mjs",
-      "either": 8,
-      "shared": 6,
-      "strength": 0.75
     }
   ],
   "parameters": {
@@ -597,7 +588,7 @@
     "inScopeFiles": 57,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 23,
+    "qualifyingCommits": 21,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,

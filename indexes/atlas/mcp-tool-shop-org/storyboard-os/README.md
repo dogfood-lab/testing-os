@@ -1,6 +1,6 @@
 # storyboard-os: how it works
 
-Mapped at 2026-12-21 from commit d0e74ee by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit d0e74ee by Atlas 1.29.0.
 
 ## What this is
 

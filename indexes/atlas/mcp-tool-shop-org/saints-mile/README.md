@@ -1,10 +1,10 @@
 # saints-mile: how it works
 
-Mapped at 2026-12-21 from commit 7b1b934 by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit d5bd15a by Atlas 1.29.0.
 
 ## What this is
 
-7 parts, mostly Rust (111 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1), PowerShell (1) and shell (1). Work enters through 6 doors; CI, Release Binaries and fuzz_target_1 each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to crates.io. It deploys a site to GitHub Pages. People run saints-mile. fuzz_target_1 is a command built from fuzz (nothing ships it).
+7 parts, mostly Rust (111 files), Astro (4), JavaScript (3), CSS (2), TypeScript (2), PowerShell (1) and shell (1). Work enters through 6 doors; CI, Release Binaries and fuzz_target_1 each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to crates.io. It deploys a site to GitHub Pages. People run saints-mile. fuzz_target_1 is a command built from fuzz (nothing ships it).
 
 ## What changed since 2026-12-08 (caf565c)
 
@@ -13,7 +13,7 @@ Mapped at 2026-12-21 from commit 7b1b934 by Atlas 1.29.0.
 - In src/ui/screens/scene.rs, `render_end_scene` lost a step, `render_dialogue`.
 - In src/ui/screens/scene.rs, `render_scene` gained a step, `render_dialogue`, before `render_choice_menu`.
 - And 1 more change to the order of work.
-- 5 files changed content, across 2 parts.
+- 4 files added and 13 changed content, across 3 parts.
 
 ## What comes in
 

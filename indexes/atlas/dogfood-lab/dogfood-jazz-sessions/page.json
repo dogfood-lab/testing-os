@@ -42,21 +42,36 @@
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-17; 4 files changed content.",
+        "sentence": "Nothing structural changed since 2026-12-28; 4 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "5ec4b6cf476f5f80ce2e29fec3bb000dcd513dc9",
-      "generatedAt": "2026-12-17T07:11:30.345Z"
+      "commit": "24f7c489ec2d134da20fdb89770d5fad315b24c9",
+      "generatedAt": "2026-12-28T00:02:59.275Z"
     },
     "unchanged": true
   },
   "changesTogether": [
     {
+      "a": "src/rhythm_dsp/__init__.py",
+      "b": "tests/test_improv_invariants.py",
+      "either": 7,
+      "partLabels": [
+        "src",
+        "tests"
+      ],
+      "parts": [
+        "src",
+        "tests"
+      ],
+      "relation": "b-imports-a",
+      "shared": 5
+    },
+    {
       "a": "src/dogfood_jazz_cli.py",
       "b": "src/rhythm_dsp/__init__.py",
-      "either": 6,
+      "either": 8,
       "partLabels": [
         "src",
         "src"
@@ -66,7 +81,22 @@
         "src"
       ],
       "relation": "inside",
-      "shared": 4
+      "shared": 5
+    },
+    {
+      "a": "src/dogfood_jazz_cli.py",
+      "b": "tests/test_improv_invariants.py",
+      "either": 8,
+      "partLabels": [
+        "src",
+        "tests"
+      ],
+      "parts": [
+        "src",
+        "tests"
+      ],
+      "relation": "b-imports-a",
+      "shared": 5
     }
   ],
   "changesTogetherNote": [
@@ -74,9 +104,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "24f7c489ec2d134da20fdb89770d5fad315b24c9",
+  "commit": "bc00a5078999fca75ba7276ef8a7773c96fc3a79",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly Python (26 files), JavaScript (4), TypeScript (3), CSS (2) and Astro (1). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.",
+  "derived": "9 parts, mostly Python (26 files), JavaScript (4), TypeScript (3), Astro (2) and CSS (2). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.",
   "doors": [
     {
       "checks": [],
@@ -164,7 +194,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "runs": [
@@ -253,7 +283,7 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-21T14:30:53.212Z",
+  "generatedAt": "2026-12-28T15:48:29.784Z",
   "limits": [
     "2 reads use paths built at run time and are not named here.",
     "7 writes and 7 reads go to a path their caller passes, not to this repository.",

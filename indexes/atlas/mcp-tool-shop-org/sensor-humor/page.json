@@ -62,7 +62,7 @@
     {
       "a": "src/tools/heckle.ts",
       "b": "src/tools/roast.ts",
-      "either": 8,
+      "either": 6,
       "partLabels": [
         "src",
         "src"
@@ -72,11 +72,41 @@
         "src"
       ],
       "relation": "inside",
-      "shared": 7
+      "shared": 6
     },
     {
       "a": "src/tools/heckle.ts",
       "b": "src/types.ts",
+      "either": 6,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 5
+    },
+    {
+      "a": "src/tools/roast.ts",
+      "b": "src/types.ts",
+      "either": 6,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 5
+    },
+    {
+      "a": "src/tools/comic_timing.ts",
+      "b": "src/tools/heckle.ts",
       "either": 7,
       "partLabels": [
         "src",
@@ -87,41 +117,11 @@
         "src"
       ],
       "relation": "inside",
-      "shared": 6
+      "shared": 5
     },
     {
-      "a": "src/tools/catchphrase.ts",
+      "a": "src/tools/comic_timing.ts",
       "b": "src/tools/roast.ts",
-      "either": 8,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 6
-    },
-    {
-      "a": "src/tools/roast.ts",
-      "b": "src/types.ts",
-      "either": 8,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 6
-    },
-    {
-      "a": "src/ollama.ts",
-      "b": "src/tools/catchphrase.ts",
       "either": 7,
       "partLabels": [
         "src",
@@ -136,11 +136,10 @@
     }
   ],
   "changesTogetherNote": [
-    "1 file changed together with its own test, as expected.",
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
     "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
-  "changesTogetherWithTests": 1,
+  "changesTogetherWithTests": 0,
   "commit": "b25e05038d10e9669c2e5a460df86b4de3468175",
   "defaultBranch": "main",
   "derived": "8 parts, mostly TypeScript (104 files), JavaScript (4), CSS (2), Astro (1), Python (1) and shell (1). Work enters through 6 doors; the busiest is Release, which reaches 4 parts. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run sensor-humor. People import @mcptoolshop/sensor-humor.",
@@ -461,7 +460,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-21T14:51:54.253Z",
+  "generatedAt": "2026-12-28T16:07:30.275Z",
   "limits": [
     "1 import could not be resolved: `swarms/mcp-tool-shop-org--sensor-humor/evidence/study-swarm-feature-pass-2026-09/run-gate.mjs` imports `../../../../E:/AI/role-os/src/verify-citations.mjs`, which is not in this repository.",
     "2 writes use paths built at run time and are not named here.",

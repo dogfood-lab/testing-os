@@ -1,6 +1,6 @@
 # rnd-data: how it works
 
-Mapped at 2026-12-21 from commit 49a38c9 by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit 956624b by Atlas 1.29.0.
 
 ## What this is
 
@@ -8,9 +8,9 @@ The raw data behind the studio's research: every run's receipts and outputs, wit
 
 7 parts, in shell (79 files), Python (73 files), CSS (2 files), TypeScript (2 files), Astro (1 file), JavaScript (1 file) and Rust (1 file). Work enters through 5 doors; CI and Release each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to PyPI. It deploys a site to GitHub Pages. People run rnd-data.
 
-## What changed since 2026-12-10 (786f058)
+## What changed since 2026-12-26 (1cc3f3d)
 
-Nothing structural changed since 2026-12-10; 2 files changed content.
+Nothing structural changed since 2026-12-26; no file changed.
 
 ## What comes in
 
@@ -49,7 +49,7 @@ CI writes nothing this map can see.
 
 No two source files changed together often enough to name.
 
-Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
+Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
@@ -82,6 +82,6 @@ Read those in order to follow one pull request end to end.
 - 14 imports could not be resolved: `runs/receipts--colab--rung-prestep-muse-20261019--try5/files/prestep_fit_tokenizer.py` imports `pin_window`, which is no module on its import path and no declared dependency; `runs/receipts--colab--rung-prestep-muse-20261019--try5/files/rung_prestep_muse.py` imports `pin_window`, which is no module on its import path and no declared dependency; `runs/receipts--colab--rung-prestep-muse-20261019/files/derive_allow.py` imports `pin_window`, which is no module on its import path and no declared dependency; and 11 more.
 - 84 writes and 143 reads use paths built at run time and are not named here.
 - 8 writes and 89 reads go to a path their caller passes, not to this repository.
-- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
+- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

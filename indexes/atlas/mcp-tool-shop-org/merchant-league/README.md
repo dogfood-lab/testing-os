@@ -1,6 +1,6 @@
 # merchant-league: how it works
 
-Mapped at 2026-12-21 from commit fb72840 by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit fb72840 by Atlas 1.29.0.
 
 ## What this is
 

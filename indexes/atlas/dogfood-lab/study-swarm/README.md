@@ -1,6 +1,6 @@
 # study-swarm: how it works
 
-Mapped at 2026-12-21 from commit 8e7f935 by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit 8e7f935 by Atlas 1.29.0.
 
 ## What this is
 
@@ -47,9 +47,7 @@ CI writes nothing this map can see.
 
 ## What tends to change together
 
-- **bin/study-swarm.mjs** and **scripts/smoke.mjs** changed together in 6 of 8 commits, though neither part imports the other.
-
-Confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
+No two source files changed together often enough to name.
 
 Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
 

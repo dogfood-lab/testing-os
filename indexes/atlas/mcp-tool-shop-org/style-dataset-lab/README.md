@@ -1,10 +1,10 @@
 # style-dataset-lab: how it works
 
-Mapped at 2026-12-21 from commit e43bcf2 by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit f38f650 by Atlas 1.29.0.
 
 ## What this is
 
-13 parts, mostly JSON data (1793 files); code in JavaScript (249), Python (47), shell (8), Astro (3), CSS (2), HTML (2) and TypeScript (2). Work enters through 5 doors; CI and Publish each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run sdlab.
+13 parts, mostly JSON data (1793 files); code in JavaScript (249), Python (47), shell (8), Astro (5), CSS (2), HTML (2) and TypeScript (2). Work enters through 5 doors; CI and Publish each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run sdlab.
 
 ## What changed since 2026-12-05 (4b53b12)
 
@@ -12,7 +12,7 @@ Mapped at 2026-12-21 from commit e43bcf2 by Atlas 1.29.0.
 - Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.
 - Publish now also runs tests/fuzz/.
 - And 1 more change to a door.
-- 2 files added and 12 changed content, across 4 parts.
+- 5 files added and 27 changed content, across 5 parts.
 
 ## What comes in
 

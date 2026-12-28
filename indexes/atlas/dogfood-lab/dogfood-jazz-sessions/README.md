@@ -1,14 +1,14 @@
 # dogfood-jazz-sessions: how it works
 
-Mapped at 2026-12-21 from commit 24f7c48 by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit bc00a50 by Atlas 1.29.0.
 
 ## What this is
 
-9 parts, mostly Python (26 files), JavaScript (4), TypeScript (3), CSS (2) and Astro (1). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.
+9 parts, mostly Python (26 files), JavaScript (4), TypeScript (3), Astro (2) and CSS (2). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.
 
-## What changed since 2026-12-17 (5ec4b6c)
+## What changed since 2026-12-28 (24f7c48)
 
-Nothing structural changed since 2026-12-17; 4 files changed content.
+Nothing structural changed since 2026-12-28; 4 files changed content.
 
 ## What comes in
 
@@ -44,7 +44,9 @@ CI writes nothing this map can see.
 
 ## What tends to change together
 
-- **src/dogfood_jazz_cli.py** and **src/rhythm_dsp/__init__.py** changed together in 4 of 6 commits, inside the src part.
+- **src/rhythm_dsp/__init__.py** and **tests/test_improv_invariants.py** changed together in 5 of 7 commits, and the tests part imports the src part.
+- **src/dogfood_jazz_cli.py** and **src/rhythm_dsp/__init__.py** changed together in 5 of 8 commits, inside the src part.
+- **src/dogfood_jazz_cli.py** and **tests/test_improv_invariants.py** changed together in 5 of 8 commits, and the tests part imports the src part.
 
 Confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 

@@ -107,85 +107,8 @@
     },
     "unchanged": false
   },
-  "changesTogether": [
-    {
-      "a": "src/models/transactions/mod.rs",
-      "b": "tests/transactions/mod.rs",
-      "either": 7,
-      "partLabels": [
-        "src",
-        "tests"
-      ],
-      "parts": [
-        "src",
-        "tests"
-      ],
-      "relation": "b-imports-a",
-      "shared": 7
-    },
-    {
-      "a": "src/models/ledger/objects/mod.rs",
-      "b": "src/models/requests/account_objects.rs",
-      "either": 5,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 5
-    },
-    {
-      "a": "src/models/ledger/objects/mod.rs",
-      "b": "src/models/transactions/mod.rs",
-      "either": 7,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 5
-    },
-    {
-      "a": "src/models/ledger/objects/mod.rs",
-      "b": "tests/transactions/mod.rs",
-      "either": 7,
-      "partLabels": [
-        "src",
-        "tests"
-      ],
-      "parts": [
-        "src",
-        "tests"
-      ],
-      "relation": "b-imports-a",
-      "shared": 5
-    },
-    {
-      "a": "src/models/requests/account_objects.rs",
-      "b": "src/models/transactions/mod.rs",
-      "either": 7,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 5
-    }
-  ],
+  "changesTogether": [],
   "changesTogetherNote": [
-    "Confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.",
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
@@ -1016,7 +939,7 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-21T14:57:11.927Z",
+  "generatedAt": "2026-12-28T16:12:48.691Z",
   "limits": [
     "97 imports could not be resolved: `examples/std/src/bin/asynch/clients/json_rpc.rs` imports `xrpl::asynch::clients::AsyncJsonRpcClient`; `examples/std/src/bin/asynch/clients/json_rpc.rs` imports `xrpl::asynch::clients::XRPLAsyncClient`; `examples/std/src/bin/asynch/clients/json_rpc.rs` imports `xrpl::models::requests::account_info::AccountInfo`; and 94 more.",
     "2 writes and 3 reads go to a path their caller passes, not to this repository.",

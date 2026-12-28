@@ -1,10 +1,10 @@
 # comfy-headless: how it works
 
-Mapped at 2026-12-21 from commit b6abeed by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit d29efff by Atlas 1.29.0.
 
 ## What this is
 
-9 parts, mostly Python (83 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 6 doors; the busiest is CI, which reaches 3 parts. It publishes to PyPI and a container image. It deploys a site to GitHub Pages. People run comfy-headless.
+9 parts, mostly Python (83 files), Astro (2), CSS (2), TypeScript (2) and JavaScript (1). Work enters through 6 doors; the busiest is CI, which reaches 3 parts. It publishes to PyPI and a container image. It deploys a site to GitHub Pages. People run comfy-headless.
 
 ## What changed since 2026-12-05 (ed4f7be)
 
@@ -13,7 +13,7 @@ Mapped at 2026-12-21 from commit b6abeed by Atlas 1.29.0.
 - Publish now also checks uv.lock.
 - And 2 more changes to doors.
 - pyproject.toml is now read by .github/workflows/publish.yml.
-- 3 files added and 17 changed content, across 5 parts.
+- 5 files added and 26 changed content, across 6 parts.
 
 ## What comes in
 

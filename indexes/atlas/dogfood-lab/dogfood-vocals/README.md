@@ -1,6 +1,6 @@
 # dogfood-vocals: how it works
 
-Mapped at 2026-12-21 from commit 7746eb1 by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit 7746eb1 by Atlas 1.29.0.
 
 ## What this is
 

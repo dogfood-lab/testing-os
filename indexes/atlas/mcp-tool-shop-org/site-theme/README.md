@@ -1,14 +1,18 @@
 # site-theme: how it works
 
-Mapped at 2026-12-21 from commit 3cff362 by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit 5d287e0 by Atlas 1.29.0.
 
 ## What this is
 
-14 parts, in JavaScript (54 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
+14 parts, in JavaScript (56 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
 
 ## What changed since 2026-12-14 (038b568)
 
-Nothing structural changed since 2026-12-14; no file changed.
+- components/CodeCardGrid.astro is now also read by tests/base-layout.test.mjs.
+- components/Hero.astro is now read by tests/base-layout.test.mjs.
+- site/ is now also read by CHANGELOG.md.
+- And 6 more new writers and readers of places.
+- 2 files added and 29 changed content, across 8 parts.
 
 ## What comes in
 

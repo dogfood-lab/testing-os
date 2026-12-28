@@ -1,14 +1,14 @@
 # readouts: how it works
 
-Mapped at 2026-12-21 from commit 8494b8e by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit a496787 by Atlas 1.29.0.
 
 ## What this is
 
 22 parts, mostly Python (173 files), HTML (57), Rust (6), JavaScript (3), CSS (2), PowerShell (2), TypeScript (2) and Astro (1). Work enters through 3 doors; the busiest is verify, which reaches 3 parts. It deploys a site to GitHub Pages.
 
-## What changed since 2026-12-07 (aed6dda)
+## What changed since 2026-12-25 (4530d64)
 
-Nothing structural changed since 2026-12-07; 3 files changed content.
+Nothing structural changed since 2026-12-25; no file changed.
 
 ## What comes in
 
