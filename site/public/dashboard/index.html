@@ -519,14 +519,12 @@ function relAge(t, now) {
 }
 const clock = ts => new Date(ts).toLocaleTimeString([], { hour12: false });
 const cssEsc = s => (window.CSS && CSS.escape) ? CSS.escape(s) : s.replace(/["\\]/g, "\\$&");
-let actionLiveTimer = null;
-function announceAction(msg) {
-  const el = $("#actionLive");
+function announceAction(msg, el = $("#actionLive")) {
   if (!el) return;
-  clearTimeout(actionLiveTimer);
+  clearTimeout(el.announceTimer);
   if (el.textContent === msg) {
     el.textContent = "";
-    actionLiveTimer = setTimeout(() => { el.textContent = msg; }, 30);
+    el.announceTimer = setTimeout(() => { el.textContent = msg; }, 30);
   } else {
     el.textContent = msg;
   }
@@ -1306,14 +1304,15 @@ function modalBodyHtml(r) {
   }
   h += '<section class="badgeblk"><h3>badge</h3><div id="badgeMount"><span class="skel" style="width:120px"></span></div>' +
     '<div class="badgebtns"><button type="button" class="btn" id="copyJson">copy badge-JSON URL</button>' +
-    '<button type="button" class="btn" id="copyMd">copy Markdown</button></div></section>';
+    '<button type="button" class="btn" id="copyMd">copy Markdown</button></div>' +
+    '<p id="copyLive" class="sr" role="status" aria-live="polite" aria-atomic="true"></p></section>';
   return h;
 }
 
 function openModal(key, opener) {
   const dlg = $("#runModal");
   if (!dlg || !dlg.showModal) return;
-  if (dlg.open) return;                                     // v1.0: never swap the content of an open dialog
+  if (dlg.open) return; // Keep the current dialog intact.
   const r = state.rows.find(x => x.key === key);
   if (!r) return;
   modalOpener = opener || null; modalKey = key;
@@ -1348,8 +1347,9 @@ function wireBadge(r) {
     if (!b) return;
     b.addEventListener("click", () => {
       copyText(text).then(ok => {
+        if (!b.isConnected || !$("#runModal").open) return;
         b.textContent = ok ? "copied ✓" : "copy failed";
-        announceAction(ok ? what + " copied to clipboard" : "could not copy " + what);
+        announceAction(ok ? what + " copied to clipboard" : "could not copy " + what, $("#copyLive"));
         setTimeout(() => { if (b.isConnected) b.textContent = label; }, 1400);
       });
     });
