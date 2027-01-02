@@ -281,11 +281,25 @@ describe('async sidecar git reads', () => {
     assert.equal(full.state.scoped, false);
     assert.equal(full.state.uncommitted.has('tools/report.js'), true);
 
-    const changed = await changedFilesAsync(repo, read.snapshot, full.state, ['lib/core.js', 'tools/report.js']);
+    const changed = await changedFilesAsync(repo, read.snapshot, full.state, ['lib/core.js', 'tools/report.js', 'lib', 'tools', 'unrelated']);
     assert.deepEqual(changed, [
       { path: 'lib/core.js', committed: false, uncommitted: true },
       { path: 'tools/report.js', committed: false, uncommitted: true },
+      { path: 'lib', committed: false, uncommitted: true },
+      { path: 'tools', committed: false, uncommitted: true },
     ]);
+
+    // [f20cba36] Linear prefix index scales cleanly for large path/change sets (no quadratic scan).
+    const bigUncommitted = new Map();
+    for (let i = 0; i < 2000; i += 1) bigUncommitted.set(`pkg${i % 40}/dir${i % 10}/file_${i}.js`, 'M');
+    const bigPaths = Array.from({ length: 1500 }, (_, i) => `pkg${i % 40}/dir${i % 10}/missing_${i}.js`);
+    bigPaths.push('pkg0/dir0');
+    const bigState = { ...full.state, committed: new Set(), uncommitted: bigUncommitted };
+    const t0 = performance.now();
+    const bigOut = await changedFilesAsync(repo, read.snapshot, bigState, bigPaths);
+    const elapsedMs = performance.now() - t0;
+    assert.deepEqual(bigOut, [{ path: 'pkg0/dir0', committed: false, uncommitted: true }]);
+    assert.ok(elapsedMs < 250, `expected indexed changedFilesAsync < 250ms, got ${elapsedMs.toFixed(1)}ms`);
   });
 
   it('avoids unscoped git status on explain/failed calls and runs only one git status on atlas_check_change', (t) => {

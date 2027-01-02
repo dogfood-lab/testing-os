@@ -74,6 +74,7 @@ on:
       # scripts/stageA-check-ci-honesty-paths.test.mjs.
       - 'fixtures/**'
       - 'dogfood/**'
+      - 'examples/**'
       # F-41379e68: the retired swarms artifacts (tombstoned wave 6 —
       # manifest-schema.json's RETIRED $comment, templates/'s RETIRED
       # banners) are pinned by the retired-swarm-artifact doc-drift checks,
@@ -123,6 +124,7 @@ on:
       # F-362d4131: runtime fixture/scenario data dirs (see push block above).
       - 'fixtures/**'
       - 'dogfood/**'
+      - 'examples/**'
       # F-41379e68: retired swarms artifacts — tombstone-drift triggers (see
       # push block above).
       - 'swarms/manifest-schema.json'
@@ -135,7 +137,7 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'workflow_dispatch' && format('dispatch-{0}', github.run_id) || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # F-W1-CI-002: declare the minimum the workflow needs explicitly rather than
 # inheriting whatever repo-default GITHUB_TOKEN scope is configured. The CI
