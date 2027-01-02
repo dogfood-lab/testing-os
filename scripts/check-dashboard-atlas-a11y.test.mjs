@@ -6,7 +6,7 @@
  *     across renderTablePanel / renderStrip, and #clearFilters moving focus to #q.
  *   - SC 2.5.8: r="12" (24x24 CSS px) hit circles in stripMarkHtml, 24px
  *     clustering threshold in clusterRuns, and pad >= 14 in renderStrip.
- *   - SC 4.1.3: dedicated #actionLive status region on the dashboard (leaving
+ *   - SC 4.1.3: #copyLive inside the dialog and #actionLive for page filters (leaving
  *     #live for refreshAll) and dedicated #atlasStatus outside <article id="page">
  *     on Atlas (no aria-live on the article itself).
  */
@@ -79,7 +79,7 @@ test('dashboard: focus is preserved across table/strip re-renders and restored t
   assert.match(clearBlock, /\.focus\(/, '#clearFilters handler must move focus to #q');
 });
 
-test('dashboard: dedicated #actionLive status region announces filter and copy updates without colliding with #live', () => {
+test('dashboard: dedicated #actionLive status region announces filter updates without colliding with #live', () => {
   assert.match(
     dashSrc,
     /<p\s+id="actionLive"\s+class="sr"\s+role="status"\s+aria-live="polite"\s+aria-atomic="true"><\/p>/,
@@ -91,11 +91,68 @@ test('dashboard: dedicated #actionLive status region announces filter and copy u
   assert.match(announce, /#actionLive/, 'announceAction must target #actionLive');
   assert.match(announce, /textContent\s*=\s*""/, 'announceAction must clear text before re-setting repeated status messages');
 
-  const wireBadge = extractFunction(dashSrc, 'wireBadge');
-  assert.match(wireBadge, /announceAction\(/, 'wireBadge copy handlers must announce copy status');
-
   const initFn = extractFunction(dashSrc, 'init');
   assert.ok((initFn.match(/announceAction\(/g) || []).length >= 3, 'init must announce #q, #chipsRow, and #clearFilters updates');
+});
+
+test('dashboard: badge copy results stay in the originating open dialog', async () => {
+  const dialog = dashSrc.match(/<dialog id="runModal"[^>]*>[\s\S]*?<\/dialog>/)?.[0] ?? '';
+  assert.match(dialog, /id="mBody"/);
+  assert.match(extractFunction(dashSrc, 'modalBodyHtml'),
+    /<p id="copyLive" class="sr" role="status" aria-live="polite" aria-atomic="true"><\/p>/);
+
+  // Exercise the actual handlers without loading the dashboard or touching the clipboard.
+  const nodes = {
+    '#runModal': { open: true },
+    '#actionLive': { textContent: 'page filters' },
+    '#live': { textContent: 'refresh' },
+    '#badgeMount': {},
+  };
+  const timers = new Set();
+  const pending = [];
+  const wire = new Function('$', 'CONFIG', 'badgeSlug', 'fetch', 'copyText', 'setTimeout', 'clearTimeout',
+    [extractFunction(dashSrc, 'announceAction'), extractFunction(dashSrc, 'wireBadge'), 'return wireBadge;'].join('\n')
+  )(
+    sel => nodes[sel], { base: '', badgeJsonBase: '', shieldsEndpoint: '', links: { dashboard: '' } },
+    () => 'stub', () => new Promise(() => {}), () => new Promise(resolve => pending.push(resolve)),
+    (fn, delay) => { if (delay === 30) timers.add(fn); return fn; }, fn => timers.delete(fn),
+  );
+  function open() {
+    nodes['#runModal'].open = true;
+    nodes['#copyLive'] = { textContent: '' };
+    for (const id of ['#copyJson', '#copyMd']) {
+      if (nodes[id]) nodes[id].isConnected = false;
+      nodes[id] = { isConnected: true, addEventListener(type, handler) { this[type] = handler; } };
+    }
+    wire({ repo: 'example', surface: 'test' });
+  }
+  open();
+  for (const [id, label] of [['#copyJson', 'badge-JSON URL'], ['#copyMd', 'Markdown badge']]) {
+    for (const ok of [true, false]) {
+      nodes[id].click();
+      pending.shift()(ok);
+      await Promise.resolve();
+      assert.equal(nodes['#copyLive'].textContent, ok ? label + ' copied to clipboard' : 'could not copy ' + label);
+    }
+  }
+  nodes['#copyMd'].click();
+  pending.shift()(false);
+  await Promise.resolve();
+  assert.equal(nodes['#copyLive'].textContent, '');
+  assert.equal(timers.size, 1);
+  nodes['#copyJson'].click();
+  nodes['#copyMd'].click();
+  nodes['#runModal'].open = false;
+  pending.shift()(true);
+  await Promise.resolve();
+  assert.equal(nodes['#copyLive'].textContent, '');
+  open();
+  pending.shift()(false);
+  await Promise.resolve();
+  for (const fn of timers) fn();
+  assert.equal(nodes['#copyLive'].textContent, '');
+  assert.equal(nodes['#actionLive'].textContent, 'page filters');
+  assert.equal(nodes['#live'].textContent, 'refresh');
 });
 
 test('atlas: <article id="page"> has no aria-live and status updates route through dedicated #atlasStatus', () => {
