@@ -168,8 +168,15 @@ function loadManifest(path) {
   return json;
 }
 
+class MissingFindingsRollbackError extends Error {
+  constructor() {
+    super('missing findings triggered atomic rollback');
+    this.name = 'MissingFindingsRollbackError';
+  }
+}
+
 async function applyMigration(manifestPath, opts = {}) {
-  const { check = false, dbPath = null } = opts;
+  const { check = false, dbPath = null, allowMissing = false } = opts;
 
   const { openDb } = await import('../packages/dogfood-swarm/db/connection.js');
   const manifest = loadManifest(manifestPath);
@@ -283,8 +290,27 @@ async function applyMigration(manifestPath, opts = {}) {
       }
       result.coordinator_resolved_applied++;
     }
+
+    // 36108a5a: Fail atomically inside the transaction when any manifest
+    // finding ID is absent and --allow-missing was not passed, so no partial
+    // updates are committed to SQLite before exiting non-zero.
+    const missingCount =
+      result.cross_ref_missing_finding.length +
+      result.coordinator_resolved_missing_finding.length;
+    if (!check && !allowMissing && missingCount > 0) {
+      throw new MissingFindingsRollbackError();
+    }
   });
-  tx();
+  try {
+    tx();
+  } catch (err) {
+    if (err instanceof MissingFindingsRollbackError) {
+      result.cross_ref_applied = 0;
+      result.coordinator_resolved_applied = 0;
+    } else {
+      throw err;
+    }
+  }
 
   return result;
 }
@@ -306,7 +332,7 @@ function main() {
     : DEFAULT_MANIFEST;
   const dbPath = args.dbPath ? resolve(process.cwd(), args.dbPath) : null;
 
-  applyMigration(manifestPath, { check: args.check, dbPath })
+  applyMigration(manifestPath, { check: args.check, dbPath, allowMissing: args.allowMissing })
     .then((result) => {
       const verb = args.check ? 'WOULD APPLY' : 'APPLIED';
       console.error(

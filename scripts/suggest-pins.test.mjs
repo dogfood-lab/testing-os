@@ -11,7 +11,7 @@
  */
 import { test, describe } from 'node:test';
 import { strict as assert } from 'node:assert';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { spawnSync, execFileSync } from 'node:child_process';
@@ -164,4 +164,24 @@ test('CLI: --json against a fixture root prints valid JSON with the expected sha
   const parsed = JSON.parse(res.stdout);
   assert.ok(Array.isArray(parsed.suggestions));
   assert.ok(parsed.suggestions.some((s) => s.id === 'F-200000-004'));
+});
+
+test('CLI: --write-report and --root reject missing or flag-prefixed values without creating stray files (355024b9)', async (t) => {
+  const fx = makeFixture(t);
+  const scriptPath = join(process.cwd(), 'scripts', 'suggest-pins.mjs');
+  for (const args of [
+    ['--root', fx.dir, '--write-report', '--help'],
+    ['--root', fx.dir, '--write-report', '--json'],
+    ['--root', fx.dir, '--write-report'],
+    ['--root', '--json'],
+  ]) {
+    const res = spawnSync(process.execPath, [scriptPath, ...args], {
+      cwd: fx.dir,
+      encoding: 'utf-8',
+    });
+    assert.equal(res.status, 2, `Expected exit 2 for args ${JSON.stringify(args)}, got ${res.status}`);
+    assert.match(res.stderr, /requires a path argument/);
+    assert.equal(existsSync(join(fx.dir, '--help')), false, 'must not create stray --help file');
+    assert.equal(existsSync(join(fx.dir, '--json')), false, 'must not create stray --json file');
+  }
 });

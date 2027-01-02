@@ -744,9 +744,31 @@ function previousFrom(repoDir) {
  * fleet.json and the agent index llms.txt are written last, in the weekly
  * job's shapes, with the index linking this server's own paths.
  */
+export const DEFAULT_FLEET_HEAD_CONCURRENCY = 8;
+export const DEFAULT_FLEET_RENDER_CONCURRENCY = 4;
+
+async function mapPool(items, concurrency, worker) {
+  const results = new Array(items.length);
+  if (items.length === 0) return results;
+  let next = 0;
+  const count = Math.max(1, Math.min(Math.floor(concurrency) || 1, items.length));
+  await Promise.all(
+    Array.from({ length: count }, async () => {
+      while (true) {
+        const idx = next++;
+        if (idx >= items.length) return;
+        results[idx] = await worker(items[idx], idx);
+      }
+    }),
+  );
+  return results;
+}
+
 export async function runFleetOnce({
   dataDir, config, run = defaultRun, sleep = (ms) => new Promise((done) => setTimeout(done, ms)),
   now = new Date(), log = (line) => process.stdout.write(`${line}\n`), cli = CLI, budgetMs = REPO_BUDGET_MS, engine = ENGINE,
+  headConcurrency = DEFAULT_FLEET_HEAD_CONCURRENCY,
+  renderConcurrency = DEFAULT_FLEET_RENDER_CONCURRENCY,
 }) {
   const atlasDir = atlasDirOf(dataDir);
   mkdirSync(atlasDir, { recursive: true });
@@ -755,49 +777,79 @@ export async function runFleetOnce({
   mkdirSync(workRoot, { recursive: true });
   const state = stateFrom(readJsonFile(join(atlasDir, 'state.json')));
   const previousFleet = readJsonFile(join(atlasDir, 'fleet.json'));
+  const previousByRepo = new Map(
+    (previousFleet?.repositories ?? [])
+      .filter((row) => row && typeof row.repo === 'string')
+      .map((row) => [row.repo, row]),
+  );
   const listed = new Set();
   const renderedNow = [];
   try {
-    for (const entry of config.repositories) {
-      const head = await resolveEntry(run, entry);
+    // 6a50bfff: Resolve all repository heads concurrently with bounded concurrency
+    // rather than awaiting each git ls-remote / rev-parse serially.
+    const entries = config.repositories ?? [];
+    const resolvedHeads = await mapPool(entries, headConcurrency, (entry) => resolveEntry(run, entry));
+
+    // Decide skips/duplicates/errors in deterministic config order and collect
+    // the subset of changed repositories to render concurrently.
+    const perEntryLogs = new Array(entries.length).fill(null).map(() => []);
+    const renderTasks = [];
+
+    for (let i = 0; i < entries.length; i++) {
+      const entry = entries[i];
+      const head = resolvedHeads[i];
       if (listed.has(head.name)) {
-        log(`failure ${head.name} listed twice in fleet.yml; the second is not mapped`);
+        perEntryLogs[i].push(`failure ${head.name} listed twice in fleet.yml; the second is not mapped`);
         continue;
       }
       listed.add(head.name);
       if (head.error) {
         state.failures[head.name] = { commit: null, at: now.toISOString(), reason: head.error };
-        log(`failure ${head.name} ${head.error}`);
+        perEntryLogs[i].push(`failure ${head.name} ${head.error}`);
         continue;
       }
-      const before = (previousFleet?.repositories ?? []).find((row) => row?.repo === head.name);
+      const before = previousByRepo.get(head.name);
       const skip = skipReason(state.rendered[head.name], head.sha, before, engine);
       if (skip) {
-        log(`skip ${head.name} ${skip}`);
+        perEntryLogs[i].push(`skip ${head.name} ${skip}`);
         continue;
       }
+      renderTasks.push({ index: i, entry, head });
+    }
+
+    const renderResults = await mapPool(renderTasks, renderConcurrency, async (task) => {
+      const { index, entry, head } = task;
       const repoDir = join(atlasDir, ...head.name.split('/'));
       const outRoot = mkdtempSync(join(workRoot, 'out-'));
       const checkout = entry.path
         ? mountedCheckout({ run, sleep, entry, workRoot })
         : persistentCheckout({ run, sleep, entry, branch: head.branch, dir: join(dataDir, 'clones', ...head.name.split('/')) });
+      const repoLog = (line) => perEntryLogs[index].push(line);
       let result;
       try {
         result = await renderOne({
-          run, fullName: head.name, sha: head.sha, now, state, outRoot, log, checkout,
+          run, fullName: head.name, sha: head.sha, now, state, outRoot, log: repoLog, checkout,
           previous: previousFrom(repoDir), cli, propose: true, name: true,
           baseline: existsSync(join(repoDir, 'structure.json')) ? repoDir : null, budgetMs, engine,
         });
       } catch (error) {
         state.failures[head.name] = { commit: head.sha, at: now.toISOString(), reason: redact(error.message || 'map') };
-        log(`failure ${head.name} ${redact(error.message || 'map')}`);
-        continue;
+        repoLog(`failure ${head.name} ${redact(error.message || 'map')}`);
+        return null;
       }
-      if (result.kind !== 'rendered') continue;
+      if (result.kind !== 'rendered') return null;
       mkdirSync(repoDir, { recursive: true });
       cpSync(join(outRoot, ...head.name.split('/')), repoDir, { recursive: true });
-      renderedNow.push(result.entry);
+      return result.entry;
+    });
+
+    for (const entry of renderResults) {
+      if (entry) renderedNow.push(entry);
     }
+    for (const lines of perEntryLogs) {
+      for (const line of lines) log(line);
+    }
+
     for (const bucket of [state.rendered, state.failures]) {
       for (const name of Object.keys(bucket)) if (!listed.has(name)) delete bucket[name];
     }

@@ -638,8 +638,10 @@ export function githubScenarioFetcher(token, repoSlug, commitSha, opts = {}) {
  * @param {object} scenarioFetcher - { fetch(scenarioId), fetchWithReason?(scenarioId) }
  * @returns {Promise<{ scenarios: Map<string, object>, errors: string[], warnings: string[] }>}
  */
+export const LOAD_SCENARIOS_CONCURRENCY = 8;
+
 export async function loadScenarios(submission, scenarioFetcher, options = {}) {
-  const { repoPolicy = null } = options;
+  const { repoPolicy = null, concurrency = LOAD_SCENARIOS_CONCURRENCY } = options;
   const scenarios = new Map();
   const errors = [];
   const warnings = [];
@@ -671,16 +673,19 @@ export async function loadScenarios(submission, scenarioFetcher, options = {}) {
   }
 
   const supportsTypedReason = typeof scenarioFetcher.fetchWithReason === 'function';
-  // F-2750c4e8: id → true once an id has been resolved (success OR typed
+  // F-2750c4e8: id → true once an id has been scheduled (success OR typed
   // failure), so repeats never re-fetch. Faults are uncached: they throw.
   const attempted = new Set();
+  const events = [];
+  const fetchJobs = [];
   let distinctFetches = 0;
 
   for (const sr of results) {
     if (!sr || typeof sr !== 'object' || Array.isArray(sr) || typeof sr.scenario_id !== 'string') {
-      errors.push(
-        'scenario_results entry is not an object with a string scenario_id (reason: malformed_entry)'
-      );
+      events.push({
+        kind: 'error',
+        message: 'scenario_results entry is not an object with a string scenario_id (reason: malformed_entry)',
+      });
       continue;
     }
     const id = sr.scenario_id;
@@ -688,18 +693,64 @@ export async function loadScenarios(submission, scenarioFetcher, options = {}) {
     attempted.add(id);
 
     if (distinctFetches >= MAX_DISTINCT_SCENARIO_FETCHES) {
-      errors.push(
-        `scenario "${id}" not fetched — distinct-scenario fetch cap (${MAX_DISTINCT_SCENARIO_FETCHES}) reached (reason: fetch_cap)`
-      );
+      events.push({
+        kind: 'error',
+        message: `scenario "${id}" not fetched — distinct-scenario fetch cap (${MAX_DISTINCT_SCENARIO_FETCHES}) reached (reason: fetch_cap)`,
+      });
       continue;
     }
     distinctFetches++;
+    const jobIndex = fetchJobs.length;
+    fetchJobs.push({ id, outcome: null });
+    events.push({ kind: 'fetch', jobIndex });
+  }
 
+  // b6daf3a0: Fetch distinct scenario definitions with bounded concurrency
+  // instead of a serial await loop, preserving deterministic output order and
+  // propagating operational fetch faults without masking them.
+  const maxWorkers = Math.max(1, Math.min(Math.floor(concurrency) || LOAD_SCENARIOS_CONCURRENCY, fetchJobs.length || 1));
+  let cursor = 0;
+  let firstFault = null;
+  let firstFaultIndex = Infinity;
+
+  if (fetchJobs.length > 0) {
+    await Promise.all(
+      Array.from({ length: maxWorkers }, async () => {
+        while (true) {
+          if (firstFault !== null) return;
+          const idx = cursor++;
+          if (idx >= fetchJobs.length) return;
+          const job = fetchJobs[idx];
+          try {
+            job.outcome = supportsTypedReason
+              ? await scenarioFetcher.fetchWithReason(job.id)
+              : await scenarioFetcher.fetch(job.id);
+          } catch (err) {
+            if (idx < firstFaultIndex) {
+              firstFaultIndex = idx;
+              firstFault = err;
+            }
+            return;
+          }
+        }
+      }),
+    );
+  }
+
+  if (firstFault !== null) {
+    throw firstFault;
+  }
+
+  for (const ev of events) {
+    if (ev.kind === 'error') {
+      errors.push(ev.message);
+      continue;
+    }
+    const { id, outcome } = fetchJobs[ev.jobIndex];
     if (supportsTypedReason) {
-      const result = await scenarioFetcher.fetchWithReason(id);
-      if (result && result.scenario) {
-        scenarios.set(id, result.scenario);
-      } else if (result && result.reason === 'not_found') {
+      if (outcome && outcome.scenario) {
+        scenarios.set(id, outcome.scenario);
+      } else if (outcome && outcome.reason === 'not_found') {
         if (enforcementMode === 'exempt') {
           // Exempt repo surface: neither reject nor emit required_steps warning.
         } else if (enforcementMode === 'required' && isScenarioRequiredByPolicy(id)) {
@@ -711,13 +762,12 @@ export async function loadScenarios(submission, scenarioFetcher, options = {}) {
           warnings.push(`scenario definition not found for "${id}" — required_steps unenforced`);
         }
       } else {
-        const reason = result && result.reason ? result.reason : 'unknown';
+        const reason = outcome && outcome.reason ? outcome.reason : 'unknown';
         errors.push(`scenario "${id}" could not be loaded from source repo (reason: ${reason})`);
       }
     } else {
-      const definition = await scenarioFetcher.fetch(id);
-      if (definition) {
-        scenarios.set(id, definition);
+      if (outcome) {
+        scenarios.set(id, outcome);
       } else {
         errors.push(`scenario "${id}" could not be loaded from source repo`);
       }

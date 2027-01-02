@@ -401,14 +401,20 @@ function formatSuggestionsHuman(result) {
   return lines.join('\n');
 }
 
-function parseArgs(argv) {
+export function parseArgs(argv) {
   const out = { json: false, root: null, writeReportPath: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--json') out.json = true;
-    else if (a === '--root') out.root = argv[++i] ?? null;
-    else if (a === '--write-report') out.writeReportPath = argv[++i] ?? null;
-    else if (a === '-h' || a === '--help') out.help = true;
+    else if (a === '--root' || a === '--write-report') {
+      const next = argv[i + 1];
+      if (next === undefined || !next.trim() || next.startsWith('-')) {
+        throw new Error(`${a} requires a path argument (got ${next === undefined ? 'missing' : JSON.stringify(next)})`);
+      }
+      i++;
+      if (a === '--root') out.root = next;
+      else out.writeReportPath = next;
+    } else if (a === '-h' || a === '--help') out.help = true;
     else throw new Error(`unknown argument: ${a}`);
   }
   return out;
