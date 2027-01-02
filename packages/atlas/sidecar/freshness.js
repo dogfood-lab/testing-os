@@ -260,6 +260,32 @@ async function hashAtAsync(root, path, attributesPromise, rev, baseReal = null) 
  * @param {string[]} paths
  * @returns {Array<{ path: string, committed: boolean, uncommitted: boolean }>}
  */
+/**
+ * Build a prefix index mapping every exact key and every parent directory
+ * prefix of a key to the matching keys, in O(total depth) time so per-path
+ * queries are O(1) instead of rescanning all keys linearly.
+ */
+function indexByPrefix(keys) {
+  const index = new Map();
+  const add = (prefix, key) => {
+    let bucket = index.get(prefix);
+    if (!bucket) {
+      bucket = [];
+      index.set(prefix, bucket);
+    }
+    bucket.push(key);
+  };
+  for (const key of keys) {
+    add(key, key);
+    let slash = key.indexOf('/');
+    while (slash !== -1) {
+      add(key.slice(0, slash), key);
+      slash = key.indexOf('/', slash + 1);
+    }
+  }
+  return index;
+}
+
 export function changedFiles(root, snapshot, state, paths) {
   const hashes = mapHashes(snapshot.structure);
   let cached = null;
@@ -279,11 +305,12 @@ export function changedFiles(root, snapshot, state, paths) {
     return held.get(key);
   };
   // A directory changed when a file under it did.
-  const under = (keys, path) => [...keys].filter((key) => key === path || key.startsWith(`${path}/`));
+  const uncommittedIndex = indexByPrefix(state.uncommitted.keys());
+  const committedIndex = indexByPrefix(state.committed);
   const out = [];
   for (const path of [...new Set(paths)].filter((item) => !inAtlas(item))) {
-    const dirty = under(state.uncommitted.keys(), path).filter((key) => !heldAt(key, false));
-    const since = under(state.committed, path).filter((key) => !heldAt(key, state.uncommitted.has(key)));
+    const dirty = (uncommittedIndex.get(path) ?? []).filter((key) => !heldAt(key, false));
+    const since = (committedIndex.get(path) ?? []).filter((key) => !heldAt(key, state.uncommitted.has(key)));
     const uncommitted = dirty.length > 0;
     const committed = since.length > 0;
     if (committed || uncommitted) out.push({ path, committed, uncommitted });
@@ -317,12 +344,13 @@ export async function changedFilesAsync(root, snapshot, state, paths) {
     }
     return held.get(key);
   };
-  const under = (keys, path) => [...keys].filter((key) => key === path || key.startsWith(`${path}/`));
+  const uncommittedIndex = indexByPrefix(state.uncommitted.keys());
+  const committedIndex = indexByPrefix(state.committed);
   const uniquePaths = [...new Set(paths)].filter((item) => !inAtlas(item));
   const checks = uniquePaths.map((path) => ({
     path,
-    dirtyKeys: under(state.uncommitted.keys(), path),
-    sinceKeys: under(state.committed, path),
+    dirtyKeys: uncommittedIndex.get(path) ?? [],
+    sinceKeys: committedIndex.get(path) ?? [],
   }));
   const pending = [];
   for (const { dirtyKeys, sinceKeys } of checks) {

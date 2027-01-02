@@ -10,7 +10,7 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions: {}
 
@@ -46,6 +46,10 @@ jobs:
       - name: Install site dependencies
         working-directory: site
         run: npm ci
+
+      - name: Audit site dependencies
+        working-directory: site
+        run: npm audit --audit-level=high
 
       - name: Accent reconciliation gate (D-DOCS-003 / F-e4a24655)
         # scripts/check-accent-color.test.mjs's landing-side half reads

@@ -65,6 +65,7 @@ const REQUIRED_PATHS = [
   // d6-infra-001 above.
   'fixtures/**',
   'dogfood/**',
+  'examples/**',
   // F-41379e68: the wave-6-tombstoned swarms artifacts (manifest-schema.json
   // gained a RETIRED $comment; both templates/ files gained a RETIRED banner
   // — F-f67526e6 / F-ef033db4 / F-bd8b4353's chronic drift offenders). The
