@@ -87,26 +87,67 @@ function trackedPaths(structure) {
   return new Set([...(structure.boundaries ?? []).flatMap((boundary) => (boundary.files ?? []).map((file) => file.path)), ...(structure.unassigned ?? []).map((file) => file.path)]);
 }
 
-// The unextracted ecosystems whose manifests sit at or above a file.
-function unreadEcosystemsAbove(paths, file) {
-  const found = [];
-  for (const ecosystem of UNREAD_ECOSYSTEMS) {
-    let dir = dirOf(file);
-    for (;;) {
-      const names = [...paths].filter((path) => dirOf(path) === dir);
-      const hit = names.some((path) => {
-        const base = path.slice(path.lastIndexOf('/') + 1);
-        return ecosystem.files.includes(base) || (ecosystem.suffixes ?? []).some((suffix) => base.endsWith(suffix));
-      });
-      if (hit) {
-        found.push(ecosystem.name);
-        break;
+// Precompute directory -> Set<ecosystemName> once from the tracked path set in
+// O(|tracked|) so multi-file atlas_reach queries never rescan all tracked files
+// per directory (2ea68d64).
+const UNREAD_FILE_TO_ECOSYSTEMS = new Map();
+for (const ecosystem of UNREAD_ECOSYSTEMS) {
+  for (const file of ecosystem.files) {
+    let list = UNREAD_FILE_TO_ECOSYSTEMS.get(file);
+    if (!list) {
+      list = [];
+      UNREAD_FILE_TO_ECOSYSTEMS.set(file, list);
+    }
+    list.push(ecosystem.name);
+  }
+}
+
+function buildUnreadEcosystemIndex(paths) {
+  const byDir = new Map();
+  const add = (dir, name) => {
+    let set = byDir.get(dir);
+    if (!set) {
+      set = new Set();
+      byDir.set(dir, set);
+    }
+    set.add(name);
+  };
+  for (const path of paths) {
+    const slash = path.lastIndexOf('/');
+    const dir = slash === -1 ? '' : path.slice(0, slash);
+    const base = slash === -1 ? path : path.slice(slash + 1);
+    const exact = UNREAD_FILE_TO_ECOSYSTEMS.get(base);
+    if (exact) {
+      for (const name of exact) add(dir, name);
+    }
+    for (const ecosystem of UNREAD_ECOSYSTEMS) {
+      if (ecosystem.suffixes && ecosystem.suffixes.some((suffix) => base.endsWith(suffix))) {
+        add(dir, ecosystem.name);
       }
-      if (dir === '') break;
-      dir = dirOf(dir);
     }
   }
-  return found;
+  return byDir;
+}
+
+// The unextracted ecosystems whose manifests sit at or above a file.
+function unreadEcosystemsAbove(byDir, cache, file) {
+  if (byDir.size === 0) return [];
+  const startDir = dirOf(file);
+  const cached = cache.get(startDir);
+  if (cached) return cached;
+  const found = new Set();
+  let dir = startDir;
+  for (;;) {
+    const atDir = byDir.get(dir);
+    if (atDir) {
+      for (const name of atDir) found.add(name);
+    }
+    if (dir === '') break;
+    dir = dirOf(dir);
+  }
+  const result = [...found];
+  cache.set(startDir, result);
+  return result;
 }
 
 // The producers a consumer's boundary file names, as it was at the commit
@@ -159,6 +200,8 @@ export function consumersFor({ producer, snapshot, files, workspace }) {
   if (!hasPackageFacts(structure)) return unmarkedProducer(producer, snapshot);
   const published = structure.packagesPublished ?? [];
   const tracked = trackedPaths(structure);
+  const unreadByDir = buildUnreadEcosystemIndex(tracked);
+  const unreadDirCache = new Map();
   const others = workspace.roots.filter((root) => root.key !== producer.key);
 
   // The published packages whose directory holds each file asked about.
@@ -168,7 +211,7 @@ export function consumersFor({ producer, snapshot, files, workspace }) {
   for (const file of files) {
     const holding = published.filter((entry) => contains(dirOf(entry.manifest), file));
     for (const entry of holding) packages.set(entry.manifest, { ...entry, files: [...(packages.get(entry.manifest)?.files ?? []), file] });
-    for (const ecosystem of unreadEcosystemsAbove(tracked, file)) unread.add(ecosystem);
+    for (const ecosystem of unreadEcosystemsAbove(unreadByDir, unreadDirCache, file)) unread.add(ecosystem);
     if (holding.length === 0) inNoPackage.push(file);
   }
 

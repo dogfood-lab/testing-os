@@ -198,4 +198,48 @@ describe('scenario definition 404 routing by enforcement.mode', () => {
     assert.equal(warnings.length, 1);
     assert.match(warnings[0], /required_steps unenforced/);
   });
+
+  it('fetches distinct scenarios concurrently with bounded concurrency while preserving deterministic submission order (b6daf3a0)', async () => {
+    let inFlight = 0;
+    let maxInFlight = 0;
+    const delays = { 'sc-1': 35, 'sc-2': 5, 'sc-3': 25, 'sc-4': 10, 'sc-5': 15 };
+    const fetcher = {
+      async fetchWithReason(id) {
+        inFlight++;
+        if (inFlight > maxInFlight) maxInFlight = inFlight;
+        await new Promise((r) => setTimeout(r, delays[id] ?? 5));
+        inFlight--;
+        if (id === 'sc-1' || id === 'sc-3') {
+          return { scenario: null, reason: 'parse_error' };
+        }
+        if (id === 'sc-2') {
+          return { scenario: null, reason: 'not_found' };
+        }
+        return { scenario: { scenario_id: id, required_steps: [] }, reason: 'ok' };
+      }
+    };
+
+    const { scenarios, errors, warnings } = await loadScenarios(
+      {
+        scenario_results: [
+          { scenario_id: 'sc-1' },
+          { scenario_id: 'sc-2' },
+          { scenario_id: 'sc-3' },
+          { scenario_id: 'sc-4' },
+          { scenario_id: 'sc-5' },
+          { scenario_id: 'sc-4' } // duplicate should be fetched only once
+        ]
+      },
+      fetcher,
+      { concurrency: 3 }
+    );
+
+    assert.ok(maxInFlight >= 2 && maxInFlight <= 3, `expected bounded concurrency 2..3, got ${maxInFlight}`);
+    assert.deepEqual([...scenarios.keys()], ['sc-4', 'sc-5']);
+    assert.equal(errors.length, 2);
+    assert.match(errors[0], /"sc-1"/);
+    assert.match(errors[1], /"sc-3"/);
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0], /"sc-2"/);
+  });
 });

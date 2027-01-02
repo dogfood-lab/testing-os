@@ -646,3 +646,63 @@ test('apply-finding-migration: rejects --db --check, missing --db value, single-
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('apply-finding-migration: rolls back valid updates atomically when another finding_id is missing without --allow-missing (36108a5a)', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'afm-rollback-'));
+  try {
+    const runId = 'swarm-test-rollback-0001';
+    const dbPath = await seedDb(dir, { runId, seedFindingId: 'F-present-01' });
+    const manifestPath = writeRawManifest(dir, {
+      schema: MIGRATION_SCHEMA,
+      run_id: runId,
+      cross_ref_migrations: [
+        {
+          finding_id: 'F-present-01',
+          cross_ref: { file: 'a.js', symbol: 'fn', line: 10 },
+          verified_via_evidence: 'test',
+        },
+        {
+          finding_id: 'F-missing-99',
+          cross_ref: { file: 'b.js', symbol: 'fn2', line: 20 },
+          verified_via_evidence: 'test',
+        },
+      ],
+      coordinator_resolved_migrations: [],
+    });
+
+    // Without --allow-missing: exit 1 AND F-present-01 must remain untouched in SQLite.
+    const failed = runMigration(['--db', dbPath, manifestPath], dir);
+    assert.equal(failed.status, 1, `expected exit 1, got ${failed.status}: ${failed.stderr}`);
+    assert.match(`${failed.stdout}\n${failed.stderr}`, /F-missing-99/);
+
+    const { openDb, closeDb } = await import('../packages/dogfood-swarm/db/connection.js');
+    const dbAfterFail = openDb(dbPath);
+    try {
+      const row = dbAfterFail
+        .prepare('SELECT cross_ref FROM findings WHERE run_id = ? AND finding_id = ?')
+        .get(runId, 'F-present-01');
+      assert.equal(
+        row.cross_ref,
+        null,
+        'valid rows must NOT remain partially committed when missing findings abort the migration',
+      );
+    } finally {
+      closeDb(dbPath);
+    }
+
+    // With --allow-missing: exit 0 AND F-present-01 IS committed.
+    const allowed = runMigration(['--db', dbPath, '--allow-missing', manifestPath], dir);
+    assert.equal(allowed.status, 0, `expected exit 0 with --allow-missing: ${allowed.stderr}`);
+    const dbAfterAllow = openDb(dbPath);
+    try {
+      const row = dbAfterAllow
+        .prepare('SELECT cross_ref FROM findings WHERE run_id = ? AND finding_id = ?')
+        .get(runId, 'F-present-01');
+      assert.ok(row.cross_ref && row.cross_ref.includes('a.js'), 'expected cross_ref committed with --allow-missing');
+    } finally {
+      closeDb(dbPath);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

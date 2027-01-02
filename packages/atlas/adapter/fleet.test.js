@@ -631,3 +631,46 @@ describe('atlas-fleet bin', () => {
     assert.match(help.stdout, /-V,\s*--version/);
   });
 });
+
+describe('fleet concurrency (6a50bfff)', () => {
+  it('resolves heads concurrently and preserves deterministic config order for logs and fleet rows', async () => {
+    const repoA = checkoutOf('doors', 'https://github.com/acme/alpha.git');
+    const repoB = checkoutOf('basic', 'https://github.com/acme/beta.git');
+    const repoC = checkoutOf('doors', 'https://github.com/acme/gamma.git');
+    const dataDir = scratch('atlas-fleet-concurrent-');
+    const config = configFor([
+      `  - path: ${JSON.stringify(repoA)}`,
+      `  - path: ${JSON.stringify(repoB)}`,
+      `  - path: ${JSON.stringify(repoC)}`,
+    ]);
+
+    let headInFlight = 0;
+    let maxHeadInFlight = 0;
+    const run = async (command, args, opts = {}) => {
+      const isHead = command === 'git' && args[0] === 'rev-parse';
+      if (isHead) {
+        headInFlight++;
+        if (headInFlight > maxHeadInFlight) maxHeadInFlight = headInFlight;
+        await new Promise((r) => setTimeout(r, 25));
+      }
+      try {
+        return await defaultRun(command, args, opts);
+      } finally {
+        if (isHead) headInFlight--;
+      }
+    };
+
+    const { logs, fleet } = await once(dataDir, config, { run, headConcurrency: 3, renderConcurrency: 2 });
+    assert.ok(maxHeadInFlight >= 2, `expected concurrent head checks, observed maxInFlight=${maxHeadInFlight}`);
+    assert.deepEqual(logs, [
+      'render acme/alpha',
+      'render acme/beta proposed',
+      'render acme/gamma',
+    ]);
+    assert.deepEqual(fleet.repositories.map((r) => r.repo), [
+      'acme/alpha',
+      'acme/beta',
+      'acme/gamma',
+    ]);
+  });
+});
