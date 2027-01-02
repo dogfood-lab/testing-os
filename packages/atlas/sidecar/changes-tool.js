@@ -1,6 +1,6 @@
 import { countTerms, fileCounts, structuralChanges } from '../adapter/changes.js';
 import { basisOf, byBasis, group } from './answer.js';
-import { git } from './git.js';
+import { git, gitAsync } from './git.js';
 import { cannotSeeFor, cannotSeeSentence } from './limits.js';
 import { formatProblem } from './map.js';
 
@@ -33,12 +33,7 @@ function list(items) {
   return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 }
 
-/** The structure committed at a commit, read with git show; nothing is checked out. */
-function readBase(root, since) {
-  const resolved = git(root, ['rev-parse', '--verify', '--quiet', '--end-of-options', `${since}^{commit}`]);
-  if (!resolved.ok) return { ok: false, details: [`${since} is not a commit in this checkout`] };
-  const commit = String(resolved.stdout).trim();
-  const shown = git(root, ['show', `${commit}:atlas/structure.json`]);
+function parseBase(since, commit, shown) {
   if (!shown.ok) return { ok: false, details: [`${since} (${commit.slice(0, 7)}) has no atlas/structure.json`] };
   let structure;
   try {
@@ -49,6 +44,23 @@ function readBase(root, since) {
   const problem = formatProblem(structure);
   if (problem) return { ok: false, details: [`at ${since} (${commit.slice(0, 7)}), ${problem}`] };
   return { ok: true, commit, structure };
+}
+
+/** The structure committed at a commit, read with git show; nothing is checked out. */
+function readBase(root, since) {
+  const resolved = git(root, ['rev-parse', '--verify', '--quiet', '--end-of-options', `${since}^{commit}`]);
+  if (!resolved.ok) return { ok: false, details: [`${since} is not a commit in this checkout`] };
+  const commit = String(resolved.stdout).trim();
+  const shown = git(root, ['show', `${commit}:atlas/structure.json`]);
+  return parseBase(since, commit, shown);
+}
+
+async function readBaseAsync(root, since) {
+  const resolved = await gitAsync(root, ['rev-parse', '--verify', '--quiet', '--end-of-options', `${since}^{commit}`]);
+  if (!resolved.ok) return { ok: false, details: [`${since} is not a commit in this checkout`] };
+  const commit = String(resolved.stdout).trim();
+  const shown = await gitAsync(root, ['show', `${commit}:atlas/structure.json`]);
+  return parseBase(since, commit, shown);
 }
 
 // A landing item names several writers or readers; each keeps its own basis,
@@ -67,13 +79,7 @@ function landingItems(item, current) {
   return [...byBase.entries()].map(([basis, names]) => ({ item: { sentence: `${shown} is ${also} ${verb} by ${list(names)}.`, subjects: [shown, ...names] }, basis }));
 }
 
-/**
- * @param {object} snapshot the map the sidecar answers from
- * @param {{ root: string }} repo
- * @param {string} since a commit or ref whose committed map is the base
- */
-export function changesAnswer(snapshot, repo, since) {
-  const base = readBase(repo.root, since);
+function buildChangesAnswer(snapshot, repo, since, base) {
   if (!base.ok) return { ok: false, error: { code: 'ATLAS_DIFF_NO_BASE', details: base.details, whatToDo: 'name a commit whose tree holds atlas/structure.json, such as the one before the last map' } };
   const current = snapshot.structure;
   const items = structuralChanges(base.structure, current, { repoPath: repo.root });
@@ -113,4 +119,18 @@ export function changesAnswer(snapshot, repo, since) {
     sentences,
     files: [],
   };
+}
+
+/**
+ * @param {object} snapshot the map the sidecar answers from
+ * @param {{ root: string }} repo
+ * @param {string} since a commit or ref whose committed map is the base
+ */
+export function changesAnswer(snapshot, repo, since) {
+  return buildChangesAnswer(snapshot, repo, since, readBase(repo.root, since));
+}
+
+/** Non-blocking counterpart to changesAnswer(). */
+export async function changesAnswerAsync(snapshot, repo, since) {
+  return buildChangesAnswer(snapshot, repo, since, await readBaseAsync(repo.root, since));
 }

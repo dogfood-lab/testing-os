@@ -1,11 +1,12 @@
 import { fork } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, renameSync, rmSync, statSync } from 'node:fs';
+import { access, lstat, mkdir, readdir, readFile, readlink, realpath, rename, rm, stat } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { isAbsolute, posix, relative, resolve, sep, win32 } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { git, gitAsync, head, inHistory, inHistoryAsync, READ_ONLY_ENV, withoutGitLocation } from './git.js';
-import { readSnapshot } from './map.js';
+import { git, gitAsync, head, headAsync, inHistory, inHistoryAsync, READ_ONLY_ENV, withoutGitLocation } from './git.js';
+import { readSnapshot, readSnapshotAsync } from './map.js';
 
 /**
  * atlas_refresh: the checkout mapped anew with this engine, in the
@@ -51,6 +52,14 @@ function real(path) {
   }
 }
 
+async function realAsync(path) {
+  try {
+    return await realpath(path);
+  } catch {
+    return resolve(path);
+  }
+}
+
 /**
  * What the checkout is, for whether a finished refresh still describes it:
  * HEAD and the bytes of every file that differs from HEAD.
@@ -76,6 +85,37 @@ export function checkoutFingerprint(root) {
         hash.update(`\0link\0${link ? readlinkSync(path) : real(path)}`);
       } else {
         hash.update(readFileSync(path));
+      }
+    } catch {
+      hash.update('\0absent');
+    }
+  }
+  return hash.digest('hex');
+}
+
+/** Non-blocking counterpart to checkoutFingerprint(). */
+export async function checkoutFingerprintAsync(root, { currentHead } = {}) {
+  const [resolvedHead, rootReal, status] = await Promise.all([
+    currentHead !== undefined ? Promise.resolve(currentHead) : headAsync(root),
+    realAsync(root),
+    gitAsync(root, ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--no-renames']),
+  ]);
+  const hash = createHash('sha256').update(resolvedHead ?? '');
+  const entries = String(status.stdout).split('\0').filter((line) => line.length >= 4).sort();
+  for (const entry of entries) {
+    hash.update(`\0${entry}`);
+    const path = resolve(root, entry.slice(3));
+    try {
+      const link = (await lstat(path)).isSymbolicLink();
+      if (link) {
+        hash.update(`\0link\0${await readlink(path)}`);
+      } else {
+        const pathReal = await realAsync(path);
+        if (!inside(pathReal, rootReal)) {
+          hash.update(`\0link\0${pathReal}`);
+        } else {
+          hash.update(await readFile(path));
+        }
       }
     } catch {
       hash.update('\0absent');
@@ -122,6 +162,14 @@ function remove(path) {
   }
 }
 
+async function removeAsync(path) {
+  try {
+    await rm(path, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  } catch {
+    // Left for the next refresh of this repository to remove.
+  }
+}
+
 /**
  * The refreshes of one server process, by repository.
  *
@@ -132,9 +180,14 @@ function remove(path) {
 export function createRefresher({ spawnWorker = forkWorker, env = process.env, now = () => new Date() } = {}) {
   const runs = new Map();
   const finished = new Map();
+  const starting = new Map();
 
   function keyOf(root) {
     return createHash('sha256').update(real(root)).digest('hex').slice(0, 16);
+  }
+
+  async function keyOfAsync(root) {
+    return createHash('sha256').update(await realAsync(root)).digest('hex').slice(0, 16);
   }
 
   function place(root) {
@@ -143,6 +196,15 @@ export function createRefresher({ spawnWorker = forkWorker, env = process.env, n
       return { error: { code: 'ATLAS_SIDECAR_CACHE_INSIDE', details: [`the cache directory ${base} is inside the repository`], whatToDo: 'point LOCALAPPDATA or XDG_CACHE_HOME outside the repository' } };
     }
     return { dir: resolve(base, keyOf(root)) };
+  }
+
+  async function placeAsync(root, key) {
+    const base = cacheRoot(env);
+    const [baseReal, rootReal] = await Promise.all([realAsync(base), realAsync(root)]);
+    if (inside(baseReal, rootReal) || inside(resolve(base), resolve(root))) {
+      return { error: { code: 'ATLAS_SIDECAR_CACHE_INSIDE', details: [`the cache directory ${base} is inside the repository`], whatToDo: 'point LOCALAPPDATA or XDG_CACHE_HOME outside the repository' } };
+    }
+    return { dir: resolve(base, key) };
   }
 
   // The newest finished snapshots of a repository kept, older ones removed,
@@ -175,6 +237,79 @@ export function createRefresher({ spawnWorker = forkWorker, env = process.env, n
       // F-3025a052: strict weak ordering descending by finishedAt, tie-broken deterministically by name.
       .sort((a, b) => (b.finishedAt < a.finishedAt ? -1 : b.finishedAt > a.finishedAt ? 1 : a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
     for (const stale of snapshots.slice(KEPT)) remove(resolve(dir, stale.name));
+  }
+
+  async function pruneAsync(dir) {
+    const entries = (await readdir(dir, { withFileTypes: true })).filter((entry) => entry.isDirectory());
+    const mine = new Set([...runs.values()].filter((run) => run.state === 'running').map((run) => run.out));
+    for (const entry of entries.filter((item) => LEFT_BEHIND.test(item.name))) {
+      const path = resolve(dir, entry.name);
+      if (mine.has(path)) continue;
+      let age = 0;
+      try {
+        age = now().getTime() - (await stat(path)).mtimeMs;
+      } catch {
+        continue;
+      }
+      if (age > LEFT_BEHIND_AGE_MS) await removeAsync(path);
+    }
+    const snapshots = (await Promise.all(
+      entries
+        .filter((entry) => /^[0-9a-f]{40}$/.test(entry.name))
+        .map(async (entry) => {
+          let meta = null;
+          try {
+            meta = JSON.parse(await readFile(resolve(dir, entry.name, 'snapshot.json'), 'utf8'));
+          } catch {
+            meta = null;
+          }
+          return { name: entry.name, finishedAt: meta?.finishedAt ?? '' };
+        }),
+    ))
+      // F-3025a052: strict weak ordering descending by finishedAt, tie-broken deterministically by name.
+      .sort((a, b) => (b.finishedAt < a.finishedAt ? -1 : b.finishedAt > a.finishedAt ? 1 : a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+    for (const stale of snapshots.slice(KEPT)) await removeAsync(resolve(dir, stale.name));
+  }
+
+  function launchWorker(run, asyncSwap) {
+    const child = spawnWorker({ root: run.root, out: run.out, env });
+    run.child = child;
+    let failure = null;
+    let said = '';
+    child.on('message', (message) => {
+      if (message?.progress) run.phase = String(message.progress);
+      if (message?.error) failure = String(message.error);
+    });
+    // The tail of what the worker printed, for a failure it could not report.
+    child.stderr?.on('data', (chunk) => {
+      said = `${said}${chunk}`.slice(-2000);
+    });
+    child.on('exit', (code) => {
+      delete run.child;
+      const finishedAt = now();
+      run.durationMs = finishedAt.getTime() - Date.parse(run.startedAt);
+      if (code !== 0 || failure) {
+        remove(run.out);
+        const last = said.trim().split('\n').pop() ?? '';
+        Object.assign(run, { state: 'failed', finishedAt: finishedAt.toISOString(), error: failure ?? `the map stopped with exit code ${code}${last ? `: ${last}` : ''}` });
+        return;
+      }
+      if (asyncSwap) {
+        run.swapping = swapInAsync(run, finishedAt).catch(async (err) => {
+          await removeAsync(run.out);
+          Object.assign(run, { state: 'failed', finishedAt: finishedAt.toISOString(), error: `the finished map could not be put in place: ${err.message}` });
+        }).finally(() => {
+          delete run.swapping;
+        });
+        return;
+      }
+      try {
+        swapIn(run, finishedAt);
+      } catch (err) {
+        remove(run.out);
+        Object.assign(run, { state: 'failed', finishedAt: finishedAt.toISOString(), error: `the finished map could not be put in place: ${err.message}` });
+      }
+    });
   }
 
   /**
@@ -210,36 +345,55 @@ export function createRefresher({ spawnWorker = forkWorker, env = process.env, n
       lastDurationMs: done?.durationMs ?? null,
     };
     runs.set(key, run);
-    const child = spawnWorker({ root, out, env });
-    run.child = child;
-    let failure = null;
-    let said = '';
-    child.on('message', (message) => {
-      if (message?.progress) run.phase = String(message.progress);
-      if (message?.error) failure = String(message.error);
-    });
-    // The tail of what the worker printed, for a failure it could not report.
-    child.stderr?.on('data', (chunk) => {
-      said = `${said}${chunk}`.slice(-2000);
-    });
-    child.on('exit', (code) => {
-      delete run.child;
-      const finishedAt = now();
-      run.durationMs = finishedAt.getTime() - Date.parse(run.startedAt);
-      if (code !== 0 || failure) {
-        remove(out);
-        const last = said.trim().split('\n').pop() ?? '';
-        Object.assign(run, { state: 'failed', finishedAt: finishedAt.toISOString(), error: failure ?? `the map stopped with exit code ${code}${last ? `: ${last}` : ''}` });
-        return;
-      }
-      try {
-        swapIn(run, finishedAt);
-      } catch (err) {
-        remove(out);
-        Object.assign(run, { state: 'failed', finishedAt: finishedAt.toISOString(), error: `the finished map could not be put in place: ${err.message}` });
-      }
-    });
+    launchWorker(run, false);
     return { run, started: true };
+  }
+
+  /** Non-blocking counterpart to start(), deduplicating concurrent starts per repo. */
+  async function startAsync(root, { currentHead } = {}) {
+    const key = await keyOfAsync(root);
+    if (starting.has(key)) {
+      const result = await starting.get(key);
+      if (result.error) return result;
+      return { run: result.run, started: false };
+    }
+    const work = (async () => {
+      const existing = runs.get(key);
+      if (existing?.swapping) await existing.swapping;
+      const running = runs.get(key);
+      if (running && running.state === 'running') return { run: running, started: false };
+      const commit = currentHead !== undefined ? currentHead : await headAsync(root);
+      const fingerprint = await checkoutFingerprintAsync(root, { currentHead: commit });
+      const done = finished.get(key);
+      if (done && done.fingerprint === fingerprint) return { run: done, started: false };
+      if (running?.state === 'failed' && running.fingerprint === fingerprint) return { run: running, started: false };
+      const where = await placeAsync(root, key);
+      if (where.error) return { error: where.error };
+      if (!commit) return { error: { code: 'ATLAS_SIDECAR_REFRESH_FAILED', details: ['the repository has no commit to map'], whatToDo: 'commit, then refresh' } };
+      await mkdir(where.dir, { recursive: true });
+      const out = resolve(where.dir, `${commit}.${randomBytes(4).toString('hex')}.tmp`);
+      const run = {
+        state: 'running',
+        root,
+        key,
+        head: commit,
+        fingerprint,
+        startedAt: now().toISOString(),
+        phase: 'starting',
+        out,
+        dir: where.dir,
+        lastDurationMs: done?.durationMs ?? null,
+      };
+      runs.set(key, run);
+      launchWorker(run, true);
+      return { run, started: true };
+    })();
+    starting.set(key, work);
+    try {
+      return await work;
+    } finally {
+      if (starting.get(key) === work) starting.delete(key);
+    }
   }
 
   // The finished map replaces the snapshot of its HEAD in one rename; the
@@ -260,6 +414,23 @@ export function createRefresher({ spawnWorker = forkWorker, env = process.env, n
     prune(run.dir);
   }
 
+  async function swapInAsync(run, finishedAt) {
+    const target = resolve(run.dir, run.head);
+    const aside = `${target}.${randomBytes(4).toString('hex')}.old`;
+    const targetExists = await access(target).then(() => true, () => false);
+    if (targetExists) await rename(target, aside);
+    await rename(run.out, target);
+    await removeAsync(aside);
+    const snapshot = await readSnapshotAsync(run.root, target, {
+      id: `refresh:${run.head.slice(0, 12)}:${finishedAt.toISOString()}`,
+      label: `the refresh of ${run.head.slice(0, 7)} at ${finishedAt.toISOString().slice(0, 16).replace('T', ' ')} UTC`,
+    });
+    if (!snapshot.ok) throw new Error(snapshot.error.details.join('; '));
+    Object.assign(run, { state: 'done', finishedAt: finishedAt.toISOString(), snapshotDir: target, snapshot: snapshot.snapshot });
+    finished.set(run.key, run);
+    await pruneAsync(run.dir);
+  }
+
   /**
    * The refreshed snapshot to answer from, when there is one this checkout's
    * history holds and the committed map is not newer than it.
@@ -273,7 +444,10 @@ export function createRefresher({ spawnWorker = forkWorker, env = process.env, n
   }
 
   async function snapshotForAsync(root, committedCommit) {
-    const done = finished.get(keyOf(root));
+    const key = await keyOfAsync(root);
+    const running = runs.get(key);
+    if (running?.swapping) await running.swapping;
+    const done = finished.get(key);
     if (!done?.snapshot) return null;
     if (!(await inHistoryAsync(root, done.head))) return null;
     if (committedCommit && committedCommit !== done.head && !(await gitAsync(root, ['merge-base', '--is-ancestor', committedCommit, done.head])).ok) return null;
@@ -298,8 +472,8 @@ export function createRefresher({ spawnWorker = forkWorker, env = process.env, n
       });
       run.child.kill();
     })));
-    for (const run of stopping) remove(run.out);
+    for (const run of stopping) await removeAsync(run.out);
   }
 
-  return { start, status, snapshotFor, snapshotForAsync, stopAll, cacheDir: (root) => place(root).dir ?? null };
+  return { start, startAsync, status, snapshotFor, snapshotForAsync, stopAll, cacheDir: (root) => place(root).dir ?? null };
 }

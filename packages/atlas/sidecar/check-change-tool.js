@@ -1,15 +1,16 @@
 import { createHash } from 'node:crypto';
-import { posix } from 'node:path';
+import { realpath } from 'node:fs/promises';
+import { posix, resolve } from 'node:path';
 import { findingRemedy, findingSentence } from '../core/door-checks.js';
 import { doorChecksNow } from '../core/doors.js';
 import { isCodePath } from '../core/languages.js';
 import { isOwnTest, isTestFile } from '../core/landings.js';
 import { isTest, testReachOf } from '../adapter/test-reach.js';
-import { escapesRoot, storedBytes, textAttributes } from '../core/text.js';
+import { escapesRoot, escapesRootAsync, storedBytes, textAttributes, textAttributesAsync } from '../core/text.js';
 import { basisOf, byBasis, group } from './answer.js';
-import { mapHashes } from './freshness.js';
+import { mapHashes, scopePathspecs } from './freshness.js';
 import { cannotSeeSentence, doorChecksUnjudged } from './limits.js';
-import { filesAt, git } from './git.js';
+import { filesAt, filesAtAsync, git, gitAsync, headAsync } from './git.js';
 import { importersOf, importsOf, reread, rereadFacts, trackedPlace } from './reread.js';
 
 /**
@@ -88,12 +89,7 @@ export function reshapes(path) {
  * followed), or whose checks name the file. Each
  * finding is carried with its door, sentence and remedy.
  */
-function doorsTouched(root, changed) {
-  const live = changed.filter((entry) => entry.status !== 'unchanged');
-  const workflows = new Set(live.filter((entry) => WORKFLOW.test(entry.path)).map((entry) => entry.path));
-  const manifests = live.filter((entry) => ['package-lock.json', 'package.json'].includes(posix.basename(entry.path))).map((entry) => entry.path);
-  if (workflows.size === 0 && manifests.length === 0) return { doors: [], findings: [] };
-  const listed = git(root, ['ls-files', '-z']);
+function buildDoorsTouched(root, live, workflows, manifests, listed) {
   const tracked = new Set(listed.ok ? String(listed.stdout).split('\0').filter(Boolean) : []);
   for (const entry of live) {
     if (entry.status === 'deleted') tracked.delete(entry.path);
@@ -113,6 +109,22 @@ function doorsTouched(root, changed) {
   return { doors, findings };
 }
 
+function doorsTouched(root, changed) {
+  const live = changed.filter((entry) => entry.status !== 'unchanged');
+  const workflows = new Set(live.filter((entry) => WORKFLOW.test(entry.path)).map((entry) => entry.path));
+  const manifests = live.filter((entry) => ['package-lock.json', 'package.json'].includes(posix.basename(entry.path))).map((entry) => entry.path);
+  if (workflows.size === 0 && manifests.length === 0) return { doors: [], findings: [] };
+  return buildDoorsTouched(root, live, workflows, manifests, git(root, ['ls-files', '-z']));
+}
+
+async function doorsTouchedAsync(root, changed) {
+  const live = changed.filter((entry) => entry.status !== 'unchanged');
+  const workflows = new Set(live.filter((entry) => WORKFLOW.test(entry.path)).map((entry) => entry.path));
+  const manifests = live.filter((entry) => ['package-lock.json', 'package.json'].includes(posix.basename(entry.path))).map((entry) => entry.path);
+  if (workflows.size === 0 && manifests.length === 0) return { doors: [], findings: [] };
+  return buildDoorsTouched(root, live, workflows, manifests, await gitAsync(root, ['ls-files', '-z']));
+}
+
 // Two-letter git status to what happened to the file.
 function statusOf(code) {
   if (code === '??') return 'untracked';
@@ -122,28 +134,16 @@ function statusOf(code) {
   return 'modified';
 }
 
-/**
- * Every file that differs from the map, committed since its commit or not
- * committed yet, with what happened to it; or the files given, classified the
- * same way.
- */
-export function changedAgainstMap(root, snapshot, given = null) {
+function parseDiffStatus(diff) {
   const since = new Map();
-  const diff = git(root, ['diff', '--name-status', '-z', '--no-renames', snapshot.commit, 'HEAD', '--']);
-  if (diff.ok) {
+  if (diff?.ok) {
     const fields = String(diff.stdout).split('\0');
     for (let i = 0; i + 1 < fields.length; i += 2) if (fields[i + 1]) since.set(fields[i + 1], fields[i]);
   }
-  const now = new Map();
-  const status = git(root, ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--no-renames']);
-  if (status.ok) {
-    for (const entry of String(status.stdout).split('\0')) {
-      if (entry.length < 4) continue;
-      const path = entry.slice(3);
-      // F-62920ed2: Git for Windows descends into untracked junctions; skip paths leaving root.
-      if (!escapesRoot(root, path)) now.set(path, entry.slice(0, 2));
-    }
-  }
+  return since;
+}
+
+function classifyChanges(since, now, given) {
   const paths = given ?? [...new Set([...since.keys(), ...now.keys()])].sort();
   const out = [];
   for (const path of paths) {
@@ -157,6 +157,82 @@ export function changedAgainstMap(root, snapshot, given = null) {
     out.push({ path, status, committed, uncommitted });
   }
   return out;
+}
+
+/**
+ * Every file that differs from the map, committed since its commit or not
+ * committed yet, with what happened to it; or the files given, classified the
+ * same way.
+ */
+export function changedAgainstMap(root, snapshot, given = null) {
+  const since = parseDiffStatus(git(root, ['diff', '--name-status', '-z', '--no-renames', snapshot.commit, 'HEAD', '--']));
+  const now = new Map();
+  const status = git(root, ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--no-renames']);
+  if (status.ok) {
+    for (const entry of String(status.stdout).split('\0')) {
+      if (entry.length < 4) continue;
+      const path = entry.slice(3);
+      // F-62920ed2: Git for Windows descends into untracked junctions; skip paths leaving root.
+      if (!escapesRoot(root, path)) now.set(path, entry.slice(0, 2));
+    }
+  }
+  return classifyChanges(since, now, given);
+}
+
+/**
+ * Non-blocking counterpart to changedAgainstMap(). Also returns the reusable
+ * checkout freshness state so callTool never runs a duplicate git status scan.
+ */
+export async function changedAgainstMapAsync(root, snapshot, given = null) {
+  const scoped = scopePathspecs(given, { excludeAtlas: true, keepBoundaryFile: true });
+  if (scoped.empty) {
+    const at = await headAsync(root);
+    return {
+      changed: [],
+      state: { head: at, committed: new Set(), uncommitted: new Map(), scoped: true, coveredPaths: [] },
+    };
+  }
+  const statusArgs = ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--no-renames', ...(scoped.pathspecs ? ['--', ...scoped.pathspecs] : [])];
+  const [at, status] = await Promise.all([
+    headAsync(root),
+    gitAsync(root, statusArgs),
+  ]);
+  const diffArgs = ['diff', '--name-status', '-z', '--no-renames', snapshot.commit, at, '--', ...(scoped.pathspecs ?? [])];
+  const diffPromise = at && at !== snapshot.commit ? gitAsync(root, diffArgs) : Promise.resolve(null);
+  const rawEntries = [];
+  if (status.ok) {
+    for (const entry of String(status.stdout).split('\0')) {
+      if (entry.length < 4) continue;
+      rawEntries.push([entry.slice(3), entry.slice(0, 2)]);
+    }
+  }
+  const nowPromise = (async () => {
+    const now = new Map();
+    if (rawEntries.length === 0) return now;
+    let baseReal;
+    try {
+      baseReal = await realpath(root);
+    } catch {
+      baseReal = resolve(root);
+    }
+    // F-62920ed2: Git for Windows descends into untracked junctions; skip paths leaving root.
+    const escaped = await Promise.all(rawEntries.map(([path]) => escapesRootAsync(root, path, baseReal)));
+    for (let i = 0; i < rawEntries.length; i += 1) {
+      if (!escaped[i]) now.set(rawEntries[i][0], rawEntries[i][1]);
+    }
+    return now;
+  })();
+  const [diff, now] = await Promise.all([diffPromise, nowPromise]);
+  const since = parseDiffStatus(diff);
+  const changed = classifyChanges(since, now, given);
+  const state = {
+    head: at,
+    committed: new Set([...since.keys()].filter((path) => !inAtlas(path))),
+    uncommitted: new Map([...now.entries()].filter(([path]) => !inAtlas(path))),
+    scoped: Boolean(scoped.pathspecs),
+    coveredPaths: scoped.pathspecs ? given.map((path) => (path.endsWith('/') ? path.slice(0, -1) : path)) : null,
+  };
+  return { changed, state };
 }
 
 // A file's bytes hashed as the map hashes them: as git stores the file, by
@@ -229,69 +305,39 @@ function placesOf(snapshot, entries) {
   return out;
 }
 
-/**
- * @param {object} snapshot
- * @param {{ root: string }} repo
- * @param {{ files?: string[] }} args
- */
-export function checkChangeAnswer(snapshot, repo, args) {
-  const ctx = snapshot.ctx;
-  const changed = changedAgainstMap(repo.root, snapshot, args.files ?? null);
-  const question = { files: args.files ?? null, from: args.files ? 'given' : 'checkout' };
-  const listed = changed.map(({ path, status, committed, uncommitted }) => ({ path, status, committed, uncommitted, part: ctx.boundaryOf.get(path) ?? null }));
-
-  // A change the scoped reading cannot settle is named, and nothing else is
-  // answered: a partial answer would be taken for the whole.
+function fullRefreshReasons(changed) {
   const refresh = [];
   for (const entry of changed) {
     if (entry.status === 'unchanged') continue;
     const why = entry.status === 'deleted' ? 'a deleted file' : entry.status === 'unmerged' ? 'a file with unmerged changes' : reshapes(entry.path);
     if (why) refresh.push({ path: entry.path, why });
   }
-  if (refresh.length > 0) {
-    const sentences = [
-      `Atlas: a full refresh is needed to answer for this change: ${refresh.slice(0, 6).map((entry) => `${entry.path} is ${entry.why}`).join('; ')}${refresh.length > 6 ? `; and ${refresh.length - 6} more` : ''}.`,
-      'Atlas: a scoped reading cannot settle how such a change reshapes the rest of the map, so it answers nothing else; atlas_refresh maps the whole checkout.',
-    ];
-    // The one thing it does answer: what the door checks find now on the
-    // doors a changed workflow, lock or package manifest touches, read from
-    // the tree (docs/atlas-production.spec.md, Part 4). This is the moment
-    // before a push.
-    const checked = doorsTouched(repo.root, changed);
-    const facts = checked.findings.length > 0 ? [group('doorFindings', 'declared', checked.findings, { source: 're-read' })] : [];
-    const cannotSee = doorChecksUnjudged(checked.doors).map((entry) => ({ ...entry, source: 're-read' }));
-    for (const finding of checked.findings) sentences.push(`Atlas: finding ${finding.rule} on the tree as it is now, a notice: ${finding.sentence}`);
-    if (checked.doors.length > 0 && checked.findings.length === 0) sentences.push(`Atlas: the door checks find nothing on ${list(checked.doors.map((door) => door.name))} as the tree stands.`);
-    sentences.push(...cannotSee.map((entry) => cannotSeeSentence(entry)));
-    return {
-      ok: true,
-      answer: { question, changed: listed, verdict: { fullRefresh: { needed: true, because: refresh }, regenerate: { needed: true, because: ['a full refresh is needed first'] } }, facts, cannotSee },
-      sentences,
-      files: changed.map((entry) => entry.path),
-    };
-  }
+  return refresh;
+}
 
-  const live = changed.filter((entry) => entry.status !== 'unchanged');
-  const hashes = mapHashes(snapshot.structure);
-  // A file given that neither the map nor the checkout holds names nothing.
-  const missing = changed.filter((entry) => entry.status === 'unchanged' && !hashes.has(entry.path) && !ctx.fileOf.has(entry.path));
-  if (missing.length > 0) {
-    return { ok: false, error: { code: 'ATLAS_EXPLAIN_UNKNOWN_PATH', details: missing.slice(0, 8).map((entry) => `${entry.path} names no file in the map or the checkout`), whatToDo: 'check the paths; give files, not directories' } };
-  }
-  // Every file asked about is followed to its tests and doors; only the
-  // files that differ from the map are read again.
+function fullRefreshResponse(question, listed, changed, refresh, checked, state = null) {
+  const sentences = [
+    `Atlas: a full refresh is needed to answer for this change: ${refresh.slice(0, 6).map((entry) => `${entry.path} is ${entry.why}`).join('; ')}${refresh.length > 6 ? `; and ${refresh.length - 6} more` : ''}.`,
+    'Atlas: a scoped reading cannot settle how such a change reshapes the rest of the map, so it answers nothing else; atlas_refresh maps the whole checkout.',
+  ];
+  const facts = checked.findings.length > 0 ? [group('doorFindings', 'declared', checked.findings, { source: 're-read' })] : [];
+  const cannotSee = doorChecksUnjudged(checked.doors).map((entry) => ({ ...entry, source: 're-read' }));
+  for (const finding of checked.findings) sentences.push(`Atlas: finding ${finding.rule} on the tree as it is now, a notice: ${finding.sentence}`);
+  if (checked.doors.length > 0 && checked.findings.length === 0) sentences.push(`Atlas: the door checks find nothing on ${list(checked.doors.map((door) => door.name))} as the tree stands.`);
+  sentences.push(...cannotSee.map((entry) => cannotSeeSentence(entry)));
+  return {
+    ok: true,
+    answer: { question, changed: listed, verdict: { fullRefresh: { needed: true, because: refresh }, regenerate: { needed: true, because: ['a full refresh is needed first'] } }, facts, cannotSee },
+    sentences,
+    files: changed.map((entry) => entry.path),
+    ...(state ? { state } : {}),
+  };
+}
+
+function finishCheckChange(snapshot, repo, question, listed, changed, live, hashes, nowReadings, needsEarlier, attributes, earlier, state = null) {
+  const ctx = snapshot.ctx;
   const subjects = changed.map((entry) => entry.path);
-  const nowReadings = new Map(reread(snapshot, repo, live.map((entry) => entry.path)).map((reading) => [reading.path, reading]));
-  // As the map read it: the file at the map's commit, when those bytes are the
-  // ones the map recorded; a file the map was made from before it was
-  // committed is compared with what the map recorded.
   const before = new Map();
-  const attributeFiles = [...hashes.keys()].filter((path) => path === '.gitattributes' || path.endsWith('/.gitattributes'));
-  const attributes = live.length > 0 && attributeFiles.length > 0 ? textAttributes(repo.root, [...live.map((entry) => entry.path), ...attributeFiles]) : new Map();
-  // A file whose reading now agrees with what the map recorded of it changed
-  // nothing the map holds, and needs no earlier reading to show it.
-  const needsEarlier = live.filter((entry) => hashes.has(entry.path) && !agreesWithMap(snapshot, nowReadings.get(entry.path)));
-  const earlier = filesAt(repo.root, snapshot.commit, needsEarlier.map((entry) => entry.path));
   for (const [path, bytes] of earlier) {
     if (hashOf(bytes, attributes.get(path)) === hashes.get(path)) before.set(path, bytes);
   }
@@ -511,7 +557,65 @@ export function checkChangeAnswer(snapshot, repo, args) {
     answer: { question, changed: listed, verdict, ...(unresolvedChanges.length > 0 ? { unresolvedChanges } : {}), facts, cannotSee },
     sentences,
     files: changed.map((entry) => entry.path),
+    ...(state ? { state } : {}),
   };
+}
+
+/**
+ * @param {object} snapshot
+ * @param {{ root: string }} repo
+ * @param {{ files?: string[] }} args
+ */
+export function checkChangeAnswer(snapshot, repo, args) {
+  const ctx = snapshot.ctx;
+  const changed = changedAgainstMap(repo.root, snapshot, args.files ?? null);
+  const question = { files: args.files ?? null, from: args.files ? 'given' : 'checkout' };
+  const listed = changed.map(({ path, status, committed, uncommitted }) => ({ path, status, committed, uncommitted, part: ctx.boundaryOf.get(path) ?? null }));
+  const refresh = fullRefreshReasons(changed);
+  if (refresh.length > 0) return fullRefreshResponse(question, listed, changed, refresh, doorsTouched(repo.root, changed));
+  const live = changed.filter((entry) => entry.status !== 'unchanged');
+  const hashes = mapHashes(snapshot.structure);
+  const missing = changed.filter((entry) => entry.status === 'unchanged' && !hashes.has(entry.path) && !ctx.fileOf.has(entry.path));
+  if (missing.length > 0) {
+    return { ok: false, error: { code: 'ATLAS_EXPLAIN_UNKNOWN_PATH', details: missing.slice(0, 8).map((entry) => `${entry.path} names no file in the map or the checkout`), whatToDo: 'check the paths; give files, not directories' } };
+  }
+  const nowReadings = new Map(reread(snapshot, repo, live.map((entry) => entry.path)).map((reading) => [reading.path, reading]));
+  const attributeFiles = [...hashes.keys()].filter((path) => path === '.gitattributes' || path.endsWith('/.gitattributes'));
+  const attributes = live.length > 0 && attributeFiles.length > 0 ? textAttributes(repo.root, [...live.map((entry) => entry.path), ...attributeFiles]) : new Map();
+  const needsEarlier = live.filter((entry) => hashes.has(entry.path) && !agreesWithMap(snapshot, nowReadings.get(entry.path)));
+  const earlier = filesAt(repo.root, snapshot.commit, needsEarlier.map((entry) => entry.path));
+  return finishCheckChange(snapshot, repo, question, listed, changed, live, hashes, nowReadings, needsEarlier, attributes, earlier);
+}
+
+/** Non-blocking counterpart to checkChangeAnswer(), returning reusable checkout state. */
+export async function checkChangeAnswerAsync(snapshot, repo, args) {
+  const ctx = snapshot.ctx;
+  const { changed, state } = await changedAgainstMapAsync(repo.root, snapshot, args.files ?? null);
+  const question = { files: args.files ?? null, from: args.files ? 'given' : 'checkout' };
+  const listed = changed.map(({ path, status, committed, uncommitted }) => ({ path, status, committed, uncommitted, part: ctx.boundaryOf.get(path) ?? null }));
+  const refresh = fullRefreshReasons(changed);
+  if (refresh.length > 0) {
+    const checked = await doorsTouchedAsync(repo.root, changed);
+    return fullRefreshResponse(question, listed, changed, refresh, checked, state);
+  }
+  const live = changed.filter((entry) => entry.status !== 'unchanged');
+  const hashes = mapHashes(snapshot.structure);
+  const missing = changed.filter((entry) => entry.status === 'unchanged' && !hashes.has(entry.path) && !ctx.fileOf.has(entry.path));
+  if (missing.length > 0) {
+    return {
+      ok: false,
+      head: state.head,
+      error: { code: 'ATLAS_EXPLAIN_UNKNOWN_PATH', details: missing.slice(0, 8).map((entry) => `${entry.path} names no file in the map or the checkout`), whatToDo: 'check the paths; give files, not directories' },
+    };
+  }
+  const nowReadings = new Map(reread(snapshot, repo, live.map((entry) => entry.path)).map((reading) => [reading.path, reading]));
+  const attributeFiles = [...hashes.keys()].filter((path) => path === '.gitattributes' || path.endsWith('/.gitattributes'));
+  const needsEarlier = live.filter((entry) => hashes.has(entry.path) && !agreesWithMap(snapshot, nowReadings.get(entry.path)));
+  const [attributes, earlier] = await Promise.all([
+    live.length > 0 && attributeFiles.length > 0 ? textAttributesAsync(repo.root, [...live.map((entry) => entry.path), ...attributeFiles]) : Promise.resolve(new Map()),
+    filesAtAsync(repo.root, snapshot.commit, needsEarlier.map((entry) => entry.path)),
+  ]);
+  return finishCheckChange(snapshot, repo, question, listed, changed, live, hashes, nowReadings, needsEarlier, attributes, earlier, state);
 }
 
 function list(items) {

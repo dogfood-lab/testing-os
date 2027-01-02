@@ -242,14 +242,7 @@ export async function blobAtAsync(root, rev, path) {
   return result.ok ? String(result.stdout).trim() : null;
 }
 
-/**
- * The regular files a commit holds, as `git ls-files` lists a checkout's:
- * symlinks and submodules left out.
- *
- * @returns {string[] | null} null when git cannot list the commit
- */
-export function trackedAt(root, commit) {
-  const result = git(root, ['ls-tree', '-r', '-z', '--full-tree', commit]);
+function parseTrackedTree(result) {
   if (!result.ok) return null;
   const out = [];
   for (const entry of String(result.stdout).split('\0')) {
@@ -259,6 +252,21 @@ export function trackedAt(root, commit) {
     if (type === 'blob' && mode !== '120000') out.push(entry.slice(tab + 1));
   }
   return out;
+}
+
+/**
+ * The regular files a commit holds, as `git ls-files` lists a checkout's:
+ * symlinks and submodules left out.
+ *
+ * @returns {string[] | null} null when git cannot list the commit
+ */
+export function trackedAt(root, commit) {
+  return parseTrackedTree(git(root, ['ls-tree', '-r', '-z', '--full-tree', commit]));
+}
+
+/** Non-blocking counterpart to trackedAt(). */
+export async function trackedAtAsync(root, commit) {
+  return parseTrackedTree(await gitAsync(root, ['ls-tree', '-r', '-z', '--full-tree', commit]));
 }
 
 function parseBatchFiles(bytes, paths) {

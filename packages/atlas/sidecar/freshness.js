@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { escapesRoot, storedBytes, textAttributes } from '../core/text.js';
+import { readFile, realpath } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { escapesRoot, escapesRootAsync, storedBytes, textAttributes, textAttributesAsync } from '../core/text.js';
 import { git, gitAsync, head, headAsync } from './git.js';
 
 /**
@@ -25,6 +26,63 @@ function inAtlas(path) {
 
 // F-62920ed2: escapesRoot now lives in ../core/text.js so freshness, check-change, and core share it.
 
+// Keep Windows CreateProcess command lines well under the 32 KB limit;
+// answers naming more distinct paths than this fall back to an unscoped scan.
+const SCOPED_PATH_LIMIT = 128;
+const SCOPED_CHAR_LIMIT = 8192;
+
+function isCleanRelativePath(path) {
+  if (typeof path !== 'string' || path.length === 0) return false;
+  if (path.startsWith('/') || path.includes('\\') || path.includes('\0')) return false;
+  const parts = path.split('/');
+  return !parts.some((part) => part === '' || part === '.' || part === '..');
+}
+
+/**
+ * Turns a list of repository-relative paths into git `:(literal)` pathspecs,
+ * collapsing child paths covered by an ancestor directory. Returns:
+ * - `{ empty: true, pathspecs: null }` when no paths need scanning,
+ * - `{ empty: false, pathspecs: string[] }` when safe to pass after `--`,
+ * - `{ empty: false, pathspecs: null }` when caller should fall back to unscoped.
+ *
+ * @param {string[] | null | undefined} paths
+ * @param {{ excludeAtlas?: boolean, keepBoundaryFile?: boolean }} [options]
+ */
+export function scopePathspecs(paths, { excludeAtlas = true, keepBoundaryFile = false } = {}) {
+  if (paths == null) return { empty: false, pathspecs: null };
+  const normalized = [];
+  for (const raw of paths) {
+    if (typeof raw !== 'string') return { empty: false, pathspecs: null };
+    const clean = raw.endsWith('/') ? raw.slice(0, -1) : raw;
+    if (clean === '') continue;
+    if (excludeAtlas && inAtlas(clean) && !(keepBoundaryFile && clean === 'atlas/boundaries.yaml')) continue;
+    if (!isCleanRelativePath(clean)) return { empty: false, pathspecs: null };
+    normalized.push(clean);
+  }
+  if (normalized.length === 0) return { empty: true, pathspecs: null };
+  const sorted = [...new Set(normalized)].sort();
+  const kept = [];
+  const keptSet = new Set();
+  let chars = 0;
+  for (const path of sorted) {
+    let covered = false;
+    for (let slash = path.indexOf('/'); slash !== -1; slash = path.indexOf('/', slash + 1)) {
+      if (keptSet.has(path.slice(0, slash))) {
+        covered = true;
+        break;
+      }
+    }
+    if (covered) continue;
+    kept.push(path);
+    keptSet.add(path);
+    chars += path.length + 12;
+    if (kept.length > SCOPED_PATH_LIMIT || chars > SCOPED_CHAR_LIMIT) {
+      return { empty: false, pathspecs: null };
+    }
+  }
+  return { empty: false, pathspecs: kept.map((path) => `:(literal)${path}`) };
+}
+
 function parseDiffPaths(diff) {
   const committed = new Set();
   if (diff?.ok) for (const path of String(diff.stdout).split('\0')) if (path && !inAtlas(path)) committed.add(path);
@@ -43,6 +101,29 @@ function parseStatusPaths(root, status) {
   return uncommitted;
 }
 
+async function parseStatusPathsAsync(root, status) {
+  const uncommitted = new Map();
+  if (!status?.ok) return uncommitted;
+  const entries = [];
+  for (const entry of String(status.stdout).split('\0')) {
+    if (entry.length < 4) continue;
+    const path = entry.slice(3);
+    if (!inAtlas(path)) entries.push([path, entry.slice(0, 2)]);
+  }
+  if (entries.length === 0) return uncommitted;
+  let baseReal;
+  try {
+    baseReal = await realpath(root);
+  } catch {
+    baseReal = resolve(root);
+  }
+  const escaped = await Promise.all(entries.map(([path]) => escapesRootAsync(root, path, baseReal)));
+  for (let i = 0; i < entries.length; i += 1) {
+    if (!escaped[i]) uncommitted.set(entries[i][0], entries[i][1]);
+  }
+  return uncommitted;
+}
+
 /**
  * @param {string} root
  * @param {string} commit the commit the map was made from
@@ -56,14 +137,26 @@ export function checkoutState(root, commit) {
   return { head: at, committed, uncommitted };
 }
 
-/** Non-blocking counterpart to checkoutState(), running head and status in parallel. */
-export async function checkoutStateAsync(root, commit) {
+/**
+ * Non-blocking counterpart to checkoutState(), running head and status in
+ * parallel. When `paths` is given, scopes git status and git diff to those
+ * paths (skipping both commands entirely when no non-atlas paths remain).
+ */
+export async function checkoutStateAsync(root, commit, { paths = null } = {}) {
+  const scoped = scopePathspecs(paths, { excludeAtlas: true });
+  if (scoped.empty) {
+    return { head: await headAsync(root), committed: new Set(), uncommitted: new Map() };
+  }
+  const statusArgs = ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--no-renames', ...(scoped.pathspecs ? ['--', ...scoped.pathspecs] : [])];
   const [at, status] = await Promise.all([
     headAsync(root),
-    gitAsync(root, ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--no-renames']),
+    gitAsync(root, statusArgs),
   ]);
-  const committed = at && at !== commit ? parseDiffPaths(await gitAsync(root, ['diff', '--name-only', '-z', '--no-renames', commit, at, '--'])) : new Set();
-  const uncommitted = parseStatusPaths(root, status);
+  const diffArgs = ['diff', '--name-only', '-z', '--no-renames', commit, at, '--', ...(scoped.pathspecs ?? [])];
+  const [committed, uncommitted] = await Promise.all([
+    at && at !== commit ? gitAsync(root, diffArgs).then(parseDiffPaths) : Promise.resolve(new Set()),
+    parseStatusPathsAsync(root, status),
+  ]);
   return { head: at, committed, uncommitted };
 }
 
@@ -81,11 +174,16 @@ export function stateAt(root, commit, at) {
   return { head: head(root), committed, uncommitted: new Map(), at };
 }
 
-/** Non-blocking counterpart to stateAt(). */
-export async function stateAtAsync(root, commit, at) {
+/** Non-blocking counterpart to stateAt(), optionally scoped to `paths`. */
+export async function stateAtAsync(root, commit, at, { paths = null } = {}) {
+  const scoped = scopePathspecs(paths, { excludeAtlas: true });
+  if (scoped.empty || at === commit) {
+    return { head: await headAsync(root), committed: new Set(), uncommitted: new Map(), at };
+  }
+  const diffArgs = ['diff', '--name-only', '-z', '--no-renames', commit, at, '--', ...(scoped.pathspecs ?? [])];
   const [currentHead, diff] = await Promise.all([
     headAsync(root),
-    at !== commit ? gitAsync(root, ['diff', '--name-only', '-z', '--no-renames', commit, at, '--']) : Promise.resolve(null),
+    gitAsync(root, diffArgs),
   ]);
   return { head: currentHead, committed: parseDiffPaths(diff), uncommitted: new Map(), at };
 }
@@ -111,6 +209,16 @@ function readWorkingTreeBytes(root, path) {
   return null;
 }
 
+async function readWorkingTreeBytesAsync(root, path, baseReal = null) {
+  // F-90613bd2: never follow a symlink or junction outside the repository root.
+  if (await escapesRootAsync(root, path, baseReal)) return null;
+  try {
+    return await readFile(join(root, path));
+  } catch {
+    return null;
+  }
+}
+
 function digestStored(bytes, path, attributes) {
   return bytes == null ? null : createHash('sha256').update(storedBytes(bytes, attributes.get(path))).digest('hex');
 }
@@ -131,15 +239,15 @@ function hashAt(root, path, attributes, rev) {
   return digestStored(bytes, path, attributes);
 }
 
-async function hashAtAsync(root, path, attributes, rev) {
+async function hashAtAsync(root, path, attributesPromise, rev, baseReal = null) {
   let bytes = null;
   if (rev) {
     const shown = await gitAsync(root, ['show', `${rev}:${path}`], { encoding: 'buffer' });
     if (shown.ok) bytes = shown.stdout;
   } else {
-    bytes = readWorkingTreeBytes(root, path);
+    bytes = await readWorkingTreeBytesAsync(root, path, baseReal);
   }
-  return digestStored(bytes, path, attributes);
+  return digestStored(bytes, path, await attributesPromise);
 }
 
 /**
@@ -187,9 +295,14 @@ export function changedFiles(root, snapshot, state, paths) {
 export async function changedFilesAsync(root, snapshot, state, paths) {
   const hashes = mapHashes(snapshot.structure);
   let cached = null;
-  const attributes = () => {
-    cached ??= textAttributes(root, [...hashes.keys()].filter((path) => path === '.gitattributes' || path.endsWith('/.gitattributes') || state.committed.has(path) || state.uncommitted.has(path)));
+  const attributesAsync = () => {
+    cached ??= textAttributesAsync(root, [...hashes.keys()].filter((path) => path === '.gitattributes' || path.endsWith('/.gitattributes') || state.committed.has(path) || state.uncommitted.has(path)));
     return cached;
+  };
+  let baseRealPromise = null;
+  const getBaseReal = () => {
+    baseRealPromise ??= realpath(root).catch(() => resolve(root));
+    return baseRealPromise;
   };
   const held = new Map();
   const heldAtAsync = (path, fromHead) => {
@@ -198,7 +311,9 @@ export async function changedFilesAsync(root, snapshot, state, paths) {
     if (!held.has(key)) {
       held.set(key, !hashes.has(path)
         ? Promise.resolve(false)
-        : hashAtAsync(root, path, attributes(), rev).then((digest) => digest === hashes.get(path)));
+        : (rev ? Promise.resolve(null) : getBaseReal())
+          .then((baseReal) => hashAtAsync(root, path, attributesAsync(), rev, baseReal))
+          .then((digest) => digest === hashes.get(path)));
     }
     return held.get(key);
   };
