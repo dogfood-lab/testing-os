@@ -2,7 +2,7 @@ import { rereadFiles } from '../core/index.js';
 import { loadsManifest } from '../core/languages.js';
 import { unresolvedEntry } from '../adapter/artifact.js';
 import { basisOf, byBasis, group } from './answer.js';
-import { filesAt, trackedAt } from './git.js';
+import { filesAt, filesAtAsync, trackedAt, trackedAtAsync } from './git.js';
 
 /**
  * A scoped re-read of files that changed after the map, as answers show it:
@@ -88,11 +88,35 @@ export function reread(snapshot, repo, paths, { content = null, at = null } = {}
   return rereadFiles({ repoPath: repo.root, boundaries, paths, content, tree: at ? treeAt(repo.root, at) : null, doors: mapDoors(snapshot), callersOf: (path) => importers.get(path) ?? [] });
 }
 
+/** Non-blocking counterpart to reread() when reading files at a commit (`at`). */
+export async function rereadAsync(snapshot, repo, paths, { content = null, at = null } = {}) {
+  const boundaries = snapshot.structure.boundaries.map((boundary) => ({ name: boundary.name, globs: boundary.globs, role: boundary.role }));
+  const importers = importersOf(snapshot);
+  const tree = at ? await treeAtAsync(repo.root, at, paths) : null;
+  return rereadFiles({ repoPath: repo.root, boundaries, paths, content, tree, doors: mapDoors(snapshot), callersOf: (path) => importers.get(path) ?? [] });
+}
+
 // The files of a commit as the re-read reads a tree: the list once, and the
 // bytes of each file when it is first asked for.
 function treeAt(root, commit) {
   const files = trackedAt(root, commit) ?? [];
   const read = new Map();
+  return {
+    files,
+    bytes: (path) => {
+      if (!read.has(path)) read.set(path, filesAt(root, commit, [path]).get(path) ?? null);
+      return read.get(path);
+    },
+  };
+}
+
+async function treeAtAsync(root, commit, preloadPaths = []) {
+  const [files, preloaded] = await Promise.all([
+    trackedAtAsync(root, commit).then((list) => list ?? []),
+    preloadPaths.length > 0 ? filesAtAsync(root, commit, preloadPaths) : Promise.resolve(new Map()),
+  ]);
+  const read = new Map();
+  for (const path of preloadPaths) read.set(path, preloaded.get(path) ?? null);
   return {
     files,
     bytes: (path) => {

@@ -1,19 +1,19 @@
 import { createHash } from 'node:crypto';
-import { existsSync } from 'node:fs';
+import { access } from 'node:fs/promises';
 import { join } from 'node:path';
 import { answered, CANNOT_SEE_SCHEMA, cutMarks, FACT_GROUP_SCHEMA, failed, freshnessSentences, group, provenance, PROVENANCE_SCHEMA } from './answer.js';
-import { changesAnswer } from './changes-tool.js';
-import { checkChangeAnswer } from './check-change-tool.js';
+import { changesAnswerAsync } from './changes-tool.js';
+import { checkChangeAnswerAsync } from './check-change-tool.js';
 import { explainAnswer } from './explain-tool.js';
 import { asName, unplainNames } from './data.js';
 import { changedFilesAsync, checkoutStateAsync, mapHashes, stateAtAsync } from './freshness.js';
 import { blobAtAsync, distanceFromHeadAsync, headAsync, inHistoryAsync, REF_PATTERN } from './git.js';
-import { newerUpstream, noMapAdviceAsync, readCommittedMap, readCommittedMapAsync, readExportedMap, readSnapshotAtAsync, upstreamMapAsync } from './map.js';
+import { newerUpstream, noMapAdviceAsync, readCommittedMapAsync, readExportedMap, readSnapshotAtAsync, upstreamMapAsync } from './map.js';
 import { overviewAnswer } from './overview-tool.js';
 import { reachAnswer } from './reach-tool.js';
 import { createRefresher } from './refresh.js';
-import { refreshAnswer, REFRESH_ANSWER } from './refresh-tool.js';
-import { reread, rereadFacts } from './reread.js';
+import { refreshAnswerAsync, REFRESH_ANSWER } from './refresh-tool.js';
+import { rereadAsync, rereadFacts } from './reread.js';
 import { chooseRoot, fixRoots } from './roots.js';
 import { outputSchema, problems } from './schema.js';
 import { SIZE_NOTE, SIZE_PROPERTIES, sizeAnswer } from './size.js';
@@ -263,7 +263,7 @@ const DEFINED = [
       properties: { since: { type: 'string' } },
       required: ['since'],
     }, { base: { type: 'object', properties: { commit: { type: 'string' } }, required: ['commit'] } })),
-    answer: (snapshot, repo, args) => changesAnswer(snapshot, repo, args.since),
+    answer: (snapshot, repo, args) => changesAnswerAsync(snapshot, repo, args.since),
   },
   {
     name: 'atlas_check_change',
@@ -328,7 +328,7 @@ const DEFINED = [
     rereadsItself: true,
     // It compares the working tree with the map, whatever map answers.
     readsTree: true,
-    answer: (snapshot, repo, args) => checkChangeAnswer(snapshot, repo, args),
+    answer: (snapshot, repo, args) => checkChangeAnswerAsync(snapshot, repo, args),
   },
   {
     name: 'atlas_refresh',
@@ -402,13 +402,6 @@ export function createTools({ refresher = createRefresher() } = {}) {
    * this checkout that its history holds and the committed map does not
    * postdate, else the committed map.
    */
-  function snapshotFor(repo) {
-    const committed = readCommittedMap(repo.root);
-    const refreshed = refresher.snapshotFor(repo.root, committed.ok ? committed.snapshot.commit : null);
-    if (refreshed) return { ok: true, snapshot: refreshed };
-    return committed;
-  }
-
   async function snapshotForAsync(repo) {
     const committed = await readCommittedMapAsync(repo.root);
     const committedCommit = committed.ok ? committed.snapshot.commit : null;
@@ -442,7 +435,7 @@ export function createTools({ refresher = createRefresher() } = {}) {
     if (repo.exported) return exportedAnswer(tool, repo, args);
     const ref = tool.refresh ? null : args.ref ?? null;
     const read = ref ? await readSnapshotAtAsync(repo.root, ref) : await snapshotForAsync(repo);
-    if (tool.refresh) return refreshAnswer(refresher, repo, read.ok ? read.snapshot : null);
+    if (tool.refresh) return refreshAnswerAsync(refresher, repo, read.ok ? read.snapshot : null);
     if (!read.ok) {
       const [tip, error] = await Promise.all([
         headAsync(repo.root),
@@ -464,31 +457,53 @@ export function createTools({ refresher = createRefresher() } = {}) {
       }
       snapshot.ref.treeCompared = true;
     }
+    let workspace = null;
+    if (tool.name === 'atlas_reach' && fixed.roots.length > 1) {
+      const preloaded = new Map(await Promise.all(fixed.roots.map(async (root) => [
+        root.key,
+        root.exported ? readExportedMap(root.root) : await snapshotForAsync(root),
+      ])));
+      workspace = { roots: fixed.roots, snapshotOf: (root) => preloaded.get(root.key) };
+    }
+    // Run the tool handler before checking repository freshness so invalid or
+    // failing queries never pay for a git status / diff scan, and valid
+    // queries can scope freshness checks to only the paths the answer names.
+    const result = await tool.answer(snapshot, repo, args, workspace);
+    if (!result.ok) {
+      const [tip, upstream] = await Promise.all([
+        result.head !== undefined ? Promise.resolve(result.head) : headAsync(repo.root),
+        ref ? Promise.resolve(null) : upstreamMapAsync(repo.root),
+      ]);
+      const shown = newerUpstream(upstream) ? upstream : null;
+      return failed(provenance({ repo, snapshot, head: tip, upstream: shown }), result.error, unplainNames(snapshot));
+    }
+    const known = mapHashes(snapshot.structure);
+    const files = [...result.files, ...pathsIn(result.answer, known)];
     // Asked of the checkout's own map, an answer says when the fetched
     // upstream holds another map the checkout may be behind, and names the
     // ref to pass; it never switches to it by itself.
+    const statePromise = result.state
+      ? completeScopedStateAsync(repo.root, snapshot.commit, result.state, files)
+      : (ref && !tool.readsTree
+        ? stateAtAsync(repo.root, snapshot.commit, snapshot.ref.commit, { paths: files })
+        : checkoutStateAsync(repo.root, snapshot.commit, { paths: files }));
     const [state, upstream] = await Promise.all([
-      ref && !tool.readsTree ? stateAtAsync(repo.root, snapshot.commit, snapshot.ref.commit) : checkoutStateAsync(repo.root, snapshot.commit),
+      statePromise,
       ref ? Promise.resolve(null) : upstreamMapAsync(repo.root),
     ]);
     const shown = newerUpstream(upstream) ? upstream : null;
-    const workspace = tool.name === 'atlas_reach' && fixed.roots.length > 1 ? { roots: fixed.roots, snapshotOf: (root) => (root.exported ? readExportedMap(root.root) : snapshotFor(root)) } : null;
-    const result = tool.answer(snapshot, repo, args, workspace);
-    if (!result.ok) return failed(provenance({ repo, snapshot, head: state.head, upstream: shown }), result.error, unplainNames(snapshot));
-    const known = mapHashes(snapshot.structure);
-    const files = [...result.files, ...pathsIn(result.answer, known)];
     const changed = await changedFilesAsync(repo.root, snapshot, state, files);
     const sentences = [...freshnessSentences(snapshot, changed), ...result.sentences];
     // A file asked about that changed after the map is read again, and what
     // it does now is set beside what the map says it did.
     const asked = new Set(tool.rereadsItself ? [] : result.files);
     // At a ref, a file is read as the ref holds it.
-    const present = async (path) => (state.at ? (await blobAtAsync(repo.root, state.at, path)) != null : existsSync(join(repo.root, path)));
+    const present = async (path) => (state.at ? (await blobAtAsync(repo.root, state.at, path)) != null : access(join(repo.root, path)).then(() => true, () => false));
     const candidates = changed.map((entry) => entry.path).filter((path) => asked.has(path));
     const presence = await Promise.all(candidates.map((path) => present(path)));
     const rereadable = candidates.filter((_, i) => presence[i]).slice(0, REREAD_CAP);
     if (rereadable.length > 0) {
-      for (const reading of reread(snapshot, repo, rereadable, { at: state.at ?? null })) {
+      for (const reading of await rereadAsync(snapshot, repo, rereadable, { at: state.at ?? null })) {
         const view = rereadFacts(snapshot, reading);
         result.answer.facts.push(...view.facts);
         result.answer.cannotSee.push(...view.cannotSee);
@@ -589,6 +604,21 @@ export const listTools = shared.listTools;
 export const callTool = shared.callTool;
 /** Stops a refresh still running when the server's input closes. */
 export const stopTools = shared.stop;
+
+// If a tool (such as atlas_check_change with explicit files) already ran a
+// scoped status/diff check, top it up only for additional paths named in the
+// answer rather than re-scanning the repository.
+async function completeScopedStateAsync(root, commit, state, files) {
+  if (!state.scoped) return state;
+  const covered = state.coveredPaths ?? [];
+  const isCovered = (path) => covered.some((base) => path === base || path.startsWith(`${base}/`));
+  const extraPaths = [...new Set(files)].filter((path) => path && path !== 'atlas' && !path.startsWith('atlas/') && !isCovered(path));
+  if (extraPaths.length === 0) return state;
+  const extra = await checkoutStateAsync(root, commit, { paths: extraPaths });
+  for (const path of extra.committed) state.committed.add(path);
+  for (const [path, code] of extra.uncommitted) state.uncommitted.set(path, code);
+  return state;
+}
 
 // Every tracked path an answer's facts name, in the order they appear, so
 // the provenance can say which of them changed after the map.

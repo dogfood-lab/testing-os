@@ -1,6 +1,6 @@
 import { ENGINE } from '../adapter/engine.js';
 import { answered, CANNOT_SEE_SCHEMA, FACT_GROUP_SCHEMA, failed, provenance } from './answer.js';
-import { head } from './git.js';
+import { head, headAsync } from './git.js';
 
 /**
  * atlas_refresh as a tool: each call starts a map of the checkout in the
@@ -41,14 +41,7 @@ function seconds(ms) {
   return `${Math.round((ms ?? 0) / 100) / 10} s`;
 }
 
-/**
- * @param {object} refresher from sidecar/refresh.js
- * @param {{ root: string, from: string }} repo
- * @param {object|null} snapshot the snapshot answering now, if any
- */
-export function refreshAnswer(refresher, repo, snapshot) {
-  const atlas = provenance({ repo, snapshot, head: head(repo.root) });
-  const started = refresher.start(repo.root);
+function formatRefreshAnswer(atlas, started, snapshot) {
   if (started.error) return failed(atlas, started.error);
   const { run } = started;
   if (run.state === 'failed') {
@@ -88,4 +81,24 @@ export function refreshAnswer(refresher, repo, snapshot) {
     sentences.push(`Atlas: ${run.snapshot.label} still describes this checkout; there is nothing new to map.`);
   }
   return answered(atlas, { question: {}, refresh, facts: [], cannotSee: [] }, sentences);
+}
+
+/**
+ * @param {object} refresher from sidecar/refresh.js
+ * @param {{ root: string, from: string }} repo
+ * @param {object|null} snapshot the snapshot answering now, if any
+ */
+export function refreshAnswer(refresher, repo, snapshot) {
+  const atlas = provenance({ repo, snapshot, head: head(repo.root) });
+  return formatRefreshAnswer(atlas, refresher.start(repo.root), snapshot);
+}
+
+/** Non-blocking counterpart to refreshAnswer(). */
+export async function refreshAnswerAsync(refresher, repo, snapshot) {
+  const currentHead = await headAsync(repo.root);
+  const atlas = provenance({ repo, snapshot, head: currentHead });
+  const started = refresher.startAsync
+    ? await refresher.startAsync(repo.root, { currentHead })
+    : refresher.start(repo.root);
+  return formatRefreshAnswer(atlas, started, snapshot);
 }

@@ -1,7 +1,13 @@
-import { spawnSync } from 'node:child_process';
+import { execFile, spawnSync } from 'node:child_process';
 import { realpathSync } from 'node:fs';
+import { realpath } from 'node:fs/promises';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { withoutGitLocation } from './git-env.js';
+
+function isOutside(base, target) {
+  const rel = relative(base, target);
+  return rel !== '' && (rel === '..' || rel.startsWith(`..${sep}`) || isAbsolute(rel));
+}
 
 // F-62920ed2: reject lexical traversal and symlinks/junctions whose resolved path leaves root.
 export function escapesRoot(root, path) {
@@ -11,18 +17,34 @@ export function escapesRoot(root, path) {
   } catch {
     base = resolve(root);
   }
-  const relLexical = relative(base, resolve(base, path));
-  if (relLexical !== '' && (relLexical === '..' || relLexical.startsWith(`..${sep}`) || isAbsolute(relLexical))) {
-    return true;
-  }
+  if (isOutside(base, resolve(base, path))) return true;
   let real;
   try {
     real = realpathSync.native(join(root, path));
   } catch {
     return false;
   }
-  const rel = relative(base, real);
-  return rel !== '' && (rel === '..' || rel.startsWith(`..${sep}`) || isAbsolute(rel));
+  return isOutside(base, real);
+}
+
+/** Non-blocking counterpart to escapesRoot(). */
+export async function escapesRootAsync(root, path, baseReal = null) {
+  let base = baseReal;
+  if (base == null) {
+    try {
+      base = await realpath(root);
+    } catch {
+      base = resolve(root);
+    }
+  }
+  if (isOutside(base, resolve(base, path))) return true;
+  let real;
+  try {
+    real = await realpath(join(root, path));
+  } catch {
+    return false;
+  }
+  return isOutside(base, real);
 }
 
 /**
@@ -50,9 +72,20 @@ const CR = 13;
  * @param {string[]} paths tracked regular files
  * @returns {Map<string, { text?: string, eol?: string }>}
  */
-export function textAttributes(repoPath, paths) {
+function parseAttributes(stdout) {
   const out = new Map();
-  if (!paths.some((path) => path === '.gitattributes' || path.endsWith('/.gitattributes'))) return out;
+  const fields = String(stdout ?? '').split('\0');
+  for (let i = 0; i + 2 < fields.length; i += 3) {
+    const [path, name, value] = [fields[i], fields[i + 1], fields[i + 2]];
+    if (value === 'unspecified') continue;
+    if (!out.has(path)) out.set(path, {});
+    out.get(path)[name] = value;
+  }
+  return out;
+}
+
+export function textAttributes(repoPath, paths) {
+  if (!paths.some((path) => path === '.gitattributes' || path.endsWith('/.gitattributes'))) return new Map();
   const result = spawnSync('git', ['-c', 'core.attributesFile=', 'check-attr', '-z', '--stdin', 'text', 'eol'], {
     cwd: repoPath,
     input: paths.join('\0'),
@@ -61,15 +94,33 @@ export function textAttributes(repoPath, paths) {
     // F-639b9eb5: strip git location variables so check-attr reads repoPath.
     env: { ...withoutGitLocation(process.env), GIT_ATTR_NOSYSTEM: '1' },
   });
-  if (result.status !== 0) return out;
-  const fields = result.stdout.split('\0');
-  for (let i = 0; i + 2 < fields.length; i += 3) {
-    const [path, name, value] = [fields[i], fields[i + 1], fields[i + 2]];
-    if (value === 'unspecified') continue;
-    if (!out.has(path)) out.set(path, {});
-    out.get(path)[name] = value;
-  }
-  return out;
+  if (result.status !== 0) return new Map();
+  return parseAttributes(result.stdout);
+}
+
+/** Non-blocking counterpart to textAttributes(). */
+export async function textAttributesAsync(repoPath, paths) {
+  if (!paths.some((path) => path === '.gitattributes' || path.endsWith('/.gitattributes'))) return new Map();
+  return new Promise((resolvePromise) => {
+    const child = execFile('git', ['-c', 'core.attributesFile=', 'check-attr', '-z', '--stdin', 'text', 'eol'], {
+      cwd: repoPath,
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+      windowsHide: true,
+      // F-639b9eb5: strip git location variables so check-attr reads repoPath.
+      env: { ...withoutGitLocation(process.env), GIT_ATTR_NOSYSTEM: '1' },
+    }, (err, stdout) => {
+      if (err) {
+        resolvePromise(new Map());
+        return;
+      }
+      resolvePromise(parseAttributes(stdout));
+    });
+    if (child.stdin) {
+      child.stdin.on('error', () => {});
+      child.stdin.end(Buffer.from(paths.join('\0'), 'utf8'));
+    }
+  });
 }
 
 /**

@@ -1,5 +1,5 @@
 import { existsSync, lstatSync, readFileSync } from 'node:fs';
-import { lstat, readFile } from 'node:fs/promises';
+import { access, lstat, readFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { pageFacts } from '../adapter/page.js';
 import {
@@ -514,7 +514,7 @@ export async function noMapAdviceAsync(root, { passRef, refresh }) {
     steps.push(`${passRef(upstream.name)}, which holds a map; this checkout is ${behindWords(offered)}`);
     break;
   }
-  const bounded = existsSync(join(root, 'atlas', 'boundaries.yaml'));
+  const bounded = await access(join(root, 'atlas', 'boundaries.yaml')).then(() => true, () => false);
   if (refresh && bounded) steps.push('call atlas_refresh, which maps this checkout into a cache outside it and writes nothing here');
   steps.push(bounded ? 'run atlas map and commit atlas/' : 'run atlas init, then atlas map, and commit atlas/');
   return { steps, offered };
